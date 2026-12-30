@@ -1,0 +1,61 @@
+/* On-demand local OCR. No image ever appears in a network request. */
+(() => {
+  'use strict';
+  const selfBase = new URL('.',document.currentScript.src);
+  const expected=Object.freeze({'frontend.js':'000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e','pack.js':'8f283cf7dd76509fe51cf8365c83c695d3ce1cbbaa6d1567ff364238fd365fb0'});
+  const cacheName='sop-maker-offline-ocr-v1';
+  const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
+  const decode=s=>Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+  let opening=null,worker=null,workerURL=null,cacheState='未啟動',closed=false;
+  function script(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=()=>{e.remove();ok();};e.onerror=()=>{e.remove();no(Error('本機 OCR 資源讀取失敗'));};document.head.append(e);});}
+  async function loadVerified(name){
+    const url=new URL(name,selfBase);
+    // For direct file:// no network or persistent network cache is needed. Both
+    // files are shipped next to the application, exact release hashes checked in CI.
+    if(url.protocol==='file:'){await script(url.href);cacheState='使用本機檔案';return;}
+    let cache=null,bytes=null;
+    try{cache=await caches.open(cacheName);const old=await cache.match(url.href);if(old){const raw=await old.arrayBuffer();if(await digest(raw)===expected[name])bytes=raw;else await cache.delete(url.href);}}catch{cache=null;}
+    if(!bytes){const r=await fetch(url.href,{cache:'force-cache',credentials:'same-origin',redirect:'error'});if(!r.ok)throw Error('首次本機辨識資源尚未下載完成');bytes=await r.arrayBuffer();if(await digest(bytes)!==expected[name])throw Error('OCR資源校驗不符');
+      if(cache)try{await cache.put(url.href,new Response(bytes,{headers:{'content-type':'application/javascript'}}));cacheState='OCR資源已儲存在本機';}catch{cacheState='暫存於此分頁';}
+    }else cacheState='使用已儲存本機OCR資源';
+    const blob=URL.createObjectURL(new Blob([bytes],{type:'application/javascript'}));try{await script(blob);}finally{URL.revokeObjectURL(blob);}
+  }
+  async function unzip(name){const v=globalThis.SopOcrAssets?.[name];if(!v)throw Error('OCR資源不完整');return new Response(new Blob([decode(v)]).stream().pipeThrough(new DecompressionStream('gzip'))).text();}
+  async function open(){
+    if(worker)return worker;if(opening)return opening;
+    opening=(async()=>{
+      await loadVerified('frontend.js');await loadVerified('pack.js');
+      if(!globalThis.Tesseract?.createWorker||!globalThis.SopOcrAssets)throw Error('本機OCR資源未載入');
+      const root='https://sop-maker-ocr.invalid/resources';
+      // Worker-level network is fail-closed: only exact in-memory language assets.
+      const assets={};for(const lang of ['eng','chi_tra'])assets[root+'/'+lang+'.traineddata.gz']=globalThis.SopOcrAssets[lang+'.gz'];
+      const loader=`Object.defineProperty(globalThis,'fetch',{value:async function(raw){const key=typeof raw==='string'?raw:raw?.url??String(raw);const a=${JSON.stringify(assets)}[key];if(!a)throw new Error('外部OCR資源已封鎖');return new Response(Uint8Array.from(atob(a),c=>c.charCodeAt(0)),{status:200});},writable:false,configurable:false});\n`;
+      const url=URL.createObjectURL(new Blob([loader,await unzip('core.js.gz'),'\n',await unzip('worker.js.gz')],{type:'application/javascript'}));workerURL=url;
+      try{worker=await globalThis.Tesseract.createWorker(['chi_tra','eng'],1,{workerPath:url,workerBlobURL:false,langPath:root,cacheMethod:'none'});if(closed){await worker.terminate();worker=null;throw Error('辨識已停止');}return worker;}
+      catch(err){URL.revokeObjectURL(url);workerURL=null;throw err;}
+    })();
+    try{return await opening;}finally{opening=null;}
+  }
+  function snapshot(image){const iw=image.naturalWidth,ih=image.naturalHeight;if(!iw||!ih)throw Error('原始截圖尚未讀取');const scale=Math.min(1,2500/Math.max(iw,ih)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(iw*scale));c.height=Math.max(1,Math.round(ih*scale));const ctx=c.getContext('2d',{alpha:false,willReadFrequently:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(image,0,0,c.width,c.height);return c;}
+  function rows(data,c){
+    const output=[],seen=new Set();
+    for(const block of data.blocks??[])for(const paragraph of block.paragraphs??[])for(const line of paragraph.lines??[]){
+      for(const row of [line,...(line.words??[])]){
+        const text=String(row.text??'').replace(/\s+/gu,' ').trim(),box=row.bbox;if(!text||!box||text.length>200)continue;
+        // A single isolated glyph is easily mistaken for decoration. Keep it only
+        // as part of a recognized line, never promote a low-quality word alone.
+        if(row!==line&&Array.from(text).length<2)continue;
+        const x=Math.max(0,Math.min(c.width,box.x0)),y=Math.max(0,Math.min(c.height,box.y0)),right=Math.max(0,Math.min(c.width,box.x1)),bottom=Math.max(0,Math.min(c.height,box.y1));if(right<=x||bottom<=y)continue;
+        const k=[text,x,y,right,bottom].join('|');if(seen.has(k))continue;seen.add(k);
+        const confidence=Number.isFinite(row.confidence)?Math.max(0,Math.min(1,row.confidence/100)):null;
+        if(confidence!==null&&confidence<.20)continue;
+        output.push({text,confidence,rect:{x:x/c.width,y:y/c.height,w:(right-x)/c.width,h:(bottom-y)/c.height}});
+      }
+    }
+    return output.sort((a,b)=>a.rect.y-b.rect.y||a.rect.x-b.rect.x).slice(0,3000);
+  }
+  async function recognize(image){const c=snapshot(image),w=await open();try{await w.setParameters({tessedit_pageseg_mode:11,preserve_interword_spaces:1});const {data}=await w.recognize(c,undefined,{blocks:true,text:false});return rows(data,c);}finally{c.width=c.height=1;}}
+  async function close(){closed=true;if(worker){try{await worker.terminate();}catch{}worker=null;}if(workerURL){URL.revokeObjectURL(workerURL);workerURL=null;}}
+  window.addEventListener('pagehide',close);
+  window.SopOfflineOCR=Object.freeze({recognize,close,status:()=>cacheState});
+})();

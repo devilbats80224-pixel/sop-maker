@@ -42,7 +42,7 @@
     const s=active();if(!s||C.isText(s))return;const id=s.id,imageSHA=s.sha;
     if(typeof globalThis.SopOfflineOCR?.recognize==='function'){
       $('ocr').disabled=true;$('ocr').textContent='正在本機辨識…';
-      try{const rows=await globalThis.SopOfflineOCR.recognize($('shot'));if(activeId===id&&active()?.sha===imageSHA)showOCR(C.validateOCR({schema:'sop-ocr-candidates-v1',imageSHA,candidates:rows},imageSHA),id,imageSHA);}
+      try{const rows=await globalThis.SopOfflineOCR.recognize($('shot'));if(activeId===id&&active()?.sha===imageSHA){showOCR(C.validateOCR({schema:'sop-ocr-candidates-v1',imageSHA,candidates:rows},imageSHA),id,imageSHA);toast('本機辨識完成。'+globalThis.SopOfflineOCR.status());}}
       catch(err){toast('本機辨識未完成：'+err.message+'；可繼續手動畫框。');}
       finally{$('ocr').disabled=false;$('ocr').textContent='辨識截圖';}return;
     }
