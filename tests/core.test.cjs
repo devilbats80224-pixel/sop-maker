@@ -71,3 +71,4 @@ test('JPEG EXIF original date with explicit timezone is read without modifying s
  b.writeUInt16LE(0x9011,base+40);b.writeUInt16LE(2,base+42);b.writeUInt32LE(7,base+44);b.writeUInt32LE(78,base+48);
  b.write('2024:04:05 13:25:00\0',base+58);b.write('+08:00\0',base+78);const a=b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),before=Buffer.from(b);assert.deepEqual(c.jpegCaptureTime(a),{ms:Date.UTC(2024,3,5,5,25),kind:'exif'});assert.deepEqual(b,before);assert.equal(c.jpegCaptureTime(a.slice(0,30)),null);
 });
+test('bulk delete metadata restores any selected subset in either restore order without swapping instructions',()=>{for(const order of [[0,1,2,3],[3,1,2,0]]){const d=c.fresh(),steps=['a','b','c','d'].map(v=>c.addStep(d,fixture(v.repeat(64))).step);c.deleteSteps(d,steps.map(s=>s.id));for(const i of order)c.restoreStep(d,steps[i].id);assert.deepEqual(d.steps.map(s=>s.id),steps.map(s=>s.id));}});
