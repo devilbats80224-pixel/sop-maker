@@ -32,3 +32,13 @@
 同 SHA 局部字辨識只針對實際變化、有物理欄位輪廓的區域。英數小字採保留原灰階、單行字元辨識，而非重跑全圖或用答案字串替代；低信心原 OCR 留作核對。真設備照片沒有可靠 UI 證據則必須使用 VLM。lookupApprovedRelations 接受已有來源 SHA、頁碼、確切設備機型／版本且 verification=reviewed 的術語記錄，只回傳實際出現詞的限定來源；不同機型、版本、未核稿不會進入關聯。尚未連接全部手冊，亦不以參考手冊臆測照片中未出現的步驟、零件規格、扭力或安全動作。
 
 實際來源測試包含公開施工報表匯入/篩選/取消、公開 HNO3 查詢前後、真原生選取器與另一未見的 SOP Maker 編輯畫面。後兩類若證據不足須停在 VLM，不聲稱成功。原廠設備對照照片另以私有測試檔提供，不進公開產品或測試程式庫。實際 VLM 與來源語意、跨設備泛化都尚未合格，快速 UI 不是所有照片的通解。
+
+### 已知原廠照片的來源關聯與新照片的相似參考
+
+原廠圖片關聯可直接匯入本機手冊並納入 JSON 完整備份，匯入只新增不覆寫衝突資料。原圖完全符合已核對來源且前後圖號順序吻合，才提供原廠原文、原廠圖說與可編輯中文來源說明；若中文未核准，明列建議譯文。原廠方法與照片可見的狀態分開，兩張照片無法證明中間實際動作，不自動建立紅框、動作或設備參數。使用者明確按「加入步驟說明」才附加到原有說明，HTML/PDF/Office/MD 使用原有 note 匯出路徑。設備照片若不是相同已知原圖，不會自動套用任何步驟。
+
+相似搜尋是純本機、非生成式的輕量特徵。參考 ImageHash 的公開 dHash 水平/垂直亮度鄰接與顏色分布概念，使用自行實作的 128-bit 鄰接差異摘要、64格色彩直方圖、4×4色彩空間網格和長寬比；不複製原程式、不載模型、不跑 OCR、不對外傳圖。參考：github.com/JohannesBuchner/imagehash/blob/master/imagehash/__init__.py（BSD-2-Clause）；OpenCV ORB 原始碼亦研究過，但未導入額外 OpenCV 依賴。這不是物件辨識或姿態比對；新照片輸出只列相似來源，無方法與幾何權限，即使重編同圖高分、原圖順序反轉或不同來源碰撞，也不升級為完全符合。來源參考可由使用者主動選取，隨後若明確同意私有 VLM 傳送目前兩張圖及該段參考，模型只用它理解名稱與背景，不得當成現場步驟已完成的證據。VLM 答案仍待核對，不能自動套用。
+
+維護端可使用 node scripts/build-photo-reference-index.cjs <已核對來源manifest.json> <新index.json>，沿用已存在 Playwright 瀏覽器；只讀明列來源原圖、驗每個 SHA、同原圖特徵只計算一次，輸出 compact JSON 不含原始圖片。來源 manifest schema=sop-photo-reference-source-v1，records 每項含 sourceId/sourceSHA/page/step/verification=manufacturer-source-reviewed/sourceAction/suggestedActionZh/translationVerification（suggested 或 reviewed）；before/after 各含相對 path、assetSHA、figure、sourceCaption。僅由現行已核對來源清單建立，不下載/重OCR全部手冊，也不把未完成譯稿當核准資料。匯入檔的核對宣告需要維護者來源驗證；本功能不提供外部簽章或未見照片的設備身份驗證。
+
+原廠兩張真圖的私有 QA 證據沒有進 repo。正式 CI 只用既有公版 SOP Maker 自身操作圖驗證實際相同資料契約、原圖保留、可編輯來源說明、匯出與備份、不啟動 OCR/VLM；真新照片、設備模型和 A1 私有推論品質仍需另驗。圖像來源匹配可直接重用，未知照片的語意模型仍未合格，不能把相似搜尋冒充自動看懂。
