@@ -27,3 +27,5 @@
 .selected-tools #mark-order{min-width:56px;width:auto;padding:4px 7px;min-height:32px;font-weight:700}
 
 .lexicon-controls{flex-wrap:wrap}.lexicon-controls #term-search{flex:1 1 13rem}.lexicon-controls #term-process{min-width:0;max-width:100%}#term-list details{margin:4px 0;font-size:.82rem;color:#244d6d}#term-list details summary{cursor:pointer}#term-list .term-scope{padding:5px 0 5px 10px;color:#557083;font-size:.82rem}#term-list .term-scope a{color:#0c6097}
+
+.selected-tools #mark-number-mode{min-width:72px;width:auto;padding:4px 7px;min-height:32px}.selected-tools #custom-number{width:80px;min-height:32px;padding:4px 7px}

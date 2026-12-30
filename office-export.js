@@ -7,19 +7,19 @@
  const b64=data=>data.slice(data.indexOf(',')+1);
  function groups(doc,C){return C?.stepGroups?C.stepGroups(doc.steps):doc.steps.reduce((out,s)=>{const prev=out.at(-1);if(s.kind!=='text'&&s.groupId&&prev?.at(-1)?.groupId===s.groupId)prev.push(s);else out.push([s]);return out;},[]);}
  function entries(doc,C){return groups(doc,C).flatMap((group,i)=>group.map((s,j)=>({step:s,title:(i+1)+'．'+s.title+(group.length>1?'（'+(j+1)+'/'+group.length+'）':''),index:i+1,part:j+1})));}
- function actionLines(s){return s.marks.flatMap((m,j)=>m.annotationVisible===false||!m.text.trim()?[]:[String(j+1)+'．'+m.text]);}
+ function actionLines(s,C){const numbers=C.markNumbers(s.marks);return s.marks.flatMap((m,j)=>C.annotationHasText(m)?[C.annotationActionText(s.marks,j,numbers)]:[]);}
  function wrap(ctx,t,w){return String(t).split('\n').flatMap(line=>{const out=[];let row='';for(const c of Array.from(line)){if(row&&ctx.measureText(row+c).width>w){out.push(row);row='';}row+=c;}out.push(row);return out;});}
  async function render(s,C,annotate=true){
   const image=new Image();image.src=s.data;await image.decode();
   const scale=Math.min(1,4096/Math.max(s.w,s.h),Math.sqrt(16000000/(s.w*s.h)));
   const c=document.createElement('canvas');c.width=Math.round(s.w*scale);c.height=Math.round(s.h*scale);const ctx=c.getContext('2d');ctx.drawImage(image,0,0,c.width,c.height);
   const W=c.width,H=c.height;ctx.textBaseline='top';ctx.textAlign='left';
-  if(annotate)s.marks.forEach((m,j)=>{const r=m.rect;ctx.strokeStyle='#d00019';ctx.lineWidth=Math.max(m.lineWidth===undefined?2:1,W*(m.lineWidth??.0035));
+  const numbers=C.markNumbers(s.marks);if(annotate)s.marks.forEach((m,j)=>{const r=m.rect,number=numbers[j];ctx.strokeStyle='#d00019';ctx.lineWidth=Math.max(m.lineWidth===undefined?2:1,W*(m.lineWidth??.0035));
    if(C.shapeVisible(m)){if(m.kind==='arrow'){const x=m.start.x*W,y=m.start.y*H,ex=m.end.x*W,ey=m.end.y*H,dx=ex-x,dy=ey-y,L=Math.hypot(dx,dy);
     if(L){const size=Math.min(L*.42,Math.max(8,ctx.lineWidth*4));const ux=dx/L,uy=dy/L,bx=ex-ux*size,by=ey-uy*size;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke();ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(bx-uy*size*.48,by+ux*size*.48);ctx.lineTo(bx+uy*size*.48,by-ux*size*.48);ctx.closePath();ctx.fillStyle='#d00019';ctx.fill();}
-   }else if(m.kind==='ellipse'){ctx.beginPath();ctx.ellipse((r.x+r.w/2)*W,(r.y+r.h/2)*H,r.w*W/2,r.h*H/2,0,0,2*Math.PI);ctx.stroke();}else ctx.strokeRect(r.x*W,r.y*H,r.w*W,r.h*H);}if(!C.annotationHasText(m))return;const text=(j+1)+' '+m.text;
-   const a=m.label;if(a?.safe!==false&&a){const font=C.labelSize(text,s.w,s.h,m).font*scale;ctx.font='bold '+font+'px sans-serif';ctx.fillStyle='#c00013';const lines=wrap(ctx,text,a.w*W-2);if(lines.length*font*1.35<=a.h*H+2){lines.forEach((l,i)=>ctx.fillText(l,a.x*W,a.y*H+i*font*1.35));return;}}
-   if(!C.shapeVisible(m))return;const font=Math.max(11,W*.015);ctx.font='bold '+font+'px sans-serif';ctx.fillStyle='#d00019';const badge=String(j+1),bw=ctx.measureText(badge).width+6;const y=Math.max(0,r.y*H-font-4);ctx.fillRect(r.x*W,y,bw,font+3);ctx.fillStyle='white';ctx.fillText(badge,r.x*W+3,y+1);
+   }else if(m.kind==='ellipse'){ctx.beginPath();ctx.ellipse((r.x+r.w/2)*W,(r.y+r.h/2)*H,r.w*W/2,r.h*H/2,0,0,2*Math.PI);ctx.stroke();}else ctx.strokeRect(r.x*W,r.y*H,r.w*W,r.h*H);}const text=C.annotationLabelText(s.marks,j,numbers);
+   const a=m.label;if(text&&a?.safe!==false&&a){const font=C.labelSize(text,s.w,s.h,m).font*scale;ctx.font='bold '+font+'px sans-serif';ctx.fillStyle='#c00013';const lines=wrap(ctx,text,a.w*W-2);if(lines.length*font*1.35<=a.h*H+2){lines.forEach((l,i)=>ctx.fillText(l,a.x*W,a.y*H+i*font*1.35));return;}}
+   if(!C.shapeVisible(m)||number===null)return;const font=Math.max(11,W*.015);ctx.font='bold '+font+'px sans-serif';ctx.fillStyle='#d00019';const badge=String(number),bw=ctx.measureText(badge).width+6;const y=Math.max(0,r.y*H-font-4);ctx.fillRect(r.x*W,y,bw,font+3);ctx.fillStyle='white';ctx.fillText(badge,r.x*W+3,y+1);
   });
   return {data:c.toDataURL('image/png'),w:W,h:H};
  }
@@ -34,12 +34,12 @@
   const list=entries(doc,C);
   if(format==='md'){
    const zip=new Zip(),lines=['# '+md(doc.title),''];
-   for(const [i,e] of list.entries()){const s=e.step;lines.push('## '+md(e.title),'');if(s.kind!=='text'){const im=await renderImage(s,C),name='step-'+String(i+1).padStart(3,'0'),ext=s.data.match(/^data:image\/(\w+)/)[1].replace('jpeg','jpg');zip.file('images/'+name+'.png',b64(im.data),{base64:true});zip.file('originals/'+name+'.'+ext,b64(s.data),{base64:true});lines.push('!['+md(s.title)+'](images/'+name+'.png)','',...actionLines(s).map(t=>'- '+md(t)),'','[原始截圖](originals/'+name+'.'+ext+')','');}if(s.note)lines.push(md(s.note),'');}
+   for(const [i,e] of list.entries()){const s=e.step;lines.push('## '+md(e.title),'');if(s.kind!=='text'){const im=await renderImage(s,C),name='step-'+String(i+1).padStart(3,'0'),ext=s.data.match(/^data:image\/(\w+)/)[1].replace('jpeg','jpg');zip.file('images/'+name+'.png',b64(im.data),{base64:true});zip.file('originals/'+name+'.'+ext,b64(s.data),{base64:true});lines.push('!['+md(s.title)+'](images/'+name+'.png)','',...actionLines(s,C).map(t=>'- '+md(t)),'','[原始截圖](originals/'+name+'.'+ext+')','');}if(s.note)lines.push(md(s.note),'');}
    zip.file('SOP.md',lines.join('\n'));return zip.generateAsync({type:'uint8array',compression:'STORE'});
   }
   if(format==='docx'){
    const zip=new Zip(),rels=[],body=[p(doc.title,{size:36,bold:true,heading:true})];let i=0;
-   for(const e of list){const s=e.step;body.push(p(e.title,{size:28,bold:true,heading:true}));if(s.kind!=='text'){const im=await renderImage(s,C);++i;zip.file('word/media/image'+i+'.png',b64(im.data),{base64:true});const rel='rId'+i;rels.push('<Relationship Id="'+rel+'" Type="'+OD+'/image" Target="media/image'+i+'.png"/>');const fit=big(im.w,im.h,6.7,5.8);body.push(drawing(rel,i,fit.w,fit.h,s.title));for(const line of actionLines(s))body.push(p(line,{color:'B00018'}));}if(s.note)body.push(p(s.note));}
+   for(const e of list){const s=e.step;body.push(p(e.title,{size:28,bold:true,heading:true}));if(s.kind!=='text'){const im=await renderImage(s,C);++i;zip.file('word/media/image'+i+'.png',b64(im.data),{base64:true});const rel='rId'+i;rels.push('<Relationship Id="'+rel+'" Type="'+OD+'/image" Target="media/image'+i+'.png"/>');const fit=big(im.w,im.h,6.7,5.8);body.push(drawing(rel,i,fit.w,fit.h,s.title));for(const line of actionLines(s,C))body.push(p(line,{color:'B00018'}));}if(s.note)body.push(p(s.note));}
    zip.file('[Content_Types].xml',decl+'<Types xmlns="'+NS+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
    zip.file('_rels/.rels',decl+'<Relationships xmlns="'+REL+'"><Relationship Id="rId1" Type="'+OD+'/officeDocument" Target="word/document.xml"/></Relationships>');
    zip.file('word/_rels/document.xml.rels',decl+'<Relationships xmlns="'+REL+'">'+rels.join('')+'</Relationships>');
@@ -52,12 +52,12 @@
   const addHeader=(slide,title)=>slide.addText(title,{x:.4,y:.25,w:12.5,h:.7,fontFace,fontSize:23,bold:true,color:'172B40',fit:'shrink',margin:0});
   const titleSlide=ppt.addSlide();titleSlide.addText(doc.title,{x:.6,y:2.5,w:12.1,h:2,fontFace,fontSize:36,bold:true,color:'172B40',fit:'shrink'});
   for(const e of list){const s=e.step;if(s.kind!=='text'){const im=/^data:image\/(png|jpeg);/.test(s.data)?{data:s.data,w:s.w,h:s.h}:await render(s,C,false),slide=ppt.addSlide();addHeader(slide,e.title);const f=big(im.w,im.h,12.5,6.15),x=(13.333-f.w)/2,y=1+(6.15-f.h)/2;slide.addImage({data:im.data,x,y,w:f.w,h:f.h});
-    for(const [j,m] of s.marks.entries()){const r=m.rect;
+    const numbers=C.markNumbers(s.marks);for(const [j,m] of s.marks.entries()){const r=m.rect,number=numbers[j];
      if(C.shapeVisible(m)){if(m.kind==='arrow'){const a=m.start,b=m.end;slide.addShape(ppt.ShapeType.line,{x:x+Math.min(a.x,b.x)*f.w,y:y+Math.min(a.y,b.y)*f.h,w:Math.abs(a.x-b.x)*f.w,h:Math.abs(a.y-b.y)*f.h,flipH:a.x>b.x,flipV:a.y>b.y,line:{color:'D00019',width:m.lineWidth===undefined?1.8:Math.max(.1,f.w*72*m.lineWidth),endArrowType:'triangle'}});}
      else slide.addShape(m.kind==='ellipse'?ppt.ShapeType.ellipse:ppt.ShapeType.rect,{x:x+r.x*f.w,y:y+r.y*f.h,w:r.w*f.w,h:r.h*f.h,line:{color:'D00019',width:m.lineWidth===undefined?1.8:Math.max(.1,f.w*72*m.lineWidth)},fill:{color:'FFFFFF',transparency:100}});}
-     if(!C.annotationHasText(m))continue;const label=m.label,text=(j+1)+' '+m.text;if(label&&label.safe!==false){slide.addText(text,{x:x+label.x*f.w,y:y+label.y*f.h,w:label.w*f.w,h:label.h*f.h,fontFace,fontSize:Math.max(4,C.labelSize(text,s.w,s.h,m).font/s.w*f.w*72),margin:0,bold:true,color:'C00013',valign:'top',fit:'shrink'});}else if(C.shapeVisible(m)){const badgeW=Math.min(.27,r.w*f.w);slide.addText(String(j+1),{x:x+r.x*f.w,y:Math.max(y,y+r.y*f.h-.22),w:Math.max(.13,badgeW),h:.22,fontFace,fontSize:10,bold:true,margin:0,color:'FFFFFF',fill:{color:'D00019'},align:'center'});}
+     const label=m.label,text=C.annotationLabelText(s.marks,j,numbers);if(text&&label&&label.safe!==false){slide.addText(text,{x:x+label.x*f.w,y:y+label.y*f.h,w:label.w*f.w,h:label.h*f.h,fontFace,fontSize:Math.max(4,C.labelSize(text,s.w,s.h,m).font/s.w*f.w*72),margin:0,bold:true,color:'C00013',valign:'top',fit:'shrink'});}else if(C.shapeVisible(m)&&number!==null){const badgeW=Math.max(.13,Math.min(f.w*.18,Math.max(.27,String(number).length*.13)));slide.addText(String(number),{x:x+r.x*f.w,y:Math.max(y,y+r.y*f.h-.22),w:Math.max(.13,badgeW),h:.22,fontFace,fontSize:10,bold:true,margin:0,color:'FFFFFF',fill:{color:'D00019'},align:'center'});}
     }}
-   const lines=[...actionLines(s),...(s.note?[s.note]:[])];if(s.kind==='text'&&!lines.length)lines.push('');
+   const lines=[...actionLines(s,C),...(s.note?[s.note]:[])];if(s.kind==='text'&&!lines.length)lines.push('');
    // Bound by the actual number of characters/lines, then retain every editable line across slides.
    const rows=lines.flatMap(t=>String(t).split('\n').flatMap(l=>{const a=Array.from(l);return a.length?Array.from({length:Math.ceil(a.length/52)},(_,i)=>a.slice(i*52,i*52+52).join('')):[''];}));
    for(let i=0;i<rows.length;i+=10){const slide=ppt.addSlide();addHeader(slide,e.title+(s.kind==='text'?'':'｜操作說明'));slide.addText(rows.slice(i,i+10).join('\n'),{x:.45,y:1.1,w:12.4,h:5.9,fontFace,fontSize:18,color:'172B40',breakLine:false,fit:'shrink',valign:'top',margin:0});}
