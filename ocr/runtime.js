@@ -6,7 +6,7 @@
   const cacheName='sop-maker-offline-ocr-v1';
   const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
   const decode=s=>Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),x=>x.charCodeAt(0));
-  let opening=null,worker=null,workerURL=null,cacheState='未啟動',closed=false;
+  let opening=null,worker=null,workerURL=null,cacheState='未啟動',closed=false,epoch=0;
   function script(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=()=>{e.remove();ok();};e.onerror=()=>{e.remove();no(Error('本機 OCR 資源讀取失敗'));};document.head.append(e);});}
   async function loadVerified(name){
     const url=new URL(name,selfBase);
@@ -22,7 +22,7 @@
   }
   async function unzip(name){const v=globalThis.SopOcrAssets?.[name];if(!v)throw Error('OCR資源不完整');return new Response(new Blob([decode(v)]).stream().pipeThrough(new DecompressionStream('gzip'))).text();}
   async function open(){
-    if(worker)return worker;if(opening)return opening;
+    if(closed)throw Error('辨識已停止');if(worker)return worker;if(opening)return opening;const owner=epoch;
     opening=(async()=>{
       await loadVerified('frontend.js');await loadVerified('pack.js');
       if(!globalThis.Tesseract?.createWorker||!globalThis.SopOcrAssets)throw Error('本機OCR資源未載入');
@@ -30,9 +30,9 @@
       // Worker-level network is fail-closed: only exact in-memory language assets.
       const assets={};for(const lang of ['eng','chi_tra'])assets[root+'/'+lang+'.traineddata.gz']=globalThis.SopOcrAssets[lang+'.gz'];
       const loader=`Object.defineProperty(globalThis,'fetch',{value:async function(raw){const key=typeof raw==='string'?raw:raw?.url??String(raw);const a=${JSON.stringify(assets)}[key];if(!a)throw new Error('外部OCR資源已封鎖');return new Response(Uint8Array.from(atob(a),c=>c.charCodeAt(0)),{status:200});},writable:false,configurable:false});\n`;
-      const url=URL.createObjectURL(new Blob([loader,await unzip('core.js.gz'),'\n',await unzip('worker.js.gz')],{type:'application/javascript'}));workerURL=url;
-      try{worker=await globalThis.Tesseract.createWorker(['eng','chi_tra'],1,{workerPath:url,workerBlobURL:false,langPath:root,cacheMethod:'none'});if(closed){await worker.terminate();worker=null;throw Error('辨識已停止');}return worker;}
-      catch(err){URL.revokeObjectURL(url);workerURL=null;throw err;}
+      const url=URL.createObjectURL(new Blob([loader,await unzip('core.js.gz'),'\n',await unzip('worker.js.gz')],{type:'application/javascript'}));
+      try{const candidate=await globalThis.Tesseract.createWorker(['eng','chi_tra'],1,{workerPath:url,workerBlobURL:false,langPath:root,cacheMethod:'none'});if(closed||epoch!==owner){await candidate.terminate();throw Error('辨識已停止');}worker=candidate;workerURL=url;return worker;}
+      catch(err){URL.revokeObjectURL(url);throw err;}
     })();
     try{return await opening;}finally{opening=null;}
   }
@@ -57,7 +57,7 @@
   async function recognize(image){const c=snapshot(image),w=await open();try{await w.setParameters({tessedit_pageseg_mode:11,preserve_interword_spaces:1});const {data}=await w.recognize(c,undefined,{blocks:true,text:false});const a=rows(data,c);if(a.some(v=>/[a-z]{3}/i.test(v.text)))return a;// UI button boundaries and pale fill can make text disappear from the page segmentation. The secondary reading uses the same coordinates but suppresses pale backgrounds without touching the original image.
       const ctx=c.getContext('2d'),raw=ctx.getImageData(0,0,c.width,c.height);for(let i=0;i<raw.data.length;i+=4){const min=Math.min(raw.data[i],raw.data[i+1],raw.data[i+2]),max=Math.max(raw.data[i],raw.data[i+1],raw.data[i+2]),v=max<120||min<85?0:255;raw.data[i]=raw.data[i+1]=raw.data[i+2]=v;}ctx.putImageData(raw,0,0);
       await w.setParameters({tessedit_pageseg_mode:11,preserve_interword_spaces:1});const second=await w.recognize(c,undefined,{blocks:true,text:false});const b=rows(second.data,c);for(const r of b)if(!a.some(v=>v.text===r.text&&Math.abs(v.rect.x-r.rect.x)<.02&&Math.abs(v.rect.y-r.rect.y)<.02))a.push(r);return a.sort((x,y)=>x.rect.y-y.rect.y||x.rect.x-y.rect.x);}finally{c.width=c.height=1;}}
-  async function close(){closed=true;if(worker){try{await worker.terminate();}catch{}worker=null;}if(workerURL){URL.revokeObjectURL(workerURL);workerURL=null;}}
-  window.addEventListener('pagehide',close);
+  async function close(){closed=true;epoch++;if(worker){try{await worker.terminate();}catch{}worker=null;}if(workerURL){URL.revokeObjectURL(workerURL);workerURL=null;}}
+  window.addEventListener('pagehide',close);window.addEventListener('pageshow',event=>{if(event.persisted)closed=false;});
   window.SopOfflineOCR=Object.freeze({recognize,close,status:()=>cacheState});
 })();
