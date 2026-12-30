@@ -31,3 +31,22 @@ test('insert image or explanatory text between selected steps; replace image pre
  const changed=c.replaceImage(d,b.id,{...fixture('d'.repeat(64)),w:800,h:600});assert.ok(changed.ok);assert.equal(b.title,'保留原步驟');assert.equal(b.note,'原補充文字');assert.equal(b.marks[0].text,'原操作');assert.deepEqual(b.marks[0].rect,{x:.2,y:.2,w:.3,h:.1});assert.equal(b.marks[0].label.safe,false);assert.equal(c.replaceImage(d,b.id,fixture()).duplicate,true);
  assert.equal(c.deleteStep(d,t.id),true);assert.equal(c.restoreStep(d,t.id),true);assert.deepEqual(d.steps.map(x=>x.id),[a.id,t.id,inserted.id,b.id]);assert.deepEqual(c.validate(d),d);assert.match(c.exportHTML(d),/確認結果後繼續/);
 });
+
+test('observed visible control drafts use exact existing lexicon not guesses, preserve printed label and avoid input value',()=>{
+ const cap={schema:'sop-observed-capture-v1',image:{...fixture()},target:{source:'browser-visible-control',role:'button',label:'Apply',rect:{x:.1,y:.2,w:.3,h:.1},userSelected:true,stable:true}};
+ const read=c.validateObservedCapture(cap);assert.equal(read.target.label,'Apply');const d=c.fresh(),a=c.addObservedCapture(d,read);assert.equal(a.step.marks[0].text,'點選「Apply（套用）」');assert.equal(a.step.marks[0].observed.label,'Apply');assert.equal(a.step.marks[0].observed.draft,true);
+ assert.equal(c.addObservedCapture(d,read).duplicateMark,true);assert.equal(d.steps.length,1);assert.equal(d.steps[0].marks.length,1);
+ const other=JSON.parse(JSON.stringify(cap));other.target={...other.target,role:'text-entry',label:'工號',rect:{x:.1,y:.4,w:.2,h:.1}};assert.equal(c.addObservedCapture(d,c.validateObservedCapture(other)).step.marks[1].text,'點選「工號」欄位');assert.ok(!JSON.stringify(d).includes('inputValue'));
+ const invalid=JSON.parse(JSON.stringify(cap));invalid.target.stable=false;assert.throws(()=>c.validateObservedCapture(invalid));
+});
+test('translation glossary accepts actual public schema and exact text pairs; ambiguous or field-specific text does not become an action',()=>{
+ const rows=c.importTerms(JSON.stringify({schema:'semiconductor-terminology-v1',explicitlyApproved:{terms:[{term:'Wafer',target:'晶圓',scope:'semiconductor manuals'},{term:'Chamber',target:'腔室',scope:'manual'},{term:'Chamber',target:'Chamber',scope:'fixed label'}]},existingReviewedOperational:{terms:[{term:'etch tool',target:'蝕刻設備',scope:'complete equipment phrase only'}]}}));
+ assert.equal(c.termFor('Wafer',rows).target,'晶圓');assert.equal(c.termFor('Chamber',rows),null);assert.equal(c.termFor('chamber A',rows),null);
+ const custom=c.importTerms('Apply = 輸入套用\n# 備註\nConfirm = 確認');assert.equal(c.termFor('Apply',custom).target,'輸入套用');assert.equal(c.describeTarget({role:'other',label:'未知'},[]),'辨識到「未知」（操作待確認）');
+ assert.throws(()=>c.importTerms(JSON.stringify({schema:'paperflow-local-backup-v1',payload:'private'})));
+});
+test('scoped reviewed terms stay suggestions unless explicit generic or user-selected UI label',()=>{
+ const rows=c.importTerms(JSON.stringify({schema:'semiconductor-terminology-v1',explicitlyApproved:{terms:[{term:'Wafer',target:'晶圓',scope:'semiconductor manuals'}]}}));
+ assert.equal(c.termFor('Wafer',rows).target,'晶圓');assert.equal(c.describeTarget({role:'button',label:'Wafer'},rows),'點選「Wafer」');
+ assert.equal(c.applicableTerm(c.termFor('Wafer',rows)),false);assert.equal(c.describeTarget({role:'button',label:'Apply'},rows),'點選「Apply（套用）」');
+});

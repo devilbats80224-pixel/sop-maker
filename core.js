@@ -46,11 +46,85 @@
       ids.add(s.id);hash.add(s.sha);const markids=new Set();
       for(const m of s.marks){if(!m||typeof m.id!=='string'||markids.has(m.id)||!validRect(m.rect)||typeof m.text!=='string'||(m.label!==null&&!validRect(m.label)))throw Error('備份內有不正確的紅框');markids.add(m.id);}
     }
+    if(input.lexicon!==undefined&&(!Array.isArray(input.lexicon)||input.lexicon.length>100000||input.lexicon.some(r=>!termRow(r?.source,r?.target,r?.scope,r?.origin))))throw Error('詞庫備份格式不正確。');
     return copy(input);
   }
   const html = t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const styleRect=r=>`left:${r.x*100}%;top:${r.y*100}%;width:${r.w*100}%;height:${r.h*100}%`;
   function exportHTML(doc){return '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+html(doc.title)+'</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1100px;margin:auto;padding:20px;color:#142235}h1{font-size:1.9rem}section{margin:24px 0;break-inside:avoid-page}h2{font-size:1.2rem}.plane{position:relative;max-width:100%;margin:auto;container-type:inline-size}.plane img{width:100%;display:block;height:auto}.box,.label{position:absolute;box-sizing:border-box}.box{outline:max(2px,.35cqw) solid #d00019;outline-offset:-1px}.badge{position:absolute;left:0;top:-1em;background:#d00019;color:white;border-radius:3px;padding:0 .2em;font-size:clamp(9px,1.8cqw,22px);font-weight:bold;line-height:1.15}.label{color:#c00013;font-size:var(--f);font-weight:800;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}.label.unsafe{background:white;border:1px dashed #c00013}.hint{color:#38516c;font-size:.9rem}.actions{padding-left:1.4rem}.print{padding:10px 16px;border:1px solid #ccc;background:white;border-radius:8px}@media print{.print{display:none}body{padding:0}section{break-inside:avoid-page}}@media(max-width:600px){body{padding:10px}.plane{overflow:auto}.label{min-width:0}.actions{font-size:.95rem}}</style><h1>'+html(doc.title)+'</h1><button class="print" onclick="print()">列印／PDF</button>'+doc.steps.map((s,i)=>isText(s)?'<section><h2>'+String(i+1)+'．'+html(s.title)+'</h2><p>'+html(s.note).replace(/\n/g,'<br>')+'</p></section>':'<section><h2>'+String(i+1)+'．'+html(s.title)+'</h2><div class="plane" style="width:'+s.w+'px"><img src="'+s.data+'" alt="'+html(s.title)+'">'+s.marks.map((m,j)=>'<div class="box" style="'+styleRect(m.rect)+'">'+(!m.label||m.label.safe===false?'<span class="badge">'+(j+1)+'</span>':'')+'</div>'+(m.label&&m.label.safe!==false?'<div class="label" style="'+styleRect(m.label)+';--f:'+labelSize((j+1)+' '+m.text,s.w,s.h).font/s.w*100+'cqw">'+(j+1)+' '+html(m.text)+'</div>':'')).join('')+'</div>'+(s.note?'<p>'+html(s.note).replace(/\n/g,'<br>')+'</p>':'')+(s.marks.some(m=>!m.label||m.label.safe===false)?'<div class="actions">'+s.marks.map((m,j)=>!m.label||m.label.safe===false?'<p>'+String(j+1)+'．'+html(m.text)+'</p>':'').join('')+'</div>':'')+'</section>').join('')+'</html>';}
-  const api={clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL};
+  // Exact labels only. Imported domain-specific or conflicting targets never broaden by substring.
+  const uiTerms = [
+    ...Object.entries({'Accept':'接受','Apply':'套用','Exit':'離開','Add':'新增','Next':'下一個','New':'新增','Copy':'複製','Specify':'指定','Main Menu':'主選單','Utilities':'工具程式'}).map(([source,target])=>({source,target,scope:'exact printed UI label',origin:'translator-ui-7735b6b'})),
+    ...Object.entries({'Open':'開啟','Choose File':'選擇檔案','Save':'儲存','Save As':'另存新檔','Cancel':'取消','Close':'關閉','OK':'確定','Confirm':'確認','Search':'查詢','Import':'匯入','Export':'匯出','Delete':'刪除','Edit':'編輯','Select':'選取','Browse':'瀏覽'}).map(([source,target])=>({source,target,scope:'general exact UI label',origin:'sop-general-ui'}))
+  ];
+  const termKey = v=>String(v??'').normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase();
+  const short = v=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=200;
+  function termRow(source,target,scope,origin){if(!short(source)||!short(target)||!short(scope)||!short(origin))return null;return {source:source.trim(),target:target.trim(),scope:scope.trim(),origin:origin.trim()};}
+  function importTerms(text){
+    if(typeof text!=='string'||text.length>4_000_000)throw Error('詞庫檔過大或格式不正確。');
+    let rows=[];
+    if(text.trimStart().startsWith('{')){
+      let d;try{d=JSON.parse(text);}catch{throw Error('詞庫 JSON 格式不正確。');}
+      if(d.schema==='semiconductor-terminology-v1'){
+        const groups=[[d.explicitlyApproved?.terms,'translator-explicit-approved'],[d.existingReviewedOperational?.terms,'translator-reviewed-operational']];
+        for(const [terms,origin] of groups)for(const item of Array.isArray(terms)?terms:[]) {
+          const targets=Array.isArray(item?.target)?item.target:[item?.target];
+          for(const target of targets){const t=termRow(item?.term,target,item?.scope,origin);if(t)rows.push(t);}
+        }
+      }else if(d.schema==='sop-action-lexicon-v1'&&Array.isArray(d.terms)){
+        for(const item of d.terms){const t=termRow(item?.source,item?.target,item?.scope||'local explicit UI label','user-selected');if(t)rows.push(t);}
+      }else throw Error('請選獨立的公開核准詞庫或英文 = 繁中詞表，不能匯入含私有文件或限定原檔的整套翻譯備份。');
+    }else{
+      for(const line of text.split(/\r?\n/u)){if(/^\s*#|^\s*$/u.test(line))continue;const n=line.indexOf('=');if(n<1)continue;const t=termRow(line.slice(0,n),line.slice(n+1),'local explicit UI label','user-selected');if(t)rows.push(t);}
+    }
+    if(!rows.length)throw Error('沒有可用的精確術語。');
+    return mergeTerms([],rows);
+  }
+  function mergeTerms(base,rows){const map=new Map();for(const r of [...base,...rows]){const t=termRow(r?.source,r?.target,r?.scope,r?.origin);if(t)map.set([termKey(t.source),t.target,t.scope,t.origin].join('\u0000'),t);}return [...map.values()];}
+  function termFor(label,rows=[]){
+    const k=termKey(label);if(!k)return null;
+    const manual=rows.filter(r=>r.origin==='user-selected'&&termKey(r.source)===k);
+    const imported=rows.filter(r=>r.origin!=='user-selected'&&termKey(r.source)===k);
+    const general=uiTerms.filter(r=>termKey(r.source)===k);
+    const matched=manual.length?manual:general.length?general:imported;
+    if(new Set(matched.map(r=>r.target)).size!==1)return null;
+    return matched[0]||null;
+  }
+  const applicableTerm=t=>!!t&&['user-selected','translator-ui-7735b6b','sop-general-ui'].includes(t.origin);
+  const targetRoles=new Set(['button','link','text-entry','select','checkbox','radio','file','other']);
+  function describeTarget(t,rows=[]){
+    const observed=(t.label||'').trim(),name=termFor(observed,rows),printed=observed?(applicableTerm(name)&&name.target!==observed?'「'+observed+'（'+name.target+'）」':'「'+observed+'」'):'（名稱待確認）';
+    if(t.role==='other')return observed?'辨識到'+printed+'（操作待確認）':'已選取畫面位置（操作待確認）';
+    if(t.role==='text-entry')return '點選'+printed+'欄位';
+    if(t.role==='select')return '點選'+printed+'選單';
+    if(t.role==='checkbox'||t.role==='radio')return '點選'+printed+'選項';
+    return '點選'+printed;
+  }
+  function validateObservedCapture(d){
+    if(d?.schema!=='sop-observed-capture-v1'||!d.image||!/^([a-f0-9]{64})$/u.test(d.image.sha)||!imageURL.test(d.image.data)||!Number.isInteger(d.image.w)||!Number.isInteger(d.image.h)||d.image.w<1||d.image.h<1)throw Error('不是有效的操作截圖。');
+    const t=d.target;
+    if(!t||t.source!=='browser-visible-control'||t.userSelected!==true||t.stable!==true||!targetRoles.has(t.role)||typeof t.label!=='string'||t.label.length>200||!validRect(t.rect))throw Error('操作目標未確認或不在原圖範圍。');
+    return {schema:d.schema,image:{sha:d.image.sha,data:d.image.data,w:d.image.w,h:d.image.h},target:{source:t.source,role:t.role,label:t.label.trim(),rect:copy(t.rect),userSelected:true,stable:true}};
+  }
+  function addObservedCapture(doc,value,rows=doc.lexicon||[]){
+    const cap=validateObservedCapture(value),res=addStep(doc,cap.image),s=res.step,t=cap.target;
+    const duplicate=s.marks.find(m=>m.observed?.role===t.role&&termKey(m.observed.label)===termKey(t.label)&&['x','y','w','h'].every(k=>Math.abs(m.rect[k]-t.rect[k])<.003));
+    if(duplicate)return {...res,mark:duplicate,duplicateMark:true};
+    const mark=addMark(s,t.rect);if(!mark)return {...res,mark:null,duplicateMark:false};
+    const term=termFor(t.label,rows);mark.text=describeTarget(t,rows);mark.observed={source:'visible-control',label:t.label,role:t.role,draft:true,...(term?{term:{source:term.source,target:term.target,scope:term.scope,origin:term.origin,candidate:!applicableTerm(term)}}:{})};
+    return {...res,mark,duplicateMark:false};
+  }
+  function validateOCR(d,sha){
+    if(d?.schema!=='sop-ocr-candidates-v1'||d.imageSHA!==sha||!Array.isArray(d.candidates)||d.candidates.length>5000)throw Error('OCR候選與目前圖片不符。');
+    return d.candidates.filter(r=>r&&short(r.text)&&validRect(r.rect)&&(r.confidence===null||Number.isFinite(r.confidence)&&r.confidence>=0&&r.confidence<=1)).map(r=>({text:r.text.trim(),rect:copy(r.rect),confidence:r.confidence}));
+  }
+  function addOCRMark(step,row,rows=[],selectedAction=false){
+    if(!row||!short(row.text)||!validRect(row.rect))return null;
+    const old=step.marks.find(m=>m.observed?.source==='ocr-candidate'&&termKey(m.observed.label)===termKey(row.text)&&['x','y','w','h'].every(k=>Math.abs(m.rect[k]-row.rect[k])<.003));if(old)return old;
+    const m=addMark(step,row.rect);if(!m)return null;const term=termFor(row.text,rows);
+    m.text=selectedAction?describeTarget({role:'button',label:row.text},rows):describeTarget({role:'other',label:row.text},rows);
+    m.observed={source:'ocr-candidate',label:row.text,role:selectedAction?'user-selected':'other',draft:true,confidence:row.confidence,...(term?{term:{source:term.source,target:term.target,scope:term.scope,origin:term.origin,candidate:!applicableTerm(term)}}:{})};return m;
+  }
+  const api={clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,addOCRMark};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopCore=api;
 })(globalThis);

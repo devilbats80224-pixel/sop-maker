@@ -1,0 +1,1 @@
+document.getElementById('start').onclick=async()=>{const status=document.getElementById('status');try{const r=await chrome.runtime.sendMessage({type:'start-select'});if(!r?.ok)throw Error(r?.error||'無法選取此頁');window.close();}catch(e){status.textContent='此頁不支援：'+e.message;}};
