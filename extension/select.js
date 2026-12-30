@@ -33,7 +33,7 @@
     const w=v?.width||innerWidth,h=v?.height||innerHeight,left=v?.offsetLeft||0,top=v?.offsetTop||0;
     // Fully visible single target only: do not pretend clipped, stale or invisible controls were captured.
     if(r.width<5||r.height<5||r.left<left-.5||r.top<top-.5||r.right>left+w+.5||r.bottom>top+h+.5||document.visibilityState!=='visible')return null;
-    const points=[[r.left+r.width/2,r.top+r.height/2],[r.left+2,r.top+2],[r.right-2,r.top+2],[r.left+2,r.bottom-2],[r.right-2,r.bottom-2]];if(points.some(([x,y])=>{const topEl=pageTopAt(x,y);return topEl!==el&&!el.contains(topEl);}))return null;
+    const dx=Math.min(r.width/3,Math.max(3,r.width*.15)),dy=Math.min(r.height/3,Math.max(3,r.height*.20));const points=[[r.left+r.width/2,r.top+r.height/2],[r.left+dx,r.top+dy],[r.right-dx,r.top+dy],[r.left+dx,r.bottom-dy],[r.right-dx,r.bottom-dy]];if(points.some(([x,y])=>{const topEl=pageTopAt(x,y);return topEl!==el&&!el.contains(topEl);}))return null;
     const rect={x:Math.max(0,(r.left-left)/w),y:Math.max(0,(r.top-top)/h),w:Math.min(r.width/w,1-Math.max(0,(r.left-left)/w)),h:Math.min(r.height/h,1-Math.max(0,(r.top-top)/h))};
     return {source:'browser-visible-control',role,label,rect,userSelected:true,stable:true,view:{w,h,left,top}};
   }
