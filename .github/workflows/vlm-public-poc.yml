@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 17
     env:
-      MODEL_IMAGE: ollama/ollama@sha256:6f5589597ef2cd6abb94cd34221ef46a880a4c5393973a646979e7804eb8b573
+      MODEL_IMAGE: ollama/ollama@sha256:e9bc8a42cd42adeb2b53c7d8d0da89044b8f70e4a77980a6cf8093d0f61a96d0
       MODEL_TAG: qwen3-vl:2b-instruct-q4_K_M
       MODEL_SHA: afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e
     steps:
@@ -39,7 +39,8 @@ jobs:
           docker pull "$MODEL_IMAGE"
           docker volume create qwen-model-public
           docker run -d --name qwen-download --cpus 4 --memory 6g --memory-swap 6g --pids-limit 512 -e OLLAMA_NO_CLOUD=1 -e OLLAMA_NUM_PARALLEL=1 -v qwen-model-public:/root/.ollama "$MODEL_IMAGE"
-          timeout 220 docker exec qwen-download ollama pull "$MODEL_TAG" > qwen-public-proof/pull.log 2>&1
+          for i in $(seq 1 20); do if docker exec qwen-download ollama list > qwen-public-proof/startup-list.txt 2>&1; then break; fi; sleep 1; done
+          timeout 220 docker exec qwen-download ollama pull "$MODEL_TAG" > qwen-public-proof/pull.log 2>&1 || { tail -15 qwen-public-proof/pull.log; docker logs qwen-download | tail -20; exit 1; }
           docker exec qwen-download sh -c 'sha256sum /root/.ollama/models/manifests/registry.ollama.ai/library/qwen3-vl/2b-instruct-q4_K_M' | tee qwen-public-proof/local-manifest-sha.txt
           grep -q "$MODEL_SHA" qwen-public-proof/local-manifest-sha.txt
           docker exec qwen-download ollama list > qwen-public-proof/model-list.txt

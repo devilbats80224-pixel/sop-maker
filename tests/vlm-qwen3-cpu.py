@@ -10,14 +10,14 @@ def fetch(url,expected):
 def prep():
  from PIL import Image,ImageChops
  D.mkdir(exist_ok=True)
- base='https://raw.githubusercontent.com/devilbats80224-pixel/sop-maker/71739847bfefd8a8c5770cf9f36a8c6936c6db8d/tests/fixtures/visual-transition-public/'
- req=urllib.request.Request(base+'cached-reading.json',headers={'User-Agent':'FabHub-public-QA/1.0'})
- with urllib.request.urlopen(req,timeout=90) as r: raw=r.read()
+ base=Path('tests/fixtures/visual-transition-public')
+ raw=(base/'cached-reading.json').read_bytes()
+ assert sha(raw)=='b262514bc834ae72fa90a20fd3c30c281212ec22441db7f5568ed936a45cf20d'
  docs=json.loads(raw); steps=docs['steps']; assert len(steps)==4
  evidence=[]
  originals=[]
  for i,s in enumerate(steps,1):
-  f=f'ui-{i:02}.png'; b=fetch(base+f'{i:02}.png',s['sha']);(D/f).write_bytes(b)
+  f=f'ui-{i:02}.png'; b=(base/f'{i:02}.png').read_bytes();assert sha(b)==s['sha'];(D/f).write_bytes(b)
   orig=Image.open(D/f).convert('RGB'); originals.append(orig)
   pic=orig.copy();pic.thumbnail((960,960));pic.save(D/(f+'.jpg'),quality=88)
   # raw machine observations only; no expected answer
@@ -35,6 +35,7 @@ def prep():
  subprocess.run(['pdfimages','-f','2','-l','2','-j',str(pdf),str(D/'manual-photo')],check=True)
  original=sorted(D.glob('manual-photo-*.jpg'));assert len(original)==3
  assert [Image.open(p).size for p in original]==[(371,316),(371,316),(422,372)]
+ assert [sha(p.read_bytes()) for p in original]==['67734d736ca7c6c0806ef3c79d0a9f760a09095ef22fbd5feb636612c134790d','a1b796f534507adacd0f3526066c90d04bd000eef7dfea8d5c62dc9617688ebb','5eb3346f47c4de83679884a32fad110cebb8cd72ea10e72eb76978f9b535230c']
  for p in original:
   img=Image.open(p).convert('RGB');img.save(D/(p.name+'.jpg'),quality=94)
  # Exact source identity and modest direct-source annotations; not model answer or approval of a translated draft.
