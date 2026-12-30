@@ -157,7 +157,7 @@
     {
       "file": "04-uploaded.png",
       "originalSHA": "0c316549fa8cdf849f8683bf61f7747cde31573d695640904a0811aea1b11a0c",
-      "annotatedSHA": "751d86d1a0ea70d5fc35b92e20be21fc0ff6ccf565c4f2dd0e0adb0450f544b0",
+      "annotatedSHA": "ca6ecc2ed27edd4a6a474e7ec7097a7fe34644d0003e239e4932ff25aa263f10",
       "width": 1265,
       "height": 1391,
       "annotations": [
@@ -165,15 +165,15 @@
           "text": "1. 填步驟標題",
           "box": [
             357,
-            251,
-            1046,
-            296
+            250,
+            1061,
+            298
           ],
           "label": [
             357,
-            214,
+            213,
             517,
-            246
+            245
           ],
           "font": 25,
           "blankInkRatio": 0.0
@@ -198,16 +198,16 @@
         {
           "text": "3. 拖出紅框",
           "box": [
-            304,
-            457,
-            757,
-            503
+            315,
+            465,
+            764,
+            506
           ],
           "label": [
-            463,
-            508,
-            598,
-            540
+            472,
+            511,
+            607,
+            543
           ],
           "font": 25,
           "blankInkRatio": 0.0
@@ -218,7 +218,7 @@
     {
       "file": "05-annotated.png",
       "originalSHA": "ac48931a5cd50052459adc139b13cd7e348b66f4f5583156a8b38d026ca50121",
-      "annotatedSHA": "6107ebdfc5c550a51db45afbff3723da9ad136c27587035c5fdc115dab7e5574",
+      "annotatedSHA": "5df23e70c6f66646b305bec1db26eff72d65738962245b2f23b47a45180f72cd",
       "width": 1265,
       "height": 1452,
       "annotations": [
@@ -226,15 +226,15 @@
           "text": "1. 輸入紅字說明",
           "box": [
             330,
-            1202,
-            1083,
-            1244
+            1215,
+            1097,
+            1256
           ],
           "label": [
-            614,
-            1166,
-            799,
-            1197
+            621,
+            1179,
+            806,
+            1210
           ],
           "font": 25,
           "blankInkRatio": 0.0
@@ -260,15 +260,15 @@
           "text": "3. 補充下一步",
           "box": [
             285,
-            1286,
-            1232,
-            1351
+            1299,
+            1247,
+            1362
           ],
           "label": [
-            285,
-            1356,
-            445,
-            1388
+            686,
+            1262,
+            846,
+            1294
           ],
           "font": 25,
           "blankInkRatio": 0.0
