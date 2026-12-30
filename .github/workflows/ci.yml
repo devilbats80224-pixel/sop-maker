@@ -1,0 +1,40 @@
+name: Local SOP maker CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Source and real desktop/mobile authoring
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    container:
+      image: mcr.microsoft.com/playwright@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Core data and placement
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee "$RUNNER_TEMP/core.log" || { printf '### Source contract failed\nExpected: SHA dedupe, geometry, original bytes, safe label and backup.\nFirst failure:\n` ` `\n' >> "$GITHUB_STEP_SUMMARY"; head -80 "$RUNNER_TEMP/core.log" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+      - name: Actual authoring on Chromium and WebKit
+        env:
+          SOP_MAKER_CAPTURE_DIR: ${{ runner.temp }}/sop-maker-proof
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run test:browser 2>&1 | tee "$RUNNER_TEMP/browser.log" || { printf '### Real authoring regression failed\nExpected: actual screenshots, edit, reorder, backup and restore; desktop and mobile.\nFirst failure:\n' >> "$GITHUB_STEP_SUMMARY"; head -100 "$RUNNER_TEMP/browser.log" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: real-authoring-review
+          path: ${{ runner.temp }}/sop-maker-proof
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,91 @@
+{
+  "sourceRepo": "devilbats80224-pixel/gas-detector-app",
+  "sourceCommit": "9ddac593b6a53f545f33e6e70aa3442575c14134",
+  "publicPresetOnly": true,
+  "nativePickerReal": true,
+  "actualSelectedAndRestoreResult": true,
+  "files": [
+    {
+      "file": "context-desktop-main-start-01.png",
+      "sha256": "bc4ac8f80037965c72b017bbe191559e864573c813f10b1c82de9d3ae240574a",
+      "sourcePath": "assets/context-desktop-main-start-01.png",
+      "marks": [
+        {
+          "text": "輸入 HNO3",
+          "rect": [
+            30,
+            119,
+            518,
+            48
+          ]
+        },
+        {
+          "text": "按查詢",
+          "rect": [
+            30,
+            380,
+            60,
+            42
+          ]
+        }
+      ]
+    },
+    {
+      "file": "native-backup-open.png",
+      "sha256": "f8c5f2adcb262b9660992977de44340816cdd7aa683471ccd3243107bcc0a3b8",
+      "sourcePath": "native-picker-assets/native-backup-open.png",
+      "marks": [
+        {
+          "text": "找到備份資料夾",
+          "rect": [
+            328,
+            167,
+            140,
+            27
+          ]
+        }
+      ]
+    },
+    {
+      "file": "native-backup-selected.png",
+      "sha256": "75ecb7d055303dc0ae1c2c2e85f66fb46478f573350ef58644437914f0479dae",
+      "sourcePath": "native-picker-assets/native-backup-selected.png",
+      "marks": [
+        {
+          "text": "核對備份檔名",
+          "rect": [
+            330,
+            103,
+            948,
+            35
+          ]
+        },
+        {
+          "text": "按 Open／開啟",
+          "rect": [
+            1188,
+            878,
+            90,
+            37
+          ]
+        }
+      ]
+    },
+    {
+      "file": "context-desktop-backup-restore-result-05.png",
+      "sha256": "3a73ed08b7e6ad929849f93ae2d2ac87c171ada612c7480594fe20855425154e",
+      "sourcePath": "assets/context-desktop-backup-restore-result-05.png",
+      "marks": [
+        {
+          "text": "核對回復後色彩與原紀錄",
+          "rect": [
+            683,
+            310,
+            160,
+            55
+          ]
+        }
+      ]
+    }
+  ]
+}
