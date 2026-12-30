@@ -23,3 +23,5 @@
 #batch-review-list>div{display:flex;align-items:center;gap:.5rem;padding:.35rem 0;border-top:1px solid #dfe7e6}
 #batch-review-list>div>span{flex:1;min-width:0;overflow-wrap:anywhere}
 #batch-review-list>div>button{flex:0 0 auto}
+
+#topic-review-list{display:grid;gap:12px}#topic-review-list>section{border:1px solid #ccd5df;border-radius:10px;padding:12px}#topic-review-list label{display:block;font-weight:600;margin:6px 0}#topic-review-list input,#topic-review-list textarea{width:100%;display:block;box-sizing:border-box;font:inherit;margin-top:4px;padding:6px}

@@ -1,0 +1,21 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');const T=require('../topic-layout.js');
+const image=(id,w=1280,h=800)=>({id,sha:id,w,h,title:id,marks:[]});
+const pair=(a,b,source,status='guide-reference',action='開啟選取視窗',result='顯示可選文件')=>({key:a.id+'>'+b.id,beforeId:a.id,afterId:b.id,source,status,kind:status==='held'?'generic':'guide',basis:source,action,result});
+test('groups true compatible contiguous evidence, preserves uncertain separate',()=>{
+ const a=image('a'),b=image('b'),c=image('c'),d=image('d'),e=image('e');const doc={steps:[a,b,c,d,e],batchReview:[pair(a,b,'same-site'),pair(b,c,'same-site'),pair(c,d,'','held','','無可確認結果'),pair(d,e,'different-site')]};
+ const topics=T.draftTopics(doc);assert.equal(topics.length,3);assert.deepEqual(topics[0].imageIds,['a','b','c']);assert.equal(topics[0].steps.length,2);assert.equal(topics[1].status,'review');assert.deepEqual(topics[1].imageIds,['c','d']);assert.equal(topics[1].steps[0].action,'');assert.deepEqual(topics[2].imageIds,['d','e']);
+});
+test('unknown physical pair remains distinct, no procedure invented',()=>{
+ const a=image('a'),b=image('b');const topics=T.draftTopics({steps:[a,b],batchReview:[pair(a,b,'exact-manual','photo-reference','使用指定工具','僅方法參考')]});
+ assert.equal(topics[0].status,'reference');assert.match(topics[0].steps[0].result,/非現場動作/);assert.equal(topics[0].steps[0].action,'使用指定工具');
+});
+test('edits survive regeneration only for identical source and adjacency',()=>{
+ const a=image('a'),b=image('b'),doc={steps:[a,b],batchReview:[pair(a,b,'x')]};let t=T.draftTopics(doc);t[0].title='自己修正標題';t[0].edited=true;
+ assert.equal(T.draftTopics({...doc,topicDrafts:t})[0].title,'自己修正標題');doc.batchReview[0].basis='changed';assert.notEqual(T.draftTopics({...doc,topicDrafts:t})[0].title,'自己修正標題');
+});
+test('real supplied font measurement splits dense images and wrapped long instructions without omitting or renumbering',()=>{
+ const images=[image('a'),image('b'),image('c'),image('d')];const topic={title:'同一流程',imageIds:images.map(s=>s.id),steps:[{number:1,action:'非常長的操作文字'.repeat(25),result:'保留所有條件',imageIds:['a','b']},{number:2,action:'完成第二段操作',result:'顯示結果',imageIds:['c','d']}]};
+ const measure=(text,width)=>Math.ceil(Array.from(text).length/(width/10))*18;
+ const pages=T.planPages(topic,images,{width:1180,height:780,minimumScale:.52,measure});
+ assert.ok(pages.length>=2);assert.deepEqual([...new Set(pages.flatMap(p=>p.images.map(x=>x.id)))],['a','b','c','d']);assert.deepEqual([...new Set(pages.flatMap(p=>p.steps.map(x=>x.number)))],[1,2]);assert.ok(pages.every(p=>p.images.every(x=>x.scale>=.52)));assert.ok(pages.flatMap(p=>p.steps).some(x=>x.action===topic.steps[0].action));
+});
