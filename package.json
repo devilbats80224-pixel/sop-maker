@@ -1,1 +1,1 @@
-{"name":"sop-maker","version":"0.1.0","private":true,"description":"Local-only SOP editor","scripts":{"test":"node --test tests/core.test.cjs","test:browser":"node tests/browser.cjs && node tests/observed-browser.cjs"},"devDependencies":{"playwright":"1.58.2"}}
+{"name":"sop-maker","version":"0.1.0","private":true,"description":"Local-only SOP editor","scripts":{"test":"node --test tests/core.test.cjs","test:browser":"node tests/ocr-browser.cjs && node tests/browser.cjs && node tests/observed-browser.cjs"},"devDependencies":{"playwright":"1.58.2"}}
