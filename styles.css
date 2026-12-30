@@ -15,3 +15,5 @@
 
 #export-format{font:inherit;min-height:42px;border:1px solid #b9cbdc;border-radius:9px;background:#fff;padding:8px;color:#244d6d;max-width:45vw}
 .mark-row.active{border:2px solid #0c6097;background:#eaf5fc}.red-box.selected{box-shadow:0 0 0 2px #fff,0 0 0 4px #0c6097}.arrow-layer.selected{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #0c6097)}#selected-mark-info:not([hidden]){font-size:.86rem;font-weight:700;color:#0c6097;padding:7px 3px 0}
+
+.red-box{border-width:var(--stroke,max(2px,.3cqw))}.red-box.ellipse{border-radius:50%}.selected-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.selected-tools #line-width-wrap:not([hidden]){display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:650;color:#244d6d}.selected-tools #line-width{padding:0;border:0;min-width:92px;width:120px;accent-color:#d00019;cursor:pointer}.selected-tools output{min-width:1.1em;text-align:center}@media(max-width:760px){.selected-tools{gap:7px}.selected-tools #line-width{width:100px}}

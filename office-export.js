@@ -14,10 +14,10 @@
   const scale=Math.min(1,4096/Math.max(s.w,s.h),Math.sqrt(16000000/(s.w*s.h)));
   const c=document.createElement('canvas');c.width=Math.round(s.w*scale);c.height=Math.round(s.h*scale);const ctx=c.getContext('2d');ctx.drawImage(image,0,0,c.width,c.height);
   const W=c.width,H=c.height;ctx.textBaseline='top';ctx.textAlign='left';
-  if(annotate)s.marks.forEach((m,j)=>{const r=m.rect;ctx.strokeStyle='#d00019';ctx.lineWidth=Math.max(2,W*.0035);
+  if(annotate)s.marks.forEach((m,j)=>{const r=m.rect;ctx.strokeStyle='#d00019';ctx.lineWidth=Math.max(m.lineWidth===undefined?2:1,W*(m.lineWidth??.0035));
    if(m.kind==='arrow'){const x=m.start.x*W,y=m.start.y*H,ex=m.end.x*W,ey=m.end.y*H,dx=ex-x,dy=ey-y,L=Math.hypot(dx,dy);
     if(L){const size=Math.min(L*.42,Math.max(8,ctx.lineWidth*4));const ux=dx/L,uy=dy/L,bx=ex-ux*size,by=ey-uy*size;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke();ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(bx-uy*size*.48,by+ux*size*.48);ctx.lineTo(bx+uy*size*.48,by-ux*size*.48);ctx.closePath();ctx.fillStyle='#d00019';ctx.fill();}
-   }else ctx.strokeRect(r.x*W,r.y*H,r.w*W,r.h*H);const text=(j+1)+' '+m.text;
+   }else if(m.kind==='ellipse'){ctx.beginPath();ctx.ellipse((r.x+r.w/2)*W,(r.y+r.h/2)*H,r.w*W/2,r.h*H/2,0,0,2*Math.PI);ctx.stroke();}else ctx.strokeRect(r.x*W,r.y*H,r.w*W,r.h*H);const text=(j+1)+' '+m.text;
    const a=m.label;if(a?.safe!==false&&a){const font=C.labelSize(text,s.w,s.h).font*scale;ctx.font='bold '+font+'px sans-serif';ctx.fillStyle='#c00013';const lines=wrap(ctx,text,a.w*W-2);if(lines.length*font*1.35<=a.h*H+2){lines.forEach((l,i)=>ctx.fillText(l,a.x*W,a.y*H+i*font*1.35));return;}}
    const font=Math.max(11,W*.015);ctx.font='bold '+font+'px sans-serif';ctx.fillStyle='#d00019';const badge=String(j+1),bw=ctx.measureText(badge).width+6;const y=Math.max(0,r.y*H-font-4);ctx.fillRect(r.x*W,y,bw,font+3);ctx.fillStyle='white';ctx.fillText(badge,r.x*W+3,y+1);
   });
@@ -53,8 +53,8 @@
   const titleSlide=ppt.addSlide();titleSlide.addText(doc.title,{x:.6,y:2.5,w:12.1,h:2,fontFace,fontSize:36,bold:true,color:'172B40',fit:'shrink'});
   for(const e of list){const s=e.step;if(s.kind!=='text'){const im=/^data:image\/(png|jpeg);/.test(s.data)?{data:s.data,w:s.w,h:s.h}:await render(s,C,false),slide=ppt.addSlide();addHeader(slide,e.title);const f=big(im.w,im.h,12.5,6.15),x=(13.333-f.w)/2,y=1+(6.15-f.h)/2;slide.addImage({data:im.data,x,y,w:f.w,h:f.h});
     for(const [j,m] of s.marks.entries()){const r=m.rect;
-     if(m.kind==='arrow'){const a=m.start,b=m.end;slide.addShape(ppt.ShapeType.line,{x:x+Math.min(a.x,b.x)*f.w,y:y+Math.min(a.y,b.y)*f.h,w:Math.abs(a.x-b.x)*f.w,h:Math.abs(a.y-b.y)*f.h,flipH:a.x>b.x,flipV:a.y>b.y,line:{color:'D00019',width:1.8,endArrowType:'triangle'}});}
-     else slide.addShape(ppt.ShapeType.rect,{x:x+r.x*f.w,y:y+r.y*f.h,w:r.w*f.w,h:r.h*f.h,line:{color:'D00019',width:1.8},fill:{color:'FFFFFF',transparency:100}});
+     if(m.kind==='arrow'){const a=m.start,b=m.end;slide.addShape(ppt.ShapeType.line,{x:x+Math.min(a.x,b.x)*f.w,y:y+Math.min(a.y,b.y)*f.h,w:Math.abs(a.x-b.x)*f.w,h:Math.abs(a.y-b.y)*f.h,flipH:a.x>b.x,flipV:a.y>b.y,line:{color:'D00019',width:m.lineWidth===undefined?1.8:Math.max(.1,f.w*72*m.lineWidth),endArrowType:'triangle'}});}
+     else slide.addShape(m.kind==='ellipse'?ppt.ShapeType.ellipse:ppt.ShapeType.rect,{x:x+r.x*f.w,y:y+r.y*f.h,w:r.w*f.w,h:r.h*f.h,line:{color:'D00019',width:m.lineWidth===undefined?1.8:Math.max(.1,f.w*72*m.lineWidth)},fill:{color:'FFFFFF',transparency:100}});
      const label=m.label,text=(j+1)+' '+m.text;if(label&&label.safe!==false){slide.addText(text,{x:x+label.x*f.w,y:y+label.y*f.h,w:label.w*f.w,h:label.h*f.h,fontFace,fontSize:Math.max(4,C.labelSize(text,s.w,s.h).font/s.w*f.w*72),margin:0,bold:true,color:'C00013',valign:'top',fit:'shrink'});}else{const badgeW=Math.min(.27,r.w*f.w);slide.addText(String(j+1),{x:x+r.x*f.w,y:Math.max(y,y+r.y*f.h-.22),w:Math.max(.13,badgeW),h:.22,fontFace,fontSize:10,bold:true,margin:0,color:'FFFFFF',fill:{color:'D00019'},align:'center'});}
     }}
    const lines=[...actionLines(s),...(s.note?[s.note]:[])];if(s.kind==='text'&&!lines.length)lines.push('');
