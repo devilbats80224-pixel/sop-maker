@@ -1,9 +1,10 @@
-name: Isolated public VLM browser feasibility
+name: Isolated public VLM comparison
 on:
   pull_request:
     paths:
       - '.github/workflows/vlm-public-poc.yml'
       - 'tests/vlm-public-poc.cjs'
+      - 'tests/vlm-onevision-comparison.cjs'
 permissions:
   contents: read
 jobs:
@@ -11,7 +12,7 @@ jobs:
     if: github.event.pull_request.head.ref == 'qa/local-vlm-public-browser-poc'
     name: Real local browser multimodal feasibility
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     container:
       image: mcr.microsoft.com/playwright@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
     steps:
@@ -27,7 +28,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/vlm-proof"
-          VLM_PROOF="$RUNNER_TEMP/vlm-proof" node tests/vlm-public-poc.cjs 2>&1 | tee "$RUNNER_TEMP/vlm-proof/run.log" || {
+          VLM_PROOF="$RUNNER_TEMP/vlm-proof" node tests/vlm-onevision-comparison.cjs 2>&1 | tee "$RUNNER_TEMP/vlm-proof/run.log" || {
             printf '### Real VLM feasibility failed\nExpected: exact public weights, local inference of real ordered query screens and synthetic object state, no external image request.\nFirst failure and last completed step:\n' >> "$GITHUB_STEP_SUMMARY"
             tail -65 "$RUNNER_TEMP/vlm-proof/run.log" >> "$GITHUB_STEP_SUMMARY"
             exit 1
@@ -35,7 +36,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: vlm-public-proof
+          name: vlm-onevision-public-proof
           path: ${{ runner.temp }}/vlm-proof
           if-no-files-found: warn
           retention-days: 7
