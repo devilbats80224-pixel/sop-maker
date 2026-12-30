@@ -13,8 +13,8 @@ async function snap(p,name,controls=[]){const ranges={};for(const [id,sel] of co
 async function drag(p,x,y,w,h){await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+w,y+h,{steps:10});await p.mouse.up();}
 (async()=>{let browser,context,mobile,headless;try{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
- browser=await chromium.launch({headless:false,env,args:['--no-first-run','--disable-default-apps','--disable-features=Translate','--start-maximized','--window-size=1440,1000']});
- context=await browser.newContext({viewport:null,locale:'en-US',serviceWorkers:'block',acceptDownloads:true});
+ browser=await chromium.launch({headless:false,env,args:['--no-first-run','--disable-default-apps','--disable-gpu','--disable-features=Translate','--start-maximized','--window-size=1440,1000']});
+ context=await browser.newContext({viewport:{width:1280,height:900},deviceScaleFactor:1,locale:'en-US',serviceWorkers:'block',acceptDownloads:true});
  await context.route(/^https?:/,r=>r.request().url().startsWith(origin)?r.continue():r.abort());
  const p=await context.newPage();p.on('dialog',d=>d.accept());await p.goto(origin);await p.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('本機')&&!document.querySelector('#save-status').textContent.includes('正在'));
  await p.locator('#title').fill('氣體查詢操作 SOP');await p.locator('#title').press('Tab');
