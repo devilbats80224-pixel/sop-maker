@@ -1,0 +1,43 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),{chromium,webkit,devices}=require('playwright');
+const root=path.resolve(__dirname,'..'),allowed=new Set(['index.html','styles.css','app.js','core.js']);
+const server=http.createServer((req,res)=>{let name=req.url.split('?')[0].slice(1)||'index.html';if(!allowed.has(name)){res.writeHead(404).end();return;}res.writeHead(200,{'content-type':name.endsWith('.js')?'application/javascript':name.endsWith('.css')?'text/css':'text/html; charset=utf-8','cache-control':'no-store'}).end(fs.readFileSync(path.join(root,name)));});
+const captureDir=process.env.SOP_MAKER_CAPTURE_DIR;
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+async function bytes(download){return fs.promises.readFile(await download.path());}
+async function drag(page,from,to){await page.mouse.move(from.x,from.y);await page.mouse.down();await page.mouse.move(to.x,to.y,{steps:12});await page.mouse.up();}
+(async()=>{let browser,ctx;try{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/';
+ for(const [name,engine,opt] of [['desktop',chromium,{viewport:{width:1280,height:900},deviceScaleFactor:1}],['mobile',webkit,devices['iPhone 13']]]){
+  browser=await engine.launch();ctx=await browser.newContext({...opt,acceptDownloads:true,serviceWorkers:'block'});let remote=0;await ctx.route(/^https?:/u,r=>r.request().url().startsWith(url)?r.continue():(remote++,r.abort()));const p=await ctx.newPage();const errors=[];p.on('pageerror',err=>errors.push(err.message));await p.goto(url);await p.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('本機')&&!document.querySelector('#save-status').textContent.includes('正在'));
+  // Use actual browser-captured tool UI, not a painted or fabricated system dialog.
+  const shot1=await p.screenshot({scale:'css'});await p.locator('#title').fill('實際工具操作示範');await p.locator('#title').press('Tab');await p.locator('details.backup summary').click();const shot2=await p.screenshot({scale:'css'});assert.notEqual(hash(shot1),hash(shot2));await p.locator('details.backup summary').click();
+  await p.locator('#files').setInputFiles([{name:'start.png',mimeType:'image/png',buffer:shot1},{name:'backup.png',mimeType:'image/png',buffer:shot2}]);await p.waitForFunction(()=>document.querySelectorAll('.step-item').length===2);await p.locator('.step-item').first().click();await p.locator('#shot').evaluate(i=>i.decode());
+  // Same actual screenshot via paste is deduplicated, preserves selected source.
+  await p.evaluate(b64=>{const bin=atob(b64),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);const dt=new DataTransfer();dt.items.add(new File([a],'same.png',{type:'image/png'}));document.dispatchEvent(new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true}));},shot1.toString('base64'));
+  await p.waitForFunction(()=>document.querySelector('#toast').textContent.includes('相同截圖'));assert.equal(await p.locator('.step-item').count(),2);
+  await p.locator('#stage').scrollIntoViewIfNeeded();const stage=await p.locator('#stage').boundingBox();
+  await drag(p,{x:stage.x+stage.width*.08,y:stage.y+stage.height*.12},{x:stage.x+stage.width*.30,y:stage.y+stage.height*.19});
+  await p.waitForFunction(()=>document.querySelectorAll('.red-box').length===1);await p.getByRole('textbox',{name:'註解 1',exact:true}).fill('開啟工具');await p.getByRole('textbox',{name:'註解 1',exact:true}).press('Tab');
+  await p.locator('#draw').click();await p.locator('#stage').scrollIntoViewIfNeeded();const b=await p.locator('#stage').boundingBox();await drag(p,{x:b.x+b.width*.50,y:b.y+b.height*.25},{x:b.x+b.width*.72,y:b.y+b.height*.32});
+  await p.waitForFunction(()=>document.querySelectorAll('.red-box').length===2);await p.getByRole('textbox',{name:'註解 2',exact:true}).fill('核對畫面');await p.getByRole('textbox',{name:'註解 2',exact:true}).press('Tab');
+  assert.deepEqual(await p.locator('.red-box .badge').allTextContents(),['1','2']);
+  // Edit actual selected box (drag) and resize from handle; all original bytes unchanged.
+  await p.locator('.red-box').nth(1).scrollIntoViewIfNeeded();let r=await p.locator('.red-box').nth(1).boundingBox();await drag(p,{x:r.x+r.width/2,y:r.y+r.height/2},{x:r.x+r.width/2-12,y:r.y+r.height/2+5});let moved=await p.locator('.red-box').nth(1).boundingBox();assert.ok(moved.x<r.x);
+  const handle=await p.locator('.red-box').nth(1).locator('.resize').boundingBox();await drag(p,{x:handle.x+handle.width/2,y:handle.y+handle.height/2},{x:handle.x+handle.width/2+10,y:handle.y+handle.height/2+4});let resized=await p.locator('.red-box').nth(1).boundingBox();assert.ok(resized.width>moved.width);
+  // Keyboard accessible reorder (desktop uses genuine HTML drag/drop too).
+  if(name==='desktop'){await p.locator('.step-item').first().dragTo(p.locator('.step-item').nth(1));}else{await p.getByRole('button',{name:'排序步驟 1',exact:true}).focus();await p.keyboard.press('Alt+ArrowRight');}
+  await p.locator('.step-item').nth(1).click();assert.equal(await p.locator('.red-box').count(),2);
+  await p.getByRole('button',{name:'刪除步驟 2',exact:true}).click();assert.equal(await p.locator('.step-item').count(),1);await p.locator('#trash').click();await p.getByRole('button',{name:'還原',exact:true}).click();await p.locator('#close-trash').click();assert.equal(await p.locator('.step-item').count(),2);
+  await p.locator('.step-item').nth(1).click();await p.locator('#note').fill('下一步：核對已儲存的結果。');await p.locator('#note').press('Tab');
+  // Verify persisted data across real page reload, including both image SHA and red boxes.
+  await p.waitForFunction(()=>document.querySelector('#save-status').textContent==='已儲存在本機');await p.reload();await p.waitForFunction(()=>document.querySelectorAll('.step-item').length===2);await p.locator('.step-item').nth(1).click();assert.equal(await p.locator('.red-box').count(),2);
+  await p.locator('details.backup summary').click();const dl1=p.waitForEvent('download');await p.locator('#backup').click();const backed=await bytes(await dl1);const d=JSON.parse(backed.toString());assert.equal(d.steps.length,2);assert.equal(d.steps[1].sha,hash(shot1));assert.equal(d.steps[0].sha,hash(shot2));assert.equal(d.steps[1].marks.length,2);assert.equal(d.steps[1].note,'下一步：核對已儲存的結果。');assert.equal(hash(Buffer.from(d.steps[1].data.split(',')[1],'base64')),hash(shot1));
+  p.on('dialog',dlg=>{assert.match(dlg.message(),/註解位置/);return dlg.accept();});const dl2=p.waitForEvent('download');await p.locator('#export').click();const exported=await bytes(await dl2);assert.ok(exported.toString().includes('開啟工具')&&exported.toString().includes(d.steps[1].data));assert.doesNotMatch(exported.toString(),/<script src=|<link[^>]+href=/);
+  // Restore a genuine downloaded JSON in independent storage; no external request.
+  const fresh=await browser.newContext({...opt,acceptDownloads:true,serviceWorkers:'block'});await fresh.route(/^https?:/u,r=>r.request().url().startsWith(url)?r.continue():(remote++,r.abort()));const q=await fresh.newPage();q.on('dialog',dlg=>dlg.accept());await q.goto(url);await q.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('本機'));await q.locator('#restore').setInputFiles({name:'backup.sop.json',mimeType:'application/json',buffer:backed});await q.waitForFunction(()=>document.querySelectorAll('.step-item').length===2);await q.locator('.step-item').nth(1).click();assert.equal(await q.locator('.red-box').count(),2);assert.equal(await q.locator('#note').inputValue(),'下一步：核對已儲存的結果。');assert.equal(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+  if(name==='desktop'){const popup=q.waitForEvent('popup');await q.locator('#print').click();const w=await popup;await w.waitForLoadState();assert.equal(await w.locator('section').count(),2);assert.equal(await w.locator('section img').count(),2);await w.close();}
+  if(captureDir){fs.mkdirSync(captureDir,{recursive:true});await q.screenshot({path:path.join(captureDir,name+'-editor.png'),fullPage:true,scale:'css'});}
+  await fresh.close();assert.equal(remote,0);assert.deepEqual(errors,[]);console.log('PASS',name,'actual screenshot twice, paste dedup, draw/drag/resize, reorder, recycle, restart, backup/restore, self-contained export',hash(backed));
+  await ctx.close();ctx=null;await browser.close();browser=null;
+ }
+}finally{await ctx?.close();await browser?.close();server.closeAllConnections();await new Promise(r=>server.close(r));}})().catch(e=>{console.error('SOP maker first actual failure',e);process.exitCode=1});
