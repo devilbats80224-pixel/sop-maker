@@ -157,7 +157,7 @@
     {
       "file": "04-uploaded.png",
       "originalSHA": "0c316549fa8cdf849f8683bf61f7747cde31573d695640904a0811aea1b11a0c",
-      "annotatedSHA": "ca6ecc2ed27edd4a6a474e7ec7097a7fe34644d0003e239e4932ff25aa263f10",
+      "annotatedSHA": "b21b551b19a5c4d10437668d227c842326ac7508d266aaaa9f16bd7b3806b3ed",
       "width": 1265,
       "height": 1391,
       "annotations": [
@@ -204,10 +204,10 @@
             506
           ],
           "label": [
-            472,
-            511,
-            607,
-            543
+            122,
+            470,
+            257,
+            502
           ],
           "font": 25,
           "blankInkRatio": 0.0
