@@ -296,7 +296,12 @@
   function saveVisualTransition(step,t){if(!validVisualTransition(t,step.sha))throw Error('畫面比較來源不符');step.visualTransition=copy(t);return t;}
   function suggestVisualTransitionDrafts({step,previous,next,incoming,outgoing}={}){
     const rows=s=>s?.ocrReading?.imageSHA===s?.sha&&Array.isArray(s.ocrReading.candidates)?s.ocrReading.candidates.filter(r=>short(r.text)&&validRect(r.rect)&&r.confidence>=.65):[],valid=(t,from,to)=>from&&to&&t?.previousSHA===from.sha&&validVisualTransition(t,to.sha)&&t.comparable&&t.result;
-    const inResult=valid(incoming,previous,step)?incoming.result:null,outResult=valid(outgoing,step,next)?outgoing.result:null,items=[];
+    // Horizontal row bands alone cannot distinguish a form/modal from a
+    // data table. Require independent literal source table or file evidence
+    // on both before/after relationship; otherwise leave semantics unresolved.
+    const tableEvidence=(a,b)=>[...rows(a),...rows(b)].some(r=>/資料表|資料列|報表|工項|表格|\.(?:xlsx|xls|csv)\b/iu.test(r.text.replace(/(?<=[㐀-鿿])\s+(?=[㐀-鿿])/gu,'')));
+    const fileEvidence=(s,region)=>rows(s).find(x=>/(?:拖曳|選擇|上傳|匯入|選取)/u.test(x.text)&&/\.(?:xlsx|xls|csv)\b/iu.test(x.text)&&x.rect.y+x.rect.h<region.rect.y);
+    const inResult=valid(incoming,previous,step)&&tableEvidence(previous,step)&&(incoming.control||fileEvidence(previous,incoming.result))?incoming.result:null,outResult=valid(outgoing,step,next)&&tableEvidence(step,next)?outgoing.result:null,items=[];
     function add(kind,r,text,key,label=text,extra={}){items.push({imageSHA:step.sha,key:[step.sha,'visual',key,r.x,r.y,r.w,r.h].join(':'),kind,rect:copy(r),text,label,evidence:'state-change',reason:'連續同一畫面中的可見狀態差異；操作仍是待核對草稿。',requiresReview:true,...extra});}
     if(inResult){const kind=inResult.kind;let text=kind==='rows-removed'?'查看篩選結果：資料列減少':incoming.control?'查看取消篩選後重新顯示的資料表':'查看載入後顯示的資料表';add('status',inResult.contextRect||inResult.rect,text,'result-'+incoming.previousSHA);}
     if(outResult&&outgoing.control){
@@ -306,7 +311,7 @@
       const description=known?'「'+known+'」':'框選的選項',text=verb+description+'，'+(outgoing.control.activated?'篩選下方資料':'取消篩選、重新顯示資料')+(known?'':'（請核對選項名稱）');
       add('control',q,text,'toggle-'+next.sha,known||description,{physicalControl:true});
     }else if(outResult?.kind==='rows-added'&&!outgoing.control){
-      const r=rows(step).find(x=>/(?:拖曳|選擇|上傳|匯入|選取)/u.test(x.text)&&/\.(?:xlsx|xls|csv|pdf|docx|txt|png|jpg|jpeg|json)\b/iu.test(x.text)&&x.rect.y+x.rect.h<outResult.rect.y);
+      const r=fileEvidence(step,outResult);
       if(r){const ext=r.text.match(/\.(?:xlsx|xls|csv|pdf|docx|txt|png|jpg|jpeg|json)\b/iu)[0];add('control',r.rect,'選擇要匯入的 '+ext+' 檔案，載入後顯示資料表','file-'+next.sha,r.text,{physicalControl:true});}
     }
     return {imageSHA:step?.sha,candidates:items};

@@ -7,7 +7,7 @@ test('deployable package is local-only exact allowlist with correct install meta
  assert.deepEqual(m.icons.map(i=>i.src),['icons/icon-192.png','icons/icon-512.png']);
  const actual=fs.readdirSync(root,{recursive:true}).filter(n=>fs.statSync(path.join(root,n)).isFile()).sort();
  assert.deepEqual(actual,[...Object.keys(release.assets),'.nojekyll','release.json'].sort());
- assert.equal(Object.keys(release.assets).length,48);assert.equal(JSON.parse(read('guide-action-index.json')).records.length,3);assert.match(html,/src="guide-action-reference\.js"/);assert.match(html,/src="photo-reference\.js"/);assert.equal(typeof release.assets["photo-reference.js"],"string");const ocr=JSON.parse(read('ocr/manifest.json'));assert.equal(ocr.frontendSHA,release.assets['ocr/frontend.js']);assert.equal(ocr.packSHA,release.assets['ocr/pack.js']);assert.match(html,/src="ocr\/runtime.js"/);
+ assert.equal(Object.keys(release.assets).length,49);assert.equal(JSON.parse(read('guide-action-index.json')).records.length,3);assert.match(html,/src="guide-action-reference\.js"/);assert.match(html,/src="photo-reference\.js"/);assert.equal(typeof release.assets["photo-reference.js"],"string");const ocr=JSON.parse(read('ocr/manifest.json'));assert.equal(ocr.frontendSHA,release.assets['ocr/frontend.js']);assert.equal(ocr.packSHA,release.assets['ocr/pack.js']);assert.match(html,/src="ocr\/runtime.js"/);
  assert.equal(m.icons.find(i=>i.sizes==='512x512').purpose,'any maskable');
  for(const [name,hash] of Object.entries(release.assets))assert.equal(crypto.createHash('sha256').update(read(name)).digest('hex'),hash);
 });
