@@ -12,7 +12,7 @@
   function persist(){if(!loaded)return;clearTimeout(writeTimer);const n=++revision;
     if(!db){$('save-status').textContent='本機未儲存，請下載備份';return;}
     $('save-status').textContent='正在儲存…';
-    writeTimer=setTimeout(()=>{const snapshot=C.copy(doc);writeChain=writeChain.catch(()=>{}).then(()=>writeDB(snapshot)).then(()=>{if(n===revision)$('save-status').textContent='已儲存在本機';},()=>{$('save-status').textContent='儲存失敗，請立即備份';toast('儲存失敗，請下載 JSON 備份。');});},150);
+    writeTimer=setTimeout(()=>{writeTimer=null;const snapshot=C.copy(doc);writeChain=writeChain.catch(()=>{}).then(()=>writeDB(snapshot)).then(()=>{if(n===revision)$('save-status').textContent='已儲存在本機';},()=>{$('save-status').textContent='儲存失敗，請立即備份';toast('儲存失敗，請下載 JSON 備份。');});},150);
   }
   function changed(renderAll=true){if(renderAll)render();persist();}
   async function init(){try{db=await openDB();const t=db.transaction('documents','readonly'),saved=await request(t.objectStore('documents').get('current'));if(saved)doc=C.validate(saved);$('save-status').textContent='已開啟本機資料';}catch(e){db?.close();db=null;$('save-status').textContent='本機儲存不可用，請下載備份';}finally{loaded=true;activeId=doc.steps[0]?.id||null;render();}}
@@ -100,6 +100,6 @@
   $('share').onclick=async()=>{if(!navigator.mediaDevices?.getDisplayMedia){toast('此瀏覽器不支援選螢幕擷取，請直接貼上或拖入截圖。');return;}try{stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});const v=$('screen-preview');v.srcObject=stream;v.hidden=false;await v.play();$('share').hidden=true;$('capture').hidden=false;$('capture-delay').hidden=false;$('stop-share').hidden=false;stream.getVideoTracks()[0].addEventListener('ended',stopShare,{once:true});toast('只有按「拍下這一步」才保存畫面。');}catch(e){stopShare();toast('未開始分享；仍可貼上截圖。');}};
   async function captureFrame(){const v=$('screen-preview');if(!stream||!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);const blob=await new Promise(ok=>c.toBlob(ok,'image/png'));if(blob)await ingest([blob]);}
   $('capture').onclick=()=>captureFrame();$('capture-delay').onclick=()=>{if(!stream||captureTimer)return;$('capture').disabled=true;$('capture-delay').disabled=true;$('capture-delay').textContent='3 秒後拍照…';toast('請切到要擷取的已分享視窗，3 秒後只保存一張。');captureTimer=setTimeout(async()=>{captureTimer=null;$('capture').disabled=false;$('capture-delay').disabled=false;$('capture-delay').textContent='3 秒後擷取';if(stream)await captureFrame();},3000);};$('stop-share').onclick=stopShare;
-  window.addEventListener('pagehide',()=>{stopShare();if(db&&writeTimer){clearTimeout(writeTimer);writeDB(C.copy(doc)).catch(()=>{});}});
+  window.addEventListener('pagehide',()=>{stopShare();if(db&&writeTimer){clearTimeout(writeTimer);writeTimer=null;const snapshot=C.copy(doc),n=revision;writeChain=writeChain.catch(()=>{}).then(()=>writeDB(snapshot)).then(()=>{if(n===revision)$('save-status').textContent='已儲存在本機';},()=>{$('save-status').textContent='儲存失敗，請立即備份';});}});
   init();
 })();
