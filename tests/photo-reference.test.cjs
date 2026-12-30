@@ -21,6 +21,17 @@ test('manual source index is local metadata, exact audited action and source ass
  for(const [i,k] of ['before','after'].entries())r[k].sourceLineage={xref:10+i,operatorIndex:20+i,decodedRGBASHA:i?b0:a0,decodedRGBSHA:'4'.repeat(64),width:32,height:32,sourceBox:i?[20,0,30,10]:[0,0,10,10],captionOrdinal:2+i,captionSHA:sha(r[k].sourceCaption),captionTargetSHA:'5'.repeat(64),role:i?'documented-action':'pre-action-state'};
  const sourceIndex={schema:'sop-manual-source-metadata-v1',sourceOnly:true,semanticAuthority:false,paintAuthority:false,docs:[doc]},input={schema:'sop-photo-reference-v1',records:[r],sourceIndex};
  assert.equal(R.digestText('豐美國際（IPA）'),sha('豐美國際（IPA）'));
+
+ // A genuinely independent paired-state contract needs two exact state labels
+ // if both photos share a printed figure number. Other roles cannot borrow it.
+ const states=structuredClone(input),rs=states.records[0],ps=states.sourceIndex.docs[0].pages[2],stateAction=ps.reviewedActions[0];
+ const stateMembers=[{ordinal:4,sourceSHA:sha('Before'),targetSHA:sha('處理前')},{ordinal:5,sourceSHA:sha('After'),targetSHA:sha('處理後')}];
+ ps.nativeMemberCount=6;rs.after.figure=rs.before.figure;rs.after.sourceCaption=rs.before.sourceCaption;rs.after.sourceLineage.captionOrdinal=2;rs.after.sourceLineage.captionSHA=rs.before.sourceLineage.captionSHA;
+ Object.assign(stateAction,{pairRole:'before-after-states',beforeFigure:3,afterFigure:3,beforeCaptionOrdinal:2,afterCaptionOrdinal:2,stateLabelMembers:stateMembers});Object.assign(rs.sourceLineage,{pairRole:stateAction.pairRole,stateLabelMembers:stateMembers});
+ for(const [i,k] of ['before','after'].entries()){const v=stateMembers[i];Object.assign(rs[k].sourceLineage,{role:i?'after-state':'before-state',stateLabelOrdinal:v.ordinal,stateLabelSHA:v.sourceSHA,stateLabelTargetSHA:v.targetSHA});}
+ const stateBundle=R.readBundle(states);const stateMatch=R.referencePair(stateBundle,frame(rs.before.assetSHA,0),frame(rs.after.assetSHA,1));assert.equal(stateMatch.kind,'exact-source');assert.match(stateMatch.note,/未拍到中間操作/);assert.doesNotMatch(stateMatch.note,/原廠示範動作/);
+ for(const edit of [v=>v.records[0].sourceLineage.pairRole='state-to-documented-action',v=>v.records[0].after.sourceLineage.role='documented-action',v=>v.records[0].after.sourceLineage.stateLabelSHA=sha('Before'),v=>delete v.sourceIndex.docs[0].pages[2].reviewedActions[0].stateLabelMembers,v=>v.records[0].after.figure=5,v=>v.records[0].after.sourceLineage.captionOrdinal=3]){const v=structuredClone(states);edit(v);assert.throws(()=>R.readBundle(v));}
+ const sequential=structuredClone(input),sr=sequential.records[0],sa=sequential.sourceIndex.docs[0].pages[2].reviewedActions[0];Object.assign(sa,{pairRole:'ordered-documented-actions',beforeFigure:3,afterFigure:5,beforeCaptionOrdinal:2,afterCaptionOrdinal:3});sr.sourceLineage.pairRole=sa.pairRole;sr.before.sourceLineage.role='first-documented-action';sr.after.sourceLineage.role='next-documented-action';const sequence=R.readBundle(sequential);assert.match(R.referencePair(sequence,frame(sr.before.assetSHA,0),frame(sr.after.assetSHA,1)).note,/先後示範的操作/);
  const bundle=R.readBundle(input);assert.equal(bundle.sourceIndex.docs[0].pageCount,3);const indexOnly=R.readBundle({...input,records:[]});assert.equal(R.referencePair(indexOnly,frame(a,0),frame(b,1)).kind,'unknown');assert.equal(R.mergeBundles(indexOnly,bundle).records.length,1);assert.deepEqual(bundle.records[0].sourceLineage,r.sourceLineage);assert.equal(bundle.records[0].before.sourceLineage.decodedRGBASHA,a0);
  const exact=R.referencePair(bundle,frame(a,0),frame(b,1));assert.equal(exact.kind,'exact-source');assert.match(exact.note,/並非清潔完成結果/);assert.equal(exact.geometryAuthority,false);
  const B=require('../batch-evidence.js'),steps=[{id:'a',sha:a,w:32,h:32},{id:'b',sha:b,w:32,h:32}];const draft=B.plan(steps,null,bundle).pairs[0];assert.equal(draft.kind,'photo');assert.match(B.photoNote(draft.photo),/並非清潔完成結果/);assert.equal(B.plan(steps.slice().reverse(),null,bundle).pairs[0].kind,'generic');assert.equal(B.plan([steps[0],{...steps[1],sha:c}],null,bundle).pairs[0].kind,'generic');
@@ -33,14 +44,16 @@ test('manual source index is local metadata, exact audited action and source ass
 
 test('fresh built-in index provides exact source-pair plans with no imported record; published data is summaries and fingerprints only',()=>{
  const raw=require('../builtin-manual-source-index.json'),b=R.readBuiltIn(raw),B=require('../batch-evidence.js');
- assert.equal(b.sourceIndex.docs.length,51);assert.equal(b.sourceIndex.docs.reduce((n,d)=>n+d.pageCount,0),384);assert.equal(b.records.length,2);
+ assert.equal(b.sourceIndex.docs.length,51);assert.equal(b.sourceIndex.docs.reduce((n,d)=>n+d.pageCount,0),384);assert.equal(b.records.length,6);
  const text=JSON.stringify(raw);assert.ok(Buffer.byteLength(text)<450000);assert.doesNotMatch(text,/(?:data:image|\/Users\/|\/Volumes\/|\/workspace\/|BEGIN [A-Z ]*PRIVATE KEY)/iu);
  for(const r of b.records){assert.equal(r.publicSummary,true);assert.equal(r.sourceLineage.operationAuthority,false);assert.notEqual(R.digestText(r.sourceAction),r.sourceLineage.actionSHA);assert.notEqual(R.digestText(r.suggestedActionZh),r.sourceLineage.actionTargetSHA);assert.ok(r.sourceAction.length<100);assert.ok(r.suggestedActionZh.length<120);
   const steps=[{id:'a',sha:r.before.assetSHA},{id:'b',sha:r.after.assetSHA}],eff=R.effectiveReferences(b);
-  const p=B.plan(steps,null,eff).pairs[0];assert.equal(p.kind,'photo');assert.match(B.photoNote(p.photo),/原廠圖說摘要/);assert.match(B.photoNote(p.photo),/並非清潔完成結果/);
+  const p=B.plan(steps,null,eff).pairs[0];assert.equal(p.kind,'photo');assert.match(B.photoNote(p.photo),/原廠圖說摘要/);assert.ok(B.photoNote(p.photo).includes(R.pairRoleExplanation(r.sourceLineage.pairRole)));assert.ok(R.pairRoleExplanation(r.sourceLineage.pairRole));
   assert.equal(B.plan(steps.slice().reverse(),null,eff).pairs[0].kind,'generic');assert.equal(B.plan([steps[0],{id:'other',sha:'0'.repeat(64)}],null,eff).pairs[0].kind,'generic');
  }
+ assert.deepEqual(b.records.reduce((m,r)=>(m[r.sourceLineage.pairRole]=(m[r.sourceLineage.pairRole]||0)+1,m),{}),{'state-to-documented-action':3,'before-after-states':2,'ordered-documented-actions':1});
+ for(const r of b.records)for(const other of b.records)if(r!==other)assert.equal(B.plan([{id:'a',sha:r.before.assetSHA},{id:'b',sha:other.after.assetSHA}],null,R.effectiveReferences(b)).pairs[0].kind,'generic');
  assert.throws(()=>R.readBundle(raw));const altered=structuredClone(raw);altered.records[0].before.assetSHA='0'.repeat(64);altered.records[0].before.feature.assetSHA='0'.repeat(64);assert.throws(()=>R.readBuiltIn(altered));const alternate=structuredClone(raw);alternate.records[0].suggestedActionZh+='誤改';assert.throws(()=>R.readBuiltIn(alternate));
  const local=R.readBundle({schema:'sop-photo-reference-v1',records:[record()]}),snap=JSON.stringify(local);
- assert.equal(R.effectiveReferences(b,local).records.length,3);assert.equal(JSON.stringify(local),snap);assert.equal(R.effectiveReferences(null,local).records.length,1);
+ assert.equal(R.effectiveReferences(b,local).records.length,7);assert.equal(JSON.stringify(local),snap);assert.equal(R.effectiveReferences(null,local).records.length,1);
 });
