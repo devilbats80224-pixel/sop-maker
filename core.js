@@ -140,7 +140,7 @@
   function getOCRReading(step,recipe){const r=step?.ocrReading;if(!r||r.recipe!==recipe||r.imageSHA!==step.sha)return null;try{return validateOCR(r,step.sha);}catch{return null;}}
   // Only source-bound control proposals from the local evidence resolver enter this path.
   // A proposal is an editable draft, not evidence of an action having been performed.
-  function applyAutomaticDrafts(step,proposals,blank){const added=[];if(!step||isText(step)||!Array.isArray(proposals))return added;for(const p of proposals.slice(0,6)){if(!p||p.imageSHA!==step.sha||!short(p.key)||!short(p.text)||!validRect(p.rect)||!['visible-control','state-change','visible-photo-label'].includes(p.evidence)||!['control','photo'].includes(p.kind))continue;if(step.marks.some(m=>m.observed?.autoDraftKey===p.key||overlaps(m.rect,p.rect)&&Math.min(m.rect.w*m.rect.h,p.rect.w*p.rect.h)/Math.max(m.rect.w*m.rect.h,p.rect.w*p.rect.h)>.75&&Math.abs(m.rect.x-p.rect.x)<.015&&Math.abs(m.rect.y-p.rect.y)<.015))continue;
+  function applyAutomaticDrafts(step,proposals,blank){const added=[];if(!step||isText(step)||!Array.isArray(proposals))return added;for(const p of proposals.slice(0,6)){if(!p||p.imageSHA!==step.sha||!short(p.key)||!short(p.text)||!validRect(p.rect)||!['visible-control','state-change','visible-photo-label','local-ocr-text'].includes(p.evidence)||!['control','photo'].includes(p.kind))continue;if(step.marks.some(m=>m.observed?.autoDraftKey===p.key||overlaps(m.rect,p.rect)&&Math.min(m.rect.w*m.rect.h,p.rect.w*p.rect.h)/Math.max(m.rect.w*m.rect.h,p.rect.w*p.rect.h)>.75&&Math.abs(m.rect.x-p.rect.x)<.015&&Math.abs(m.rect.y-p.rect.y)<.015))continue;
     const m=addMark(step,p.rect,true);if(!m)continue;m.text=p.text.trim();m.observed={source:'ocr-candidate',label:typeof p.label==='string'?p.label:p.text,role:'other',draft:true,autoDraftKey:p.key,evidence:p.evidence,confidence:Number.isFinite(p.confidence)?p.confidence:null};const n=step.marks.indexOf(m)+1,blocks=[...step.marks.map(x=>x.rect),...step.marks.filter(x=>x.id!==m.id&&x.label).map(x=>x.label)];m.label=placeLabel(m.rect,labelSize(n+' '+m.text,step.w,step.h),blocks,blank);for(const old of step.marks)if(old!==m&&old.label&&(overlaps(old.label,m.rect,.002)||(m.label&&overlaps(old.label,m.label,.002))))old.label.safe=false;added.push(m);}return added;}
   function addOCRMark(step,row,rows=[],selectedAction=false){
     if(!row||!short(row.text)||!validRect(row.rect))return null;
@@ -149,6 +149,26 @@
     m.text=selectedAction?describeTarget({role:'button',label:row.text},rows):describeTarget({role:'other',label:row.text},rows);
     m.observed={source:'ocr-candidate',label:row.text,role:selectedAction?'user-selected':'other',draft:true,confidence:row.confidence,...(term?{term:{source:term.source,target:term.target,scope:term.scope,origin:term.origin,candidate:!applicableTerm(term)}}:{})};return m;
   }
-  const api={isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,applyAutomaticDrafts,addOCRMark};
+  // A local OCR crop is only a visible label candidate, not a recorded
+  // operation. Refuse unknown words (including high-confidence Latin
+  // misreadings), large mixed lines and candidates outside the exact region.
+  function suggestControlCandidates({imageSHA,width,height,refinements=[]}={}){
+    if(!/^[a-f0-9]{64}$/u.test(imageSHA??'')||!Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0)return {imageSHA,candidates:[]};
+    const labels=new Set([...uiTerms.flatMap(t=>[t.source,t.target]),'反查','搜尋','查詢','返回','完成','開始','停止','重試','清除','重設','取消'].map(v=>termKey(v).replace(/(?<=[㐀-鿿])\s+(?=[㐀-鿿])/gu,'')));
+    const out=[];
+    for(const ref of refinements){
+      if(ref?.imageSHA!==imageSHA||!validRect(ref.region)||!Array.isArray(ref.candidates))continue;
+      const q=ref.region;if(q.w*width>350||q.h*height>160)continue;
+      for(const row of ref.candidates){
+        if(!short(row?.text)||!validRect(row.rect)||!(row.confidence>=.65))continue;
+        const a=row.rect,k=termKey(row.text).replace(/(?<=[㐀-鿿])\s+(?=[㐀-鿿])/gu,'');
+        if(!labels.has(k)||a.w*width>180||a.h*height>70||a.x<q.x-1/width||a.y<q.y-1/height||a.x+a.w>q.x+q.w+1/width||a.y+a.h>q.y+q.h+1/height)continue;
+        if(out.some(v=>termKey(v.text)===k&&overlaps(v.rect,a)))continue;
+        out.push({key:[imageSHA,k,a.x,a.y,a.w,a.h].join(':'),text:row.text.trim(),rect:copy(a),confidence:row.confidence,kind:'control',evidence:'local-ocr-text',reason:'原圖小區可辨識操作文字；請確認是否就是這一步的操作目標。',requiresReview:true});
+      }
+    }
+    return {imageSHA,candidates:out.slice(0,8)};
+  }
+  const api={suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,applyAutomaticDrafts,addOCRMark};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopCore=api;
 })(globalThis);
