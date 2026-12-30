@@ -14,7 +14,7 @@
 靜態頁支援明確連接已授權的 HTTPS 主機，不需安裝模型到每台電腦。網頁會先探測裝置 WebGPU（不表示模型合格）；目前不自動下載未驗模型。私有網址須為 `https://<自有私有主機>/sop-vlm/v1`，連線授權只在目前網頁記憶體中，不寫入備份、瀏覽器儲存或網址。每組圖片須再次確認主機名稱及傳送兩張圖；未確認不送任何影像。
 
 主機接線契約（尚未部署）：
-- `GET /sop-vlm/v1/status`：HTTPS 認證成功後才回覆 `{"protocol":"sop-vlm-pair-v1","ready":true,"qualified":true}`；此請求無圖片。主機必須實際合格且可用才回覆 true。
+- `GET /sop-vlm/v1/status`：HTTPS 認證成功後才回覆 `{"protocol":"sop-vlm-pair-v1","ready":true,"qualified":true}`；可附 `maxPairSeconds`（10–480 秒，省略為90秒），讓網頁能有限等待並取消，不代表速度達標。此請求無圖片。主機必須實際合格且可用才回覆 true。
 - `POST /sop-vlm/v1/compare`：同一授權下僅兩張原圖、SHA 與現有位置證據，回傳既定 `selected`、`observation`。
 - 主機需獨立實作實際鑑權、明確可信來源 CORS、大小/併發/速率/時限、取消、暫存清除、不記錄模型輸入與圖片，HTTPS 由正式私有網路或具授權入口處理。禁止公開未驗證 API、任意 CORS、向第三方轉傳圖片、將 token 放入網頁或 Git。瀏覽器禁止重導、拒絕非 HTTPS 或含憑證／查詢字串的網址。
 - 若無已授權的可用主機，網頁仍可離線編輯、匯出；不聲稱 OCR 是 VLM。此 PR 的瀏覽器使用明確 mock 測試協議及授權行為，不代表 AI 真模型、A1 服務、正式跨裝置網路路徑已驗收。

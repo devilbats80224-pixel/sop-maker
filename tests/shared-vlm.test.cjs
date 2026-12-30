@@ -13,3 +13,7 @@ test('explicit pair-bound consent, accepted model observation is unverified and 
  h.authorize(images);assert.deepEqual(await h.compare({images,options:[]}),{chosen:[],observation:'觀察'});await assert.rejects(h.compare({images,options:[]}),/consent/);
  h.authorize(images);answer={selected:['999']};await assert.rejects(h.compare({images,options:[]}),/unverified/);assert.equal(calls,3);
 });
+test('private host advertises bounded time without infinite wait or silent acceptance',async()=>{
+ let seconds=420;const h=V.privateHost({endpoint:'https://host.test/sop-vlm/v1',token:'test-token',fetcher:async()=>({ok:true,json:async()=>({protocol:'sop-vlm-pair-v1',ready:true,qualified:true,maxPairSeconds:seconds})})});
+ assert.equal(await h.probe(),true);assert.equal(h.maxPairSeconds,420);seconds=99999;assert.equal(await h.probe(),false);assert.equal(h.maxPairSeconds,90);
+});
