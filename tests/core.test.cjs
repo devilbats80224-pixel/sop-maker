@@ -118,3 +118,13 @@ test('visual transition requires a bounded changed control and distinct row-regi
  const noRow=c.visualTransition(a,make('c'.repeat(64),{on:true}));assert.equal(noRow.control,null);assert.equal(noRow.result,null);
  const ambiguous=c.visualTransition(make('d'.repeat(64),{two:true}),make('e'.repeat(64),{two:true,on:true,rows:false}));assert.equal(ambiguous.control,null);assert.equal(ambiguous.result.kind,'rows-removed');assert.equal(c.visualTransition(a,{...b,sourceH:5000}).comparable,false);
 });
+
+test('local selection proves tiny empty outline and paired filled centres, unlike color-only icons; no claimed business result',()=>{
+ const w=320,h=45,box={x:0,y:30,w,h},W=320,H=200;
+ function paint(chosen,{checkbox=false,noOutline=false}={}){const a=new Uint8ClampedArray(w*h*4);a.fill(255);const dot=(cx,cy,on)=>{for(let y=cy-8;y<=cy+8;y++)for(let x=cx-8;x<=cx+8;x++){const d=checkbox?Math.max(Math.abs(x-cx),Math.abs(y-cy)):Math.hypot(x-cx,y-cy);if(d>6.5)continue;const i=(y*w+x)*4;if(!noOutline&&d>=5){a[i]=a[i+1]=a[i+2]=170;}else if(on&&d<=4.5){a[i]=32;a[i+1]=110;a[i+2]=220;}}};dot(35,20,chosen===1);if(!checkbox)dot(100,20,chosen===2);return a;}
+ const a={sha:'a'.repeat(64),w:W,h:H},b={sha:'b'.repeat(64),w:W,h:H},part={box,before:paint(1),after:paint(2)},t=c.localSelectionTransition(a,b,[part]);assert.equal(t.items.length,1);assert.equal(t.items[0].kind,'radio');const r=t.items[0].rect;assert.ok(Math.abs(r.x*W-94)<=2&&Math.abs(r.y*H-44)<=2);assert.ok(t.items[0].otherRect);
+ const no=c.localSelectionTransition(a,b,[{box,before:paint(1,{noOutline:true}),after:paint(2,{noOutline:true})}]);assert.equal(no.items.length,0);
+ const checked=c.localSelectionTransition(a,b,[{box,before:paint(0,{checkbox:true}),after:paint(1,{checkbox:true})}]);assert.equal(checked.items[0]?.kind,'checkbox');assert.equal(checked.items[0]?.selected,true);
+ const props=c.suggestSelectionDrafts({step:a,next:b,outgoing:t}).candidates;assert.equal(props.length,1);assert.ok(props[0].key.length<=200);assert.match(props[0].text,/請核對名稱/);assert.equal(c.suggestSelectionDrafts({step:a,next:{...b,sha:'c'.repeat(64)},outgoing:t}).candidates.length,0);
+ assert.match(c.suggestSelectionDrafts({step:b,previous:a,incoming:t}).candidates[0].text,/畫面設定狀態/);
+});
