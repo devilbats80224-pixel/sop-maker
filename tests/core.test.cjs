@@ -55,3 +55,12 @@ test('small but real verified checkbox creates an actual red box even on a wide 
  assert.equal(c.addObservedCapture(d,cap).step.marks.length,1);assert.equal(d.steps[0].marks[0].rect.w,13/2560);
  const id=d.steps[0].id;c.deleteStep(d,id);const restored=c.addObservedCapture(d,cap);assert.equal(restored.restored,true);assert.equal(restored.duplicateMark,true);assert.equal(d.steps.length,1);
 });
+test('new batch chronological order is stable, missing time preserves selection and old order stays untouched',()=>{
+ const d=c.fresh(), f=(i,time)=>({sha:String(i).padStart(64,'0'),data:'data:image/png;base64,AA==',w:10,h:10,sourceTime:time});
+ c.addStep(d,f(1,{ms:1700000000000,kind:'file'}));c.addStep(d,f(2,{ms:1600000000000,kind:'file'}));
+ const before=d.steps.map(s=>s.id), rows=[f(3,{ms:1720000000000,kind:'file'}),f(4,{ms:1710000000000,kind:'exif'}),f(5,{ms:1710000000000,kind:'file'})];
+ assert.deepEqual(c.sortIncoming(rows).map(x=>x.sha),[rows[1].sha,rows[2].sha,rows[0].sha]);
+ assert.deepEqual(c.sortIncoming([rows[0],f(6,null),rows[1]]).map(x=>x.sha),[rows[0].sha,f(6,null).sha,rows[1].sha]);
+ const old=d.steps.slice(); for(const x of c.sortIncoming(rows))c.addStep(d,x);
+ assert.deepEqual(d.steps.slice(0,2).map(s=>s.id),before);assert.equal(d.steps[2].sourceTime.kind,'exif');assert.deepEqual(c.validate(d).steps,d.steps);
+});
