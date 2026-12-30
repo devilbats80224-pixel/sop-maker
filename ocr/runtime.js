@@ -31,7 +31,7 @@
       const assets={};for(const lang of ['eng','chi_tra'])assets[root+'/'+lang+'.traineddata.gz']=globalThis.SopOcrAssets[lang+'.gz'];
       const loader=`Object.defineProperty(globalThis,'fetch',{value:async function(raw){const key=typeof raw==='string'?raw:raw?.url??String(raw);const a=${JSON.stringify(assets)}[key];if(!a)throw new Error('外部OCR資源已封鎖');return new Response(Uint8Array.from(atob(a),c=>c.charCodeAt(0)),{status:200});},writable:false,configurable:false});\n`;
       const url=URL.createObjectURL(new Blob([loader,await unzip('core.js.gz'),'\n',await unzip('worker.js.gz')],{type:'application/javascript'}));workerURL=url;
-      try{worker=await globalThis.Tesseract.createWorker(['chi_tra','eng'],1,{workerPath:url,workerBlobURL:false,langPath:root,cacheMethod:'none'});if(closed){await worker.terminate();worker=null;throw Error('辨識已停止');}return worker;}
+      try{worker=await globalThis.Tesseract.createWorker(['eng','chi_tra'],1,{workerPath:url,workerBlobURL:false,langPath:root,cacheMethod:'none'});if(closed){await worker.terminate();worker=null;throw Error('辨識已停止');}return worker;}
       catch(err){URL.revokeObjectURL(url);workerURL=null;throw err;}
     })();
     try{return await opening;}finally{opening=null;}
@@ -54,7 +54,7 @@
     }
     return output.sort((a,b)=>a.rect.y-b.rect.y||a.rect.x-b.rect.x).slice(0,3000);
   }
-  async function recognize(image){const c=snapshot(image),w=await open();try{await w.setParameters({tessedit_pageseg_mode:11,preserve_interword_spaces:1});const {data}=await w.recognize(c,undefined,{blocks:true,text:false});return rows(data,c);}finally{c.width=c.height=1;}}
+  async function recognize(image){const c=snapshot(image),w=await open();try{await w.setParameters({tessedit_pageseg_mode:11,preserve_interword_spaces:1});const {data}=await w.recognize(c,undefined,{blocks:true,text:false});const a=rows(data,c);if(a.some(v=>/[a-z]{3}/i.test(v.text)))return a;await w.setParameters({tessedit_pageseg_mode:3,preserve_interword_spaces:1});const second=await w.recognize(c,undefined,{blocks:true,text:false});const b=rows(second.data,c);for(const r of b)if(!a.some(v=>v.text===r.text&&Math.abs(v.rect.x-r.rect.x)<.02&&Math.abs(v.rect.y-r.rect.y)<.02))a.push(r);return a.sort((x,y)=>x.rect.y-y.rect.y||x.rect.x-y.rect.x);}finally{c.width=c.height=1;}}
   async function close(){closed=true;if(worker){try{await worker.terminate();}catch{}worker=null;}if(workerURL){URL.revokeObjectURL(workerURL);workerURL=null;}}
   window.addEventListener('pagehide',close);
   window.SopOfflineOCR=Object.freeze({recognize,close,status:()=>cacheState});
