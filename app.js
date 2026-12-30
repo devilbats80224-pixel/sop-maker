@@ -93,6 +93,12 @@
       const old=C.getOCRRefinements(after)||[],newReads=await engine.refineResultLabels(images[1],after.sha,C.getOCRReading(after,engine.recipe)||[],probes,{completed:old.map(r=>r.key),literal:true});if(!current())return;C.saveOCRRefinements(after,[...old,...newReads],{resultContexts:[...(after.ocrRefinement?.resultContexts||[]),before.sha]});persist();readAfter=V.withRefinedReading(after,C.getOCRRefinements(after)||[]);
      }
      const extra=V.verifiedPairInput(readBefore,readAfter,fieldFor);if(!extra.length)extra.push(...V.verifiedPairFieldEdit(readBefore,readAfter,fieldFor));
+     if(!extra.length&&engine?.recognizeRegion){const plan=V.planFieldEditRepair(before,after,left,right,fieldFor,r=>engine.boundedFieldRegion?.(images[1],r));if(plan){
+      const read=async(s,im,rect,key,literal)=>{const old=C.getOCRRefinements(s)||[],existing=old.find(x=>x.key===key);if(existing)return existing.candidates;const candidates=await engine.recognizeRegion(im,rect,{literal});if(current()){C.saveOCRRefinements(s,[...old,{imageSHA:s.sha,key,region:rect,candidates}]);persist();}return candidates;};
+      const label=await read(before,images[0],plan.label,plan.key+'-label',false);if(!current())return;
+      const value=await read(after,images[1],plan.value,plan.key+'-value',true);if(!current())return;
+      const accepted=V.admitFieldEditRepair(before,after,plan,label,value);if(accepted)extra.push(accepted);
+     }}
      const action=(C.suggestActionCandidates({step:readBefore,next:readAfter,refinements:C.getOCRRefinements(before)||[]}).candidates||[]).flatMap(v=>{const r=engine?.boundedButtonOutline?.(images[0],v.rect);return C.validRect(r)?[{...v,imageSHA:before.sha,rect:r,physicalControl:true}]:[];});
      const status=(C.suggestStatusCandidates({step:readAfter,previous:readBefore,refinements:C.getOCRRefinements(after)||[]}).candidates||[]).map(v=>({...v,imageSHA:after.sha}));
      const visual=[...C.suggestVisualTransitionDrafts({step:before,next:after,outgoing:transition}).candidates,...C.suggestVisualTransitionDrafts({step:after,previous:before,incoming:transition}).candidates];

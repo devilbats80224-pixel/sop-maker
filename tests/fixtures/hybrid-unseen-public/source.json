@@ -1,0 +1,18 @@
+{
+  "source": "real isolated public SOP Maker editor / own clean QA title edit",
+  "sourceCandidate": "711c8371d246de897c885f8bc54751f56578f83f",
+  "beforeSHA": "73d7d66de7fd3e9996dec3390f7643381f90d4d7737030348d9c9cecfa0bf2d9",
+  "afterSHA": "b828c2e9a7d84563a99bd2bae64d6bb22646b3dc729cd388890a6f3daa78cfad",
+  "field": {
+    "x": 109,
+    "y": 114,
+    "width": 1034.15625,
+    "height": 40
+  },
+  "label": {
+    "x": 35,
+    "y": 123,
+    "width": 64,
+    "height": 22
+  }
+}

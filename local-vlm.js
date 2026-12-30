@@ -39,6 +39,31 @@
   }
   return out;
  }
+ // OCR can merge a label, very wide input and adjacent status into one
+ // line. Recover only the two small independently bounded regions in the
+ // real before/after pixels; never promote the noisy raw value.
+ function planFieldEditRepair(before,after,left,right,fieldBefore,fieldAfter){
+  if(before.w!==after.w||before.h!==after.h||left.sha!==before.sha||right.sha!==after.sha||left.w!==right.w||left.h!==right.h)return null;
+  const a=rows(before),b=after.ocrReading?.imageSHA===after.sha?after.ocrReading.candidates:[],out=[];
+  const diff=r=>{let changed=0,total=0;const {w,h}=left;for(let j=Math.floor(r.y*h);j<Math.ceil((r.y+r.h)*h);j++)for(let k=Math.floor(r.x*w);k<Math.ceil((r.x+r.w)*w);k++){const i=(j*w+k)*4;total++;if(Math.max(Math.abs(left.rgba[i]-right.rgba[i]),Math.abs(left.rgba[i+1]-right.rgba[i+1]),Math.abs(left.rgba[i+2]-right.rgba[i+2]))>35)changed++;}return changed/Math.max(total,1);};
+  for(const y of b){if(!rect(y.rect)||y.confidence<.35||y.confidence>=.85||y.rect.w>.22||!/^["'“”‘’\s]*[A-Z0-9][A-Za-z0-9 ._-]{1,39}$/u.test(y.text.trim())||!/[A-Za-z]/u.test(y.text)||!/[0-9]/u.test(y.text))continue;
+   const old=fieldBefore(y.rect),now=fieldAfter(y.rect);if(!rect(old)||!rect(now)||Math.abs(old.x-now.x)>.008||Math.abs(old.y-now.y)>.008||Math.abs(old.h-now.h)>.008||Math.abs(old.w-now.w)>.04)continue;
+   if(y.rect.x<now.x||y.rect.y<now.y||y.rect.x+y.rect.w>now.x+now.w||y.rect.y+y.rect.h>now.y+now.h)continue;
+   const candidate=a.filter(x=>x.rect.x+x.rect.w<=old.x+.003&&old.x-x.rect.x-x.rect.w<.10&&Math.abs(x.rect.y-old.y)<.04&&x.rect.w<.15&&b.some(z=>near(x.rect,z.rect)&&norm(x.text)===norm(z.text)&&z.confidence>=.65));
+   if(!candidate.length)continue;const lx=Math.max(0,Math.min(...candidate.map(x=>x.rect.x))-4/before.w),ly=Math.max(0,old.y+3/before.h),label={x:lx,y:ly,w:old.x-3/before.w-lx,h:old.h-6/before.h};
+   const vx=Math.max(now.x+3/after.w,y.rect.x-4/after.w),vy=Math.max(now.y+3/after.h,y.rect.y-4/after.h),value={x:vx,y:vy,w:Math.min(now.x+now.w-4/after.w,y.rect.x+y.rect.w+8/after.w)-vx,h:Math.min(now.y+now.h-3/after.h,y.rect.y+y.rect.h+4/after.h)-vy};
+   if(!rect(label)||!rect(value)||label.w*before.w>350||value.w*after.w>350||diff(label)>.012||diff(value)<.025)continue;
+   out.push({field:old,label,value,key:'field-repair-'+before.sha+'-'+after.sha.slice(0,12)+'-'+Math.round(old.x*before.w)+':'+Math.round(old.y*before.h)});
+  }
+  return out.length===1?out[0]:null;
+ }
+ function admitFieldEditRepair(before,after,plan,labelRows,valueRows){
+  if(!plan||!rect(plan.field)||!Array.isArray(labelRows)||!Array.isArray(valueRows))return null;
+  const inside=(r,box)=>rect(r)&&r.x>=box.x-.002&&r.y>=box.y-.002&&r.x+r.w<=box.x+box.w+.002&&r.y+r.h<=box.y+box.h+.002;
+  const label=labelRows.filter(r=>inside(r.rect,plan.label)&&r.confidence>=.65&&/^[\p{Script=Han}A-Za-z ]{2,24}$/u.test(r.text.trim())).sort((a,b)=>b.text.length-a.text.length)[0],value=valueRows.filter(r=>inside(r.rect,plan.value)&&r.confidence>=.78&&/^[A-Za-z0-9][A-Za-z0-9 ._-]{1,39}$/u.test(r.text.trim())&&/[A-Za-z]/u.test(r.text)&&/[0-9]/u.test(r.text)).sort((a,b)=>b.confidence-a.confidence)[0];
+  if(!label||!value)return null;
+  return {imageSHA:before.sha,key:plan.key,kind:'input',rect:plan.field,text:'將'+norm(label.text)+'欄位設為 '+value.text.trim()+'（後一張畫面顯示此值）',label:label.text,evidence:'state-change',physicalControl:true,requiresReview:true};
+ }
  function makeOptions(before,after,proposals){
   if(!hex(before?.sha)||!hex(after?.sha)||before.sha===after.sha||!Array.isArray(proposals))return [];
   const seen=new Set(),out=[];for(const p of proposals){
@@ -129,6 +154,6 @@
   for(const r of records){if(!r||r.verification!=='reviewed'||r.scope?.model!==model||r.scope?.edition!==edition||!hex(r.sourceSHA)||!Number.isInteger(r.page)||r.page<1||!text(r.sourceText)||!text(r.targetText)||!wanted.has(norm(r.sourceText))||seen.has(r.sourceSHA+':'+r.page+':'+r.sourceText))continue;
    seen.add(r.sourceSHA+':'+r.page+':'+r.sourceText);out.push({sourceSHA:r.sourceSHA,page:r.page,sourceText:r.sourceText,targetText:r.targetText,scope:{model,edition},verification:'reviewed'});if(out.length===20)break;}return out;
  }
- const api={makeOptions,admitChoice,verifiedPairInput,verifiedPairFieldEdit,browserCapability,createEvidenceProvider,privateHost,verifiedUIRoute,changedInputCrop,withRefinedReading,lookupApprovedRelations};
+ const api={makeOptions,admitChoice,verifiedPairInput,verifiedPairFieldEdit,planFieldEditRepair,admitFieldEditRepair,browserCapability,createEvidenceProvider,privateHost,verifiedUIRoute,changedInputCrop,withRefinedReading,lookupApprovedRelations};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.SopLocalVLM=api;
 })(globalThis);

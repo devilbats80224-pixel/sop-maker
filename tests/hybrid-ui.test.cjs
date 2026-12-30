@@ -17,3 +17,9 @@ test('already filled generic field uses stable neighboring label and new literal
  const label={text:'報告編號',confidence:.99,rect:{x:.02,y:.20,w:.06,h:.03}},old={text:'ABC123',confidence:.99,rect:{x:.12,y:.22,w:.12,h:.03}},next={text:'XYZ456',confidence:.99,rect:{x:.12,y:.22,w:.12,h:.03}};
  const a=frame(A,[...anchors,label,old]),b=frame(B,[...anchors,label,next]);const a1=V.verifiedPairFieldEdit(a,b,()=>r);assert.equal(a1.length,1);assert.match(a1[0].text,/報告編號.*XYZ456/);assert.equal(V.verifiedPairFieldEdit(a,b,()=>null).length,0);assert.equal(V.verifiedPairFieldEdit(a,frame(B,[...anchors,next]),()=>r).length,0);
 });
+test('noisy merged text is repaired from two bounded original regions; an out-of-region claim or uncertain literal cannot be accepted',()=>{
+ const plan={field:r,label:{x:.02,y:.20,w:.06,h:.03},value:{x:.12,y:.22,w:.12,h:.03},key:A+':field-repair'};
+ const label=[{text:'報告編號',confidence:.95,rect:plan.label}],value=[{text:'XYZ456',confidence:.92,rect:plan.value}];
+ const accepted=V.admitFieldEditRepair(a,b,plan,label,value);assert.equal(accepted.text,'將報告編號欄位設為 XYZ456（後一張畫面顯示此值）');
+ assert.equal(V.admitFieldEditRepair(a,b,plan,label,[{...value[0],rect:{x:.8,y:.8,w:.1,h:.1}}]),null);assert.equal(V.admitFieldEditRepair(a,b,plan,label,[{...value[0],confidence:.51}]),null);
+});
