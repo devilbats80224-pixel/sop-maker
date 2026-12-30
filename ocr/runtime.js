@@ -59,21 +59,21 @@
       await w.setParameters({tessedit_pageseg_mode:11,preserve_interword_spaces:1});const second=await w.recognize(c,undefined,{blocks:true,text:false});const b=rows(second.data,c);for(const r of b)if(!a.some(v=>v.text===r.text&&Math.abs(v.rect.x-r.rect.x)<.02&&Math.abs(v.rect.y-r.rect.y)<.02))a.push(r);return a.sort((x,y)=>x.rect.y-y.rect.y||x.rect.x-y.rect.x);}finally{c.width=c.height=1;}}
   // Explicit small region refinement. The caller supplies a bounded rectangle
   // anchored in the exact source image; no guessed control type or text.
-  async function recognizeRegion(image,rect){
+  async function recognizeRegion(image,rect,{literal=false}={}){
     const iw=image.naturalWidth,ih=image.naturalHeight;
     if(!iw||!ih||!rect||!['x','y','w','h'].every(k=>Number.isFinite(rect[k]))||rect.x<0||rect.y<0||rect.w<=0||rect.h<=0||rect.x+rect.w>1||rect.y+rect.h>1)throw Error('辨識區域超出原圖');
     const x=Math.floor(rect.x*iw),y=Math.floor(rect.y*ih),right=Math.ceil((rect.x+rect.w)*iw),bottom=Math.ceil((rect.y+rect.h)*ih),width=right-x,height=bottom-y;
     if(width<5||height<5||width>350||height>160||width*height>32000)throw Error('請選較小的文字區域');
     // Leave a white margin to remove OCR line segmentation pressure, and scale
     // from captured source pixels rather than issuing any additional capture.
-    const scale=Math.max(2,Math.min(5,Math.floor(160/height))),pad=16,c=document.createElement('canvas');
+    const scale=literal?3:Math.max(2,Math.min(5,Math.floor(160/height))),pad=16,c=document.createElement('canvas');
     c.width=width*scale+pad*2;c.height=height*scale+pad*2;
     const ctx=c.getContext('2d',{alpha:false,willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
     ctx.drawImage(image,x,y,width,height,pad,pad,width*scale,height*scale);
-    const px=ctx.getImageData(0,0,c.width,c.height);for(let i=0;i<px.data.length;i+=4){const r=px.data[i],g=px.data[i+1],b=px.data[i+2],max=Math.max(r,g,b),min=Math.min(r,g,b);const gray=max-min>65?255:Math.round((r+g+b)/3);const v=gray<135?0:255;px.data[i]=px.data[i+1]=px.data[i+2]=v;}ctx.putImageData(px,0,0);
-    regionRecognitionCount++;const w=await open();try{await w.setParameters({tessedit_pageseg_mode:7,preserve_interword_spaces:1});const {data}=await w.recognize(c,undefined,{blocks:true,text:false});
+    const px=ctx.getImageData(0,0,c.width,c.height);if(!literal)for(let i=0;i<px.data.length;i+=4){const r=px.data[i],g=px.data[i+1],b=px.data[i+2],max=Math.max(r,g,b),min=Math.min(r,g,b);const gray=max-min>65?255:Math.round((r+g+b)/3);const v=gray<135?0:255;px.data[i]=px.data[i+1]=px.data[i+2]=v;}ctx.putImageData(px,0,0);
+    regionRecognitionCount++;const w=await open();try{await w.setParameters({tessedit_pageseg_mode:7,preserve_interword_spaces:1,tessedit_char_whitelist:literal?'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._ /':''});const {data}=await w.recognize(c,undefined,{blocks:true,text:false});
       return rows(data,c).flatMap(row=>{const q=row.rect,l=Math.max(0,(q.x*c.width-pad)/scale),t=Math.max(0,(q.y*c.height-pad)/scale),r=Math.min(width,((q.x+q.w)*c.width-pad)/scale),b=Math.min(height,((q.y+q.h)*c.height-pad)/scale);return r>l&&b>t?[{text:row.text,confidence:row.confidence,rect:{x:(x+l)/iw,y:(y+t)/ih,w:(r-l)/iw,h:(b-t)/ih}}]:[];});
-    }finally{c.width=c.height=1;}}
+    }finally{if(literal)await w.setParameters({tessedit_char_whitelist:''});c.width=c.height=1;}}
   // Determine a bounded visible fill around OCR text, not a DOM control
   // identity. A title on continuous white/page background is rejected.
   function boundedControlRegion(image,rect){
@@ -160,14 +160,14 @@
   }
   // Short noisy fields within an independently identified new result row.
   // This reads only the small damaged label, never the entire result or page.
-  async function refineResultLabels(image,imageSHA,priorRows,statusCandidates,{completed=[]}={}){
+  async function refineResultLabels(image,imageSHA,priorRows,statusCandidates,{completed=[],literal=false}={}){
     if(!/^[a-f0-9]{64}$/u.test(imageSHA??'')||!Array.isArray(priorRows)||!Array.isArray(statusCandidates))return [];
     const iw=image.naturalWidth,ih=image.naturalHeight,done=new Set(completed),out=[];
     for(const status of statusCandidates){if(status?.kind!=='status'||status.evidence!=='state-change'||!status.key?.startsWith(imageSHA+':')||!status.rect)continue;
-      for(const row of priorRows){const q=row?.rect,t=String(row?.text??'').trim();if(!q||!(row.confidence<.65)||!/[A-Z]{2,}[^\p{L}\p{N}\s]/u.test(t)||t.length>20||q.w*iw<30||q.w*iw>180||q.h*ih<7||q.h*ih>45)continue;
+      for(const row of priorRows){const q=row?.rect,t=String(row?.text??'').trim();if(!q||!(row.confidence<.65)||!(/[A-Z]{2,}[^\p{L}\p{N}\s]/u.test(t)||literal&&/^[:：]?[A-Z0-9\s-]{2,15}$/u.test(t))||t.length>20||q.w*iw<30||q.w*iw>180||q.h*ih<7||q.h*ih>45)continue;
         const s=status.rect;if(q.x<s.x||q.y<s.y||q.x+q.w>s.x+s.w||q.y+q.h>s.y+s.h)continue;
         const x=Math.max(0,Math.floor(q.x*iw)-5),y=Math.max(0,Math.floor(q.y*ih)-5),r=Math.min(iw,Math.ceil((q.x+q.w)*iw)+5),b=Math.min(ih,Math.ceil((q.y+q.h)*ih)+5),key=[x,y,r,b].join(':');if(done.has(key)||out.some(z=>z.key===key))continue;
-        const region={x:x/iw,y:y/ih,w:(r-x)/iw,h:(b-y)/ih},candidates=await recognizeRegion(image,region);out.push({imageSHA,key,region,candidates});if(out.length>=2)return out;
+        const region={x:x/iw,y:y/ih,w:(r-x)/iw,h:(b-y)/ih},candidates=await recognizeRegion(image,region,{literal});out.push({imageSHA,key,region,candidates});if(out.length>=2)return out;
       }
     }
     return out;

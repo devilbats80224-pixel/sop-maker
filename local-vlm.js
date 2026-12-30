@@ -23,6 +23,47 @@
   }
   return found;
  }
+ // An existing value may be edited without a literal "輸入" placeholder.
+ // Require a different clearly read short value, the same actual outline,
+ // and a stable separate field label next to that outline.
+ function verifiedPairFieldEdit(before,after,fieldFor){
+  if(!before||!after||before.w!==after.w||before.h!==after.h||before.sha===after.sha||typeof fieldFor!=='function')return [];
+  const a=rows(before),b=rows(after),out=[];
+  for(const y of b){const value=y.text.trim();if(!/^[A-Za-z0-9][A-Za-z0-9 ._-]{1,39}$/u.test(value)||!/[A-Za-z]/u.test(value)||!/[0-9]/u.test(value)||y.confidence<.85||a.some(x=>near(x.rect,y.rect)&&norm(x.text)===norm(value)))continue;
+   const old=a.filter(x=>near(x.rect,y.rect)&&x.text.trim().length<=40&&x.rect.w<=.27&&x.rect.h<=.12);if(old.length!==1)continue;
+   const field=fieldFor(old[0].rect);if(!rect(field))continue;
+   const within=r=>r.x>=field.x-.005&&r.y>=field.y-.005&&r.x+r.w<=field.x+field.w+.005&&r.y+r.h<=field.y+field.h+.005;if(!within(y.rect))continue;
+   const labels=a.filter(x=>!within(x.rect)&&/^[\p{Script=Han}A-Za-z ]{2,24}$/u.test(x.text.trim())&&((x.rect.x+x.rect.w<=field.x+.004&&field.x-x.rect.x-x.rect.w<.12&&Math.abs(x.rect.y-field.y)<.035)||(x.rect.y+x.rect.h<=field.y+.004&&field.y-x.rect.y-x.rect.h<.045&&Math.abs(x.rect.x-field.x)<.04))&&b.some(z=>near(x.rect,z.rect)&&norm(x.text)===norm(z.text)));
+   if(labels.length!==1||out.some(x=>near(x.rect,field)))continue;
+   out.push({imageSHA:before.sha,key:before.sha+':field-edit:'+after.sha+':'+field.x+':'+field.y,kind:'input',rect:field,text:'將'+norm(labels[0].text)+'欄位設為 '+value+'（後一張畫面顯示此值）',label:labels[0].text,evidence:'state-change',physicalControl:true,requiresReview:true});
+  }
+  return out;
+ }
+ // OCR can merge a label, very wide input and adjacent status into one
+ // line. Recover only the two small independently bounded regions in the
+ // real before/after pixels; never promote the noisy raw value.
+ function planFieldEditRepair(before,after,left,right,fieldBefore,fieldAfter){
+  if(before.w!==after.w||before.h!==after.h||left.sha!==before.sha||right.sha!==after.sha||left.w!==right.w||left.h!==right.h)return null;
+  const a=rows(before),b=after.ocrReading?.imageSHA===after.sha?after.ocrReading.candidates:[],out=[];
+  const diff=r=>{let changed=0,total=0;const {w,h}=left;for(let j=Math.floor(r.y*h);j<Math.ceil((r.y+r.h)*h);j++)for(let k=Math.floor(r.x*w);k<Math.ceil((r.x+r.w)*w);k++){const i=(j*w+k)*4;total++;if(Math.max(Math.abs(left.rgba[i]-right.rgba[i]),Math.abs(left.rgba[i+1]-right.rgba[i+1]),Math.abs(left.rgba[i+2]-right.rgba[i+2]))>35)changed++;}return changed/Math.max(total,1);};
+  for(const y of b){if(!rect(y.rect)||y.confidence<.35||y.confidence>=.85||y.rect.w>.22||!/^["'“”‘’\s]*[A-Z0-9][A-Za-z0-9 ._-]{1,39}$/u.test(y.text.trim())||!/[A-Za-z]/u.test(y.text)||!/[0-9]/u.test(y.text))continue;
+   const old=fieldBefore(y.rect),now=fieldAfter(y.rect);if(!rect(old)||!rect(now)||Math.abs(old.x-now.x)>.008||Math.abs(old.y-now.y)>.008||Math.abs(old.h-now.h)>.008||Math.abs(old.w-now.w)>.04)continue;
+   if(y.rect.x<now.x||y.rect.y<now.y||y.rect.x+y.rect.w>now.x+now.w||y.rect.y+y.rect.h>now.y+now.h)continue;
+   const candidate=a.filter(x=>x.rect.x+x.rect.w<=old.x+.003&&old.x-x.rect.x-x.rect.w<.10&&Math.abs(x.rect.y-old.y)<.04&&x.rect.w<.15&&b.some(z=>near(x.rect,z.rect)&&norm(x.text)===norm(z.text)&&z.confidence>=.65));
+   if(!candidate.length)continue;const lx=Math.max(0,Math.min(...candidate.map(x=>x.rect.x))-4/before.w),ly=Math.max(0,old.y+3/before.h),label={x:lx,y:ly,w:old.x-3/before.w-lx,h:old.h-6/before.h};
+   const vx=Math.max(now.x+3/after.w,y.rect.x-4/after.w),vy=Math.max(now.y+3/after.h,y.rect.y-4/after.h),value={x:vx,y:vy,w:Math.min(now.x+now.w-4/after.w,y.rect.x+y.rect.w+8/after.w)-vx,h:Math.min(now.y+now.h-3/after.h,y.rect.y+y.rect.h+4/after.h)-vy};
+   if(!rect(label)||!rect(value)||label.w*before.w>350||value.w*after.w>350||diff(label)>.012||diff(value)<.025)continue;
+   out.push({field:old,label,value,key:'field-repair-'+before.sha+'-'+after.sha.slice(0,12)+'-'+Math.round(old.x*before.w)+':'+Math.round(old.y*before.h)});
+  }
+  return out.length===1?out[0]:null;
+ }
+ function admitFieldEditRepair(before,after,plan,labelRows,valueRows){
+  if(!plan||!rect(plan.field)||!Array.isArray(labelRows)||!Array.isArray(valueRows))return null;
+  const inside=(r,box)=>rect(r)&&r.x>=box.x-.002&&r.y>=box.y-.002&&r.x+r.w<=box.x+box.w+.002&&r.y+r.h<=box.y+box.h+.002;
+  const label=labelRows.filter(r=>inside(r.rect,plan.label)&&r.confidence>=.65&&/^[\p{Script=Han}A-Za-z ]{2,24}$/u.test(r.text.trim())).sort((a,b)=>b.text.length-a.text.length)[0],value=valueRows.filter(r=>inside(r.rect,plan.value)&&r.confidence>=.78&&/^[A-Za-z0-9][A-Za-z0-9 ._-]{1,39}$/u.test(r.text.trim())&&/[A-Za-z]/u.test(r.text)&&/[0-9]/u.test(r.text)).sort((a,b)=>b.confidence-a.confidence)[0];
+  if(!label||!value)return null;
+  return {imageSHA:before.sha,key:plan.key,kind:'input',rect:plan.field,text:'將'+norm(label.text)+'欄位設為 '+value.text.trim()+'（後一張畫面顯示此值）',label:label.text,evidence:'state-change',physicalControl:true,requiresReview:true};
+ }
  function makeOptions(before,after,proposals){
   if(!hex(before?.sha)||!hex(after?.sha)||before.sha===after.sha||!Array.isArray(proposals))return [];
   const seen=new Set(),out=[];for(const p of proposals){
@@ -63,6 +104,56 @@
     return provider.compare({images,options,signal});
    }});
  }
- const api={makeOptions,admitChoice,verifiedPairInput,browserCapability,createEvidenceProvider,privateHost};
+ // One source-bound local refinement only for an actually changed,
+ // independently outlined field whose original placeholder is readable.
+ function changedInputCrop(before,after,left,right,fieldFor){
+  if(before.w!==after.w||before.h!==after.h||left.sha!==before.sha||right.sha!==after.sha||left.w!==right.w||left.h!==right.h)return null;
+  const found=[],{w,h}=left;
+  for(const x of rows(before)){if(!/^輸入(?:[0-9]{0,2}|[\p{Script=Han}]{1,15})$/u.test(norm(x.text)))continue;
+   const field=fieldFor(x.rect);if(!rect(field))continue;
+   const crop={x:Math.max(field.x+4/before.w,x.rect.x-6/before.w),y:Math.max(field.y+3/before.h,x.rect.y-4/before.h),w:0,h:0};
+   crop.w=Math.min(field.x+field.w-5/before.w,crop.x+160/before.w)-crop.x;crop.h=Math.min(field.y+field.h-3/before.h,x.rect.y+x.rect.h+4/before.h)-crop.y;if(!rect(crop))continue;
+   let changed=0,inside=0;for(let j=Math.floor(crop.y*h);j<Math.ceil((crop.y+crop.h)*h);j++)for(let k=Math.floor(crop.x*w);k<Math.ceil((crop.x+crop.w)*w);k++){const i=(j*w+k)*4;inside++;if(Math.max(Math.abs(left.rgba[i]-right.rgba[i]),Math.abs(left.rgba[i+1]-right.rgba[i+1]),Math.abs(left.rgba[i+2]-right.rgba[i+2]))>45)changed++;}
+   if(changed>=5&&changed/inside>=.025&&!found.some(z=>near(z.rect,crop)))found.push({key:'pair-field-'+before.sha+'-'+Math.round(crop.x*before.w)+':'+Math.round(crop.y*before.h),rect:crop,field});
+  }
+  return found.length===1?found[0]:null;
+ }
+ function withRefinedReading(step,refinements=[]){const original=step?.ocrReading;if(!original||original.imageSHA!==step.sha)return step;const all=[...original.candidates];for(const z of refinements){if(z?.imageSHA!==step.sha||!Array.isArray(z.candidates))continue;for(const r of z.candidates){if(!text(r.text)||!rect(r.rect)||r.confidence<.65)continue;if(!all.some(q=>norm(q.text)===norm(r.text)&&near(q.rect,r.rect)))all.push(r);}}return {...step,ocrReading:{...original,candidates:all}};}
+ // The fast route proves a narrowly observed UI transition from the
+ // same viewport, current OCR and independent changed pixels. It never
+ // classifies general photos as UI based on dimensions or an OCR word alone.
+ function verifiedUIRoute({before,after,options,left,right}={}){
+  const held={kind:'vlm',chosen:[],observation:''};
+  if(!before||!after||before.sha===after.sha||before.w!==after.w||before.h!==after.h||!Array.isArray(options)||options.length<1||options.length>4||new Set(options.map(x=>x.id)).size!==options.length||options.some(x=>x.beforeSHA!==before.sha||x.afterSHA!==after.sha||!rect(x.rect)))return held;
+  if(!left||!right||left.sha!==before.sha||right.sha!==after.sha||left.w!==right.w||left.h!==right.h||left.sourceW!==before.w||right.sourceW!==after.w||left.sourceH!==before.h||right.sourceH!==after.h||left.rgba?.length!==left.w*left.h*4||right.rgba?.length!==right.w*right.h*4)return held;
+  const a=rows(before),b=rows(after),stable=a.filter(x=>(norm(x.text).length>=3||/^[\p{Script=Han}]{2}$/u.test(norm(x.text)))&&b.some(y=>near(x.rect,y.rect)&&norm(x.text)===norm(y.text)));
+  if(new Set(stable.map(x=>norm(x.text))).size<3||Math.max(...stable.map(x=>x.rect.y))-Math.min(...stable.map(x=>x.rect.y))<.08)return held;
+  const ui=/輸入|選擇|選取|查詢|搜尋|篩選|資料|管理|檔案|匯入|匯出|設定|取消|確認|search|select|filter|file|upload|download|settings|cancel|apply/iu;
+  if(!stable.some(x=>ui.test(x.text)))return held;
+  const {w,h}=left;let total=0;const stats=new Map(options.map(q=>[q.id,{inside:0,pixels:0}]));
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const j=(y*w+x)*4,delta=Math.max(Math.abs(left.rgba[j]-right.rgba[j]),Math.abs(left.rgba[j+1]-right.rgba[j+1]),Math.abs(left.rgba[j+2]-right.rgba[j+2])),changed=delta>35;if(changed)total++;for(const q of options){const r=q.rect;if((x+.5)/w>=r.x&&(x+.5)/w<=r.x+r.w&&(y+.5)/h>=r.y&&(y+.5)/h<=r.y+r.h){const z=stats.get(q.id);z.pixels++;if(changed)z.inside++;}}}
+  if(total<4||total/(w*h)>.56)return held;
+  const changed=q=>{const z=stats.get(q.id);return z.inside>=4&&z.inside/Math.max(1,z.pixels)>=.012;};
+  const actions=options.filter(x=>x.imageSHA===before.sha&&['control','input'].includes(x.kind)&&x.physicalControl===true),statuses=options.filter(x=>x.imageSHA===after.sha&&x.kind==='status'&&changed(x));
+  if(actions.length!==1)return held;const act=actions[0];
+  if(act.kind==='input'&&changed(act)&&total-stats.get(act.id).inside<=w*h*.03&&statuses.length===0)return {kind:'verified-ui',chosen:[act],observation:'相同畫面中有已定位的輸入欄位與新出現的文字，請核對操作。'};
+  if(act.kind==='control'&&statuses.length===1&&options.length===2){
+   const q=statuses[0],visual=act.key.includes(':visual:')&&q.key.includes(':visual:'),observed=typeof q.observedText==='string'&&q.observedText.length>0;
+   if(!visual&&!observed)return held;
+   const purpose=observed?q.text.replace(/^查看/u,'').replace(/（請核對）$/u,''):'';const action=purpose?{...act,text:act.text+'，以查看'+purpose}:act;
+   return {kind:'verified-ui',chosen:[action,q],observation:observed?'後一張已顯示新的結果欄位。實際欄位值仍需核對；低信心 OCR 不寫入說明。':'後一張已顯示可見資料區變化。請核對實際操作。'};
+  }
+  return held;
+ }
+ // Explicit approved source terminology, not inferred equipment procedure.
+ // The caller must pass the actual identified model and edition; absent
+ // identity intentionally yields no equipment-specific relation.
+ function lookupApprovedRelations(records,{model,edition,terms=[]}={}){
+  if(!Array.isArray(records)||!text(model)||!text(edition)||!Array.isArray(terms)||!terms.every(text))return [];
+  const wanted=new Set(terms.map(norm)),seen=new Set(),out=[];
+  for(const r of records){if(!r||r.verification!=='reviewed'||r.scope?.model!==model||r.scope?.edition!==edition||!hex(r.sourceSHA)||!Number.isInteger(r.page)||r.page<1||!text(r.sourceText)||!text(r.targetText)||!wanted.has(norm(r.sourceText))||seen.has(r.sourceSHA+':'+r.page+':'+r.sourceText))continue;
+   seen.add(r.sourceSHA+':'+r.page+':'+r.sourceText);out.push({sourceSHA:r.sourceSHA,page:r.page,sourceText:r.sourceText,targetText:r.targetText,scope:{model,edition},verification:'reviewed'});if(out.length===20)break;}return out;
+ }
+ const api={makeOptions,admitChoice,verifiedPairInput,verifiedPairFieldEdit,planFieldEditRepair,admitFieldEditRepair,browserCapability,createEvidenceProvider,privateHost,verifiedUIRoute,changedInputCrop,withRefinedReading,lookupApprovedRelations};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.SopLocalVLM=api;
 })(globalThis);

@@ -24,3 +24,11 @@
 `scripts/shared-vlm-adapter.cjs` 提供上述協定的 Node.js loopback adapter（只綁 127.0.0.1，不開 LAN 或公開監聽）。推論請求只可送往所在主機上的 127.0.0.1 llama-server；原圖 SHA、數量、格式、位元組大小及候選座標均先核對，固定最多兩圖／12候選，僅一個推論、短間隔限速、10–480 秒硬時限、回應限制，不落地照片或記錄憑證／模型輸入。只有明確合格的來源頁 `https://devilbats80224-pixel.github.io` 符合 CORS（同一 origin 的其他路徑仍須獨立有效 token）；無有效 Bearer 一律拒絕。真 HTTPS 私有入口應由獨立已授權網路配置接入 loopback，禁止直接公開 llama-server 或 adapter。
 
 維護者需指定 `SOP_VLM_TOKEN_FILE`（repo 外且檔案權限僅擁有者、隨機高熵 token）、`SOP_VLM_BACKEND`（精確 loopback llama-server origin，例如 http://127.0.0.1:8080）、`SOP_VLM_MODEL`（已驗模型 alias）、可選 `SOP_VLM_ADAPTER_PORT`（預設8766）、`SOP_VLM_MAX_PAIR_SECONDS`（預設480）。執行 `node scripts/shared-vlm-adapter.cjs`；只有確實經同一模型、推論 API、實際語意及安全性驗收後，才可在私有部署設定 `SOP_VLM_QUALIFIED=true`。未合格預設禁止推論。測試只啟動隔離 loopback deterministic mock，未啟動真模型或對外發佈服務，未證明 A1 效能或 JSON schema 相容性。生產安裝需另驗 TLS、私有入口認證、來源模型確切 pin、前置反代不記錄請求體或 token、實際取消能中止 backend 推論、並行上限與低資源實測。
+
+### 高可信 UI 優先，視覺語意模型處理真正不明之處
+
+「核對下一張」先重用同一原圖 OCR、來源局部讀取與前後畫面差異。只有同尺寸畫面、至少三個穩定原字錨、獨立物理欄位／控制位置、唯一候選、真正新出現的結果像素、以及原圖 SHA 全部吻合時，才用可編輯的快速草稿。格式為操作、目的與實際可見結果；未讀清的專有值不寫入指令，也不將可見結果誤認為已確認按下某顆按鈕。按鍵名稱不清楚時明確提示核對。無此證據、檔案選取畫面不明、實物照片等仍走 VLM；若未連接模型主機，明確告知未完成語意核對，不用 OCR 冒充。需要深入仍可主動選用模型；照片不會自動跨網路傳送。
+
+同 SHA 局部字辨識只針對實際變化、有物理欄位輪廓的區域。英數小字採保留原灰階、單行字元辨識，而非重跑全圖或用答案字串替代；低信心原 OCR 留作核對。真設備照片沒有可靠 UI 證據則必須使用 VLM。lookupApprovedRelations 接受已有來源 SHA、頁碼、確切設備機型／版本且 verification=reviewed 的術語記錄，只回傳實際出現詞的限定來源；不同機型、版本、未核稿不會進入關聯。尚未連接全部手冊，亦不以參考手冊臆測照片中未出現的步驟、零件規格、扭力或安全動作。
+
+實際來源測試包含公開施工報表匯入/篩選/取消、公開 HNO3 查詢前後、真原生選取器與另一未見的 SOP Maker 編輯畫面。後兩類若證據不足須停在 VLM，不聲稱成功。原廠設備對照照片另以私有測試檔提供，不進公開產品或測試程式庫。實際 VLM 與來源語意、跨設備泛化都尚未合格，快速 UI 不是所有照片的通解。
