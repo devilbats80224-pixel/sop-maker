@@ -48,6 +48,21 @@
    return {chosen,observation:typeof value.observation==='string'?value.observation.trim():''};
   }});
  }
- const api={makeOptions,admitChoice,verifiedPairInput,browserCapability,createEvidenceProvider};
+ // Authenticated private host only: credentials remain in this closure, no
+ // persistent configuration, no image bytes in the capability probe.
+ function privateHost({endpoint,token,fetcher=globalThis.fetch}={}){
+  const u=new URL(endpoint);
+  if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||u.pathname!=='/sop-vlm/v1'||typeof token!=='string'||!token.trim()||token!==token.trim()||/[\r\n]/u.test(token))throw Error('invalid private host');
+  let ready=false,consent=null;
+  const request=(suffix,method,signal,body)=>fetcher(u.href+'/'+suffix,{method,signal,redirect:'error',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body}: {})});
+  const pairKey=images=>Array.isArray(images)&&images.length===2&&images.every(x=>hex(x.sha))&&images[0].sha!==images[1].sha?images.map(x=>x.sha).join(':'):null;
+  return Object.freeze({origin:u.origin,async probe(signal){ready=false;const r=await request('status','GET',signal);if(!r.ok)return false;const v=await r.json();ready=v?.protocol==='sop-vlm-pair-v1'&&v.ready===true&&v.qualified===true;return ready;},
+   authorize(images){consent=pairKey(images);if(!consent||!ready)throw Error('host not ready');},revoke(){consent=null;ready=false;},
+   async compare({images,options,signal}){const k=pairKey(images),approved=consent;consent=null;if(!ready||!k||k!==approved||signal?.aborted)throw Error('missing pair consent');
+    const provider=createEvidenceProvider({kind:'authorized-private',qualified:true,infer:async({images,options,signal})=>{const body=JSON.stringify({images,options:options.map(({id,imageSHA,kind,text,rect})=>({id,imageSHA,kind,text,rect}))});const r=await request('compare','POST',signal,body);if(!r.ok)throw Error('private host unavailable');return r.json();}});
+    return provider.compare({images,options,signal});
+   }});
+ }
+ const api={makeOptions,admitChoice,verifiedPairInput,browserCapability,createEvidenceProvider,privateHost};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.SopLocalVLM=api;
 })(globalThis);
