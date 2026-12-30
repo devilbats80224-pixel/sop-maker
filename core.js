@@ -251,6 +251,14 @@
     const labels=/^(查詢|搜尋|反查|search)$/iu;
     return {imageSHA:step.sha,candidates:controls.candidates.filter(c=>labels.test(c.text.replace(/\s+/gu,''))).map(c=>({...c,text:'按「'+c.text.replace(/\s+/gu,'')+'」',reason:'原圖局部操作文字已辨識；下一張同一畫面顯示新的結果。請核對此操作順序。',evidence:'state-change',requiresReview:true}))};
   }
+  // Identical viewport dimensions alone do not prove that two screenshots
+  // show the same screen region. Hold scroll/navigation changes unless
+  // independently recognized text is still bound to the same positions.
+  function sameViewportAnchors(a,b){if(!a||!b||a.w!==b.w||a.h!==b.h||a.ocrReading?.imageSHA!==a.sha||b.ocrReading?.imageSHA!==b.sha)return false;
+    const rows=s=>Array.isArray(s.ocrReading.candidates)?s.ocrReading.candidates.filter(r=>validRect(r.rect)&&short(r.text)&&r.confidence>=.65).map(r=>({t:termKey(r.text).replace(/\s+/gu,''),x:r.rect.x*s.w,y:r.rect.y*s.h,w:r.rect.w*s.w})).filter(r=>r.t.length>=3):[],x=rows(a),y=rows(b),found=new Set();
+    for(const r of x)if(y.some(q=>q.t===r.t&&Math.abs(q.x-r.x)<=6&&Math.abs(q.y-r.y)<=6&&Math.abs(q.w-r.w)<=Math.max(10,r.w*.25)))found.add(r.t);
+    return found.size>=3;
+  }
   // Visual state evidence is independent of language recognition. Compare the
   // same viewport only; a changed control must be a bounded, dense color fill
   // and a distinct changed result area must coexist. No click is asserted
@@ -295,7 +303,7 @@
   function getVisualTransition(step,previous){const t=step?.visualTransition;return previous&&t?.previousSHA===previous.sha&&validVisualTransition(t,step.sha)?copy(t):null;}
   function saveVisualTransition(step,t){if(!validVisualTransition(t,step.sha))throw Error('畫面比較來源不符');step.visualTransition=copy(t);return t;}
   function suggestVisualTransitionDrafts({step,previous,next,incoming,outgoing}={}){
-    const rows=s=>s?.ocrReading?.imageSHA===s?.sha&&Array.isArray(s.ocrReading.candidates)?s.ocrReading.candidates.filter(r=>short(r.text)&&validRect(r.rect)&&r.confidence>=.65):[],valid=(t,from,to)=>from&&to&&t?.previousSHA===from.sha&&validVisualTransition(t,to.sha)&&t.comparable&&t.result;
+    const rows=s=>s?.ocrReading?.imageSHA===s?.sha&&Array.isArray(s.ocrReading.candidates)?s.ocrReading.candidates.filter(r=>short(r.text)&&validRect(r.rect)&&r.confidence>=.65):[],valid=(t,from,to)=>from&&to&&t?.previousSHA===from.sha&&validVisualTransition(t,to.sha)&&t.comparable&&t.result&&sameViewportAnchors(from,to);
     const inResult=valid(incoming,previous,step)?incoming.result:null,outResult=valid(outgoing,step,next)?outgoing.result:null,items=[];
     function add(kind,r,text,key,label=text,extra={}){items.push({imageSHA:step.sha,key:[step.sha,'visual',key,r.x,r.y,r.w,r.h].join(':'),kind,rect:copy(r),text,label,evidence:'state-change',reason:'連續同一畫面中的可見狀態差異；操作仍是待核對草稿。',requiresReview:true,...extra});}
     if(inResult){const kind=inResult.kind;let text=kind==='rows-removed'?'查看篩選結果：資料列減少':incoming.control?'查看取消篩選後重新顯示的資料表':'查看載入後顯示的資料表';add('status',inResult.contextRect||inResult.rect,text,'result-'+incoming.previousSHA);}
@@ -319,6 +327,7 @@
   // or operation success follows from a selected setting alone.
   const selectionVersion='local-selection-v1';
   function selectionBands(before,after){
+    if(!sameViewportAnchors(before,after))return [];
     if(!before||!after||before.w!==after.w||before.h!==after.h||before.w<80||before.h<80||before.w>2400||before.h>2400||before.ocrReading?.imageSHA!==before.sha||after.ocrReading?.imageSHA!==after.sha)return [];
     const source=s=>Array.isArray(s.ocrReading.candidates)?s.ocrReading.candidates.filter(r=>validRect(r.rect)&&short(r.text)&&r.rect.h*s.h>=7&&r.rect.h*s.h<=65&&r.rect.w*s.w>=16):[];
     const a=source(before),b=source(after),ys=[];
@@ -384,6 +393,6 @@
     const inset=heading?{x:heading.x+3/sourceW,y:Math.max(0,marker.y-1/sourceH),w:heading.w-6/sourceW,h:marker.h+2/sourceH}:null,headingInset=inset&&validRect(inset)?inset:null;
     return {label,heading,labelLead,headingInset};
   }
-  const api={selectionTextBounds,selectionBands,localSelectionBand,localSelectionTransition,getSelectionTransition,saveSelectionTransition,suggestSelectionDrafts,visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,applyAutomaticDrafts,addOCRMark};
+  const api={sameViewportAnchors,selectionTextBounds,selectionBands,localSelectionBand,localSelectionTransition,getSelectionTransition,saveSelectionTransition,suggestSelectionDrafts,visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,applyAutomaticDrafts,addOCRMark};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopCore=api;
 })(globalThis);
