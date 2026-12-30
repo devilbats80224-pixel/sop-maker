@@ -12,3 +12,5 @@
 .bulk-actions{display:flex;gap:5px}.bulk-actions button{flex:1}.grouped-media{border-left:4px solid #5a98ae}
 .arrow-layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}.arrow-hit{pointer-events:stroke;cursor:move;touch-action:none}.arrow-badge{position:absolute;transform:translateY(-115%);background:#d00019;color:white;font-weight:700;font-size:clamp(10px,2cqw,22px);line-height:1.1;padding:1px 3px;border-radius:3px;pointer-events:none;z-index:4}.arrow-handle{position:absolute;width:22px;height:22px;min-height:0;padding:0;transform:translate(-50%,-50%);border:2px solid #d00019;background:white;border-radius:50%;z-index:6;pointer-events:auto;cursor:crosshair;touch-action:none}.drawing .arrow-hit,.drawing .arrow-handle{pointer-events:none}
 @media(max-width:760px){.arrow-handle{width:28px;height:28px}}
+
+#export-format{font:inherit;min-height:42px;border:1px solid #b9cbdc;border-radius:9px;background:#fff;padding:8px;color:#244d6d;max-width:45vw}
