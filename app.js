@@ -32,7 +32,7 @@
       }catch{fail++;}
     }
     if(rows.length){historyPush();const added=[];for(const row of rows){const existing=doc.steps.find(x=>x.sha===row.sha);if(existing){activeId=existing.id;dupes++;continue;}const a=C.addStep(doc,row,insertion===null?doc.steps.length:insertion);if(insertion!==null)insertion++;activeId=a.step.id;selectedId=null;changedAny=true;if(a.duplicate)dupes++;if(!a.restored)added.push(a.step);}
-      if(!changedAny)history.pop();else if(added.length>1&&added.length===rows.length){const sorted=C.sortIncoming(added);if(sorted.some((x,i)=>x.id!==added[i].id)){historyPush();const ids=new Set(added.map(x=>x.id));let j=0;doc.steps=doc.steps.map(x=>ids.has(x.id)?sorted[j++]:x);activeId=sorted[0].id;toast('依圖片時間建議初排，可拖曳調整或按復原回原選取順序。');}}
+      if(!changedAny)history.pop();else if(added.length>1){const sorted=C.sortIncoming(added);if(sorted.some((x,i)=>x.id!==added[i].id)){historyPush();const ids=new Set(added.map(x=>x.id));let j=0;doc.steps=doc.steps.map(x=>ids.has(x.id)?sorted[j++]:x);activeId=sorted[0].id;toast('依圖片時間建議初排，可拖曳調整或按復原回原選取順序。');}}
     }
     for(const file of sidecars){try{await importSidecar(JSON.parse(await file.text()));changedAny=true;}catch(err){toast('匯入失敗：'+err.message);}}
     if(changedAny)changed();else render();if(dupes||fail)toast((dupes?'已定位 '+dupes+' 張相同圖片，不重複新增。':'')+(fail?' '+fail+' 張無法讀取（只支援 PNG、JPEG、WebP）。':''));
