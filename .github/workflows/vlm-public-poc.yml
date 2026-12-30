@@ -1,42 +1,100 @@
-name: Isolated public VLM comparison
+name: Isolated Qwen3-VL public CPU comparison
 on:
   pull_request:
     paths:
       - '.github/workflows/vlm-public-poc.yml'
-      - 'tests/vlm-public-poc.cjs'
-      - 'tests/vlm-onevision-comparison.cjs'
+      - 'tests/vlm-qwen3-cpu.py'
 permissions:
   contents: read
 jobs:
   model:
     if: github.event.pull_request.head.ref == 'qa/local-vlm-public-browser-poc'
-    name: Real local browser multimodal feasibility
+    name: Real Qwen3-VL isolated semantic feasibility
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    container:
-      image: mcr.microsoft.com/playwright@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
+    timeout-minutes: 17
+    env:
+      MODEL_IMAGE: ollama/ollama@sha256:6f5589597ef2cd6abb94cd34221ef46a880a4c5393973a646979e7804eb8b573
+      MODEL_TAG: qwen3-vl:2b-instruct-q4_K_M
+      MODEL_SHA: afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Actual pinned local browser VLM
+      - name: Public exact source fixture and local photographic extraction
         shell: bash
         run: |
-          set -o pipefail
-          mkdir -p "$RUNNER_TEMP/vlm-proof"
-          VLM_PROOF="$RUNNER_TEMP/vlm-proof" node tests/vlm-onevision-comparison.cjs 2>&1 | tee "$RUNNER_TEMP/vlm-proof/run.log" || {
-            printf '### Real VLM feasibility failed\nExpected: exact public weights, local inference of real ordered query screens and synthetic object state, no external image request.\nFirst failure and last completed step:\n' >> "$GITHUB_STEP_SUMMARY"
-            tail -65 "$RUNNER_TEMP/vlm-proof/run.log" >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          mkdir -p qwen-public-proof
+          python3 -m venv "$RUNNER_TEMP/qwen-prep"
+          "$RUNNER_TEMP/qwen-prep/bin/pip" install --no-deps 'Pillow==11.3.0'
+          command -v pdfimages || { sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils; }
+          "$RUNNER_TEMP/qwen-prep/bin/python" tests/vlm-qwen3-cpu.py prepare
+      - name: Pin official runtime and exact model, download only once
+        shell: bash
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          curl -fsSL --max-time 90 'https://registry.ollama.ai/v2/library/qwen3-vl/manifests/2b-instruct-q4_K_M' > qwen-public-proof/model-manifest.json
+          printf '%s  %s\n' "$MODEL_SHA" qwen-public-proof/model-manifest.json | sha256sum --check
+          docker pull "$MODEL_IMAGE"
+          docker volume create qwen-model-public
+          docker run -d --name qwen-download --cpus 4 --memory 6g --memory-swap 6g --pids-limit 512 -e OLLAMA_NO_CLOUD=1 -e OLLAMA_NUM_PARALLEL=1 -v qwen-model-public:/root/.ollama "$MODEL_IMAGE"
+          timeout 220 docker exec qwen-download ollama pull "$MODEL_TAG" > qwen-public-proof/pull.log 2>&1
+          docker exec qwen-download sh -c 'sha256sum /root/.ollama/models/manifests/registry.ollama.ai/library/qwen3-vl/2b-instruct-q4_K_M' | tee qwen-public-proof/local-manifest-sha.txt
+          grep -q "$MODEL_SHA" qwen-public-proof/local-manifest-sha.txt
+          docker exec qwen-download ollama list > qwen-public-proof/model-list.txt
+          docker rm -f qwen-download
+          printf 'setupSeconds=%s\n' "$(( $(date +%s) - start ))" > qwen-public-proof/setup-time.txt
+      - name: Run bounded three public cases in an entirely offline network namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name qwen-offline --network none --cpus 4 --memory 6g --memory-swap 6g --pids-limit 512 -e OLLAMA_HOST=127.0.0.1:11434 -e OLLAMA_NO_CLOUD=1 -e OLLAMA_NUM_PARALLEL=1 -e OLLAMA_MAX_LOADED_MODELS=1 -v qwen-model-public:/root/.ollama "$MODEL_IMAGE"
+          docker inspect --format '{{.HostConfig.NetworkMode}} {{.HostConfig.Memory}} {{.HostConfig.NanoCpus}}' qwen-offline | tee qwen-public-proof/isolation.txt
+          grep -q '^none 6442450944 4000000000$' qwen-public-proof/isolation.txt
+          pid=$(docker inspect --format '{{.State.Pid}}' qwen-offline)
+          for i in $(seq 1 20); do if sudo nsenter -t "$pid" -n -- curl -fsS --max-time 2 http://127.0.0.1:11434/api/version > qwen-public-proof/version.json; then break; fi; sleep 1; done
+          test -s qwen-public-proof/version.json
+          sudo nsenter -t "$pid" -n -- ip -o addr > qwen-public-proof/network.txt
+          sudo nsenter -t "$pid" -n -- ip route >> qwen-public-proof/network.txt
+          # One bounded cold call, two subsequent calls on same local model, no retrial or other models.
+          failed=0
+          for case in ui manual-blind manual-context; do
+            set +e
+            timeout --kill-after=3 120 sudo nsenter -t "$pid" -n -- python3 tests/vlm-qwen3-cpu.py "$case"
+            code=$?
+            set -e
+            printf '%s=%s\n' "$case" "$code" | tee -a qwen-public-proof/case-status.txt
+            docker stats --no-stream --format '{{.MemUsage}} {{.CPUPerc}}' qwen-offline >> qwen-public-proof/container-stats.txt || true
+            if [ "$code" -ne 0 ]; then failed=1; fi
+          done
+          sudo chown -R "$(id -u):$(id -g)" qwen-public-proof
+          docker logs qwen-offline > qwen-public-proof/ollama.log 2>&1 || true
+          if [ "$failed" -ne 0 ]; then
+            printf '### Inference did not complete within 120s or returned error\nExpected: three public local cases; actual:\n' >> "$GITHUB_STEP_SUMMARY"
+            cat qwen-public-proof/case-status.txt >> "$GITHUB_STEP_SUMMARY"
+            tail -30 qwen-public-proof/ollama.log >> "$GITHUB_STEP_SUMMARY"
             exit 1
-          }
+          fi
+      - name: Preserve diagnostic receipt and stop test only
+        if: always()
+        shell: bash
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" qwen-public-proof || true
+          docker rm -f qwen-offline qwen-download || true
+          docker volume rm qwen-model-public || true
+          if [ -f qwen-public-proof/case-status.txt ]; then cat qwen-public-proof/case-status.txt; fi
+          if [ "${{ job.status }}" != success ]; then
+            printf '### First failing stage above\nExpected: exact public source, exact model, three isolated local inference cases; see failing stage and retained logs.\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: vlm-onevision-public-proof
-          path: ${{ runner.temp }}/vlm-proof
+          name: vlm-qwen3-public-cpu-proof
+          path: |
+            qwen-public-proof/*.json
+            qwen-public-proof/*.jsonl
+            qwen-public-proof/*.txt
+            qwen-public-proof/*.log
           if-no-files-found: warn
           retention-days: 7
