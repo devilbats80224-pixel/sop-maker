@@ -82,9 +82,9 @@
  }
  function createEvidenceProvider({infer,qualified=false,kind}={}){
   if(qualified!==true||typeof infer!=='function'||!['local-helper','browser','authorized-private'].includes(kind))return null;
-  return Object.freeze({kind,async compare({images,options,signal}){
+  return Object.freeze({kind,async compare({images,options,signal,reference}){
    if(!Array.isArray(images)||images.length!==2||!Array.isArray(options)||signal?.aborted)throw Error('invalid pair');
-   const value=await infer({images,options,signal});if(signal?.aborted)throw Error('cancelled');
+   const value=await infer({images,options,signal,reference});if(signal?.aborted)throw Error('cancelled');
    const chosen=admitChoice(value,options,images[0].sha,images[1].sha);if(chosen===null)throw Error('unverified answer');
    return {chosen,observation:typeof value.observation==='string'?value.observation.trim():''};
   }});
@@ -98,10 +98,10 @@
   const request=(suffix,method,signal,body)=>fetcher(u.href+'/'+suffix,{method,signal,redirect:'error',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body}: {})});
   const pairKey=images=>Array.isArray(images)&&images.length===2&&images.every(x=>hex(x.sha))&&images[0].sha!==images[1].sha?images.map(x=>x.sha).join(':'):null;
   return Object.freeze({origin:u.origin,get maxPairSeconds(){return maxPairSeconds;},async probe(signal){ready=false;maxPairSeconds=90;consent=null;const r=await request('status','GET',signal);if(!r.ok)return false;const v=await r.json();ready=v?.protocol==='sop-vlm-pair-v1'&&v.ready===true&&v.qualified===true&&(v.maxPairSeconds===undefined||Number.isSafeInteger(v.maxPairSeconds)&&v.maxPairSeconds>=10&&v.maxPairSeconds<=480);if(ready)maxPairSeconds=v.maxPairSeconds??90;return ready;},
-   authorize(images){consent=pairKey(images);if(!consent||!ready)throw Error('host not ready');},revoke(){consent=null;ready=false;},
-   async compare({images,options,signal}){const k=pairKey(images),approved=consent;consent=null;if(!ready||!k||k!==approved||signal?.aborted)throw Error('missing pair consent');
-    const provider=createEvidenceProvider({kind:'authorized-private',qualified:true,infer:async({images,options,signal})=>{const body=JSON.stringify({images,options:options.map(({id,imageSHA,kind,text,rect})=>({id,imageSHA,kind,text,rect}))});const r=await request('compare','POST',signal,body);if(!r.ok)throw Error('private host unavailable');return r.json();}});
-    return provider.compare({images,options,signal});
+   authorize(images,reference){const k=pairKey(images);consent=k?k+":"+JSON.stringify(reference??null):null;if(!consent||!ready)throw Error('host not ready');},revoke(){consent=null;ready=false;},
+   async compare({images,options,signal,reference}){const k=pairKey(images),approved=consent;consent=null;if(!ready||!k||k+':'+JSON.stringify(reference??null)!==approved||signal?.aborted)throw Error('missing pair consent');
+    const provider=createEvidenceProvider({kind:'authorized-private',qualified:true,infer:async({images,options,signal,reference})=>{const body=JSON.stringify({images,options:options.map(({id,imageSHA,kind,text,rect})=>({id,imageSHA,kind,text,rect})),...(reference?{reference}:{})});const r=await request('compare','POST',signal,body);if(!r.ok)throw Error('private host unavailable');return r.json();}});
+    return provider.compare({images,options,signal,reference});
    }});
  }
  // One source-bound local refinement only for an actually changed,
