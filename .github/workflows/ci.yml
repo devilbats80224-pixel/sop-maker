@@ -25,6 +25,8 @@ jobs:
         run: |
           set -o pipefail
           npm test 2>&1 | tee "$RUNNER_TEMP/core.log" || { printf '### Source contract failed\nExpected: SHA dedupe, geometry, original bytes, safe label and backup.\nFirst failure:\n` ` `\n' >> "$GITHUB_STEP_SUMMARY"; head -80 "$RUNNER_TEMP/core.log" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+      - name: Build and verify exact Pages package
+        run: node scripts/build-pages.cjs && node --test tests/pages.test.cjs
       - name: Actual authoring on Chromium and WebKit
         env:
           SOP_MAKER_CAPTURE_DIR: ${{ runner.temp }}/sop-maker-proof
@@ -38,3 +40,22 @@ jobs:
           path: ${{ runner.temp }}/sop-maker-proof
           if-no-files-found: error
           retention-days: 7
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: pages-output
+  deploy:
+    name: Deploy validated Pages package
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish exact tested artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

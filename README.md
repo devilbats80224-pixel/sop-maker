@@ -16,3 +16,7 @@
 
 ## 測試與部署
 `npm test` 驗證資料與原始圖像/標註規則，`npm run test:browser` 在 Chromium 和 WebKit 真實走過作者工具截圖、去重、畫框、拖曳、調整、回收、持久儲存、備份/還原及自包含HTML。開發依 PR 最新必要 CI 通過後才合併。正式部署目的地尚未指定；FabHub 僅日後加入獨立入口（專案不依賴 FabHub）。
+
+## 正式部署
+
+GitHub Pages（使用者於 2026-12-30 選定）；每次 main 必要 CI 通過後，部署同一已實測的精確靜態封裝。入口： https://devilbats80224-pixel.github.io/sop-maker/ 。
