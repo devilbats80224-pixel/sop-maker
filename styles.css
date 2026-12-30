@@ -14,3 +14,4 @@
 @media(max-width:760px){.arrow-handle{width:28px;height:28px}}
 
 #export-format{font:inherit;min-height:42px;border:1px solid #b9cbdc;border-radius:9px;background:#fff;padding:8px;color:#244d6d;max-width:45vw}
+.mark-row.active{border:2px solid #0c6097;background:#eaf5fc}.red-box.selected{box-shadow:0 0 0 2px #fff,0 0 0 4px #0c6097}.arrow-layer.selected{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #0c6097)}#selected-mark-info:not([hidden]){font-size:.86rem;font-weight:700;color:#0c6097;padding:7px 3px 0}
