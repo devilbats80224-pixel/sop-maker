@@ -57,7 +57,7 @@
   async function recognize(image){const c=snapshot(image),w=await open();try{await w.setParameters({tessedit_pageseg_mode:11,preserve_interword_spaces:1});const {data}=await w.recognize(c,undefined,{blocks:true,text:false});const a=rows(data,c);if(a.some(v=>/[a-z]{3}/i.test(v.text)))return a;// UI button boundaries and pale fill can make text disappear from the page segmentation. The secondary reading uses the same coordinates but suppresses pale backgrounds without touching the original image.
       const ctx=c.getContext('2d'),raw=ctx.getImageData(0,0,c.width,c.height);for(let i=0;i<raw.data.length;i+=4){const min=Math.min(raw.data[i],raw.data[i+1],raw.data[i+2]),max=Math.max(raw.data[i],raw.data[i+1],raw.data[i+2]),v=max<120||min<85?0:255;raw.data[i]=raw.data[i+1]=raw.data[i+2]=v;}ctx.putImageData(raw,0,0);
       await w.setParameters({tessedit_pageseg_mode:11,preserve_interword_spaces:1});const second=await w.recognize(c,undefined,{blocks:true,text:false});const b=rows(second.data,c);for(const r of b)if(!a.some(v=>v.text===r.text&&Math.abs(v.rect.x-r.rect.x)<.02&&Math.abs(v.rect.y-r.rect.y)<.02))a.push(r);return a.sort((x,y)=>x.rect.y-y.rect.y||x.rect.x-y.rect.x);}finally{c.width=c.height=1;}}
-  async function close(){closed=true;epoch++;if(worker){try{await worker.terminate();}catch{}worker=null;}if(workerURL){URL.revokeObjectURL(workerURL);workerURL=null;}}
+  async function close(){closed=true;epoch++;const old=worker,url=workerURL;worker=null;workerURL=null;if(old){try{await old.terminate();}catch{}}if(url)URL.revokeObjectURL(url);}
   window.addEventListener('pagehide',close);window.addEventListener('pageshow',event=>{if(event.persisted)closed=false;});
   window.SopOfflineOCR=Object.freeze({recognize,close,status:()=>cacheState});
 })();
