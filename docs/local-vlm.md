@@ -18,3 +18,9 @@
 - `POST /sop-vlm/v1/compare`：同一授權下僅兩張原圖、SHA 與現有位置證據，回傳既定 `selected`、`observation`。
 - 主機需獨立實作實際鑑權、明確可信來源 CORS、大小/併發/速率/時限、取消、暫存清除、不記錄模型輸入與圖片，HTTPS 由正式私有網路或具授權入口處理。禁止公開未驗證 API、任意 CORS、向第三方轉傳圖片、將 token 放入網頁或 Git。瀏覽器禁止重導、拒絕非 HTTPS 或含憑證／查詢字串的網址。
 - 若無已授權的可用主機，網頁仍可離線編輯、匯出；不聲稱 OCR 是 VLM。此 PR 的瀏覽器使用明確 mock 測試協議及授權行為，不代表 AI 真模型、A1 服務、正式跨裝置網路路徑已驗收。
+
+### 私有主機接線器
+
+`scripts/shared-vlm-adapter.cjs` 提供上述協定的 Node.js loopback adapter（只綁 127.0.0.1，不開 LAN 或公開監聽）。推論請求只可送往所在主機上的 127.0.0.1 llama-server；原圖 SHA、數量、格式、位元組大小及候選座標均先核對，固定最多兩圖／12候選，僅一個推論、短間隔限速、10–480 秒硬時限、回應限制，不落地照片或記錄憑證／模型輸入。只有明確合格的來源頁 `https://devilbats80224-pixel.github.io` 符合 CORS（同一 origin 的其他路徑仍須獨立有效 token）；無有效 Bearer 一律拒絕。真 HTTPS 私有入口應由獨立已授權網路配置接入 loopback，禁止直接公開 llama-server 或 adapter。
+
+維護者需指定 `SOP_VLM_TOKEN_FILE`（repo 外且檔案權限僅擁有者、隨機高熵 token）、`SOP_VLM_BACKEND`（精確 loopback llama-server origin，例如 http://127.0.0.1:8080）、`SOP_VLM_MODEL`（已驗模型 alias）、可選 `SOP_VLM_ADAPTER_PORT`（預設8766）、`SOP_VLM_MAX_PAIR_SECONDS`（預設480）。執行 `node scripts/shared-vlm-adapter.cjs`；只有確實經同一模型、推論 API、實際語意及安全性驗收後，才可在私有部署設定 `SOP_VLM_QUALIFIED=true`。未合格預設禁止推論。測試只啟動隔離 loopback deterministic mock，未啟動真模型或對外發佈服務，未證明 A1 效能或 JSON schema 相容性。生產安裝需另驗 TLS、私有入口認證、來源模型確切 pin、前置反代不記錄請求體或 token、實際取消能中止 backend 推論、並行上限與低資源實測。
