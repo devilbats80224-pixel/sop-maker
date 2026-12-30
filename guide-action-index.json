@@ -1,0 +1,163 @@
+{
+  "schema": "sop-exact-guide-action-reference-v1",
+  "records": [
+    {
+      "sourceId": "f20-emergency-info-app",
+      "guideSHA": "69b1c39fef1ab2ce3940b1b5526220d74859466e7c5bea43de54a68f0465ccb9",
+      "sourceCommit": "17b7fec92848cddb5f302d989693e69ff539a239",
+      "receiptSHA": "f72c87fcd80598099cbd7861a1dbe00df323b9e60f6cf42647dcb6990a8b90b0",
+      "step": 2,
+      "sourceAction": "選擇 HTML 檔並開啟，用作分頁顯示來源。",
+      "observedResult": "已上傳 HTML 檔名顯示；此時尚須依介面儲存套用。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "c91074e08ab79a2f1a56db9c9e55da07bc8fa4e8ecde507655f489a760bc080c",
+        "width": 1440,
+        "height": 1000,
+        "caption": "實際系統選檔視窗；HTML 檔已選擇",
+        "marks": [
+          {
+            "kind": "input",
+            "pixelRect": [
+              302,
+              68,
+              898,
+              34
+            ],
+            "text": "選擇要顯示的 HTML 檔"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              1115,
+              844,
+              85,
+              34
+            ],
+            "text": "按開啟，載入分頁來源"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "fcdc5fbb14e2f12e32eff3b367270eb84209b6cb7082fa86773dddc263bdf60a",
+        "width": 1280,
+        "height": 844,
+        "caption": "實際已上傳 HTML 檔名畫面",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              240,
+              413.09375,
+              194.015625,
+              17
+            ],
+            "text": "核對已上傳的 HTML 檔名"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "photo-cutout-composer",
+      "guideSHA": "79d378cd3b9b5ec3b21bcd1988ddbfb4ee8d783d54685784b38dea3187a8913f",
+      "sourceCommit": "067191ef19e00214151020b023eb73fe6e0be980",
+      "receiptSHA": "a38565e5534b55477c1a4407bb2256b5b3262921a58f1812b16757ba1b1d8ed2",
+      "step": 1,
+      "sourceAction": "背景已載入後，再於原生選檔視窗選前景照片，以準備去背合成。",
+      "observedResult": "背景及前景檔名均顯示，確認兩張照片已載入；尚未代表去背完成。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "8f6ec426e139127f8b8ba09ad297c5e60cacea2ca29dbf206cd64f82341a866e",
+        "width": 1280,
+        "height": 844,
+        "caption": "背景檔名及尺寸已出現",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              37,
+              311.421875,
+              382,
+              45
+            ],
+            "text": "核對背景檔名，再選前景照片"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "d9158e4afa517dfab0c7cc0086d29985552974dbe61ad76ba0ea94391f84327b",
+        "width": 1280,
+        "height": 844,
+        "caption": "前景檔名已出現，兩張照片已載入",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              37,
+              399.421875,
+              382,
+              45
+            ],
+            "text": "確認前景檔名已載入"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "radiation-armband-app",
+      "guideSHA": "0507a80a3cb61e8b58970673b6071c823f9afb9c628577aed5f088d7084f86d6",
+      "sourceCommit": "b8ec72f004b1a22fca1640743e8ae1ef9509b143",
+      "receiptSHA": "9c73bc7038441c2c940fa3a1333c1fb9327ff24ef3afe95b147b01dccea2d277",
+      "step": 1,
+      "sourceAction": "在實際選檔視窗選擇當月授權 Excel 名單。",
+      "observedResult": "後一張圖顯示已選取檔名，仍在選檔視窗；確認後才按開啟，不能把空範本作為人員匯入完成證明。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "4a244151f3e2d4423340a3f1b3ef975b26f8298b06777aacd0db689f01a49473",
+        "width": 1440,
+        "height": 1000,
+        "caption": "真實系統選檔視窗已開啟",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              369,
+              168,
+              160,
+              26
+            ],
+            "text": "找到當月名單保存位置"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "8784b958bfbb9f61c02dd94cbaf042be84584a8c3e7e2b29ae8da9a3cf6d5735",
+        "width": 1440,
+        "height": 1000,
+        "caption": "選檔視窗已填入公開空名單檔路徑，尚未按開啟",
+        "marks": [
+          {
+            "kind": "input",
+            "pixelRect": [
+              369,
+              102,
+              908,
+              36
+            ],
+            "text": "核對 Excel 名單檔名"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              1188,
+              878,
+              90,
+              37
+            ],
+            "text": "確認檔名後按「開啟」"
+          }
+        ]
+      }
+    }
+  ]
+}
