@@ -33,3 +33,5 @@ GitHub Pages（使用者於 2026-12-30 選定）；每次 main 必要 CI 通過�
 上方格式選單可輸出獨立 HTML、Markdown ZIP、PowerPoint（PPTX）和 Word（DOCX），PDF 仍可從「預覽／PDF」列印儲存。Markdown ZIP 解壓後開啟 `SOP.md`；圖片與原圖採可搬移的相對路徑。Word 和 PowerPoint 的標題、補充及操作說明是原生可編輯文字，PPTX 原始截圖及獨立紅框、紅字可直接編輯；DOCX 圖內紅框及貼近控制項的說明保留在匯出圖片；原本的編輯資料及圖片不會被改寫。所有匯出均在此裝置完成，不需要登入或把文件上傳。
 
 本機套件：JSZip 3.10.2（MIT/GPLv3 雙授權，使用 MIT）及 PptxGenJS 4.0.1（MIT），授權文字一併提供於 `vendor/`；DOCX 採標準 OOXML 套件。
+
+- [選用本機 VLM、相鄰圖核對與裝置資源限制](docs/local-vlm.md)
