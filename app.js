@@ -23,32 +23,32 @@
     if(changedAny)changed();else render();if(dupes||fail)toast((dupes?'已定位 '+dupes+' 張相同截圖，不重複新增。':'')+(fail?' '+fail+' 張無法讀取（只支援 PNG、JPEG、WebP）。':''));}
   async function importSidecar(value){
     if(value?.schema==='sop-ocr-candidates-v1'){
-      const s=active();if(!s||C.isText(s))throw Error('請先選取原始截圖。');showOCR(C.validateOCR(value,s.sha),s.id);return;
+      const s=active();if(!s||C.isText(s))throw Error('請先選取原始截圖。');showOCR(C.validateOCR(value,s.sha),s.id,s.sha);return;
     }
     const cap=C.validateObservedCapture(value),blob=await fetch(cap.image.data).then(r=>r.blob());
     if(await sha(blob)!==cap.image.sha)throw Error('操作截圖的 SHA 不符。');
     const im=await decode(cap.image.data);if(im.naturalWidth!==cap.image.w||im.naturalHeight!==cap.image.h)throw Error('操作截圖尺寸不符。');
     historyPush();const res=C.addObservedCapture(doc,cap);activeId=res.step.id;selectedId=res.mark?.id||null;pixels=null;zoomed=false;
-    if(res.duplicateMark){history.pop();render();toast('相同截圖和操作已存在，未重複新增。');return;}
+    if(res.duplicateMark){if(res.restored){changed();toast('已從回收區還原相同操作。');}else{history.pop();render();toast('相同截圖和操作已存在，未重複新增。');}return;}
     render();await $('shot').decode();if(res.mark){autoPlace(res.mark);refreshConflicts(res.mark);setMode('move');}
     changed();toast('已產生可修改的操作草稿，請核對原畫面。');
   }
-  function showOCR(rows,id){
-    if(activeId!==id)return;const list=$('ocr-list');list.replaceChildren();$('ocr-panel').hidden=false;
+  function showOCR(rows,id,imageSHA){
+    if(activeId!==id||active()?.sha!==imageSHA)return;const list=$('ocr-list');list.replaceChildren();$('ocr-panel').hidden=false;
     if(!rows.length){list.textContent='沒有可用的文字候選，可繼續手動畫框。';return;}
-    for(const row of rows){const b=document.createElement('button');b.className='quiet';b.textContent=row.text+(row.confidence!==null&&row.confidence<.55?'（待確認）':'');b.title='將這個文字選作操作目標';b.onclick=()=>{const s=active();if(!s||s.id!==id)return;historyPush();const count=s.marks.length,m=C.addOCRMark(s,row,doc.lexicon||[],true);if(!m||s.marks.length===count){history.pop();toast('已存在此文字位置。');return;}selectedId=m.id;autoPlace(m);refreshConflicts(m);setMode('move');changed();toast('已加入文字候選草稿，請核對實際操作。');};list.append(b);}
+    for(const row of rows){const b=document.createElement('button');b.className='quiet';b.textContent=row.text+(row.confidence!==null&&row.confidence<.55?'（待確認）':'');b.title='將這個文字選作操作目標';b.onclick=()=>{const s=active();if(!s||s.id!==id||s.sha!==imageSHA){$('ocr-panel').hidden=true;toast('原圖已更換，請重新辨識。');return;}historyPush();const count=s.marks.length,m=C.addOCRMark(s,row,doc.lexicon||[],true);if(!m||s.marks.length===count){history.pop();toast('已存在此文字位置。');return;}selectedId=m.id;autoPlace(m);refreshConflicts(m);setMode('move');changed();toast('已加入文字候選草稿，請核對實際操作。');};list.append(b);}
   }
   async function recognizeShot(){
-    const s=active();if(!s||C.isText(s))return;const id=s.id;
+    const s=active();if(!s||C.isText(s))return;const id=s.id,imageSHA=s.sha;
     if(typeof globalThis.SopOfflineOCR?.recognize==='function'){
       $('ocr').disabled=true;$('ocr').textContent='正在本機辨識…';
-      try{const rows=await globalThis.SopOfflineOCR.recognize($('shot'));if(activeId===id)showOCR(C.validateOCR({schema:'sop-ocr-candidates-v1',imageSHA:s.sha,candidates:rows},s.sha),id);}
+      try{const rows=await globalThis.SopOfflineOCR.recognize($('shot'));if(activeId===id&&active()?.sha===imageSHA)showOCR(C.validateOCR({schema:'sop-ocr-candidates-v1',imageSHA,candidates:rows},imageSHA),id,imageSHA);}
       catch(err){toast('本機辨識未完成：'+err.message+'；可繼續手動畫框。');}
       finally{$('ocr').disabled=false;$('ocr').textContent='辨識截圖';}return;
     }
     if(typeof globalThis.TextDetector!=='function'){toast('目前瀏覽器未提供本機圖片辨識。可匯入已核對的 OCR 候選，或直接畫框。');return;}
     $('ocr').disabled=true;$('ocr').textContent='正在本機辨識…';
-    try{await $('shot').decode();const results=await new TextDetector().detect($('shot')),w=s.w,h=s.h;const rows=results.flatMap(x=>{const b=x.boundingBox,r={x:C.clamp(b.x/w),y:C.clamp(b.y/h),w:Math.min(b.width/w,1-C.clamp(b.x/w)),h:Math.min(b.height/h,1-C.clamp(b.y/h))};return C.validRect(r)?[{text:x.rawValue,rect:r,confidence:null}]:[];});if(activeId===id)showOCR(C.validateOCR({schema:'sop-ocr-candidates-v1',imageSHA:s.sha,candidates:rows},s.sha),id);}
+    try{await $('shot').decode();if(activeId!==id||active()?.sha!==imageSHA)return;const w=s.w,h=s.h,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage($('shot'),0,0);const results=await new TextDetector().detect(canvas);const rows=results.flatMap(x=>{const b=x.boundingBox,r={x:C.clamp(b.x/w),y:C.clamp(b.y/h),w:Math.min(b.width/w,1-C.clamp(b.x/w)),h:Math.min(b.height/h,1-C.clamp(b.y/h))};return C.validRect(r)?[{text:x.rawValue,rect:r,confidence:null}]:[];});if(activeId===id&&active()?.sha===imageSHA)showOCR(C.validateOCR({schema:'sop-ocr-candidates-v1',imageSHA,candidates:rows},imageSHA),id,imageSHA);}
     catch{toast('此裝置未能辨識截圖，可繼續手動畫框。');}finally{$('ocr').disabled=false;$('ocr').textContent='辨識截圖';}
   }
   function selectStep(id){$('ocr-panel').hidden=true;activeId=id;selectedId=null;pixels=null;zoomed=false;render();}
@@ -62,7 +62,7 @@
   function insertIndex(){return insertAfterId?Math.max(0,doc.steps.findIndex(s=>s.id===insertAfterId)+1):doc.steps.length;}
   function openInsert(id){insertAfterId=id;$('insert-position').textContent=id?'在目前步驟之後插入，後續編號自動更新。':'新增第一個步驟。';$('insert-dialog').showModal();}
   $('close-insert').onclick=()=>$('insert-dialog').close();$('insert-text').onclick=()=>{historyPush();const step=C.addTextStep(doc,insertIndex());activeId=step.id;selectedId=null;$('insert-dialog').close();changed();$('note').focus();};$('insert-file').onchange=e=>{const files=[...e.target.files];e.target.value='';if(!files.length)return;const i=insertIndex();$('insert-dialog').close();ingest(files,i);};
-  $('replace').onclick=()=>{replaceTargetId=activeId;$('replace-file').click();};$('replace-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';const step=doc.steps.find(s=>s.id===replaceTargetId);replaceTargetId=null;if(!f||!step||C.isText(step))return;try{if(!['image/png','image/jpeg','image/webp'].includes(f.type))throw Error('只支援 PNG、JPEG、WebP');const digest=await sha(f),data=await dataURL(f),im=await decode(data);if(step.sha===digest){toast('這張圖已是目前原圖。');return;}historyPush();const result=C.replaceImage(doc,step.id,{sha:digest,data,w:im.naturalWidth,h:im.naturalHeight});if(!result.ok){history.pop();toast('此圖已存在其他步驟或回收區，請選另一張圖。');return;}activeId=step.id;pixels=null;zoomed=false;changed();$('warning').textContent='已換圖，保留原文字與比例座標；請逐個核對紅框、文字是否仍對應新畫面，可直接拖曳調整。';toast('圖片已替換，註解內容保留；請核對紅框位置。');}catch(err){toast('換圖失敗：'+err.message);}};
+  $('replace').onclick=()=>{replaceTargetId=activeId;$('replace-file').click();};$('replace-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';const step=doc.steps.find(s=>s.id===replaceTargetId);replaceTargetId=null;if(!f||!step||C.isText(step))return;try{if(!['image/png','image/jpeg','image/webp'].includes(f.type))throw Error('只支援 PNG、JPEG、WebP');const digest=await sha(f),data=await dataURL(f),im=await decode(data);if(step.sha===digest){toast('這張圖已是目前原圖。');return;}historyPush();const result=C.replaceImage(doc,step.id,{sha:digest,data,w:im.naturalWidth,h:im.naturalHeight});if(!result.ok){history.pop();toast('此圖已存在其他步驟或回收區，請選另一張圖。');return;}activeId=step.id;pixels=null;zoomed=false;$('ocr-panel').hidden=true;$('ocr-list').replaceChildren();changed();$('warning').textContent='已換圖，保留原文字與比例座標；請逐個核對紅框、文字是否仍對應新畫面，可直接拖曳調整。';toast('圖片已替換，註解內容保留；請核對紅框位置。');}catch(err){toast('換圖失敗：'+err.message);}};
   function dragOrder(from,to){const a=doc.steps.findIndex(x=>x.id===from),b=doc.steps.findIndex(x=>x.id===to);if(a<0||b<0||a===b)return;historyPush();C.reorder(doc.steps,a,b);changed();}
   function setMode(m){mode=m;$('stage').classList.toggle('drawing',m==='draw');$('draw').setAttribute('aria-pressed',String(m==='draw'));$('draw').classList.toggle('primary',m==='draw');$('draw').textContent=m==='draw'?'＋ 畫紅框':'＋ 再畫紅框';}
   function drawMarks(){const s=active();if(!s)return;const layer=$('marks');layer.replaceChildren();s.marks.forEach((m,i)=>{const box=document.createElement('div');box.className='red-box'+(m.id===selectedId?' selected':'');box.dataset.id=m.id;box.style.cssText=C.styleRect(m.rect);const badge=document.createElement('span');badge.className='badge';badge.textContent=i+1;box.append(badge);const resize=document.createElement('span');resize.className='resize';resize.dataset.resize='yes';box.append(resize);layer.append(box);

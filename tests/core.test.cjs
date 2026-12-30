@@ -50,3 +50,8 @@ test('scoped reviewed terms stay suggestions unless explicit generic or user-sel
  assert.equal(c.termFor('Wafer',rows).target,'晶圓');assert.equal(c.describeTarget({role:'button',label:'Wafer'},rows),'點選「Wafer」');
  assert.equal(c.applicableTerm(c.termFor('Wafer',rows)),false);assert.equal(c.describeTarget({role:'button',label:'Apply'},rows),'點選「Apply（套用）」');
 });
+test('small but real verified checkbox creates an actual red box even on a wide screen',()=>{
+ const d=c.fresh(),cap={schema:'sop-observed-capture-v1',image:{...fixture(),w:2560,h:1440},target:{source:'browser-visible-control',role:'checkbox',label:'Select',rect:{x:.1,y:.2,w:13/2560,h:13/1440},userSelected:true,stable:true}};
+ assert.equal(c.addObservedCapture(d,cap).step.marks.length,1);assert.equal(d.steps[0].marks[0].rect.w,13/2560);
+ const id=d.steps[0].id;c.deleteStep(d,id);const restored=c.addObservedCapture(d,cap);assert.equal(restored.restored,true);assert.equal(restored.duplicateMark,true);assert.equal(d.steps.length,1);
+});

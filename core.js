@@ -17,7 +17,7 @@
   function replaceImage(doc,id,data){const s=doc.steps.find(x=>x.id===id);if(!s||isText(s))return {ok:false};if(s.sha===data.sha)return {ok:true,unchanged:true};if([...doc.steps,...doc.trash].some(a=>a.id!==id&&!isText(a)&&a.sha===data.sha))return {ok:false,duplicate:true};Object.assign(s,{sha:data.sha,data:data.data,w:data.w,h:data.h});for(const m of s.marks)if(m.label)m.label.safe=false;return {ok:true};}
   function deleteStep(doc,id){const i=doc.steps.findIndex(s=>s.id===id);if(i<0)return false;const [s]=doc.steps.splice(i,1);s.trashIndex=i;doc.trash.push(s);return true;}
   function restoreStep(doc,id){const i=doc.trash.findIndex(s=>s.id===id);if(i<0)return false;if(!isText(doc.trash[i])&&doc.steps.some(s=>!isText(s)&&s.sha===doc.trash[i].sha))return false;const [s]=doc.trash.splice(i,1),at=Number.isInteger(s.trashIndex)?clamp(s.trashIndex,0,doc.steps.length):doc.steps.length;delete s.trashIndex;doc.steps.splice(at,0,s);return true;}
-  function addMark(step,r){if(!validRect(r)||r.w<.006||r.h<.006)return null;const m={id:uid(),rect:{...r},text:'請輸入操作說明',label:null};step.marks.push(m);return m;}
+  function addMark(step,r,verified=false){if(!validRect(r)||(!verified&&(r.w<.006||r.h<.006))||(verified&&(r.w*step.w<1||r.h*step.h<1)))return null;const m={id:uid(),rect:{...r},text:'請輸入操作說明',label:null};step.marks.push(m);return m;}
   function labelSize(text,w,h){
     const font=Math.max(15,Math.min(22,w*.016)),lines=String(text).split('\n'),unit=c=>/\s/u.test(c)?.5:(c.codePointAt(0)>0xffff?1.2:1),weight=l=>Array.from(l).reduce((n,c)=>n+unit(c),0);
     const max=Math.max(...lines.map(weight),3),pxWidth=Math.min(w*.92,max*font+14),available=Math.max(1,pxWidth-6);
@@ -103,14 +103,14 @@
   function validateObservedCapture(d){
     if(d?.schema!=='sop-observed-capture-v1'||!d.image||!/^([a-f0-9]{64})$/u.test(d.image.sha)||!imageURL.test(d.image.data)||!Number.isInteger(d.image.w)||!Number.isInteger(d.image.h)||d.image.w<1||d.image.h<1)throw Error('不是有效的操作截圖。');
     const t=d.target;
-    if(!t||t.source!=='browser-visible-control'||t.userSelected!==true||t.stable!==true||!targetRoles.has(t.role)||typeof t.label!=='string'||t.label.length>200||!validRect(t.rect))throw Error('操作目標未確認或不在原圖範圍。');
+    if(!t||t.source!=='browser-visible-control'||t.userSelected!==true||t.stable!==true||!targetRoles.has(t.role)||typeof t.label!=='string'||t.label.length>200||!validRect(t.rect)||t.rect.w*d.image.w<1||t.rect.h*d.image.h<1)throw Error('操作目標未確認或不在原圖範圍。');
     return {schema:d.schema,image:{sha:d.image.sha,data:d.image.data,w:d.image.w,h:d.image.h},target:{source:t.source,role:t.role,label:t.label.trim(),rect:copy(t.rect),userSelected:true,stable:true}};
   }
   function addObservedCapture(doc,value,rows=doc.lexicon||[]){
     const cap=validateObservedCapture(value),res=addStep(doc,cap.image),s=res.step,t=cap.target;
     const duplicate=s.marks.find(m=>m.observed?.role===t.role&&termKey(m.observed.label)===termKey(t.label)&&['x','y','w','h'].every(k=>Math.abs(m.rect[k]-t.rect[k])<.003));
     if(duplicate)return {...res,mark:duplicate,duplicateMark:true};
-    const mark=addMark(s,t.rect);if(!mark)return {...res,mark:null,duplicateMark:false};
+    const mark=addMark(s,t.rect,true);if(!mark)throw Error('辨識控制太小，無法建立實際紅框。');
     const term=termFor(t.label,rows);mark.text=describeTarget(t,rows);mark.observed={source:'visible-control',label:t.label,role:t.role,draft:true,...(term?{term:{source:term.source,target:term.target,scope:term.scope,origin:term.origin,candidate:!applicableTerm(term)}}:{})};
     return {...res,mark,duplicateMark:false};
   }
@@ -121,7 +121,7 @@
   function addOCRMark(step,row,rows=[],selectedAction=false){
     if(!row||!short(row.text)||!validRect(row.rect))return null;
     const old=step.marks.find(m=>m.observed?.source==='ocr-candidate'&&termKey(m.observed.label)===termKey(row.text)&&['x','y','w','h'].every(k=>Math.abs(m.rect[k]-row.rect[k])<.003));if(old)return old;
-    const m=addMark(step,row.rect);if(!m)return null;const term=termFor(row.text,rows);
+    const m=addMark(step,row.rect,true);if(!m)return null;const term=termFor(row.text,rows);
     m.text=selectedAction?describeTarget({role:'button',label:row.text},rows):describeTarget({role:'other',label:row.text},rows);
     m.observed={source:'ocr-candidate',label:row.text,role:selectedAction?'user-selected':'other',draft:true,confidence:row.confidence,...(term?{term:{source:term.source,target:term.target,scope:term.scope,origin:term.origin,candidate:!applicableTerm(term)}}:{})};return m;
   }

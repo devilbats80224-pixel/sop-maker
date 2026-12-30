@@ -26,12 +26,14 @@
     if(['checkbox','radio'].includes(r))return r;
     return 'other';
   }
+  function pageTopAt(x,y){return document.elementsFromPoint(x,y).find(e=>e!==overlay&&!overlay.contains(e));}
   function targetFrom(el){
     if(!el||!el.isConnected)return null;
     const role=roleFor(el),label=labelFor(el,role),r=el.getBoundingClientRect(),v=window.visualViewport;
     const w=v?.width||innerWidth,h=v?.height||innerHeight,left=v?.offsetLeft||0,top=v?.offsetTop||0;
     // Fully visible single target only: do not pretend clipped, stale or invisible controls were captured.
     if(r.width<5||r.height<5||r.left<left-.5||r.top<top-.5||r.right>left+w+.5||r.bottom>top+h+.5||document.visibilityState!=='visible')return null;
+    const points=[[r.left+r.width/2,r.top+r.height/2],[r.left+2,r.top+2],[r.right-2,r.top+2],[r.left+2,r.bottom-2],[r.right-2,r.bottom-2]];if(points.some(([x,y])=>{const topEl=pageTopAt(x,y);return topEl!==el&&!el.contains(topEl);}))return null;
     const rect={x:Math.max(0,(r.left-left)/w),y:Math.max(0,(r.top-top)/h),w:Math.min(r.width/w,1-Math.max(0,(r.left-left)/w)),h:Math.min(r.height/h,1-Math.max(0,(r.top-top)/h))};
     return {source:'browser-visible-control',role,label,rect,userSelected:true,stable:true,view:{w,h,left,top}};
   }
@@ -41,7 +43,7 @@
   const tip=document.createElement('div');tip.textContent='點選要記錄的控制（不會執行）；Esc 取消';Object.assign(tip.style,{position:'fixed',top:'8px',left:'8px',padding:'8px 12px',background:'#fff',border:'1px solid #d00019',color:'#a90012',font:'bold 14px system-ui',borderRadius:'6px',pointerEvents:'none'});
   overlay.append(box,tip);document.documentElement.append(overlay);
   let captured=null,object=null,token=null,closed=false;
-  function under(e){return document.elementsFromPoint(e.clientX,e.clientY).filter(x=>x!==overlay&&!overlay.contains(x)).map(x=>x.closest(controls)).find(Boolean);}
+  function under(e){return pageTopAt(e.clientX,e.clientY)?.closest(controls)||null;}
   function highlight(e){const el=under(e),t=targetFrom(el);if(!t){box.style.display='none';return;}const r=el.getBoundingClientRect();Object.assign(box.style,{display:'block',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});}
   function stopOverlay(){if(closed)return;closed=true;overlay.remove();document.removeEventListener('keydown',escape,true);}
   function finish(){stopOverlay();chrome.runtime.onMessage.removeListener(verify);delete window.__sopOneShotSelection;}
