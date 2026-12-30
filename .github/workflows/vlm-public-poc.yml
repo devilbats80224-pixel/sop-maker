@@ -86,20 +86,27 @@ jobs:
           for k in ('runner','format'):
            assert k not in local or local[k]==remote[k],(k,local.get(k),remote[k])
           def core(x):return (x['mediaType'],x['digest'],x['size'])
-          expected=[remote['config'],*remote['layers']]; actual=[local['config'],*local['layers']]
+          expected=[remote['config'],*remote['layers']]; local_all=[local['config'],*local['layers']]
+          # Actual prior retained runner had exactly this sole additional layer,
+          # the canonical registry manifest itself. It is not a model weight.
+          provenance={'mediaType':'application/vnd.docker.distribution.manifest.v2+json','digest':'sha256:'+os.environ['MODEL_SHA'],'size':1120}
+          assert len(remote_b)==1120 and len(expected)==5 and len(set(x['digest'] for x in expected))==5
+          assert len(local_all)==6 and local_all[-1]==provenance,(len(local_all),local_all[-1])
+          actual=local_all[:-1]
           assert [core(x) for x in expected]==[core(x) for x in actual],([core(x) for x in expected],[core(x) for x in actual])
-          assert len(expected)==5 and len(set(x['digest'] for x in expected))==5
           for old,new in zip(expected,actual):
            assert set(new).issubset({'mediaType','digest','size','from'}) and ('from' not in new or new['from']==old.get('from'))
           inventory=[]
-          for x in expected:
+          for x in [*expected,provenance]:
            digest=x['digest']; path='/root/.ollama/models/blobs/'+digest.replace(':','-')
            size=int(subprocess.check_output(['docker','exec','qwen-download','stat','-c','%s',path],text=True))
            actual_sha=subprocess.check_output(['docker','exec','qwen-download','sha256sum',path],text=True).split()[0]
            assert size==x['size'] and 'sha256:'+actual_sha==digest,(x['mediaType'],size,actual_sha)
            inventory.append({'mediaType':x['mediaType'],'expectedSHA':digest,'actualSHA':'sha256:'+actual_sha,'expectedBytes':x['size'],'actualBytes':size})
-          (D/'verified-identity.json').write_text(json.dumps({'remoteManifestSHA':H(remote_b),'localManifestSHA':H(local_b),'orderedCoreExact':True,'blobInventory':inventory,'bytesVerified':sum(x['actualBytes'] for x in inventory)},indent=2))
-          print('VERIFIED',len(inventory),'official blobs',sum(x['actualBytes'] for x in inventory),'bytes; raw JSON hashes',H(remote_b),H(local_b))
+          original_local=subprocess.check_output(['docker','exec','qwen-download','cat','/root/.ollama/models/blobs/'+provenance['digest'].replace(':','-')])
+          assert original_local==remote_b,'local provenance blob must equal official raw manifest byte for byte'
+          (D/'verified-identity.json').write_text(json.dumps({'remoteManifestSHA':H(remote_b),'localManifestSHA':H(local_b),'orderedCoreExact':True,'provenanceByteExact':True,'blobInventory':inventory,'bytesVerified':sum(x['actualBytes'] for x in inventory)},indent=2))
+          print('VERIFIED',len(inventory),'official blobs including exact manifest provenance',sum(x['actualBytes'] for x in inventory),'bytes; raw JSON hashes',H(remote_b),H(local_b))
           PY
           docker exec qwen-download ollama list > qwen-public-proof/model-list.txt
           docker rm -f qwen-download
@@ -153,7 +160,7 @@ jobs:
             set -e
             printf '%s=%s\n' "$case" "$code" | tee -a qwen-public-proof/case-status.txt
             docker stats --no-stream --format '{{.MemUsage}} {{.CPUPerc}}' qwen-offline >> qwen-public-proof/container-stats.txt || true
-            if [ "$code" -ne 0 ]; then failed=1; fi
+            if [ "$code" -ne 0 ]; then failed=1; break; fi
           done
           sudo chown -R "$(id -u):$(id -g)" qwen-public-proof
           docker logs qwen-offline > qwen-public-proof/ollama.log 2>&1 || true
