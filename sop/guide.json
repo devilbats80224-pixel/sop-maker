@@ -1,0 +1,643 @@
+{
+  "schema": "sop-maker-guide-v1",
+  "captureRun": 52704281322,
+  "actualNativeSelected": true,
+  "actualExportHTML": true,
+  "actualBrowserPDF": true,
+  "images": [
+    {
+      "file": "01-start.png",
+      "originalSHA": "adbb6bcc9bb4975b3427d0de8fe093cabb6baebec5e2c4fb19bb133b500bfb1f",
+      "annotatedSHA": "f8fd061fabbff1461789f8c17d63f91bb292a43d25dfa4847796188761dac27b",
+      "width": 1280,
+      "height": 900,
+      "annotations": [
+        {
+          "text": "1. 填寫手冊名稱",
+          "box": [
+            107,
+            114,
+            1172,
+            159
+          ],
+          "label": [
+            547,
+            77,
+            732,
+            109
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "2. 加入截圖",
+          "box": [
+            20,
+            180,
+            140,
+            230
+          ],
+          "label": [
+            60,
+            235,
+            195,
+            267
+          ],
+          "font": 25,
+          "blankInkRatio": 0.00625
+        },
+        {
+          "text": "3. 擷取螢幕",
+          "box": [
+            145,
+            180,
+            244,
+            230
+          ],
+          "label": [
+            249,
+            229,
+            384,
+            261
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "4. 直接貼上截圖",
+          "box": [
+            249,
+            192,
+            591,
+            216
+          ],
+          "label": [
+            598,
+            186,
+            783,
+            218
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        }
+      ],
+      "source": "isolated actual browser/native authoring capture"
+    },
+    {
+      "file": "02-chooser.png",
+      "originalSHA": "f7c291b443c2d7e8f7dab5e40d0bfd68cbdc04dc1619034fcd260344763435fd",
+      "annotatedSHA": "f5e67fdf52195f6e792741cb2902a7a3a6039dd04ad74787a0e2410d06619f5b",
+      "width": 1440,
+      "height": 1000,
+      "annotations": [
+        {
+          "text": "1. 選圖片資料夾",
+          "box": [
+            245,
+            160,
+            369,
+            186
+          ],
+          "label": [
+            245,
+            123,
+            430,
+            155
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        }
+      ],
+      "source": "isolated actual browser/native authoring capture"
+    },
+    {
+      "file": "03-selected.png",
+      "originalSHA": "bba24b037fef1f1e8ee18b1f56bea0be23977a0643d92ca9dd6efc6f0c97c4f4",
+      "annotatedSHA": "beab976ed458e74b51fafeedf5f4c19a68c5e62bb1c7625ff1a3fde8736ae964",
+      "width": 1440,
+      "height": 1000,
+      "annotations": [
+        {
+          "text": "1. 選好圖片",
+          "box": [
+            619,
+            97,
+            739,
+            129
+          ],
+          "label": [
+            619,
+            134,
+            754,
+            165
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "2. 按開啟",
+          "box": [
+            1115,
+            872,
+            1201,
+            907
+          ],
+          "label": [
+            1000,
+            849,
+            1110,
+            881
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        }
+      ],
+      "source": "isolated actual browser/native authoring capture"
+    },
+    {
+      "file": "04-uploaded.png",
+      "originalSHA": "0c316549fa8cdf849f8683bf61f7747cde31573d695640904a0811aea1b11a0c",
+      "annotatedSHA": "751d86d1a0ea70d5fc35b92e20be21fc0ff6ccf565c4f2dd0e0adb0450f544b0",
+      "width": 1265,
+      "height": 1391,
+      "annotations": [
+        {
+          "text": "1. 填步驟標題",
+          "box": [
+            357,
+            251,
+            1046,
+            296
+          ],
+          "label": [
+            357,
+            214,
+            517,
+            246
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "2. 按畫紅框",
+          "box": [
+            285,
+            302,
+            389,
+            352
+          ],
+          "label": [
+            285,
+            357,
+            420,
+            389
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "3. 拖出紅框",
+          "box": [
+            304,
+            457,
+            757,
+            503
+          ],
+          "label": [
+            463,
+            508,
+            598,
+            540
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        }
+      ],
+      "source": "isolated actual browser/native authoring capture"
+    },
+    {
+      "file": "05-annotated.png",
+      "originalSHA": "ac48931a5cd50052459adc139b13cd7e348b66f4f5583156a8b38d026ca50121",
+      "annotatedSHA": "6107ebdfc5c550a51db45afbff3723da9ad136c27587035c5fdc115dab7e5574",
+      "width": 1265,
+      "height": 1452,
+      "annotations": [
+        {
+          "text": "1. 輸入紅字說明",
+          "box": [
+            330,
+            1202,
+            1083,
+            1244
+          ],
+          "label": [
+            614,
+            1166,
+            799,
+            1197
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "2. 拖曳微調紅字",
+          "box": [
+            622,
+            431,
+            759,
+            463
+          ],
+          "label": [
+            764,
+            431,
+            949,
+            463
+          ],
+          "font": 25,
+          "blankInkRatio": 0.00338
+        },
+        {
+          "text": "3. 補充下一步",
+          "box": [
+            285,
+            1286,
+            1232,
+            1351
+          ],
+          "label": [
+            285,
+            1356,
+            445,
+            1388
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        }
+      ],
+      "source": "isolated actual browser/native authoring capture"
+    },
+    {
+      "file": "06-insert.png",
+      "originalSHA": "abfbe89bd355a1293418c4a9ee8c3dff7d1a6a0053c7bec4c1b56829a790fbc2",
+      "annotatedSHA": "af3195b57775ce3f2a3e580261edbffd09b738e6363eb279c94c1147e0835ccc",
+      "width": 1265,
+      "height": 1452,
+      "annotations": [
+        {
+          "text": "1. 插入圖片",
+          "box": [
+            377,
+            463,
+            476,
+            513
+          ],
+          "label": [
+            481,
+            382,
+            616,
+            414
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "2. 插入文字",
+          "box": [
+            481,
+            463,
+            580,
+            513
+          ],
+          "label": [
+            585,
+            472,
+            720,
+            504
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        }
+      ],
+      "source": "isolated actual browser/native authoring capture"
+    },
+    {
+      "file": "07-sorted.png",
+      "originalSHA": "fc2d7e8a952960b43f7f5c7620a830ed8c28d2306e5841e3398bac9722268cf1",
+      "annotatedSHA": "06da6e4eceb2800c62a2ae741b4c3682108946aa6de3792f6e1627e0ab9b824c",
+      "width": 1280,
+      "height": 900,
+      "annotations": [
+        {
+          "text": "1. 拖排序",
+          "box": [
+            41,
+            310,
+            69,
+            345
+          ],
+          "label": [
+            77,
+            263,
+            187,
+            296
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "2. 填寫操作內容",
+          "box": [
+            285,
+            332,
+            1247,
+            496
+          ],
+          "label": [
+            673,
+            295,
+            858,
+            327
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "3. 預覽PDF",
+          "box": [
+            1014,
+            30,
+            1131,
+            80
+          ],
+          "label": [
+            835,
+            39,
+            966,
+            71
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "4. 匯出HTML",
+          "box": [
+            1138,
+            30,
+            1260,
+            80
+          ],
+          "label": [
+            1114,
+            83,
+            1262,
+            115
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        }
+      ],
+      "source": "isolated actual browser/native authoring capture"
+    },
+    {
+      "file": "09-preview.png",
+      "originalSHA": "23b518feba538f29ef31fd7492f75428840363860a4949fc71ea848d7fd3b3a5",
+      "annotatedSHA": "06883db77e63ac78d3814cb308646518b0cbb6861ff5e53d1ed8eeac7b056e37",
+      "width": 1265,
+      "height": 1308,
+      "annotations": [
+        {
+          "text": "1. 列印或儲存PDF",
+          "box": [
+            80,
+            108,
+            186,
+            154
+          ],
+          "label": [
+            191,
+            115,
+            397,
+            147
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "2. 核對步驟順序",
+          "box": [
+            80,
+            173,
+            1185,
+            210
+          ],
+          "label": [
+            540,
+            136,
+            725,
+            168
+          ],
+          "font": 25,
+          "blankInkRatio": 0.0
+        }
+      ],
+      "source": "isolated actual browser/native authoring capture"
+    },
+    {
+      "file": "10-mobile-start.png",
+      "originalSHA": "5cec980efe499f58aa40695c65834c6945f4529f8bbe7d61aad6685250fb7a00",
+      "annotatedSHA": "9650494a4f7579f2ee414e0a9895d0df693e2ab00516385e805ae8246e021f01",
+      "width": 390,
+      "height": 803,
+      "annotations": [
+        {
+          "text": "1. 填手冊名稱",
+          "box": [
+            95,
+            154,
+            369,
+            199
+          ],
+          "label": [
+            95,
+            204,
+            194,
+            227
+          ],
+          "font": 15,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "2. 選截圖",
+          "box": [
+            8,
+            249,
+            192,
+            299
+          ],
+          "label": [
+            197,
+            222,
+            266,
+            245
+          ],
+          "font": 15,
+          "blankInkRatio": 0.0
+        }
+      ],
+      "source": "isolated actual browser/native authoring capture"
+    },
+    {
+      "file": "11-mobile-edit.png",
+      "originalSHA": "679639353c8fae9a367f47b4bb424d4e78277100c0ea912d44a597a522ee9a7b",
+      "annotatedSHA": "a301f5876147417b305a0ede847ded88b0a4c4e6ecf19dd310d6dbbd1698e19d",
+      "width": 390,
+      "height": 1188,
+      "annotations": [
+        {
+          "text": "1. 填步驟標題",
+          "box": [
+            17,
+            513,
+            187,
+            558
+          ],
+          "label": [
+            192,
+            548,
+            291,
+            571
+          ],
+          "font": 15,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "2. 按畫紅框",
+          "box": [
+            17,
+            564,
+            121,
+            614
+          ],
+          "label": [
+            126,
+            577,
+            210,
+            600
+          ],
+          "font": 15,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "3. 新增步驟",
+          "box": [
+            222,
+            399,
+            319,
+            446
+          ],
+          "label": [
+            222,
+            372,
+            306,
+            394
+          ],
+          "font": 15,
+          "blankInkRatio": 0.0
+        }
+      ],
+      "source": "isolated actual browser/native authoring capture"
+    },
+    {
+      "file": "12-pdf-result.png",
+      "originalSHA": "e3d0ced80fb61b19819d32029d7d73ff788e05c792b199f458e09eea28cf9a50",
+      "annotatedSHA": "711dcd900fa050c905d61f0ed69b7ad7cb2236b7c38ecaec7b89a7df72cba91e",
+      "width": 596,
+      "height": 843,
+      "annotations": [
+        {
+          "text": "1. 確認圖文成果",
+          "box": [
+            0,
+            143,
+            104,
+            164
+          ],
+          "label": [
+            109,
+            141,
+            223,
+            165
+          ],
+          "font": 15,
+          "blankInkRatio": 0.0
+        }
+      ],
+      "source": "actual browser PDF rendered on white paper"
+    },
+    {
+      "file": "13-mobile-annotated.png",
+      "originalSHA": "aa2671abec952e110209ebdc7be0020913eaaa22ab80efbb01818a49c6dacdb7",
+      "annotatedSHA": "12594e71a84714e8a521ac58d803f4dcf99656061944fa1d95ed58740f24c672",
+      "width": 390,
+      "height": 1686,
+      "annotations": [
+        {
+          "text": "1. 填紅字",
+          "box": [
+            56,
+            1301,
+            311,
+            1342
+          ],
+          "label": [
+            149,
+            1273,
+            218,
+            1296
+          ],
+          "font": 15,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "2. 拖框調整",
+          "box": [
+            107,
+            767,
+            349,
+            805
+          ],
+          "label": [
+            18,
+            750,
+            102,
+            773
+          ],
+          "font": 15,
+          "blankInkRatio": 0.0
+        },
+        {
+          "text": "3. 匯出HTML",
+          "box": [
+            123,
+            77,
+            232,
+            122
+          ],
+          "label": [
+            123,
+            127,
+            214,
+            150
+          ],
+          "font": 15,
+          "blankInkRatio": 0.0
+        }
+      ],
+      "source": "existing actual WebKit authoring capture 20084c7"
+    }
+  ],
+  "sourceProductCommit": "3644b7c3fe7b4644769d152d0687594ff45a5b92",
+  "sourceCaptureCommit": "172782ce10debf8a934d4000a65afaa327c01e23",
+  "actualBrowserPDFSHA": "0c0a5d99f5546e940745bd676a42984634e06a9586b1df730dd1bce62c951eb3",
+  "actualExportHTMLSHA": "73dd4de063e1247e83c5d9a5944c8daa50f2e8e95bf9b4959aa1fabc0b872dfa"
+}
