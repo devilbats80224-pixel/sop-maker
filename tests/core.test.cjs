@@ -78,3 +78,33 @@ test('grouped reimport and arbitrary restoration preserve original group order a
 test('editable arrows keep original normalized endpoints, direction, horizontal line geometry and portable export',()=>{const d=c.fresh(),s=c.addStep(d,fixture()).step;const a=c.addArrow(s,{x:.2,y:.4},{x:.75,y:.4});assert.ok(a&&c.isArrow(a));assert.equal(a.start.x,.2);assert.equal(a.end.x,.75);assert.ok(a.rect.h>0);c.moveArrow(a,-.9,.9,s.w,s.h);assert.equal(a.start.x,0);assert.equal(a.end.y,1);c.setArrowEndpoint(a,'end',{x:.1,y:.1},s.w,s.h);assert.equal(a.end.y,.1);assert.deepEqual(c.validate(d).steps[0].marks[0].start,a.start);const rendered=c.exportHTML(d);assert.match(rendered,/class="arrow-art"/);assert.match(rendered,/<polygon/);assert.ok(rendered.includes(s.data));assert.equal(c.addArrow(s,{x:.2,y:.2},{x:.2,y:.2}),null);const bad=c.copy(d);bad.steps[0].marks[0].end.x=2;assert.throws(()=>c.validate(bad));});
 
 test('arrow endpoints survive actual source dimension replacement without invalid backup',()=>{const d=c.fresh(),s=c.addStep(d,fixture()).step,a=c.addArrow(s,{x:.1,y:.2},{x:.8,y:.2});const oldStart=c.copy(a.start),oldEnd=c.copy(a.end);c.replaceImage(d,s.id,{...fixture('e'.repeat(64)),w:1400,h:220});assert.deepEqual(a.start,oldStart);assert.deepEqual(a.end,oldEnd);assert.equal(a.rect.h,1/220);assert.equal(c.validate(d).steps.length,1);});
+test('automatic draft suggestions use exact source SHA and confirmed visible control, never overwrite human edits or duplicate on reuse',()=>{const d=c.fresh(),s=c.addStep(d,fixture()).step;const r={x:.3,y:.35,w:.12,h:.06},p={imageSHA:s.sha,key:'source-ui-control-1',rect:r,text:'點選「Apply」',evidence:'visible-control',kind:'control',confidence:.95};assert.equal(c.applyAutomaticDrafts(s,[{...p,imageSHA:'b'.repeat(64)},{...p,key:'unknown',evidence:'unknown'}],()=>true).length,0);const a=c.applyAutomaticDrafts(s,[p],()=>true)[0];assert.ok(a&&a.observed.draft);assert.equal(a.text,p.text);assert.equal(a.observed.autoDraftKey,p.key);a.text='我修改過的文字';assert.equal(c.applyAutomaticDrafts(s,[p],()=>true).length,0);assert.equal(a.text,'我修改過的文字');assert.equal(c.validate(d).steps[0].marks.length,1);});
+
+test('small local OCR candidates are same-source, exact labels only, and never imply an operation',()=>{
+ const sha='a'.repeat(64),rect={x:.10,y:.42,w:.02,h:.012},region={x:.09,y:.40,w:.05,h:.05};
+ const refinements=[{imageSHA:sha,region,candidates:[{text:'查 詢',confidence:.93,rect},{text:'RE',confidence:.99,rect},{text:'查詢 管理 已內座公開預設資料',confidence:.99,rect},{text:'反但',confidence:.99,rect},{text:'關閉',confidence:.91,rect:{...rect,x:.3}},{text:'反查',confidence:.49,rect}]},{imageSHA:'b'.repeat(64),region,candidates:[{text:'反查',confidence:.99,rect}]}];
+ const result=c.suggestControlCandidates({imageSHA:sha,width:1265,height:924,refinements});
+ assert.equal(result.imageSHA,sha);assert.equal(result.candidates.length,1);assert.equal(result.candidates[0].text,'查 詢');assert.equal(result.candidates[0].requiresReview,true);assert.equal(result.candidates[0].evidence,'local-ocr-text');
+});
+test('persisted local crop candidates are same-source, validated and dismissed drafts stay dismissed',()=>{const d=c.fresh(),s=c.addStep(d,fixture()).step,r={x:.2,y:.2,w:.2,h:.1};const v=[{imageSHA:s.sha,key:'1:2:3:4',region:r,candidates:[{text:'查詢',rect:r,confidence:.93}]}];assert.deepEqual(c.saveOCRRefinements(s,v),v);assert.deepEqual(c.getOCRRefinements(c.validate(d).steps[0]),v);const p={imageSHA:s.sha,key:'k',rect:r,text:'點選查詢',evidence:'local-ocr-text',kind:'control',confidence:.9};const m=c.applyAutomaticDrafts(s,[p],()=>true)[0];c.dismissAutoDraft(s,m);s.marks=[];assert.equal(c.applyAutomaticDrafts(s,[p],()=>true).length,0);c.replaceImage(d,s.id,fixture('f'.repeat(64)));assert.equal(c.getOCRRefinements(s),null);assert.equal(s.dismissedAutoDraftKeys,undefined);});
+
+test('adjacent screenshot result suggestion requires stable geometry and new content, never names a click or copies a number',()=>{
+ const make=(sha,h,rows)=>({sha,w:1000,h,ocrReading:{imageSHA:sha,candidates:rows.map(([text,x,y,w,ht,confidence=.9])=>({text,confidence,rect:{x:x/1000,y:y/h,w:w/1000,h:ht/h}}))}});
+ const anchors=[['資料管理',10,10,80,16],['公開資訊',10,35,80,16],['查詢條件',10,60,80,16]];
+ const previous=make('a'.repeat(64),700,[...anchors,['A123-456',15,100,75,15],['既有結果：A123-456',20,150,300,18]]);
+ const current=make('b'.repeat(64),800,[...anchors,['A123-456',15,100,75,15],['既有 結果Ａ：A123-456',20,150,300,18],['新資料內容與檢查資料：A123-456',20,240,300,18]]);
+ const s=c.suggestStatusCandidates({step:current,previous});assert.equal(s.candidates.length,1);assert.equal(s.candidates[0].rect.y,240/800);assert.equal(s.candidates[0].kind,'status');assert.equal(s.candidates[0].evidence,'state-change');assert.equal(s.candidates[0].requiresReview,true);assert.ok(!/A123|點選|按下/u.test(s.candidates[0].text));assert.equal(c.suggestStatusCandidates({step:{...current,ocrReading:{...current.ocrReading,imageSHA:'c'.repeat(64)}},previous}).candidates.length,0);assert.equal(c.suggestStatusCandidates({step:current,previous:make('d'.repeat(64),700,[['A123-456',15,100,75,15]])}).candidates.length,0);
+});
+
+test('placeholder plus same-location literal and following result supports input instruction; unrelated frame cannot',()=>{
+ const make=(sha,h,rows)=>({sha,w:1000,h,ocrReading:{imageSHA:sha,candidates:rows.map(([text,x,y,w,ht,confidence=.9])=>({text,confidence,rect:{x:x/1000,y:y/h,w:w/1000,h:ht/h}}))}});
+ const anchors=[['資料管理',10,10,80,16],['公開資訊',10,35,80,16],['查詢條件',10,60,80,16]];
+ const first=make('1'.repeat(64),700,[...anchors,['輸入',15,100,30,15]]);
+ const second=make('2'.repeat(64),700,[...anchors,['A123-456',15,100,70,15]]);
+ const third=make('3'.repeat(64),800,[...anchors,['A123-456',15,100,70,15],['項目：A123-456 名稱：設備 未確認資料',20,240,350,20]]);
+ const inp=c.suggestInputCandidates({step:first,next:second,after:third});assert.equal(inp.candidates.length,1);assert.equal(inp.candidates[0].text,'輸入要查詢的項目（例如 A123-456）');
+ assert.equal(c.suggestInputCandidates({step:first,next:second,after:make('4'.repeat(64),800,anchors)}).candidates.length,0);
+ const region={x:.10,y:.17,w:.05,h:.05},rect={x:.11,y:.18,w:.02,h:.02},refinements=[{imageSHA:second.sha,region,candidates:[{text:'查詢',confidence:.93,rect}]}];
+ assert.equal(c.suggestActionCandidates({step:second,next:third,refinements}).candidates[0].text,'按「查詢」');
+ assert.equal(c.suggestActionCandidates({step:second,next:first,refinements}).candidates.length,0);
+});

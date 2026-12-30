@@ -22,7 +22,7 @@
   const isText=s=>s?.kind==='text';
   function addStep(doc,data,index=doc.steps.length){const old=doc.steps.find(s=>!isText(s)&&s.sha===data.sha);if(old)return {step:old,duplicate:true};const removed=doc.trash.findIndex(s=>!isText(s)&&s.sha===data.sha);if(removed>=0){const step=doc.trash[removed];if(step.groupId){restoreStep(doc,step.id);return {step,restored:true,duplicate:true};}doc.trash.splice(removed,1);delete step.trashIndex;delete step.trashOrder;doc.steps.splice(clamp(index,0,doc.steps.length),0,step);return {step,restored:true,duplicate:true};}const step={id:uid(),kind:'image',sha:data.sha,data:data.data,w:data.w,h:data.h,title:'操作畫面',note:'',marks:[],...(validTime(data.sourceTime)?{sourceTime:data.sourceTime}:{})};doc.steps.splice(clamp(index,0,doc.steps.length),0,step);return {step,duplicate:false};}
   function addTextStep(doc,index=doc.steps.length){const step={id:uid(),kind:'text',title:'文字說明',note:'',marks:[]};doc.steps.splice(clamp(index,0,doc.steps.length),0,step);return step;}
-  function replaceImage(doc,id,data){const s=doc.steps.find(x=>x.id===id);if(!s||isText(s))return {ok:false};if(s.sha===data.sha)return {ok:true,unchanged:true};if([...doc.steps,...doc.trash].some(a=>a.id!==id&&!isText(a)&&a.sha===data.sha))return {ok:false,duplicate:true};Object.assign(s,{sha:data.sha,data:data.data,w:data.w,h:data.h});if(validTime(data.sourceTime))s.sourceTime=data.sourceTime;else delete s.sourceTime;delete s.ocrReading;for(const m of s.marks){if(isArrow(m))m.rect=arrowRect(m.start,m.end,s.w,s.h);if(m.label)m.label.safe=false;}return {ok:true};}
+  function replaceImage(doc,id,data){const s=doc.steps.find(x=>x.id===id);if(!s||isText(s))return {ok:false};if(s.sha===data.sha)return {ok:true,unchanged:true};if([...doc.steps,...doc.trash].some(a=>a.id!==id&&!isText(a)&&a.sha===data.sha))return {ok:false,duplicate:true};Object.assign(s,{sha:data.sha,data:data.data,w:data.w,h:data.h});if(validTime(data.sourceTime))s.sourceTime=data.sourceTime;else delete s.sourceTime;delete s.ocrReading;delete s.ocrRefinement;delete s.dismissedAutoDraftKeys;for(const m of s.marks){if(isArrow(m))m.rect=arrowRect(m.start,m.end,s.w,s.h);if(m.label)m.label.safe=false;}return {ok:true};}
   function deleteSteps(doc,ids){const wanted=new Set(ids),old=doc.steps.slice(),order=old.map(s=>s.id),removed=old.filter(s=>wanted.has(s.id));if(!removed.length)return false;doc.steps=old.filter(s=>!wanted.has(s.id));for(const s of removed){const i=order.indexOf(s.id);s.trashIndex=i;s.trashOrder=order.slice();doc.trash.push(s);}return true;}
   function deleteStep(doc,id){return deleteSteps(doc,[id]);}
   function restoreStep(doc,id){const i=doc.trash.findIndex(s=>s.id===id);if(i<0)return false;if(!isText(doc.trash[i])&&doc.steps.some(s=>!isText(s)&&s.sha===doc.trash[i].sha))return false;const [s]=doc.trash.splice(i,1);let at=Number.isInteger(s.trashIndex)?clamp(s.trashIndex,0,doc.steps.length):doc.steps.length;const order=Array.isArray(s.trashOrder)?s.trashOrder:[],pos=order.indexOf(id);if(pos>=0){const next=order.slice(pos+1).find(x=>doc.steps.some(v=>v.id===x)),previous=order.slice(0,pos).reverse().find(x=>doc.steps.some(v=>v.id===x));if(next)at=doc.steps.findIndex(v=>v.id===next);else if(previous)at=doc.steps.findIndex(v=>v.id===previous)+1;}if(s.groupId){const siblings=doc.steps.filter(x=>x.groupId===s.groupId);if(siblings.length){const following=order.slice(pos+1).find(x=>siblings.some(v=>v.id===x));at=following?doc.steps.findIndex(v=>v.id===following):doc.steps.indexOf(siblings.at(-1))+1;}}if(at>0&&at<doc.steps.length&&doc.steps[at-1].groupId&&doc.steps[at-1].groupId===doc.steps[at].groupId&&doc.steps[at].groupId!==s.groupId){const g=doc.steps[at].groupId;at=doc.steps.findLastIndex(x=>x.groupId===g)+1;}delete s.trashIndex;delete s.trashOrder;doc.steps.splice(at,0,s);normalizeGroups(doc);return true;}
@@ -61,7 +61,7 @@
     for(const s of [...input.steps,...input.trash]){if(!s||typeof s.id!=='string'||ids.has(s.id)||typeof s.title!=='string'||typeof s.note!=='string'||!Array.isArray(s.marks))throw Error('備份內有不正確的步驟');
       if(isText(s)){if(s.marks.length||s.data||s.sha)throw Error('文字步驟格式不正確');ids.add(s.id);continue;}
       if(s.groupId!==undefined&&(typeof s.groupId!=='string'||!s.groupId||s.groupId.length>160))throw Error('圖片群組格式不正確');if((s.kind&&s.kind!=='image')||typeof s.sha!=='string'||!/^([a-f0-9]{64})$/.test(s.sha)||hash.has(s.sha)||!imageURL.test(s.data)||!Number.isInteger(s.w)||!Number.isInteger(s.h)||s.w<=0||s.h<=0)throw Error('備份內有不正確或重複的截圖');
-      if(s.sourceTime!==undefined&&!validTime(s.sourceTime))throw Error('圖片時間資料不正確');if(s.ocrReading!==undefined){const r=s.ocrReading;if(!short(r?.recipe)||r.imageSHA!==s.sha||validateOCR(r,s.sha).length!==r.candidates.length)throw Error('圖片辨識備份不正確');}ids.add(s.id);hash.add(s.sha);const markids=new Set();
+      if(s.sourceTime!==undefined&&!validTime(s.sourceTime))throw Error('圖片時間資料不正確');if(s.ocrRefinement!==undefined&&!validRefinement(s.ocrRefinement,s.sha))throw Error('局部辨識備份不正確');if(s.dismissedAutoDraftKeys!==undefined&&(!Array.isArray(s.dismissedAutoDraftKeys)||s.dismissedAutoDraftKeys.length>1000||s.dismissedAutoDraftKeys.some(k=>!short(k))))throw Error('已取消的草稿格式不正確');if(s.ocrReading!==undefined){const r=s.ocrReading;if(!short(r?.recipe)||r.imageSHA!==s.sha||validateOCR(r,s.sha).length!==r.candidates.length)throw Error('圖片辨識備份不正確');}ids.add(s.id);hash.add(s.sha);const markids=new Set();
       for(const m of s.marks){if(isArrow(m)&&(!validPoint(m.start)||!validPoint(m.end)||arrowLength(m.start,m.end,s.w,s.h)<=0||!['x','y','w','h'].every(k=>Math.abs(m.rect?.[k]-arrowRect(m.start,m.end,s.w,s.h)[k])<1e-8)))throw Error('箭頭座標不正確');if(!m||typeof m.id!=='string'||markids.has(m.id)||!validRect(m.rect)||typeof m.text!=='string'||(m.label!==null&&!validRect(m.label)))throw Error('備份內有不正確的紅框');markids.add(m.id);}
     }
     const groupIds=new Set();for(const g of stepGroups(input.steps)){const id=g[0].groupId;if(id){if(groupIds.has(id)||g.some(isText))throw Error('圖片群組必須相鄰');groupIds.add(id);}}if(input.lexicon!==undefined&&(!Array.isArray(input.lexicon)||input.lexicon.length>100000||input.lexicon.some(r=>!termRow(r?.source,r?.target,r?.scope,r?.origin))))throw Error('詞庫備份格式不正確。');
@@ -138,6 +138,15 @@
   }
   function saveOCRReading(step,recipe,rows){if(!step||isText(step)||!short(recipe))throw Error('辨識資料格式不正確');const rec={schema:'sop-ocr-candidates-v1',recipe,imageSHA:step.sha,candidates:rows};rec.candidates=validateOCR(rec,step.sha);step.ocrReading=rec;return rec.candidates;}
   function getOCRReading(step,recipe){const r=step?.ocrReading;if(!r||r.recipe!==recipe||r.imageSHA!==step.sha)return null;try{return validateOCR(r,step.sha);}catch{return null;}}
+  const refinementVersion='local-control-v1';
+  function validRefinement(record,sha){return record?.imageSHA===sha&&record.version===refinementVersion&&record.complete===true&&(record.resultContexts===undefined||Array.isArray(record.resultContexts)&&record.resultContexts.length<=50&&record.resultContexts.every(x=>/^[a-f0-9]{64}$/u.test(x)))&&Array.isArray(record.results)&&record.results.length<=30&&record.results.every(r=>r?.imageSHA===sha&&short(r.key)&&validRect(r.region)&&Array.isArray(r.candidates)&&r.candidates.length<=200&&r.candidates.every(v=>short(v?.text)&&validRect(v.rect)&&(v.confidence===null||Number.isFinite(v.confidence)&&v.confidence>=0&&v.confidence<=1)));}
+  function saveOCRRefinements(step,results,{resultContexts=step.ocrRefinement?.resultContexts||[]}={}){const r={imageSHA:step.sha,version:refinementVersion,complete:true,results:copy(results),resultContexts:[...new Set(resultContexts)].slice(-50)};if(!validRefinement(r,step.sha))throw Error('局部辨識結果不正確');step.ocrRefinement=r;return r.results;}
+  function getOCRRefinements(step){return step&&validRefinement(step.ocrRefinement,step.sha)?step.ocrRefinement.results:null;}
+  function dismissAutoDraft(step,mark){const k=mark?.observed?.autoDraftKey;if(!short(k))return;step.dismissedAutoDraftKeys=[...new Set([...(step.dismissedAutoDraftKeys||[]),k])];}
+  // Only source-bound control proposals from the local evidence resolver enter this path.
+  // A proposal is an editable draft, not evidence of an action having been performed.
+  function applyAutomaticDrafts(step,proposals,blank){const added=[];if(!step||isText(step)||!Array.isArray(proposals))return added;for(const p of proposals.slice(0,6)){if(!p||p.imageSHA!==step.sha||!short(p.key)||!short(p.text)||!validRect(p.rect)||!['visible-control','state-change','visible-photo-label','local-ocr-text'].includes(p.evidence)||!['control','photo','status','input'].includes(p.kind))continue;if(step.dismissedAutoDraftKeys?.includes(p.key)||step.marks.some(m=>m.observed?.autoDraftKey===p.key||overlaps(m.rect,p.rect)&&Math.min(m.rect.w*m.rect.h,p.rect.w*p.rect.h)/Math.max(m.rect.w*m.rect.h,p.rect.w*p.rect.h)>.75&&Math.abs(m.rect.x-p.rect.x)<.015&&Math.abs(m.rect.y-p.rect.y)<.015))continue;
+    const m=addMark(step,p.rect,true);if(!m)continue;m.text=p.text.trim();m.observed={source:'ocr-candidate',label:typeof p.label==='string'?p.label:p.text,role:'other',draft:true,autoDraftKey:p.key,evidence:p.evidence,confidence:Number.isFinite(p.confidence)?p.confidence:null};const n=step.marks.indexOf(m)+1,blocks=[...step.marks.map(x=>x.rect),...step.marks.filter(x=>x.id!==m.id&&x.label).map(x=>x.label)];m.label=placeLabel(m.rect,labelSize(n+' '+m.text,step.w,step.h),blocks,blank);for(const old of step.marks)if(old!==m&&old.label&&(overlaps(old.label,m.rect,.002)||(m.label&&overlaps(old.label,m.label,.002))))old.label.safe=false;added.push(m);}if(added.length&&step.title==='操作畫面'&&step.marks.length===added.length){const first=proposals.find(p=>p.key===added[0].observed.autoDraftKey),text=added[0].text.replace(/（例如[^）]*）|（請核對）/gu,'').trim();if(text)step.title=(first?.kind==='status'?'查看結果':text).slice(0,70);}return added;}
   function addOCRMark(step,row,rows=[],selectedAction=false){
     if(!row||!short(row.text)||!validRect(row.rect))return null;
     const old=step.marks.find(m=>m.observed?.source==='ocr-candidate'&&termKey(m.observed.label)===termKey(row.text)&&['x','y','w','h'].every(k=>Math.abs(m.rect[k]-row.rect[k])<.003));if(old)return old;
@@ -145,6 +154,98 @@
     m.text=selectedAction?describeTarget({role:'button',label:row.text},rows):describeTarget({role:'other',label:row.text},rows);
     m.observed={source:'ocr-candidate',label:row.text,role:selectedAction?'user-selected':'other',draft:true,confidence:row.confidence,...(term?{term:{source:term.source,target:term.target,scope:term.scope,origin:term.origin,candidate:!applicableTerm(term)}}:{})};return m;
   }
-  const api={isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,addOCRMark};
+  // A local OCR crop is only a visible label candidate, not a recorded
+  // operation. Refuse unknown words (including high-confidence Latin
+  // misreadings), large mixed lines and candidates outside the exact region.
+  function suggestControlCandidates({imageSHA,width,height,refinements=[]}={}){
+    if(!/^[a-f0-9]{64}$/u.test(imageSHA??'')||!Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0)return {imageSHA,candidates:[]};
+    const labels=new Set([...uiTerms.flatMap(t=>[t.source,t.target]),'反查','搜尋','查詢','返回','完成','開始','停止','重試','清除','重設','取消'].map(v=>termKey(v).replace(/(?<=[㐀-鿿])\s+(?=[㐀-鿿])/gu,'')));
+    const out=[];
+    for(const ref of refinements){
+      if(ref?.imageSHA!==imageSHA||!validRect(ref.region)||!Array.isArray(ref.candidates))continue;
+      const q=ref.region;if(q.w*width>350||q.h*height>160)continue;
+      for(const row of ref.candidates){
+        if(!short(row?.text)||!validRect(row.rect)||!(row.confidence>=.65))continue;
+        const a=row.rect,k=termKey(row.text).replace(/(?<=[㐀-鿿])\s+(?=[㐀-鿿])/gu,'');
+        if(!labels.has(k)||a.w*width>180||a.h*height>70||a.x<q.x-1/width||a.y<q.y-1/height||a.x+a.w>q.x+q.w+1/width||a.y+a.h>q.y+q.h+1/height)continue;
+        if(out.some(v=>termKey(v.text)===k&&overlaps(v.rect,a)))continue;
+        out.push({key:[imageSHA,k,a.x,a.y,a.w,a.h].join(':'),text:row.text.trim(),rect:copy(a),confidence:row.confidence,kind:'control',evidence:'local-ocr-text',reason:'原圖小區可辨識操作文字；請確認是否就是這一步的操作目標。',requiresReview:true});
+      }
+    }
+    return {imageSHA,candidates:out.slice(0,8)};
+  }
+  // Consecutive same-layout screenshot text can prove a newly visible
+  // result, but cannot prove which control was used. Never copy OCR numbers
+  // into an instruction or claim the action was executed.
+  function suggestStatusCandidates({step,previous,refinements=[]}={}){
+    const ready=s=>s&&/^[a-f0-9]{64}$/u.test(s.sha??'')&&Number.isFinite(s.w)&&Number.isFinite(s.h)&&s.w>0&&s.h>0&&s.ocrReading?.imageSHA===s.sha&&Array.isArray(s.ocrReading.candidates);
+    if(!ready(step)||!ready(previous)||step.sha===previous.sha||Math.abs(step.w/previous.w-1)>.02)return {imageSHA:step?.sha,candidates:[]};
+    const rows=s=>s.ocrReading.candidates.filter(r=>short(r?.text)&&validRect(r.rect)&&r.confidence>=.5);
+    const a=rows(previous),b=rows(step),norm=t=>termKey(t).replace(/\s+/gu,''),at=(r,s)=>({x:r.rect.x*s.w,y:r.rect.y*s.h,w:r.rect.w*s.w,h:r.rect.h*s.h});
+    const near=(p,q)=>Math.abs(p.x-q.x)<=6&&Math.abs(p.y-q.y)<=6;
+    // Require independent unchanged anchors, not just two screenshots with
+    // the same dimensions or a coincidentally identical identifier.
+    const stable=new Set();for(const r of b){const k=norm(r.text);if(k.length<3)continue;if(a.some(z=>norm(z.text)===k&&near(at(z,previous),at(r,step))))stable.add(k);}
+    if(stable.size<3)return {imageSHA:step.sha,candidates:[]};
+    const tokens=t=>[...t.matchAll(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/gu)].map(m=>m[0].replace(/-/gu,'').toUpperCase()).filter(z=>z.length>=4&&/\d/u.test(z)&&(/[A-Z]/u.test(z)||z.length>=6));
+    const out=[];
+    for(const r of b){const k=norm(r.text),p=at(r,step);if(k.length<10||k.length>140||!/[㐀-鿿]/u.test(k)||p.w<120||p.h<7||p.h>60||a.some(z=>norm(z.text)===k))continue;
+      const ids=tokens(r.text);if(!ids.length)continue;
+      // OCR spelling on an unchanged already-visible row can fluctuate. A
+      // matched prior identifier at the same physical row is not new status.
+      if(a.some(z=>{const q=at(z,previous),vertical=Math.max(0,Math.min(q.y+q.h,p.y+p.h)-Math.max(q.y,p.y)),horizontal=Math.max(0,Math.min(q.x+q.w,p.x+p.w)-Math.max(q.x,p.x));return vertical>=Math.min(q.h,p.h)*.5&&horizontal>=Math.min(q.w,p.w)*.5&&tokens(z.text).some(t=>ids.includes(t));}))continue;
+      // A prior short value located above the new line, or a long input
+      // field consisting mainly of the same literal and an OCR caret.
+      const witness=a.filter(z=>{const q=at(z,previous),zt=tokens(z.text),plain=norm(z.text);return q.y+q.h+25<p.y&&plain.length<=22&&zt.some(t=>ids.includes(t));}).sort((u,v)=>at(v,previous).y-at(u,previous).y)[0];if(!witness)continue;
+      if(out.some(v=>overlaps(v.rect,r.rect)))continue;
+      const labels=[...r.text.matchAll(/([\p{Script=Han}][\p{Script=Han}\s]{0,10})\s*[:：]/gu)].map(m=>({label:m[1].replace(/\s+/gu,''),x:r.rect.x+r.rect.w*m.index/Math.max(1,r.text.length)}));
+      // Exact independent local read of a label within this new row can
+      // supply missing OCR characters, but never changes the raw full OCR.
+      const local=refinements.filter(z=>z?.imageSHA===step.sha&&validRect(z.region)).flatMap(z=>Array.isArray(z.candidates)?z.candidates:[]).filter(z=>short(z?.text)&&z.confidence>=.65&&validRect(z.rect)&&overlaps(z.rect,r.rect)&&/^[A-Z][A-Z0-9]{1,12}\s*[\p{Script=Han}\s]{2,12}$/u.test(z.text)&&r.text.includes(z.text.match(/^[A-Z][A-Z0-9]+/u)?.[0]??'__')).map(z=>({label:z.text.replace(/\s+/gu,''),x:z.rect.x}));
+      const descriptor=[...new Set([...labels,...local].sort((a,b)=>a.x-b.x).map(z=>z.label))].slice(0,5),text=descriptor.length?'查看下方顯示的'+(descriptor.length>1?descriptor.slice(0,-1).join('、')+'及'+descriptor.at(-1):descriptor[0])+'等資訊（請核對）':'顯示新的結果內容（請核對）';
+      out.push({key:[step.sha,'state',r.rect.x,r.rect.y,r.rect.w,r.rect.h].join(':'),rect:copy(r.rect),text,observedText:r.text,confidence:r.confidence,kind:'status',evidence:'state-change',reason:'同一畫面已有穩定文字錨點，前一張的識別值出現在新顯示的文字行；未推斷點擊行為或數值。',requiresReview:true});
+    }
+    return {imageSHA:step.sha,candidates:out.sort((x,y)=>x.rect.y-y.rect.y).slice(0,2)};
+  }
+  // A placeholder may be described as a suggested input only when the
+  // following screenshot contains a new literal in the same physical
+  // location and a third screenshot confirms that literal/result. A result
+  // label or a visible placeholder supplies the description, never a
+  // presumed domain dictionary.
+  function suggestInputCandidates({step,next,after}={}){
+    const ready=s=>s&&/^[a-f0-9]{64}$/u.test(s.sha??'')&&s.w>0&&s.h>0&&s.ocrReading?.imageSHA===s.sha&&Array.isArray(s.ocrReading.candidates);
+    if(!ready(step)||!ready(next)||!ready(after)||new Set([step.sha,next.sha,after.sha]).size!==3||Math.abs(step.w/next.w-1)>.02||Math.abs(step.w/after.w-1)>.02)return {imageSHA:step?.sha,candidates:[]};
+    const rows=s=>s.ocrReading.candidates.filter(r=>short(r?.text)&&validRect(r.rect)&&r.confidence>=.5),a=rows(step),b=rows(next),c=rows(after),norm=t=>termKey(t).replace(/\s+/gu,''),at=(r,s)=>({x:r.rect.x*s.w,y:r.rect.y*s.h,w:r.rect.w*s.w,h:r.rect.h*s.h});
+    const near=(p,q)=>Math.abs(p.x-q.x)<=18&&Math.abs(p.y-q.y)<=14;
+    const stable=new Set();for(const r of b){const k=norm(r.text);if(k.length>=3&&a.some(z=>norm(z.text)===k&&near(at(z,step),at(r,next))))stable.add(k);}if(stable.size<3)return {imageSHA:step.sha,candidates:[]};
+    const literals=t=>[...t.matchAll(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/gu)].map(m=>({raw:m[0],key:m[0].replace(/-/gu,'').toUpperCase()})).filter(z=>z.key.length>=4&&/\d/u.test(z.key)&&(/[A-Z]/u.test(z.key)||z.key.length>=6));
+    const out=[];
+    for(const p of a){const placeholder=norm(p.text),g=at(p,step);if(!/^輸入(?:[\p{Script=Han}]{1,15}|[0-9]{0,2})$/u.test(placeholder)||g.h<7||g.h>50||g.w>200)continue;
+      const present=b.filter(z=>near(g,at(z,next))&&norm(z.text)!==placeholder&&z.text.length<=22).flatMap(z=>literals(z.text).map(v=>({z,...v})));
+      for(const v of present){const matches=c.filter(z=>near(g,at(z,after))&&literals(z.text).some(t=>t.key===v.key)).flatMap(z=>literals(z.text).filter(t=>t.key===v.key).map(t=>({z,...t}))).sort((x,y)=>y.z.confidence-x.z.confidence||at(x.z,after).w-at(y.z,after).w);const same=matches[0];if(!same||same.z.confidence<.65)continue;
+        // Find the literal in the actual new result, at a distinct location.
+        const result=suggestStatusCandidates({step:after,previous:next}).candidates.find(z=>literals(z.observedText).some(t=>t.key===v.key));if(!result)continue;
+        const rm=result.observedText.match(/([\p{Script=Han}][\p{Script=Han}\s]{0,10})\s*[:：]\s*([A-Za-z0-9-]+)/gu)??[];
+        let field='',specificPlaceholder=false;for(const segment of rm){const split=segment.split(/[:：]/u);if(literals(split[1]??'').some(t=>t.key===v.key))field=split[0].replace(/\s+/gu,'');}
+        // If the original placeholder itself is specific, keep that
+        // wording, taking the shortest complete actual source line.
+        if(!field){const specific=a.filter(z=>near(g,at(z,step))&&/^輸入[\p{Script=Han}\s]{3,25}[vV]?$/u.test(z.text.trim())).sort((x,y)=>x.text.length-y.text.length)[0];if(specific){field=specific.text.replace(/\s+/gu,'').replace(/^輸入|[vV]$/gu,'');specificPlaceholder=true;}}
+        if(!field)continue;
+        const text='輸入'+(specificPlaceholder||/查詢/u.test(field)?field:'要查詢的'+field)+'（例如 '+same.raw+'）';
+        if(!out.some(z=>overlaps(z.rect,p.rect)))out.push({key:[step.sha,'input',p.rect.x,p.rect.y,p.rect.w,p.rect.h].join(':'),rect:copy(p.rect),text,confidence:Math.min(p.confidence,v.z.confidence,same.z.confidence),kind:'input',evidence:'state-change',reason:'原圖同位置的輸入提示，在後一張出現識別值，第三張原位及結果同時可見；建議操作，未聲稱已執行。',requiresReview:true});
+        break;
+      }
+    }
+    return {imageSHA:step.sha,candidates:out.slice(0,3)};
+  }
+  function suggestActionCandidates({step,next,refinements=[]}={}){
+    const controls=suggestControlCandidates({imageSHA:step?.sha,width:step?.w,height:step?.h,refinements}),result=suggestStatusCandidates({step:next,previous:step});
+    if(!result.candidates.length)return {imageSHA:step?.sha,candidates:[]};
+    // The inspected label and following same-screen result provide a
+    // plausible suggested instruction, never proof of an actual click.
+    const labels=/^(查詢|搜尋|反查|search)$/iu;
+    return {imageSHA:step.sha,candidates:controls.candidates.filter(c=>labels.test(c.text.replace(/\s+/gu,''))).map(c=>({...c,text:'按「'+c.text.replace(/\s+/gu,'')+'」',reason:'原圖局部操作文字已辨識；下一張同一畫面顯示新的結果。請核對此操作順序。',evidence:'state-change',requiresReview:true}))};
+  }
+  const api={suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,applyAutomaticDrafts,addOCRMark};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopCore=api;
 })(globalThis);
