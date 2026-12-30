@@ -55,3 +55,21 @@ test('small but real verified checkbox creates an actual red box even on a wide 
  assert.equal(c.addObservedCapture(d,cap).step.marks.length,1);assert.equal(d.steps[0].marks[0].rect.w,13/2560);
  const id=d.steps[0].id;c.deleteStep(d,id);const restored=c.addObservedCapture(d,cap);assert.equal(restored.restored,true);assert.equal(restored.duplicateMark,true);assert.equal(d.steps.length,1);
 });
+test('new batch chronological order is stable, missing time preserves selection and old order stays untouched',()=>{
+ const d=c.fresh(), f=(i,time)=>({sha:String(i).padStart(64,'0'),data:'data:image/png;base64,AA==',w:10,h:10,sourceTime:time});
+ c.addStep(d,f(1,{ms:1700000000000,kind:'file'}));c.addStep(d,f(2,{ms:1600000000000,kind:'file'}));
+ const before=d.steps.map(s=>s.id), rows=[f(3,{ms:1720000000000,kind:'file'}),f(4,{ms:1710000000000,kind:'exif'}),f(5,{ms:1710000000000,kind:'file'})];
+ assert.deepEqual(c.sortIncoming(rows).map(x=>x.sha),[rows[1].sha,rows[2].sha,rows[0].sha]);
+ assert.deepEqual(c.sortIncoming([rows[0],f(6,null),rows[1]]).map(x=>x.sha),[rows[0].sha,f(6,null).sha,rows[1].sha]);
+ const old=d.steps.slice(); for(const x of c.sortIncoming(rows))c.addStep(d,x);
+ assert.deepEqual(d.steps.slice(0,2).map(s=>s.id),before);assert.equal(d.steps[2].sourceTime.kind,'exif');assert.deepEqual(c.validate(d).steps,d.steps);
+});
+test('JPEG EXIF original date with explicit timezone is read without modifying source; invalid bytes held',()=>{
+ const b=Buffer.alloc(128),base=12;b.writeUInt16BE(0xffd8,0);b.writeUInt16BE(0xffe1,2);b.writeUInt16BE(122,4);b.write('Exif\0\0',6,'ascii');b.write('II',base,'ascii');b.writeUInt16LE(42,base+2);b.writeUInt32LE(8,base+4);
+ b.writeUInt16LE(1,base+8);b.writeUInt16LE(0x8769,base+10);b.writeUInt16LE(4,base+12);b.writeUInt32LE(1,base+14);b.writeUInt32LE(26,base+18);
+ b.writeUInt16LE(2,base+26);b.writeUInt16LE(0x9003,base+28);b.writeUInt16LE(2,base+30);b.writeUInt32LE(20,base+32);b.writeUInt32LE(58,base+36);
+ b.writeUInt16LE(0x9011,base+40);b.writeUInt16LE(2,base+42);b.writeUInt32LE(7,base+44);b.writeUInt32LE(78,base+48);
+ b.write('2024:04:05 13:25:00\0',base+58);b.write('+08:00\0',base+78);const a=b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),before=Buffer.from(b);assert.deepEqual(c.jpegCaptureTime(a),{ms:Date.UTC(2024,3,5,5,25),kind:'exif'});assert.deepEqual(b,before);assert.equal(c.jpegCaptureTime(a.slice(0,30)),null);
+});
+test('bulk delete metadata restores any selected subset in either restore order without swapping instructions',()=>{for(const order of [[0,1,2,3],[3,1,2,0]]){const d=c.fresh(),steps=['a','b','c','d'].map(v=>c.addStep(d,fixture(v.repeat(64))).step);c.deleteSteps(d,steps.map(s=>s.id));for(const i of order)c.restoreStep(d,steps[i].id);assert.deepEqual(d.steps.map(s=>s.id),steps.map(s=>s.id));}});
+test('local OCR reading cache is exact SHA/recipe, survives portable backup and invalidates on replaced source',()=>{const d=c.fresh(),s=c.addStep(d,fixture()).step;const r=[{text:'Apply',rect:{x:.1,y:.1,w:.1,h:.1},confidence:.9}];c.saveOCRReading(s,'local-v1',r);assert.deepEqual(c.getOCRReading(c.validate(d).steps[0],'local-v1'),r);assert.equal(c.getOCRReading(s,'different'),null);assert.equal(c.replaceImage(d,s.id,fixture('b'.repeat(64))).ok,true);assert.equal(c.getOCRReading(s,'local-v1'),null);});
