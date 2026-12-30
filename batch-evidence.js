@@ -11,7 +11,7 @@
    pairs.push({key:key(a,b),before:a,after:b,kind,basis,guide:g,photo:p.length===1?p[0]:null});}
   return {known,pairs};
  }
- const content=m=>JSON.stringify({text:m.text,rect:m.rect,label:m.label,lineWidth:m.lineWidth,kind:m.kind,start:m.start,end:m.end});
+ const content=m=>JSON.stringify({text:m.text,rect:m.rect,label:m.label,lineWidth:m.lineWidth,fontSize:m.fontSize,annotationVisible:m.annotationVisible,kind:m.kind,start:m.start,end:m.end});
  function rememberMark(m,pairKey){m.observed={...m.observed,batchPairKey:pairKey,batchOriginal:content(m)};}
  function rememberNote(step,key,note){if(step.note.includes(note))return false;const segment=(step.note?'\n':'')+note;step.note+=segment;step.batchSourceNotes=[...(step.batchSourceNotes||[]),{key,segment}];return true;}
  function prune(doc){const live=pairKeys(doc.steps),positions=new Map(doc.steps.map((s,i)=>[s.id,i]));

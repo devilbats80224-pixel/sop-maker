@@ -19,3 +19,12 @@ test('real supplied font measurement splits dense images and wrapped long instru
  const pages=T.planPages(topic,images,{width:1180,height:780,minimumScale:.52,measure});
  assert.ok(pages.length>=2);assert.deepEqual([...new Set(pages.flatMap(p=>p.images.map(x=>x.id)))],['a','b','c','d']);assert.deepEqual([...new Set(pages.flatMap(p=>p.steps.map(x=>x.number)))],[1,2]);assert.ok(pages.every(p=>p.images.every(x=>x.scale>=.52)));assert.ok(pages.flatMap(p=>p.steps).some(x=>x.action===topic.steps[0].action));
 });
+test('annotation numbering is derived from stable mark identity and current row order, not copied text',()=>{
+ const a=image('a');a.marks=[{id:'first',text:'原動作',rect:{x:.1,y:.1,w:.1,h:.1}},{id:'second',text:'原結果',rect:{x:.2,y:.2,w:.1,h:.1}},{id:'hidden',text:'不顯示文字',rect:{x:.3,y:.3,w:.1,h:.1},annotationVisible:false}];
+ const topic={key:'x',imageIds:['a'],steps:[]},doc={steps:[a]},first=T.topicMedia(topic,doc)[0].marks;
+ const geometry=Object.fromEntries(first.map(m=>[m.id,[m.text,m.rect]]));assert.deepEqual(first.map(m=>[m.id,m.topicNumber]),[['first',1],['second',2],['hidden',undefined]]);
+ a.marks=[a.marks[1],a.marks[0],a.marks[2]];const next=T.topicMedia(topic,doc)[0].marks;
+ assert.deepEqual(next.map(m=>[m.id,m.topicNumber]),[['second',1],['first',2],['hidden',undefined]]);
+ assert.deepEqual(Object.fromEntries(next.map(m=>[m.id,[m.text,m.rect]])),geometry);
+ const pages=T.exportPlan(topic,doc,{measure:(t,w)=>Math.ceil(t.length/(w/10))*18});assert.deepEqual(pages.flatMap(p=>p.steps).filter(x=>x.number>0).map(x=>[x.number,x.action]),[[1,'原結果'],[2,'原動作']]);
+});

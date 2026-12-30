@@ -78,13 +78,13 @@ function annotationRole(m){
 function topicMedia(topic,doc){
  const pairKeys=new Set((topic.steps||[]).map(s=>s.evidence).filter(Boolean));let number=0;
  return (topic.imageIds||[]).map(id=>doc.steps.find(s=>s.id===id)).filter(Boolean).map(s=>{
-  const marks=s.marks.filter(m=>!m.observed?.batchPairKey||pairKeys.has(m.observed.batchPairKey)).map(m=>({...m,topicNumber:++number,topicRole:annotationRole(m)}));
+  const marks=s.marks.filter(m=>!m.observed?.batchPairKey||pairKeys.has(m.observed.batchPairKey)).map(m=>({...m,topicNumber:m.annotationVisible===false?undefined:++number,topicRole:annotationRole(m)}));
   return {...s,marks};
  });
 }
 function exportPlan(topic,doc,{width=1120,height=800,measure}={}){
  const media=topicMedia(topic,doc),pairMap=new Map((topic.steps||[]).map((x,i)=>[x.evidence,{...x,number:-(i+1),role:'summary'}])),covered=new Set(),annotations=[];
- for(const s of media)for(const m of s.marks){const pair=pairMap.get(m.observed?.batchPairKey),first=pair&&!covered.has(pair.evidence);if(first)covered.add(pair.evidence);
+ for(const s of media)for(const m of s.marks.filter(m=>m.annotationVisible!==false)){const pair=pairMap.get(m.observed?.batchPairKey),first=pair&&!covered.has(pair.evidence);if(first)covered.add(pair.evidence);
   annotations.push({number:m.topicNumber,action:m.text,result:first?[pair.action,pair.result].filter(Boolean).join('；'):'',imageIds:[s.id],role:m.topicRole});}
  const sourceRows=[...pairMap.values()].filter(x=>!covered.has(x.evidence));
  const normalized=media.map(s=>{const factor=Math.min(1,width/s.w,(height-100)/s.h);return {...s,w:s.w*factor,h:s.h*factor};});
@@ -114,7 +114,7 @@ function exportPlan(topic,doc,{width=1120,height=800,measure}={}){
    }
    if(chunk.length)chunks.push(chunk);if(!chunks.length)chunks.push(summaries.length?summaries:[{number:0,action:'核對本頁原始畫面；未確認的操作不作指令。',result:'',role:'summary',imageIds:[im.id]}]);
    if(marks.length&&summaries.length)out.push({...p,steps:summaries,media:[]});
-   for(const c of chunks){const area=height-48-textHeight(c)-18,scale=Math.min(imageCap,Math.max(0,area)/im.step.h),selected=new Set(c.filter(x=>x.number>0).map(x=>x.number)),step={...im.step,marks:im.step.marks.filter(m=>!marks.length||selected.has(m.topicNumber))};
+   for(const c of chunks){const area=height-48-textHeight(c)-18,scale=Math.min(imageCap,Math.max(0,area)/im.step.h),selected=new Set(c.filter(x=>x.number>0).map(x=>x.number)),step={...im.step,marks:im.step.marks.filter(m=>m.annotationVisible===false||!marks.length||selected.has(m.topicNumber))};
     out.push({...p,steps:c,media:[{...im,width:step.w*scale,height:step.h*scale,scale,step}],overflow:area<minHeight});
    }
   }
