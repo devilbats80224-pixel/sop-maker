@@ -30,3 +30,17 @@ test('manual source index is local metadata, exact audited action and source ass
  const stale=structuredClone(input);stale.sourceIndex.docs[0].pages[0].nativeSourceSHA='a'.repeat(64);assert.throws(()=>R.mergeBundles(bundle,stale),/未覆寫/);
  assert.equal(R.mergeBundles(bundle,bundle).records.length,1);
 });
+
+test('fresh built-in index provides exact source-pair plans with no imported record; published data is summaries and fingerprints only',()=>{
+ const raw=require('../builtin-manual-source-index.json'),b=R.readBuiltIn(raw),B=require('../batch-evidence.js');
+ assert.equal(b.sourceIndex.docs.length,51);assert.equal(b.sourceIndex.docs.reduce((n,d)=>n+d.pageCount,0),384);assert.equal(b.records.length,2);
+ const text=JSON.stringify(raw);assert.ok(Buffer.byteLength(text)<450000);assert.doesNotMatch(text,/(?:data:image|\/Users\/|\/Volumes\/|\/workspace\/|BEGIN [A-Z ]*PRIVATE KEY)/iu);
+ for(const r of b.records){assert.equal(r.publicSummary,true);assert.equal(r.sourceLineage.operationAuthority,false);assert.notEqual(R.digestText(r.sourceAction),r.sourceLineage.actionSHA);assert.notEqual(R.digestText(r.suggestedActionZh),r.sourceLineage.actionTargetSHA);assert.ok(r.sourceAction.length<100);assert.ok(r.suggestedActionZh.length<120);
+  const steps=[{id:'a',sha:r.before.assetSHA},{id:'b',sha:r.after.assetSHA}],eff=R.effectiveReferences(b);
+  const p=B.plan(steps,null,eff).pairs[0];assert.equal(p.kind,'photo');assert.match(B.photoNote(p.photo),/原廠圖說摘要/);assert.match(B.photoNote(p.photo),/並非清潔完成結果/);
+  assert.equal(B.plan(steps.slice().reverse(),null,eff).pairs[0].kind,'generic');assert.equal(B.plan([steps[0],{id:'other',sha:'0'.repeat(64)}],null,eff).pairs[0].kind,'generic');
+ }
+ assert.throws(()=>R.readBundle(raw));const altered=structuredClone(raw);altered.records[0].before.assetSHA='0'.repeat(64);altered.records[0].before.feature.assetSHA='0'.repeat(64);assert.throws(()=>R.readBuiltIn(altered));const alternate=structuredClone(raw);alternate.records[0].suggestedActionZh+='誤改';assert.throws(()=>R.readBuiltIn(alternate));
+ const local=R.readBundle({schema:'sop-photo-reference-v1',records:[record()]}),snap=JSON.stringify(local);
+ assert.equal(R.effectiveReferences(b,local).records.length,3);assert.equal(JSON.stringify(local),snap);assert.equal(R.effectiveReferences(null,local).records.length,1);
+});

@@ -22,6 +22,6 @@
  }
  function width({cores=2,memory=undefined}={}){return Number.isFinite(memory)&&memory<=2?1:cores>=8&&(!Number.isFinite(memory)||memory>=4)?3:cores>=4?2:1;}
  async function pool(items,n,work){let next=0;const out=Array(items.length);await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{for(;;){const i=next++;if(i>=items.length)return;out[i]=await work(items[i],i);}}));return out;}
- function photoNote(r){return '已核對原圖的原廠方法參考（'+r.sourceId+' 第'+r.page+'頁步驟'+r.step+'，'+(r.translationVerification==='reviewed'?'已核對譯文':'建議中文，尚待核對')+'）：'+r.suggestedActionZh+'\n原廠圖說：'+r.before.sourceCaption+' → '+r.after.sourceCaption+'。'+(r.sourceLineage?.pairRole==='state-to-documented-action'?'原圖顯示待處理狀態與原廠示範動作，並非清潔完成結果。':'')+'不代表照片中已實際執行操作。';}
+ function photoNote(r){return '已核對原圖的原廠方法參考（'+r.sourceId+' 第'+r.page+'頁步驟'+r.step+'，'+(r.translationVerification==='reviewed'?'已核對譯文':'建議中文，尚待核對')+'）：'+r.suggestedActionZh+'\n'+(r.publicSummary?'原廠圖說摘要：':'原廠圖說：')+r.before.sourceCaption+' → '+r.after.sourceCaption+'。'+(r.sourceLineage?.pairRole==='state-to-documented-action'?'原圖顯示待處理狀態與原廠示範動作，並非清潔完成結果。':'')+'不代表照片中已實際執行操作。';}
  const api={plan,key,pairKeys,rememberMark,rememberNote,prune,width,pool,photoNote};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopBatchEvidence=api;
 })(globalThis);
