@@ -7,7 +7,7 @@
  const b64=data=>data.slice(data.indexOf(',')+1);
  function groups(doc,C){return C?.stepGroups?C.stepGroups(doc.steps):doc.steps.reduce((out,s)=>{const prev=out.at(-1);if(s.kind!=='text'&&s.groupId&&prev?.at(-1)?.groupId===s.groupId)prev.push(s);else out.push([s]);return out;},[]);}
  function entries(doc,C){return groups(doc,C).flatMap((group,i)=>group.map((s,j)=>({step:s,title:(i+1)+'．'+s.title+(group.length>1?'（'+(j+1)+'/'+group.length+'）':''),index:i+1,part:j+1})));}
- function effectiveNumbers(s,C){const ns=C.markNumbers(s.marks);return s.marks.map((m,i)=>Object.hasOwn(m,"topicNumber")?m.topicNumber:ns[i]);}
+ function effectiveNumbers(s,C){const ns=C.markNumbers(s.marks);return s.marks.map((m,i)=>{const n=globalThis.SopTopicLayout?.projectionNumber(m);return n===null||Number.isSafeInteger(n)&&n>0?n:ns[i];});}
  function actionLines(s,C){const numbers=effectiveNumbers(s,C);return s.marks.flatMap((m,j)=>C.annotationHasText(m)?[C.annotationActionText(s.marks,j,numbers)]:[]);}
  function wrap(ctx,t,w){return String(t).split('\n').flatMap(line=>{const out=[];let row='';for(const c of Array.from(line)){if(row&&ctx.measureText(row+c).width>w){out.push(row);row='';}row+=c;}out.push(row);return out;});}
  async function render(s,C,annotate=true){

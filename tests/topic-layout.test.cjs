@@ -38,3 +38,9 @@ test('topic layout uses canonical auto, duplicate custom and no number with stab
  assert.equal(rows.find(r=>r.markId==='a:plain').number,null);
  assert.ok(pages.flatMap(p=>p.media).some(m=>m.step.marks.some(x=>x.id==='arrow'&&x.topicNumber===null)));
 });
+
+test('untrusted stored or externally supplied stale projection fields never become exported numbering',()=>{
+ const C=require('../core.js'),m={id:'one',numberMode:'auto',text:'原文',topicNumber:'invalid stale field',rect:{x:.1,y:.1,w:.1,h:.1},label:null};
+ const a={...image('a'),data:'data:image/png;base64,AA==',kind:'image',note:'',marks:[m]};
+ globalThis.SopTopicLayout=T;try{const html=C.exportHTML({title:'手冊',steps:[a]});assert.doesNotMatch(html,/invalid stale field/);assert.match(html,/>1<\/span>/);assert.equal(T.projectionNumber(m),undefined);const projected=T.topicMedia({imageIds:['a'],steps:[]},{steps:[a]})[0].marks[0];assert.equal(T.projectionNumber(projected),1);}finally{delete globalThis.SopTopicLayout;}
+});

@@ -2,6 +2,8 @@
  * No OCR, model, network, or guessed actions. */
 (function(root){
 'use strict';
+const projectionNumbers=new WeakMap();
+const projectionNumber=m=>projectionNumbers.get(m);
 const core=()=>root.SopCore||(typeof require==='function'?require('./core.js'):null);
 const image=s=>s&&s.kind!=='text';
 const unique=(v)=>[...new Set(v)];
@@ -80,7 +82,7 @@ function topicMedia(topic,doc){
  const C=core(),pairKeys=new Set((topic.steps||[]).map(s=>s.evidence).filter(Boolean));
  const media=(topic.imageIds||[]).map(id=>doc.steps.find(s=>s.id===id)).filter(Boolean).map(s=>({...s,marks:s.marks.filter(m=>!m.observed?.batchPairKey||pairKeys.has(m.observed.batchPairKey)).map(m=>({...m,topicMarkId:s.id+":"+m.id,topicRole:annotationRole(m)}))}));
  const all=media.flatMap(s=>s.marks),numbers=C.markNumbers(all);let at=0;
- return media.map(s=>({...s,marks:s.marks.map(m=>({...m,topicNumber:numbers[at++]}))}));
+ return media.map(s=>({...s,marks:s.marks.map(m=>{const copy={...m,topicNumber:numbers[at++]};projectionNumbers.set(copy,copy.topicNumber);return copy;})}));
 }
 function exportPlan(topic,doc,{width=1120,height=800,measure}={}){
  const C=core(),media=topicMedia(topic,doc),pairMap=new Map((topic.steps||[]).map((x,i)=>[x.evidence,{...x,rowId:'source:'+x.evidence,number:-(i+1),role:'summary'}])),covered=new Set(),annotations=[];
@@ -127,5 +129,5 @@ function browserMeasure(text,width,px=19){
  let lines=0;for(const line of String(text).split('\n')){let acc='';lines++;for(const c of Array.from(line)){if(acc&&ctx.measureText(acc+c).width>width-24){lines++;acc='';}acc+=c;}}
  return lines*px*1.45;
 }
-const api={draftTopics,planPages,topicMedia,annotationRole,exportPlan,browserMeasure};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SopTopicLayout=api;
+const api={draftTopics,planPages,topicMedia,annotationRole,exportPlan,browserMeasure,projectionNumber};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SopTopicLayout=api;
 })(globalThis);
