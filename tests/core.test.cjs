@@ -20,3 +20,7 @@ test('formal export has a single number per safe local label; unsafe labels neve
  const d=c.fresh(),s=c.addStep(d,fixture()).step;let a=c.addMark(s,{x:.1,y:.2,w:.3,h:.1}),b=c.addMark(s,{x:.1,y:.5,w:.3,h:.1});a.text='已安全放置';a.label={x:.1,y:.1,w:.3,h:.07,safe:true};b.text='待手動移位';b.label={x:.2,y:.4,w:.3,h:.07,safe:false};const out=c.exportHTML(d);
  assert.equal((out.match(/class="badge"/g)||[]).length,1);assert.equal((out.match(/class="label"/g)||[]).length,1);assert.match(out,/>1 已安全放置<\/div>/);assert.match(out,/>2<\/span>/);assert.match(out,/>2．待手動移位<\/p>/);assert.doesNotMatch(out,/class="label unsafe"/);
 });
+test('long Chinese annotations account for actual wrapped height; too large stays unplaced',()=>{
+ let s=c.labelSize('測'.repeat(120),1000,800);assert.ok(s.h*800>=3*s.font*1.35&&s.fits);assert.ok(s.w<=.92);
+ s=c.labelSize('測'.repeat(1000),390,664);assert.equal(s.fits,false);assert.equal(c.placeLabel({x:.1,y:.1,w:.2,h:.1},s,[],()=>true),null);
+});

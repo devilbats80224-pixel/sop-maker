@@ -15,11 +15,15 @@
   function deleteStep(doc,id){const i=doc.steps.findIndex(s=>s.id===id);if(i<0)return false;doc.trash.push(doc.steps.splice(i,1)[0]);return true;}
   function restoreStep(doc,id){const i=doc.trash.findIndex(s=>s.id===id);if(i<0)return false;if(doc.steps.some(s=>s.sha===doc.trash[i].sha))return false;doc.steps.push(doc.trash.splice(i,1)[0]);return true;}
   function addMark(step,r){if(!validRect(r)||r.w<.006||r.h<.006)return null;const m={id:uid(),rect:{...r},text:'請輸入操作說明',label:null};step.marks.push(m);return m;}
-  function labelSize(text,w,h){const font=Math.max(15,Math.min(22,w*.016));const lines=String(text).split('\n').slice(0,3),chars=Math.max(...lines.map(t=>Array.from(t).reduce((n,c)=>n+(/[\u3000-\u9fff\uff00-\uffef]/u.test(c)?1:.60),0)),3);
-    return {w:Math.min(.92,(chars*font+14)/w),h:Math.min(.25,(lines.length*font*1.35+8)/h),font};}
+  function labelSize(text,w,h){
+    const font=Math.max(15,Math.min(22,w*.016)),lines=String(text).split('\n'),unit=c=>/\s/u.test(c)?.5:(c.codePointAt(0)>0xffff?1.2:1),weight=l=>Array.from(l).reduce((n,c)=>n+unit(c),0);
+    const max=Math.max(...lines.map(weight),3),pxWidth=Math.min(w*.92,max*font+14),available=Math.max(1,pxWidth-6);
+    let wrapped=0;for(const line of lines){let row=0;wrapped++;for(const c of Array.from(line)){const advance=unit(c)*font;if(row+advance>available&&row>0){wrapped++;row=0;}row+=advance;}}
+    const pxHeight=wrapped*font*1.35+8;return {w:pxWidth/w,h:pxHeight/h,font,fits:pxHeight<=h*.85&&pxWidth>=font*2};
+  }
   // Bounded candidate search, outside every marked rectangle + existing labels.
   // Blank predicate is provided by sampling the ORIGINAL image, not a painted view.
-  function placeLabel(r,size,blocked,blank){const c=[];const {w,h}=size;for(const delta of [.003,.006,.012,.02,.035,.055,.08,.12]){const along=(start,end,extent)=>{const out=[start,start+(end-start-extent)/2,end-extent];for(let i=Math.max(0,start-extent+.006);i<=Math.min(1-extent,end-.006);i+=.012)out.push(i);return out;};const xs=along(r.x,r.x+r.w,w),ys=along(r.y,r.y+r.h,h);
+  function placeLabel(r,size,blocked,blank){if(size.fits===false||size.h>=1||size.w>=1)return null;const c=[];const {w,h}=size;for(const delta of [.003,.006,.012,.02,.035,.055,.08,.12]){const along=(start,end,extent)=>{const out=[start,start+(end-start-extent)/2,end-extent];for(let i=Math.max(0,start-extent+.006);i<=Math.min(1-extent,end-.006);i+=.012)out.push(i);return out;};const xs=along(r.x,r.x+r.w,w),ys=along(r.y,r.y+r.h,h);
     for(const x of xs)for(const y of [r.y-h-delta,r.y+r.h+delta])c.push({x:clamp(x,0,1-w),y,w,h,delta});
     for(const y of ys)for(const x of [r.x-w-delta,r.x+r.w+delta])c.push({x,y:clamp(y,0,1-h),w,h,delta});}
     const eligible=c.filter(a=>validRect(a)&&!blocked.some(b=>overlaps(a,b,.002)));
