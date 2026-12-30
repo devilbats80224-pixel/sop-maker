@@ -177,7 +177,7 @@
   // Consecutive same-layout screenshot text can prove a newly visible
   // result, but cannot prove which control was used. Never copy OCR numbers
   // into an instruction or claim the action was executed.
-  function suggestStatusCandidates({step,previous}={}){
+  function suggestStatusCandidates({step,previous,refinements=[]}={}){
     const ready=s=>s&&/^[a-f0-9]{64}$/u.test(s.sha??'')&&Number.isFinite(s.w)&&Number.isFinite(s.h)&&s.w>0&&s.h>0&&s.ocrReading?.imageSHA===s.sha&&Array.isArray(s.ocrReading.candidates);
     if(!ready(step)||!ready(previous)||step.sha===previous.sha||Math.abs(step.w/previous.w-1)>.02)return {imageSHA:step?.sha,candidates:[]};
     const rows=s=>s.ocrReading.candidates.filter(r=>short(r?.text)&&validRect(r.rect)&&r.confidence>=.5);
@@ -198,10 +198,54 @@
       // field consisting mainly of the same literal and an OCR caret.
       const witness=a.filter(z=>{const q=at(z,previous),zt=tokens(z.text),plain=norm(z.text);return q.y+q.h+25<p.y&&plain.length<=22&&zt.some(t=>ids.includes(t));}).sort((u,v)=>at(v,previous).y-at(u,previous).y)[0];if(!witness)continue;
       if(out.some(v=>overlaps(v.rect,r.rect)))continue;
-      out.push({key:[step.sha,'state',r.rect.x,r.rect.y,r.rect.w,r.rect.h].join(':'),rect:copy(r.rect),text:'顯示新的結果內容（請核對）',observedText:r.text,confidence:r.confidence,kind:'status',evidence:'state-change',reason:'同一畫面已有穩定文字錨點，前一張的識別值出現在新顯示的文字行；未推斷點擊行為或數值。',requiresReview:true});
+      const labels=[...r.text.matchAll(/([\p{Script=Han}][\p{Script=Han}\s]{0,10})\s*[:：]/gu)].map(m=>({label:m[1].replace(/\s+/gu,''),x:r.rect.x+r.rect.w*m.index/Math.max(1,r.text.length)}));
+      // Exact independent local read of a label within this new row can
+      // supply missing OCR characters, but never changes the raw full OCR.
+      const local=refinements.filter(z=>z?.imageSHA===step.sha&&validRect(z.region)).flatMap(z=>Array.isArray(z.candidates)?z.candidates:[]).filter(z=>short(z?.text)&&z.confidence>=.65&&validRect(z.rect)&&overlaps(z.rect,r.rect)&&/^[A-Z][A-Z0-9]{1,12}\s*[\p{Script=Han}\s]{2,12}$/u.test(z.text)&&r.text.includes(z.text.match(/^[A-Z][A-Z0-9]+/u)?.[0]??'__')).map(z=>({label:z.text.replace(/\s+/gu,''),x:z.rect.x}));
+      const descriptor=[...new Set([...labels,...local].sort((a,b)=>a.x-b.x).map(z=>z.label))].slice(0,5),text=descriptor.length?'查看下方顯示的'+(descriptor.length>1?descriptor.slice(0,-1).join('、')+'及'+descriptor.at(-1):descriptor[0])+'等資訊（請核對）':'顯示新的結果內容（請核對）';
+      out.push({key:[step.sha,'state',r.rect.x,r.rect.y,r.rect.w,r.rect.h].join(':'),rect:copy(r.rect),text,observedText:r.text,confidence:r.confidence,kind:'status',evidence:'state-change',reason:'同一畫面已有穩定文字錨點，前一張的識別值出現在新顯示的文字行；未推斷點擊行為或數值。',requiresReview:true});
     }
     return {imageSHA:step.sha,candidates:out.sort((x,y)=>x.rect.y-y.rect.y).slice(0,2)};
   }
-  const api={suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,applyAutomaticDrafts,addOCRMark};
+  // A placeholder may be described as a suggested input only when the
+  // following screenshot contains a new literal in the same physical
+  // location and a third screenshot confirms that literal/result. A result
+  // label or a visible placeholder supplies the description, never a
+  // presumed domain dictionary.
+  function suggestInputCandidates({step,next,after}={}){
+    const ready=s=>s&&/^[a-f0-9]{64}$/u.test(s.sha??'')&&s.w>0&&s.h>0&&s.ocrReading?.imageSHA===s.sha&&Array.isArray(s.ocrReading.candidates);
+    if(!ready(step)||!ready(next)||!ready(after)||new Set([step.sha,next.sha,after.sha]).size!==3||Math.abs(step.w/next.w-1)>.02||Math.abs(step.w/after.w-1)>.02)return {imageSHA:step?.sha,candidates:[]};
+    const rows=s=>s.ocrReading.candidates.filter(r=>short(r?.text)&&validRect(r.rect)&&r.confidence>=.5),a=rows(step),b=rows(next),c=rows(after),norm=t=>termKey(t).replace(/\s+/gu,''),at=(r,s)=>({x:r.rect.x*s.w,y:r.rect.y*s.h,w:r.rect.w*s.w,h:r.rect.h*s.h});
+    const near=(p,q)=>Math.abs(p.x-q.x)<=18&&Math.abs(p.y-q.y)<=14;
+    const stable=new Set();for(const r of b){const k=norm(r.text);if(k.length>=3&&a.some(z=>norm(z.text)===k&&near(at(z,step),at(r,next))))stable.add(k);}if(stable.size<3)return {imageSHA:step.sha,candidates:[]};
+    const literals=t=>[...t.matchAll(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/gu)].map(m=>({raw:m[0],key:m[0].replace(/-/gu,'').toUpperCase()})).filter(z=>z.key.length>=4&&/\d/u.test(z.key)&&(/[A-Z]/u.test(z.key)||z.key.length>=6));
+    const out=[];
+    for(const p of a){const placeholder=norm(p.text),g=at(p,step);if(!/^輸入(?:[\p{Script=Han}]{1,15}|[0-9]{0,2})$/u.test(placeholder)||g.h<7||g.h>50||g.w>200)continue;
+      const present=b.filter(z=>near(g,at(z,next))&&norm(z.text)!==placeholder&&z.text.length<=22).flatMap(z=>literals(z.text).map(v=>({z,...v})));
+      for(const v of present){const matches=c.filter(z=>near(g,at(z,after))&&literals(z.text).some(t=>t.key===v.key)).flatMap(z=>literals(z.text).filter(t=>t.key===v.key).map(t=>({z,...t}))).sort((x,y)=>y.z.confidence-x.z.confidence||at(x.z,after).w-at(y.z,after).w);const same=matches[0];if(!same||same.z.confidence<.65)continue;
+        // Find the literal in the actual new result, at a distinct location.
+        const result=suggestStatusCandidates({step:after,previous:next}).candidates.find(z=>literals(z.observedText).some(t=>t.key===v.key));if(!result)continue;
+        const rm=result.observedText.match(/([\p{Script=Han}][\p{Script=Han}\s]{0,10})\s*[:：]\s*([A-Za-z0-9-]+)/gu)??[];
+        let field='',specificPlaceholder=false;for(const segment of rm){const split=segment.split(/[:：]/u);if(literals(split[1]??'').some(t=>t.key===v.key))field=split[0].replace(/\s+/gu,'');}
+        // If the original placeholder itself is specific, keep that
+        // wording, taking the shortest complete actual source line.
+        if(!field){const specific=a.filter(z=>near(g,at(z,step))&&/^輸入[\p{Script=Han}\s]{3,25}[vV]?$/u.test(z.text.trim())).sort((x,y)=>x.text.length-y.text.length)[0];if(specific){field=specific.text.replace(/\s+/gu,'').replace(/^輸入|[vV]$/gu,'');specificPlaceholder=true;}}
+        if(!field)continue;
+        const text='輸入'+(specificPlaceholder||/查詢/u.test(field)?field:'要查詢的'+field)+'（例如 '+same.raw+'）';
+        if(!out.some(z=>overlaps(z.rect,p.rect)))out.push({key:[step.sha,'input',p.rect.x,p.rect.y,p.rect.w,p.rect.h].join(':'),rect:copy(p.rect),text,confidence:Math.min(p.confidence,v.z.confidence,same.z.confidence),kind:'input',evidence:'state-change',reason:'原圖同位置的輸入提示，在後一張出現識別值，第三張原位及結果同時可見；建議操作，未聲稱已執行。',requiresReview:true});
+        break;
+      }
+    }
+    return {imageSHA:step.sha,candidates:out.slice(0,3)};
+  }
+  function suggestActionCandidates({step,next,refinements=[]}={}){
+    const controls=suggestControlCandidates({imageSHA:step?.sha,width:step?.w,height:step?.h,refinements}),result=suggestStatusCandidates({step:next,previous:step});
+    if(!result.candidates.length)return {imageSHA:step?.sha,candidates:[]};
+    // The inspected label and following same-screen result provide a
+    // plausible suggested instruction, never proof of an actual click.
+    const labels=/^(查詢|搜尋|反查|search)$/iu;
+    return {imageSHA:step.sha,candidates:controls.candidates.filter(c=>labels.test(c.text.replace(/\s+/gu,''))).map(c=>({...c,text:'按「'+c.text.replace(/\s+/gu,'')+'」',reason:'原圖局部操作文字已辨識；下一張同一畫面顯示新的結果。請核對此操作順序。',evidence:'state-change',requiresReview:true}))};
+  }
+  const api={suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,applyAutomaticDrafts,addOCRMark};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopCore=api;
 })(globalThis);

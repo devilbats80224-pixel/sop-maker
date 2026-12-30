@@ -95,3 +95,16 @@ test('adjacent screenshot result suggestion requires stable geometry and new con
  const current=make('b'.repeat(64),800,[...anchors,['A123-456',15,100,75,15],['既有 結果Ａ：A123-456',20,150,300,18],['新資料內容與檢查資料：A123-456',20,240,300,18]]);
  const s=c.suggestStatusCandidates({step:current,previous});assert.equal(s.candidates.length,1);assert.equal(s.candidates[0].rect.y,240/800);assert.equal(s.candidates[0].kind,'status');assert.equal(s.candidates[0].evidence,'state-change');assert.equal(s.candidates[0].requiresReview,true);assert.ok(!/A123|點選|按下/u.test(s.candidates[0].text));assert.equal(c.suggestStatusCandidates({step:{...current,ocrReading:{...current.ocrReading,imageSHA:'c'.repeat(64)}},previous}).candidates.length,0);assert.equal(c.suggestStatusCandidates({step:current,previous:make('d'.repeat(64),700,[['A123-456',15,100,75,15]])}).candidates.length,0);
 });
+
+test('placeholder plus same-location literal and following result supports input instruction; unrelated frame cannot',()=>{
+ const make=(sha,h,rows)=>({sha,w:1000,h,ocrReading:{imageSHA:sha,candidates:rows.map(([text,x,y,w,ht,confidence=.9])=>({text,confidence,rect:{x:x/1000,y:y/h,w:w/1000,h:ht/h}}))}});
+ const anchors=[['資料管理',10,10,80,16],['公開資訊',10,35,80,16],['查詢條件',10,60,80,16]];
+ const first=make('1'.repeat(64),700,[...anchors,['輸入',15,100,30,15]]);
+ const second=make('2'.repeat(64),700,[...anchors,['A123-456',15,100,70,15]]);
+ const third=make('3'.repeat(64),800,[...anchors,['A123-456',15,100,70,15],['項目：A123-456 名稱：設備 未確認資料',20,240,350,20]]);
+ const inp=c.suggestInputCandidates({step:first,next:second,after:third});assert.equal(inp.candidates.length,1);assert.equal(inp.candidates[0].text,'輸入要查詢的項目（例如 A123-456）');
+ assert.equal(c.suggestInputCandidates({step:first,next:second,after:make('4'.repeat(64),800,anchors)}).candidates.length,0);
+ const region={x:.10,y:.17,w:.05,h:.05},rect={x:.11,y:.18,w:.02,h:.02},refinements=[{imageSHA:second.sha,region,candidates:[{text:'查詢',confidence:.93,rect}]}];
+ assert.equal(c.suggestActionCandidates({step:second,next:third,refinements}).candidates[0].text,'按「查詢」');
+ assert.equal(c.suggestActionCandidates({step:second,next:first,refinements}).candidates.length,0);
+});
