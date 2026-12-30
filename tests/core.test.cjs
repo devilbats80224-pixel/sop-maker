@@ -114,10 +114,16 @@ test('ellipse geometry and independent line width survive backup, resize, replac
 test('visual transition requires a bounded changed control and distinct row-region evidence, exact SHA and no guessed label',()=>{
  const w=320,h=250,make=(sha,{on=false,rows=true,two=false}={})=>{const rgba=new Uint8ClampedArray(w*h*4);rgba.fill(255);const fill=(x,y,r,d,v)=>{for(let yy=y;yy<d;yy++)for(let xx=x;xx<r;xx++){const i=(yy*w+xx)*4;rgba[i]=rgba[i+1]=rgba[i+2]=v;}};fill(25,35,48,52,on?12:245);if(two)fill(68,35,91,52,on?12:245);fill(15,100,305,245,rows?230:122);if(rows)for(let y=140;y<245;y+=20)fill(15,y,305,y+2,20);return {sha,w,h,sourceW:w*2,sourceH:h*2,rgba};};
  const a=make('a'.repeat(64)),b=make('b'.repeat(64),{on:true,rows:false}),t=c.visualTransition(a,b);assert.equal(t.result.kind,'rows-removed');assert.equal(t.control.activated,true);assert.deepEqual(t.control.rect,{x:25/w,y:35/h,w:23/w,h:17/h});
- const step={sha:a.sha,w:a.sourceW,h:a.sourceH,ocrReading:{imageSHA:a.sha,candidates:[]}},next={sha:b.sha,w:b.sourceW,h:b.sourceH,ocrReading:{imageSHA:b.sha,candidates:[]}};const p=c.suggestVisualTransitionDrafts({step,next,outgoing:t}).candidates;assert.equal(p.length,1);assert.match(p[0].text,/請核對選項名稱/);assert.doesNotMatch(p[0].text,/清除|確定已執行/);assert.equal(c.suggestVisualTransitionDrafts({step,next:{...next,sha:'c'.repeat(64)},outgoing:t}).candidates.length,0);
+ const step={sha:a.sha,w:a.sourceW,h:a.sourceH,ocrReading:{imageSHA:a.sha,candidates:[{text:'資料表',confidence:.99,rect:{x:.1,y:.02,w:.1,h:.03}}]}},next={sha:b.sha,w:b.sourceW,h:b.sourceH,ocrReading:{imageSHA:b.sha,candidates:[]}};const p=c.suggestVisualTransitionDrafts({step,next,outgoing:t}).candidates;assert.equal(p.length,1);assert.match(p[0].text,/請核對選項名稱/);assert.doesNotMatch(p[0].text,/清除|確定已執行/);assert.equal(c.suggestVisualTransitionDrafts({step,next:{...next,sha:'c'.repeat(64)},outgoing:t}).candidates.length,0);
  const noRow=c.visualTransition(a,make('c'.repeat(64),{on:true}));assert.equal(noRow.control,null);assert.equal(noRow.result,null);
  const ambiguous=c.visualTransition(make('d'.repeat(64),{two:true}),make('e'.repeat(64),{two:true,on:true,rows:false}));assert.equal(ambiguous.control,null);assert.equal(ambiguous.result.kind,'rows-removed');assert.equal(c.visualTransition(a,{...b,sourceH:5000}).comparable,false);
 });
+
+test('actual F20 settings modal cannot become a fabricated loaded data table',()=>{
+ const [before,after]=require('./fixtures/actual-modal-not-table.json').steps,t=after.visualTransition;
+ assert.equal(t.previousSHA,before.sha);assert.equal(t.imageSHA,after.sha);assert.equal(t.result.kind,'rows-added');assert.equal(t.control,null);assert.equal(c.suggestVisualTransitionDrafts({step:after,previous:before,incoming:t}).candidates.length,0);
+});
+
 test('shape-specific annotation font scales independently on large images, and hidden annotation retains text without rendered badge or text',()=>{
  const d=c.fresh(),s=c.addStep(d,{...fixture(),w:2800,h:1600}).step, a=c.addMark(s,{x:.1,y:.1,w:.16,h:.1}),b=c.addEllipse(s,{x:.6,y:.4,w:.20,h:.1}),r=c.addArrow(s,{x:.2,y:.6},{x:.4,y:.7});a.text='放大標籤';b.text='不可顯示的圓框文字';r.text='不可顯示的箭頭文字';
  const before=c.labelSize(a.text,s.w,s.h,a).font;assert.ok(before>=80);assert.equal(c.setMarkFontSize(a,.052),true);assert.equal(c.labelSize(a.text,s.w,s.h,a).font,145.6);assert.notEqual(c.markFontSize(a,s.w),c.markFontSize(b,s.w));
