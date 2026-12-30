@@ -94,6 +94,42 @@
       const left=x+l+2,top=y+t+2,right=x+rr-1,bottom=y+bb-1;
       return right>left&&bottom>top?{x:left/iw,y:top/ih,w:(right-left)/iw,h:(bottom-top)/ih}:null;
     }finally{canvas.width=canvas.height=1;}}
+  // A field must have two matching horizontal border runs and both
+  // vertical sides. Work on one thin source band; never use a guessed box
+  // or a full-image OCR pass. Rounded corners are recovered from the
+  // matching vertical sides rather than expanding beyond the real border.
+  function boundedFieldRegion(image,rect){
+    const iw=image.naturalWidth,ih=image.naturalHeight;if(!iw||!ih||!rect)return null;
+    const tx=Math.floor(rect.x*iw),ty=Math.floor(rect.y*ih),tr=Math.ceil((rect.x+rect.w)*iw),tb=Math.ceil((rect.y+rect.h)*ih);
+    if(tr-tx<7||tr-tx>160||tb-ty<6||tb-ty>36)return null;
+    const y=Math.max(0,ty-35),bottom=Math.min(ih,tb+35),height=bottom-y,canvas=document.createElement('canvas');canvas.width=iw;canvas.height=height;const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});ctx.drawImage(image,0,y,iw,height,0,0,iw,height);
+    try{const data=ctx.getImageData(0,0,iw,height).data,pixel=(x,v)=>{const i=(v*iw+x)*4;return [data[i],data[i+1],data[i+2]];},dist=(a,b)=>Math.max(...a.map((x,i)=>Math.abs(x-b[i]))),cx=Math.round((tx+tr)/2),runs=[];
+      for(let v=1;v<height-1;v++){if(v+y>=ty-2&&v+y<=tb+1)continue;const col=pixel(cx,v);if(Math.min(...col)<120||Math.max(...col)-Math.min(...col)>80||dist(col,pixel(cx,v-1))<13||dist(col,pixel(cx,v+1))<13)continue;
+        let l=cx,r=cx;while(l>0&&dist(col,pixel(l-1,v))<=9)l--;while(r<iw-1&&dist(col,pixel(r+1,v))<=9)r++;
+        if(l===0||r===iw-1||r-l+1<Math.max(28,tr-tx+5)||r-l+1>iw*.91)continue;runs.push({v,l,r,col});}
+      const matches=[];for(const top of runs.filter(z=>z.v+y<ty))for(const bot of runs.filter(z=>z.v+y>=tb)){
+        const fh=bot.v-top.v+1;if(fh<18||fh>82||Math.abs(top.l-bot.l)>3||Math.abs(top.r-bot.r)>3||dist(top.col,bot.col)>11)continue;
+        const side=(lo,hi)=>{let best=null;for(let x=Math.max(1,lo);x<=Math.min(iw-2,hi);x++){let n=0,total=0;for(let v=top.v+4;v<=bot.v-4;v++){total++;if(dist(top.col,pixel(x,v))<=12)n++;}if(total&&n/total>=.5&&(!best||n>best.n))best={x,n};}return best?.x??null;};
+        const l=side(Math.min(top.l,bot.l)-24,Math.max(top.l,bot.l)+3),r=side(Math.min(top.r,bot.r)-3,Math.max(top.r,bot.r)+24);
+        if(l===null||r===null||l>tx-2||r<tr+1||r-l+1>iw*.92||r-l+1<30)continue;
+        matches.push({left:l,top:top.v+y,right:r+1,bottom:bot.v+y+1,area:(r-l+1)*fh});}
+      matches.sort((a,b)=>a.area-b.area);const m=matches[0];return m?{x:m.left/iw,y:m.top/ih,w:(m.right-m.left)/iw,h:(m.bottom-m.top)/ih}:null;
+    }finally{canvas.width=canvas.height=1;}}
+  // Saturated filled buttons can have a gradient, so an exact solid-fill
+  // test is insufficient. Connected chromatic pixels delineate the actual
+  // compact button, and whitespace/background titles cannot satisfy it.
+  function boundedButtonOutline(image,rect){
+    const field=boundedFieldRegion(image,rect);if(field)return field;
+    const iw=image.naturalWidth,ih=image.naturalHeight;if(!iw||!ih||!rect)return null;
+    const tx=Math.floor(rect.x*iw),ty=Math.floor(rect.y*ih),tr=Math.ceil((rect.x+rect.w)*iw),tb=Math.ceil((rect.y+rect.h)*ih);
+    if(tr-tx<7||tr-tx>120||tb-ty<6||tb-ty>32)return null;
+    const x=Math.max(0,tx-35),y=Math.max(0,ty-27),r=Math.min(iw,tr+35),b=Math.min(ih,tb+27),width=r-x,height=b-y,canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});ctx.drawImage(image,x,y,width,height,0,0,width,height);
+    try{const data=ctx.getImageData(0,0,width,height).data,match=i=>{const rgb=[data[i*4],data[i*4+1],data[i*4+2]];return Math.max(...rgb)-Math.min(...rgb)>=45&&Math.min(...rgb)<210;},sx=Math.round((tx+tr)/2)-x,sy=ty-y-4,seed=sy*width+sx;
+      if(sy<1||!match(seed))return null;const seen=new Uint8Array(width*height),queue=[seed];seen[seed]=1;let l=sx,t=sy,rr=sx,bb=sy;
+      for(let q=0;q<queue.length;q++){const i=queue[q],xx=i%width,yy=Math.floor(i/width);l=Math.min(l,xx);t=Math.min(t,yy);rr=Math.max(rr,xx);bb=Math.max(bb,yy);if(l===0||t===0||rr===width-1||bb===height-1)return null;for(const n of [i-1,i+1,i-width,i+width])if(n>=0&&n<seen.length&&!seen[n]&&match(n)){seen[n]=1;queue.push(n);}}
+      const fw=rr-l+1,fh=bb-t+1;if(fw<20||fw>190||fh<17||fh>82||queue.length<fw*fh*.5||x+l>tx-2||y+t>ty-2||x+rr<tr+1||y+bb<tb+1)return null;
+      return {x:(x+l)/iw,y:(y+t)/ih,w:fw/iw,h:fh/ih};
+    }finally{canvas.width=canvas.height=1;}}
   // Limited candidate crops only; never rescan the full source or infer an
   // action from a high-confidence unknown token. The caller stores refinements
   // beside existing same-source OCR, not in place of it.
@@ -138,5 +174,5 @@
   }
   async function close(){closed=true;epoch++;const old=worker,url=workerURL;worker=null;workerURL=null;if(old){try{await old.terminate();}catch{}}if(url)URL.revokeObjectURL(url);}
   window.addEventListener('pagehide',close);window.addEventListener('pageshow',event=>{if(event.persisted)closed=false;});
-  window.SopOfflineOCR=Object.freeze({recognize,recognizeRegion,refineControls,refineResultLabels,boundedControlRegion,close,status:()=>cacheState,recipe:'tesseract-mixed-8f283cf7-ui-threshold-v1',metrics:()=>({recognitions:recognitionCount,regionRecognitions:regionRecognitionCount})});
+  window.SopOfflineOCR=Object.freeze({recognize,recognizeRegion,refineControls,refineResultLabels,boundedControlRegion,boundedFieldRegion,boundedButtonOutline,close,status:()=>cacheState,recipe:'tesseract-mixed-8f283cf7-ui-threshold-v1',metrics:()=>({recognitions:recognitionCount,regionRecognitions:regionRecognitionCount})});
 })();
