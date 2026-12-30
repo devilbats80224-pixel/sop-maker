@@ -65,7 +65,7 @@ test('new batch chronological order is stable, missing time preserves selection 
  assert.deepEqual(d.steps.slice(0,2).map(s=>s.id),before);assert.equal(d.steps[2].sourceTime.kind,'exif');assert.deepEqual(c.validate(d).steps,d.steps);
 });
 test('JPEG EXIF original date with explicit timezone is read without modifying source; invalid bytes held',()=>{
- const b=Buffer.alloc(128),base=10;b.writeUInt16BE(0xffd8,0);b.writeUInt16BE(0xffe1,2);b.writeUInt16BE(122,4);b.write('Exif\0\0',6,'ascii');b.write('II',base,'ascii');b.writeUInt16LE(42,base+2);b.writeUInt32LE(8,base+4);
+ const b=Buffer.alloc(128),base=12;b.writeUInt16BE(0xffd8,0);b.writeUInt16BE(0xffe1,2);b.writeUInt16BE(122,4);b.write('Exif\0\0',6,'ascii');b.write('II',base,'ascii');b.writeUInt16LE(42,base+2);b.writeUInt32LE(8,base+4);
  b.writeUInt16LE(1,base+8);b.writeUInt16LE(0x8769,base+10);b.writeUInt16LE(4,base+12);b.writeUInt32LE(1,base+14);b.writeUInt32LE(26,base+18);
  b.writeUInt16LE(2,base+26);b.writeUInt16LE(0x9003,base+28);b.writeUInt16LE(2,base+30);b.writeUInt32LE(20,base+32);b.writeUInt32LE(58,base+36);
  b.writeUInt16LE(0x9011,base+40);b.writeUInt16LE(2,base+42);b.writeUInt32LE(7,base+44);b.writeUInt32LE(78,base+48);
