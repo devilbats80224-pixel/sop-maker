@@ -16,3 +16,7 @@ test('normalized move, resize, draw in either direction and reject malformed bac
  let d=c.fresh(),a=c.addStep(d,fixture()).step;c.addMark(a,{x:.1,y:.2,w:.3,h:.1});a.marks[0].label={x:.1,y:.1,w:.2,h:.05,safe:true};a.marks[0].text='<script>alert(1)</script>';d.title='<bad>';const out=c.exportHTML(d);assert.match(out,/&lt;script&gt;alert\(1\)&lt;\/script&gt;/);assert.doesNotMatch(out,/<script>alert/);assert.match(out,/data:image\/png;base64,AAAA/);assert.match(out,/按|列印/);
  const broken=c.copy(d);broken.steps[0].data='https://example.com/private.png';assert.throws(()=>c.validate(broken));const dup=c.copy(d);dup.steps.push(c.copy(a));assert.throws(()=>c.validate(dup));
 });
+test('formal export has a single number per safe local label; unsafe labels never cover source',()=>{
+ const d=c.fresh(),s=c.addStep(d,fixture()).step;let a=c.addMark(s,{x:.1,y:.2,w:.3,h:.1}),b=c.addMark(s,{x:.1,y:.5,w:.3,h:.1});a.text='已安全放置';a.label={x:.1,y:.1,w:.3,h:.07,safe:true};b.text='待手動移位';b.label={x:.2,y:.4,w:.3,h:.07,safe:false};const out=c.exportHTML(d);
+ assert.equal((out.match(/class="badge"/g)||[]).length,1);assert.equal((out.match(/class="label"/g)||[]).length,1);assert.match(out,/>1 已安全放置<\/div>/);assert.match(out,/>2<\/span>/);assert.match(out,/>2．待手動移位<\/p>/);assert.doesNotMatch(out,/class="label unsafe"/);
+});
