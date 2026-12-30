@@ -1,0 +1,5 @@
+(async()=>{const id=decodeURIComponent(location.hash.slice(1)),{latestCapture:c}=await chrome.storage.session.get('latestCapture');const status=document.getElementById('status');if(!c||c.id!==id){status.textContent='截圖已清除或是不同的一次擷取。';return;}const p=c.pkg;document.getElementById('target').textContent='已選取：'+(p.target.label||'（名稱待確認）');document.getElementById('image').src=p.image.data;
+const clear=async()=>{await chrome.storage.session.remove('latestCapture');status.textContent='已交付本機。可回到 SOP 製作器貼上或拖入步驟檔。';};
+const copy=document.getElementById('copy'),save=document.getElementById('save');copy.disabled=save.disabled=false;
+copy.onclick=async()=>{try{await navigator.clipboard.writeText('SOP_OBSERVED_CAPTURE_V1:'+JSON.stringify(p));await clear();}catch{status.textContent='無法使用剪貼簿，請按下載步驟檔。';}};
+save.onclick=async()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(p)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='操作截圖.sop-capture.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);await clear();};})();
