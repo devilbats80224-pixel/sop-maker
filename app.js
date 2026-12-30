@@ -59,8 +59,9 @@
   async function recognizeShot(){
     const s=active();if(!s||C.isText(s))return;const id=s.id,imageSHA=s.sha;$('ocr-panel').hidden=true;$('ocr-list').replaceChildren();delete $('ocr-list').dataset.imageSha;
     if(typeof globalThis.SopOfflineOCR?.recognize==='function'){
+      const engine=globalThis.SopOfflineOCR,cached=C.getOCRReading(s,engine.recipe);if(cached!==null){showOCR(cached,id,imageSHA);toast('使用同一原圖已儲存的本機辨識結果。');return;}
       $('ocr').disabled=true;$('ocr').textContent='正在本機辨識…';
-      try{const rows=await globalThis.SopOfflineOCR.recognize($('shot'));if(activeId===id&&active()?.sha===imageSHA){showOCR(C.validateOCR({schema:'sop-ocr-candidates-v1',imageSHA,candidates:rows},imageSHA),id,imageSHA);toast('本機辨識完成。'+globalThis.SopOfflineOCR.status());}}
+      try{const shot=$('shot');await shot.decode();if(activeId!==id||active()?.sha!==imageSHA||shot.getAttribute('src')!==s.data)return;const rows=await engine.recognize(shot);const current=doc.steps.find(x=>x.id===id&&x.sha===imageSHA);if(current){const saved=C.saveOCRReading(current,engine.recipe,rows);persist();if(activeId===id&&active()?.sha===imageSHA){showOCR(saved,id,imageSHA);toast('本機辨識完成。'+engine.status());}}}
       catch(err){toast('本機辨識未完成：'+err.message+'；可繼續手動畫框。');}
       finally{$('ocr').disabled=false;$('ocr').textContent='辨識截圖';}return;
     }
