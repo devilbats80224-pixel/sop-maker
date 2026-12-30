@@ -22,7 +22,7 @@
   const isText=s=>s?.kind==='text';
   function addStep(doc,data,index=doc.steps.length){const old=doc.steps.find(s=>!isText(s)&&s.sha===data.sha);if(old)return {step:old,duplicate:true};const removed=doc.trash.findIndex(s=>!isText(s)&&s.sha===data.sha);if(removed>=0){const step=doc.trash[removed];if(step.groupId){restoreStep(doc,step.id);return {step,restored:true,duplicate:true};}doc.trash.splice(removed,1);delete step.trashIndex;delete step.trashOrder;doc.steps.splice(clamp(index,0,doc.steps.length),0,step);return {step,restored:true,duplicate:true};}const step={id:uid(),kind:'image',sha:data.sha,data:data.data,w:data.w,h:data.h,title:'操作畫面',note:'',marks:[],...(validTime(data.sourceTime)?{sourceTime:data.sourceTime}:{})};doc.steps.splice(clamp(index,0,doc.steps.length),0,step);return {step,duplicate:false};}
   function addTextStep(doc,index=doc.steps.length){const step={id:uid(),kind:'text',title:'文字說明',note:'',marks:[]};doc.steps.splice(clamp(index,0,doc.steps.length),0,step);return step;}
-  function replaceImage(doc,id,data){const s=doc.steps.find(x=>x.id===id);if(!s||isText(s))return {ok:false};if(s.sha===data.sha)return {ok:true,unchanged:true};if([...doc.steps,...doc.trash].some(a=>a.id!==id&&!isText(a)&&a.sha===data.sha))return {ok:false,duplicate:true};Object.assign(s,{sha:data.sha,data:data.data,w:data.w,h:data.h});if(validTime(data.sourceTime))s.sourceTime=data.sourceTime;else delete s.sourceTime;delete s.ocrReading;delete s.ocrRefinement;delete s.visualTransition;delete s.dismissedAutoDraftKeys;for(const m of s.marks){if(isArrow(m))m.rect=arrowRect(m.start,m.end,s.w,s.h);if(m.label)m.label.safe=false;}return {ok:true};}
+  function replaceImage(doc,id,data){const s=doc.steps.find(x=>x.id===id);if(!s||isText(s))return {ok:false};if(s.sha===data.sha)return {ok:true,unchanged:true};if([...doc.steps,...doc.trash].some(a=>a.id!==id&&!isText(a)&&a.sha===data.sha))return {ok:false,duplicate:true};Object.assign(s,{sha:data.sha,data:data.data,w:data.w,h:data.h});if(validTime(data.sourceTime))s.sourceTime=data.sourceTime;else delete s.sourceTime;delete s.ocrReading;delete s.ocrRefinement;delete s.visualTransition;delete s.selectionTransition;delete s.dismissedAutoDraftKeys;for(const m of s.marks){if(isArrow(m))m.rect=arrowRect(m.start,m.end,s.w,s.h);if(m.label)m.label.safe=false;}return {ok:true};}
   function deleteSteps(doc,ids){const wanted=new Set(ids),old=doc.steps.slice(),order=old.map(s=>s.id),removed=old.filter(s=>wanted.has(s.id));if(!removed.length)return false;doc.steps=old.filter(s=>!wanted.has(s.id));for(const s of removed){const i=order.indexOf(s.id);s.trashIndex=i;s.trashOrder=order.slice();doc.trash.push(s);}return true;}
   function deleteStep(doc,id){return deleteSteps(doc,[id]);}
   function restoreStep(doc,id){const i=doc.trash.findIndex(s=>s.id===id);if(i<0)return false;if(!isText(doc.trash[i])&&doc.steps.some(s=>!isText(s)&&s.sha===doc.trash[i].sha))return false;const [s]=doc.trash.splice(i,1);let at=Number.isInteger(s.trashIndex)?clamp(s.trashIndex,0,doc.steps.length):doc.steps.length;const order=Array.isArray(s.trashOrder)?s.trashOrder:[],pos=order.indexOf(id);if(pos>=0){const next=order.slice(pos+1).find(x=>doc.steps.some(v=>v.id===x)),previous=order.slice(0,pos).reverse().find(x=>doc.steps.some(v=>v.id===x));if(next)at=doc.steps.findIndex(v=>v.id===next);else if(previous)at=doc.steps.findIndex(v=>v.id===previous)+1;}if(s.groupId){const siblings=doc.steps.filter(x=>x.groupId===s.groupId);if(siblings.length){const following=order.slice(pos+1).find(x=>siblings.some(v=>v.id===x));at=following?doc.steps.findIndex(v=>v.id===following):doc.steps.indexOf(siblings.at(-1))+1;}}if(at>0&&at<doc.steps.length&&doc.steps[at-1].groupId&&doc.steps[at-1].groupId===doc.steps[at].groupId&&doc.steps[at].groupId!==s.groupId){const g=doc.steps[at].groupId;at=doc.steps.findLastIndex(x=>x.groupId===g)+1;}delete s.trashIndex;delete s.trashOrder;doc.steps.splice(at,0,s);normalizeGroups(doc);return true;}
@@ -66,7 +66,7 @@
     for(const s of [...input.steps,...input.trash]){if(!s||typeof s.id!=='string'||ids.has(s.id)||typeof s.title!=='string'||typeof s.note!=='string'||!Array.isArray(s.marks))throw Error('備份內有不正確的步驟');
       if(isText(s)){if(s.marks.length||s.data||s.sha)throw Error('文字步驟格式不正確');ids.add(s.id);continue;}
       if(s.groupId!==undefined&&(typeof s.groupId!=='string'||!s.groupId||s.groupId.length>160))throw Error('圖片群組格式不正確');if((s.kind&&s.kind!=='image')||typeof s.sha!=='string'||!/^([a-f0-9]{64})$/.test(s.sha)||hash.has(s.sha)||!imageURL.test(s.data)||!Number.isInteger(s.w)||!Number.isInteger(s.h)||s.w<=0||s.h<=0)throw Error('備份內有不正確或重複的截圖');
-      if(s.sourceTime!==undefined&&!validTime(s.sourceTime))throw Error('圖片時間資料不正確');if(s.visualTransition!==undefined&&!validVisualTransition(s.visualTransition,s.sha))throw Error('畫面比較備份不正確');if(s.ocrRefinement!==undefined&&!validRefinement(s.ocrRefinement,s.sha))throw Error('局部辨識備份不正確');if(s.dismissedAutoDraftKeys!==undefined&&(!Array.isArray(s.dismissedAutoDraftKeys)||s.dismissedAutoDraftKeys.length>1000||s.dismissedAutoDraftKeys.some(k=>!short(k))))throw Error('已取消的草稿格式不正確');if(s.ocrReading!==undefined){const r=s.ocrReading;if(!short(r?.recipe)||r.imageSHA!==s.sha||validateOCR(r,s.sha).length!==r.candidates.length)throw Error('圖片辨識備份不正確');}ids.add(s.id);hash.add(s.sha);const markids=new Set();
+      if(s.sourceTime!==undefined&&!validTime(s.sourceTime))throw Error('圖片時間資料不正確');if(s.selectionTransition!==undefined&&!validSelection(s.selectionTransition,s.sha))throw Error('選取狀態備份不正確');if(s.visualTransition!==undefined&&!validVisualTransition(s.visualTransition,s.sha))throw Error('畫面比較備份不正確');if(s.ocrRefinement!==undefined&&!validRefinement(s.ocrRefinement,s.sha))throw Error('局部辨識備份不正確');if(s.dismissedAutoDraftKeys!==undefined&&(!Array.isArray(s.dismissedAutoDraftKeys)||s.dismissedAutoDraftKeys.length>1000||s.dismissedAutoDraftKeys.some(k=>!short(k))))throw Error('已取消的草稿格式不正確');if(s.ocrReading!==undefined){const r=s.ocrReading;if(!short(r?.recipe)||r.imageSHA!==s.sha||validateOCR(r,s.sha).length!==r.candidates.length)throw Error('圖片辨識備份不正確');}ids.add(s.id);hash.add(s.sha);const markids=new Set();
       for(const m of s.marks){if(m?.kind!==undefined&&!['box','ellipse','arrow'].includes(m.kind))throw Error('標記形狀不正確');if(m?.lineWidth!==undefined&&!validLineWidth(m.lineWidth))throw Error('線條粗細不正確');if(isArrow(m)&&(!validPoint(m.start)||!validPoint(m.end)||arrowLength(m.start,m.end,s.w,s.h)<=0||!['x','y','w','h'].every(k=>Math.abs(m.rect?.[k]-arrowRect(m.start,m.end,s.w,s.h)[k])<1e-8)))throw Error('箭頭座標不正確');if(!m||typeof m.id!=='string'||markids.has(m.id)||!validRect(m.rect)||typeof m.text!=='string'||(m.label!==null&&!validRect(m.label)))throw Error('備份內有不正確的紅框');markids.add(m.id);}
     }
     const groupIds=new Set();for(const g of stepGroups(input.steps)){const id=g[0].groupId;if(id){if(groupIds.has(id)||g.some(isText))throw Error('圖片群組必須相鄰');groupIds.add(id);}}if(input.lexicon!==undefined&&(!Array.isArray(input.lexicon)||input.lexicon.length>100000||input.lexicon.some(r=>!termRow(r?.source,r?.target,r?.scope,r?.origin))))throw Error('詞庫備份格式不正確。');
@@ -251,6 +251,14 @@
     const labels=/^(查詢|搜尋|反查|search)$/iu;
     return {imageSHA:step.sha,candidates:controls.candidates.filter(c=>labels.test(c.text.replace(/\s+/gu,''))).map(c=>({...c,text:'按「'+c.text.replace(/\s+/gu,'')+'」',reason:'原圖局部操作文字已辨識；下一張同一畫面顯示新的結果。請核對此操作順序。',evidence:'state-change',requiresReview:true}))};
   }
+  // Identical viewport dimensions alone do not prove that two screenshots
+  // show the same screen region. Hold scroll/navigation changes unless
+  // independently recognized text is still bound to the same positions.
+  function sameViewportAnchors(a,b){if(!a||!b||a.w!==b.w||a.h!==b.h||a.ocrReading?.imageSHA!==a.sha||b.ocrReading?.imageSHA!==b.sha)return false;
+    const rows=s=>Array.isArray(s.ocrReading.candidates)?s.ocrReading.candidates.filter(r=>validRect(r.rect)&&short(r.text)&&r.confidence>=.65).map(r=>({t:termKey(r.text).replace(/\s+/gu,''),x:r.rect.x*s.w,y:r.rect.y*s.h,w:r.rect.w*s.w})).filter(r=>r.t.length>=3):[],x=rows(a),y=rows(b),found=new Set();
+    for(const r of x)if(y.some(q=>q.t===r.t&&Math.abs(q.x-r.x)<=6&&Math.abs(q.y-r.y)<=6&&Math.abs(q.w-r.w)<=Math.max(10,r.w*.25)))found.add(r.t);
+    return found.size>=3;
+  }
   // Visual state evidence is independent of language recognition. Compare the
   // same viewport only; a changed control must be a bounded, dense color fill
   // and a distinct changed result area must coexist. No click is asserted
@@ -295,7 +303,7 @@
   function getVisualTransition(step,previous){const t=step?.visualTransition;return previous&&t?.previousSHA===previous.sha&&validVisualTransition(t,step.sha)?copy(t):null;}
   function saveVisualTransition(step,t){if(!validVisualTransition(t,step.sha))throw Error('畫面比較來源不符');step.visualTransition=copy(t);return t;}
   function suggestVisualTransitionDrafts({step,previous,next,incoming,outgoing}={}){
-    const rows=s=>s?.ocrReading?.imageSHA===s?.sha&&Array.isArray(s.ocrReading.candidates)?s.ocrReading.candidates.filter(r=>short(r.text)&&validRect(r.rect)&&r.confidence>=.65):[],valid=(t,from,to)=>from&&to&&t?.previousSHA===from.sha&&validVisualTransition(t,to.sha)&&t.comparable&&t.result;
+    const rows=s=>s?.ocrReading?.imageSHA===s?.sha&&Array.isArray(s.ocrReading.candidates)?s.ocrReading.candidates.filter(r=>short(r.text)&&validRect(r.rect)&&r.confidence>=.65):[],valid=(t,from,to)=>from&&to&&t?.previousSHA===from.sha&&validVisualTransition(t,to.sha)&&t.comparable&&t.result&&sameViewportAnchors(from,to);
     const inResult=valid(incoming,previous,step)?incoming.result:null,outResult=valid(outgoing,step,next)?outgoing.result:null,items=[];
     function add(kind,r,text,key,label=text,extra={}){items.push({imageSHA:step.sha,key:[step.sha,'visual',key,r.x,r.y,r.w,r.h].join(':'),kind,rect:copy(r),text,label,evidence:'state-change',reason:'連續同一畫面中的可見狀態差異；操作仍是待核對草稿。',requiresReview:true,...extra});}
     if(inResult){const kind=inResult.kind;let text=kind==='rows-removed'?'查看篩選結果：資料列減少':incoming.control?'查看取消篩選後重新顯示的資料表':'查看載入後顯示的資料表';add('status',inResult.contextRect||inResult.rect,text,'result-'+incoming.previousSHA);}
@@ -311,6 +319,80 @@
     }
     return {imageSHA:step?.sha,candidates:items};
   }
-  const api={visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,applyAutomaticDrafts,addOCRMark};
+  // Native-style selection indicators are tiny. Inspect only local OCR
+  // reading bands at source resolution, then prove the inactive outline plus
+  // the changed colored centre. Page-wide changed-pixel percentage is not a
+  // prerequisite. A radio swap requires one selected and one deselected
+  // indicator of the same size in the same visible group. No business action
+  // or operation success follows from a selected setting alone.
+  const selectionVersion='local-selection-v1';
+  function selectionBands(before,after){
+    if(!sameViewportAnchors(before,after))return [];
+    if(!before||!after||before.w!==after.w||before.h!==after.h||before.w<80||before.h<80||before.w>2400||before.h>2400||before.ocrReading?.imageSHA!==before.sha||after.ocrReading?.imageSHA!==after.sha)return [];
+    const source=s=>Array.isArray(s.ocrReading.candidates)?s.ocrReading.candidates.filter(r=>validRect(r.rect)&&short(r.text)&&r.rect.h*s.h>=7&&r.rect.h*s.h<=65&&r.rect.w*s.w>=16):[];
+    const a=source(before),b=source(after),ys=[];
+    for(const r of a){const y=Math.round(r.rect.y*before.h),h=Math.ceil(r.rect.h*before.h);if(b.some(z=>Math.abs(z.rect.y*after.h-y)<=5&&Math.abs(z.rect.h*after.h-h)<=12))ys.push([Math.max(0,y-12),Math.min(before.h,y+h+12)]);}
+    ys.sort((x,y)=>x[0]-y[0]);const out=[];for(const [y,end]of ys){const q=out.at(-1);if(q&&y<=q.end&&end-q.y<=100)q.end=Math.max(q.end,end);else out.push({y,end});}
+    return out.slice(0,80).map(q=>({x:0,y:q.y,w:before.w,h:q.end-q.y}));
+  }
+  function localSelectionBand(before,after,box,sourceW,sourceH){
+    const {w,h,x:bx,y:by}=box,N=w*h;if(before.length!==N*4||after.length!==N*4||w<8||h<8||h>100||w>2400)return [];
+    const sat=(d,i)=>Math.max(d[i*4],d[i*4+1],d[i*4+2])-Math.min(d[i*4],d[i*4+1],d[i*4+2]),lum=(d,i)=>(d[i*4]+d[i*4+1]+d[i*4+2])/3;
+    const empty=(d,i)=>lum(d,i)>=220&&sat(d,i)<=35,filled=(d,i)=>sat(d,i)>=55&&lum(d,i)<=220;
+    const diff=new Int8Array(N),seen=new Uint8Array(N),q=new Int32Array(N);
+    for(let i=0;i<N;i++){if(empty(before,i)&&filled(after,i))diff[i]=1;else if(filled(before,i)&&empty(after,i))diff[i]=-1;}
+    const found=[];
+    for(let i=0;i<N;i++){if(!diff[i]||seen[i])continue;let first=0,end=1,x0=w,y0=h,x1=0,y1=0;const direction=diff[i];q[0]=i;seen[i]=1;
+      while(first<end){const z=q[first++],x=z%w,y=Math.floor(z/w);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);for(const k of [x>0?z-1:-1,x<w-1?z+1:-1,y>0?z-w:-1,y<h-1?z+w:-1])if(k>=0&&diff[k]===direction&&!seen[k]){seen[k]=1;q[end++]=k;}}
+      const cw=x1-x0+1,ch=y1-y0+1;if(end<12||cw<4||ch<4||cw>22||ch>22||cw/ch<.70||cw/ch>1.42||end/(cw*ch)<.52)continue;
+      const cx=(x0+x1)/2,cy=(y0+y1)/2,d=direction===1?before:after,r=Math.max(cw,ch)/2+1.5;if(cx-r-2<0||cy-r-2<0||cx+r+2>=w||cy+r+2>=h)continue;
+      // An actual empty outline surrounds the inactive centre. Solid icons,
+      // text recoloring, arbitrary new pixels or absent outlines do not pass.
+      const dark=(x,y)=>lum(d,Math.round(y)*w+Math.round(x))<220,probe=(dx,dy)=>[-1,0,1].some(k=>dark(cx+dx*(r+k),cy+dy*(r+k)));
+      const axes=[[1,0],[-1,0],[0,1],[0,-1]],diagonal=[[1,1],[-1,-1],[1,-1],[-1,1]],axis=axes.filter(([x,y])=>probe(x,y)).length;
+      const arc=diagonal.filter(([x,y])=>probe(x/Math.SQRT2,y/Math.SQRT2)).length,square=diagonal.filter(([x,y])=>probe(x,y)).length;
+      if(axis<4||Math.max(arc,square)<3)continue;
+      const kind=square>=3?'checkbox':'radio',left=Math.round(cx-r),top=Math.round(cy-r),size=Math.round(r*2+1),rect={x:(bx+left)/sourceW,y:(by+top)/sourceH,w:size/sourceW,h:size/sourceH};if(!validRect(rect))continue;
+      found.push({rect,kind,selected:direction===1});
+    }
+    return found;
+  }
+  function localSelectionTransition(before,after,parts){
+    const empty={version:selectionVersion,previousSHA:before?.sha,imageSHA:after?.sha,items:[]};
+    if(!before||!after||!validSHA(before.sha)||!validSHA(after.sha)||before.sha===after.sha||before.w!==after.w||before.h!==after.h||!parts||typeof parts[Symbol.iterator]!=='function')return empty;
+    const raw=[];for(const part of parts)for(const i of localSelectionBand(part.before,part.after,part.box,before.w,before.h)){if(!raw.some(q=>overlaps(q.rect,i.rect)&&q.selected===i.selected))raw.push(i);}
+    const items=[],center=r=>({x:(r.x+r.w/2)*before.w,y:(r.y+r.h/2)*before.h,w:r.w*before.w,h:r.h*before.h});
+    const radio=raw.filter(x=>x.kind==='radio'),activated=radio.filter(x=>x.selected),deactivated=radio.filter(x=>!x.selected);
+    for(const chosen of activated){const a=center(chosen.rect),matches=deactivated.filter(x=>{const b=center(x.rect),dx=Math.abs(a.x-b.x),dy=Math.abs(a.y-b.y);return dx>=20&&dx<=600&&dy<=3&&Math.abs(a.w-b.w)<=3&&Math.abs(a.h-b.h)<=3;});if(matches.length===1&&activated.length===1)items.push({...chosen,otherRect:matches[0].rect});}
+    for(const t of raw.filter(x=>x.kind==='checkbox'))if(items.length<4)items.push(t);
+    return {...empty,items};
+  }
+  const validRead=(r,sha)=>r===null||r?.imageSHA===sha&&validRect(r.region)&&Array.isArray(r.candidates)&&r.candidates.length<=120&&r.candidates.every(c=>short(c?.text)&&validRect(c.rect)&&c.rect.x>=r.region.x-.001&&c.rect.y>=r.region.y-.001&&c.rect.x+c.rect.w<=r.region.x+r.region.w+.001&&c.rect.y+c.rect.h<=r.region.y+r.region.h+.001&&(c.confidence===null||Number.isFinite(c.confidence)&&c.confidence>=0&&c.confidence<=1));
+  const validSelection=(t,sha)=>t?.version===selectionVersion&&t.imageSHA===sha&&validSHA(t.previousSHA)&&t.previousSHA!==sha&&Array.isArray(t.items)&&t.items.length<=4&&t.items.every(i=>validRect(i.rect)&&['radio','checkbox'].includes(i.kind)&&typeof i.selected==='boolean'&&(i.kind!=='radio'||i.selected===true&&validRect(i.otherRect))&&(i.labelRead===undefined||validRead(i.labelRead,sha))&&(i.headingRead===undefined||validRead(i.headingRead,sha))&&(i.labelLeadRead===undefined||validRead(i.labelLeadRead,sha))&&(i.headingInsetRead===undefined||validRead(i.headingInsetRead,sha)));
+  function getSelectionTransition(step,previous){const t=step?.selectionTransition;return previous&&t?.previousSHA===previous.sha&&validSelection(t,step.sha)?copy(t):null;}
+  function saveSelectionTransition(step,t){if(!validSelection(t,step.sha))throw Error('選取狀態來源不符');step.selectionTransition=copy(t);return t;}
+  function suggestSelectionDrafts({step,previous,next,incoming,outgoing}={}){
+    const valid=(t,from,to)=>from&&to&&t?.previousSHA===from.sha&&validSelection(t,to.sha),rows=s=>s?.ocrReading?.imageSHA===s?.sha?(s.ocrReading.candidates||[]):[],norm=t=>String(t).replace(/\s+/gu,''),label=(from,to,rect)=>{
+      const right=rect.x+rect.w,mid=rect.y+rect.h/2,eligible=(s)=>rows(s).filter(r=>validRect(r.rect)&&r.confidence>=.65&&r.rect.x>=right-2/s.w&&r.rect.x<=right+18/s.w&&Math.abs(r.rect.y+r.rect.h/2-mid)<=8/s.h&&r.rect.w*s.w<=180&&/^[\p{Script=Han}]{2,18}$/u.test(norm(r.text)));
+      const a=eligible(from),b=eligible(to),match=a.find(q=>b.some(z=>norm(z.text)===norm(q.text)&&Math.abs(z.rect.x-q.rect.x)<=3/from.w));return match?norm(match.text):null;};
+    const candidates=[];const readText=(r,sha)=>{if(!r||!validRead(r,sha))return null;const clean=t=>norm(t).replace(/^[：:，、。()（）]+|[：:，、。]+$/gu,'');const hits=r.candidates.filter(c=>c.confidence>=.68).map(c=>({...c,text:clean(c.text)})).filter(c=>/^[\p{Script=Han}][\p{Script=Han}0-9（）()、/·A-Za-z]{1,26}$/u.test(c.text));hits.sort((a,b)=>b.rect.w-a.rect.w||b.confidence-a.confidence);return hits[0]?.text||null;};
+    const contextPurpose=(name,from,to,rect)=>{if(!name)return null;for(const r of rows(to)){if(r.confidence<.70||!validRect(r.rect)||r.rect.y+r.rect.h>rect.y||rect.y-r.rect.y>.08)continue;const k=norm(r.text),mark=k.indexOf('「'+name+'」');if(mark<0)continue;const match=k.slice(0,mark).match(/(?:若|當|如)([\p{Script=Han}]{2,14})$/u);if(match&&rows(from).some(v=>v.confidence>=.65&&norm(v.text).includes(match[1]+'「'+name+'」')))return match[1];}return null;};
+    const add=(item,role,t,from,to)=>{const readName=readText(item.labelRead,t.imageSHA)||readText(item.labelLeadRead,t.imageSHA),heading=readText(item.headingRead,t.imageSHA)||readText(item.headingInsetRead,t.imageSHA),textName=readName||label(from,to,item.rect),purpose=contextPurpose(textName,from,to,item.rect),target=textName?'「'+textName+'」':'框選的選項',verb=item.kind==='radio'?'選取':item.selected?'勾選':'取消勾選',selected=item.kind==='radio'?'已選取':item.selected?'已勾選':'已取消勾選',text=role==='before'?(heading?'將「'+heading+'」'+(item.kind==='radio'?'設定為':verb)+target:purpose?purpose+'時'+verb+target:verb+target)+(textName?'':'（請核對名稱）'):(heading?'「'+heading+'」：':'')+(textName?target:'此選項')+selected+'（畫面設定狀態）';let rect=copy(item.rect);if(readName&&item.labelRead?.region){const r=item.labelRead.region,x=Math.min(rect.x,r.x),y=Math.min(rect.y,r.y),right=Math.max(rect.x+rect.w,r.x+r.w),bottom=Math.max(rect.y+rect.h,r.y+r.h);const candidate={x,y,w:right-x,h:bottom-y};if(validRect(candidate)&&candidate.w*step.w<=260)rect=candidate;}candidates.push({imageSHA:step.sha,key:[step.sha,'selection',role,role==='before'?t.imageSHA:t.previousSHA,item.rect.x,item.rect.y].join(':'),kind:role==='before'?'control':'status',rect,text,label:textName||target,evidence:'state-change',physicalControl:true,reason:'原圖局部可見實際選取狀態變化；沒有其他業務結果證據。',requiresReview:true});};
+    if(valid(incoming,previous,step)&&incoming.items.length)for(const i of incoming.items)add(i,'after',incoming,previous,step);
+    if(valid(outgoing,step,next)&&outgoing.items.length)for(const i of outgoing.items)add(i,'before',outgoing,step,next);
+    return {imageSHA:step?.sha,candidates};
+  }
+  function selectionTextBounds(item,sourceW,sourceH,box,rgba){
+    if(!validRect(item?.rect)||!box||rgba?.length!==box.w*box.h*4)return null;
+    const marker=item.rect,left=Math.round(marker.x*sourceW),right=Math.round((marker.x+marker.w)*sourceW),otherLeft=item.otherRect?Math.round(item.otherRect.x*sourceW):left,top=Math.max(0,Math.round(marker.y*sourceH)-4),bottom=Math.min(sourceH,Math.round((marker.y+marker.h)*sourceH)+4);
+    const ink=x=>{let n=0;for(let y=top+3;y<bottom-3;y++){const i=((y-box.y)*box.w+x-box.x)*4;if(i<0||i+2>=rgba.length)continue;const a=rgba[i],b=rgba[i+1],c=rgba[i+2];if(Math.max(a,b,c)<180&&Math.max(a,b,c)-Math.min(a,b,c)<80)n++;}return n>=1;};
+    function cluster(start,end,delta,maxLead=14,maxGap=12){let first=null,last=null,gap=0;for(let x=start;delta===1?x<end:x>end;x+=delta){if(ink(x)){if(first===null&&Math.abs(x-start)>maxLead)return null;if(first===null)first=x;last=x;gap=0;}else if(first!==null&&++gap>=maxGap)break;}
+      if(first===null||Math.abs(first-last)<7)return null;const x=Math.max(0,Math.min(first,last)-3),r=Math.min(sourceW,Math.max(first,last)+4);const rect={x:x/sourceW,y:top/sourceH,w:(r-x)/sourceW,h:(bottom-top)/sourceH};return validRect(rect)?rect:null;}
+    const label=cluster(right+1,Math.min(sourceW,right+200),1),headMarker=Math.min(left,otherLeft),heading=cluster(headMarker-2,Math.max(0,headMarker-200),-1,32);
+    const lead=label?cluster(right+1,Math.min(sourceW,right+200),1,14,6):null,labelLead=lead&&lead.w*sourceW>=16&&lead.w<label.w*.8?lead:null;
+    const inset=heading?{x:heading.x+3/sourceW,y:Math.max(0,marker.y-1/sourceH),w:heading.w-6/sourceW,h:marker.h+2/sourceH}:null,headingInset=inset&&validRect(inset)?inset:null;
+    return {label,heading,labelLead,headingInset};
+  }
+  const api={sameViewportAnchors,selectionTextBounds,selectionBands,localSelectionBand,localSelectionTransition,getSelectionTransition,saveSelectionTransition,suggestSelectionDrafts,visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,applyAutomaticDrafts,addOCRMark};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopCore=api;
 })(globalThis);
