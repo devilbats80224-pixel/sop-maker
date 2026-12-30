@@ -114,6 +114,9 @@
     return matched[0]||null;
   }
   const applicableTerm=t=>!!t&&['user-selected','translator-ui-7735b6b','sop-general-ui'].includes(t.origin);
+  // Read-only catalogue of the actual local and built-in pairs. Never infer
+  // a term from a substring or alter the resolver's scope/override rules.
+  function lexiconPage(local=[],query='',page=0){const q=termKey(query),matches=[...uiTerms.map(row=>({row,origin:'內建'})),...local.map(row=>({row,origin:row.origin==='user-selected'?'本機':'匯入'}))].filter(({row})=>!q||termKey(row.source).includes(q)||termKey(row.target).includes(q));const pages=Math.max(1,Math.ceil(matches.length/12)),index=clamp(Math.trunc(Number(page)||0),0,pages-1);return {builtinCount:uiTerms.length,localCount:local.length,count:matches.length,page:index,pages,rows:matches.slice(index*12,index*12+12).map(({row,origin})=>{const active=termFor(row.source,local),same=active&&active.target===row.target&&active.origin===row.origin&&active.scope===row.scope;return {...row,status:origin+'・'+(same?applicableTerm(active)?'目前使用':'適用範圍待核對':active?'未套用':'比對待核對')};})};}
   const targetRoles=new Set(['button','link','text-entry','select','checkbox','radio','file','other']);
   function describeTarget(t,rows=[]){
     const observed=(t.label||'').trim(),name=termFor(observed,rows),printed=observed?(applicableTerm(name)&&name.target!==observed?'「'+observed+'（'+name.target+'）」':'「'+observed+'」'):'（名稱待確認）';
@@ -311,6 +314,6 @@
     }
     return {imageSHA:step?.sha,candidates:items};
   }
-  const api={visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,applyAutomaticDrafts,addOCRMark};
+  const api={visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,lexiconPage,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,applyAutomaticDrafts,addOCRMark};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopCore=api;
 })(globalThis);

@@ -118,3 +118,7 @@ test('visual transition requires a bounded changed control and distinct row-regi
  const noRow=c.visualTransition(a,make('c'.repeat(64),{on:true}));assert.equal(noRow.control,null);assert.equal(noRow.result,null);
  const ambiguous=c.visualTransition(make('d'.repeat(64),{two:true}),make('e'.repeat(64),{two:true,on:true,rows:false}));assert.equal(ambiguous.control,null);assert.equal(ambiguous.result.kind,'rows-removed');assert.equal(c.visualTransition(a,{...b,sourceH:5000}).comparable,false);
 });
+test('visible dictionary shows real built-ins and local terms, exact current link and scoped candidates, with bounded pages',()=>{
+ const local=c.importTerms('Open = 自訂開啟\nExtra = 額外');const a=c.lexiconPage(local,'Open',0);assert.equal(a.localCount,2);assert.equal(a.builtinCount,c.uiTerms.length);assert.ok(a.rows.some(x=>x.source==='Open'&&x.target==='開啟'&&x.status==='內建・未套用'));assert.ok(a.rows.some(x=>x.source==='Open'&&x.target==='自訂開啟'&&x.status==='本機・目前使用'));assert.equal(c.lexiconPage(local,'額外',0).rows[0].source,'Extra');assert.equal(c.lexiconPage([], '', 0).rows.length,12);assert.equal(c.lexiconPage([], '', 0).localCount,0);
+ const approved=c.importTerms(JSON.stringify({schema:'semiconductor-terminology-v1',explicitlyApproved:{terms:[{term:'Wafer',target:'晶圓',scope:'manual only'}]}}));assert.equal(c.lexiconPage(approved,'Wafer',0).rows[0].status,'匯入・適用範圍待核對');assert.equal(c.termFor('Open',local).target,'自訂開啟');
+});
