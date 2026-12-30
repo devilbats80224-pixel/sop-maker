@@ -10,14 +10,15 @@
 <aside class="steps-panel"><div class="panel-title"><strong>步驟</strong><button id="trash" class="quiet">已刪除 <span id="trash-count">0</span></button></div><ol id="steps" class="steps" aria-label="步驟清單"></ol><p class="tip" id="empty-steps">加入第一張截圖後即可開始。</p></aside>
 <section class="editor" aria-label="截圖編輯區">
 <div id="empty-editor" class="empty"><span>▧</span><strong>拖曳或貼上截圖</strong><p>截圖加入後，直接拖曳滑鼠／手指畫紅框。</p></div>
-<div id="edit-area" hidden><div class="edit-head"><label for="step-title">步驟標題</label><input id="step-title"><button id="undo" class="quiet">復原</button><button id="zoom" class="quiet">放大圖</button></div><div class="modebar"><button id="draw" class="primary" aria-pressed="true">＋ 畫紅框</button><span>拖框移動，右下角調大小；拖紅字可微調。</span></div><div class="stage-scroll" id="stage-scroll"><div class="stage" id="stage"><img id="shot" alt="原始截圖" draggable="false"><div id="marks"></div></div></div>
+<div id="edit-area" hidden><div class="edit-head"><label for="step-title">步驟標題</label><input id="step-title"><button id="undo" class="quiet">復原</button><button id="replace" class="quiet">換圖</button><input type="file" id="replace-file" accept="image/png,image/jpeg,image/webp" hidden><button id="zoom" class="quiet">放大圖</button></div><div id="image-tools"><div class="modebar"><button id="draw" class="primary" aria-pressed="true">＋ 畫紅框</button><span>拖框移動，右下角調大小；拖紅字可微調。</span></div><div class="stage-scroll" id="stage-scroll"><div class="stage" id="stage"><img id="shot" alt="原始截圖" draggable="false"><div id="marks"></div></div></div>
 <div id="warning" role="status"></div>
-<div class="marks-head"><strong>圖內註解</strong><span>依序自動編號</span></div><div id="mark-list"></div>
-<label class="note-label" for="note">下一步／補充說明（選填）</label><textarea id="note" rows="2" placeholder="例如：選檔完成後，核對資料是否載入。"></textarea>
+<div class="marks-head"><strong>圖內註解</strong><span>依序自動編號</span></div><div id="mark-list"></div></div>
+<label id="note-label" class="note-label" for="note">下一步／補充說明（選填）</label><textarea id="note" rows="2" placeholder="例如：選檔完成後，核對資料是否載入。"></textarea>
 </div></section>
 </div>
 <details class="backup"><summary>本機資料備份</summary><p>備份含原始圖片及編輯內容。匯入會取代本機目前手冊，先保存自己的備份。</p><button id="backup">下載 JSON 備份</button><label class="button secondary" for="restore">匯入 JSON</label><input id="restore" type="file" accept="application/json,.json" hidden></details>
 </main>
+<dialog id="insert-dialog"><div class="dialog-head"><h2>插入步驟</h2><button id="close-insert" class="quiet">取消</button></div><p id="insert-position" class="tip"></p><div class="insert-choices"><label class="button primary" for="insert-file">插入圖片</label><input id="insert-file" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><button id="insert-text">插入文字</button></div></dialog>
 <dialog id="trash-dialog"><div class="dialog-head"><h2>已刪除的步驟</h2><button id="close-trash" class="quiet">關閉</button></div><div id="trash-list"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="core.js"></script><script src="app.js"></script></body></html>

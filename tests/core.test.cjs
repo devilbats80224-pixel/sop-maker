@@ -24,3 +24,10 @@ test('long Chinese annotations account for actual wrapped height; too large stay
  let s=c.labelSize('測'.repeat(120),1000,800);assert.ok(s.h*800>=3*s.font*1.35&&s.fits);assert.ok(s.w<=.92);
  s=c.labelSize('測'.repeat(1000),390,664);assert.equal(s.fits,false);assert.equal(c.placeLabel({x:.1,y:.1,w:.2,h:.1},s,[],()=>true),null);
 });
+test('insert image or explanatory text between selected steps; replace image preserves content and invalidates prior label placement',()=>{
+ const d=c.fresh(),a=c.addStep(d,fixture()).step,b=c.addStep(d,fixture('b'.repeat(64))).step;
+ const t=c.addTextStep(d,1);t.note='確認結果後繼續';const inserted=c.addStep(d,fixture('c'.repeat(64)),2).step;assert.deepEqual(d.steps.map(x=>x.id),[a.id,t.id,inserted.id,b.id]);
+ b.title='保留原步驟';b.note='原補充文字';const m=c.addMark(b,{x:.2,y:.2,w:.3,h:.1});m.text='原操作';m.label={x:.2,y:.1,w:.3,h:.07,safe:true};
+ const changed=c.replaceImage(d,b.id,{...fixture('d'.repeat(64)),w:800,h:600});assert.ok(changed.ok);assert.equal(b.title,'保留原步驟');assert.equal(b.note,'原補充文字');assert.equal(b.marks[0].text,'原操作');assert.deepEqual(b.marks[0].rect,{x:.2,y:.2,w:.3,h:.1});assert.equal(b.marks[0].label.safe,false);assert.equal(c.replaceImage(d,b.id,fixture()).duplicate,true);
+ assert.equal(c.deleteStep(d,t.id),true);assert.equal(c.restoreStep(d,t.id),true);assert.deepEqual(d.steps.map(x=>x.id),[a.id,t.id,inserted.id,b.id]);assert.deepEqual(c.validate(d),d);assert.match(c.exportHTML(d),/確認結果後繼續/);
+});
