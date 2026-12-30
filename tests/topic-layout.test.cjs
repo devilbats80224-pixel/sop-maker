@@ -22,9 +22,19 @@ test('real supplied font measurement splits dense images and wrapped long instru
 test('annotation numbering is derived from stable mark identity and current row order, not copied text',()=>{
  const a=image('a');a.marks=[{id:'first',text:'原動作',rect:{x:.1,y:.1,w:.1,h:.1}},{id:'second',text:'原結果',rect:{x:.2,y:.2,w:.1,h:.1}},{id:'hidden',text:'不顯示文字',rect:{x:.3,y:.3,w:.1,h:.1},annotationVisible:false}];
  const topic={key:'x',imageIds:['a'],steps:[]},doc={steps:[a]},first=T.topicMedia(topic,doc)[0].marks;
- const geometry=Object.fromEntries(first.map(m=>[m.id,[m.text,m.rect]]));assert.deepEqual(first.map(m=>[m.id,m.topicNumber]),[['first',1],['second',2],['hidden',undefined]]);
+ const geometry=Object.fromEntries(first.map(m=>[m.id,[m.text,m.rect]]));assert.deepEqual(first.map(m=>[m.id,m.topicNumber]),[['first',1],['second',2],['hidden',null]]);
  a.marks=[a.marks[1],a.marks[0],a.marks[2]];const next=T.topicMedia(topic,doc)[0].marks;
- assert.deepEqual(next.map(m=>[m.id,m.topicNumber]),[['second',1],['first',2],['hidden',undefined]]);
+ assert.deepEqual(next.map(m=>[m.id,m.topicNumber]),[['second',1],['first',2],['hidden',null]]);
  assert.deepEqual(Object.fromEntries(next.map(m=>[m.id,[m.text,m.rect]])),geometry);
  const pages=T.exportPlan(topic,doc,{measure:(t,w)=>Math.ceil(t.length/(w/10))*18});assert.deepEqual(pages.flatMap(p=>p.steps).filter(x=>x.number>0).map(x=>[x.number,x.action]),[[1,'原結果'],[2,'原動作']]);
+});
+
+test('topic layout uses canonical auto, duplicate custom and no number with stable IDs',()=>{
+ const a=image('a'),b=image('b');a.marks=[{id:'auto',text:'第一控制'},{id:'manual',numberMode:'custom',customNumber:7,text:'手動標號'},{id:'plain',numberMode:'none',text:'單純說明'},{id:'arrow',kind:'arrow',numberMode:'none',annotationVisible:false,text:''}];b.marks=[{id:'same-num',numberMode:'custom',customNumber:7,text:'另一功能'}];
+ const topic={key:'x',imageIds:['a','b'],steps:[]},doc={steps:[a,b]},media=T.topicMedia(topic,doc);
+ assert.deepEqual(media.flatMap(s=>s.marks.map(m=>[m.topicMarkId,m.topicNumber])),[['a:auto',1],['a:manual',7],['a:plain',null],['a:arrow',null],['b:same-num',7]]);
+ const pages=T.exportPlan(topic,doc,{width:1200,height:700,measure:t=>20});const rows=pages.flatMap(p=>p.steps).filter(r=>r.markId);
+ assert.deepEqual(new Set(rows.map(r=>r.markId)),new Set(['a:auto','a:manual','a:plain','b:same-num']));
+ assert.equal(rows.find(r=>r.markId==='a:plain').number,null);
+ assert.ok(pages.flatMap(p=>p.media).some(m=>m.step.marks.some(x=>x.id==='arrow'&&x.topicNumber===null)));
 });

@@ -2,6 +2,7 @@
  * No OCR, model, network, or guessed actions. */
 (function(root){
 'use strict';
+const core=()=>root.SopCore||(typeof require==='function'?require('./core.js'):null);
 const image=s=>s&&s.kind!=='text';
 const unique=(v)=>[...new Set(v)];
 const sig=r=>JSON.stringify([r.key,r.basis,r.status,r.source,r.action,r.result]);
@@ -30,8 +31,8 @@ function planPages(topic,images,{width,height,minimumScale=.52,measure,gap=18,he
  const begin=()=>({topicKey:topic.key,title:topic.title,continuation:pages.length>0,steps:[],images:[],heightUsed:heading});
  const finish=()=>{if(page&&(page.images.length||page.steps.length))pages.push(page);page=begin();};
  page=begin();
- const rows=(topic.steps||[]),emitted=new Set();
- const rowText=s=>String(s.number)+'. '+s.action+(s.result?'；'+s.result:'');
+ const rows=(topic.steps||[]).map((r,i)=>({...r,rowId:r.rowId||'row:'+i})),emitted=new Set();
+ const rowText=s=>(s.number>0?String(s.number)+'. ':'')+s.action+(s.result?'；'+s.result:'');
  const need=s=>measure(rowText(s),width)+8;
  function appendRows(row){
   // Preserve the original text and numbering. If a single sentence needs
@@ -51,10 +52,10 @@ function planPages(topic,images,{width,height,minimumScale=.52,measure,gap=18,he
  }
  for(const id of topic.imageIds||[]){
   const s=src.get(id);if(!s)continue;
-  const related=rows.filter(x=>x.imageIds?.includes(id)&&!emitted.has(x.number));
+  const related=rows.filter(x=>x.imageIds?.includes(id)&&!emitted.has(x.rowId));
   const fit=Math.min(width/s.w,1),minimumHeight=s.h*Math.min(fit,minimumScale);
   if(page.images.length&&page.heightUsed+related.reduce((n,x)=>n+need(x),0)+minimumHeight+gap>height)finish();
-  for(const row of related){appendRows(row);emitted.add(row.number);}
+  for(const row of related){appendRows(row);emitted.add(row.rowId);}
   const available=height-page.heightUsed-gap;
   if(available<minimumHeight&&page.steps.length)finish();
   // Preserve full picture; on an undersized page report required overflow
@@ -64,7 +65,7 @@ function planPages(topic,images,{width,height,minimumScale=.52,measure,gap=18,he
   page.images.push({id,scale,width:s.w*scale,height:s.h*scale,numbers:rows.filter(x=>x.imageIds?.includes(id)).map(x=>x.number)});
   page.heightUsed+=s.h*scale+gap;
  }
- for(const row of rows)if(!emitted.has(row.number)){appendRows(row);emitted.add(row.number);}
+ for(const row of rows)if(!emitted.has(row.rowId)){appendRows(row);emitted.add(row.rowId);}
  if(page.images.length||page.steps.length)pages.push(page);
  return pages.map((p,i)=>({...p,page:i+1,continuation:i>0,overflow:p.heightUsed>height}));
 }
@@ -76,16 +77,15 @@ function annotationRole(m){
  return 'explanation';
 }
 function topicMedia(topic,doc){
- const pairKeys=new Set((topic.steps||[]).map(s=>s.evidence).filter(Boolean));let number=0;
- return (topic.imageIds||[]).map(id=>doc.steps.find(s=>s.id===id)).filter(Boolean).map(s=>{
-  const marks=s.marks.filter(m=>!m.observed?.batchPairKey||pairKeys.has(m.observed.batchPairKey)).map(m=>({...m,topicNumber:m.annotationVisible===false?undefined:++number,topicRole:annotationRole(m)}));
-  return {...s,marks};
- });
+ const C=core(),pairKeys=new Set((topic.steps||[]).map(s=>s.evidence).filter(Boolean));
+ const media=(topic.imageIds||[]).map(id=>doc.steps.find(s=>s.id===id)).filter(Boolean).map(s=>({...s,marks:s.marks.filter(m=>!m.observed?.batchPairKey||pairKeys.has(m.observed.batchPairKey)).map(m=>({...m,topicMarkId:s.id+":"+m.id,topicRole:annotationRole(m)}))}));
+ const all=media.flatMap(s=>s.marks),numbers=C.markNumbers(all);let at=0;
+ return media.map(s=>({...s,marks:s.marks.map(m=>({...m,topicNumber:numbers[at++]}))}));
 }
 function exportPlan(topic,doc,{width=1120,height=800,measure}={}){
- const media=topicMedia(topic,doc),pairMap=new Map((topic.steps||[]).map((x,i)=>[x.evidence,{...x,number:-(i+1),role:'summary'}])),covered=new Set(),annotations=[];
- for(const s of media)for(const m of s.marks.filter(m=>m.annotationVisible!==false)){const pair=pairMap.get(m.observed?.batchPairKey),first=pair&&!covered.has(pair.evidence);if(first)covered.add(pair.evidence);
-  annotations.push({number:m.topicNumber,action:m.text,result:first?[pair.action,pair.result].filter(Boolean).join('；'):'',imageIds:[s.id],role:m.topicRole});}
+ const C=core(),media=topicMedia(topic,doc),pairMap=new Map((topic.steps||[]).map((x,i)=>[x.evidence,{...x,rowId:'source:'+x.evidence,number:-(i+1),role:'summary'}])),covered=new Set(),annotations=[];
+ for(const s of media)for(const m of s.marks.filter(C.annotationHasText)){const pair=pairMap.get(m.observed?.batchPairKey),first=pair&&!covered.has(pair.evidence);if(first)covered.add(pair.evidence);
+  annotations.push({rowId:m.topicMarkId,markId:m.topicMarkId,number:m.topicNumber,action:m.text,result:first?[pair.action,pair.result].filter(Boolean).join('；'):'',imageIds:[s.id],role:m.topicRole});}
  const sourceRows=[...pairMap.values()].filter(x=>!covered.has(x.evidence));
  const normalized=media.map(s=>{const factor=Math.min(1,width/s.w,(height-100)/s.h);return {...s,w:s.w*factor,h:s.h*factor};});
  const rows=[...sourceRows,...annotations],plan=planPages({...topic,steps:rows},normalized,{width,height,measure,minimumScale:.72}),out=[];
@@ -94,8 +94,8 @@ function exportPlan(topic,doc,{width=1120,height=800,measure}={}){
  const captionFor=id=>rows.filter(r=>r.imageIds.includes(id));
  for(const p of plan){
   if(!p.images.length){out.push({...p,media:[]});continue;}
-  const pageMedia=p.images.map(v=>({...v,step:media.find(s=>s.id===v.id)}));let steps=[...p.steps],existing=new Set(steps.map(x=>x.number));
-  for(const im of pageMedia)for(const r of captionFor(im.id))if(!existing.has(r.number)){steps.push({...r,result:''});existing.add(r.number);}
+  const pageMedia=p.images.map(v=>({...v,step:media.find(s=>s.id===v.id)}));let steps=[...p.steps],existing=new Set(steps.map(x=>x.rowId));
+  for(const im of pageMedia)for(const r of captionFor(im.id))if(!existing.has(r.rowId)){steps.push({...r,result:''});existing.add(r.rowId);}
   if(!steps.length)steps=[{number:0,action:'核對本頁原始畫面；未確認的操作不作指令。',result:'',role:'summary',imageIds:pageMedia.map(x=>x.id)}];
   const size=pageMedia.reduce((n,x)=>n+x.height+18,0);
   if(48+textHeight(steps)+size<=height){out.push({...p,steps,media:pageMedia});continue;}
@@ -103,7 +103,7 @@ function exportPlan(topic,doc,{width=1120,height=800,measure}={}){
   // the immutable original only as separate placements with distinct marks.
   // Every picture page carries its own heading and matching numbered notes.
   for(const im of pageMedia){
-   const local=steps.filter(s=>s.imageIds.includes(im.id)),marks=local.filter(s=>s.number>0),summaries=local.filter(s=>s.number<=0);
+   const local=steps.filter(s=>s.imageIds.includes(im.id)),marks=local.filter(s=>!!s.markId),summaries=local.filter(s=>!s.markId);
    const imageCap=Math.min(width/im.step.w,(height-100)/im.step.h,1),idealHeight=im.step.h*imageCap,minHeight=Math.min(idealHeight,height*.66);
    const maxText=height-48-minHeight-18;let chunk=[],chunks=[];
    for(const row of marks){
@@ -114,7 +114,7 @@ function exportPlan(topic,doc,{width=1120,height=800,measure}={}){
    }
    if(chunk.length)chunks.push(chunk);if(!chunks.length)chunks.push(summaries.length?summaries:[{number:0,action:'核對本頁原始畫面；未確認的操作不作指令。',result:'',role:'summary',imageIds:[im.id]}]);
    if(marks.length&&summaries.length)out.push({...p,steps:summaries,media:[]});
-   for(const c of chunks){const area=height-48-textHeight(c)-18,scale=Math.min(imageCap,Math.max(0,area)/im.step.h),selected=new Set(c.filter(x=>x.number>0).map(x=>x.number)),step={...im.step,marks:im.step.marks.filter(m=>m.annotationVisible===false||!marks.length||selected.has(m.topicNumber))};
+   for(const [ci,c] of chunks.entries()){const area=height-48-textHeight(c)-18,scale=Math.min(imageCap,Math.max(0,area)/im.step.h),selected=new Set(c.filter(x=>x.markId).map(x=>x.markId)),step={...im.step,marks:im.step.marks.filter(m=>selected.has(m.topicMarkId)||(!C.annotationHasText(m)&&ci===0))};
     out.push({...p,steps:c,media:[{...im,width:step.w*scale,height:step.h*scale,scale,step}],overflow:area<minHeight});
    }
   }
