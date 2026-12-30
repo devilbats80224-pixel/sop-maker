@@ -22,7 +22,7 @@
   const isText=s=>s?.kind==='text';
   function addStep(doc,data,index=doc.steps.length){const old=doc.steps.find(s=>!isText(s)&&s.sha===data.sha);if(old)return {step:old,duplicate:true};const removed=doc.trash.findIndex(s=>!isText(s)&&s.sha===data.sha);if(removed>=0){const step=doc.trash[removed];if(step.groupId){restoreStep(doc,step.id);return {step,restored:true,duplicate:true};}doc.trash.splice(removed,1);delete step.trashIndex;delete step.trashOrder;doc.steps.splice(clamp(index,0,doc.steps.length),0,step);return {step,restored:true,duplicate:true};}const step={id:uid(),kind:'image',sha:data.sha,data:data.data,w:data.w,h:data.h,title:'操作畫面',note:'',marks:[],...(validTime(data.sourceTime)?{sourceTime:data.sourceTime}:{})};doc.steps.splice(clamp(index,0,doc.steps.length),0,step);return {step,duplicate:false};}
   function addTextStep(doc,index=doc.steps.length){const step={id:uid(),kind:'text',title:'文字說明',note:'',marks:[]};doc.steps.splice(clamp(index,0,doc.steps.length),0,step);return step;}
-  function replaceImage(doc,id,data){const s=doc.steps.find(x=>x.id===id);if(!s||isText(s))return {ok:false};if(s.sha===data.sha)return {ok:true,unchanged:true};if([...doc.steps,...doc.trash].some(a=>a.id!==id&&!isText(a)&&a.sha===data.sha))return {ok:false,duplicate:true};Object.assign(s,{sha:data.sha,data:data.data,w:data.w,h:data.h});if(validTime(data.sourceTime))s.sourceTime=data.sourceTime;else delete s.sourceTime;delete s.ocrReading;delete s.ocrRefinement;delete s.dismissedAutoDraftKeys;for(const m of s.marks){if(isArrow(m))m.rect=arrowRect(m.start,m.end,s.w,s.h);if(m.label)m.label.safe=false;}return {ok:true};}
+  function replaceImage(doc,id,data){const s=doc.steps.find(x=>x.id===id);if(!s||isText(s))return {ok:false};if(s.sha===data.sha)return {ok:true,unchanged:true};if([...doc.steps,...doc.trash].some(a=>a.id!==id&&!isText(a)&&a.sha===data.sha))return {ok:false,duplicate:true};Object.assign(s,{sha:data.sha,data:data.data,w:data.w,h:data.h});if(validTime(data.sourceTime))s.sourceTime=data.sourceTime;else delete s.sourceTime;delete s.ocrReading;delete s.ocrRefinement;delete s.visualTransition;delete s.dismissedAutoDraftKeys;for(const m of s.marks){if(isArrow(m))m.rect=arrowRect(m.start,m.end,s.w,s.h);if(m.label)m.label.safe=false;}return {ok:true};}
   function deleteSteps(doc,ids){const wanted=new Set(ids),old=doc.steps.slice(),order=old.map(s=>s.id),removed=old.filter(s=>wanted.has(s.id));if(!removed.length)return false;doc.steps=old.filter(s=>!wanted.has(s.id));for(const s of removed){const i=order.indexOf(s.id);s.trashIndex=i;s.trashOrder=order.slice();doc.trash.push(s);}return true;}
   function deleteStep(doc,id){return deleteSteps(doc,[id]);}
   function restoreStep(doc,id){const i=doc.trash.findIndex(s=>s.id===id);if(i<0)return false;if(!isText(doc.trash[i])&&doc.steps.some(s=>!isText(s)&&s.sha===doc.trash[i].sha))return false;const [s]=doc.trash.splice(i,1);let at=Number.isInteger(s.trashIndex)?clamp(s.trashIndex,0,doc.steps.length):doc.steps.length;const order=Array.isArray(s.trashOrder)?s.trashOrder:[],pos=order.indexOf(id);if(pos>=0){const next=order.slice(pos+1).find(x=>doc.steps.some(v=>v.id===x)),previous=order.slice(0,pos).reverse().find(x=>doc.steps.some(v=>v.id===x));if(next)at=doc.steps.findIndex(v=>v.id===next);else if(previous)at=doc.steps.findIndex(v=>v.id===previous)+1;}if(s.groupId){const siblings=doc.steps.filter(x=>x.groupId===s.groupId);if(siblings.length){const following=order.slice(pos+1).find(x=>siblings.some(v=>v.id===x));at=following?doc.steps.findIndex(v=>v.id===following):doc.steps.indexOf(siblings.at(-1))+1;}}if(at>0&&at<doc.steps.length&&doc.steps[at-1].groupId&&doc.steps[at-1].groupId===doc.steps[at].groupId&&doc.steps[at].groupId!==s.groupId){const g=doc.steps[at].groupId;at=doc.steps.findLastIndex(x=>x.groupId===g)+1;}delete s.trashIndex;delete s.trashOrder;doc.steps.splice(at,0,s);normalizeGroups(doc);return true;}
@@ -66,7 +66,7 @@
     for(const s of [...input.steps,...input.trash]){if(!s||typeof s.id!=='string'||ids.has(s.id)||typeof s.title!=='string'||typeof s.note!=='string'||!Array.isArray(s.marks))throw Error('備份內有不正確的步驟');
       if(isText(s)){if(s.marks.length||s.data||s.sha)throw Error('文字步驟格式不正確');ids.add(s.id);continue;}
       if(s.groupId!==undefined&&(typeof s.groupId!=='string'||!s.groupId||s.groupId.length>160))throw Error('圖片群組格式不正確');if((s.kind&&s.kind!=='image')||typeof s.sha!=='string'||!/^([a-f0-9]{64})$/.test(s.sha)||hash.has(s.sha)||!imageURL.test(s.data)||!Number.isInteger(s.w)||!Number.isInteger(s.h)||s.w<=0||s.h<=0)throw Error('備份內有不正確或重複的截圖');
-      if(s.sourceTime!==undefined&&!validTime(s.sourceTime))throw Error('圖片時間資料不正確');if(s.ocrRefinement!==undefined&&!validRefinement(s.ocrRefinement,s.sha))throw Error('局部辨識備份不正確');if(s.dismissedAutoDraftKeys!==undefined&&(!Array.isArray(s.dismissedAutoDraftKeys)||s.dismissedAutoDraftKeys.length>1000||s.dismissedAutoDraftKeys.some(k=>!short(k))))throw Error('已取消的草稿格式不正確');if(s.ocrReading!==undefined){const r=s.ocrReading;if(!short(r?.recipe)||r.imageSHA!==s.sha||validateOCR(r,s.sha).length!==r.candidates.length)throw Error('圖片辨識備份不正確');}ids.add(s.id);hash.add(s.sha);const markids=new Set();
+      if(s.sourceTime!==undefined&&!validTime(s.sourceTime))throw Error('圖片時間資料不正確');if(s.visualTransition!==undefined&&!validVisualTransition(s.visualTransition,s.sha))throw Error('畫面比較備份不正確');if(s.ocrRefinement!==undefined&&!validRefinement(s.ocrRefinement,s.sha))throw Error('局部辨識備份不正確');if(s.dismissedAutoDraftKeys!==undefined&&(!Array.isArray(s.dismissedAutoDraftKeys)||s.dismissedAutoDraftKeys.length>1000||s.dismissedAutoDraftKeys.some(k=>!short(k))))throw Error('已取消的草稿格式不正確');if(s.ocrReading!==undefined){const r=s.ocrReading;if(!short(r?.recipe)||r.imageSHA!==s.sha||validateOCR(r,s.sha).length!==r.candidates.length)throw Error('圖片辨識備份不正確');}ids.add(s.id);hash.add(s.sha);const markids=new Set();
       for(const m of s.marks){if(m?.kind!==undefined&&!['box','ellipse','arrow'].includes(m.kind))throw Error('標記形狀不正確');if(m?.lineWidth!==undefined&&!validLineWidth(m.lineWidth))throw Error('線條粗細不正確');if(isArrow(m)&&(!validPoint(m.start)||!validPoint(m.end)||arrowLength(m.start,m.end,s.w,s.h)<=0||!['x','y','w','h'].every(k=>Math.abs(m.rect?.[k]-arrowRect(m.start,m.end,s.w,s.h)[k])<1e-8)))throw Error('箭頭座標不正確');if(!m||typeof m.id!=='string'||markids.has(m.id)||!validRect(m.rect)||typeof m.text!=='string'||(m.label!==null&&!validRect(m.label)))throw Error('備份內有不正確的紅框');markids.add(m.id);}
     }
     const groupIds=new Set();for(const g of stepGroups(input.steps)){const id=g[0].groupId;if(id){if(groupIds.has(id)||g.some(isText))throw Error('圖片群組必須相鄰');groupIds.add(id);}}if(input.lexicon!==undefined&&(!Array.isArray(input.lexicon)||input.lexicon.length>100000||input.lexicon.some(r=>!termRow(r?.source,r?.target,r?.scope,r?.origin))))throw Error('詞庫備份格式不正確。');
@@ -251,6 +251,66 @@
     const labels=/^(查詢|搜尋|反查|search)$/iu;
     return {imageSHA:step.sha,candidates:controls.candidates.filter(c=>labels.test(c.text.replace(/\s+/gu,''))).map(c=>({...c,text:'按「'+c.text.replace(/\s+/gu,'')+'」',reason:'原圖局部操作文字已辨識；下一張同一畫面顯示新的結果。請核對此操作順序。',evidence:'state-change',requiresReview:true}))};
   }
-  const api={isEllipse,markLineWidth,setMarkLineWidth,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,applyAutomaticDrafts,addOCRMark};
+  // Visual state evidence is independent of language recognition. Compare the
+  // same viewport only; a changed control must be a bounded, dense color fill
+  // and a distinct changed result area must coexist. No click is asserted
+  // merely because a visible word looks like an action.
+  const transitionVersion='visual-transition-v1',validSHA=s=>/^[a-f0-9]{64}$/u.test(s??'');
+  function visualTransition(before,after){
+    const empty={version:transitionVersion,previousSHA:before?.sha,imageSHA:after?.sha,comparable:false,control:null,result:null};
+    const good=v=>v&&validSHA(v.sha)&&Number.isInteger(v.w)&&Number.isInteger(v.h)&&v.w>40&&v.h>40&&v.w<=640&&v.h<=640&&v.rgba?.length===v.w*v.h*4;
+    if(!good(before)||!good(after)||before.sha===after.sha||before.w!==after.w||before.h!==after.h||before.sourceW!==after.sourceW||before.sourceH!==after.sourceH)return empty;
+    const {w,h}=before,N=w*h,a=before.rgba,b=after.rgba,mask=new Uint8Array(N),visited=new Uint8Array(N),queue=new Int32Array(N);let changed=0;
+    for(let i=0;i<N;i++){let j=i*4;const d=Math.max(Math.abs(a[j]-b[j]),Math.abs(a[j+1]-b[j+1]),Math.abs(a[j+2]-b[j+2]));if(d>45){mask[i]=1;changed++;}}
+    if(changed/N<.003||changed/N>.56)return empty;
+    const comps=[],rect=(x,y,r,d)=>({x:x/w,y:y/h,w:(r-x+1)/w,h:(d-y+1)/h});
+    for(let i=0;i<N;i++){if(!mask[i]||visited[i])continue;let start=0,end=1,x0=w,y0=h,x1=0,y1=0,delta=0;queue[0]=i;visited[i]=1;
+      while(start<end){const z=queue[start++],x=z%w,y=Math.floor(z/w),j=z*4;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);delta+=(b[j]+b[j+1]+b[j+2]-a[j]-a[j+1]-a[j+2])/3;
+        for(const k of [x>0?z-1:-1,x<w-1?z+1:-1,y>0?z-w:-1,y<h-1?z+w:-1])if(k>=0&&mask[k]&&!visited[k]){visited[k]=1;queue[end++]=k;}}
+      if(end>=12)comps.push({n:end,x0,y0,x1,y1,delta:delta/end,r:rect(x0,y0,x1,y1)});
+    }
+    // Large changed cells may be disconnected by input table grid lines.
+    // Keep their actual common area, not the whole viewport, and require
+    // a broad lower region with independently visible repeated row edges.
+    const controlSized=c=>c.r.w*before.sourceW>=14&&c.r.w*before.sourceW<=220&&c.r.h*before.sourceH>=14&&c.r.h*before.sourceH<=65;
+    const broad=comps.filter(c=>c.n/N>=.003&&(c.r.w>=.065||c.r.h>=.10)&&!controlSized(c));
+    if(!broad.length)return {...empty,comparable:true};
+    const minX=Math.min(...broad.map(q=>q.x0)),maxX=Math.max(...broad.map(q=>q.x1)),minY=Math.min(...broad.map(q=>q.y0)),maxY=Math.max(...broad.map(q=>q.y1)),region=rect(minX,minY,maxX,maxY);
+    if(region.w<.35||region.h<.09||broad.reduce((n,c)=>n+c.n,0)/N<.035)return {...empty,comparable:true};
+    const lum=(d,i)=>(d[i*4]+d[i*4+1]+d[i*4+2])/3;
+    function bands(d){let out=0,last=-5;for(let y=Math.max(1,minY);y<=Math.min(h-1,maxY);y++){let hits=0;for(let x=minX;x<=maxX;x++)if(Math.abs(lum(d,y*w+x)-lum(d,(y-1)*w+x))>20)hits++;
+      if(hits/(maxX-minX+1)>.53){if(y-last>=4)out++;last=y;}}return out;}
+    const prior=bands(a),following=bands(b),kind=following>=prior+2?'rows-added':prior>=following+2?'rows-removed':null;
+    if(!kind)return {...empty,comparable:true};
+    const controls=comps.filter(c=>{const rw=c.r.w*before.sourceW,rh=c.r.h*before.sourceH;return c.y1<minY-3&&rw>=14&&rw<=220&&rh>=14&&rh<=65&&c.n/((c.x1-c.x0+1)*(c.y1-c.y0+1))>=.60&&Math.abs(c.delta)>=65&&c.n/N<.025;});
+    // Competing changed controls cannot be resolved from still images.
+    const control=controls.length===1?{rect:controls[0].r,activated:controls[0].delta<0}:null;
+    // The stable heading boundary just above changed rows gives the result
+    // a meaningful complete table frame and a usable nearby label area.
+    // Preserve the exact changed region separately; do not guess a header.
+    let top=minY;for(let y=Math.max(1,minY-Math.floor(h*.18));y<minY-5;y++){let aa=0,bb=0;for(let x=minX;x<=maxX;x++){if(Math.abs(lum(a,y*w+x)-lum(a,(y-1)*w+x))>20)aa++;if(Math.abs(lum(b,y*w+x)-lum(b,(y-1)*w+x))>20)bb++;}if(aa/(maxX-minX+1)>.70&&bb/(maxX-minX+1)>.70){top=y;break;}}
+    return {...empty,comparable:true,control,result:{rect:region,contextRect:rect(minX,top,maxX,maxY),kind,beforeBands:prior,afterBands:following}};
+  }
+  function validVisualTransition(t,sha){return t?.version===transitionVersion&&t.imageSHA===sha&&validSHA(t.previousSHA)&&t.previousSHA!==sha&&typeof t.comparable==='boolean'&&(t.control===null||validRect(t.control?.rect)&&typeof t.control.activated==='boolean')&&(t.result===null||validRect(t.result?.rect)&&(t.result.contextRect===undefined||validRect(t.result.contextRect))&&['rows-added','rows-removed'].includes(t.result.kind)&&Number.isInteger(t.result.beforeBands)&&Number.isInteger(t.result.afterBands)&&t.result.beforeBands>=0&&t.result.afterBands>=0);}
+  function getVisualTransition(step,previous){const t=step?.visualTransition;return previous&&t?.previousSHA===previous.sha&&validVisualTransition(t,step.sha)?copy(t):null;}
+  function saveVisualTransition(step,t){if(!validVisualTransition(t,step.sha))throw Error('畫面比較來源不符');step.visualTransition=copy(t);return t;}
+  function suggestVisualTransitionDrafts({step,previous,next,incoming,outgoing}={}){
+    const rows=s=>s?.ocrReading?.imageSHA===s?.sha&&Array.isArray(s.ocrReading.candidates)?s.ocrReading.candidates.filter(r=>short(r.text)&&validRect(r.rect)&&r.confidence>=.65):[],valid=(t,from,to)=>from&&to&&t?.previousSHA===from.sha&&validVisualTransition(t,to.sha)&&t.comparable&&t.result;
+    const inResult=valid(incoming,previous,step)?incoming.result:null,outResult=valid(outgoing,step,next)?outgoing.result:null,items=[];
+    function add(kind,r,text,key,label=text,extra={}){items.push({imageSHA:step.sha,key:[step.sha,'visual',key,r.x,r.y,r.w,r.h].join(':'),kind,rect:copy(r),text,label,evidence:'state-change',reason:'連續同一畫面中的可見狀態差異；操作仍是待核對草稿。',requiresReview:true,...extra});}
+    if(inResult){const kind=inResult.kind;let text=kind==='rows-removed'?'查看篩選結果：資料列減少':incoming.control?'查看取消篩選後重新顯示的資料表':'查看載入後顯示的資料表';add('status',inResult.contextRect||inResult.rect,text,'result-'+incoming.previousSHA);}
+    if(outResult&&outgoing.control){
+      const q=outgoing.control.rect,overlap=r=>overlaps(r.rect,q)&&r.rect.w<=q.w*1.15&&r.rect.h<=q.h*1.5;
+      const norm=t=>t.replace(/\s+/gu,''),labels=rows(step).filter(overlap).map(r=>norm(r.text)).filter(t=>/^[\p{Script=Han}]{2,12}$/u.test(t));
+      const other=rows(next).filter(overlap).map(r=>norm(r.text)),known=labels.find(t=>other.includes(t)),verb=outgoing.control.activated?'按下':'再次按下';
+      const description=known?'「'+known+'」':'框選的選項',text=verb+description+'，'+(outgoing.control.activated?'篩選下方資料':'取消篩選、重新顯示資料')+(known?'':'（請核對選項名稱）');
+      add('control',q,text,'toggle-'+next.sha,known||description,{physicalControl:true});
+    }else if(outResult?.kind==='rows-added'&&!outgoing.control){
+      const r=rows(step).find(x=>/(?:拖曳|選擇|上傳|匯入|選取)/u.test(x.text)&&/\.(?:xlsx|xls|csv|pdf|docx|txt|png|jpg|jpeg|json)\b/iu.test(x.text)&&x.rect.y+x.rect.h<outResult.rect.y);
+      if(r){const ext=r.text.match(/\.(?:xlsx|xls|csv|pdf|docx|txt|png|jpg|jpeg|json)\b/iu)[0];add('control',r.rect,'選擇要匯入的 '+ext+' 檔案，載入後顯示資料表','file-'+next.sha,r.text,{physicalControl:true});}
+    }
+    return {imageSHA:step?.sha,candidates:items};
+  }
+  const api={visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,labelSize,placeLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,applyAutomaticDrafts,addOCRMark};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopCore=api;
 })(globalThis);
