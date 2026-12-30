@@ -44,3 +44,10 @@ test('untrusted stored or externally supplied stale projection fields never beco
  const a={...image('a'),data:'data:image/png;base64,AA==',kind:'image',note:'',marks:[m]};
  globalThis.SopTopicLayout=T;try{const html=C.exportHTML({title:'手冊',steps:[a]});assert.doesNotMatch(html,/invalid stale field/);assert.match(html,/>1<\/span>/);assert.equal(T.projectionNumber(m),undefined);const projected=T.topicMedia({imageIds:['a'],steps:[]},{steps:[a]})[0].marks[0];assert.equal(T.projectionNumber(projected),1);}finally{delete globalThis.SopTopicLayout;}
 });
+
+test('edited stale mark and manual note survive topic splitting/export with uncertainty, not duplicate auto text',()=>{
+ const a=image('a'),b=image('b'),c=image('c');a.marks=[{id:'manual-stale',text:'使用者保留編輯',observed:{batchPairKey:'old:a>b',contextStale:true}}];a.note='原手填補充\n已知來源';a.batchSourceNotes=[{key:'new',segment:'\n已知來源'}];a.batchEditedStale=true;
+ const doc={steps:[b,a,c],batchReview:[pair(b,a,'one'),pair(a,c,'two')]},topics=T.draftTopics(doc),rows=topics.flatMap(t=>T.exportPlan(t,doc,{width:1200,height:700,measure:()=>20}).flatMap(p=>p.steps));
+ const retained=rows.filter(r=>r.action==='使用者保留編輯');assert.ok(retained.length>=1);assert.ok(retained.some(r=>r.result.includes('原圖片順序已變更')));assert.equal(topics.filter(t=>T.topicMedia(t,doc).some(s=>s.marks.some(m=>m.id==='manual-stale'))).length,1);
+ assert.ok(rows.some(r=>r.action==='原手填補充'&&r.result.includes('請核對')));assert.ok(rows.every(r=>!r.action.includes('已知來源')));
+});

@@ -25,7 +25,7 @@ function draftTopics(doc){
   t.steps.push({number:t.steps.length+1,action:r.action||'',result:status==='reference'?((r.result||'原廠方法參考')+'；非現場動作證明'):r.result||'',imageIds:[a.id,b.id],evidence:r.key});
   t.key=t.signatures.join('|');
  }
- return topics.map(t=>{const p=old.get(t.key);return p?.edited?{...t,title:p.title,steps:t.steps.map((s,i)=>({...s,action:p.steps?.[i]?.action??s.action,result:p.steps?.[i]?.result??s.result})),edited:true}:t;});
+ const assigned=new Set();return topics.map(t=>{const p=old.get(t.key),firstImageIds=t.imageIds.filter(id=>!assigned.has(id));firstImageIds.forEach(id=>assigned.add(id));const q={...t,firstImageIds};return p?.edited?{...q,title:p.title,steps:t.steps.map((s,i)=>({...s,action:p.steps?.[i]?.action??s.action,result:p.steps?.[i]?.result??s.result})),edited:true}:q;});
 }
 function planPages(topic,images,{width,height,minimumScale=.52,measure,gap=18,heading=48}){
  if(!(width>0&&height>heading&&minimumScale>0&&minimumScale<=1&&typeof measure==='function'))throw new Error('Invalid page layout dimensions');
@@ -79,16 +79,16 @@ function annotationRole(m){
  return 'explanation';
 }
 function topicMedia(topic,doc){
- const C=core(),pairKeys=new Set((topic.steps||[]).map(s=>s.evidence).filter(Boolean));
- const media=(topic.imageIds||[]).map(id=>doc.steps.find(s=>s.id===id)).filter(Boolean).map(s=>({...s,marks:s.marks.filter(m=>!m.observed?.batchPairKey||pairKeys.has(m.observed.batchPairKey)).map(m=>({...m,topicMarkId:s.id+":"+m.id,topicRole:annotationRole(m)}))}));
+ const C=core(),pairKeys=new Set((topic.steps||[]).map(s=>s.evidence).filter(Boolean)),firstImages=new Set(topic.firstImageIds??topic.imageIds??[]);
+ const media=(topic.imageIds||[]).map(id=>doc.steps.find(s=>s.id===id)).filter(Boolean).map(s=>({...s,topicOwnsManual:firstImages.has(s.id),marks:s.marks.filter(m=>pairKeys.has(m.observed?.batchPairKey)||firstImages.has(s.id)&&(!m.observed?.batchPairKey||m.observed?.contextStale===true)).map(m=>({...m,topicMarkId:s.id+":"+m.id,topicRole:annotationRole(m)}))}));
  const all=media.flatMap(s=>s.marks),numbers=C.markNumbers(all);let at=0;
  return media.map(s=>({...s,marks:s.marks.map(m=>{const copy={...m,topicNumber:numbers[at++]};projectionNumbers.set(copy,copy.topicNumber);return copy;})}));
 }
 function exportPlan(topic,doc,{width=1120,height=800,measure}={}){
  const C=core(),media=topicMedia(topic,doc),pairMap=new Map((topic.steps||[]).map((x,i)=>[x.evidence,{...x,rowId:'source:'+x.evidence,number:-(i+1),role:'summary'}])),covered=new Set(),annotations=[];
  for(const s of media)for(const m of s.marks.filter(C.annotationHasText)){const pair=pairMap.get(m.observed?.batchPairKey),first=pair&&!covered.has(pair.evidence);if(first)covered.add(pair.evidence);
-  annotations.push({rowId:m.topicMarkId,markId:m.topicMarkId,number:m.topicNumber,action:m.text,result:first?[pair.action,pair.result].filter(Boolean).join('；'):'',imageIds:[s.id],role:m.topicRole});}
- const sourceRows=[...pairMap.values()].filter(x=>!covered.has(x.evidence));
+  annotations.push({rowId:m.topicMarkId,markId:m.topicMarkId,number:m.topicNumber,action:m.text,result:m.observed?.contextStale?'保留使用者編輯；原圖片順序已變更，請核對適用性。':first?[pair.action,pair.result].filter(Boolean).join('；'):'',imageIds:[s.id],role:m.topicRole});}
+ const sourceRows=[...pairMap.values()].filter(x=>!covered.has(x.evidence));for(const s of media){if(!s.topicOwnsManual)continue;let note=s.note||'';for(const n of s.batchSourceNotes||[])if(typeof n.segment==='string'&&note.includes(n.segment))note=note.replace(n.segment,'');if(note.trim())sourceRows.push({rowId:'manual-note:'+s.id,number:null,action:note.trim(),result:s.batchEditedStale?'保留使用者修改的說明；原圖片順序已變更，請核對適用性。':'',role:'summary',imageIds:[s.id]});}
  const normalized=media.map(s=>{const factor=Math.min(1,width/s.w,(height-100)/s.h);return {...s,w:s.w*factor,h:s.h*factor};});
  const rows=[...sourceRows,...annotations],plan=planPages({...topic,steps:rows},normalized,{width,height,measure,minimumScale:.72}),out=[];
  const rowText=r=>(r.number>0?r.number+'. ':'')+r.action+(r.result?'；'+r.result:'');
