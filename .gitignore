@@ -12,3 +12,4 @@ captures/
 backups/
 *.sop.json
 .DS_Store
+pages-output/
