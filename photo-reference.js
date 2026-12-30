@@ -26,7 +26,8 @@
   const seen=new Set(),records=[];
   for(const r of value.records){
    if(!r||!text(r.sourceId,100)||!hex(r.sourceSHA)||!Number.isInteger(r.page)||r.page<1||!Number.isInteger(r.step)||r.step<1||r.verification!=='manufacturer-source-reviewed'||!text(r.sourceAction,1000)||!text(r.suggestedActionZh,600)||!['suggested','reviewed'].includes(r.translationVerification))throw Error('未核對來源不可使用');
-   const asset=q=>{if(!q||!hex(q.assetSHA)||!Number.isInteger(q.figure)||q.figure<1||!text(q.sourceCaption,400)||!validFeature(q.feature)||q.feature.assetSHA!==q.assetSHA)throw Error('圖片與來源不符');return {assetSHA:q.assetSHA,figure:q.figure,sourceCaption:q.sourceCaption,feature:JSON.parse(JSON.stringify(q.feature))};};
+   const S=typeof module==='object'&&module.exports?require('./semantic-photo.js'):root.SopSemanticPhoto;
+   const asset=q=>{if(!q||!hex(q.assetSHA)||!Number.isInteger(q.figure)||q.figure<1||!text(q.sourceCaption,400)||!validFeature(q.feature)||q.feature.assetSHA!==q.assetSHA)throw Error('圖片與來源不符');return {assetSHA:q.assetSHA,figure:q.figure,sourceCaption:q.sourceCaption,feature:JSON.parse(JSON.stringify(q.feature)),...(q.semantic?{semantic:S.descriptor(q.semantic,q.assetSHA)}:{})};};
    const before=asset(r.before),after=asset(r.after);if(before.assetSHA===after.assetSHA||before.figure>=after.figure)throw Error('前後圖順序不符');
    const k=[r.sourceSHA,r.page,r.step,before.assetSHA,after.assetSHA].join(':');if(seen.has(k))throw Error('重複來源關聯');seen.add(k);
    records.push({sourceId:r.sourceId,sourceSHA:r.sourceSHA,page:r.page,step:r.step,verification:r.verification,sourceAction:r.sourceAction,suggestedActionZh:r.suggestedActionZh,translationVerification:r.translationVerification,before,after});
@@ -35,7 +36,9 @@
  }
  function mergeBundles(base,incoming){
   const prior=base?readBundle(base).records:[],next=readBundle(incoming).records,records=[...prior],key=r=>[r.sourceSHA,r.page,r.step,r.before.assetSHA,r.after.assetSHA].join(':');
-  const found=new Map(prior.map(r=>[key(r),r]));for(const r of next){const old=found.get(key(r));if(old){if(JSON.stringify(old)!==JSON.stringify(r))throw Error('同一來源有不同關聯，請先核對版本；舊資料未覆寫');continue;}found.set(key(r),r);records.push(r);}
+  const found=new Map(prior.map(r=>[key(r),r]));for(const r of next){const old=found.get(key(r));if(old){const clean=(x)=>({...x,before:{...x.before,semantic:undefined},after:{...x.after,semantic:undefined}});
+    if(JSON.stringify(clean(old))!==JSON.stringify(clean(r))||['before','after'].some(k=>old[k].semantic&&r[k].semantic&&JSON.stringify(old[k].semantic)!==JSON.stringify(r[k].semantic)))throw Error('同一來源有不同關聯，請先核對版本；舊資料未覆寫');
+    for(const k of ['before','after'])if(!old[k].semantic&&r[k].semantic)old[k].semantic=r[k].semantic;continue;}found.set(key(r),r);records.push(r);}
   return readBundle({schema:'sop-photo-reference-v1',records});
  }
  function referencePair(bundle,left,right){
