@@ -25,14 +25,14 @@ function createInference({base,model,fetcher=globalThis.fetch}={}){
   }
  });
 }
-function createAdapter({token,qualified=false,health,infer,maxPairSeconds=480,minIntervalMs=2000,clock=Date.now}={}){
+function createAdapter({token,qualified=false,health,infer,semanticEncoder=null,maxPairSeconds=480,minIntervalMs=2000,clock=Date.now}={}){
  if(!tokenValid(token)||typeof health!=='function'||typeof infer!=='function'||!Number.isSafeInteger(maxPairSeconds)||maxPairSeconds<10||maxPairSeconds>480||!Number.isSafeInteger(minIntervalMs)||minIntervalMs<0)throw Error('invalid adapter configuration');
  const expected=digest(token);let active=null,lastStart=-Infinity;
  const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Vary':'Origin','Access-Control-Allow-Origin':ORIGIN};
  const reply=(res,status,value)=>{if(res.destroyed||res.writableEnded)return;res.writeHead(status,{...headers,'Content-Type':'application/json'});res.end(JSON.stringify(value));};
  const server=http.createServer({requestTimeout:15000,headersTimeout:10000,maxHeaderSize:8192},async(req,res)=>{
   if(req.headers.origin!==ORIGIN){res.writeHead(403,{'Cache-Control':'no-store','Vary':'Origin'}).end();return;}
-  const path=req.url;if(![PREFIX+'status',PREFIX+'compare'].includes(path)){reply(res,404,{error:'not-found'});return;}
+  const path=req.url;if(![PREFIX+'status',PREFIX+'compare',PREFIX+'features'].includes(path)){reply(res,404,{error:'not-found'});return;}
   if(req.method==='OPTIONS'){
    const method=req.headers['access-control-request-method'],requested=(req.headers['access-control-request-headers']||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
    if(method!==(path.endsWith('status')?'GET':'POST')||requested.some(x=>!['authorization','content-type'].includes(x))){reply(res,403,{error:'preflight'});return;}
@@ -41,20 +41,21 @@ function createAdapter({token,qualified=false,health,infer,maxPairSeconds=480,mi
   if(!authenticate(req.headers.authorization,expected)){reply(res,401,{error:'unauthorized'});return;}
   if(path===PREFIX+'status'&&req.method==='GET'){
    const ready=qualified&&!active&&await health(AbortSignal.timeout(3000)).catch(()=>false);
-   reply(res,200,{protocol:'sop-vlm-pair-v1',qualified:qualified===true,ready:ready===true,maxPairSeconds});return;
+   reply(res,200,{protocol:'sop-vlm-pair-v1',qualified:qualified===true,ready:ready===true,maxPairSeconds,semanticReady:!active&&semanticEncoder?.available===true&&await semanticEncoder.checkReady().catch(()=>false)});return;
   }
-  if(path!==PREFIX+'compare'||req.method!=='POST'){reply(res,405,{error:'method'});return;}
+  if(![PREFIX+'compare',PREFIX+'features'].includes(path)||req.method!=='POST'){reply(res,405,{error:'method'});return;}
   if(req.headers['content-type']!=='application/json'){reply(res,415,{error:'content-type'});return;}
-  if(!qualified){reply(res,503,{error:'unqualified'});return;}
+  if(path.endsWith('features')?!semanticEncoder:!qualified){reply(res,503,{error:'unqualified'});return;}
   if(active){reply(res,409,{error:'busy'});return;}
   if(clock()-lastStart<minIntervalMs){reply(res,429,{error:'rate-limit'});return;}
   if(Number(req.headers['content-length'])>MAX_BODY){reply(res,413,{error:'request-limit'});return;}
   const control=new AbortController();active=control;
-  const timer=setTimeout(()=>control.abort(),maxPairSeconds*1000);
+  const timer=setTimeout(()=>control.abort(),(path.endsWith('features')?20:maxPairSeconds)*1000);
   res.once('close',()=>control.abort());
   try{
    const raw=await readBounded(req,MAX_BODY);if(control.signal.aborted)throw Error('cancelled');
-   const validated=validateRequest(JSON.parse(raw));
+   const input=JSON.parse(raw),validated=validateRequest(path.endsWith('features')?{images:input.images,options:[]}:input);
+   if(path.endsWith('features')){if(Object.keys(input).some(k=>k!=='images'))throw Error('invalid request');lastStart=clock();const descriptors=await semanticEncoder.embedMany(validated.images,{signal:control.signal});if(control.signal.aborted)throw Error('cancelled');reply(res,200,{protocol:'sop-photo-features-v1',descriptors});return;}
    if(!await health(AbortSignal.timeout(3000)).catch(()=>false))throw Error('inference-unavailable');
    if(control.signal.aborted)throw Error('cancelled');lastStart=clock();
    const response=await infer({validated,signal:control.signal});
@@ -70,7 +71,8 @@ async function main(){
  const p=process.env.SOP_VLM_TOKEN_FILE,port=Number(process.env.SOP_VLM_ADAPTER_PORT||8766);if(!p||!Number.isInteger(port)||port<=1024||port>65535)throw Error('configuration required');
  const f=await fs.lstat(p);if(!f.isFile()||f.mode&0o077||f.size>300)throw Error('private token file required');
  const token=(await fs.readFile(p,'utf8')).trim(),backend=createInference({base:process.env.SOP_VLM_BACKEND,model:process.env.SOP_VLM_MODEL});
- const server=createAdapter({token,qualified:process.env.SOP_VLM_QUALIFIED==='true',...backend,maxPairSeconds:Number(process.env.SOP_VLM_MAX_PAIR_SECONDS||480)});
+ const semanticEncoder=process.env.SOP_SEMANTIC_MODEL_FILE?require('./semantic-encoder.cjs').createEncoder({modelFile:process.env.SOP_SEMANTIC_MODEL_FILE}):null;
+ const server=createAdapter({token,semanticEncoder,qualified:process.env.SOP_VLM_QUALIFIED==='true',...backend,maxPairSeconds:Number(process.env.SOP_VLM_MAX_PAIR_SECONDS||480)});
  server.listen(port,'127.0.0.1',()=>console.log('Private SOP VLM adapter listening on loopback only.'));
 }
 if(require.main===module)main().catch(()=>{console.error('Private VLM adapter configuration unavailable.');process.exitCode=1;});
