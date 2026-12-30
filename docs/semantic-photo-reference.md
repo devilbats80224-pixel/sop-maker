@@ -12,3 +12,11 @@
 ## Actual bounded proof (not a benchmark guarantee)
 
 Mac CPU, two native ORT threads, six original/public real image examples: three actual Foamtec same-source ScrubPAD figures with differing state/view, one visually comparable but distinct abrasive tip figure, two unrelated real public photos. Cold session 84.67 ms; inference 24.20–25.29 ms per photo, decoder/preprocessing 58–149 ms including child startup; sampled peak RSS 210 MiB. All three same-source queries placed the two other same-source photos first (cosines 0.807–0.825). Distinct tip 0.068–0.159, unrelated 0.210–0.296. Existing dHash missed cross-view retrieval at its existing 0.86 threshold and sometimes ranked unrelated above true same-source. This tiny dataset does **not** validate general recognition accuracy. Exact actual authenticated loopback feature route using real source index and mixed true/incorrect part query completed 229 ms; exact repeated SHA cache returned identical descriptors in ~1 ms; low mixed-pair ranking remained reference-only. Raw test source/weights/receipts held privately; CI mock checks protocol, data binding, packaged browser interaction, and no automatic instruction approval. No production A1 latency or deployment was tested.
+
+## 本機手冊來源索引及已核對圖說
+
+既有原廠圖片關聯 JSON 可選擇包含 `sourceIndex`（`sop-manual-source-metadata-v1`）與每組圖片的 `sop-exact-manual-pair-lineage-v1`。在同一個「匯入原廠來源」入口匯入即可，不另設一套資料庫或模型。索引保存原稿版本 SHA、頁號、明示 Step 和圖號的來源雜湊、已存圖像 owner、尺寸及座標（未知仍是未知），不附整冊原文或原圖。既有無 lineage 的關聯檔仍可使用；新 metadata 可補充尚無原圖盤點的頁。同一已知版本或已核對來源不同時拒絕覆蓋。這些資料與原廠已核對圖對一起留在本機備份。
+
+圖片與完整已核對步驟必須符合 exact source 版次、頁、來源原文及中文雜湊、真實頁證據和各圖原始 decoded SHA/原圖 xref/位置/圖說；圖片自身另以原始檔案 SHA 比對，任一欄不符則不能套用此原廠草稿。完整圖對來自「待處理狀態 → 原廠示範動作」時，明確標示非清潔完成結果。無圖對、僅一張相符、反序或相似圖片均不會自動產生原廠操作草稿或紅框。局部輕量相似分數按兩張各別較低分排序，不能以一張類似取代完整圖對證據；相似內容仍須人核對。
+
+維護端既有 `scripts/build-photo-reference-index.cjs` 可讀經獨立驗證的來源 manifest 與其同目錄已核對原圖，輸出不含原圖檔案或路徑的可匯入索引。實際私有驗收使用既存公開手冊原文與核對譯文，僅取兩頁已確認原始圖對，保留原始 SHA 與來源；未重新解析全頁、OCR 或啟動 AI。其餘手冊 metadata 只定位來源，不能自動生成專業操作說明。公開 CI 使用既有無敏感資料的測試 fixture 驗證舊格式、exact lineage、實際桌面／手機匯入、來源草稿、反序及備份，不發佈私人實驗資料。
