@@ -1,0 +1,31 @@
+{
+  "schema": "sop-offline-ocr-assets-v1",
+  "engine": "Tesseract.js 7.0.0 / LSTM",
+  "engineSource": "existing local authorized offline-manual-translator OCR cache",
+  "frontendSHA": "000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e",
+  "packSHA": "8f283cf7dd76509fe51cf8365c83c695d3ce1cbbaa6d1567ff364238fd365fb0",
+  "assets": {
+    "core.js.gz": {
+      "sha": "e494ab7c13b6d446cf5e562f710cc491d9180f5b6fe4d864ac8b11f52ca51d1e",
+      "bytes": 1460861
+    },
+    "worker.js.gz": {
+      "sha": "ddcdbc893c22ae7aece778af413f54af73e39a7ab31de874dc760dbb12546e3d",
+      "bytes": 33611
+    },
+    "eng.gz": {
+      "sha": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+      "bytes": 2952873
+    },
+    "chi_tra.gz": {
+      "sha": "f70bde1a9ec1a13ecf588786b452e79fedd94f5900a34780b309e1f323ebd513",
+      "bytes": 1663276
+    }
+  },
+  "traditionalChinese": {
+    "source": "https://github.com/tesseract-ocr/tessdata_fast/blob/87416418657359cb625c412a48b6e1d6d41c29bd/chi_tra.traineddata",
+    "sha": "529c5b5797d64b126065cd55f2bb4c7fd7b15790798091b1ff259941a829330b",
+    "license": "Apache-2.0"
+  },
+  "noExternalScreenshotRequests": true
+}
