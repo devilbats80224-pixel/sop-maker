@@ -153,7 +153,7 @@
   return {status:'review',manifest,changes:accepted,held,unchanged,verifiedMedia:[...verifiedSteps]};
  }
  async function inspect(value,format,Zip,validateDoc){
-  const zip=await Zip.loadAsync(value),manifest=await readManifest(zip,format,validateDoc),objects=format==='pptx'?await extractPptx(zip):format==='docx'?await extractDocx(zip):[];return diffObjects(manifest,objects);
+  const zip=await Zip.loadAsync(value),manifest=await readManifest(zip,format,validateDoc),objects=format==='pptx'?await extractPptx(zip):format==='docx'?await extractDocx(zip):[];return {...diffObjects(manifest,objects),revisionSHA:await digest(value)};
  }
  function applyReviewed(review,names,confirmed){
   if(confirmed!==true||review?.status!=='review')throw Error('須明確確認修訂內容');
