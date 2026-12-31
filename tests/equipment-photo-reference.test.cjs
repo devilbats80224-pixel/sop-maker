@@ -109,3 +109,9 @@ test('material comparison is explicitly not an observed operating sequence; cove
  const m=I.cases.find(x=>x.sourceId==='foamtec-05'&&x.page===2);assert.equal(m.role,'material-comparison');const v=q.lookup(...m.assetSHAs.map(sha=>({sha})));assert.equal(v.operationAuthority,false);assert.match(P.note(v),/材料比較.*非操作順序/);assert.equal(I.cases.filter(x=>x.sourceId==='foamtec-05'&&x.page===2).length,1);
  for(const [id,p] of [['foamtec-29',1],['tel-lithius-pm',1]])assert.equal(I.cases.filter(x=>x.sourceId===id&&x.page===p).length,0);const fig11=I.observations.find(x=>x.sourceId==='foamtec-26'&&x.page===5&&x.figures.includes('11'));assert.ok([14,15,16].every(n=>fig11.actions.some(x=>x.ordinal===n)));assert.match(fig11.summary,/靜電吸盤底部/);const label=I.observations.find(x=>x.sourceId==='foamtec-33'&&x.page===6&&x.figures.includes('20'));assert.match(label.summary,/Reset.*非操作/);
 });
+test('exact source paired and single photos exclude wordmarks and distinguish shared caption from sequential actions',()=>{
+ for(const [id,p,n] of [['foamtec-29',9,5],['tel-lithius-pm',5,2],['tel-unity-drm',1,0],['foamtec-34',2,2],['foamtec-19',1,2]])assert.equal(I.observations.filter(x=>x.sourceId===id&&x.page===p).length,n);
+ assert.equal(I.cases.filter(x=>x.sourceId==='tel-lithius-pm'&&x.page===5).length,0);
+ assert.equal(I.cases.find(x=>x.sourceId==='foamtec-19'&&x.page===1).role,'before-after-states');
+ const shared=I.observations.find(x=>x.sourceId==='foamtec-34'&&x.page===2&&x.figures.includes('1a、1b'));assert.ok(shared);assert.ok([21,22,23].every(n=>shared.actions.some(x=>x.ordinal===n)));
+});
