@@ -84,11 +84,11 @@
     const records=memory.backup().records,active=records.filter(r=>r.history.at(-1).status==='confirmed');summary.textContent='知識庫（本機 '+active.length+' 筆）';localTab.setAttribute('aria-pressed',String(tab==='local'));builtinTab.setAttribute('aria-pressed',String(tab==='builtin'));
     kindFilter.hidden=tab!=='builtin';if(tab==='builtin'){renderBuiltIn().catch(onError);return;}
     options(filter,[['','全部狀態'],['confirmed','已確認'],['revoked','已撤銷／可復原']]);options(sourceFilter,[['','全部來源'],['user','本人操作'],['guide','既有 SOP'],['manual','原廠手冊']]);
-    const q=search.value.trim().toLowerCase(),filtered=records.filter(r=>{const h=r.history.at(-1);return (!filter.value||h.status===filter.value)&&(!sourceFilter.value||r.source.kind===sourceFilter.value)&&(!q||[h.action,h.result,r.source.id,r.source.version].some(v=>v.toLowerCase().includes(q)));});
+    const q=search.value.trim().toLowerCase(),filtered=records.filter(r=>{const h=r.history.at(-1);return (!filter.value||h.status===filter.value)&&(!sourceFilter.value||r.source.kind===sourceFilter.value)&&(!q||[h.action,h.result,r.source.id,r.source.version,...r.history.flatMap(v=>v.provenance?[v.provenance.fileSHA,v.provenance.exportId,'Office 修訂']:[])].some(v=>v.toLowerCase().includes(q)));});
     meta.textContent='本機已確認 '+active.length+' 筆｜已撤銷 '+(records.length-active.length)+' 筆｜符合 '+filtered.length+' 筆｜內容約 '+size(new TextEncoder().encode(JSON.stringify(memory.backup())).length)+'（不含原圖；僅本機）';
     allRows=records;visibleRows=filtered.slice(page*30,(page+1)*30);list.replaceChildren();
     for(const r of visibleRows){const h=r.history.at(-1),row=el('section'),label=el('strong',h.status==='confirmed'?h.action:'已撤銷｜'+h.action),text=el('p','結果：'+h.result+'｜第 '+h.revision+' 版；來源 '+r.source.id+'／'+r.source.version),details=el('details'),head=el('summary','版本紀錄（'+r.history.length+'）');details.append(head);
-     for(const v of r.history)details.append(el('p',v.revision+'｜'+v.at+'｜'+(v.status==='confirmed'?'已確認':'已撤銷')+'｜'+v.action+'｜'+v.result));
+     for(const v of r.history)details.append(el('p',v.revision+'｜'+v.at+'｜'+(v.status==='confirmed'?'已確認':'已撤銷')+'｜'+v.action+'｜'+v.result+(v.provenance?'｜Office 修訂檔 SHA-256：'+v.provenance.fileSHA:'')));
      row.append(selectBox(r.key),label,text,details);
      if(h.status==='confirmed')row.append(button('撤銷此案例',()=>localChange([r.key],'revoke')));
      else row.append(button('復原案例',()=>localChange([r.key],'recover')),button('永久刪除',()=>localChange([r.key],'purge')));
