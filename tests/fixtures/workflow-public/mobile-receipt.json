@@ -1,0 +1,1054 @@
+{
+  "sourceSHA": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+  "syntheticOnly": true,
+  "frames": [
+    {
+      "file": "mobile-01-empty.png",
+      "sha": "fe25430cc70af9f2e82b00e877fbb3cb9e97e2dbd747da99d5d79caec22e1a59",
+      "width": 390,
+      "height": 844,
+      "dom": {
+        "page": "page-new-order",
+        "scroll": 829,
+        "controls": {
+          "#page-new-order h2": {
+            "rect": [
+              25,
+              11.59375,
+              340,
+              28
+            ],
+            "text": "新增送氣／送化申請",
+            "value": ""
+          },
+          "#applicant-card-input": {
+            "rect": [
+              25,
+              136.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#btn-lookup-applicant": {
+            "rect": [
+              25,
+              186.59375,
+              340,
+              41
+            ],
+            "text": "查詢申請人",
+            "value": ""
+          },
+          "#applicant-name": {
+            "rect": [
+              25,
+              262.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#applicant-dept": {
+            "rect": [
+              25,
+              339.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#applicant-emp-id": {
+            "rect": [
+              25,
+              416.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#applicant-phone": {
+            "rect": [
+              25,
+              493.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#machine-name": {
+            "rect": [
+              25,
+              570.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#applicant-role": {
+            "rect": [
+              25,
+              724.59375,
+              340,
+              43
+            ],
+            "text": "請選擇\n設備工程師\n廠務工程師",
+            "value": "equipment"
+          },
+          "#work-type": {
+            "rect": [
+              25,
+              802.59375,
+              340,
+              43
+            ],
+            "text": "請選擇\n送氣\n送化\n兩者",
+            "value": ""
+          },
+          "#new-items-body .item-name": {
+            "rect": [
+              397.328125,
+              2010.703125,
+              257.453125,
+              36
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#new-items-body .item-qty": {
+            "rect": [
+              670.78125,
+              2010.703125,
+              99.6875,
+              36
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#new-items-body .item-unit": {
+            "rect": [
+              786.46875,
+              2010.703125,
+              110.203125,
+              36
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#new-order-form [type=\"submit\"]": {
+            "rect": [
+              25,
+              2293.703125,
+              98,
+              41
+            ],
+            "text": "建單送出",
+            "value": ""
+          },
+          "#btn-reset-new-order": {
+            "rect": [
+              131,
+              2293.703125,
+              98,
+              41
+            ],
+            "text": "清空表單",
+            "value": ""
+          },
+          "#page-today-list h2": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "歷史作業列表",
+            "value": ""
+          },
+          "#filter-search": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#today-orders-body tr": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "沒有符合條件的工單",
+            "value": ""
+          },
+          "#today-orders-body tr td:first-child": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "沒有符合條件的工單",
+            "value": ""
+          }
+        }
+      }
+    },
+    {
+      "file": "mobile-02-typed.png",
+      "sha": "eab1163309e0ed80fc0ecf7957d0a601b70941d381e9de214f8e5e75eab1dcbd",
+      "width": 390,
+      "height": 844,
+      "dom": {
+        "page": "page-new-order",
+        "scroll": 829,
+        "controls": {
+          "#page-new-order h2": {
+            "rect": [
+              25,
+              11.59375,
+              340,
+              28
+            ],
+            "text": "新增送氣／送化申請",
+            "value": ""
+          },
+          "#applicant-card-input": {
+            "rect": [
+              25,
+              136.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": "UI-NEW-Z9"
+          },
+          "#btn-lookup-applicant": {
+            "rect": [
+              25,
+              186.59375,
+              340,
+              41
+            ],
+            "text": "查詢申請人",
+            "value": ""
+          },
+          "#applicant-name": {
+            "rect": [
+              25,
+              262.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#applicant-dept": {
+            "rect": [
+              25,
+              339.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#applicant-emp-id": {
+            "rect": [
+              25,
+              416.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#applicant-phone": {
+            "rect": [
+              25,
+              493.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#machine-name": {
+            "rect": [
+              25,
+              570.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#applicant-role": {
+            "rect": [
+              25,
+              724.59375,
+              340,
+              43
+            ],
+            "text": "請選擇\n設備工程師\n廠務工程師",
+            "value": "equipment"
+          },
+          "#work-type": {
+            "rect": [
+              25,
+              802.59375,
+              340,
+              43
+            ],
+            "text": "請選擇\n送氣\n送化\n兩者",
+            "value": ""
+          },
+          "#new-items-body .item-name": {
+            "rect": [
+              397.328125,
+              2010.703125,
+              257.453125,
+              36
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#new-items-body .item-qty": {
+            "rect": [
+              670.78125,
+              2010.703125,
+              99.6875,
+              36
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#new-items-body .item-unit": {
+            "rect": [
+              786.46875,
+              2010.703125,
+              110.203125,
+              36
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#new-order-form [type=\"submit\"]": {
+            "rect": [
+              25,
+              2293.703125,
+              98,
+              41
+            ],
+            "text": "建單送出",
+            "value": ""
+          },
+          "#btn-reset-new-order": {
+            "rect": [
+              131,
+              2293.703125,
+              98,
+              41
+            ],
+            "text": "清空表單",
+            "value": ""
+          },
+          "#page-today-list h2": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "歷史作業列表",
+            "value": ""
+          },
+          "#filter-search": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#today-orders-body tr": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "沒有符合條件的工單",
+            "value": ""
+          },
+          "#today-orders-body tr td:first-child": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "沒有符合條件的工單",
+            "value": ""
+          }
+        }
+      }
+    },
+    {
+      "file": "mobile-03-lookup.png",
+      "sha": "b76054d7c3b807ffaee7fb6cfb07b3d5b3c25de24c09cf22cfbcd2b9fb452659",
+      "width": 390,
+      "height": 844,
+      "dom": {
+        "page": "page-new-order",
+        "scroll": 829,
+        "controls": {
+          "#page-new-order h2": {
+            "rect": [
+              25,
+              11.59375,
+              340,
+              28
+            ],
+            "text": "新增送氣／送化申請",
+            "value": ""
+          },
+          "#applicant-card-input": {
+            "rect": [
+              25,
+              136.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": "UI-NEW-Z9"
+          },
+          "#btn-lookup-applicant": {
+            "rect": [
+              25,
+              186.59375,
+              340,
+              41
+            ],
+            "text": "查詢申請人",
+            "value": ""
+          },
+          "#applicant-name": {
+            "rect": [
+              25,
+              262.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": "虛構測試甲"
+          },
+          "#applicant-dept": {
+            "rect": [
+              25,
+              339.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": "測試部門"
+          },
+          "#applicant-emp-id": {
+            "rect": [
+              25,
+              416.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": "UI-NEW-Z9"
+          },
+          "#applicant-phone": {
+            "rect": [
+              25,
+              493.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": "0000000000"
+          },
+          "#machine-name": {
+            "rect": [
+              25,
+              570.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#applicant-role": {
+            "rect": [
+              25,
+              724.59375,
+              340,
+              43
+            ],
+            "text": "請選擇\n設備工程師\n廠務工程師",
+            "value": "equipment"
+          },
+          "#work-type": {
+            "rect": [
+              25,
+              802.59375,
+              340,
+              43
+            ],
+            "text": "請選擇\n送氣\n送化\n兩者",
+            "value": ""
+          },
+          "#new-items-body .item-name": {
+            "rect": [
+              397.328125,
+              2010.703125,
+              257.453125,
+              36
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#new-items-body .item-qty": {
+            "rect": [
+              670.78125,
+              2010.703125,
+              99.6875,
+              36
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#new-items-body .item-unit": {
+            "rect": [
+              786.46875,
+              2010.703125,
+              110.203125,
+              36
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#new-order-form [type=\"submit\"]": {
+            "rect": [
+              25,
+              2365.703125,
+              98,
+              41
+            ],
+            "text": "建單送出",
+            "value": ""
+          },
+          "#btn-reset-new-order": {
+            "rect": [
+              131,
+              2365.703125,
+              98,
+              41
+            ],
+            "text": "清空表單",
+            "value": ""
+          },
+          "#page-today-list h2": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "歷史作業列表",
+            "value": ""
+          },
+          "#filter-search": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#today-orders-body tr": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "沒有符合條件的工單",
+            "value": ""
+          },
+          "#today-orders-body tr td:first-child": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "沒有符合條件的工單",
+            "value": ""
+          }
+        }
+      }
+    },
+    {
+      "file": "mobile-04-submit-ready.png",
+      "sha": "6fb12195ac2dd5eb07896e3e2201f80460e9ad6ada4a175e332259959aafe54c",
+      "width": 390,
+      "height": 844,
+      "dom": {
+        "page": "page-new-order",
+        "scroll": 2429,
+        "controls": {
+          "#page-new-order h2": {
+            "rect": [
+              25,
+              -1588.40625,
+              340,
+              28
+            ],
+            "text": "新增送氣／送化申請",
+            "value": ""
+          },
+          "#applicant-card-input": {
+            "rect": [
+              25,
+              -1463.40625,
+              340,
+              42
+            ],
+            "text": "",
+            "value": "UI-NEW-Z9"
+          },
+          "#btn-lookup-applicant": {
+            "rect": [
+              25,
+              -1413.40625,
+              340,
+              41
+            ],
+            "text": "查詢申請人",
+            "value": ""
+          },
+          "#applicant-name": {
+            "rect": [
+              25,
+              -1337.40625,
+              340,
+              42
+            ],
+            "text": "",
+            "value": "虛構測試甲"
+          },
+          "#applicant-dept": {
+            "rect": [
+              25,
+              -1260.40625,
+              340,
+              42
+            ],
+            "text": "",
+            "value": "測試部門"
+          },
+          "#applicant-emp-id": {
+            "rect": [
+              25,
+              -1183.40625,
+              340,
+              42
+            ],
+            "text": "",
+            "value": "UI-NEW-Z9"
+          },
+          "#applicant-phone": {
+            "rect": [
+              25,
+              -1106.40625,
+              340,
+              42
+            ],
+            "text": "",
+            "value": "0000000000"
+          },
+          "#machine-name": {
+            "rect": [
+              25,
+              -1029.40625,
+              340,
+              42
+            ],
+            "text": "",
+            "value": "FLOW-TEST-47"
+          },
+          "#applicant-role": {
+            "rect": [
+              25,
+              -875.40625,
+              340,
+              43
+            ],
+            "text": "請選擇\n設備工程師\n廠務工程師",
+            "value": "equipment"
+          },
+          "#work-type": {
+            "rect": [
+              25,
+              -797.40625,
+              340,
+              43
+            ],
+            "text": "請選擇\n送氣\n送化\n兩者",
+            "value": "gas"
+          },
+          "#new-items-body .item-name": {
+            "rect": [
+              -85.671875,
+              410.703125,
+              257.453125,
+              36
+            ],
+            "text": "",
+            "value": "DEMO-NONMATERIAL"
+          },
+          "#new-items-body .item-qty": {
+            "rect": [
+              187.78125,
+              410.703125,
+              99.6875,
+              36
+            ],
+            "text": "",
+            "value": "1"
+          },
+          "#new-items-body .item-unit": {
+            "rect": [
+              303.46875,
+              410.703125,
+              110.203125,
+              36
+            ],
+            "text": "",
+            "value": "TEST"
+          },
+          "#new-order-form [type=\"submit\"]": {
+            "rect": [
+              25,
+              765.703125,
+              98,
+              41
+            ],
+            "text": "建單送出",
+            "value": ""
+          },
+          "#btn-reset-new-order": {
+            "rect": [
+              131,
+              765.703125,
+              98,
+              41
+            ],
+            "text": "清空表單",
+            "value": ""
+          },
+          "#page-today-list h2": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "歷史作業列表",
+            "value": ""
+          },
+          "#filter-search": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#today-orders-body tr": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "沒有符合條件的工單",
+            "value": ""
+          },
+          "#today-orders-body tr td:first-child": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "沒有符合條件的工單",
+            "value": ""
+          }
+        }
+      }
+    },
+    {
+      "file": "mobile-05-list-result.png",
+      "sha": "3b9e224978addef31f8e252252c80327f3b9a5c427836bb56c42fc2d9962d64e",
+      "width": 390,
+      "height": 844,
+      "dom": {
+        "page": "page-today-list",
+        "scroll": 829,
+        "controls": {
+          "#page-new-order h2": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "新增送氣／送化申請",
+            "value": ""
+          },
+          "#applicant-card-input": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#btn-lookup-applicant": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "查詢申請人",
+            "value": ""
+          },
+          "#applicant-name": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#applicant-dept": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#applicant-emp-id": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#applicant-phone": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#machine-name": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#applicant-role": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "\n                請選擇\n                設備工程師\n                廠務工程師\n              ",
+            "value": "equipment"
+          },
+          "#work-type": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "\n                請選擇\n                送氣\n                送化\n                兩者\n              ",
+            "value": ""
+          },
+          "#new-items-body .item-name": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#new-items-body .item-qty": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#new-items-body .item-unit": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#new-order-form [type=\"submit\"]": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "建單送出",
+            "value": ""
+          },
+          "#btn-reset-new-order": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "清空表單",
+            "value": ""
+          },
+          "#page-today-list h2": {
+            "rect": [
+              25,
+              11.59375,
+              340,
+              28
+            ],
+            "text": "歷史作業列表",
+            "value": ""
+          },
+          "#filter-search": {
+            "rect": [
+              25,
+              136.59375,
+              340,
+              42
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#today-orders-body tr": {
+            "rect": [
+              26,
+              630.765625,
+              920,
+              300.5625
+            ],
+            "text": "待開始\t\n單號\nWO-20261231-001\n機台 / 盤面\nFLOW-TEST-47 / -\n\t\n申請\n虛構測試甲 / UI-NEW-Z9 / 0000000000\n設備\n虛構測試甲 / UI-NEW-Z9 / 測試部門 / 0000000000\n廠務\n-\n\t\n作業：送氣\n項目：DEMO-NONMATERIAL x1TEST\n隔離：否　點位：0\n\t\n預計：\n2026-12-31\n建單：\n2026-12-31\n16:52:05\n開始：-\n通知結束：-\n本人確認：-\n\t\n開始\n取消\n編輯追加\n完整編輯\n補簽到\n查看詳情",
+            "value": ""
+          },
+          "#today-orders-body tr td:first-child": {
+            "rect": [
+              26,
+              630.765625,
+              106,
+              300.5625
+            ],
+            "text": "待開始",
+            "value": ""
+          },
+          "#today-orders-body tr td:nth-child(2)": {
+            "rect": [
+              132,
+              630.765625,
+              152.234375,
+              300.5625
+            ],
+            "text": "單號\nWO-20261231-001\n機台 / 盤面\nFLOW-TEST-47 / -",
+            "value": ""
+          },
+          "#today-orders-body tr td:nth-child(4)": {
+            "rect": [
+              445.234375,
+              630.765625,
+              169.140625,
+              300.5625
+            ],
+            "text": "作業：送氣\n項目：DEMO-NONMATERIAL x1TEST\n隔離：否　點位：0",
+            "value": ""
+          },
+          ".toast": {
+            "rect": [
+              103.15625,
+              12,
+              274.84375,
+              44
+            ],
+            "text": "工單建立成功：WO-20261231-001",
+            "value": ""
+          }
+        }
+      }
+    }
+  ],
+  "proof": {
+    "id": "wo_mybbs4jf_zu50rd",
+    "order_no": "WO-20261231-001",
+    "status": "pending",
+    "machine": "FLOW-TEST-47",
+    "item": "DEMO-NONMATERIAL",
+    "syncEnabled": false
+  }
+}
