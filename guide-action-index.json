@@ -1006,6 +1006,62 @@
           }
         ]
       }
+    },
+    {
+      "sourceId": "gas-detector-app/native",
+      "guideSHA": "feecb2b5776732ce0607d5071be98bb0c32b0f4bc329fb382f873d3b18fe9eb2",
+      "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+      "receiptSHA": "a7c005b01b9aeaf7d5c532b63c21bd7490c06f91920fcb268d473cc2330c1440",
+      "step": 1,
+      "sourceAction": "在實際系統選檔視窗找到先前備份，核對檔名，準備按 Open／開啟。",
+      "observedResult": "已輸入並顯示 gas_lookup_full_config.json 檔名；尚未代表匯入結果，按開啟後仍須核對網頁還原資訊。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "f8c5f2adcb262b9660992977de44340816cdd7aa683471ccd3243107bcc0a3b8",
+        "width": 1440,
+        "height": 1000,
+        "caption": "真正系統選檔視窗，位於備份所在位置",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              328,
+              167,
+              140,
+              27
+            ],
+            "text": "找到備份所在位置"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "75ecb7d055303dc0ae1c2c2e85f66fb46478f573350ef58644437914f0479dae",
+        "width": 1440,
+        "height": 1000,
+        "caption": "真正系統選檔已輸入備份路徑，未完成匯入",
+        "marks": [
+          {
+            "kind": "input",
+            "pixelRect": [
+              330,
+              103,
+              948,
+              35
+            ],
+            "text": "核對備份檔名"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              1188,
+              878,
+              90,
+              37
+            ],
+            "text": "按開啟，實際載入備份"
+          }
+        ]
+      }
     }
   ]
 }

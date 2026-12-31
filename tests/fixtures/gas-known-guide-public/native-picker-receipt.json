@@ -1,0 +1,72 @@
+{
+  "schema": "gas-detector-actual-native-chooser-v1",
+  "appSHA": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b",
+  "publicPresetOnly": true,
+  "isolatedHome": true,
+  "noPrivateFiles": true,
+  "captures": [
+    {
+      "name": "native-backup-open.png",
+      "kind": "native-open",
+      "sha256": "f8c5f2adcb262b9660992977de44340816cdd7aa683471ccd3243107bcc0a3b8",
+      "bytes": 54868,
+      "width": 1440,
+      "height": 1000,
+      "windowTitle": "Open File",
+      "windowGeometry": "WINDOW=6291463\nX=159\nY=117\nWIDTH=1124\nHEIGHT=822\nSCREEN=0",
+      "marks": [
+        [
+          "找到備份所在位置",
+          [
+            328,
+            167,
+            140,
+            27
+          ]
+        ]
+      ],
+      "action": "1 開啟系統選檔後，進入備份所在位置（這裡是 Downloads）",
+      "next": "在電腦系統的選檔視窗找剛匯出的備份，不需要使用本示範的測試路徑。"
+    },
+    {
+      "name": "native-backup-selected.png",
+      "kind": "native-file-path-entered",
+      "sha256": "75ecb7d055303dc0ae1c2c2e85f66fb46478f573350ef58644437914f0479dae",
+      "bytes": 55776,
+      "width": 1440,
+      "height": 1000,
+      "windowTitle": "Open File",
+      "windowGeometry": "WINDOW=6291463\nX=159\nY=117\nWIDTH=1124\nHEIGHT=822\nSCREEN=0",
+      "marks": [
+        [
+          "核對備份檔名",
+          [
+            330,
+            103,
+            948,
+            35
+          ]
+        ],
+        [
+          "開啟",
+          [
+            1188,
+            878,
+            90,
+            37
+          ]
+        ]
+      ],
+      "action": "1 核對 gas_lookup_full_config.json；2 按 Open／開啟",
+      "next": "實際選檔完成後，網頁會顯示「已匯入並覆蓋」。重新查 HNO3，確認原備註和選定色彩均已復原。"
+    }
+  ],
+  "actualBackupSHA": "7c0f401f59c3be4d03a595b4858451ff9bb2e37b1cda4557480499d2ee932115",
+  "actualBackupBytes": 188110,
+  "actualFilename": "gas_lookup_full_config.json",
+  "realNativeChooser": true,
+  "actualSelected": true,
+  "actualRestored": true,
+  "actualRestoredColor": "#f3dea0",
+  "actualOriginalNote": true
+}
