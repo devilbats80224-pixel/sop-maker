@@ -21,3 +21,11 @@ test('Office provenance follows exact revision only, later manual edits keep the
  assert.equal(r.provenance.fileSHA,review.revisionSHA);
  const second=memory.revise(r.key,r.revision,{action:'網頁內修改'},{confirmed:true});assert.equal(second.provenance,undefined);assert.equal(memory.backup().records[0].history[0].provenance.fileSHA,review.revisionSHA);
 });
+test('distinct text-only topic headings stay individually editable after unrelated Office revision',()=>{
+ const d={version:1,title:'多頁',steps:[{id:'t1',kind:'text',title:'第一頁',note:'說明1',marks:[]},{id:'t2',kind:'text',title:'第二頁',note:'說明2',marks:[]}],trash:[]};d.topicDrafts=T.draftTopics(d);d.topicDrafts[1].title='第二頁新標題';
+ assert.deepEqual(L.preserveTopics(d).topicDrafts.map(t=>t.title),['第一頁','第二頁新標題']);
+});
+test('explicitly confirmed pending result replaces stale topic row for that exact evidence',()=>{
+ const revised=JSON.parse(JSON.stringify(doc)),memory=M.open(storage()),confirmed={...pair,action:'確認後新動作',result:'確認後實際結果'},p=L.plan({review,document:revised,cases:[confirmed],memory}),e=p.entries[0],r=memory.confirm({...e.observation,...e.fields},{confirmed:true});
+ const out=L.applyCommitted(revised,p.entries,[r]);assert.equal(out.topicDrafts[0].steps[0].action,confirmed.action);assert.equal(out.topicDrafts[0].steps[0].result,confirmed.result);
+});

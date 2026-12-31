@@ -64,3 +64,11 @@ test('source identity names are stable when unrelated native object order change
  const result=R.assistOriginal(raw,a.snapshot());assert.equal(result.assistedOriginal,true);assert.equal(result.changes.length,0,'without source image proof do not accept revised step');assert.ok(result.held.length);
  const wrong=R.createRegistry(doc,'pptx',{id:'other123'});wrong.ref('step-title',{stepId:image.id,baseline:'原始畫面'});assert.throws(()=>R.assistOriginal(raw,wrong.snapshot()),/識別不符/);
 });
+test('editing a note containing generated source fragments preserves the exact source segment and association',()=>{
+ const segment='\n原廠來源說明',step={...image,note:'手動文字'+segment,batchSourceNotes:[{key:'source-pair',segment}]},d={...doc,steps:[step]},r=R.createRegistry(d,'docx',{id:'note1x'}),source=r.ref('media',{stepId:step.id,imageSHA:step.sha}),note=r.ref('step-note',{stepId:step.id,baseline:'手動文字',value:'手動文字',sourceSegments:[{key:'source-pair',segment}],imageIds:[step.id]});
+ const review=R.diffObjects(r.snapshot(),[{name:source,kind:'media',imageSHA:step.sha},{name:note,kind:'text',text:'修訂手動文字'}]),out=R.applyReviewed(review,[note],true);assert.equal(out.steps[0].note,'修訂手動文字'+segment);assert.deepEqual(out.steps[0].batchSourceNotes,step.batchSourceNotes);
+});
+test('cropped original image bytes are not sufficient to authorize full-image geometry mapping',()=>{
+ const step={...image,marks:[{id:'m',kind:'box',rect:{x:.1,y:.2,w:.2,h:.1},text:'原文',label:{x:.1,y:.4,w:.2,h:.1,safe:true}}]},r=R.createRegistry({...doc,steps:[step]},'pptx',{id:'crop01'}),pic=r.ref('media',{stepId:step.id,imageSHA:step.sha}),box=r.ref('mark-shape',{stepId:step.id,markId:'m',mediaRef:pic,geometry:{rect:step.marks[0].rect},markKind:'box'}),label=r.ref('mark-label',{stepId:step.id,markId:'m',mediaRef:pic,value:'原文',baseline:'原文',label:step.marks[0].label});
+ const review=R.diffObjects(r.snapshot(),[{name:pic,kind:'media',imageSHA:step.sha,cropped:true,page:1,geometry:{x:100,y:200,w:100,h:100}},{name:box,kind:'shape',shape:'rect',page:1,geometry:{x:120,y:220,w:20,h:10}},{name:label,kind:'shape',page:1,text:'修訂文字',geometry:{x:140,y:240,w:20,h:10}}]);assert.deepEqual(review.changes.map(c=>c.kind),['mark-label']);assert.ok(review.held.some(c=>c.kind==='mark-shape'));assert.ok(review.held.some(c=>c.kind==='mark-label-layout'));
+});

@@ -90,7 +90,7 @@
    if(row.markId){const step=doc.steps.find(s=>row.markId.startsWith(s.id+':')),mark=step?.marks.find(m=>row.markId===step.id+':'+m.id);
     if(mark&&row.action===mark.text&&!row.result)return ref('mark-label',{stepId:step.id,markId:mark.id,value:mark.text,baseline,imageIds:[step.id]});
    }
-   const step=doc.steps.find(s=>row.rowId==='manual-note:'+s.id||s.kind==='text'&&topic.key==='text:'+s.id);if(step&&row.action===step.note&&!row.result)return ref('step-note',{stepId:step.id,value:step.note,baseline,imageIds:[step.id]});
+   const step=doc.steps.find(s=>row.rowId==='manual-note:'+s.id||s.kind==='text'&&topic.key==='text:'+s.id);if(step&&!row.result){let manual=step.note||'';const sourceSegments=[];for(const n of step.batchSourceNotes||[])if(typeof n.segment==='string'&&n.segment&&manual.includes(n.segment)){manual=manual.replace(n.segment,'');sourceSegments.push({key:n.key,segment:n.segment});}manual=manual.trim();if(row.action===manual)return ref('step-note',{stepId:step.id,value:manual,baseline,imageIds:step.kind==='text'?[]:[step.id],sourceSegments});}
    return ref('text-fragment',{topicKey:topic.key,baseline,imageIds:row.imageIds?.length?row.imageIds:topic.imageIds});
   };
   const mediaRef=async(s,im)=>registry?ref('media',{stepId:s.id,imageSHA:s.sha,emittedSHA:await g.SopOfficeRoundtrip.digest(Uint8Array.from(atob(b64(im.data)),c=>c.charCodeAt(0)))}):undefined;

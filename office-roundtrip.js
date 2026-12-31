@@ -15,7 +15,7 @@
   const steps=doc.steps.map(s=>{
    if(s.kind==='text')return {id:s.id,kind:'text',title:s.title,note:s.note,marks:[]};
    const marks=(s.marks||[]).map(m=>{const out={};for(const k of ['id','kind','rect','text','label','lineWidth','fontSize','autoFontSize','annotationVisible','shapeVisible','numberMode','customNumber','start','end'])if(m[k]!==undefined)out[k]=clone(m[k]);if(m.observed){const observed={};for(const k of ['batchPairKey','topicRole','source','sourceId','sourceCommit','sourceReceiptSHA'])if(typeof m.observed[k]==='string')observed[k]=m.observed[k];out.observed=observed;}if(m.annotationVisible===false){out.text='';out.label=null;}return out;});
-   return {id:s.id,kind:'image',title:s.title,note:s.note,marks,sha:s.sha,data:s.data,w:s.w,h:s.h,...(s.groupId?{groupId:s.groupId}:{})};
+   return {id:s.id,kind:'image',title:s.title,note:s.note,marks,sha:s.sha,data:s.data,w:s.w,h:s.h,...(s.groupId?{groupId:s.groupId}:{}),...(Array.isArray(s.batchSourceNotes)?{batchSourceNotes:clone(s.batchSourceNotes.filter(n=>typeof n?.key==='string'&&typeof n.segment==='string'&&s.note.includes(n.segment)))}:{})};
   });
   const out={version:1,title:doc.title,steps,trash:[]};if(Array.isArray(doc.batchReview))out.batchReview=doc.batchReview.map(r=>Object.fromEntries(['key','basis','kind','beforeId','afterId','status','action','result','source','sourceCommit','topicTitle','knowledge'].filter(k=>r[k]!==undefined).map(k=>[k,k==='status'&&r[k]==='memory-confirmed'?'evidence-draft':clone(r[k])])));if(Array.isArray(doc.topicDrafts))out.topicDrafts=clone(doc.topicDrafts);return out;
  }
@@ -93,7 +93,7 @@
    const doc=parseXML(await zip.file(path).async('string')),map=await relationships(zip,path),tree=first(doc,'spTree'),page=i+1;
    for(const [order,n] of [...all(tree,'pic'),...all(tree,'sp')].entries()){
     const name=attr(first(n,'cNvPr'),'name'),geometry=transform(n),grouped=n.parentNode!==tree;
-    if(n.localName==='pic'){objects.push({name,page,order,kind:'media',imageSHA:await imageFact(zip,map,n,memo),geometry,grouped});}
+    if(n.localName==='pic'){objects.push({name,page,order,kind:'media',imageSHA:await imageFact(zip,map,n,memo),geometry,grouped,cropped:!!first(n,'srcRect')&&['l','t','r','b'].some(k=>Number(attr(first(n,'srcRect'),k))!==0)});}
     else {const stroke=Number(attr(first(n,'ln'),'w'))||null,sz=Number(attr(first(n,'rPr'),'sz'))||null;objects.push({name,page,order,kind:'shape',text:readText(n),geometry,grouped,shape:attr(first(n,'prstGeom'),'prst'),stroke,fontSize:sz});}
    }
   }return objects;
@@ -108,7 +108,7 @@
   return objects;
  }
  function geometryChange(meta,o,media){
-  if(!o.geometry||!media.geometry||o.grouped||media.grouped||o.page!==media.page)return null;
+  if(!o.geometry||!media.geometry||o.grouped||media.grouped||media.cropped||o.page!==media.page)return null;
   if(meta.markKind==='arrow'){
    const a={x:o.geometry.x+(o.geometry.flipH?o.geometry.w:0),y:o.geometry.y+(o.geometry.flipV?o.geometry.h:0)},b={x:o.geometry.x+(o.geometry.flipH?0:o.geometry.w),y:o.geometry.y+(o.geometry.flipV?0:o.geometry.h)},p=x=>({x:Math.round((x.x-media.geometry.x)/media.geometry.w*1e6)/1e6,y:Math.round((x.y-media.geometry.y)/media.geometry.h*1e6)/1e6}),start=p(a),end=p(b);
    if(![start.x,start.y,end.x,end.y].every(v=>v>=0&&v<=1)||start.x===end.x&&start.y===end.y)return null;return {start,end};
@@ -147,7 +147,8 @@
     else if(oldNumber){const nn=newNumber?Number(newNumber[1]):null;if(nn!==null&&(!Number.isSafeInteger(nn)||nn<1)){held.push({name,kind:meta.kind,meta,text,reason:'圖內編號格式不正確'});continue;}if(nn!==Number(oldNumber[1]))add(name+'#number',meta,Number(oldNumber[1]),nn,'mark-number');revised=newNumber?text.slice(newNumber[0].length):text;}
     else if(prefix){held.push({name,kind:meta.kind,meta,text,reason:'圖旁文字格式變更；需核對'});continue;}
     if(revised!==prior)add(name,meta,prior,revised);else unchanged++;
-    if(meta.label&&mp?.geometry&&o.geometry&&!o.grouped&&!mp.grouped&&o.page===mp.page){
+    if(meta.label&&mp?.cropped&&o.geometry){held.push({name:name+'#label-layout',kind:'mark-label-layout',meta,reason:'PowerPoint 原圖已裁切，無法對應原圖文字位置；文字可另行確認'});}
+    else if(meta.label&&mp?.geometry&&o.geometry&&!o.grouped&&!mp.grouped&&o.page===mp.page){
      const label=relativeRect(o.geometry,mp.geometry),before={label:meta.label};if(label){const after={label:{...label,safe:false}};if(Number.isFinite(meta.fontSize)){before.fontSize=meta.fontSize;const ratio=o.fontSize?o.fontSize/100*12700/mp.geometry.w:meta.fontSize;after.fontSize=Number.isFinite(meta.renderedFontSize)&&nearlySame(ratio,meta.renderedFontSize)?meta.fontSize:ratio>=.005&&ratio<=.08?Math.round(ratio*1e6)/1e6:meta.fontSize;}
       const oldRect={x:meta.label.x,y:meta.label.y,w:meta.label.w,h:meta.label.h};if(!nearlySame(oldRect,label)||before.fontSize!==undefined&&!nearlySame(before.fontSize,after.fontSize))add(name+'#label-layout',meta,before,after,'mark-label-layout');
      }else held.push({name:name+'#label-layout',kind:'mark-label-layout',meta,reason:'圖旁文字移到原圖外側，未確認可套入原圖的位置；文字可另行確認'});
@@ -201,7 +202,7 @@
    else if(c.kind==='topic-order'&&t){const by=new Map(t.steps.map(x=>[x.evidence,x]));t.steps=c.after.map((id,i)=>({...by.get(id),number:i+1}));t.edited=true;}
    else if(c.kind==='document-order'){const by=new Map(doc.steps.map(x=>[x.id,x]));doc.steps=c.after.map(id=>by.get(id));}
    else if(c.kind==='step-title'&&s)s.title=c.after;
-   else if(c.kind==='step-note'&&s)s.note=c.after;
+   else if(c.kind==='step-note'&&s){const segments=(s.batchSourceNotes||[]).filter(n=>typeof n.segment==='string'&&s.note.includes(n.segment));s.note=c.after+segments.map(n=>n.segment).join('');}
    else if(c.kind==='topic-title'&&t){t.title=c.after;t.edited=true;}
    else if(c.kind==='topic-row'&&t){const step=t.steps.find(x=>x.evidence===m.rowEvidence);if(!step)throw Error('原主題步驟不存在');Object.assign(step,c.after);t.edited=true;}
    else if(c.kind==='mark-label'&&mark){mark.text=c.after;if(!mark.text.trim()){if(mark.shapeVisible===false)s.marks=s.marks.filter(x=>x!==mark);else{mark.annotationVisible=false;mark.label=null;}}}

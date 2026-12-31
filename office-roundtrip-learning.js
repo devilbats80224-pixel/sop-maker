@@ -16,7 +16,7 @@
  }
  function preserveTopics(doc){
   const prior=doc.topicDrafts||[],titles=new Map(),steps=new Map();
-  const topicKey=t=>JSON.stringify(t.imageIds||[]);
+  const topicKey=t=>t.imageIds?.length?JSON.stringify(t.imageIds):'text:'+t.key;
   for(const t of prior){titles.set(topicKey(t),t.title);for(const s of t.steps||[])if(s.evidence)steps.set(s.evidence,{action:s.action,result:s.result});}
   const rebuilt=T.draftTopics({...doc,topicDrafts:[]});
   for(const t of rebuilt){const title=titles.get(topicKey(t));if(title!==undefined)t.title=title;const old=prior.find(x=>topicKey(x)===topicKey(t)),by=new Map(t.steps.map(x=>[x.evidence,x]));if(old?.steps.length===t.steps.length&&old.steps.every(x=>x.evidence&&by.has(x.evidence)))t.steps=old.steps.map((x,i)=>({...by.get(x.evidence),number:i+1}));for(const s of t.steps){const previous=steps.get(s.evidence);if(previous)Object.assign(s,previous);}t.edited=true;}
@@ -25,7 +25,7 @@
  function applyCommitted(document,entries,records){
   const doc=copy(document),rows=new Map((doc.batchReview||[]).map(r=>[r.key,r])),byId=new Map(doc.steps.map(s=>[s.id,s]));
   if(entries.length!==records.length)throw Error('批次確認回執數量不符');
-  for(const [i,entry] of entries.entries()){const p={...entry.pair,before:byId.get(entry.pair.before.id),after:byId.get(entry.pair.after.id)},r=records[i];if(!p.before||!p.after||!r||r.action!==entry.fields.action||r.result!==entry.fields.result)throw Error('批次確認回執與修訂內容不一致');rows.set(p.key,MA.row(p,r,rows.get(p.key)||{}));}
+  for(const [i,entry] of entries.entries()){const p={...entry.pair,before:byId.get(entry.pair.before.id),after:byId.get(entry.pair.after.id)},r=records[i];if(!p.before||!p.after||!r||r.action!==entry.fields.action||r.result!==entry.fields.result)throw Error('批次確認回執與修訂內容不一致');rows.set(p.key,MA.row(p,r,rows.get(p.key)||{}));for(const t of doc.topicDrafts||[])for(const s of t.steps||[])if(s.evidence===p.key){s.action=r.action;s.result=r.result;}}
   doc.batchReview=[...rows.values()];return preserveTopics(doc);
  }
  const api={plan,preserveTopics,applyCommitted};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopOfficeRoundtripLearning=api;
