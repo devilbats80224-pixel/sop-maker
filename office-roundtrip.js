@@ -16,7 +16,7 @@
    const marks=(s.marks||[]).map(m=>{const out={};for(const k of ['id','kind','rect','text','label','lineWidth','fontSize','autoFontSize','annotationVisible','shapeVisible','numberMode','customNumber','start','end'])if(m[k]!==undefined)out[k]=clone(m[k]);if(m.observed){const observed={};for(const k of ['batchPairKey','topicRole','source','sourceId','sourceCommit','sourceReceiptSHA'])if(typeof m.observed[k]==='string')observed[k]=m.observed[k];out.observed=observed;}if(m.annotationVisible===false){out.text='';out.label=null;}return out;});
    return {id:s.id,kind:'image',title:s.title,note:s.note,marks,sha:s.sha,data:s.data,w:s.w,h:s.h,...(s.groupId?{groupId:s.groupId}:{})};
   });
-  const out={version:1,title:doc.title,steps,trash:[]};if(Array.isArray(doc.batchReview))out.batchReview=doc.batchReview.map(r=>Object.fromEntries(['key','basis','kind','beforeId','afterId','status','action','result','source','topicTitle','knowledge'].filter(k=>r[k]!==undefined).map(k=>[k,clone(r[k])])));if(Array.isArray(doc.topicDrafts))out.topicDrafts=clone(doc.topicDrafts);return out;
+  const out={version:1,title:doc.title,steps,trash:[]};if(Array.isArray(doc.batchReview))out.batchReview=doc.batchReview.map(r=>Object.fromEntries(['key','basis','kind','beforeId','afterId','status','action','result','source','sourceCommit','topicTitle','knowledge'].filter(k=>r[k]!==undefined).map(k=>[k,k==='status'&&r[k]==='memory-confirmed'?'evidence-draft':clone(r[k])])));if(Array.isArray(doc.topicDrafts))out.topicDrafts=clone(doc.topicDrafts);return out;
  }
  function createRegistry(doc,format,{id=crypto.randomUUID().replaceAll('-','').slice(0,16)}={}){
   if(!['pptx','docx','html'].includes(format)||!/[a-z0-9]{6,32}/u.test(id))throw Error('回匯格式或識別碼不正確');
@@ -115,7 +115,7 @@
   const one=name=>indexed.get(name)?.length===1?indexed.get(name)[0]:null,proof=new Map(),verifiedSteps=new Set(),changes=[],held=[];let unchanged=0;
   for(const [name,meta] of Object.entries(manifest.refs)){if(meta.kind!=='media')continue;const o=one(name);if(o?.kind==='media'&&!o.grouped&&o.imageSHA===(meta.emittedSHA||meta.imageSHA)){proof.set(name,o);verifiedSteps.add(meta.stepId);unchanged++;}else held.push({name,kind:'media',meta,reason:'圖片已更換、重編碼、刪除或重複識別；未能確認原圖'});}
   function source(meta){if(meta.mediaRef&&!proof.has(meta.mediaRef))return false;const ids=meta.imageIds||[meta.stepId].filter(Boolean),required=ids.filter(id=>manifest.sourceDoc.steps.some(s=>s.id===id&&s.kind!=='text'));return required.every(id=>verifiedSteps.has(id));}
-  const add=(name,meta,before,after)=>changes.push({name,kind:meta.kind,meta,before,after,authority:'verified-source-revision'});
+  const add=(name,meta,before,after,kind=meta.kind)=>changes.push({name,kind,meta,before,after,authority:'verified-source-revision'});
   for(const [name,meta] of Object.entries(manifest.refs)){
    if(meta.kind==='media')continue;const o=one(name);if(!o){held.push({name,kind:meta.kind,meta,reason:'原物件缺失或有重複識別；不自動刪除原內容'});continue;}
    if(!source(meta)){held.push({name,kind:meta.kind,meta,reason:'本次來源圖片無法確認'});continue;}
@@ -125,14 +125,25 @@
     if(meta.lineWidth!==undefined){before.lineWidth=meta.lineWidth;if(after.lineWidth===undefined)after.lineWidth=meta.lineWidth;}
     if(!nearlySame(before,after))add(name,meta,before,after);else unchanged++;continue;
    }
-   const text=String(o.text||'').trim(),baseline=String(meta.baseline||'').trim();if(text===baseline){unchanged++;continue;}
-   if(meta.kind==='topic-row'){
-    const parsed=splitRow(meta,text);if(!parsed){held.push({name,kind:meta.kind,meta,text,reason:'操作及結果分界變更；需確認兩欄，不自動猜測'});continue;}add(name,meta,{action:meta.action,result:meta.result},parsed);
-   }else if(meta.kind==='mark-label'){
-    const prior=String(meta.value||''),prefix=baseline.endsWith(prior)?baseline.slice(0,baseline.length-prior.length):'';
-    if(prefix&&!text.startsWith(prefix)){held.push({name,kind:meta.kind,meta,text,reason:'編號或圖旁文字格式變更；需核對'});continue;}add(name,meta,prior,prefix?text.slice(prefix.length):text);
-   }else if(meta.kind==='mark-badge'){held.push({name,kind:meta.kind,meta,text,reason:'圖內編號已變更，需核對對應步驟'});}
-   else add(name,meta,baseline,text);
+   const text=String(o.text||'').trim(),baseline=String(meta.baseline||'').trim();
+   if(meta.kind==='mark-label'){
+    const mp=proof.get(meta.mediaRef),prior=String(meta.value||''),prefix=baseline.endsWith(prior)?baseline.slice(0,baseline.length-prior.length):'',oldNumber=prefix.match(/^(\d+)\s+$/u),newNumber=text.match(/^(\d+)\s+/u);
+    let revised=text;if(prefix&&text.startsWith(prefix))revised=text.slice(prefix.length);
+    else if(oldNumber){const nn=newNumber?Number(newNumber[1]):null;if(nn!==null&&(!Number.isSafeInteger(nn)||nn<1)){held.push({name,kind:meta.kind,meta,text,reason:'圖內編號格式不正確'});continue;}if(nn!==Number(oldNumber[1]))add(name+'#number',meta,Number(oldNumber[1]),nn,'mark-number');revised=newNumber?text.slice(newNumber[0].length):text;}
+    else if(prefix){held.push({name,kind:meta.kind,meta,text,reason:'圖旁文字格式變更；需核對'});continue;}
+    if(revised!==prior)add(name,meta,prior,revised);else unchanged++;
+    if(meta.label&&mp?.geometry&&o.geometry&&!o.grouped&&!mp.grouped&&o.page===mp.page){
+     const label=relativeRect(o.geometry,mp.geometry),before={label:meta.label};if(label){const after={label:{...label,safe:false}};if(Number.isFinite(meta.fontSize)){before.fontSize=meta.fontSize;const ratio=o.fontSize?o.fontSize/100*12700/mp.geometry.w:meta.fontSize;after.fontSize=ratio>=.005&&ratio<=.08?Math.round(ratio*1e6)/1e6:meta.fontSize;}
+      const oldRect={x:meta.label.x,y:meta.label.y,w:meta.label.w,h:meta.label.h};if(!nearlySame(oldRect,label)||before.fontSize!==undefined&&!nearlySame(before.fontSize,after.fontSize))add(name+'#label-layout',meta,before,after,'mark-label-layout');
+     }else held.push({name:name+'#label-layout',kind:'mark-label-layout',meta,reason:'圖旁文字移到原圖外側，未確認可套入原圖的位置；文字可另行確認'});
+    }
+   }else if(meta.kind==='mark-badge'){
+    if(text===baseline){unchanged++;continue;}const n=/^\d+$/u.test(text)?Number(text):null;if(n!==null&&Number.isSafeInteger(n)&&n>=1)add(name,meta,Number(baseline),n,'mark-number');else held.push({name,kind:meta.kind,meta,text,reason:'圖內編號格式不正確'});
+   }else{
+    if(text===baseline){unchanged++;continue;}
+    if(meta.kind==='topic-row'){const parsed=splitRow(meta,text);if(!parsed){held.push({name,kind:meta.kind,meta,text,reason:'操作及結果分界變更；需確認兩欄，不自動猜測'});continue;}add(name,meta,{action:meta.action,result:meta.result},parsed);}
+    else add(name,meta,baseline,text);
+   }
   }
   for(const o of objects)if(!manifest.refs[o.name]&&(o.text||o.kind==='media'))held.push({reason:'新增或無回匯識別物件，僅列為候選',...o});
   // The same original item can occur on separate continuation pages. If
@@ -153,7 +164,9 @@
    else if(c.kind==='step-note'&&s)s.note=c.after;
    else if(c.kind==='topic-title'&&t){t.title=c.after;t.edited=true;}
    else if(c.kind==='topic-row'&&t){const step=t.steps.find(x=>x.evidence===m.rowEvidence);if(!step)throw Error('原主題步驟不存在');Object.assign(step,c.after);t.edited=true;}
-   else if(c.kind==='mark-label'&&mark)mark.text=c.after;
+   else if(c.kind==='mark-label'&&mark){mark.text=c.after;if(!mark.text.trim()){if(mark.shapeVisible===false)s.marks=s.marks.filter(x=>x!==mark);else{mark.annotationVisible=false;mark.label=null;}}}
+   else if(c.kind==='mark-number'&&mark){if(c.after===null){mark.numberMode='none';delete mark.customNumber;}else{mark.numberMode='custom';mark.customNumber=c.after;}}
+   else if(c.kind==='mark-label-layout'&&mark){mark.label=c.after.label;if(c.after.fontSize!==undefined){mark.fontSize=c.after.fontSize;mark.autoFontSize=false;}}
    else if(c.kind==='mark-shape'&&mark){Object.assign(mark,c.after);if(c.after.start&&c.after.end){const a=c.after.start,b=c.after.end,w=Math.max(Math.abs(a.x-b.x),1/s.w),h=Math.max(Math.abs(a.y-b.y),1/s.h);mark.rect={x:Math.min(Math.min(a.x,b.x),1-w),y:Math.min(Math.min(a.y,b.y),1-h),w,h};}}
    else throw Error('修訂對應的原始物件不存在');
   }

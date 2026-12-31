@@ -47,3 +47,8 @@ test('revised explanatory notes or manufacturer references are held for user res
  const review=R.diffObjects(r.snapshot(),[{name:aRef,kind:'media',imageSHA:image.sha},{name:bRef,kind:'media',imageSHA:b.sha},{name:text,kind:'text',text:'此欄位用於手冊名稱'}]),edited=R.applyReviewed(review,[text],true);
  assert.equal(R.caseDrafts(review,edited,[text]).length,0);const pending=R.pendingCases(review,edited,[text]);assert.equal(pending.length,1);assert.equal(pending[0].result,'');assert.match(pending[0].reason,/確認/);
 });
+test('edited annotation number, optional text and label layout remain independently reviewable',()=>{
+ const d={...doc,steps:[{...image,marks:[{id:'m',kind:'box',text:'說明',rect:{x:.1,y:.2,w:.2,h:.1},label:{x:.1,y:.3,w:.3,h:.1,safe:true},fontSize:.03}]}]},r=R.createRegistry(d,'pptx',{id:'numbers'}),pic=r.ref('media',{stepId:image.id,imageSHA:hash}),label=r.ref('mark-label',{stepId:image.id,markId:'m',mediaRef:pic,value:'說明',baseline:'1 說明',label:{x:.1,y:.3,w:.3,h:.1,safe:true},fontSize:.03});
+ const rev=R.diffObjects(r.snapshot(),[{name:pic,kind:'media',imageSHA:hash,page:1,geometry:{x:100,y:100,w:100,h:100}},{name:label,kind:'shape',text:'3 修訂文字',page:1,geometry:{x:120,y:140,w:30,h:10}}]);
+ assert.deepEqual(rev.changes.map(c=>c.kind),['mark-number','mark-label','mark-label-layout']);const applied=R.applyReviewed(rev,rev.changes.map(c=>c.name),true),m=applied.steps[0].marks[0];assert.equal(m.customNumber,3);assert.equal(m.text,'修訂文字');assert.equal(m.label.x,.2);assert.equal(m.label.safe,false);
+});
