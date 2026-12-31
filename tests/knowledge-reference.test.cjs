@@ -65,3 +65,8 @@ test('five reviewed pages retain whole exterior-clean meaning rather than split 
  for(const [id,p] of [['foamtec-35',2],['foamtec-35',4],['foamtec-07',14],['tel-unity-drm',2],['tel-lithius-pm',16]]){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===p);assert.ok(r.length,`${id}:${p}`);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[p-1].nativeMemberCount&&!x.operationAuthority));}
  const r=I.rows.find(x=>x.sourceId==='tel-lithius-pm'&&x.page===16&&x.ordinal===9);assert.ok(r&&r.memberOrdinals?.join(',')==='9,10');assert.equal(r.translationSHA256,require('node:crypto').createHash('sha256').update('確實清潔機台外部很重要，以避免污染物擴散到整個廠區。').digest('hex'));assert.ok(!I.rows.some(x=>x.sourceId==='tel-lithius-pm'&&x.page===16&&x.ordinal===10));
 });
+
+test('six source pages retain whole contextual meaning without learning incomplete printed identifiers',()=>{
+ for(const [id,p] of [['foamtec-29',1],['foamtec-26',5],['tel-lithius-pm',1],['foamtec-05',2],['foamtec-06',2],['foamtec-33',6]]){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===p);assert.ok(r.length,`${id}:${p}`);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[p-1].nativeMemberCount&&!x.operationAuthority));assert.ok(r.every(x=>!x.roles.some(y=>/DE-IONIS|Reset/.test(y.label))));}
+ const lit=I.rows.find(x=>x.sourceId==='tel-lithius-pm'&&x.page===1&&x.ordinal===21);assert.ok(lit&&lit.memberOrdinals?.join(',')==='21,22');const clean=I.rows.find(x=>x.sourceId==='foamtec-26'&&x.page===5&&x.ordinal===14);assert.ok(clean&&clean.memberOrdinals?.join(',')==='14,15,16');assert.ok(!I.rows.some(x=>x.sourceId==='foamtec-26'&&x.page===5&&[15,16].includes(x.ordinal)));
+});
