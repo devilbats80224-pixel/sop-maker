@@ -6610,6 +6610,342 @@
           "conditions": []
         }
       ]
+    },
+    {
+      "id": "additive-record-tool-custom-model-desktop",
+      "sourceSHA": "1fbafaf4dfbde2a70c85ac73edfc7259e342642b1583b37f7ca78c009d0e1c08",
+      "sourceCommit": "25b45428a9c57761c4174c065b82199927a4684a",
+      "revision": "custom-model-source-public-v1",
+      "aspect": 1.4222222222222223,
+      "states": [
+        {
+          "id": "dashboard",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "62e836aaa95e1ed41fe18c2bd5a74b83a8f7f2860b26bd9c1b5bc24eca3594b8",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "new-dialog",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "a4b8b0c604cd67f906d327c24474639fc511d40a8b5e3053000b81cf998d2b93",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "custom-dialog",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "ebcccb2251e586a26282e1d14403d190ba0bc56f38bf4895fa6dfcc98e5a9321",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "custom-filled",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "994ee6aba021afd658986ffcf1310f0a2decdf2888c97b8d63f17766bb4ea0d7",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "created",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "2359b4db6671ed5b7abb2ad767b415eaa4740acbde72ce4d522ea536ca13518a",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "reuse-model-eci",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "6c6f81a1532d3eb7aa316b5a2ce6b4da18c4fe1b9941aacb0dee7934ed811dd0",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "eci-created",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "08020b7d9f791b79b6938160dcc4d7469aa38dea00183abbfec79a4e59d2dfae",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "from": "dashboard",
+          "to": "new-dialog",
+          "topic": "new-machine-model",
+          "title": "新增機台及自訂機型",
+          "action": "在機台水位表格下方點「新增機台」。",
+          "result": "新增機台表單開啟，可輸入機台名稱及選擇機型；尚未建立新機台。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.02421875,
+                "y": 0.4772222222222222,
+                "w": 0.9515625,
+                "h": 0.04576388888888889
+              },
+              "text": "新增機台",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.26171875,
+                "y": 0.4357986111111111,
+                "w": 0.4765625,
+                "h": 0.04576388888888889
+              },
+              "text": "機台名稱",
+              "kind": "input"
+            },
+            {
+              "rect": {
+                "x": 0.26171875,
+                "y": 0.5156770833333333,
+                "w": 0.4765625,
+                "h": 0.043333333333333335
+              },
+              "text": "機型選擇",
+              "kind": "control"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "new-dialog",
+          "to": "custom-dialog",
+          "topic": "new-machine-model",
+          "title": "新增機台及自訂機型",
+          "action": "在機型下拉選單選「新增機型」。",
+          "result": "表單出現新機型名稱欄位；目前只是選擇新增模式，還未儲存。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.26171875,
+                "y": 0.5156770833333333,
+                "w": 0.4765625,
+                "h": 0.043333333333333335
+              },
+              "text": "機型選擇",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.26171875,
+                "y": 0.5562326388888889,
+                "w": 0.4765625,
+                "h": 0.042673611111111114
+              },
+              "text": "新增自訂機型欄位",
+              "kind": "input"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "custom-dialog",
+          "to": "custom-filled",
+          "topic": "new-machine-model",
+          "title": "新增機台及自訂機型",
+          "action": "填寫機台名稱與自訂機型名稱。",
+          "result": "兩個欄位已填寫，尚未儲存，原機台與紀錄維持不變。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.26171875,
+                "y": 0.5562326388888889,
+                "w": 0.4765625,
+                "h": 0.042673611111111114
+              },
+              "text": "新增自訂機型欄位",
+              "kind": "input"
+            },
+            {
+              "rect": {
+                "x": 0.26171875,
+                "y": 0.39590277777777777,
+                "w": 0.4765625,
+                "h": 0.04576388888888889
+              },
+              "text": "機台名稱",
+              "kind": "input"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.26171875,
+                "y": 0.5562326388888889,
+                "w": 0.4765625,
+                "h": 0.042673611111111114
+              },
+              "text": "已輸入自訂機型，尚未儲存",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.26171875,
+                "y": 0.39590277777777777,
+                "w": 0.4765625,
+                "h": 0.04576388888888889
+              },
+              "text": "合成機台名稱",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "custom-filled",
+          "to": "created",
+          "topic": "new-machine-model",
+          "title": "新增機台及自訂機型",
+          "action": "點「新增/更新機台」儲存。",
+          "result": "新機台出現在巡檢報表中，保留基本欄位；未自動猜測機型的添加劑或水位欄配置，本機原有紀錄未變。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.26171875,
+                "y": 0.6852430555555555,
+                "w": 0.4765625,
+                "h": 0.04576388888888889
+              },
+              "text": "儲存新增機台",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.03125,
+                "y": 0.4872222222222222,
+                "w": 0.1318603515625,
+                "h": 0.023697916666666666
+              },
+              "text": "新機台報表，尚無硬套欄位",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "created",
+          "to": "reuse-model-eci",
+          "topic": "reuse-machine-model",
+          "title": "沿用機型與獨立 ECI 角色",
+          "action": "再點「新增機台」，填寫新名稱，選剛建立的自訂機型與 ECI 類型。",
+          "result": "新表單可直接選用已建立機型，ECI 類型獨立，沒有強套主機台欄位；尚未儲存。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.02421875,
+                "y": 0.7082291666666667,
+                "w": 0.9515625,
+                "h": 0.04576388888888889
+              },
+              "text": "再次新增機台",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.26171875,
+                "y": 0.5156770833333333,
+                "w": 0.4765625,
+                "h": 0.043333333333333335
+              },
+              "text": "選擇已建立機型",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.26171875,
+                "y": 0.593125,
+                "w": 0.4765625,
+                "h": 0.043333333333333335
+              },
+              "text": "ECI 角色獨立",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.26171875,
+                "y": 0.4357986111111111,
+                "w": 0.4765625,
+                "h": 0.04576388888888889
+              },
+              "text": "第二台合成機台",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "reuse-model-eci",
+          "to": "eci-created",
+          "topic": "reuse-machine-model",
+          "title": "沿用機型與獨立 ECI 角色",
+          "action": "點「新增/更新機台」儲存第二台。",
+          "result": "另一台 ECI 機台出現在本機報表，沒有硬套未確認的物料欄位；原機台與所有紀錄維持原狀。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.26171875,
+                "y": 0.6453472222222222,
+                "w": 0.4765625,
+                "h": 0.04576388888888889
+              },
+              "text": "儲存新機台",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.03125,
+                "y": 0.7182291666666667,
+                "w": 0.14281005859375,
+                "h": 0.023697916666666666
+              },
+              "text": "新ECI機台表格",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        }
+      ]
     }
   ]
 }
