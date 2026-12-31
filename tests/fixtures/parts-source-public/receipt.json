@@ -1,0 +1,349 @@
+{
+  "syntheticOnly": true,
+  "productionWrites": false,
+  "externalRequests": 0,
+  "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+  "sourceAssets": {
+    "index.html": "ebb454d4b687bf7d6abd0171844d834eeabeef5852d79ab32f92b54b3f3d42c3",
+    "app.mjs": "c91f2796a1e9c3282a49006722c6146ff568989a40079dd1c1a64f51a0ac999c",
+    "style.css": "dbbb22c5da775e217b285311a70c9fc9d84b1bab55cd334fb9c5f676f5eec976",
+    "model.mjs": "748b3669c4069a47967051fa3b5fb1ca23a8f00164cfd239c5c9f0e617261d6f",
+    "_release.json": "8eccf59475f0d6c50a41670ce00c901e430ddac7a6c4a217adfd17179c68663b"
+  },
+  "guideSHA": "213633bf94b98bc30ffa9d9870a3f29f0177b410b27ee18e5ee8c1e783bfd223",
+  "officialFixtureRun": 52807753178,
+  "frames": [
+    {
+      "id": "orders-start",
+      "file": "orders-start.png",
+      "sha": "2d8de71bf23b2b788c43f046d9678c9f8818b9edbb2e76cbf68f21ee43dad05d",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "新增訂單",
+          "kind": "control",
+          "rect": {
+            "x": 0.8055908203125,
+            "y": 0.07189236111111111,
+            "w": 0.0873779296875,
+            "h": 0.04666666666666667
+          }
+        }
+      ],
+      "facts": {
+        "orderCount": 0,
+        "partCount": 3,
+        "draft": false,
+        "summary": []
+      }
+    },
+    {
+      "id": "blank-draft",
+      "file": "blank-draft.png",
+      "sha": "c12d0984410b0322d45b86a5213c2211e936b9c921048c12d9e2207fb165521a",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "輸入料號",
+          "kind": "input",
+          "rect": {
+            "x": 0.22164306640625,
+            "y": 0.5932986111111112,
+            "w": 0.12984619140625,
+            "h": 0.04666666666666667
+          }
+        },
+        {
+          "text": "數量",
+          "kind": "input",
+          "rect": {
+            "x": 0.619921875,
+            "y": 0.5932986111111112,
+            "w": 0.06763916015625,
+            "h": 0.04666666666666667
+          }
+        }
+      ],
+      "facts": {
+        "orderCount": 0,
+        "partCount": 3,
+        "draft": true,
+        "summary": []
+      }
+    },
+    {
+      "id": "matched-part",
+      "file": "matched-part.png",
+      "sha": "6f6271722b5e22589675ce61bb73374453d60e4871da46b450c28b23dc19d03f",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "輸入公開示範料號",
+          "kind": "status",
+          "rect": {
+            "x": 0.21015625,
+            "y": 0.5932986111111112,
+            "w": 0.125,
+            "h": 0.04666666666666667
+          }
+        },
+        {
+          "text": "核對連動料件與單價",
+          "kind": "status",
+          "rect": {
+            "x": 0.35078125,
+            "y": 0.5659375,
+            "w": 0.14180908203125,
+            "h": 0.02217013888888889
+          }
+        },
+        {
+          "text": "輸入數量",
+          "kind": "input",
+          "rect": {
+            "x": 0.59415283203125,
+            "y": 0.5932986111111112,
+            "w": 0.06640625,
+            "h": 0.04666666666666667
+          }
+        }
+      ],
+      "facts": {
+        "orderCount": 0,
+        "partCount": 3,
+        "draft": true,
+        "summary": []
+      }
+    },
+    {
+      "id": "quantity-filled",
+      "file": "quantity-filled.png",
+      "sha": "04e7a1f6c5270829d4552a0476858214df16731451381d8ac4c7917666a5073e",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "數量已更新",
+          "kind": "status",
+          "rect": {
+            "x": 0.59415283203125,
+            "y": 0.5932986111111112,
+            "w": 0.06640625,
+            "h": 0.04666666666666667
+          }
+        },
+        {
+          "text": "核對小計",
+          "kind": "status",
+          "rect": {
+            "x": 0.67618408203125,
+            "y": 0.5670486111111112,
+            "w": 0.12105712890625,
+            "h": 0.01888888888888889
+          }
+        }
+      ],
+      "facts": {
+        "orderCount": 0,
+        "partCount": 3,
+        "draft": true,
+        "summary": []
+      }
+    },
+    {
+      "id": "save-ready",
+      "file": "save-ready.png",
+      "sha": "03c028508d17b333c590bd9ccc918ee63627ff53efc65247cff435f6b3416197",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "儲存訂單",
+          "kind": "control",
+          "rect": {
+            "x": 0.43482666015625,
+            "y": 0.7587152777777778,
+            "w": 0.071875,
+            "h": 0.04666666666666667
+          }
+        },
+        {
+          "text": "核對本單合計",
+          "kind": "status",
+          "rect": {
+            "x": 0.2108154296875,
+            "y": 0.7691666666666667,
+            "w": 0.13651123046875,
+            "h": 0.025763888888888888
+          }
+        }
+      ],
+      "facts": {
+        "orderCount": 0,
+        "partCount": 3,
+        "draft": true,
+        "summary": []
+      }
+    },
+    {
+      "id": "stored-order",
+      "file": "stored-order.png",
+      "sha": "1400aa069230ff6c6dce363113dc4c34ea25168bd89cfee4d725296ee5a93331",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "核對已儲存料件",
+          "kind": "status",
+          "rect": {
+            "x": 0.2987060546875,
+            "y": 0.7938020833333334,
+            "w": 0.083251953125,
+            "h": 0.03333333333333333
+          }
+        },
+        {
+          "text": "核對已儲存金額",
+          "kind": "status",
+          "rect": {
+            "x": 0.7780517578125,
+            "y": 0.7838020833333333,
+            "w": 0.08607177734375,
+            "h": 0.05333333333333334
+          }
+        }
+      ],
+      "facts": {
+        "orderCount": 1,
+        "partCount": 3,
+        "draft": false,
+        "summary": [
+          {
+            "partId": "sample-a",
+            "qty": 4,
+            "batchId": "4cb6f1ef-d776-4c39-90ed-9cb9f93ac67b"
+          }
+        ]
+      }
+    }
+  ],
+  "recycleFrames": [
+    {
+      "id": "recycle-before",
+      "file": "recycle-before.png",
+      "sha": "9bb35347aa4f009329e988fe55d83988dc1760d63dea920036940ce6665ba0ef",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "刪除整張訂單",
+          "kind": "control",
+          "rect": {
+            "x": 0.83343505859375,
+            "y": 0.8291493055555555,
+            "w": 0.05250244140625,
+            "h": 0.035555555555555556
+          }
+        }
+      ],
+      "facts": {
+        "activeOrders": 3,
+        "batchRows": 2,
+        "removed": 0,
+        "parts": 3,
+        "trashVisible": false
+      }
+    },
+    {
+      "id": "recycle-removed",
+      "file": "recycle-removed.png",
+      "sha": "b726febe744a7ba1b72f895b64bbf89162b28169ea51f0787b69723442193e09",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "開啟已刪除訂單",
+          "kind": "control",
+          "rect": {
+            "x": 0.10703125,
+            "y": 0.47713541666666665,
+            "w": 0.084375,
+            "h": 0.04666666666666667
+          }
+        }
+      ],
+      "facts": {
+        "activeOrders": 1,
+        "batchRows": 0,
+        "removed": 2,
+        "parts": 3,
+        "trashVisible": false
+      }
+    },
+    {
+      "id": "recycle-visible",
+      "file": "recycle-visible.png",
+      "sha": "962e3c028e8278f0c590e355d10ec86fb1386688ed7436a025f3b64d8c5a9d25",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "還原整張訂單",
+          "kind": "control",
+          "rect": {
+            "x": 0.1234375,
+            "y": 0.6998784722222222,
+            "w": 0.13223876953125,
+            "h": 0.04576388888888889
+          }
+        },
+        {
+          "text": "永久刪除（另有確認，本例不操作）",
+          "kind": "control",
+          "rect": {
+            "x": 0.26192626953125,
+            "y": 0.6998784722222222,
+            "w": 0.071875,
+            "h": 0.04576388888888889
+          }
+        }
+      ],
+      "facts": {
+        "activeOrders": 1,
+        "batchRows": 0,
+        "removed": 2,
+        "parts": 3,
+        "trashVisible": true
+      }
+    },
+    {
+      "id": "recycle-restored",
+      "file": "recycle-restored.png",
+      "sha": "cca99b0f7ffaa0b75e7566dcb409e399a89b77c8975ff2ffc8d6eee1836418d6",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "已還原原訂單",
+          "kind": "status",
+          "rect": {
+            "x": 0.83343505859375,
+            "y": 0.8949131944444444,
+            "w": 0.05250244140625,
+            "h": 0.035555555555555556
+          }
+        }
+      ],
+      "facts": {
+        "activeOrders": 3,
+        "batchRows": 2,
+        "removed": 0,
+        "parts": 3,
+        "trashVisible": false
+      }
+    }
+  ]
+}
