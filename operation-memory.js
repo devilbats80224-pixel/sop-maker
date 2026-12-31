@@ -94,9 +94,10 @@
   return observation({source,before:a,after:b});
  }
  function pairSources(pair,profiles=[]){
-  if(pair.guide?.record){const r=pair.guide.record;return [{kind:'guide',id:r.sourceId,version:r.sourceCommit,evidence:[r.guideSHA,r.receiptSHA]}];}
-  if(pair.photo){const r=pair.photo;return [{kind:'manual',id:r.sourceId,version:r.sourceSHA,evidence:[r.sourceSHA,r.before.assetSHA,r.after.assetSHA]}];}
-  return [null,...profiles.flatMap(p=>hex(p.sourceSHA)&&clean(p.sourceCommit,160)?[...new Set([...(p.forms||[]).map(f=>f.id),...(p.transitions||[]).map(t=>t.topic)].filter(id=>clean(id,160)))].map(id=>({kind:'guide',id:p.id+'/'+id,version:p.sourceCommit,evidence:[p.sourceSHA]})):[])];
+  const generic=[null,...profiles.flatMap(p=>hex(p.sourceSHA)&&clean(p.sourceCommit,160)?[...new Set([...(p.forms||[]).map(f=>f.id),...(p.transitions||[]).map(t=>t.topic)].filter(id=>clean(id,160)))].map(id=>({kind:'guide',id:p.id+'/'+id,version:p.sourceCommit,evidence:[p.sourceSHA]})):[])];
+  if(pair.guide?.record){const r=pair.guide.record;return [{kind:'guide',id:r.sourceId,version:r.sourceCommit,evidence:[r.guideSHA,r.receiptSHA]},...generic];}
+  if(pair.photo){const r=pair.photo;return [{kind:'manual',id:r.sourceId,version:r.sourceSHA,evidence:[r.sourceSHA,r.before.assetSHA,r.after.assetSHA]},...generic];}
+  return generic;
  }
  function resolvePair(memory,pair,profiles=[],row=null){
   const options=pairSources(pair,profiles).map(s=>pairObservation(pair.before,pair.after,s));

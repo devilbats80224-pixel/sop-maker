@@ -517,7 +517,7 @@
       "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
       "sourceSHA": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b",
       "aspect": 1.2222222222222223,
-      "revision": "ui-state-v3",
+      "revision": "ui-state-v4",
       "states": [
         {
           "id": "main",
@@ -1954,6 +1954,11 @@
               "test": "sizeIncrease",
               "before": "viewerBounds",
               "after": "viewerBounds"
+            },
+            {
+              "test": "sameValue",
+              "before": "viewerIdentity",
+              "after": "viewerIdentity"
             }
           ]
         },
@@ -2255,6 +2260,19 @@
           },
           "regex": "[A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+",
           "minConfidence": 0.7
+        },
+        {
+          "id": "viewerIdentity",
+          "kind": "value",
+          "region": {
+            "x": 0.2727272727272727,
+            "y": 0.9333333333333333,
+            "w": 0.45454545454545453,
+            "h": 0.06555555555555556
+          },
+          "regex": "偵測器\\|[^|]+\\|第\\d+張",
+          "normalized": true,
+          "minConfidence": 0.75
         }
       ]
     }
