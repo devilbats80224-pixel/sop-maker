@@ -82,27 +82,26 @@
  const embed=n=>n?.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed')||n?.getAttribute('r:embed')||'';
  const relationID=n=>n?.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||n?.getAttribute('r:id')||'';
  function readText(node){
-  const ps=all(node,'p');if(!ps.length)return all(node,'t').map(x=>x.textContent).join('');
-  return ps.map(p=>all(p,'t').map(x=>x.textContent).join('')).join('\n');
+  const paragraph=p=>Array.from(p?.getElementsByTagNameNS('*','*')||[]).filter(x=>x.localName==='t'||x.localName==='br').map(x=>x.localName==='br'?'\n':x.textContent).join('');const ps=all(node,'p');if(!ps.length)return paragraph(node);return ps.map(paragraph).join('\n');
  }
  function transform(node){const x=first(node,'xfrm'),off=first(x,'off'),ext=first(x,'ext');if(!off||!ext)return null;const o={x:Number(attr(off,'x')),y:Number(attr(off,'y')),w:Number(attr(ext,'cx')),h:Number(attr(ext,'cy')),flipH:['1','true'].includes(attr(x,'flipH')),flipV:['1','true'].includes(attr(x,'flipV'))};return ['x','y','w','h'].every(k=>Number.isFinite(o[k]))?o:null;}
- async function imageFact(zip,rels,node){const record=rels.get(embed(first(node,'blip')));if(!record||!record.startsWith('ppt/media/')&&!record.startsWith('word/media/'))return null;const entry=zip.file(record);return entry?await digest(await entry.async('uint8array')):null;}
+ async function imageFact(zip,rels,node,memo){const record=rels.get(embed(first(node,'blip')));if(!record||!record.startsWith('ppt/media/')&&!record.startsWith('word/media/'))return null;const entry=zip.file(record);if(!entry)return null;if(!memo.has(record))memo.set(record,entry.async('uint8array').then(digest));return memo.get(record);}
  async function extractPptx(zip){
-  const file=zip.file('ppt/presentation.xml');if(!file)throw Error('PowerPoint 內容不存在');const slides=all(parseXML(await file.async('string')),'sldId'),rels=await relationships(zip,'ppt/presentation.xml'),objects=[];
+  const file=zip.file('ppt/presentation.xml');if(!file)throw Error('PowerPoint 內容不存在');const slides=all(parseXML(await file.async('string')),'sldId'),rels=await relationships(zip,'ppt/presentation.xml'),objects=[],memo=new Map();
   for(const [i,slide] of slides.entries()){
    const path=rels.get(relationID(slide));if(!path?.startsWith('ppt/slides/')||!zip.file(path))throw Error('PowerPoint 投影片關聯不完整');
    const doc=parseXML(await zip.file(path).async('string')),map=await relationships(zip,path),tree=first(doc,'spTree'),page=i+1;
    for(const [order,n] of [...all(tree,'pic'),...all(tree,'sp')].entries()){
     const name=attr(first(n,'cNvPr'),'name'),geometry=transform(n),grouped=n.parentNode!==tree;
-    if(n.localName==='pic'){objects.push({name,page,order,kind:'media',imageSHA:await imageFact(zip,map,n),geometry,grouped});}
+    if(n.localName==='pic'){objects.push({name,page,order,kind:'media',imageSHA:await imageFact(zip,map,n,memo),geometry,grouped});}
     else {const stroke=Number(attr(first(n,'ln'),'w'))||null,sz=Number(attr(first(n,'rPr'),'sz'))||null;objects.push({name,page,order,kind:'shape',text:readText(n),geometry,grouped,shape:attr(first(n,'prstGeom'),'prst'),stroke,fontSize:sz});}
    }
   }return objects;
  }
  async function extractDocx(zip){
-  const file=zip.file('word/document.xml');if(!file)throw Error('Word 內容不存在');const doc=parseXML(await file.async('string')),rels=await relationships(zip,'word/document.xml'),objects=[];
+  const file=zip.file('word/document.xml');if(!file)throw Error('Word 內容不存在');const doc=parseXML(await file.async('string')),rels=await relationships(zip,'word/document.xml'),objects=[],memo=new Map();
   for(const [order,s] of all(doc,'sdt').entries()){const name=attr(first(first(s,'sdtPr'),'tag'),'w:val')||first(first(s,'sdtPr'),'tag')?.getAttributeNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main','val')||'';objects.push({name,kind:'text',text:readText(first(s,'sdtContent')),page:null,order});}
-  for(const [order,d] of all(doc,'drawing').entries()){const name=attr(first(d,'docPr'),'name');objects.push({name,kind:'media',imageSHA:await imageFact(zip,rels,d),page:null,order,geometry:null});}
+  for(const [order,d] of all(doc,'drawing').entries()){const name=attr(first(d,'docPr'),'name');objects.push({name,kind:'media',imageSHA:await imageFact(zip,rels,d,memo),page:null,order,geometry:null});}
   // Preserve ordinary paragraphs as unbound candidates, but never treat
   // unsupported Word floating shapes as verified image-relative geometry.
   for(const p of all(doc,'p'))if(!p.parentElement?.closest?.('sdtContent')&&readText(p).trim()&&!all(p,'drawing').length)objects.push({name:'',kind:'text',text:readText(p),page:null});
