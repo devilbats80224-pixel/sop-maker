@@ -1,0 +1,814 @@
+{
+  "sourceSHA": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b",
+  "frames": [
+    {
+      "file": "source-01-main.png",
+      "sha": "0c89b296aa065d3fd5f3c30a944fffea3dc993709de0289380f0a094ca163b8d",
+      "state": {
+        "input": "",
+        "controls": {
+          "btnQueryManager": {
+            "label": "查詢管理",
+            "rect": [
+              149.671875,
+              379.5,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseQueryManagerModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "queryFontRange": {
+            "label": "查詢結果字體大小",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnQueryFontReset": {
+            "label": "重設",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnToggleOverview": {
+            "label": "展開資料總覽",
+            "rect": [
+              33,
+              682,
+              109.984375,
+              37
+            ],
+            "visible": true
+          },
+          "btnEditOverview": {
+            "label": "編輯資料總覽",
+            "rect": [
+              405.203125,
+              682,
+              109.984375,
+              37
+            ],
+            "visible": true
+          },
+          "btnAddOverviewRow": null,
+          "btnSaveOverview": {
+            "label": "儲存總覽編輯",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCancelOverview": {
+            "label": "取消編輯",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "tableWrap": {
+            "label": "氣體偵測器CLPX紙帶備註AsH3 (0-50 PPB)CLPX1-300-070HydridesAsH3 (0-500 PPB)CLPX1-300-070Hy",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "queryManagerModal": {
+            "label": "\n    \n      \n        查詢管理\n        關閉\n      \n      \n      \n        查詢結果顯示欄位（可自由勾選",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        },
+        "rows": 36
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "source-02-query-manager.png",
+      "sha": "e7a3764f36d267e1b96182af365f2d99a966f7f68e2c788cf8b0fd3eb5f32cac",
+      "state": {
+        "input": "",
+        "controls": {
+          "btnQueryManager": {
+            "label": "查詢管理",
+            "rect": [
+              149.671875,
+              379.5,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseQueryManagerModal": {
+            "label": "關閉",
+            "rect": [
+              856.328125,
+              236.5,
+              56.671875,
+              37
+            ],
+            "visible": true
+          },
+          "queryFontRange": {
+            "label": "查詢結果字體大小",
+            "rect": [
+              202,
+              614,
+              220,
+              16
+            ],
+            "visible": true
+          },
+          "btnQueryFontReset": {
+            "label": "重設",
+            "rect": [
+              500,
+              603.5,
+              56.671875,
+              37
+            ],
+            "visible": true
+          },
+          "btnToggleOverview": {
+            "label": "展開資料總覽",
+            "rect": [
+              33,
+              682,
+              109.984375,
+              37
+            ],
+            "visible": true
+          },
+          "btnEditOverview": {
+            "label": "編輯資料總覽",
+            "rect": [
+              405.203125,
+              682,
+              109.984375,
+              37
+            ],
+            "visible": true
+          },
+          "btnAddOverviewRow": null,
+          "btnSaveOverview": {
+            "label": "儲存總覽編輯",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCancelOverview": {
+            "label": "取消編輯",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "tableWrap": {
+            "label": "氣體偵測器CLPX紙帶備註AsH3 (0-50 PPB)CLPX1-300-070HydridesAsH3 (0-500 PPB)CLPX1-300-070Hy",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "queryManagerModal": {
+            "label": "查詢管理\n關閉\n查詢結果顯示欄位（可自由勾選；「氣體」固定顯示）\n氣體\n固定顯示\n偵測器\nCLPX紙帶\n備註\n查詢結果字體大小\n100%\n重設",
+            "rect": [
+              0,
+              0,
+              1100,
+              900
+            ],
+            "visible": true
+          }
+        },
+        "rows": 36
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "source-03-main-close.png",
+      "sha": "0c89b296aa065d3fd5f3c30a944fffea3dc993709de0289380f0a094ca163b8d",
+      "state": {
+        "input": "",
+        "controls": {
+          "btnQueryManager": {
+            "label": "查詢管理",
+            "rect": [
+              149.671875,
+              379.5,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseQueryManagerModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "queryFontRange": {
+            "label": "查詢結果字體大小",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnQueryFontReset": {
+            "label": "重設",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnToggleOverview": {
+            "label": "展開資料總覽",
+            "rect": [
+              33,
+              682,
+              109.984375,
+              37
+            ],
+            "visible": true
+          },
+          "btnEditOverview": {
+            "label": "編輯資料總覽",
+            "rect": [
+              405.203125,
+              682,
+              109.984375,
+              37
+            ],
+            "visible": true
+          },
+          "btnAddOverviewRow": null,
+          "btnSaveOverview": {
+            "label": "儲存總覽編輯",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCancelOverview": {
+            "label": "取消編輯",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "tableWrap": {
+            "label": "氣體偵測器CLPX紙帶備註AsH3 (0-50 PPB)CLPX1-300-070HydridesAsH3 (0-500 PPB)CLPX1-300-070Hy",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "queryManagerModal": {
+            "label": "\n    \n      \n        查詢管理\n        關閉\n      \n      \n      \n        查詢結果顯示欄位（可自由勾選",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        },
+        "rows": 36
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "source-04-overview.png",
+      "sha": "c82ae0f80f3d177efb0a1d2793b4798208c5fb59586eb665645606996991c621",
+      "state": {
+        "input": "",
+        "controls": {
+          "btnQueryManager": {
+            "label": "查詢管理",
+            "rect": [
+              149.671875,
+              379.5,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseQueryManagerModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "queryFontRange": {
+            "label": "查詢結果字體大小",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnQueryFontReset": {
+            "label": "重設",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnToggleOverview": {
+            "label": "收合資料總覽",
+            "rect": [
+              33,
+              682,
+              109.984375,
+              37
+            ],
+            "visible": true
+          },
+          "btnEditOverview": {
+            "label": "編輯資料總覽",
+            "rect": [
+              405.203125,
+              682,
+              109.984375,
+              37
+            ],
+            "visible": true
+          },
+          "btnAddOverviewRow": null,
+          "btnSaveOverview": {
+            "label": "儲存總覽編輯",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCancelOverview": {
+            "label": "取消編輯",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "tableWrap": {
+            "label": "氣體\t偵測器\tCLPX紙帶\t備註\nAsH3 (0-50 PPB)\tCLPX\t1-300-070\tHydrides\nAsH3 (0-500 PPB)\tCLPX\t1",
+            "rect": [
+              33,
+              729,
+              1034,
+              674
+            ],
+            "visible": true
+          },
+          "queryManagerModal": {
+            "label": "\n    \n      \n        查詢管理\n        關閉\n      \n      \n      \n        查詢結果顯示欄位（可自由勾選",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        },
+        "rows": 36
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "source-05-edit.png",
+      "sha": "804f13e0038e5b6e29e09018f6e10f50e00d9106ec0ddd0736dc3aad02fc838f",
+      "state": {
+        "input": "",
+        "controls": {
+          "btnQueryManager": {
+            "label": "查詢管理",
+            "rect": [
+              149.671875,
+              379.5,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseQueryManagerModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "queryFontRange": {
+            "label": "查詢結果字體大小",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnQueryFontReset": {
+            "label": "重設",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnToggleOverview": {
+            "label": "收合資料總覽",
+            "rect": [
+              33,
+              682,
+              109.984375,
+              37
+            ],
+            "visible": true
+          },
+          "btnEditOverview": {
+            "label": "編輯資料總覽",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnAddOverviewRow": {
+            "label": "新增空白列",
+            "rect": [
+              46,
+              1400,
+              96.65625,
+              37
+            ],
+            "visible": true
+          },
+          "btnSaveOverview": {
+            "label": "儲存總覽編輯",
+            "rect": [
+              407.203125,
+              683,
+              107.984375,
+              35
+            ],
+            "visible": true
+          },
+          "btnCancelOverview": {
+            "label": "取消編輯",
+            "rect": [
+              525.1875,
+              682,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "tableWrap": {
+            "label": "氣體\t偵測器\tCLPX紙帶\t備註\t操作\n\t\t\t\t刪除\n\t\t\t\t刪除\n\t\t\t\t刪除\n\t\t\t\t刪除\n\t\t\t\t刪除\n\t\t\t\t刪除\n\t\t\t\t刪除\n\t\t\t\t刪除\n\t\t\t\t",
+            "rect": [
+              33,
+              729,
+              1034,
+              721
+            ],
+            "visible": true
+          },
+          "queryManagerModal": {
+            "label": "\n    \n      \n        查詢管理\n        關閉\n      \n      \n      \n        查詢結果顯示欄位（可自由勾選",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        },
+        "rows": 36
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "source-06-new-row.png",
+      "sha": "09923cd15913dcec866827c5115d1d1fc6698f787c3893414ac88231a3a749ab",
+      "state": {
+        "input": "",
+        "controls": {
+          "btnQueryManager": {
+            "label": "查詢管理",
+            "rect": [
+              149.671875,
+              -197.5,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseQueryManagerModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "queryFontRange": {
+            "label": "查詢結果字體大小",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnQueryFontReset": {
+            "label": "重設",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnToggleOverview": {
+            "label": "收合資料總覽",
+            "rect": [
+              33,
+              105,
+              109.984375,
+              37
+            ],
+            "visible": true
+          },
+          "btnEditOverview": {
+            "label": "編輯資料總覽",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnAddOverviewRow": {
+            "label": "新增空白列",
+            "rect": [
+              46,
+              823,
+              96.65625,
+              37
+            ],
+            "visible": true
+          },
+          "btnSaveOverview": {
+            "label": "儲存總覽編輯",
+            "rect": [
+              407.203125,
+              106,
+              107.984375,
+              35
+            ],
+            "visible": true
+          },
+          "btnCancelOverview": {
+            "label": "取消編輯",
+            "rect": [
+              525.1875,
+              105,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "tableWrap": {
+            "label": "氣體\t偵測器\tCLPX紙帶\t備註\t操作\n\t\t\t\t刪除\n\t\t\t\t刪除\n\t\t\t\t刪除\n\t\t\t\t刪除\n\t\t\t\t刪除\n\t\t\t\t刪除\n\t\t\t\t刪除\n\t\t\t\t刪除\n\t\t\t\t",
+            "rect": [
+              33,
+              152,
+              1034,
+              721
+            ],
+            "visible": true
+          },
+          "queryManagerModal": {
+            "label": "\n    \n      \n        查詢管理\n        關閉\n      \n      \n      \n        查詢結果顯示欄位（可自由勾選",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        },
+        "rows": 37
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "source-07-overview-cancel.png",
+      "sha": "b9af838c07c3427126c5854f827707494fc7fa1cfe0bfb03f589533e97c8a95d",
+      "state": {
+        "input": "",
+        "controls": {
+          "btnQueryManager": {
+            "label": "查詢管理",
+            "rect": [
+              149.671875,
+              -150.5,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseQueryManagerModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "queryFontRange": {
+            "label": "查詢結果字體大小",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnQueryFontReset": {
+            "label": "重設",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnToggleOverview": {
+            "label": "收合資料總覽",
+            "rect": [
+              33,
+              152,
+              109.984375,
+              37
+            ],
+            "visible": true
+          },
+          "btnEditOverview": {
+            "label": "編輯資料總覽",
+            "rect": [
+              405.203125,
+              152,
+              109.984375,
+              37
+            ],
+            "visible": true
+          },
+          "btnAddOverviewRow": null,
+          "btnSaveOverview": {
+            "label": "儲存總覽編輯",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCancelOverview": {
+            "label": "取消編輯",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "tableWrap": {
+            "label": "氣體\t偵測器\tCLPX紙帶\t備註\nAsH3 (0-50 PPB)\tCLPX\t1-300-070\tHydrides\nAsH3 (0-500 PPB)\tCLPX\t1",
+            "rect": [
+              33,
+              199,
+              1034,
+              674
+            ],
+            "visible": true
+          },
+          "queryManagerModal": {
+            "label": "\n    \n      \n        查詢管理\n        關閉\n      \n      \n      \n        查詢結果顯示欄位（可自由勾選",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        },
+        "rows": 36
+      },
+      "width": 1100,
+      "height": 900
+    }
+  ]
+}
