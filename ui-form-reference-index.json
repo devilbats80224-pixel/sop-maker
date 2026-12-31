@@ -7334,6 +7334,462 @@
           "conditions": []
         }
       ]
+    },
+    {
+      "id": "parts-order-log-public-order-desktop",
+      "sourceSHA": "ebb454d4b687bf7d6abd0171844d834eeabeef5852d79ab32f92b54b3f3d42c3",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "revision": "public-local-synthetic-current-v1",
+      "aspect": 1.4222222222222223,
+      "states": [
+        {
+          "id": "orders-start",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "2d8de71bf23b2b788c43f046d9678c9f8818b9edbb2e76cbf68f21ee43dad05d",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "blank-draft",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "c12d0984410b0322d45b86a5213c2211e936b9c921048c12d9e2207fb165521a",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "matched-part",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "6f6271722b5e22589675ce61bb73374453d60e4871da46b450c28b23dc19d03f",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "quantity-filled",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "04e7a1f6c5270829d4552a0476858214df16731451381d8ac4c7917666a5073e",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "save-ready",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "03c028508d17b333c590bd9ccc918ee63627ff53efc65247cff435f6b3416197",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "stored-order",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "1400aa069230ff6c6dce363113dc4c34ea25168bd89cfee4d725296ee5a93331",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "from": "orders-start",
+          "to": "blank-draft",
+          "topic": "parts-order-entry",
+          "title": "新增料件訂單與核對金額",
+          "action": "點「新增訂單」開啟新訂單表單。",
+          "result": "空白訂單草稿顯示料號與數量欄位，尚未新增紀錄。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.8055908203125,
+                "y": 0.07189236111111111,
+                "w": 0.0873779296875,
+                "h": 0.04666666666666667
+              },
+              "text": "新增訂單",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.22164306640625,
+                "y": 0.5932986111111112,
+                "w": 0.12984619140625,
+                "h": 0.04666666666666667
+              },
+              "text": "輸入料號",
+              "kind": "input"
+            },
+            {
+              "rect": {
+                "x": 0.619921875,
+                "y": 0.5932986111111112,
+                "w": 0.06763916015625,
+                "h": 0.04666666666666667
+              },
+              "text": "數量",
+              "kind": "input"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "blank-draft",
+          "to": "matched-part",
+          "topic": "parts-order-entry",
+          "title": "新增料件訂單與核對金額",
+          "action": "輸入料號，等待料件資料連動。",
+          "result": "此公開合成示例成功連動對應料件與單價；需先核對目前顯示資料，尚未儲存。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.22164306640625,
+                "y": 0.5932986111111112,
+                "w": 0.12984619140625,
+                "h": 0.04666666666666667
+              },
+              "text": "輸入料號",
+              "kind": "input"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.35078125,
+                "y": 0.5659375,
+                "w": 0.14180908203125,
+                "h": 0.02217013888888889
+              },
+              "text": "核對連動料件與單價",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.59415283203125,
+                "y": 0.5932986111111112,
+                "w": 0.06640625,
+                "h": 0.04666666666666667
+              },
+              "text": "輸入數量",
+              "kind": "input"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "matched-part",
+          "to": "quantity-filled",
+          "topic": "parts-order-entry",
+          "title": "新增料件訂單與核對金額",
+          "action": "修改數量，核對這筆金額。",
+          "result": "小計隨數量更新；不是訂單已儲存，也不代表正式價格。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.59415283203125,
+                "y": 0.5932986111111112,
+                "w": 0.06640625,
+                "h": 0.04666666666666667
+              },
+              "text": "輸入數量",
+              "kind": "input"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.59415283203125,
+                "y": 0.5932986111111112,
+                "w": 0.06640625,
+                "h": 0.04666666666666667
+              },
+              "text": "數量已更新",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.67618408203125,
+                "y": 0.5670486111111112,
+                "w": 0.12105712890625,
+                "h": 0.01888888888888889
+              },
+              "text": "核對小計",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "quantity-filled",
+          "to": "save-ready",
+          "topic": "parts-order-entry",
+          "title": "新增料件訂單與核對金額",
+          "action": "移至本單合計和儲存按鈕，核對總金額。",
+          "result": "本單合計與儲存按鈕已可見；此時仍只在草稿，尚未產生訂單。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.67618408203125,
+                "y": 0.5670486111111112,
+                "w": 0.12105712890625,
+                "h": 0.01888888888888889
+              },
+              "text": "核對小計",
+              "kind": "status"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.2108154296875,
+                "y": 0.7691666666666667,
+                "w": 0.13651123046875,
+                "h": 0.025763888888888888
+              },
+              "text": "核對本單合計",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.43482666015625,
+                "y": 0.7587152777777778,
+                "w": 0.071875,
+                "h": 0.04666666666666667
+              },
+              "text": "儲存訂單",
+              "kind": "control"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "save-ready",
+          "to": "stored-order",
+          "topic": "parts-order-entry",
+          "title": "新增料件訂單與核對金額",
+          "action": "點「儲存訂單」，完成本機合成示例。",
+          "result": "列表新增一筆訂單並顯示料件與金額；未代表實際採購、付款或已到料。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.43482666015625,
+                "y": 0.7587152777777778,
+                "w": 0.071875,
+                "h": 0.04666666666666667
+              },
+              "text": "儲存訂單",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.2987060546875,
+                "y": 0.7938020833333334,
+                "w": 0.083251953125,
+                "h": 0.03333333333333333
+              },
+              "text": "核對已儲存料件",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.7780517578125,
+                "y": 0.7838020833333333,
+                "w": 0.08607177734375,
+                "h": 0.05333333333333334
+              },
+              "text": "核對已儲存金額",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "id": "parts-order-log-public-recycle-desktop",
+      "sourceSHA": "ebb454d4b687bf7d6abd0171844d834eeabeef5852d79ab32f92b54b3f3d42c3",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "revision": "public-local-synthetic-current-v1",
+      "aspect": 1.4222222222222223,
+      "states": [
+        {
+          "id": "recycle-before",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "9bb35347aa4f009329e988fe55d83988dc1760d63dea920036940ce6665ba0ef",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "recycle-removed",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "b726febe744a7ba1b72f895b64bbf89162b28169ea51f0787b69723442193e09",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "recycle-visible",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "962e3c028e8278f0c590e355d10ec86fb1386688ed7436a025f3b64d8c5a9d25",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "recycle-restored",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "cca99b0f7ffaa0b75e7566dcb409e399a89b77c8975ff2ffc8d6eee1836418d6",
+              "width": 1280,
+              "height": 900
+            }
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "from": "recycle-before",
+          "to": "recycle-removed",
+          "topic": "parts-order-recycle",
+          "title": "移除整單與還原",
+          "action": "點「刪除整張訂單」，確認整單暫時移除並依提示填寫操作者。",
+          "result": "該整單兩列移至可還原狀態，另一訂單仍在；不是永久刪除。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.83343505859375,
+                "y": 0.8291493055555555,
+                "w": 0.05250244140625,
+                "h": 0.035555555555555556
+              },
+              "text": "刪除整張訂單",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.10703125,
+                "y": 0.47713541666666665,
+                "w": 0.084375,
+                "h": 0.04666666666666667
+              },
+              "text": "可至已刪除訂單查看",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "recycle-removed",
+          "to": "recycle-visible",
+          "topic": "parts-order-recycle",
+          "title": "移除整單與還原",
+          "action": "點「已刪除訂單」查看回收區。",
+          "result": "回收區顯示整張訂單的可還原項目；永久刪除是另一個需確認的功能，本例未執行。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.10703125,
+                "y": 0.47713541666666665,
+                "w": 0.084375,
+                "h": 0.04666666666666667
+              },
+              "text": "開啟已刪除訂單",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.1234375,
+                "y": 0.6998784722222222,
+                "w": 0.13223876953125,
+                "h": 0.04576388888888889
+              },
+              "text": "還原整張訂單",
+              "kind": "control"
+            },
+            {
+              "rect": {
+                "x": 0.26192626953125,
+                "y": 0.6998784722222222,
+                "w": 0.071875,
+                "h": 0.04576388888888889
+              },
+              "text": "永久刪除（另有確認，本例不操作）",
+              "kind": "control"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "recycle-visible",
+          "to": "recycle-restored",
+          "topic": "parts-order-recycle",
+          "title": "移除整單與還原",
+          "action": "點「還原整張訂單」，依本機提示完成並回到清單。",
+          "result": "原訂單及原單號恢復，兩列皆保留，其他訂單與料號庫沒有改變。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.1234375,
+                "y": 0.6998784722222222,
+                "w": 0.13223876953125,
+                "h": 0.04576388888888889
+              },
+              "text": "還原整張訂單",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.83343505859375,
+                "y": 0.8949131944444444,
+                "w": 0.05250244140625,
+                "h": 0.035555555555555556
+              },
+              "text": "已還原原訂單",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        }
+      ]
     }
   ]
 }
