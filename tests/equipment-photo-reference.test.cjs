@@ -35,3 +35,11 @@ test('new qualified captions distinguish same-source comparison, cleaning state,
  assert.ok(q.browse({sourceId:'foamtec-22',query:'泵浦板'}).items.some(r=>r.key===P.sourceKey(y)));
  assert.equal(M.acceptedPageCount>=226,true);assert.ok(M.rows.some(r=>r.sourceId==='foamtec-33'&&r.page===13));assert.ok(!I.observations.some(r=>r.sourceId==='foamtec-33'&&r.page===13));
 });
+
+test('new accepted pad states share exact original images where proved, distinct source photos retain their own sequence, and text-only pages never create photos',()=>{
+ const q=P.create(I,R.digestText),find=(id,p,f)=>I.observations.find(r=>r.sourceId===id&&r.page===p&&r.figures.includes(f)),a=find('foamtec-02',2,'1'),b=find('foamtec-26',4,'6'),c=find('foamtec-27',4,'7'),d=find('foamtec-30',3,'4'),e=find('foamtec-30',3,'5'),f=find('foamtec-30',3,'6'),pen=find('foamtec-12',6,'13'),wipe=find('foamtec-30',5,'9a'),slot=find('foamtec-27',4,'6');
+ assert.ok(a&&b&&c&&d&&e&&f&&pen&&wipe&&slot);assert.equal(a.assetSHA,b.assetSHA);assert.equal(b.assetSHA,c.assetSHA);assert.notEqual(a.assetSHA,d.assetSHA);
+ const t=q.lookup({sha:d.assetSHA},{sha:e.assetSHA});assert.equal(t.family,'pad-unload');assert.equal(t.operationAuthority,false);
+ assert.equal(q.lookup({sha:e.assetSHA},{sha:f.assetSHA}).kind,'exact-source-reference');assert.equal(q.lookup({sha:f.assetSHA},{sha:e.assetSHA}).kind,'reverse-source-only');assert.notEqual(q.lookup({sha:a.assetSHA},{sha:e.assetSHA}).kind,'exact-source-reference');assert.match(P.observationNote(q.observe({sha:pen.assetSHA})),/避免單一區域磨損破裂/);assert.equal(q.observe({sha:wipe.assetSHA}).kind,'single-source-comparison');assert.match(P.observationNote(q.observe({sha:slot.assetSHA})),/靜電吸盤區域/);
+ assert.equal(M.acceptedPageCount>=239,true);assert.ok(M.rows.some(r=>r.sourceId==='asml-cornell-stepper-training'&&r.page===10));assert.ok(M.rows.some(r=>r.sourceId==='mit-lam-rainbow'&&r.page===2));assert.ok(!I.observations.some(r=>r.sourceId==='asml-cornell-stepper-training'&&[2,3,10,11,12].includes(r.page)));assert.ok(!I.observations.some(r=>r.sourceId==='mit-lam-rainbow'&&r.page===2));
+});
