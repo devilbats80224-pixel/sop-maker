@@ -66,3 +66,10 @@ test('source-image groups distinguish actual photos from raster edge strips and 
  for(const r of I.cases.filter(r=>[['foamtec-08',10],['foamtec-03',4],['foamtec-02',3],['foamtec-27',2]].some(([id,p])=>r.sourceId===id&&r.page===p))){const v=q.lookup(...r.assetSHAs.map(sha=>({sha})));assert.equal(v.kind,'exact-source-reference');assert.ok(v.sources.some(x=>x.evidenceSHA===r.evidenceSHA));assert.equal(v.operationAuthority,false);}
  assert.ok(!I.observations.some(x=>x.sourceId==='kla-arizona-p15'&&[3,5].includes(x.page)));
 });
+
+test('new original image evidence distinguishes exact before/after and documented order from cost comparison and university wordmarks',()=>{
+ const q=P.create(I,R.digestText);for(const [id,page,n] of [['foamtec-03',6,2],['foamtec-07',4,3],['foamtec-14',8,4]]){const rows=I.observations.filter(x=>x.sourceId===id&&x.page===page);assert.equal(rows.length,n);assert.ok(rows.every(x=>!x.operationAuthority));}
+ assert.ok(!I.observations.some(x=>x.sourceId==='uic-kla-p7'&&x.page===7||x.sourceId==='kla-tencor-utah'&&x.page===4));
+ const rows=I.observations.filter(x=>x.sourceId==='foamtec-14'&&x.page===8),cmp=rows.filter(x=>x.role==='comparison-only');assert.equal(cmp.length,2);assert.equal(I.cases.filter(x=>x.sourceId==='foamtec-14'&&x.page===8).length,1);assert.notEqual(q.lookup(...cmp.map(x=>({sha:x.assetSHA}))).kind,'exact-source-reference');
+ const p=I.cases.filter(x=>[['foamtec-03',6],['foamtec-07',4],['foamtec-14',8]].some(([id,page])=>x.sourceId===id&&x.page===page));assert.equal(p.length,5);for(const r of p){const v=q.lookup(...r.assetSHAs.map(sha=>({sha})));assert.equal(v.kind,'exact-source-reference');assert.ok(v.sources.some(x=>x.evidenceSHA===r.evidenceSHA));assert.equal(v.operationAuthority,false);}
+});
