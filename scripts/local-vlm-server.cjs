@@ -7,7 +7,7 @@ const ROOT=path.resolve(__dirname,'..'),MODEL='Qwen3VL-4B-Instruct-Q4_K_M.gguf',
 const PIN={revision:'1cd86afb9a95c410a6038ab3b40d8b578c892266',files:{[MODEL]:[2497281664,'66358cb18bb6b3b1b6675aa412c7a88ef01d228f481184d13668e5201c730a0a'],[PROJ]:[453974304,'30ba2c7dd3127a4561b6cba9d13d0f711c91bdb38742e2f56d73c8cb596bd06d']}};
 const SHA=x=>crypto.createHash('sha256').update(x).digest('hex'),MAX=12*1024*1024,MAX_BODY=34*1024*1024;
 const safeText=(s,n=300)=>typeof s==='string'&&s.length<=n&&!/[\u0000-\u001f]/u.test(s),hex=s=>typeof s==='string'&&/^[a-f0-9]{64}$/u.test(s);
-const allowed=Object.freeze(['index.html','app.js','core.js','styles.css','local-vlm.js','batch-evidence.js','topic-layout.js','guide-action-reference.js','guide-action-index.json','semantic-photo.js','photo-reference.js','builtin-manual-source-index.json','office-export.js','manifest.webmanifest','ocr/runtime.js','ocr/frontend.js','ocr/pack.js','ocr/manifest.json','ocr/TESSERACT-NOTICE.txt','ocr/TESSDATA-LICENSE.txt','vendor/jszip.min.js','vendor/pptxgen.min.js','icons/icon.svg','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png']);
+const allowed=Object.freeze([...require('./public-assets.cjs'),'release.json']);
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.txt':'text/plain; charset=utf-8'};
 function decodeImage(x){
  if(!x||!hex(x.sha)||typeof x.data!=='string'||x.data.length>MAX*4/3+80)throw Error('invalid image');
@@ -92,4 +92,4 @@ async function main(){
  const server=createServer({port,run:opts=>runChild({...opts,cli,modelDir})});server.listen(port,'127.0.0.1',()=>console.log('SOP local: http://127.0.0.1:'+port+'/'));
 }
 if(require.main===module)main().catch(()=>{console.error('Local model unavailable: verify the installed model receipt and CLI.');process.exitCode=1;});
-module.exports={createServer,validateRequest,parseAnswer,runChild,verifyModelDir};
+module.exports={allowedAssets:allowed,createServer,validateRequest,parseAnswer,runChild,verifyModelDir};
