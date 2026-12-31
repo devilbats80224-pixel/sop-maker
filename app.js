@@ -359,7 +359,7 @@
   const officeUI=window.SopOfficeRoundtripUI.mount($('office-revision-dialog'),{onError:e=>toast(e.message),apply:async value=>{
    if(!operationMemory||!db)throw Error('本機資料庫不可用，修訂與案例尚未儲存');
    const current=C.copy(doc),sameSource=JSON.stringify(current.steps.map(s=>[s.id,s.sha]))===JSON.stringify(value.review.manifest.sourceDoc.steps.map(s=>[s.id,s.sha]));
-   const revised=validatedDoc(value.document);await checkDocumentImages(revised);
+   const revised=validatedDoc(OL.preserveTopics(C.copy(value.document)));await checkDocumentImages(revised);
    // Preserve current local-only dictionaries, original trash and imported
    // reference bundles; the exported file deliberately excludes them.
    if(current.lexicon)revised.lexicon=C.copy(current.lexicon);
