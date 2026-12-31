@@ -195,7 +195,7 @@
  }
  function applyReviewed(review,names,confirmed){
   if(confirmed!==true||review?.status!=='review')throw Error('須明確確認修訂內容');
-  const doc=clone(review.manifest.sourceDoc),wanted=new Set(names),changes=review.changes.filter(c=>wanted.has(c.name));if(changes.length!==wanted.size)throw Error('未核對的修改不可自動套用');
+  const original=review.manifest.sourceDoc,doc={...original,steps:original.steps.map(s=>({...s,marks:clone(s.marks)})),trash:clone(original.trash||[]),...(original.batchReview?{batchReview:clone(original.batchReview)}:{}),...(original.topicDrafts?{topicDrafts:clone(original.topicDrafts)}:{})},wanted=new Set(names),changes=review.changes.filter(c=>wanted.has(c.name));if(changes.length!==wanted.size)throw Error('未核對的修改不可自動套用');
   for(const c of changes){const m=c.meta,s=doc.steps.find(x=>x.id===m.stepId),t=doc.topicDrafts?.find(x=>x.key===m.topicKey),mark=s?.marks.find(x=>x.id===m.markId);
    if(c.kind==='document-title')doc.title=c.after;
    else if(c.kind==='topic-order'&&t){const by=new Map(t.steps.map(x=>[x.evidence,x]));t.steps=c.after.map((id,i)=>({...by.get(id),number:i+1}));t.edited=true;}

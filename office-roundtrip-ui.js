@@ -4,7 +4,7 @@
   const R=root.SopOfficeRoundtrip,make=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
   const button=(text,fn)=>{const b=make('button',text);b.type='button';b.onclick=fn;return b;};
   const heading=make('h2','匯回整份修訂 SOP'),status=make('p'),list=make('div'),hold=make('details'),holdTitle=make('summary'),holdList=make('div'),learning=make('div'),intro=make('p','修訂內容先預覽；只有原圖與物件識別符合的修改才可批次套用。不同原圖、缺少來源或無法判斷的操作不會被自動學習。');
-  const controls=make('div'),all=button('全選可確認修改',()=>choose(true)),none=button('取消選取',()=>choose(false)),save=button('確認套用並記住',()=>submit()),close=button('取消',()=>dialog.close());const original=button('選擇原始 SOP 協助核對',()=>onChooseOriginal?.());original.hidden=true;controls.append(all,none,save,original,close);hold.append(holdTitle,holdList);dialog.replaceChildren(heading,intro,status,controls,list,learning,hold);
+  const controls=make('div');controls.className='office-review-controls';list.className='office-review-list';const all=button('全選可確認修改',()=>choose(true)),none=button('取消選取',()=>choose(false)),save=button('確認套用並記住',()=>submit()),close=button('取消',()=>dialog.close());const original=button('選擇原始 SOP 協助核對',()=>onChooseOriginal?.());original.hidden=true;controls.append(all,none,save,original,close);hold.append(holdTitle,holdList);dialog.replaceChildren(heading,intro,status,controls,list,learning,hold);
   let review=null,selected=new Set(),pendingInputs=new Map(),learnCheck=make('input'),lastSignature='';
   learnCheck.type='checkbox';learnCheck.checked=true;learnCheck.id='roundtrip-learn';const learnLabel=make('label','同時記住可確認操作案例（只留本機）');learnLabel.htmlFor=learnCheck.id;learnCheck.onchange=()=>refreshLearning();controls.prepend(learnCheck,learnLabel);
   const labelKind={'document-title':'手冊名稱','step-title':'步驟標題','step-note':'操作文字','topic-title':'主題標題','topic-row':'操作與結果','mark-label':'圖旁註解','mark-shape':'紅框／箭頭位置','mark-number':'編號','mark-label-layout':'標示位置／文字大小','topic-order':'主題步驟順序（不作操作學習）','document-order':'圖片頁序（不作操作學習）'};
@@ -16,7 +16,7 @@
    const sig=[...selected].sort().join('|'),keep=sig===lastSignature;lastSignature=sig;
    if(!review||review.status!=='review'){save.disabled=true;learning.replaceChildren();return;}
    save.disabled=!selected.size;save.textContent=learnCheck.checked?'確認套用並記住':'只套用修訂';
-   const revised=R.applyReviewed(review,[...selected],true),ready=R.caseDrafts(review,revised,[...selected]),pending=R.pendingCases(review,revised,[...selected]);
+   const revised=learnCheck.checked&&selected.size?R.applyReviewed(review,[...selected],true):null,ready=revised?R.caseDrafts(review,revised,[...selected]):[],pending=revised?R.pendingCases(review,revised,[...selected]):[];
    status.textContent='可確認修訂 '+review.changes.length+' 項｜已選 '+selected.size+' 項｜待核對 '+review.held.length+' 項｜可記住實際操作 '+ready.length+' 組';
    const oldInputs=pendingInputs;pendingInputs=new Map();learning.replaceChildren();if(!learnCheck.checked)return;
    learning.append(make('strong','可學習 '+ready.length+' 組已核對來源的操作'));
