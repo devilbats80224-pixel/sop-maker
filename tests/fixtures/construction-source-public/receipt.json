@@ -1,0 +1,280 @@
+{
+  "syntheticOnly": true,
+  "externalRequests": 0,
+  "sourceCommit": "3c37443630dd67c6741ffeb4e027f3a7aa57b578",
+  "sourceSHA": "2969262943ee59ff00b01fe298a1325d4ad3b3dceec183c3d0a0376915377bc3",
+  "guideSHA": "7aeb01be1e85ae6d0dbc51d25a9c003d177ace4a5089ac728c9d552e75a34a06",
+  "frames": [
+    {
+      "id": "empty",
+      "file": "empty.png",
+      "sha": "b763bbbdb6477a4401310e7756012a64d82afbdc4d035e0f60034b5b32ad9aeb",
+      "width": 1440,
+      "height": 1000,
+      "marks": [
+        {
+          "selector": "label.uploader:has(#file)",
+          "text": "選擇來源報表",
+          "kind": "control",
+          "rect": {
+            "x": 0.017361111111111112,
+            "y": 0.091,
+            "w": 0.9652777777777778,
+            "h": 0.021
+          }
+        }
+      ],
+      "facts": {
+        "count": 0,
+        "active": 0,
+        "pendingFilter": false,
+        "pendingEdits": 0,
+        "site": null,
+        "reviewVisible": false
+      }
+    },
+    {
+      "id": "imported",
+      "file": "imported.png",
+      "sha": "9af21a925a27a1924fbdc48ebdad6c9cde44002f091ec30936861e198250bb5f",
+      "width": 1440,
+      "height": 1000,
+      "marks": [
+        {
+          "selector": "#btnPendingCheck",
+          "text": "待檢查",
+          "kind": "control",
+          "rect": {
+            "x": 0.7428493923611111,
+            "y": 0.384,
+            "w": 0.04583333333333333,
+            "h": 0.037
+          }
+        },
+        {
+          "selector": "#table .tabulator-row .tabulator-cell[tabulator-field=\"Site\"]",
+          "text": "Site欄位",
+          "kind": "control",
+          "rect": {
+            "x": 0.12708333333333333,
+            "y": 0.7581875,
+            "w": 0.125,
+            "h": 0.075
+          }
+        }
+      ],
+      "facts": {
+        "count": 2,
+        "active": 2,
+        "pendingFilter": false,
+        "pendingEdits": 0,
+        "site": "待人工",
+        "reviewVisible": false
+      }
+    },
+    {
+      "id": "pending",
+      "file": "pending.png",
+      "sha": "d4d3f53d0cb2b7049515a4ec362497cb5f4e3b2e1a6c7d0afdf5ea57e78b7ca2",
+      "width": 1440,
+      "height": 1000,
+      "marks": [
+        {
+          "selector": "#btnPendingCheck",
+          "text": "已選待檢查",
+          "kind": "status",
+          "rect": {
+            "x": 0.7428493923611111,
+            "y": 0.384,
+            "w": 0.04583333333333333,
+            "h": 0.037
+          }
+        },
+        {
+          "selector": "#table .tabulator-row .tabulator-cell[tabulator-field=\"Site\"]",
+          "text": "待確認 Site",
+          "kind": "control",
+          "rect": {
+            "x": 0.12708333333333333,
+            "y": 0.7581875,
+            "w": 0.125,
+            "h": 0.075
+          }
+        }
+      ],
+      "facts": {
+        "count": 1,
+        "active": 1,
+        "pendingFilter": true,
+        "pendingEdits": 0,
+        "site": "待人工",
+        "reviewVisible": false
+      }
+    },
+    {
+      "id": "unfiltered",
+      "file": "unfiltered.png",
+      "sha": "17963e5f865bb13b93828851daee28b934de59d12c693c69b2635ed52e82ccb3",
+      "width": 1440,
+      "height": 1000,
+      "marks": [
+        {
+          "selector": "#btnPendingCheck",
+          "text": "已取消待檢查",
+          "kind": "status",
+          "rect": {
+            "x": 0.7428493923611111,
+            "y": 0.384,
+            "w": 0.04583333333333333,
+            "h": 0.037
+          }
+        },
+        {
+          "selector": "#table .tabulator-row .tabulator-cell[tabulator-field=\"Site\"]",
+          "text": "雙點 Site 欄位",
+          "kind": "control",
+          "rect": {
+            "x": 0.12708333333333333,
+            "y": 0.7581875,
+            "w": 0.125,
+            "h": 0.075
+          }
+        }
+      ],
+      "facts": {
+        "count": 2,
+        "active": 2,
+        "pendingFilter": false,
+        "pendingEdits": 0,
+        "site": "待人工",
+        "reviewVisible": false
+      }
+    },
+    {
+      "id": "edited-not-saved",
+      "file": "edited-not-saved.png",
+      "sha": "d0b98a20deff9ba2ad1e16df2d8a10e55bc8811aebd70b4ece02c9de996168c9",
+      "width": 1440,
+      "height": 1000,
+      "marks": [
+        {
+          "selector": "#erc-overlay-editor",
+          "text": "輸入修正 Site，尚未確認",
+          "kind": "input",
+          "rect": {
+            "x": 0.12708333333333333,
+            "y": 0.7581875,
+            "w": 0.125,
+            "h": 0.075
+          }
+        }
+      ],
+      "facts": {
+        "count": 2,
+        "active": 2,
+        "pendingFilter": false,
+        "pendingEdits": 0,
+        "site": "待人工",
+        "reviewVisible": false,
+        "input": "P3"
+      }
+    },
+    {
+      "id": "pending-site",
+      "file": "pending-site.png",
+      "sha": "196b83dbc08bf60fc079e75bd804056dff913216d2be7d361611c271082b6499",
+      "width": 1440,
+      "height": 1000,
+      "marks": [
+        {
+          "selector": "#table .tabulator-row .tabulator-cell[tabulator-field=\"Site\"]",
+          "text": "修正後 Site",
+          "kind": "status",
+          "rect": {
+            "x": 0.12708333333333333,
+            "y": 0.7581875,
+            "w": 0.125,
+            "h": 0.075
+          }
+        }
+      ],
+      "facts": {
+        "count": 2,
+        "active": 2,
+        "pendingFilter": false,
+        "pendingEdits": 1,
+        "site": "P3\n待人工",
+        "reviewVisible": false
+      }
+    },
+    {
+      "id": "review-ready",
+      "file": "review-ready.png",
+      "sha": "5b236bdb15a673e4c3063f2fe5b1a47b34c8ed48a5741dac25464dd138c7331c",
+      "width": 1440,
+      "height": 1000,
+      "marks": [
+        {
+          "selector": "#btnReviewPendingOverrides",
+          "text": "批次確認Site",
+          "kind": "control",
+          "rect": {
+            "x": 0.47262369791666664,
+            "y": 0.4831875,
+            "w": 0.06826171875,
+            "h": 0.033
+          }
+        }
+      ],
+      "facts": {
+        "count": 2,
+        "active": 2,
+        "pendingFilter": false,
+        "pendingEdits": 1,
+        "site": "P3\n待人工",
+        "reviewVisible": false
+      }
+    },
+    {
+      "id": "review-site",
+      "file": "review-site.png",
+      "sha": "57c585fbaa657bb18523437af570a44bb2b68e1baf42576e97502251730c3b2e",
+      "width": 1440,
+      "height": 1000,
+      "marks": [
+        {
+          "selector": "#ercSiteBatchTbody tr",
+          "text": "待確認的覆寫項目",
+          "kind": "status",
+          "rect": {
+            "x": 0.12986111111111112,
+            "y": 0.51025,
+            "w": 0.8402777777777778,
+            "h": 0.052
+          }
+        },
+        {
+          "selector": "#ercSiteBatchModal button",
+          "text": "關閉或取消確認",
+          "kind": "control",
+          "rect": {
+            "x": 0.8484917534722223,
+            "y": 0.37425,
+            "w": 0.02234157986111111,
+            "h": 0.025
+          }
+        }
+      ],
+      "facts": {
+        "count": 2,
+        "active": 2,
+        "pendingFilter": false,
+        "pendingEdits": 1,
+        "site": "P3\n待人工",
+        "reviewVisible": true,
+        "reviewRows": 1,
+        "reviewText": "\t→ P3\t(無) / 0\t決策: 未命中 P1~P4\t\n(沿用預設)\n依施工位置\n依工程內容\n兩者衝突→現場確認\n主管/窗口指定\n\t\t合成例行施工甲\t示範區甲"
+      }
+    }
+  ]
+}
