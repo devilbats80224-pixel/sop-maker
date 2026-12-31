@@ -32,3 +32,7 @@ test('TEOS repaired retained controls replace older concept fingerprints rather 
  for(const [page,ordinal,sourceSHA256,translationSHA256] of expected){const found=I.rows.filter(r=>r.sourceId==='amat-p5000-rit-teos'&&r.page===page&&r.ordinal===ordinal);assert.equal(found.length,1);assert.equal(found[0].sourceSHA256,sourceSHA256);assert.equal(found[0].translationSHA256,translationSHA256);assert.equal(found[0].operationAuthority,false);}
  assert.equal(I.rows.some(r=>r.sourceId==='amat-p5000-rit-teos'&&r.page===4),false,'unapproved new draft must not become accepted knowledge');
 });
+
+test('Foamtec Endura Degas newly accepted pages bind actual source concepts without automatic operation authority',()=>{
+ for(const page of [3,4,7,14,16]){const s=P.sourceIndex.docs.find(d=>d.sourceId==='foamtec-08'),rows=I.rows.filter(r=>r.sourceId===s.sourceId&&r.page===page);assert.ok(rows.length,`accepted source absent: ${page}`);assert.ok(rows.every(r=>r.sourceSHA===s.sourceSHA&&r.ordinal<s.pages[page-1].nativeMemberCount&&!r.operationAuthority));}
+});

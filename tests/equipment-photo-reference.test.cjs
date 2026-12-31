@@ -50,3 +50,12 @@ test('new source-qualified sponge states and decel preparation preserve separate
  assert.equal(sponge.role,'before-after-states');assert.equal(decel.role,'ordered-documented-actions');assert.notEqual(q.lookup({sha:sponge.assetSHAs[0]},{sha:decel.assetSHAs[1]}).kind,'exact-source-reference');
  assert.equal(I.observations.filter(x=>x.sourceId==='foamtec-05'&&x.page===1).length,0,'manufacturer logo is not an equipment operation photo');
 });
+
+test('new Endura Degas figure relationships preserve old common source and never claim an order within group-caption photos',()=>{
+ const q=P.create(I,R.digestText),picks=I.cases.filter(x=>x.sourceId==='foamtec-08'&&[3,4,7,14,16].includes(x.page)),o=I.observations.filter(x=>x.sourceId==='foamtec-08'&&[3,4,7,14,16].includes(x.page));
+ for(const page of [3,4,7,14,16])assert.ok(o.some(x=>x.page===page),`missing actual photo source ${page}`);
+ for(const r of picks){const v=q.lookup(...r.assetSHAs.map(sha=>({sha})));assert.equal(v.kind,'exact-source-reference');assert.equal(v.operationAuthority,false);assert.ok(v.sources.some(s=>s.sourceId===r.sourceId&&s.page===r.page&&s.evidenceSHA===r.evidenceSHA));}
+ const shared=picks.find(x=>x.page===7&&x.figures.join()==='22,23');assert.ok(shared);const common=q.lookup(...shared.assetSHAs.map(sha=>({sha})));assert.equal(common.family,'scrub-then-wipe');assert.ok(common.sources.some(x=>x.sourceId==='foamtec-07'));assert.ok(common.sources.some(x=>x.sourceId==='foamtec-08'));const without=q.lookup(...shared.assetSHAs.map(sha=>({sha})),[P.sourceKey(shared)]);assert.ok(without.sources.some(x=>x.sourceId==='foamtec-07'));assert.ok(!without.sources.some(x=>x.sourceId==='foamtec-08'));
+ const cmp=o.find(x=>x.page===4&&x.role==='comparison-only');assert.ok(cmp);assert.equal(q.observe({sha:cmp.assetSHA}).kind,'single-source-comparison');assert.notEqual(q.lookup({sha:cmp.assetSHA},{sha:cmp.assetSHA}).kind,'exact-source-reference');
+ const grouped=o.filter(x=>x.page===14&&x.figures[0].startsWith('物件'));assert.ok(grouped.length>1);for(const left of grouped)for(const right of grouped){assert.notEqual(q.lookup({sha:left.assetSHA},{sha:right.assetSHA}).kind,'exact-source-reference');}
+});
