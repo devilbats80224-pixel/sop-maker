@@ -43,3 +43,10 @@ test('new accepted pad states share exact original images where proved, distinct
  assert.equal(q.lookup({sha:e.assetSHA},{sha:f.assetSHA}).kind,'exact-source-reference');assert.equal(q.lookup({sha:f.assetSHA},{sha:e.assetSHA}).kind,'reverse-source-only');assert.notEqual(q.lookup({sha:a.assetSHA},{sha:e.assetSHA}).kind,'exact-source-reference');assert.match(P.observationNote(q.observe({sha:pen.assetSHA})),/避免單一區域磨損破裂/);assert.equal(q.observe({sha:wipe.assetSHA}).kind,'single-source-comparison');assert.match(P.observationNote(q.observe({sha:slot.assetSHA})),/靜電吸盤區域/);
  assert.equal(M.acceptedPageCount>=239,true);assert.ok(M.rows.some(r=>r.sourceId==='asml-cornell-stepper-training'&&r.page===10));assert.ok(M.rows.some(r=>r.sourceId==='mit-lam-rainbow'&&r.page===2));assert.ok(!I.observations.some(r=>r.sourceId==='asml-cornell-stepper-training'&&[2,3,10,11,12].includes(r.page)));assert.ok(!I.observations.some(r=>r.sourceId==='mit-lam-rainbow'&&r.page===2));
 });
+
+test('new source-qualified sponge states and decel preparation preserve separate sources and optional removal',()=>{
+ const q=P.create(I,R.digestText);const sponge=key('foamtec-29',[9,10]),decel=key('foamtec-10',[1,2]);assert.ok(sponge&&decel);
+ for(const r of [sponge,decel]){const f=r.assetSHAs.map(sha=>({sha})),v=q.lookup(...f);assert.equal(v.kind,'exact-source-reference');assert.equal(v.operationAuthority,false);assert.ok(v.sources.some(s=>s.sourceId===r.sourceId));assert.equal(q.lookup(...f.slice().reverse()).kind,'reverse-source-only');assert.ok(!(q.lookup(...f,[P.sourceKey(r)]).sources||[]).some(s=>s.sourceId===r.sourceId));}
+ assert.equal(sponge.role,'before-after-states');assert.equal(decel.role,'ordered-documented-actions');assert.notEqual(q.lookup({sha:sponge.assetSHAs[0]},{sha:decel.assetSHAs[1]}).kind,'exact-source-reference');
+ assert.equal(I.observations.filter(x=>x.sourceId==='foamtec-05'&&x.page===1).length,0,'manufacturer logo is not an equipment operation photo');
+});
