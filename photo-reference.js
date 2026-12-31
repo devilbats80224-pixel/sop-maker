@@ -104,7 +104,7 @@
  // Only the exact public release asset may use abbreviated source
  // descriptions in place of full original sentences. A caller's imported
  // JSON or restored backup cannot opt in to this trusted summary route.
- const builtInPin='5d6f212d838c0d6d0d93ca31076b334212c8158854916619aafdb216dfd9b292';
+ const builtInPin='8aa970c64b80a613e8dc97186148e49b08a6200bf0eb32cf8df9b705ad894374';
  const privateBuiltIns=new WeakSet(),freezeTree=x=>{if(x&&typeof x==='object'){for(const v of Object.values(x))freezeTree(v);Object.freeze(x);}return x;};
  function readBundle(value){return readBundleCore(value,false);}
  function readBuiltIn(value){if(digestText(JSON.stringify(value))!==builtInPin)throw Error('內建手冊索引校驗不符');const b=freezeTree(readBundleCore(value,true));privateBuiltIns.add(b);return b;}
