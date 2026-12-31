@@ -1062,6 +1062,566 @@
           }
         ]
       }
+    },
+    {
+      "sourceId": "gas-leak-response-app/desktop",
+      "guideSHA": "8df4d9b225e187b77b025b52854ef0c26da4516d304d3f73449f43a21e4565e7",
+      "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+      "receiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+      "step": 1,
+      "sourceAction": "輸入要查詢的氣體，按查詢以查看實際應變欄位。",
+      "observedResult": "畫面顯示氣體、禁水性、發火性、偵測器、紙帶及備註；未確認不能當成無危害。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "671579ef743e8583c1212b21fbb8ac7320c191d104d09973cbd4869608118482",
+        "width": 1100,
+        "height": 900,
+        "caption": "main-start：氣體洩漏應變電腦正式原圖",
+        "marks": [
+          {
+            "kind": "input",
+            "pixelRect": [
+              30,
+              116,
+              518,
+              48
+            ],
+            "text": "輸入氣體名稱"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              30,
+              169,
+              61,
+              42
+            ],
+            "text": "查詢應變資訊"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "139d5c5ca267f9ae95c8c725b3375f136dd73c10e6cb4c4737aaaa686fb2345c",
+        "width": 1100,
+        "height": 900,
+        "caption": "main-result：氣體洩漏應變電腦正式原圖",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              43,
+              233,
+              742,
+              108
+            ],
+            "text": "查看實際查詢欄位；未確認不代表無危害"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-leak-response-app/desktop",
+      "guideSHA": "8df4d9b225e187b77b025b52854ef0c26da4516d304d3f73449f43a21e4565e7",
+      "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+      "receiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+      "step": 2,
+      "sourceAction": "展開可量測其他氣體，查看該偵測器的相關公開資料。",
+      "observedResult": "畫面展開可量測其他氣體資訊。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "139d5c5ca267f9ae95c8c725b3375f136dd73c10e6cb4c4737aaaa686fb2345c",
+        "width": 1100,
+        "height": 900,
+        "caption": "main-result：氣體洩漏應變電腦正式原圖",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              43,
+              344,
+              200,
+              56
+            ],
+            "text": "展開可量測其他氣體"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "bc4ffdc41472060e5953e90a2b0ed7fc550bbffdf2f6cc5c041c075e1a488e84",
+        "width": 1100,
+        "height": 900,
+        "caption": "main-other：氣體洩漏應變電腦正式原圖",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              43,
+              344,
+              200,
+              56
+            ],
+            "text": "已展開其他氣體資訊"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-leak-response-app/desktop",
+      "guideSHA": "8df4d9b225e187b77b025b52854ef0c26da4516d304d3f73449f43a21e4565e7",
+      "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+      "receiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+      "step": 3,
+      "sourceAction": "展開資料總覽，查看已收錄的資料與管理入口。",
+      "observedResult": "依來源實際操作總覽已展開；此圖可見編輯、欄位管理與照片檔案管理入口。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "017d88155e5297654bdc142f88a784c3412cc4dc22427362f7376dad4296c0ec",
+        "width": 1100,
+        "height": 900,
+        "caption": "main-overview：氣體洩漏應變電腦正式原圖",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              30,
+              687,
+              116,
+              44
+            ],
+            "text": "展開資料總覽"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "5236b91e955db5b32237ffc951cb2f1bb9f69b3c592a2aeecf5b24c6e2c9808f",
+        "width": 1100,
+        "height": 900,
+        "caption": "main-management：氣體洩漏應變電腦正式原圖",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              362,
+              687,
+              117,
+              44
+            ],
+            "text": "編輯資料總覽"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              482,
+              687,
+              90,
+              44
+            ],
+            "text": "欄位管理"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              575,
+              687,
+              130,
+              44
+            ],
+            "text": "照片與檔案管理"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-leak-response-app/desktop",
+      "guideSHA": "8df4d9b225e187b77b025b52854ef0c26da4516d304d3f73449f43a21e4565e7",
+      "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+      "receiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+      "step": 4,
+      "sourceAction": "清空前次查詢；開啟查詢管理並指定要設定的氣體，查看可選的顯示欄位。",
+      "observedResult": "畫面顯示套用氣體與可調整的查詢顯示欄位；未宣稱儲存修改。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "65637597cc34c0808b4d18b6918463bcaab603e21218c4d131fa9dba4ef24cfa",
+        "width": 1100,
+        "height": 900,
+        "caption": "query-actions：氣體洩漏應變電腦正式原圖",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              94,
+              168,
+              49,
+              44
+            ],
+            "text": "清空前次查詢"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              146,
+              168,
+              90,
+              44
+            ],
+            "text": "進入查詢管理"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "dfc61edbfa6e339a20e37df3a23a5a3c001304f9de0ee1bed1b0fabd6969fd6d",
+        "width": 1100,
+        "height": 900,
+        "caption": "query-display：氣體洩漏應變電腦正式原圖",
+        "marks": [
+          {
+            "kind": "input",
+            "pixelRect": [
+              348,
+              153,
+              542,
+              49
+            ],
+            "text": "選擇套用氣體"
+          },
+          {
+            "kind": "status",
+            "pixelRect": [
+              199,
+              390,
+              702,
+              43
+            ],
+            "text": "可調整查詢顯示欄位"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-leak-response-app/desktop",
+      "guideSHA": "8df4d9b225e187b77b025b52854ef0c26da4516d304d3f73449f43a21e4565e7",
+      "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+      "receiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+      "step": 5,
+      "sourceAction": "在總覽編輯中新增空白列，以建立待填寫資料。",
+      "observedResult": "實際新增一列；尚未儲存，畫面可刪除該列。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "045831438802e2c3576c878b892f765c821ae53ff58d77c2dd1747541be974d5",
+        "width": 1100,
+        "height": 900,
+        "caption": "overview-actions：氣體洩漏應變電腦正式原圖",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              43,
+              820,
+              103,
+              43
+            ],
+            "text": "新增空白列"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "91a2342e465e0bb9f6aa1a2ae1ca06d7d6160102032f4ba472a3b5296ee3801c",
+        "width": 1100,
+        "height": 900,
+        "caption": "overview-row：氣體洩漏應變電腦正式原圖",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              963,
+              469,
+              55,
+              39
+            ],
+            "text": "可刪除新增列"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-leak-response-app/mobile",
+      "guideSHA": "8df4d9b225e187b77b025b52854ef0c26da4516d304d3f73449f43a21e4565e7",
+      "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+      "receiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+      "step": 1,
+      "sourceAction": "輸入要查詢的氣體，按查詢以查看實際應變欄位。",
+      "observedResult": "畫面顯示氣體、禁水性、發火性、偵測器、紙帶及備註；未確認不能當成無危害。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "1bb5365de8a774eeabcbf3de505a1233ee74cb1f7996917f9dd1d8dbaae99473",
+        "width": 390,
+        "height": 664,
+        "caption": "main-start：氣體洩漏應變手機正式原圖",
+        "marks": [
+          {
+            "kind": "input",
+            "pixelRect": [
+              20,
+              103,
+              350,
+              52
+            ],
+            "text": "輸入氣體名稱"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              20,
+              215,
+              286,
+              50
+            ],
+            "text": "查詢應變資訊"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "8421a2d7af8ceb77926ad4affae86bd34115c445438aef2f958777e87a28c53f",
+        "width": 390,
+        "height": 664,
+        "caption": "main-result：氣體洩漏應變手機正式原圖",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              31,
+              309,
+              293,
+              173
+            ],
+            "text": "查看實際查詢欄位；未確認不代表無危害"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-leak-response-app/mobile",
+      "guideSHA": "8df4d9b225e187b77b025b52854ef0c26da4516d304d3f73449f43a21e4565e7",
+      "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+      "receiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+      "step": 2,
+      "sourceAction": "展開可量測其他氣體，查看該偵測器的相關公開資料。",
+      "observedResult": "畫面展開可量測其他氣體資訊。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "8421a2d7af8ceb77926ad4affae86bd34115c445438aef2f958777e87a28c53f",
+        "width": 390,
+        "height": 664,
+        "caption": "main-result：氣體洩漏應變手機正式原圖",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              31,
+              485,
+              155,
+              46
+            ],
+            "text": "展開可量測其他氣體"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "c80142c304a2f00448d9ca138404bb85aadada3db241750f52b0aa255bf4cde6",
+        "width": 390,
+        "height": 664,
+        "caption": "main-other：氣體洩漏應變手機正式原圖",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              31,
+              485,
+              155,
+              46
+            ],
+            "text": "已展開其他氣體資訊"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-leak-response-app/mobile",
+      "guideSHA": "8df4d9b225e187b77b025b52854ef0c26da4516d304d3f73449f43a21e4565e7",
+      "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+      "receiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+      "step": 3,
+      "sourceAction": "展開資料總覽，查看已收錄的資料與管理入口。",
+      "observedResult": "依來源實際操作總覽已展開；此圖可見編輯、欄位管理與照片檔案管理入口。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "0f0cafa79ce3c7adbc4a7d5f37b91dd8bef360f354fec00d1c2ebdd5ee55ec26",
+        "width": 390,
+        "height": 664,
+        "caption": "main-overview：氣體洩漏應變手機正式原圖",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              20,
+              307,
+              128,
+              51
+            ],
+            "text": "展開資料總覽"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "759f416e46b104409216900f126c1f1a7aaa901124b7f060cde3a05dbef1f00a",
+        "width": 390,
+        "height": 664,
+        "caption": "main-management：氣體洩漏應變手機正式原圖",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              20,
+              177,
+              350,
+              51
+            ],
+            "text": "編輯資料總覽"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              20,
+              229,
+              350,
+              51
+            ],
+            "text": "欄位管理"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              20,
+              281,
+              350,
+              51
+            ],
+            "text": "照片與檔案管理"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-leak-response-app/mobile",
+      "guideSHA": "8df4d9b225e187b77b025b52854ef0c26da4516d304d3f73449f43a21e4565e7",
+      "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+      "receiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+      "step": 4,
+      "sourceAction": "清空前次查詢；開啟查詢管理並指定要設定的氣體，查看可選的顯示欄位。",
+      "observedResult": "畫面顯示套用氣體與可調整的查詢顯示欄位；未宣稱儲存修改。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "2a7574a814d96e19b62daf7a50e5d1ec4238d79cf07b60ecc0419ca3aab140ad",
+        "width": 390,
+        "height": 664,
+        "caption": "query-actions：氣體洩漏應變手機正式原圖",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              308,
+              215,
+              62,
+              50
+            ],
+            "text": "清空前次查詢"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              20,
+              267,
+              350,
+              50
+            ],
+            "text": "進入查詢管理"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "abe032bcd3532e3ff1130c63de21a633c7665a4b5aec7cdafb8b250faffb9000",
+        "width": 390,
+        "height": 664,
+        "caption": "query-display：氣體洩漏應變手機正式原圖",
+        "marks": [
+          {
+            "kind": "input",
+            "pixelRect": [
+              33,
+              174,
+              324,
+              54
+            ],
+            "text": "選擇套用氣體"
+          },
+          {
+            "kind": "status",
+            "pixelRect": [
+              22,
+              496,
+              346,
+              72
+            ],
+            "text": "可調整查詢顯示欄位"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-leak-response-app/mobile",
+      "guideSHA": "8df4d9b225e187b77b025b52854ef0c26da4516d304d3f73449f43a21e4565e7",
+      "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+      "receiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+      "step": 5,
+      "sourceAction": "在總覽編輯中新增空白列，以建立待填寫資料。",
+      "observedResult": "實際新增一列；尚未儲存，畫面可刪除該列。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "8c9a156eed2469de4bd2e047450e25d7b34bc3e4048053942361eddf4e7228c5",
+        "width": 390,
+        "height": 664,
+        "caption": "overview-actions：氣體洩漏應變手機正式原圖",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              29,
+              525,
+              112,
+              51
+            ],
+            "text": "新增空白列"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "2a5c84c2118b93ba18ab9118ffc2714b32ade766663613bab8648b2b6d36c6d2",
+        "width": 390,
+        "height": 664,
+        "caption": "overview-row：氣體洩漏應變手機正式原圖",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              267,
+              306,
+              55,
+              40
+            ],
+            "text": "可刪除新增列"
+          }
+        ]
+      }
     }
   ]
 }

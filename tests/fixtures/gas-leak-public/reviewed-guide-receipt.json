@@ -1,0 +1,87 @@
+{
+  "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+  "guideSHA": "8df4d9b225e187b77b025b52854ef0c26da4516d304d3f73449f43a21e4565e7",
+  "sourceSequenceSHA": "284b2fcec6e5ad309c6217fc1f2e2029a98471f9eb9ecbe74a4fe39b9b28d0c9",
+  "records": [
+    {
+      "sourceId": "gas-leak-response-app/desktop",
+      "step": 1,
+      "beforeFilename": "context-desktop-main-start-01.png",
+      "beforeSHA": "671579ef743e8583c1212b21fbb8ac7320c191d104d09973cbd4869608118482",
+      "afterFilename": "context-desktop-main-result-02.png",
+      "afterSHA": "139d5c5ca267f9ae95c8c725b3375f136dd73c10e6cb4c4737aaaa686fb2345c"
+    },
+    {
+      "sourceId": "gas-leak-response-app/desktop",
+      "step": 2,
+      "beforeFilename": "context-desktop-main-result-02.png",
+      "beforeSHA": "139d5c5ca267f9ae95c8c725b3375f136dd73c10e6cb4c4737aaaa686fb2345c",
+      "afterFilename": "context-desktop-main-other-03.png",
+      "afterSHA": "bc4ffdc41472060e5953e90a2b0ed7fc550bbffdf2f6cc5c041c075e1a488e84"
+    },
+    {
+      "sourceId": "gas-leak-response-app/desktop",
+      "step": 3,
+      "beforeFilename": "context-desktop-main-overview-04.png",
+      "beforeSHA": "017d88155e5297654bdc142f88a784c3412cc4dc22427362f7376dad4296c0ec",
+      "afterFilename": "context-desktop-main-management-05.png",
+      "afterSHA": "5236b91e955db5b32237ffc951cb2f1bb9f69b3c592a2aeecf5b24c6e2c9808f"
+    },
+    {
+      "sourceId": "gas-leak-response-app/desktop",
+      "step": 4,
+      "beforeFilename": "context-desktop-query-actions-06.png",
+      "beforeSHA": "65637597cc34c0808b4d18b6918463bcaab603e21218c4d131fa9dba4ef24cfa",
+      "afterFilename": "context-desktop-query-display-07.png",
+      "afterSHA": "dfc61edbfa6e339a20e37df3a23a5a3c001304f9de0ee1bed1b0fabd6969fd6d"
+    },
+    {
+      "sourceId": "gas-leak-response-app/desktop",
+      "step": 5,
+      "beforeFilename": "context-desktop-overview-actions-09.png",
+      "beforeSHA": "045831438802e2c3576c878b892f765c821ae53ff58d77c2dd1747541be974d5",
+      "afterFilename": "context-desktop-overview-row-10.png",
+      "afterSHA": "91a2342e465e0bb9f6aa1a2ae1ca06d7d6160102032f4ba472a3b5296ee3801c"
+    },
+    {
+      "sourceId": "gas-leak-response-app/mobile",
+      "step": 1,
+      "beforeFilename": "context-mobile-main-start-01.png",
+      "beforeSHA": "1bb5365de8a774eeabcbf3de505a1233ee74cb1f7996917f9dd1d8dbaae99473",
+      "afterFilename": "context-mobile-main-result-02.png",
+      "afterSHA": "8421a2d7af8ceb77926ad4affae86bd34115c445438aef2f958777e87a28c53f"
+    },
+    {
+      "sourceId": "gas-leak-response-app/mobile",
+      "step": 2,
+      "beforeFilename": "context-mobile-main-result-02.png",
+      "beforeSHA": "8421a2d7af8ceb77926ad4affae86bd34115c445438aef2f958777e87a28c53f",
+      "afterFilename": "context-mobile-main-other-03.png",
+      "afterSHA": "c80142c304a2f00448d9ca138404bb85aadada3db241750f52b0aa255bf4cde6"
+    },
+    {
+      "sourceId": "gas-leak-response-app/mobile",
+      "step": 3,
+      "beforeFilename": "context-mobile-main-overview-04.png",
+      "beforeSHA": "0f0cafa79ce3c7adbc4a7d5f37b91dd8bef360f354fec00d1c2ebdd5ee55ec26",
+      "afterFilename": "context-mobile-main-management-05.png",
+      "afterSHA": "759f416e46b104409216900f126c1f1a7aaa901124b7f060cde3a05dbef1f00a"
+    },
+    {
+      "sourceId": "gas-leak-response-app/mobile",
+      "step": 4,
+      "beforeFilename": "context-mobile-query-actions-06.png",
+      "beforeSHA": "2a7574a814d96e19b62daf7a50e5d1ec4238d79cf07b60ecc0419ca3aab140ad",
+      "afterFilename": "context-mobile-query-display-07.png",
+      "afterSHA": "abe032bcd3532e3ff1130c63de21a633c7665a4b5aec7cdafb8b250faffb9000"
+    },
+    {
+      "sourceId": "gas-leak-response-app/mobile",
+      "step": 5,
+      "beforeFilename": "context-mobile-overview-actions-09.png",
+      "beforeSHA": "8c9a156eed2469de4bd2e047450e25d7b34bc3e4048053942361eddf4e7228c5",
+      "afterFilename": "context-mobile-overview-row-11.png",
+      "afterSHA": "2a5c84c2118b93ba18ab9118ffc2714b32ade766663613bab8648b2b6d36c6d2"
+    }
+  ]
+}
