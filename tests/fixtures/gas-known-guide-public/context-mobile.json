@@ -1,0 +1,1681 @@
+{
+  "publicPresetOnly": true,
+  "presetSHA": "e0cff43160c80a21a0da1b6fa7be244e15736ab448fccdded0f6465cdc6c0ff0",
+  "appHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+  "records": [
+    {
+      "filename": "context-mobile-main-start-01.png",
+      "state": "main-start",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "輸入 1",
+          "rect": [
+            20,
+            110,
+            350,
+            52
+          ],
+          "sourceRect": [
+            23,
+            113,
+            344,
+            46
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "查詢",
+          "rect": [
+            20,
+            390,
+            286,
+            50
+          ],
+          "sourceRect": [
+            23,
+            393,
+            280,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "5afaa09708ed3b66ba22ac7ea8b5012e83088a88efaa1fcb873200324f8aa4cc"
+    },
+    {
+      "filename": "context-mobile-main-result-02.png",
+      "state": "main-result",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "查詢結果：氣體、偵測器、CLPX 紙帶與備註",
+          "rect": [
+            31,
+            310,
+            322,
+            86
+          ],
+          "sourceRect": [
+            34,
+            313,
+            315.953125,
+            80
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": null,
+          "hitInnerCorners": null,
+          "passive": true
+        }
+      ],
+      "sha256": "99c9737eb149afd2f91661a3f8d2a7159bc49918c629bf03406983d6486881e2"
+    },
+    {
+      "filename": "context-mobile-main-other-03.png",
+      "state": "main-other",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "可量測其他氣體",
+          "rect": [
+            31,
+            400,
+            150,
+            44
+          ],
+          "sourceRect": [
+            34,
+            403,
+            143.65625,
+            38
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "f2c568a02dbf0796436f0ebc7b2be226686107e8541289bd5adf50e866f53d0b"
+    },
+    {
+      "filename": "context-mobile-main-reverse-04.png",
+      "state": "main-reverse",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "紙帶編號",
+          "rect": [
+            20,
+            251,
+            350,
+            52
+          ],
+          "sourceRect": [
+            23,
+            254,
+            344,
+            46
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "反查",
+          "rect": [
+            20,
+            307,
+            63,
+            50
+          ],
+          "sourceRect": [
+            23,
+            310,
+            56.6875,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "反查結果：紙帶與關聯氣體",
+          "rect": [
+            31,
+            376,
+            251,
+            74
+          ],
+          "sourceRect": [
+            34,
+            379,
+            244.484375,
+            68
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": null,
+          "hitInnerCorners": null,
+          "passive": true
+        }
+      ],
+      "sha256": "bef27cc1a1bd388b9b548679810703ce8f2d957fb87a272e368df8b8a2a56aa6"
+    },
+    {
+      "filename": "context-mobile-main-overview-05.png",
+      "state": "main-overview",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "展開資料總覽",
+          "rect": [
+            20,
+            501,
+            125,
+            50
+          ],
+          "sourceRect": [
+            23,
+            504,
+            118.03125,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "bef27cc1a1bd388b9b548679810703ce8f2d957fb87a272e368df8b8a2a56aa6"
+    },
+    {
+      "filename": "context-mobile-main-management-06.png",
+      "state": "main-management",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "編輯資料總覽",
+          "rect": [
+            20,
+            177,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            180,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "欄位管理",
+          "rect": [
+            20,
+            229,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            232,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "照片管理",
+          "rect": [
+            20,
+            281,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            284,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "匯出完整設定(JSON)",
+          "rect": [
+            20,
+            333,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            336,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "匯入並覆蓋",
+          "rect": [
+            20,
+            385,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            388,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "還原預設",
+          "rect": [
+            20,
+            437,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            440,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "ea240467e3b17b0fb19ce87dfd5f1782e986701d2bc2c19d9c37e3499c438ec6"
+    },
+    {
+      "filename": "context-mobile-query-actions-07.png",
+      "state": "query-actions",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "清空查詢 ↻",
+          "rect": [
+            308,
+            307,
+            62,
+            50
+          ],
+          "sourceRect": [
+            311,
+            310,
+            56,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "查詢管理",
+          "rect": [
+            20,
+            359,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            362,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "1ba9388367d304409da366aec0703d3f32476f2192ef7879eb267777103c022b"
+    },
+    {
+      "filename": "context-mobile-query-display-08.png",
+      "state": "query-display",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "查詢顯示欄位",
+          "rect": [
+            22,
+            205,
+            346,
+            67
+          ],
+          "sourceRect": [
+            25,
+            208,
+            340,
+            61
+          ],
+          "clipRect": [
+            12,
+            74,
+            378,
+            652
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "查詢結果字體大小",
+          "rect": [
+            22,
+            496,
+            346,
+            23
+          ],
+          "sourceRect": [
+            25,
+            499,
+            340,
+            17
+          ],
+          "clipRect": [
+            12,
+            74,
+            378,
+            652
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "重設字體",
+          "rect": [
+            86,
+            525,
+            63,
+            50
+          ],
+          "sourceRect": [
+            89,
+            528,
+            56.6875,
+            44
+          ],
+          "clipRect": [
+            12,
+            74,
+            378,
+            652
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "關閉查詢管理",
+          "rect": [
+            318,
+            9,
+            63,
+            50
+          ],
+          "sourceRect": [
+            321.3125,
+            12,
+            56.6875,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "e83190ccdc35ca161d37c4ce401064512e6290c659cd2cf796019d1d08db2c31"
+    },
+    {
+      "filename": "context-mobile-overview-actions-09.png",
+      "state": "overview-actions",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "新增空白列",
+          "rect": [
+            29,
+            566,
+            109,
+            51
+          ],
+          "sourceRect": [
+            32,
+            569.109375,
+            102.703125,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "1a52e91e0050f483316b56f09e2136b1c8039ea1df4491d0d4127818715251b6"
+    },
+    {
+      "filename": "context-mobile-overview-actions-10.png",
+      "state": "overview-actions",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "取消編輯",
+          "rect": [
+            20,
+            307,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            310,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "儲存總覽編輯",
+          "rect": [
+            20,
+            255,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            258,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "31d2b8c5875931ec6dc4d371abe9e7ebc2d9b0ee880d0aad0df89cc6efc82095"
+    },
+    {
+      "filename": "context-mobile-overview-row-11.png",
+      "state": "overview-row",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "刪除總覽列",
+          "rect": [
+            266,
+            349,
+            50,
+            34
+          ],
+          "sourceRect": [
+            269.75,
+            352.625,
+            43.140625,
+            27
+          ],
+          "clipRect": [
+            32,
+            174,
+            358,
+            559
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "ee293845ceb5f0d074492ab8131dbd09084ab1a431cdb40f84473e23e950c487"
+    },
+    {
+      "filename": "context-mobile-field-create-01.png",
+      "state": "field-create",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "拖曳排序",
+          "rect": [
+            20,
+            172,
+            42,
+            42
+          ],
+          "sourceRect": [
+            23,
+            175,
+            36,
+            36
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "輸入方式",
+          "rect": [
+            197,
+            179,
+            95,
+            28
+          ],
+          "sourceRect": [
+            200,
+            182.5,
+            89,
+            21
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "背景色",
+          "rect": [
+            290,
+            172,
+            40,
+            42
+          ],
+          "sourceRect": [
+            293,
+            175,
+            34,
+            36
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "刪除欄位",
+          "rect": [
+            328,
+            172,
+            42,
+            42
+          ],
+          "sourceRect": [
+            331,
+            175,
+            36,
+            36
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "新增欄位名稱",
+          "rect": [
+            20,
+            304,
+            350,
+            52
+          ],
+          "sourceRect": [
+            23,
+            307,
+            344,
+            46
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "新增欄位",
+          "rect": [
+            20,
+            360,
+            94,
+            50
+          ],
+          "sourceRect": [
+            23,
+            363,
+            87.359375,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "套用欄位設定",
+          "rect": [
+            117,
+            360,
+            123,
+            50
+          ],
+          "sourceRect": [
+            120.359375,
+            363,
+            116.03125,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "8841306122f98f5a2be3ecfc3720108091669e9355cfa644f3907815a07c7db0"
+    },
+    {
+      "filename": "context-mobile-field-color-03.png",
+      "state": "field-color",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "選擇顏色",
+          "rect": [
+            191,
+            221,
+            48,
+            42
+          ],
+          "sourceRect": [
+            194,
+            224,
+            42,
+            36
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "無色",
+          "rect": [
+            241,
+            221,
+            49,
+            42
+          ],
+          "sourceRect": [
+            244,
+            224,
+            42.6875,
+            36
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "0be57da69b344d8878dc323efbe1ec19943c85042af721e6c0b1bd97f6694566"
+    },
+    {
+      "filename": "context-mobile-field-values-04.png",
+      "state": "field-values",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "欄位內容下拉選擇",
+          "rect": [
+            9,
+            316,
+            372,
+            31
+          ],
+          "sourceRect": [
+            12,
+            319,
+            366,
+            25
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "刪除所選欄位內容",
+          "rect": [
+            9,
+            349,
+            372,
+            50
+          ],
+          "sourceRect": [
+            12,
+            352,
+            366,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "關閉欄位管理",
+          "rect": [
+            318,
+            9,
+            63,
+            50
+          ],
+          "sourceRect": [
+            321.3125,
+            12,
+            56.6875,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "37372ce85667414f20372440c2f55305f1f7968c7c8f96c89b9ca35526bd0358"
+    },
+    {
+      "filename": "context-mobile-photo-selection-15.png",
+      "state": "photo-selection",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "照片管理欄位",
+          "rect": [
+            9,
+            100,
+            372,
+            31
+          ],
+          "sourceRect": [
+            12,
+            103,
+            366,
+            25
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "照片管理項目",
+          "rect": [
+            9,
+            170,
+            372,
+            31
+          ],
+          "sourceRect": [
+            12,
+            173,
+            366,
+            25
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "選擇本機圖片檔",
+          "rect": [
+            9,
+            242,
+            244,
+            24
+          ],
+          "sourceRect": [
+            12,
+            245,
+            238,
+            18
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "關閉照片管理",
+          "rect": [
+            318,
+            9,
+            63,
+            50
+          ],
+          "sourceRect": [
+            321.3125,
+            12,
+            56.6875,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "0ce1086235fa08c68af764a68675d8738d9f12baee1d8dafec17e955df1f8984"
+    },
+    {
+      "filename": "context-mobile-photo-selection-16.png",
+      "state": "photo-selection",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "照片顯示欄位設定",
+          "rect": [
+            20,
+            485,
+            350,
+            31
+          ],
+          "sourceRect": [
+            23,
+            488,
+            344,
+            25
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "ff415d2d77b6fe69382a3ddb87e3125723467102a686f4cb5ee6193a9901bf52"
+    },
+    {
+      "filename": "context-mobile-photo-actions-17.png",
+      "state": "photo-actions",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "刪除單張圖片",
+          "rect": [
+            29,
+            373,
+            332,
+            33
+          ],
+          "sourceRect": [
+            32,
+            376,
+            326,
+            27
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "清除目前項目全部照片",
+          "rect": [
+            9,
+            101,
+            186,
+            50
+          ],
+          "sourceRect": [
+            12,
+            104,
+            179.390625,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "917aebceb76b02ffc2b6aea46fc6d0f20126fe7c1addd98501da0c89e2be8d00"
+    },
+    {
+      "filename": "context-mobile-image-viewer-18.png",
+      "state": "image-viewer",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "圖片縮小",
+          "rect": [
+            27,
+            564,
+            43,
+            33
+          ],
+          "sourceRect": [
+            30.3125,
+            567,
+            36.578125,
+            27
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "圖片放大",
+          "rect": [
+            114,
+            599,
+            43,
+            33
+          ],
+          "sourceRect": [
+            117.140625,
+            602,
+            36.578125,
+            27
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "圖片縮放滑桿",
+          "rect": [
+            73,
+            569,
+            288,
+            23
+          ],
+          "sourceRect": [
+            76.890625,
+            572,
+            280.796875,
+            17
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "圖片縮放重設",
+          "rect": [
+            222,
+            599,
+            54,
+            33
+          ],
+          "sourceRect": [
+            225.71875,
+            602,
+            47.140625,
+            27
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "關閉圖片檢視",
+          "rect": [
+            340,
+            7,
+            43,
+            38
+          ],
+          "sourceRect": [
+            343.375,
+            10,
+            36.625,
+            32
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "3b7bf077b7257ffb4057fc8cbdcffa57d4a84474ea9a4f12064a56495ad37988"
+    },
+    {
+      "filename": "context-mobile-field-color-selected-01.png",
+      "state": "field-color-selected",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "已選備註背景色",
+          "rect": [
+            290,
+            260,
+            40,
+            42
+          ],
+          "sourceRect": [
+            293,
+            263,
+            34,
+            36
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "control": "套用欄位設定",
+          "rect": [
+            117,
+            360,
+            123,
+            50
+          ],
+          "sourceRect": [
+            120.359375,
+            363,
+            116.03125,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "ecf8aa40e3c25090113fa6fcbeade9cd4b45a86adde359862705c3bad90df6a4"
+    },
+    {
+      "filename": "context-mobile-field-color-result-02.png",
+      "state": "field-color-result",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "有色備註查詢結果",
+          "rect": [
+            235,
+            533,
+            118,
+            44
+          ],
+          "sourceRect": [
+            238.28125,
+            536,
+            111.671875,
+            38
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "80c3065a2e0f671b2ece00112cc3f9b7df4828272419db3071add5e782d8ab82"
+    },
+    {
+      "filename": "context-mobile-backup-ready-03.png",
+      "state": "backup-ready",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "匯出完成入口",
+          "rect": [
+            20,
+            500,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            503,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "2e02f7529738282837ce5ccdb4ecccb595b83b7a55347b74a1d0847e876c549d"
+    },
+    {
+      "filename": "context-mobile-backup-import-04.png",
+      "state": "backup-import",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "匯入備份入口",
+          "rect": [
+            20,
+            552,
+            350,
+            50
+          ],
+          "sourceRect": [
+            23,
+            555,
+            344,
+            44
+          ],
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ],
+          "hitCenterVerified": true,
+          "hitInnerCorners": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "sha256": "07f1e11405de2f5de4109e7412940949da77b528264aef8b5a2f7e193d06a774"
+    }
+  ]
+}
