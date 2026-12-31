@@ -1,6 +1,7 @@
 (function(root){
  'use strict';
  const G=typeof module==='object'&&module.exports?require('./guide-action-reference.js'):root.SopGuideActionReference,hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/u.test(x),img=s=>s?.kind!=='text'&&hex(s?.sha)&&typeof s.id==='string',key=(a,b)=>JSON.stringify([a.id,a.sha,b.id,b.sha]);
+ const observationKey=s=>JSON.stringify(['photo-observation',s.id,s.sha]);
  const pairKeys=steps=>new Set(steps.slice(1).flatMap((b,i)=>img(steps[i])&&img(b)?[key(steps[i],b)]:[]));
  function plan(steps,guide,photo){
   const guideRecords=guide?.records||[],photoRecords=photo?.records||[],guideFrames=new Set(guideRecords.flatMap(r=>[r.before,r.after]).map(f=>[f.rawSHA,f.width,f.height].join(':'))),photoFrames=new Set(photoRecords.flatMap(r=>[r.before.assetSHA,r.after.assetSHA])),guidePairs=new Map(guideRecords.map(r=>[r.before.rawSHA+':'+r.after.rawSHA,r])),photoPairs=new Map();
@@ -14,14 +15,16 @@
  const content=m=>JSON.stringify({text:m.text,rect:m.rect,label:m.label,lineWidth:m.lineWidth,fontSize:m.fontSize,annotationVisible:m.annotationVisible,kind:m.kind,start:m.start,end:m.end});
  function rememberMark(m,pairKey){m.observed={...m.observed,batchPairKey:pairKey,batchOriginal:content(m)};}
  function rememberNote(step,key,note){if(step.note.includes(note))return false;const segment=(step.note?'\n':'')+note;step.note+=segment;step.batchSourceNotes=[...(step.batchSourceNotes||[]),{key,segment}];return true;}
+ function observationNeedsUpdate(step,note){const old=(Array.isArray(step.batchSourceNotes)?step.batchSourceNotes:[]).find(x=>x?.key===observationKey(step)&&typeof x.segment==='string');return old?!(step.batchEditedStale&&!step.note.includes(old.segment))&&old.segment.trimStart()!==note:!!note&&!step.note.includes(note);}
+ function setObservationNote(step,note){if(!observationNeedsUpdate(step,note))return false;const k=observationKey(step),old=(Array.isArray(step.batchSourceNotes)?step.batchSourceNotes:[]).find(x=>x?.key===k&&typeof x.segment==='string');if(old){if(!step.note.includes(old.segment)){step.batchEditedStale=true;return true;}step.note=step.note.replace(old.segment,'');step.batchSourceNotes=step.batchSourceNotes.filter(x=>x.key!==k);}if(note)rememberNote(step,k,note);return true;}
  function prune(doc){const live=pairKeys(doc.steps),positions=new Map(doc.steps.map((s,i)=>[s.id,i]));
   if(Array.isArray(doc.batchReview)){for(const r of doc.batchReview){if(r.kind!=='generic'||r.memoryKey||!live.has(r.key))continue;const i=positions.get(r.beforeId),following=doc.steps[i+2],basis='generic-v2:'+((img(following)&&following.sha)||'end');if(r.basis!==basis)live.delete(r.key);}doc.batchReview=doc.batchReview.filter(x=>live.has(x.key));}
-  for(const s of doc.steps){if(!img(s))continue;const stale=(Array.isArray(s.batchSourceNotes)?s.batchSourceNotes:[]).filter(x=>x&&typeof x.segment==='string'&&!live.has(x.key));for(const n of stale){if(s.note.includes(n.segment))s.note=s.note.replace(n.segment,'');else s.batchEditedStale=true;}if(Array.isArray(s.batchSourceNotes))s.batchSourceNotes=s.batchSourceNotes.filter(x=>live.has(x.key));
+  for(const s of doc.steps){if(!img(s))continue;const currentObservation=observationKey(s);const stale=(Array.isArray(s.batchSourceNotes)?s.batchSourceNotes:[]).filter(x=>x&&typeof x.segment==='string'&&!live.has(x.key)&&x.key!==currentObservation);for(const n of stale){if(s.note.includes(n.segment))s.note=s.note.replace(n.segment,'');else s.batchEditedStale=true;}if(Array.isArray(s.batchSourceNotes))s.batchSourceNotes=s.batchSourceNotes.filter(x=>live.has(x.key)||x.key===currentObservation);
    s.marks=s.marks.filter(m=>{const k=m.observed?.batchPairKey;if(!k||live.has(k))return true;if(m.observed.batchOriginal===content(m))return false;m.observed.contextStale=true;return true;});
   }return doc;
  }
  function width({cores=2,memory=undefined}={}){return Number.isFinite(memory)&&memory<=2?1:cores>=8&&(!Number.isFinite(memory)||memory>=4)?3:cores>=4?2:1;}
  async function pool(items,n,work){let next=0;const out=Array(items.length);await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{for(;;){const i=next++;if(i>=items.length)return;out[i]=await work(items[i],i);}}));return out;}
  function photoNote(r){return '已核對原圖的原廠方法參考（'+r.sourceId+' 第'+r.page+'頁步驟'+r.step+'，'+(r.translationVerification==='reviewed'?'已核對譯文':'建議中文，尚待核對')+'）：'+r.suggestedActionZh+'\n'+(r.publicSummary?'原廠圖說摘要：':'原廠圖說：')+r.before.sourceCaption+' → '+r.after.sourceCaption+'。'+(typeof module==='object'&&module.exports?require('./photo-reference.js'):root.SopPhotoReference).pairRoleExplanation(r.sourceLineage?.pairRole)+'不代表照片中已實際執行操作。';}
- const api={plan,key,pairKeys,rememberMark,rememberNote,prune,width,pool,photoNote};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopBatchEvidence=api;
+ const api={plan,key,pairKeys,observationKey,observationNeedsUpdate,setObservationNote,rememberMark,rememberNote,prune,width,pool,photoNote};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopBatchEvidence=api;
 })(globalThis);

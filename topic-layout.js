@@ -7,6 +7,7 @@ const projectionNumber=m=>projectionNumbers.get(m);
 const core=()=>root.SopCore||(typeof require==='function'?require('./core.js'):null);
 const image=s=>s&&s.kind!=='text';
 const unique=(v)=>[...new Set(v)];
+const observationSegment=(s,n)=>n?.key===JSON.stringify(['photo-observation',s.id,s.sha])&&typeof n.segment==='string'&&n.segment.trim()&&s.note?.includes(n.segment);
 const sig=r=>JSON.stringify([r.key,r.basis,r.status,r.source,r.action,r.result]);
 const verified=r=>r.status==='memory-confirmed'||r.status==='guide-reference'||r.status==='evidence-draft'&&!!r.action&&!!r.result;
 const titleFor=r=>r.topicTitle||r.action?.split(/[。；\n]/u)[0]||'操作畫面待核對';
@@ -14,7 +15,7 @@ function draftTopics(doc){
  const steps=doc.steps||[],by=new Map((doc.batchReview||[]).map(r=>[r.beforeId+'>'+r.afterId,r])),topics=[],old=new Map((doc.topicDrafts||[]).map(t=>[t.key,t]));
  for(let i=0;i<steps.length;i++){
   const a=steps[i],b=steps[i+1];if(!image(a)){topics.push({key:'text:'+a.id,title:a.title,imageIds:[],steps:[{number:1,action:a.note||'',result:'',imageIds:[]}],status:'manual'});continue;}
-  const r=image(b)?by.get(a.id+'>'+b.id):null;if(!r){if(!topics.some(t=>t.imageIds.includes(a.id)))topics.push({key:'single:'+a.id,title:a.title||'操作畫面',imageIds:[a.id],steps:[],status:'review'});continue;}
+  const r=image(b)?by.get(a.id+'>'+b.id):null;if(!r){if(!topics.some(t=>t.imageIds.includes(a.id))){const comparison=(a.batchSourceNotes||[]).some(n=>observationSegment(a,n));topics.push({key:'single:'+a.id,title:comparison&&(!a.title||a.title==='操作畫面')?'原廠照片比較':a.title||'操作畫面',imageIds:[a.id],steps:[],status:comparison?'reference':'review'});}continue;}
   const status=verified(r)?'evidence':r.status==='photo-reference'?'reference':'review',source=r.source||'',prev=topics.at(-1);
   // Same explicitly identified source and compatible chronological evidence only.
   // A photo reference never implies witnessed execution; unknown separates topics.
@@ -88,7 +89,7 @@ function exportPlan(topic,doc,{width=1120,height=800,measure,separateEvidence=fa
  const C=core(),media=topicMedia(topic,doc),pairMap=new Map((topic.steps||[]).map((x,i)=>[x.evidence,{...x,rowId:'source:'+x.evidence,number:-(i+1),role:'summary'}])),covered=new Set(),annotations=[];
  for(const s of media)for(const m of s.marks.filter(C.annotationHasText)){const pair=pairMap.get(m.observed?.batchPairKey),first=pair&&!covered.has(pair.evidence);if(first)covered.add(pair.evidence);
   annotations.push({rowId:m.topicMarkId,markId:m.topicMarkId,number:m.topicNumber,action:m.text,result:m.observed?.contextStale?'保留使用者編輯；原圖片順序已變更，請核對適用性。':first&&!separateEvidence?[pair.action,pair.result].filter(Boolean).join('；'):'',imageIds:[s.id],role:m.topicRole});}
- const sourceRows=[...pairMap.values()].filter(x=>separateEvidence||!covered.has(x.evidence));for(const s of media){if(!s.topicOwnsManual)continue;let note=s.note||'';for(const n of s.batchSourceNotes||[])if(typeof n.segment==='string'&&note.includes(n.segment))note=note.replace(n.segment,'');if(note.trim())sourceRows.push({rowId:'manual-note:'+s.id,number:null,action:note.trim(),result:s.batchEditedStale?'保留使用者修改的說明；原圖片順序已變更，請核對適用性。':'',role:'summary',imageIds:[s.id]});}
+ const sourceRows=[...pairMap.values()].filter(x=>separateEvidence||!covered.has(x.evidence));for(const s of media){if(!s.topicOwnsManual)continue;let note=s.note||'';for(const n of s.batchSourceNotes||[])if(typeof n.segment==='string'&&note.includes(n.segment)){if(observationSegment(s,n))sourceRows.push({rowId:'observation:'+s.id,number:null,action:n.segment.trim(),result:'',role:'summary',imageIds:[s.id]});note=note.replace(n.segment,'');}if(note.trim())sourceRows.push({rowId:'manual-note:'+s.id,number:null,action:note.trim(),result:s.batchEditedStale?'保留使用者修改的說明；原圖片順序已變更，請核對適用性。':'',role:'summary',imageIds:[s.id]});}
  const normalized=media.map(s=>{const factor=Math.min(1,width/s.w,(height-100)/s.h);return {...s,w:s.w*factor,h:s.h*factor};});
  const rows=[...sourceRows,...annotations],plan=planPages({...topic,steps:rows},normalized,{width,height,measure,minimumScale:.72}),out=[];
  const rowText=r=>(r.number>0?r.number+'. ':'')+r.action+(r.result?'；'+r.result:'');
