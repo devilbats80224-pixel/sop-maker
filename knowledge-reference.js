@@ -18,7 +18,7 @@
    const ranked=[...candidate].filter(([r,ids])=>independent(ids)>=2||sourceId===r.sourceId&&ids.length>=1).sort((a,b)=>independent(b[1])-independent(a[1])||Number(b[0].roles.length>0)-Number(a[0].roles.length>0)||a[0].sourceId.localeCompare(b[0].sourceId)||a[0].page-b[0].page);
    const options=[],seen=new Set();for(const [r,ids] of ranked){const key=r.sourceId+':'+r.page;if(seen.has(key))continue;seen.add(key);const doc=docs.get(r.sourceId),name=String(doc.sourceUrl||'').split('/').pop().replace(/\.pdf$/iu,'').replace(/-/g,' ');options.push({sourceId:r.sourceId,manualLabel:name.length>4?name:r.sourceId,page:r.page,ordinal:r.ordinal,step:r.step,sourceSHA:r.sourceSHA,evidenceSHA:r.evidenceSHA,evidenceKind:r.evidenceKind,labels:ids.map(i=>({source:terms.get(i).source,target:terms.get(i).target,processes:terms.get(i).processes})),roles:r.roles,confidence:'context-candidate-only',operationAuthority:false});if(options.length===3)break;}return options;
   }
-  return {lookup,count:rows.length};
+  return {lookup,count:rows.length,version:index.ledgerSHA+':'+lex.groupsSHA256+':'+rows.length};
  }
  function describe(options){const roleNames={operation:'動作',purpose:'用途',condition:'條件',result:'結果'};return options.map(r=>(r.manualLabel||r.sourceId)+' 第'+r.page+'頁（'+[...new Set(r.labels.map(t=>t.target))].join('、')+(r.roles.length?'；原廠概念：'+r.roles.map(v=>roleNames[v.kind]+v.label).join('、'):'')+'；僅相關知識）').join('；');}
  const api={createLookup,describe};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopKnowledgeReference=api;
