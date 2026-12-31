@@ -19,7 +19,7 @@ for p in sorted(T.glob('results-*/pages/*.json'),key=lambda p:p.stat().st_mtime)
 roles=[('operation','wipe','擦拭'),('operation','scrub','刷洗'),('operation','clean','清潔'),('operation','remove','移除'),('operation','install','安裝'),('operation','rinse','沖洗'),('operation','measure','量測'),('operation','inspect','檢查'),('operation','select','選擇'),('operation','click','點選'),('operation','press','按'),('operation','open','開啟'),('operation','close','關閉'),('operation','enter','輸入'),('operation','verify','確認'),('operation','repeat','重複'),('purpose','objective','目的'),('purpose','in order to','以便'),('condition','when','當'),('condition','before','前'),('condition','after','後'),('result','recovery time','復機時間'),('result','after cleaning','清潔後'),('result','cleaned','清潔後')]
 terms=[]
 for i,q in enumerate(lex['groups']):
- s=q['source'].lower(); z=q['target']; 
+ s=q['source'].lower(); z=q['target'];
  if len(s)>2 and len(z)>1 and len(s)<100 and len(z)<100: terms.append((i,re.compile(r'(?<![a-z0-9])'+re.escape(s)+r'(?![a-z0-9])',re.I),z))
 rows=[]; private=[]
 for (id,pn),(a,asha,path) in sorted(audits.items()):
