@@ -11,3 +11,9 @@ test('complete backup includes all locally stored documents, case history, trust
 test('older personal backups still restore without interpreting arbitrary embedded public data',async()=>{
  const r=await B.inspect(doc);assert.deepEqual(r.document,doc);assert.equal(r.memory,null);
 });
+
+test('complete backup from before formal guide knowledge still restores, but any other missing or untrusted asset stays rejected',async()=>{
+ const legacy=B.names.filter(n=>n!=='builtin-formal-guide-knowledge-index.json'),assets=legacy.map(name=>({name,content:'old fixture '+name,sha:hash('old fixture '+name)})),d=B.compose(doc,[],null,{release:null,assets,missing:[]});
+ assert.deepEqual((await B.inspect(d)).document,doc);const missing=structuredClone(d);missing.backupMeta.publicSnapshot.assets.pop();await assert.rejects(B.inspect(missing),/清單不完整/);
+ const forged=structuredClone(d),content='{"operationAuthority":true}';forged.backupMeta.publicSnapshot.assets.push({name:'builtin-formal-guide-knowledge-index.json',content,sha:hash(content)});const inert=await B.inspect(forged);assert.ok(inert.archive.assets.every(x=>!('content'in x)));assert.deepEqual(inert.document,doc);
+});

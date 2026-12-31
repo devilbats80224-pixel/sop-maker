@@ -1,7 +1,8 @@
 (function(root){
  'use strict';
  const schema='sop-maker-complete-local-backup-v1';
- const names=['builtin-manual-source-index.json','builtin-manual-knowledge-index.json','guide-action-index.json','ui-form-reference-index.json','translator-lexicon.js'];
+ const legacyNames=['builtin-manual-source-index.json','builtin-manual-knowledge-index.json','guide-action-index.json','ui-form-reference-index.json','translator-lexicon.js'];
+ const names=[...legacyNames,'builtin-formal-guide-knowledge-index.json'];
  const allowed=new Set(names);
  const hex=x=>typeof x==='string'&&/^[0-9a-f]{64}$/u.test(x);
  const counts=(doc,extras=[],memory)=>({documents:1+extras.length,images:[doc,...extras.map(x=>x.document)].reduce((n,d)=>n+[...d.steps,...d.trash].filter(s=>s.kind!=='text').length,0),trash:[doc,...extras.map(x=>x.document)].reduce((n,d)=>n+d.trash.length,0),terms:[doc,...extras.map(x=>x.document)].reduce((n,d)=>n+(d.lexicon||[]).length,0),cases:memory?.records.length||0,revisions:memory?.records.reduce((n,r)=>n+r.history.length,0)||0,disabled:memory?.disabledKeys?.length||0});
@@ -19,7 +20,7 @@
   if(raw.backupMeta===undefined)return {document:raw,extras:[],memory:raw.operationMemory||null,view:{}};
   const b=raw.backupMeta,extras=savedRows(raw.savedDocuments||[]);if(b?.schema!==schema||!Array.isArray(b.publicSnapshot?.assets)||!Array.isArray(b.publicSnapshot?.missing))throw Error('完整備份格式不符');
   const seen=new Set();for(const a of b.publicSnapshot.assets){if(!allowed.has(a?.name)||seen.has(a.name)||typeof a.content!=='string'||!hex(a.sha)||await digest(a.content)!==a.sha)throw Error('共用知識快照校驗不一致；原資料未變更');seen.add(a.name);}
-  for(const name of b.publicSnapshot.missing){if(!allowed.has(name)||seen.has(name))throw Error('共用知識快照清單不正確');seen.add(name);}if(seen.size!==allowed.size)throw Error('共用知識快照清單不完整');
+  for(const name of b.publicSnapshot.missing){if(!allowed.has(name)||seen.has(name))throw Error('共用知識快照清單不正確');seen.add(name);}if(seen.size!==allowed.size&&!(seen.size===legacyNames.length&&legacyNames.every(n=>seen.has(n))))throw Error('共用知識快照清單不完整');
   const document={...raw};delete document.backupMeta;delete document.savedDocuments;delete document.operationMemory;
   const actual=counts(document,extras,raw.operationMemory);for(const k of Object.keys(actual))if(actual[k]!==b.counts?.[k])throw Error('備份內容筆數不符；原資料未變更');
   // Snapshots are inert archival references only. Never install imported
