@@ -15,7 +15,7 @@ function draftTopics(doc){
  const steps=doc.steps||[],by=new Map((doc.batchReview||[]).map(r=>[r.beforeId+'>'+r.afterId,r])),topics=[],old=new Map((doc.topicDrafts||[]).map(t=>[t.key,t]));
  for(let i=0;i<steps.length;i++){
   const a=steps[i],b=steps[i+1];if(!image(a)){topics.push({key:'text:'+a.id,title:a.title,imageIds:[],steps:[{number:1,action:a.note||'',result:'',imageIds:[]}],status:'manual'});continue;}
-  const r=image(b)?by.get(a.id+'>'+b.id):null;if(!r){if(!topics.some(t=>t.imageIds.includes(a.id))){const comparison=(a.batchSourceNotes||[]).some(n=>observationSegment(a,n));topics.push({key:'single:'+a.id,title:comparison&&(!a.title||a.title==='操作畫面')?'原廠照片比較':a.title||'操作畫面',imageIds:[a.id],steps:[],status:comparison?'reference':'review'});}continue;}
+  const r=image(b)?by.get(a.id+'>'+b.id):null;if(!r){if(!topics.some(t=>t.imageIds.includes(a.id))){const observation=(a.batchSourceNotes||[]).find(n=>observationSegment(a,n));topics.push({key:'single:'+a.id,title:observation&&(!a.title||a.title==='操作畫面')?(observation.segment.includes('原廠單張照片用途與限制參考')?'原廠照片用途與限制':'原廠照片比較'):a.title||'操作畫面',imageIds:[a.id],steps:[],status:observation?'reference':'review'});}continue;}
   const status=verified(r)?'evidence':r.status==='photo-reference'?'reference':'review',source=r.source||'',prev=topics.at(-1);
   // Same explicitly identified source and compatible chronological evidence only.
   // A photo reference never implies witnessed execution; unknown separates topics.
