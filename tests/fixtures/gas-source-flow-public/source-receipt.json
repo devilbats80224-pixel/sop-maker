@@ -1,0 +1,348 @@
+{
+  "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+  "sourceSHA": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b",
+  "frames": [
+    {
+      "file": "01-empty.png",
+      "sha": "0c89b296aa065d3fd5f3c30a944fffea3dc993709de0289380f0a094ca163b8d",
+      "action": "open",
+      "actual": {
+        "gas": "",
+        "paper": "",
+        "gasResult": "尚未輸入。",
+        "paperResult": "尚未輸入。",
+        "controls": {
+          "q1": {
+            "x": 33,
+            "y": 119,
+            "width": 512,
+            "height": 42
+          },
+          "btnSearch": {
+            "x": 33,
+            "y": 380.5,
+            "width": 54.671875,
+            "height": 35
+          },
+          "btnResetSearch": {
+            "x": 97.671875,
+            "y": 379,
+            "width": 42,
+            "height": 38
+          },
+          "revPaper": {
+            "x": 33,
+            "y": 520,
+            "width": 1034,
+            "height": 42
+          },
+          "btnReverse": {
+            "x": 33,
+            "y": 572,
+            "width": 56.671875,
+            "height": 37
+          },
+          "resultGas": {
+            "x": 33,
+            "y": 425,
+            "width": 1034,
+            "height": 17
+          },
+          "resultPaper": {
+            "x": 33,
+            "y": 617,
+            "width": 1034,
+            "height": 17
+          }
+        }
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "02-input.png",
+      "sha": "d5d6158f207e40cd34aae2e1c59aad166a19dcfcc3a4e96fb4da4ad9ec2b1064",
+      "action": "input NF3 only, not searched",
+      "actual": {
+        "gas": "NF3",
+        "paper": "",
+        "gasResult": "尚未輸入。",
+        "paperResult": "尚未輸入。",
+        "controls": {
+          "q1": {
+            "x": 33,
+            "y": 119,
+            "width": 512,
+            "height": 42
+          },
+          "btnSearch": {
+            "x": 33,
+            "y": 380.5,
+            "width": 54.671875,
+            "height": 35
+          },
+          "btnResetSearch": {
+            "x": 97.671875,
+            "y": 379,
+            "width": 42,
+            "height": 38
+          },
+          "revPaper": {
+            "x": 33,
+            "y": 520,
+            "width": 1034,
+            "height": 42
+          },
+          "btnReverse": {
+            "x": 33,
+            "y": 572,
+            "width": 56.671875,
+            "height": 37
+          },
+          "resultGas": {
+            "x": 33,
+            "y": 425,
+            "width": 1034,
+            "height": 17
+          },
+          "resultPaper": {
+            "x": 33,
+            "y": 617,
+            "width": 1034,
+            "height": 17
+          }
+        }
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "03-result.png",
+      "sha": "62eabc8399af6146648e771fb41640d0a94632f3bdd2d115a5351a5424a1ea0e",
+      "action": "press search",
+      "actual": {
+        "gas": "NF3",
+        "paper": "",
+        "gasResult": "氣體：NF3偵測器：MidasCLPX紙帶：-備註：-\n可量測其他氣體\n偵測器（縮圖）\n偵測器｜Midas",
+        "paperResult": "尚未輸入。",
+        "controls": {
+          "q1": {
+            "x": 33,
+            "y": 119,
+            "width": 512,
+            "height": 42
+          },
+          "btnSearch": {
+            "x": 33,
+            "y": 380.5,
+            "width": 54.671875,
+            "height": 35
+          },
+          "btnResetSearch": {
+            "x": 97.671875,
+            "y": 379,
+            "width": 42,
+            "height": 38
+          },
+          "revPaper": {
+            "x": 33,
+            "y": 875.90625,
+            "width": 1034,
+            "height": 42
+          },
+          "btnReverse": {
+            "x": 33,
+            "y": 927.90625,
+            "width": 56.671875,
+            "height": 37
+          },
+          "resultGas": {
+            "x": 33,
+            "y": 427,
+            "width": 1034,
+            "height": 360.90625
+          },
+          "resultPaper": {
+            "x": 33,
+            "y": 972.90625,
+            "width": 1034,
+            "height": 17
+          }
+        }
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "04-cleared.png",
+      "sha": "4d0843bd57440d5bc2cbbecfda75ce3868738e6b4481630a7d410ab01c45591f",
+      "action": "press clear query",
+      "actual": {
+        "gas": "",
+        "paper": "",
+        "gasResult": "尚未輸入。",
+        "paperResult": "尚未輸入。",
+        "controls": {
+          "q1": {
+            "x": 33,
+            "y": 119,
+            "width": 512,
+            "height": 42
+          },
+          "btnSearch": {
+            "x": 33,
+            "y": 380.5,
+            "width": 54.671875,
+            "height": 35
+          },
+          "btnResetSearch": {
+            "x": 97.671875,
+            "y": 379,
+            "width": 42,
+            "height": 38
+          },
+          "revPaper": {
+            "x": 33,
+            "y": 520,
+            "width": 1034,
+            "height": 42
+          },
+          "btnReverse": {
+            "x": 33,
+            "y": 572,
+            "width": 56.671875,
+            "height": 37
+          },
+          "resultGas": {
+            "x": 33,
+            "y": 425,
+            "width": 1034,
+            "height": 17
+          },
+          "resultPaper": {
+            "x": 33,
+            "y": 617,
+            "width": 1034,
+            "height": 17
+          }
+        }
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "05-paper-input.png",
+      "sha": "4e02ae3c88ffb5da155bc4ad50c9afb4fbb0ac828fc195b0f4767761a3c120ef",
+      "action": "input nonexistent paper only, not reverse queried",
+      "actual": {
+        "gas": "",
+        "paper": "9-999-999",
+        "gasResult": "尚未輸入。",
+        "paperResult": "尚未輸入。",
+        "controls": {
+          "q1": {
+            "x": 33,
+            "y": 119,
+            "width": 512,
+            "height": 42
+          },
+          "btnSearch": {
+            "x": 33,
+            "y": 380.5,
+            "width": 54.671875,
+            "height": 35
+          },
+          "btnResetSearch": {
+            "x": 97.671875,
+            "y": 379,
+            "width": 42,
+            "height": 38
+          },
+          "revPaper": {
+            "x": 33,
+            "y": 520,
+            "width": 1034,
+            "height": 42
+          },
+          "btnReverse": {
+            "x": 33,
+            "y": 572,
+            "width": 56.671875,
+            "height": 37
+          },
+          "resultGas": {
+            "x": 33,
+            "y": 425,
+            "width": 1034,
+            "height": 17
+          },
+          "resultPaper": {
+            "x": 33,
+            "y": 617,
+            "width": 1034,
+            "height": 17
+          }
+        }
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "06-paper-miss.png",
+      "sha": "e0fb43d2b5b9306df3a13e9ef66dffc39655dac35bb6a537d00569ba0a28ed07",
+      "action": "press reverse lookup",
+      "actual": {
+        "gas": "",
+        "paper": "9-999-999",
+        "gasResult": "尚未輸入。",
+        "paperResult": "查無紙帶。",
+        "controls": {
+          "q1": {
+            "x": 33,
+            "y": 119,
+            "width": 512,
+            "height": 42
+          },
+          "btnSearch": {
+            "x": 33,
+            "y": 380.5,
+            "width": 54.671875,
+            "height": 35
+          },
+          "btnResetSearch": {
+            "x": 97.671875,
+            "y": 379,
+            "width": 42,
+            "height": 38
+          },
+          "revPaper": {
+            "x": 33,
+            "y": 520,
+            "width": 1034,
+            "height": 42
+          },
+          "btnReverse": {
+            "x": 33,
+            "y": 572,
+            "width": 56.671875,
+            "height": 37
+          },
+          "resultGas": {
+            "x": 33,
+            "y": 425,
+            "width": 1034,
+            "height": 17
+          },
+          "resultPaper": {
+            "x": 33,
+            "y": 617,
+            "width": 1034,
+            "height": 17
+          }
+        }
+      },
+      "width": 1100,
+      "height": 900
+    }
+  ]
+}
