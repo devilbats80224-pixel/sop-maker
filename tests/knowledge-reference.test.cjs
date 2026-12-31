@@ -36,3 +36,9 @@ test('TEOS repaired retained controls replace older concept fingerprints rather 
 test('Foamtec Endura Degas newly accepted pages bind actual source concepts without automatic operation authority',()=>{
  for(const page of [3,4,7,14,16]){const s=P.sourceIndex.docs.find(d=>d.sourceId==='foamtec-08'),rows=I.rows.filter(r=>r.sourceId===s.sourceId&&r.page===page);assert.ok(rows.length,`accepted source absent: ${page}`);assert.ok(rows.every(r=>r.sourceSHA===s.sourceSHA&&r.ordinal<s.pages[page-1].nativeMemberCount&&!r.operationAuthority));}
 });
+
+test('eight newly accepted sources retain exact edition and original contradiction is a searchable warning, not an executable step',()=>{
+ const expected=[['foamtec-08',10],['foamtec-03',4],['kla-arizona-p15',3],['kla-arizona-p15',5],['foamtec-02',3],['tel-rie-pc',5],['foamtec-08',17],['foamtec-27',2]];
+ for(const [id,page] of expected){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===page);assert.ok(r.length,`missing accepted source ${id}:${page}`);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[page-1].nativeMemberCount&&!x.operationAuthority));}
+ const k=K.createLookup(I,L),warning=k.browse({kind:'manual',sourceId:'foamtec-08',query:'步驟35正文與升降環圖說矛盾'});assert.ok(warning.matched>0);assert.ok(warning.items.every(x=>x.page===17&&!x.operationAuthority&&x.roles.every(r=>r.kind==='condition')));assert.ok(warning.items.every(x=>x.labels.length>0));
+});
