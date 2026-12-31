@@ -7790,6 +7790,624 @@
           "conditions": []
         }
       ]
+    },
+    {
+      "id": "f20-local-config-public-desktop",
+      "sourceSHA": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+      "sourceCommit": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+      "revision": "source-public-current-v1",
+      "aspect": 1.2222222222222223,
+      "states": [
+        {
+          "id": "existing-loaded",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "473ec1685f19967d33ccd84dba23b37a4ab66c9dcaa30e08bef1a8a73f1667a9",
+              "width": 1100,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "settings-backup",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "2334307818c0b464a52d61d09460fcb110de0006d660203a4f47c8b4176ae79c",
+              "width": 1100,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "imported-staged",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "ca3aa6ca0379bf38ba57d27dfceeb923b697813cb8164042938ae67e0b54513f",
+              "width": 1100,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "saved-visible",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "290f4b43d0f828a8ea4f506a39adec178860852680adb37252be433490e296fe",
+              "width": 1100,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "reload-readback",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "82c14be844bbabae42a7abeeb934ec3fe676e6a3a82981f13246609e2c81d37b",
+              "width": 1100,
+              "height": 900
+            }
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "from": "existing-loaded",
+          "to": "settings-backup",
+          "topic": "f20-local-setting",
+          "title": "備份、匯入與套用本機分頁設定",
+          "action": "開啟「設定」查看匯出與匯入功能。",
+          "result": "設定視窗開啟，原分頁仍保留；尚未修改或套用資料。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.9327272727272727,
+                "y": 0.015555555555555555,
+                "w": 0.05272727272727273,
+                "h": 0.042222222222222223
+              },
+              "text": "開啟設定",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.11363636363636363,
+                "y": 0.7196527777777778,
+                "w": 0.07454545454545454,
+                "h": 0.04
+              },
+              "text": "匯入設定 JSON",
+              "kind": "control"
+            },
+            {
+              "rect": {
+                "x": 0.031818181818181815,
+                "y": 0.7196527777777778,
+                "w": 0.07454545454545454,
+                "h": 0.04
+              },
+              "text": "匯出設定",
+              "kind": "control"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "settings-backup",
+          "to": "imported-staged",
+          "topic": "f20-local-setting",
+          "title": "備份、匯入與套用本機分頁設定",
+          "action": "可先匯出本機設定備份；本例實際匯出 JSON，接著匯入合成設定檔。",
+          "result": "表單顯示待套用的新頁面標題及分頁名稱，原本顯示內容和已儲存設定還沒變。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.031818181818181815,
+                "y": 0.7196527777777778,
+                "w": 0.07454545454545454,
+                "h": 0.04
+              },
+              "text": "匯出設定",
+              "kind": "control"
+            },
+            {
+              "rect": {
+                "x": 0.11363636363636363,
+                "y": 0.7196527777777778,
+                "w": 0.07454545454545454,
+                "h": 0.04
+              },
+              "text": "匯入設定 JSON",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.031818181818181815,
+                "y": 0.26477430555555553,
+                "w": 0.7145454545454546,
+                "h": 0.03777777777777778
+              },
+              "text": "核對待套用頁面標題",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.04181818181818182,
+                "y": 0.4125520833333333,
+                "w": 0.6945454545454546,
+                "h": 0.03777777777777778
+              },
+              "text": "核對待套用分頁名稱",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "imported-staged",
+          "to": "saved-visible",
+          "topic": "f20-local-setting",
+          "title": "備份、匯入與套用本機分頁設定",
+          "action": "核對匯入欄位後點「儲存套用」。",
+          "result": "設定已儲存，頁面顯示新標題、新分頁及合成測試內容。此例只示範網頁配置，不提供現場應變資訊。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.6718181818181819,
+                "y": 0.7752083333333334,
+                "w": 0.07454545454545454,
+                "h": 0.04
+              },
+              "text": "儲存套用設定",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.4074005681818182,
+                "y": 0.017604166666666667,
+                "w": 0.1851846590909091,
+                "h": 0.038125
+              },
+              "text": "核對新頁面標題",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.014545454545454545,
+                "y": 0.07555555555555556,
+                "w": 0.11818181818181818,
+                "h": 0.043333333333333335
+              },
+              "text": "核對新分頁",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.8345454545454546,
+                "y": 0.9451215277777778,
+                "w": 0.15272727272727274,
+                "h": 0.039322916666666666
+              },
+              "text": "設定已儲存",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "saved-visible",
+          "to": "reload-readback",
+          "topic": "f20-local-setting",
+          "title": "備份、匯入與套用本機分頁設定",
+          "action": "重新載入網頁，確認剛儲存的本機設定。",
+          "result": "載入狀態顯示本機設定已讀回，分頁及合成測試內容保持一致。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.8345454545454546,
+                "y": 0.9451215277777778,
+                "w": 0.15272727272727274,
+                "h": 0.039322916666666666
+              },
+              "text": "設定已儲存",
+              "kind": "status"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.8345454545454546,
+                "y": 0.9451215277777778,
+                "w": 0.15272727272727274,
+                "h": 0.039322916666666666
+              },
+              "text": "重新開啟已載入本機設定",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.014545454545454545,
+                "y": 0.07555555555555556,
+                "w": 0.11818181818181818,
+                "h": 0.043333333333333335
+              },
+              "text": "核對保留分頁",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "id": "photo-manual-cutout-public-desktop",
+      "sourceSHA": "f919570056e6f3c7dd131dbe22387b8c2f02dcb9a07f70d81a0421e3a1e509a2",
+      "sourceCommit": "86f48c9726bc9939e92f9c2a2e2824f077fb4ed8",
+      "revision": "source-public-current-v1",
+      "aspect": 1.4285714285714286,
+      "states": [
+        {
+          "id": "manual-ready",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "b970c2a4d0a1da5571785a6b83fa88e8348ab445ccf1499fd2b3ee7f00fbc38b",
+              "width": 1500,
+              "height": 1050
+            }
+          ]
+        },
+        {
+          "id": "sample-mode",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "b1f39cdf4dd1a8053e6f763924c645d33cbbfae774efe58d63f7b9e8edc4e748",
+              "width": 1500,
+              "height": 1050
+            }
+          ]
+        },
+        {
+          "id": "sample-applied",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "277c0c2d89ade3080b848bac68b0c5dcd5eb06839253aef4df3a7f74de62a853",
+              "width": 1500,
+              "height": 1050
+            }
+          ]
+        },
+        {
+          "id": "adjust-ready",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "0f5c0714b3d89f6028586839a5a08a0559b0a09b835b3c3975a3cbb6af7d6e27",
+              "width": 1500,
+              "height": 1050
+            }
+          ]
+        },
+        {
+          "id": "adjusted",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "2f550853f72e654b328b6d6db2da53aeb22037f8e9d98bf71888442c3809efc2",
+              "width": 1500,
+              "height": 1050
+            }
+          ]
+        },
+        {
+          "id": "png-exported",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "379a77214cfe51a714e93e5bb1da340de5830b8eb1c24d33ca07a1afed35e435",
+              "width": 1500,
+              "height": 1050
+            }
+          ]
+        },
+        {
+          "id": "jpg-ready",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "0adc7a8fd16efc1c18546501ad41e1188c3d79b113ab4f99c43be65486d466a4",
+              "width": 1500,
+              "height": 1050
+            }
+          ]
+        },
+        {
+          "id": "jpg-exported",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "25bf1ab94e727025c087b17b8acf7394cd7da9fcd81524544ff276d1f31c70f0",
+              "width": 1500,
+              "height": 1050
+            }
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "from": "manual-ready",
+          "to": "sample-mode",
+          "topic": "photo-manual-cutout",
+          "title": "手動取色去背與合成調整",
+          "action": "背景與前景已載入後，點「點背景去背」。",
+          "result": "畫面進入背景取色模式，尚待在前景圖上選擇要移除的背景色。不是 AI 分割。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.3233333333333333,
+                "y": 0.2813095238095238,
+                "w": 0.0689375,
+                "h": 0.0419047619047619
+              },
+              "text": "點背景去背",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.3562,
+                "y": 0.8259505952380952,
+                "w": 0.07728,
+                "h": 0.08028928571428572
+              },
+              "kind": "control",
+              "text": "點背景色區域"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "sample-mode",
+          "to": "sample-applied",
+          "topic": "photo-manual-cutout",
+          "title": "手動取色去背與合成調整",
+          "action": "在前景圖上點選要移除的背景色區域。",
+          "result": "合成示例取樣為白色，遮罩顯示背景已移除；應核對前景是否仍完整。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.3562,
+                "y": 0.8259505952380952,
+                "w": 0.07728,
+                "h": 0.08028928571428572
+              },
+              "kind": "control",
+              "text": "點背景色區域"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.9369583333333333,
+                "y": 0.02892857142857143,
+                "w": 0.023041666666666665,
+                "h": 0.017142857142857144
+              },
+              "text": "核對已取樣背景色",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "sample-applied",
+          "to": "adjust-ready",
+          "topic": "photo-manual-cutout",
+          "title": "手動取色去背與合成調整",
+          "action": "往下捲到「位置與自然化」調整區。",
+          "result": "主體寬度、旋轉等調整控制可用；只是移到調整區，尚未變更參數。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.9369583333333333,
+                "y": 0.02892857142857143,
+                "w": 0.023041666666666665,
+                "h": 0.017142857142857144
+              },
+              "text": "核對已取樣背景色",
+              "kind": "status"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.7386666666666667,
+                "y": 0.4920833333333333,
+                "w": 0.09733333333333333,
+                "h": 0.015238095238095238
+              },
+              "text": "主體寬度",
+              "kind": "control"
+            },
+            {
+              "rect": {
+                "x": 0.7386666666666667,
+                "y": 0.87875,
+                "w": 0.09733333333333333,
+                "h": 0.015238095238095238
+              },
+              "text": "旋轉角度",
+              "kind": "control"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "adjust-ready",
+          "to": "adjusted",
+          "topic": "photo-manual-cutout",
+          "title": "手動取色去背與合成調整",
+          "action": "調整主體寬度與旋轉，核對即時預覽。",
+          "result": "本例寬度與旋轉實際變更，合成預覽反映調整；仍未匯出。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.7386666666666667,
+                "y": 0.4920833333333333,
+                "w": 0.09733333333333333,
+                "h": 0.015238095238095238
+              },
+              "text": "主體寬度",
+              "kind": "control"
+            },
+            {
+              "rect": {
+                "x": 0.7386666666666667,
+                "y": 0.87875,
+                "w": 0.09733333333333333,
+                "h": 0.015238095238095238
+              },
+              "text": "旋轉角度",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.7386666666666667,
+                "y": 0.4920833333333333,
+                "w": 0.09733333333333333,
+                "h": 0.015238095238095238
+              },
+              "text": "已調整主體寬度",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.7386666666666667,
+                "y": 0.87875,
+                "w": 0.09733333333333333,
+                "h": 0.015238095238095238
+              },
+              "text": "已調整旋轉",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "adjusted",
+          "to": "png-exported",
+          "topic": "photo-format-export",
+          "title": "核對預覽及 PNG／JPG 匯出",
+          "action": "確認預覽後點「匯出 PNG」。",
+          "result": "畫面顯示已匯出 PNG；原隔離示例實際下載 PNG，尺寸符合背景。本例未上傳圖片。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.11779166666666667,
+                "y": 0.37723214285714285,
+                "w": 0.06394791666666666,
+                "h": 0.0419047619047619
+              },
+              "text": "匯出 PNG",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.03133333333333333,
+                "y": 0.7796279761904762,
+                "w": 0.6586666666666666,
+                "h": 0.01904761904761905
+              },
+              "text": "核對 PNG 匯出狀態",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "png-exported",
+          "to": "jpg-ready",
+          "topic": "photo-format-export",
+          "title": "核對預覽及 PNG／JPG 匯出",
+          "action": "回到匯出區，找到 JPG 格式。",
+          "result": "JPG 按鈕可用；PNG 已完成，此時尚未匯出 JPG。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.03133333333333333,
+                "y": 0.7796279761904762,
+                "w": 0.6586666666666666,
+                "h": 0.01904761904761905
+              },
+              "text": "核對 PNG 匯出狀態",
+              "kind": "status"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.18840625,
+                "y": 0.47913690476190474,
+                "w": 0.06239583333333333,
+                "h": 0.0419047619047619
+              },
+              "text": "匯出 JPG",
+              "kind": "control"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "jpg-ready",
+          "to": "jpg-exported",
+          "topic": "photo-format-export",
+          "title": "核對預覽及 PNG／JPG 匯出",
+          "action": "點「匯出 JPG」。",
+          "result": "畫面顯示已匯出 JPG；隔離示例實際下載 JPG，兩種格式為各自獨立匯出。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.18840625,
+                "y": 0.47913690476190474,
+                "w": 0.06239583333333333,
+                "h": 0.0419047619047619
+              },
+              "text": "匯出 JPG",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.03133333333333333,
+                "y": 0.7796279761904762,
+                "w": 0.6586666666666666,
+                "h": 0.01904761904761905
+              },
+              "text": "核對 JPG 匯出狀態",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        }
+      ]
     }
   ]
 }
