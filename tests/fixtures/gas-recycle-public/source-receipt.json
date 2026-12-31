@@ -1,0 +1,272 @@
+{
+  "sourceSHA": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b",
+  "frames": [
+    {
+      "file": "source-01-delete-ready.png",
+      "sha": "52c3f70fba59a8a5d6c25e46a793deac2ddae5acd6e41237909198d81cb7a77b",
+      "state": {
+        "recycle": 0,
+        "color": null,
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              682,
+              83.328125,
+              37
+            ]
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              213.328125,
+              347,
+              107.984375,
+              35
+            ]
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              936.328125,
+              75,
+              56.671875,
+              37
+            ]
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              682,
+              155.171875,
+              37
+            ]
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              682,
+              96.65625,
+              37
+            ]
+          },
+          "recyclePanel": {
+            "label": "回收區",
+            "rect": [
+              107,
+              697,
+              886,
+              48
+            ]
+          },
+          "recycleList": {
+            "label": "",
+            "rect": [
+              120,
+              773,
+              860,
+              22
+            ]
+          }
+        }
+      },
+      "more": {
+        "select": {
+          "x": 107,
+          "y": 476,
+          "width": 794.671875,
+          "height": 43
+        },
+        "delete": {
+          "x": 909.671875,
+          "y": 477,
+          "width": 83.328125,
+          "height": 42
+        },
+        "selected": "SOURCE-RECORD-01"
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "source-02-recycle-record.png",
+      "sha": "972c1e87add4846848b4d837e5987ec3af2fdbdb1ef6ba424a642b7084f34150",
+      "state": {
+        "recycle": 1,
+        "color": null,
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              682,
+              83.328125,
+              37
+            ]
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              213.328125,
+              334,
+              107.984375,
+              35
+            ]
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              936.328125,
+              62,
+              56.671875,
+              37
+            ]
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              682,
+              155.171875,
+              37
+            ]
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              682,
+              96.65625,
+              37
+            ]
+          },
+          "recyclePanel": {
+            "label": "回收區\n\n保留自行建立或修改的已刪除資料。可還原；永久刪除前再確認。\n\n刪除：氣體｜SOURCE-RECORD-01 ｜ 2026/12/31 下午3:52:28\n還原\n永久刪除",
+            "rect": [
+              107,
+              684,
+              886,
+              148
+            ]
+          },
+          "recycleList": {
+            "label": "刪除：氣體｜SOURCE-RECORD-01 ｜ 2026/12/31 下午3:52:28\n還原\n永久刪除",
+            "rect": [
+              120,
+              760,
+              860,
+              59
+            ]
+          }
+        }
+      },
+      "more": {
+        "restore": {
+          "x": 120,
+          "y": 782,
+          "width": 56.671875,
+          "height": 37
+        },
+        "purge": {
+          "x": 186.671875,
+          "y": 782,
+          "width": 83.328125,
+          "height": 37
+        },
+        "visible": "刪除：氣體｜SOURCE-RECORD-01 ｜ 2026/12/31 下午3:52:28\n還原\n永久刪除"
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "source-03-restored-empty.png",
+      "sha": "326bbaa95269a5b07d7893e71079f6d6a595d1704f6bbd1adb9c09e1d8f1807a",
+      "state": {
+        "recycle": 0,
+        "color": null,
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              682,
+              83.328125,
+              37
+            ]
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              213.328125,
+              334,
+              107.984375,
+              35
+            ]
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              936.328125,
+              62,
+              56.671875,
+              37
+            ]
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              682,
+              155.171875,
+              37
+            ]
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              682,
+              96.65625,
+              37
+            ]
+          },
+          "recyclePanel": {
+            "label": "回收區\n\n保留自行建立或修改的已刪除資料。可還原；永久刪除前再確認。\n\n目前沒有回收資料",
+            "rect": [
+              107,
+              684,
+              886,
+              111
+            ]
+          },
+          "recycleList": {
+            "label": "目前沒有回收資料",
+            "rect": [
+              120,
+              760,
+              860,
+              22
+            ]
+          }
+        }
+      },
+      "more": {
+        "visible": "目前沒有回收資料",
+        "restored": "公開隔離測試資料",
+        "kept": "保留的公開隔離測試資料"
+      },
+      "width": 1100,
+      "height": 900
+    }
+  ],
+  "dialogs": [
+    "已匯入並覆蓋",
+    "確定刪除氣體「SOURCE-RECORD-01」整筆資料？",
+    "已刪除「氣體：SOURCE-RECORD-01」。",
+    "確定永久刪除「刪除：氣體｜SOURCE-RECORD-01」？此動作無法還原。",
+    "將這筆回收資料還原到原本位置？"
+  ]
+}
