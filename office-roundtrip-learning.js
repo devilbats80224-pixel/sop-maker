@@ -19,7 +19,7 @@
   const topicKey=t=>JSON.stringify(t.imageIds||[]);
   for(const t of prior){titles.set(topicKey(t),t.title);for(const s of t.steps||[])if(s.evidence)steps.set(s.evidence,{action:s.action,result:s.result});}
   const rebuilt=T.draftTopics({...doc,topicDrafts:[]});
-  for(const t of rebuilt){const title=titles.get(topicKey(t));if(title!==undefined)t.title=title;for(const s of t.steps){const previous=steps.get(s.evidence);if(previous)Object.assign(s,previous);}t.edited=true;}
+  for(const t of rebuilt){const title=titles.get(topicKey(t));if(title!==undefined)t.title=title;const old=prior.find(x=>topicKey(x)===topicKey(t)),by=new Map(t.steps.map(x=>[x.evidence,x]));if(old?.steps.length===t.steps.length&&old.steps.every(x=>x.evidence&&by.has(x.evidence)))t.steps=old.steps.map((x,i)=>({...by.get(x.evidence),number:i+1}));for(const s of t.steps){const previous=steps.get(s.evidence);if(previous)Object.assign(s,previous);}t.edited=true;}
   doc.topicDrafts=rebuilt;return doc;
  }
  function applyCommitted(document,entries,records){

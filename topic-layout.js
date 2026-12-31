@@ -25,7 +25,7 @@ function draftTopics(doc){
   t.steps.push({number:t.steps.length+1,action:r.action||'',result:status==='reference'?((r.result||'原廠方法參考')+'；非現場動作證明'):r.result||'',imageIds:[a.id,b.id],evidence:r.key});
   t.key=t.signatures.join('|');
  }
- const assigned=new Set();return topics.map(t=>{const p=old.get(t.key),firstImageIds=t.imageIds.filter(id=>!assigned.has(id));firstImageIds.forEach(id=>assigned.add(id));const q={...t,firstImageIds};return p?.edited?{...q,title:p.title,steps:t.steps.map((s,i)=>({...s,action:p.steps?.[i]?.action??s.action,result:p.steps?.[i]?.result??s.result})),edited:true}:q;});
+ const assigned=new Set();return topics.map(t=>{const p=old.get(t.key),firstImageIds=t.imageIds.filter(id=>!assigned.has(id));firstImageIds.forEach(id=>assigned.add(id));const q={...t,firstImageIds};if(!p?.edited)return q;const by=new Map(t.steps.filter(x=>x.evidence).map(x=>[x.evidence,x])),oldRows=p.steps||[],ordered=by.size===t.steps.length&&oldRows.length===t.steps.length&&new Set(oldRows.map(x=>x.evidence)).size===by.size&&oldRows.every(x=>by.has(x.evidence))?oldRows.map(x=>by.get(x.evidence)):t.steps;return {...q,title:p.title,steps:ordered.map((s,i)=>{const prev=s.evidence?oldRows.find(x=>x.evidence===s.evidence):oldRows[i];return {...s,number:i+1,action:prev?.action??s.action,result:prev?.result??s.result};}),edited:true};});
 }
 function planPages(topic,images,{width,height,minimumScale=.52,measure,gap=18,heading=48}){
  if(!(width>0&&height>heading&&minimumScale>0&&minimumScale<=1&&typeof measure==='function'))throw new Error('Invalid page layout dimensions');
