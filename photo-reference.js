@@ -37,7 +37,7 @@
  }
  // Roles describe what the source figures actually show, not whether the
  // user's photographed procedure has been performed or is safe to perform.
- const pairRoles=Object.freeze({'state-to-documented-action':Object.freeze(['pre-action-state','documented-action']),'before-after-states':Object.freeze(['before-state','after-state']),'ordered-documented-actions':Object.freeze(['first-documented-action','next-documented-action'])});
+ const pairRoles=Object.freeze({'state-to-documented-action':Object.freeze(['pre-action-state','documented-action']),'before-after-states':Object.freeze(['before-state','after-state']),'ordered-documented-actions':Object.freeze(['first-documented-action','next-documented-action']),'documented-action-to-result-state':Object.freeze(['documented-action','after-state'])});
  const knownRole=r=>typeof r==='string'&&Object.hasOwn(pairRoles,r);
  const roleFields=['beforeFigure','afterFigure','beforeCaptionOrdinal','afterCaptionOrdinal'];
  const roleData=a=>a.pairRole===undefined?{}:{pairRole:a.pairRole,...Object.fromEntries(roleFields.map(k=>[k,a[k]])),...(a.stateLabelMembers?{stateLabelMembers:a.stateLabelMembers.map(m=>({ordinal:m.ordinal,sourceSHA:m.sourceSHA,targetSHA:m.targetSHA}))}:{})};
@@ -51,6 +51,7 @@
   if(role==='state-to-documented-action')return '原圖顯示待處理狀態與原廠示範動作，並非清潔完成結果。';
   if(role==='before-after-states')return '原廠圖僅示意處理前後的狀態；未拍到中間操作，不證明實際處理結果。';
   if(role==='ordered-documented-actions')return '兩圖為原廠先後示範的操作；並非處理前後的結果圖。';
+  if(role==='documented-action-to-result-state')return '原廠圖為示範動作與後續狀態；不是現場驗收結果，亦不證明照片中確曾執行該操作。';
   return '';
  }
  const box=b=>Array.isArray(b)&&b.length===4&&b.every(n=>Number.isFinite(n)&&Math.abs(n)<=1000000)&&b[2]>b[0]&&b[3]>b[1];
@@ -103,7 +104,7 @@
  // Only the exact public release asset may use abbreviated source
  // descriptions in place of full original sentences. A caller's imported
  // JSON or restored backup cannot opt in to this trusted summary route.
- const builtInPin='e2923aee0fba4ac13ea49012c617ea8f7ebc73830510aac80aff5401def44c1c';
+ const builtInPin='af15ad52a5d074535ea21a88ba9f9c31ad174758906d8d158e739258c6aadd43';
  const privateBuiltIns=new WeakSet(),freezeTree=x=>{if(x&&typeof x==='object'){for(const v of Object.values(x))freezeTree(v);Object.freeze(x);}return x;};
  function readBundle(value){return readBundleCore(value,false);}
  function readBuiltIn(value){if(digestText(JSON.stringify(value))!==builtInPin)throw Error('內建手冊索引校驗不符');const b=freezeTree(readBundleCore(value,true));privateBuiltIns.add(b);return b;}
