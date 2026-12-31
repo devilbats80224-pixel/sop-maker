@@ -1,0 +1,590 @@
+{
+  "sourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
+  "syntheticOnly": true,
+  "frames": [
+    {
+      "file": "mobile-01-typed.png",
+      "sha": "00d1f10416382df898f2480e4fac57a92d027e1b9cc02c648747e83d5398ede8",
+      "width": 390,
+      "height": 844,
+      "state": {
+        "currentType": "single",
+        "mode": "issue",
+        "barcode": "LAB-S-Z91",
+        "result": "名單已載入。",
+        "issue": "0",
+        "ret": "0",
+        "log": "",
+        "controls": {
+          ".scan-section .section-title": {
+            "rect": [
+              22,
+              9.5,
+              346,
+              27
+            ],
+            "text": "2. 掃描區",
+            "value": ""
+          },
+          ".summary-section .section-title": {
+            "rect": [
+              22,
+              457.390625,
+              346,
+              27
+            ],
+            "text": "3. 名單狀態總覽",
+            "value": ""
+          },
+          "#barcodeInput": {
+            "rect": [
+              22,
+              245.5,
+              346,
+              34
+            ],
+            "text": "",
+            "value": "LAB-S-Z91"
+          },
+          "#processScanBtn": {
+            "rect": [
+              22,
+              283.5,
+              80,
+              36
+            ],
+            "text": "處理掃描",
+            "value": ""
+          },
+          "#lastMessage": {
+            "rect": [
+              22,
+              427.390625,
+              346,
+              18
+            ],
+            "text": "名單已載入。",
+            "value": ""
+          },
+          "#sumIssue": {
+            "rect": [
+              279.421875,
+              496.390625,
+              8.59375,
+              19.5
+            ],
+            "text": "0",
+            "value": ""
+          },
+          "#sumReturn": {
+            "rect": [
+              172.5,
+              527.890625,
+              8.59375,
+              19.5
+            ],
+            "text": "0",
+            "value": ""
+          },
+          "#sumEnabled": {
+            "rect": [
+              101,
+              496.390625,
+              8.125,
+              19.5
+            ],
+            "text": "2",
+            "value": ""
+          }
+        }
+      }
+    },
+    {
+      "file": "mobile-02-success.png",
+      "sha": "5bd8a77b22f8b4177fc2f1b1d6bb9bd1ff1758d7c2bea6e8050df9cbd2605f28",
+      "width": 390,
+      "height": 844,
+      "state": {
+        "currentType": "single",
+        "mode": "issue",
+        "barcode": "",
+        "result": "[2026/12/31 17:04:02] 本期臂章種類：單月份，模式：發放，條碼：LAB-S-Z91，結果：已記錄為發放",
+        "issue": "1",
+        "ret": "0",
+        "log": "1\t2026/12/31 17:04:02\t單月份\t發放\tLAB-S-Z91\t測試人員甲\t教學課Z\t虛構單位\t\t虛構測試班別\t已記錄為發放\t撤銷",
+        "controls": {
+          ".scan-section .section-title": {
+            "rect": [
+              22,
+              9.5,
+              346,
+              27
+            ],
+            "text": "2. 掃描區",
+            "value": ""
+          },
+          ".summary-section .section-title": {
+            "rect": [
+              22,
+              475.390625,
+              346,
+              27
+            ],
+            "text": "3. 名單狀態總覽",
+            "value": ""
+          },
+          "#barcodeInput": {
+            "rect": [
+              22,
+              245.5,
+              346,
+              34
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#processScanBtn": {
+            "rect": [
+              22,
+              283.5,
+              80,
+              36
+            ],
+            "text": "處理掃描",
+            "value": ""
+          },
+          "#lastMessage": {
+            "rect": [
+              22,
+              427.390625,
+              346,
+              36
+            ],
+            "text": "[2026/12/31 17:04:02] 本期臂章種類：單月份，模式：發放，條碼：LAB-S-Z91，結果：已記錄為發放",
+            "value": ""
+          },
+          "#sumIssue": {
+            "rect": [
+              279.421875,
+              514.390625,
+              6.375,
+              19.5
+            ],
+            "text": "1",
+            "value": ""
+          },
+          "#sumReturn": {
+            "rect": [
+              172.5,
+              545.890625,
+              8.59375,
+              19.5
+            ],
+            "text": "0",
+            "value": ""
+          },
+          "#sumEnabled": {
+            "rect": [
+              101,
+              514.390625,
+              8.125,
+              19.5
+            ],
+            "text": "2",
+            "value": ""
+          }
+        }
+      }
+    },
+    {
+      "file": "mobile-03-duplicate-typed.png",
+      "sha": "ed218de4c119be83c8f68ee55a255dd653084d5f2b77caaf7c93e6f1684184dd",
+      "width": 390,
+      "height": 844,
+      "state": {
+        "currentType": "single",
+        "mode": "issue",
+        "barcode": "LAB-S-Z91",
+        "result": "[2026/12/31 17:04:02] 本期臂章種類：單月份，模式：發放，條碼：LAB-S-Z91，結果：已記錄為發放",
+        "issue": "1",
+        "ret": "0",
+        "log": "1\t2026/12/31 17:04:02\t單月份\t發放\tLAB-S-Z91\t測試人員甲\t教學課Z\t虛構單位\t\t虛構測試班別\t已記錄為發放\t撤銷",
+        "controls": {
+          ".scan-section .section-title": {
+            "rect": [
+              22,
+              9.5,
+              346,
+              27
+            ],
+            "text": "2. 掃描區",
+            "value": ""
+          },
+          ".summary-section .section-title": {
+            "rect": [
+              22,
+              475.390625,
+              346,
+              27
+            ],
+            "text": "3. 名單狀態總覽",
+            "value": ""
+          },
+          "#barcodeInput": {
+            "rect": [
+              22,
+              245.5,
+              346,
+              34
+            ],
+            "text": "",
+            "value": "LAB-S-Z91"
+          },
+          "#processScanBtn": {
+            "rect": [
+              22,
+              283.5,
+              80,
+              36
+            ],
+            "text": "處理掃描",
+            "value": ""
+          },
+          "#lastMessage": {
+            "rect": [
+              22,
+              427.390625,
+              346,
+              36
+            ],
+            "text": "[2026/12/31 17:04:02] 本期臂章種類：單月份，模式：發放，條碼：LAB-S-Z91，結果：已記錄為發放",
+            "value": ""
+          },
+          "#sumIssue": {
+            "rect": [
+              279.421875,
+              514.390625,
+              6.375,
+              19.5
+            ],
+            "text": "1",
+            "value": ""
+          },
+          "#sumReturn": {
+            "rect": [
+              172.5,
+              545.890625,
+              8.59375,
+              19.5
+            ],
+            "text": "0",
+            "value": ""
+          },
+          "#sumEnabled": {
+            "rect": [
+              101,
+              514.390625,
+              8.125,
+              19.5
+            ],
+            "text": "2",
+            "value": ""
+          }
+        }
+      }
+    },
+    {
+      "file": "mobile-04-duplicate.png",
+      "sha": "da0d0fc0cef98c128a7cafc32e1f66baee851e6ecce2f94cf39a74dcb03b4055",
+      "width": 390,
+      "height": 844,
+      "state": {
+        "currentType": "single",
+        "mode": "issue",
+        "barcode": "",
+        "result": "[2026/12/31 17:04:02] 本期臂章種類：單月份，模式：發放，條碼：LAB-S-Z91，結果：重複掃描",
+        "issue": "1",
+        "ret": "0",
+        "log": "2\t2026/12/31 17:04:02\t單月份\t發放\tLAB-S-Z91\t測試人員甲\t教學課Z\t虛構單位\t\t虛構測試班別\t重複掃描\t",
+        "controls": {
+          ".scan-section .section-title": {
+            "rect": [
+              22,
+              9.5,
+              346,
+              27
+            ],
+            "text": "2. 掃描區",
+            "value": ""
+          },
+          ".summary-section .section-title": {
+            "rect": [
+              22,
+              475.390625,
+              346,
+              27
+            ],
+            "text": "3. 名單狀態總覽",
+            "value": ""
+          },
+          "#barcodeInput": {
+            "rect": [
+              22,
+              245.5,
+              346,
+              34
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#processScanBtn": {
+            "rect": [
+              22,
+              283.5,
+              80,
+              36
+            ],
+            "text": "處理掃描",
+            "value": ""
+          },
+          "#lastMessage": {
+            "rect": [
+              22,
+              427.390625,
+              346,
+              36
+            ],
+            "text": "[2026/12/31 17:04:02] 本期臂章種類：單月份，模式：發放，條碼：LAB-S-Z91，結果：重複掃描",
+            "value": ""
+          },
+          "#sumIssue": {
+            "rect": [
+              279.421875,
+              514.390625,
+              6.375,
+              19.5
+            ],
+            "text": "1",
+            "value": ""
+          },
+          "#sumReturn": {
+            "rect": [
+              172.5,
+              545.890625,
+              8.59375,
+              19.5
+            ],
+            "text": "0",
+            "value": ""
+          },
+          "#sumEnabled": {
+            "rect": [
+              101,
+              514.390625,
+              8.125,
+              19.5
+            ],
+            "text": "2",
+            "value": ""
+          }
+        }
+      }
+    },
+    {
+      "file": "mobile-05-unknown-typed.png",
+      "sha": "830143ba91386bd53146faa46982522c46f60ddb8fe033d2d03d39488e8f76e4",
+      "width": 390,
+      "height": 844,
+      "state": {
+        "currentType": "single",
+        "mode": "issue",
+        "barcode": "LAB-S-Z99",
+        "result": "[2026/12/31 17:04:02] 本期臂章種類：單月份，模式：發放，條碼：LAB-S-Z91，結果：重複掃描",
+        "issue": "1",
+        "ret": "0",
+        "log": "2\t2026/12/31 17:04:02\t單月份\t發放\tLAB-S-Z91\t測試人員甲\t教學課Z\t虛構單位\t\t虛構測試班別\t重複掃描\t",
+        "controls": {
+          ".scan-section .section-title": {
+            "rect": [
+              22,
+              9.5,
+              346,
+              27
+            ],
+            "text": "2. 掃描區",
+            "value": ""
+          },
+          ".summary-section .section-title": {
+            "rect": [
+              22,
+              475.390625,
+              346,
+              27
+            ],
+            "text": "3. 名單狀態總覽",
+            "value": ""
+          },
+          "#barcodeInput": {
+            "rect": [
+              22,
+              245.5,
+              346,
+              34
+            ],
+            "text": "",
+            "value": "LAB-S-Z99"
+          },
+          "#processScanBtn": {
+            "rect": [
+              22,
+              283.5,
+              80,
+              36
+            ],
+            "text": "處理掃描",
+            "value": ""
+          },
+          "#lastMessage": {
+            "rect": [
+              22,
+              427.390625,
+              346,
+              36
+            ],
+            "text": "[2026/12/31 17:04:02] 本期臂章種類：單月份，模式：發放，條碼：LAB-S-Z91，結果：重複掃描",
+            "value": ""
+          },
+          "#sumIssue": {
+            "rect": [
+              279.421875,
+              514.390625,
+              6.375,
+              19.5
+            ],
+            "text": "1",
+            "value": ""
+          },
+          "#sumReturn": {
+            "rect": [
+              172.5,
+              545.890625,
+              8.59375,
+              19.5
+            ],
+            "text": "0",
+            "value": ""
+          },
+          "#sumEnabled": {
+            "rect": [
+              101,
+              514.390625,
+              8.125,
+              19.5
+            ],
+            "text": "2",
+            "value": ""
+          }
+        }
+      }
+    },
+    {
+      "file": "mobile-06-unknown.png",
+      "sha": "7d684b84b3bfcad861df3f508cf4bb72b55c3b8b8216e4fd3cf51fe4df6bffae",
+      "width": 390,
+      "height": 844,
+      "state": {
+        "currentType": "single",
+        "mode": "issue",
+        "barcode": "",
+        "result": "[2026/12/31 17:04:02] 本期臂章種類：單月份，模式：發放，條碼：LAB-S-Z99，結果：名單中找不到或該列未啟用",
+        "issue": "1",
+        "ret": "0",
+        "log": "3\t2026/12/31 17:04:02\t單月份\t發放\tLAB-S-Z99\t\t\t\t\t虛構測試班別\t名單中找不到或該列未啟用\t撤銷",
+        "controls": {
+          ".scan-section .section-title": {
+            "rect": [
+              22,
+              9.5,
+              346,
+              27
+            ],
+            "text": "2. 掃描區",
+            "value": ""
+          },
+          ".summary-section .section-title": {
+            "rect": [
+              22,
+              475.390625,
+              346,
+              27
+            ],
+            "text": "3. 名單狀態總覽",
+            "value": ""
+          },
+          "#barcodeInput": {
+            "rect": [
+              22,
+              245.5,
+              346,
+              34
+            ],
+            "text": "",
+            "value": ""
+          },
+          "#processScanBtn": {
+            "rect": [
+              22,
+              283.5,
+              80,
+              36
+            ],
+            "text": "處理掃描",
+            "value": ""
+          },
+          "#lastMessage": {
+            "rect": [
+              22,
+              427.390625,
+              346,
+              36
+            ],
+            "text": "[2026/12/31 17:04:02] 本期臂章種類：單月份，模式：發放，條碼：LAB-S-Z99，結果：名單中找不到或該列未啟用",
+            "value": ""
+          },
+          "#sumIssue": {
+            "rect": [
+              279.421875,
+              514.390625,
+              6.375,
+              19.5
+            ],
+            "text": "1",
+            "value": ""
+          },
+          "#sumReturn": {
+            "rect": [
+              172.5,
+              545.890625,
+              8.59375,
+              19.5
+            ],
+            "text": "0",
+            "value": ""
+          },
+          "#sumEnabled": {
+            "rect": [
+              101,
+              514.390625,
+              8.125,
+              19.5
+            ],
+            "text": "2",
+            "value": ""
+          }
+        }
+      }
+    }
+  ],
+  "workbookSHA": "ec2a9347dbdc2bc109f6efeac1dce5a0f04693f187a34cfbf60c45f6935f87ae",
+  "recordCount": 2
+}
