@@ -58,3 +58,9 @@ test('roundtrip manifest survives Office-style custom XML part renaming if its i
  out.file('customXml/item9.xml',xml);out.remove('customXml/itemSopRoundtrip.xml');out.file('word/_rels/document.xml.rels',(await out.file('word/_rels/document.xml.rels').async('string')).replace('itemSopRoundtrip.xml','item9.xml'));
  assert.equal((await R.readManifest(out,'docx',C.validate)).exportId,'rename1');out.file('word/_rels/document.xml.rels','<Relationships></Relationships>');await assert.rejects(R.readManifest(out,'docx',C.validate),/關聯遺失/);
 });
+test('source identity names are stable when unrelated native object order changes, and stripped metadata can use chosen matching original only',()=>{
+ const a=R.createRegistry(doc,'pptx',{id:'export123'}),n=a.ref('step-title',{stepId:image.id,baseline:'原始畫面'});a.ref('document-title',{baseline:'主題'});const b=R.createRegistry(doc,'pptx',{id:'export123'});b.ref('document-title',{baseline:'主題'});assert.equal(b.ref('step-title',{stepId:image.id,baseline:'原始畫面'}),n);
+ const raw={status:'unbound',objects:[{name:n,kind:'shape',text:'新名稱'}],revisionSHA:'a'.repeat(64)};
+ const result=R.assistOriginal(raw,a.snapshot());assert.equal(result.assistedOriginal,true);assert.equal(result.changes.length,0,'without source image proof do not accept revised step');assert.ok(result.held.length);
+ const wrong=R.createRegistry(doc,'pptx',{id:'other123'});wrong.ref('step-title',{stepId:image.id,baseline:'原始畫面'});assert.throws(()=>R.assistOriginal(raw,wrong.snapshot()),/識別不符/);
+});

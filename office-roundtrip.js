@@ -1,6 +1,7 @@
 (function(root){
  'use strict';
  const schema='sop-office-roundtrip-v1',part='customXml/itemSopRoundtrip.xml',ns='urn:sop-maker:roundtrip:v1',relationship='http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml';
+ const stableDigest=typeof module==='object'&&module.exports?require('./photo-reference.js').digestText:root.SopPhotoReference?.digestText;
  const types=new Set(['media','document-title','step-title','step-note','topic-title','topic-row','mark-label','mark-shape','mark-badge']);
  const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/u.test(x);
  const clone=x=>JSON.parse(JSON.stringify(x)),encode=x=>new TextEncoder().encode(x),decode=x=>new TextDecoder().decode(x);
@@ -21,7 +22,7 @@
  function createRegistry(doc,format,{id=crypto.randomUUID().replaceAll('-','').slice(0,16)}={}){
   if(!['pptx','docx','html'].includes(format)||!/[a-z0-9]{6,32}/u.test(id))throw Error('回匯格式或識別碼不正確');
   const manifest={schema,format,exportId:id,sourceDoc:sourceDocument(doc),refs:{}};
-  return {ref(kind,meta={}){if(!types.has(kind))throw Error('不支援的回匯物件類型');const name='SOPRT_'+id+'_'+String(Object.keys(manifest.refs).length+1).padStart(5,'0');manifest.refs[name]={...clone(meta),kind};return name;},snapshot:()=>clone(manifest)};
+  const repeats=new Map();return {ref(kind,meta={}){if(!types.has(kind))throw Error('不支援的回匯物件類型');const identity=Object.fromEntries(['stepId','markId','topicKey','rowEvidence','imageSHA','imageIds','baseline','value','geometry','label','lineWidth','fontSize','mediaRef'].filter(k=>meta[k]!==undefined).map(k=>[k,meta[k]])),fingerprint=stableDigest?stableDigest(JSON.stringify([kind,identity])).slice(0,24):Object.keys(manifest.refs).length.toString(36),count=(repeats.get(fingerprint)||0)+1;repeats.set(fingerprint,count);const name='SOPRT_'+id+'_'+fingerprint+'_'+count;manifest.refs[name]={...clone(meta),kind};return name;},snapshot:()=>clone(manifest)};
  }
  const safeXML=s=>{if(typeof s!=='string'||/<!DOCTYPE|<!ENTITY/i.test(s))throw Error('Office XML 含不可使用的宣告');return s;};
  function parseXML(text){safeXML(text);if(typeof DOMParser!=='function')throw Error('需在瀏覽器解析 Office XML');const d=new DOMParser().parseFromString(text,'application/xml');if(d.getElementsByTagName('parsererror').length)throw Error('Office XML 格式不完整');return d;}
@@ -155,7 +156,7 @@
   }
   // Step order is a document revision, not proof of a physical action.
   // Only unique, source-proven native row identities may establish order.
-  const position=(x,y)=>(x.page??0)-(y.page??0)||(x.order??0)-(y.order??0);
+  const position=(x,y)=>(x.page??0)-(y.page??0)||(x.page!==null&&x.geometry&&y.geometry?(x.geometry.y-y.geometry.y||x.geometry.x-y.geometry.x):0)||(x.order??0)-(y.order??0);
   for(const t of manifest.sourceDoc.topicDrafts||[]){
    const expected=(t.steps||[]).map(x=>x.evidence).filter(Boolean);if(expected.length<2||new Set(expected).size!==expected.length)continue;
    const entries=Object.entries(manifest.refs).filter(([,m])=>m.kind==='topic-row'&&m.topicKey===t.key&&expected.includes(m.rowEvidence));
@@ -179,7 +180,12 @@
   return {status:'review',manifest,changes:accepted,held,unchanged,verifiedMedia:[...verifiedSteps]};
  }
  async function inspect(value,format,Zip,validateDoc){
-  const zip=await Zip.loadAsync(value),manifest=await readManifest(zip,format,validateDoc),objects=format==='pptx'?await extractPptx(zip):format==='docx'?await extractDocx(zip):[];return {...diffObjects(manifest,objects),revisionSHA:await digest(value)};
+  const zip=await Zip.loadAsync(value),manifest=await readManifest(zip,format,validateDoc),objects=format==='pptx'?await extractPptx(zip):format==='docx'?await extractDocx(zip):[];return {...diffObjects(manifest,objects),objects,revisionSHA:await digest(value)};
+ }
+ function assistOriginal(unbound,manifest){
+  if(unbound?.status!=='unbound'||!Array.isArray(unbound.objects)||!manifest?.refs)throw Error('沒有可核對的原SOP來源');
+  const prefix='SOPRT_'+manifest.exportId+'_';if(!unbound.objects.some(o=>typeof o.name==='string'&&o.name.startsWith(prefix)&&manifest.refs[o.name]))throw Error('指定原SOP與修訂檔物件識別不符');
+  return {...diffObjects(manifest,unbound.objects),objects:unbound.objects,revisionSHA:unbound.revisionSHA,assistedOriginal:true};
  }
  function applyReviewed(review,names,confirmed){
   if(confirmed!==true||review?.status!=='review')throw Error('須明確確認修訂內容');
@@ -224,5 +230,5 @@
    }
   }return [...out.values()];
  }
- const api={schema,part,createRegistry,pack,readManifest,relativeRect,splitRow,digest,parseXML,sourceDocument,extractPptx,extractDocx,diffObjects,inspect,applyReviewed,caseDrafts,pendingCases};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopOfficeRoundtrip=api;
+ const api={schema,part,createRegistry,pack,readManifest,relativeRect,splitRow,digest,parseXML,sourceDocument,extractPptx,extractDocx,diffObjects,inspect,assistOriginal,applyReviewed,caseDrafts,pendingCases};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopOfficeRoundtrip=api;
 })(globalThis);
