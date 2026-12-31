@@ -1,0 +1,2141 @@
+{
+  "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+  "sourceHashes": {
+    "index.html": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+    "app.js": "ed434f41582b8525e05d7f7e0753ce457ee0ea7c0619e932008aec786c07699c",
+    "style.css": "ed38425be339f126447cadcd2eac09532a71996c85f309277b3ddad5b38f44d3",
+    "local-reader.js": "118874da8f4a67a6812906eaeb581199efd596b25ac36fd30911a936121d1b4d",
+    "manifest.webmanifest": "539019ad73b5254884e18e1925c2551bb01b8357b8521e466aef2a2e05f52c1e",
+    "icon-180.png": "19532d350dda36118a93b967e8a2b6aa347867cdebd3e745741c6e760b1e3837",
+    "icon-192.png": "510865af57a66a6e543a1cdf3b11c563dfdf5434ef284d41d6c9eef67c396acc",
+    "icon-512.png": "24c44c22d08366e4d5025f189a6f43d9baba9725682f52b9dbe4a1ae169a1fd4"
+  },
+  "syntheticOnly": true,
+  "originalFilesUntouched": true,
+  "externalRequests": 0,
+  "frames": [
+    {
+      "file": "desktop-01-list.png",
+      "sha": "1978700b1e7705f8a26614e5dd58ebaaea7c12024af6a470e35ab02c909c118e",
+      "width": 1280,
+      "height": 1000,
+      "state": {
+        "query": "",
+        "summary": "2 / 2 份 · 2 個子分類",
+        "cardNames": [
+          "TXT\nALPHA-TRAINING\n01-Public\n›",
+          "TXT\nBETA-GUIDE\n02-Guide\n›"
+        ],
+        "favorite": 0,
+        "activePreview": false,
+        "previewTitle": "",
+        "previewText": "",
+        "folder": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+        "clearResult": "",
+        "warning": "",
+        "controls": {
+          "#query": {
+            "rect": [
+              314.046875,
+              329.25,
+              879.546875,
+              18
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .open": {
+            "rect": [
+              285.390625,
+              668,
+              898.21875,
+              61
+            ],
+            "text": "TXT\nALPHA-TRAINING\n01-Public\n›",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .star": {
+            "rect": [
+              1183.609375,
+              668,
+              46,
+              61
+            ],
+            "text": "☆",
+            "value": "",
+            "pressed": "false",
+            "visible": true
+          },
+          "#summary": {
+            "rect": [
+              1132.40625,
+              592.5,
+              109.203125,
+              17
+            ],
+            "text": "2 / 2 份 · 2 個子分類",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#preview-title": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#frames": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#minimize": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "−",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#quick [data-mode=\"favorites\"]": {
+            "rect": [
+              18,
+              232.6875,
+              199,
+              38
+            ],
+            "text": "☆\n我的收藏",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#quick [data-mode=\"all\"]": {
+            "rect": [
+              18,
+              192.6875,
+              199,
+              38
+            ],
+            "text": "▦\n全部手冊",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage": {
+            "rect": [
+              273.390625,
+              373,
+              968.21875,
+              53.5
+            ],
+            "text": "設定",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-clear": {
+            "rect": [
+              287.140625,
+              803.75,
+              116,
+              37
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-apply": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-warning": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-result": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "[data-storage-clear=\"folder\"]": {
+            "rect": [
+              303.140625,
+              771.25,
+              13,
+              13
+            ],
+            "text": "",
+            "value": "on",
+            "pressed": null,
+            "visible": true
+          },
+          "[data-storage-amount=\"favorites\"]": {
+            "rect": [
+              393.140625,
+              747.25,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#folder-state": {
+            "rect": [
+              273.390625,
+              213.25,
+              968.21875,
+              17
+            ],
+            "text": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#items": {
+            "rect": [
+              273.390625,
+              621,
+              968.21875,
+              256
+            ],
+            "text": "01-Public1 份\nTXT\nALPHA-TRAINING\n01-Public\n›\n☆\n02-Guide1 份\nTXT\nBETA-GUIDE\n02-Guide\n›\n☆",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          }
+        }
+      }
+    },
+    {
+      "file": "desktop-02-search.png",
+      "sha": "58c4087780b18520f9801ace288122200544048bf7d5656179bec7386ecb1b1e",
+      "width": 1280,
+      "height": 1000,
+      "state": {
+        "query": "ALPHA-TRAINING",
+        "summary": "1 / 2 份 · 1 個子分類",
+        "cardNames": [
+          "TXT\nALPHA-TRAINING\n01-Public\n›"
+        ],
+        "favorite": 0,
+        "activePreview": false,
+        "previewTitle": "",
+        "previewText": "",
+        "folder": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+        "clearResult": "",
+        "warning": "",
+        "controls": {
+          "#query": {
+            "rect": [
+              314.046875,
+              329.25,
+              879.546875,
+              18
+            ],
+            "text": "",
+            "value": "ALPHA-TRAINING",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .open": {
+            "rect": [
+              285.390625,
+              668,
+              898.21875,
+              61
+            ],
+            "text": "TXT\nALPHA-TRAINING\n01-Public\n›",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .star": {
+            "rect": [
+              1183.609375,
+              668,
+              46,
+              61
+            ],
+            "text": "☆",
+            "value": "",
+            "pressed": "false",
+            "visible": true
+          },
+          "#summary": {
+            "rect": [
+              1135.765625,
+              592.5,
+              105.84375,
+              17
+            ],
+            "text": "1 / 2 份 · 1 個子分類",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#preview-title": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#frames": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#minimize": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "−",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#quick [data-mode=\"favorites\"]": {
+            "rect": [
+              18,
+              232.6875,
+              199,
+              38
+            ],
+            "text": "☆\n我的收藏",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#quick [data-mode=\"all\"]": {
+            "rect": [
+              18,
+              192.6875,
+              199,
+              38
+            ],
+            "text": "▦\n全部手冊",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage": {
+            "rect": [
+              273.390625,
+              373,
+              968.21875,
+              53.5
+            ],
+            "text": "設定",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-clear": {
+            "rect": [
+              287.140625,
+              803.75,
+              116,
+              37
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-apply": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-warning": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-result": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "[data-storage-clear=\"folder\"]": {
+            "rect": [
+              303.140625,
+              771.25,
+              13,
+              13
+            ],
+            "text": "",
+            "value": "on",
+            "pressed": null,
+            "visible": true
+          },
+          "[data-storage-amount=\"favorites\"]": {
+            "rect": [
+              393.140625,
+              747.25,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#folder-state": {
+            "rect": [
+              273.390625,
+              213.25,
+              968.21875,
+              17
+            ],
+            "text": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#items": {
+            "rect": [
+              273.390625,
+              621,
+              968.21875,
+              122
+            ],
+            "text": "01-Public1 份\nTXT\nALPHA-TRAINING\n01-Public\n›\n☆",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          }
+        }
+      }
+    },
+    {
+      "file": "desktop-03-preview.png",
+      "sha": "3deaa0335fa5c25f7ec553e74947a52836482f5e3172fbb19a144cd969a0e794",
+      "width": 1280,
+      "height": 1000,
+      "state": {
+        "query": "ALPHA-TRAINING",
+        "summary": "1 / 2 份 · 1 個子分類",
+        "cardNames": [
+          "TXT\nALPHA-TRAINING\n01-Public\n›"
+        ],
+        "favorite": 0,
+        "activePreview": true,
+        "previewTitle": "ALPHA-TRAINING",
+        "previewText": "PUBLIC SYNTHETIC TRAINING ONLY\nSample preview text.",
+        "folder": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+        "clearResult": "",
+        "warning": "",
+        "controls": {
+          "#query": {
+            "rect": [
+              314.046875,
+              275.25,
+              879.546875,
+              18
+            ],
+            "text": "",
+            "value": "ALPHA-TRAINING",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .open": {
+            "rect": [
+              285.390625,
+              614,
+              898.21875,
+              61
+            ],
+            "text": "TXT\nALPHA-TRAINING\n01-Public\n›",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .star": {
+            "rect": [
+              1183.609375,
+              614,
+              46,
+              61
+            ],
+            "text": "☆",
+            "value": "",
+            "pressed": "false",
+            "visible": true
+          },
+          "#summary": {
+            "rect": [
+              1135.765625,
+              538.5,
+              105.84375,
+              17
+            ],
+            "text": "1 / 2 份 · 1 個子分類",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#preview-title": {
+            "rect": [
+              8,
+              10,
+              820.125,
+              20
+            ],
+            "text": "ALPHA-TRAINING",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#frames": {
+            "rect": [
+              0,
+              41,
+              1280,
+              959
+            ],
+            "text": "PUBLIC SYNTHETIC TRAINING ONLY\nSample preview text.",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#minimize": {
+            "rect": [
+              1200,
+              4,
+              34,
+              32
+            ],
+            "text": "−",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#quick [data-mode=\"favorites\"]": {
+            "rect": [
+              18,
+              178.6875,
+              199,
+              38
+            ],
+            "text": "☆\n我的收藏",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#quick [data-mode=\"all\"]": {
+            "rect": [
+              18,
+              138.6875,
+              199,
+              38
+            ],
+            "text": "▦\n全部手冊",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage": {
+            "rect": [
+              273.390625,
+              319,
+              968.21875,
+              53.5
+            ],
+            "text": "設定",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-clear": {
+            "rect": [
+              287.140625,
+              749.75,
+              116,
+              37
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-apply": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-warning": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-result": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "[data-storage-clear=\"folder\"]": {
+            "rect": [
+              303.140625,
+              717.25,
+              13,
+              13
+            ],
+            "text": "",
+            "value": "on",
+            "pressed": null,
+            "visible": true
+          },
+          "[data-storage-amount=\"favorites\"]": {
+            "rect": [
+              393.140625,
+              684.75,
+              67.453125,
+              17
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#folder-state": {
+            "rect": [
+              273.390625,
+              159.25,
+              968.21875,
+              17
+            ],
+            "text": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#items": {
+            "rect": [
+              273.390625,
+              567,
+              968.21875,
+              122
+            ],
+            "text": "01-Public1 份\nTXT\nALPHA-TRAINING\n01-Public\n›\n☆",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          }
+        }
+      }
+    },
+    {
+      "file": "desktop-04-unstarred.png",
+      "sha": "37c3518c5a3cf4aca65d25704f51e79df113d49ee837e8674c54c1782f5fdbce",
+      "width": 1280,
+      "height": 1000,
+      "state": {
+        "query": "",
+        "summary": "2 / 2 份 · 2 個子分類",
+        "cardNames": [
+          "TXT\nALPHA-TRAINING\n01-Public\n›",
+          "TXT\nBETA-GUIDE\n02-Guide\n›"
+        ],
+        "favorite": 0,
+        "activePreview": false,
+        "previewTitle": "ALPHA-TRAINING",
+        "previewText": "PUBLIC SYNTHETIC TRAINING ONLY\nSample preview text.",
+        "folder": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+        "clearResult": "",
+        "warning": "",
+        "controls": {
+          "#query": {
+            "rect": [
+              314.046875,
+              329.25,
+              879.546875,
+              18
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .open": {
+            "rect": [
+              285.390625,
+              668,
+              898.21875,
+              61
+            ],
+            "text": "TXT\nALPHA-TRAINING\n01-Public\n›",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .star": {
+            "rect": [
+              1183.609375,
+              668,
+              46,
+              61
+            ],
+            "text": "☆",
+            "value": "",
+            "pressed": "false",
+            "visible": true
+          },
+          "#summary": {
+            "rect": [
+              1132.40625,
+              592.5,
+              109.203125,
+              17
+            ],
+            "text": "2 / 2 份 · 2 個子分類",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#preview-title": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "ALPHA-TRAINING",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#frames": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "PUBLIC SYNTHETIC TRAINING ONLY\nSample preview text.",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#minimize": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "−",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#quick [data-mode=\"favorites\"]": {
+            "rect": [
+              18,
+              232.6875,
+              199,
+              38
+            ],
+            "text": "☆\n我的收藏",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#quick [data-mode=\"all\"]": {
+            "rect": [
+              18,
+              192.6875,
+              199,
+              38
+            ],
+            "text": "▦\n全部手冊",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage": {
+            "rect": [
+              273.390625,
+              373,
+              968.21875,
+              53.5
+            ],
+            "text": "設定",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-clear": {
+            "rect": [
+              287.140625,
+              803.75,
+              116,
+              37
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-apply": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-warning": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-result": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "[data-storage-clear=\"folder\"]": {
+            "rect": [
+              303.140625,
+              771.25,
+              13,
+              13
+            ],
+            "text": "",
+            "value": "on",
+            "pressed": null,
+            "visible": true
+          },
+          "[data-storage-amount=\"favorites\"]": {
+            "rect": [
+              393.140625,
+              738.75,
+              67.453125,
+              17
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#folder-state": {
+            "rect": [
+              273.390625,
+              213.25,
+              968.21875,
+              17
+            ],
+            "text": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#items": {
+            "rect": [
+              273.390625,
+              621,
+              968.21875,
+              256
+            ],
+            "text": "01-Public1 份\nTXT\nALPHA-TRAINING\n01-Public\n›\n☆\n02-Guide1 份\nTXT\nBETA-GUIDE\n02-Guide\n›\n☆",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          }
+        }
+      }
+    },
+    {
+      "file": "desktop-05-starred.png",
+      "sha": "a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65",
+      "width": 1280,
+      "height": 1000,
+      "state": {
+        "query": "",
+        "summary": "2 / 2 份 · 2 個子分類",
+        "cardNames": [
+          "TXT\nALPHA-TRAINING\n01-Public\n›",
+          "TXT\nBETA-GUIDE\n02-Guide\n›"
+        ],
+        "favorite": 1,
+        "activePreview": false,
+        "previewTitle": "ALPHA-TRAINING",
+        "previewText": "PUBLIC SYNTHETIC TRAINING ONLY\nSample preview text.",
+        "folder": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+        "clearResult": "",
+        "warning": "",
+        "controls": {
+          "#query": {
+            "rect": [
+              314.046875,
+              329.25,
+              879.546875,
+              18
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .open": {
+            "rect": [
+              285.390625,
+              668,
+              898.21875,
+              61
+            ],
+            "text": "TXT\nALPHA-TRAINING\n01-Public\n›",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .star": {
+            "rect": [
+              1183.609375,
+              668,
+              46,
+              61
+            ],
+            "text": "★",
+            "value": "",
+            "pressed": "true",
+            "visible": true
+          },
+          "#summary": {
+            "rect": [
+              1132.40625,
+              592.5,
+              109.203125,
+              17
+            ],
+            "text": "2 / 2 份 · 2 個子分類",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#preview-title": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "ALPHA-TRAINING",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#frames": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "PUBLIC SYNTHETIC TRAINING ONLY\nSample preview text.",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#minimize": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "−",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#quick [data-mode=\"favorites\"]": {
+            "rect": [
+              18,
+              232.6875,
+              199,
+              38
+            ],
+            "text": "☆\n我的收藏",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#quick [data-mode=\"all\"]": {
+            "rect": [
+              18,
+              192.6875,
+              199,
+              38
+            ],
+            "text": "▦\n全部手冊",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage": {
+            "rect": [
+              273.390625,
+              373,
+              968.21875,
+              53.5
+            ],
+            "text": "設定",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-clear": {
+            "rect": [
+              287.140625,
+              803.75,
+              116,
+              37
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-apply": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-warning": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-result": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "[data-storage-clear=\"folder\"]": {
+            "rect": [
+              303.140625,
+              771.25,
+              13,
+              13
+            ],
+            "text": "",
+            "value": "on",
+            "pressed": null,
+            "visible": true
+          },
+          "[data-storage-amount=\"favorites\"]": {
+            "rect": [
+              393.140625,
+              738.75,
+              72.984375,
+              17
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#folder-state": {
+            "rect": [
+              273.390625,
+              213.25,
+              968.21875,
+              17
+            ],
+            "text": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#items": {
+            "rect": [
+              273.390625,
+              621,
+              968.21875,
+              256
+            ],
+            "text": "01-Public1 份\nTXT\nALPHA-TRAINING\n01-Public\n›\n★\n02-Guide1 份\nTXT\nBETA-GUIDE\n02-Guide\n›\n☆",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          }
+        }
+      }
+    },
+    {
+      "file": "desktop-06-favorites.png",
+      "sha": "258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790",
+      "width": 1280,
+      "height": 1000,
+      "state": {
+        "query": "",
+        "summary": "1 / 2 份",
+        "cardNames": [
+          "TXT\nALPHA-TRAINING\n01-Public\n›"
+        ],
+        "favorite": 1,
+        "activePreview": false,
+        "previewTitle": "ALPHA-TRAINING",
+        "previewText": "PUBLIC SYNTHETIC TRAINING ONLY\nSample preview text.",
+        "folder": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+        "clearResult": "",
+        "warning": "",
+        "controls": {
+          "#query": {
+            "rect": [
+              314.046875,
+              329.25,
+              879.546875,
+              18
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .open": {
+            "rect": [
+              274.390625,
+              622,
+              920.21875,
+              61
+            ],
+            "text": "TXT\nALPHA-TRAINING\n01-Public\n›",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .star": {
+            "rect": [
+              1194.609375,
+              622,
+              46,
+              61
+            ],
+            "text": "★",
+            "value": "",
+            "pressed": "true",
+            "visible": true
+          },
+          "#summary": {
+            "rect": [
+              1203.015625,
+              592.5,
+              38.59375,
+              17
+            ],
+            "text": "1 / 2 份",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#preview-title": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "ALPHA-TRAINING",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#frames": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "PUBLIC SYNTHETIC TRAINING ONLY\nSample preview text.",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#minimize": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "−",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#quick [data-mode=\"favorites\"]": {
+            "rect": [
+              18,
+              232.6875,
+              199,
+              38
+            ],
+            "text": "☆\n我的收藏",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#quick [data-mode=\"all\"]": {
+            "rect": [
+              18,
+              192.6875,
+              199,
+              38
+            ],
+            "text": "▦\n全部手冊",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage": {
+            "rect": [
+              273.390625,
+              373,
+              968.21875,
+              53.5
+            ],
+            "text": "設定",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-clear": {
+            "rect": [
+              287.140625,
+              803.75,
+              116,
+              37
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-apply": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-warning": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-result": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "[data-storage-clear=\"folder\"]": {
+            "rect": [
+              303.140625,
+              771.25,
+              13,
+              13
+            ],
+            "text": "",
+            "value": "on",
+            "pressed": null,
+            "visible": true
+          },
+          "[data-storage-amount=\"favorites\"]": {
+            "rect": [
+              393.140625,
+              738.75,
+              72.984375,
+              17
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#folder-state": {
+            "rect": [
+              273.390625,
+              213.25,
+              968.21875,
+              17
+            ],
+            "text": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#items": {
+            "rect": [
+              273.390625,
+              621,
+              968.21875,
+              63
+            ],
+            "text": "TXT\nALPHA-TRAINING\n01-Public\n›\n★",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          }
+        }
+      }
+    },
+    {
+      "file": "desktop-07-clear-selected.png",
+      "sha": "7cec089e88733dcf83a0391dfca71cf1f6730683e0eb2f22b095b14c82db314c",
+      "width": 1280,
+      "height": 1000,
+      "state": {
+        "query": "",
+        "summary": "2 / 2 份 · 2 個子分類",
+        "cardNames": [
+          "TXT\nALPHA-TRAINING\n01-Public\n›",
+          "TXT\nBETA-GUIDE\n02-Guide\n›"
+        ],
+        "favorite": 1,
+        "activePreview": false,
+        "previewTitle": "ALPHA-TRAINING",
+        "previewText": "PUBLIC SYNTHETIC TRAINING ONLY\nSample preview text.",
+        "folder": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+        "clearResult": "",
+        "warning": "",
+        "controls": {
+          "#query": {
+            "rect": [
+              314.046875,
+              5.25,
+              879.546875,
+              18
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .open": {
+            "rect": [
+              285.390625,
+              769,
+              898.21875,
+              61
+            ],
+            "text": "TXT\nALPHA-TRAINING\n01-Public\n›",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .star": {
+            "rect": [
+              1183.609375,
+              769,
+              46,
+              61
+            ],
+            "text": "★",
+            "value": "",
+            "pressed": "true",
+            "visible": true
+          },
+          "#summary": {
+            "rect": [
+              1132.40625,
+              693.5,
+              109.203125,
+              17
+            ],
+            "text": "2 / 2 份 · 2 個子分類",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#preview-title": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "ALPHA-TRAINING",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#frames": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "PUBLIC SYNTHETIC TRAINING ONLY\nSample preview text.",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#minimize": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "−",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#quick [data-mode=\"favorites\"]": {
+            "rect": [
+              18,
+              232.6875,
+              199,
+              38
+            ],
+            "text": "☆\n我的收藏",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#quick [data-mode=\"all\"]": {
+            "rect": [
+              18,
+              192.6875,
+              199,
+              38
+            ],
+            "text": "▦\n全部手冊",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage": {
+            "rect": [
+              273.390625,
+              49,
+              968.21875,
+              478.5
+            ],
+            "text": "設定\n\n本機儲存 約 167 B · 預覽持久快取 0 B · 已開啟 1 份，原檔共 51 B（非記憶體 RAM 用量）\n\n支援 PDF、DOCX、PPTX、XLSX 和常見純文字可預覽；舊版 Office、RTF、ODF 等會列出名稱，但須在原電腦開啟。\n\n本機資料夾路徑\n\n瀏覽器無法取得完整磁碟路徑。先選取資料夾或檔案，再自行貼上 Finder／檔案總管的完整路徑（含網路共享路徑）；只存於此瀏覽器，不會上傳，也不會取得額外存取權。\n\n完整路徑\n儲存路徑\n清理本機資料\n開啟紀錄\n1 筆 · 約 82 B\n我的收藏\n1 筆 · 約 85 B\n目前／已記住的資料夾（含路徑）\n尚未記住資料夾。\n清除選取項目",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-clear": {
+            "rect": [
+              287.140625,
+              479.75,
+              116,
+              37
+            ],
+            "text": "清除選取項目",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-apply": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-warning": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-result": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "[data-storage-clear=\"folder\"]": {
+            "rect": [
+              303.140625,
+              447.25,
+              13,
+              13
+            ],
+            "text": "",
+            "value": "on",
+            "pressed": null,
+            "visible": true
+          },
+          "[data-storage-amount=\"favorites\"]": {
+            "rect": [
+              393.140625,
+              414.75,
+              72.984375,
+              17
+            ],
+            "text": "1 筆 · 約 85 B",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#folder-state": {
+            "rect": [
+              273.390625,
+              -110.75,
+              968.21875,
+              17
+            ],
+            "text": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#items": {
+            "rect": [
+              273.390625,
+              722,
+              968.21875,
+              256
+            ],
+            "text": "01-Public1 份\nTXT\nALPHA-TRAINING\n01-Public\n›\n★\n02-Guide1 份\nTXT\nBETA-GUIDE\n02-Guide\n›\n☆",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          }
+        }
+      }
+    },
+    {
+      "file": "desktop-08-clear-confirm.png",
+      "sha": "765ff11cd738a29c750152a072597eeb8f42cfc6d7676c5b589d701ea5174a5b",
+      "width": 1280,
+      "height": 1000,
+      "state": {
+        "query": "",
+        "summary": "2 / 2 份 · 2 個子分類",
+        "cardNames": [
+          "TXT\nALPHA-TRAINING\n01-Public\n›",
+          "TXT\nBETA-GUIDE\n02-Guide\n›"
+        ],
+        "favorite": 1,
+        "activePreview": false,
+        "previewTitle": "ALPHA-TRAINING",
+        "previewText": "PUBLIC SYNTHETIC TRAINING ONLY\nSample preview text.",
+        "folder": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+        "clearResult": "",
+        "warning": "會關閉目前資料夾、檔案清單與預覽，並取消下次自動開啟及清除已記住的路徑。不會刪除原始檔，也不影響收藏、開啟紀錄或翻譯資料。",
+        "controls": {
+          "#query": {
+            "rect": [
+              314.046875,
+              -95.75,
+              879.546875,
+              18
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          ".card .open": {
+            "rect": [
+              285.390625,
+              769.5,
+              898.21875,
+              61
+            ],
+            "text": "TXT\nALPHA-TRAINING\n01-Public\n›",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .star": {
+            "rect": [
+              1183.609375,
+              769.5,
+              46,
+              61
+            ],
+            "text": "★",
+            "value": "",
+            "pressed": "true",
+            "visible": true
+          },
+          "#summary": {
+            "rect": [
+              1132.40625,
+              694,
+              109.203125,
+              17
+            ],
+            "text": "2 / 2 份 · 2 個子分類",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#preview-title": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "ALPHA-TRAINING",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#frames": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "PUBLIC SYNTHETIC TRAINING ONLY\nSample preview text.",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#minimize": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "−",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#quick [data-mode=\"favorites\"]": {
+            "rect": [
+              18,
+              232.6875,
+              199,
+              38
+            ],
+            "text": "☆\n我的收藏",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#quick [data-mode=\"all\"]": {
+            "rect": [
+              18,
+              192.6875,
+              199,
+              38
+            ],
+            "text": "▦\n全部手冊",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage": {
+            "rect": [
+              273.390625,
+              -52,
+              968.21875,
+              580
+            ],
+            "text": "設定\n\n本機儲存 約 167 B · 預覽持久快取 0 B · 已開啟 1 份，原檔共 51 B（非記憶體 RAM 用量）\n\n支援 PDF、DOCX、PPTX、XLSX 和常見純文字可預覽；舊版 Office、RTF、ODF 等會列出名稱，但須在原電腦開啟。\n\n本機資料夾路徑\n\n瀏覽器無法取得完整磁碟路徑。先選取資料夾或檔案，再自行貼上 Finder／檔案總管的完整路徑（含網路共享路徑）；只存於此瀏覽器，不會上傳，也不會取得額外存取權。\n\n完整路徑\n儲存路徑\n清理本機資料\n開啟紀錄\n1 筆 · 約 82 B\n我的收藏\n1 筆 · 約 85 B\n目前／已記住的資料夾（含路徑）\n尚未記住資料夾。\n清除選取項目\n\n會關閉目前資料夾、檔案清單與預覽，並取消下次自動開啟及清除已記住的路徑。不會刪除原始檔，也不影響收藏、開啟紀錄或翻譯資料。\n\n將清除目前及已記住的資料夾、關閉預覽與清空手動路徑。\n\n確認清除已記住的資料夾 取消清除",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-clear": {
+            "rect": [
+              287.140625,
+              378.75,
+              116,
+              37
+            ],
+            "text": "清除選取項目",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-apply": {
+            "rect": [
+              287.140625,
+              480.25,
+              191,
+              37
+            ],
+            "text": "確認清除已記住的資料夾",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-warning": {
+            "rect": [
+              287.140625,
+              423.25,
+              940.71875,
+              21
+            ],
+            "text": "會關閉目前資料夾、檔案清單與預覽，並取消下次自動開啟及清除已記住的路徑。不會刪除原始檔，也不影響收藏、開啟紀錄或翻譯資料。",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-result": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "[data-storage-clear=\"folder\"]": {
+            "rect": [
+              303.140625,
+              346.25,
+              13,
+              13
+            ],
+            "text": "",
+            "value": "on",
+            "pressed": null,
+            "visible": true
+          },
+          "[data-storage-amount=\"favorites\"]": {
+            "rect": [
+              393.140625,
+              313.75,
+              72.984375,
+              17
+            ],
+            "text": "1 筆 · 約 85 B",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#folder-state": {
+            "rect": [
+              273.390625,
+              -211.75,
+              968.21875,
+              17
+            ],
+            "text": "目前本機根資料夾：SOP-PUBLIC-DEMO · 只在瀏覽器本機讀取（唯讀）；有變更時可重選。",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#items": {
+            "rect": [
+              273.390625,
+              722.5,
+              968.21875,
+              256
+            ],
+            "text": "01-Public1 份\nTXT\nALPHA-TRAINING\n01-Public\n›\n★\n02-Guide1 份\nTXT\nBETA-GUIDE\n02-Guide\n›\n☆",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          }
+        }
+      }
+    },
+    {
+      "file": "desktop-09-cleared.png",
+      "sha": "9aaa160c44cac3c294891c20cd9c1f66f1349ac88c99faaa8153288ca418661a",
+      "width": 1280,
+      "height": 1000,
+      "state": {
+        "query": "",
+        "summary": "0 / 0 份",
+        "cardNames": [],
+        "favorite": 1,
+        "activePreview": false,
+        "previewTitle": "ALPHA-TRAINING",
+        "previewText": "",
+        "folder": "請重新選擇本機資料夾。",
+        "clearResult": "已關閉目前資料夾與預覽，清除已記住的資料夾及路徑。",
+        "warning": "會關閉目前資料夾、檔案清單與預覽，並取消下次自動開啟及清除已記住的路徑。不會刪除原始檔，也不影響收藏、開啟紀錄或翻譯資料。",
+        "controls": {
+          "#query": {
+            "rect": [
+              314.046875,
+              104.25,
+              879.546875,
+              18
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          ".card .open": null,
+          ".card .star": null,
+          "#summary": {
+            "rect": [
+              1200.703125,
+              801.5,
+              40.90625,
+              17
+            ],
+            "text": "0 / 0 份",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#preview-title": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "ALPHA-TRAINING",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#frames": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#minimize": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "−",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#quick [data-mode=\"favorites\"]": {
+            "rect": [
+              18,
+              232.6875,
+              199,
+              38
+            ],
+            "text": "☆\n我的收藏",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#quick [data-mode=\"all\"]": {
+            "rect": [
+              18,
+              192.6875,
+              199,
+              38
+            ],
+            "text": "▦\n全部手冊",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage": {
+            "rect": [
+              273.390625,
+              148,
+              968.21875,
+              514.5
+            ],
+            "text": "設定\n\n本機儲存 約 167 B · 預覽持久快取 0 B · 已開啟 0 份（非記憶體 RAM 用量）\n\n支援 PDF、DOCX、PPTX、XLSX 和常見純文字可預覽；舊版 Office、RTF、ODF 等會列出名稱，但須在原電腦開啟。\n\n本機資料夾路徑\n\n瀏覽器無法取得完整磁碟路徑。先選取資料夾或檔案，再自行貼上 Finder／檔案總管的完整路徑（含網路共享路徑）；只存於此瀏覽器，不會上傳，也不會取得額外存取權。\n\n完整路徑\n儲存路徑\n清理本機資料\n開啟紀錄\n1 筆 · 約 82 B\n我的收藏\n1 筆 · 約 85 B\n目前／已記住的資料夾（含路徑）\n尚未記住資料夾。\n清除選取項目\n\n已關閉目前資料夾與預覽，清除已記住的資料夾及路徑。",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-clear": {
+            "rect": [
+              287.140625,
+              578.75,
+              116,
+              37
+            ],
+            "text": "清除選取項目",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#sop-storage-apply": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "確認清除已記住的資料夾",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-warning": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "會關閉目前資料夾、檔案清單與預覽，並取消下次自動開啟及清除已記住的路徑。不會刪除原始檔，也不影響收藏、開啟紀錄或翻譯資料。",
+            "value": "",
+            "pressed": null,
+            "visible": false
+          },
+          "#sop-storage-result": {
+            "rect": [
+              287.140625,
+              623.25,
+              940.71875,
+              21
+            ],
+            "text": "已關閉目前資料夾與預覽，清除已記住的資料夾及路徑。",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "[data-storage-clear=\"folder\"]": {
+            "rect": [
+              303.140625,
+              546.25,
+              13,
+              13
+            ],
+            "text": "",
+            "value": "on",
+            "pressed": null,
+            "visible": true
+          },
+          "[data-storage-amount=\"favorites\"]": {
+            "rect": [
+              393.140625,
+              513.75,
+              72.984375,
+              17
+            ],
+            "text": "1 筆 · 約 85 B",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#folder-state": {
+            "rect": [
+              273.390625,
+              63.25,
+              968.21875,
+              17
+            ],
+            "text": "請重新選擇本機資料夾。",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          },
+          "#items": {
+            "rect": [
+              273.390625,
+              830,
+              968.21875,
+              138
+            ],
+            "text": "尚未選擇資料夾\n\n點「選擇本機資料夾」，文件只在此瀏覽器讀取，不會上傳。",
+            "value": "",
+            "pressed": null,
+            "visible": true
+          }
+        }
+      }
+    }
+  ]
+}
