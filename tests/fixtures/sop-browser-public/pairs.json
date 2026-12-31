@@ -1,0 +1,42 @@
+[
+  {
+    "a": "topic-root-open.png",
+    "b": "topic-root-native.png",
+    "topic": "選擇 SOP 主目錄資料夾"
+  },
+  {
+    "a": "topic-root-native.png",
+    "b": "topic-root-permission.png",
+    "topic": "選擇 SOP 主目錄資料夾"
+  },
+  {
+    "a": "topic-root-permission.png",
+    "b": "topic-tree-loaded.png",
+    "topic": "選擇 SOP 主目錄資料夾"
+  },
+  {
+    "a": "topic-tree-loaded.png",
+    "b": "topic-dropdown-open.png",
+    "topic": "檢視 SOP 子資料夾"
+  },
+  {
+    "a": "topic-dropdown-open.png",
+    "b": "topic-folder-filtered.png",
+    "topic": "檢視 SOP 子資料夾"
+  },
+  {
+    "a": "sop-real-path-entry-desktop.png",
+    "b": "sop-real-path-saved-desktop.png",
+    "topic": "儲存 SOP 資料夾路徑"
+  },
+  {
+    "a": "sop-real-path-reselect-desktop.png",
+    "b": "sop-real-path-reselected-desktop.png",
+    "topic": "重新選取已記住的資料夾"
+  },
+  {
+    "a": "sop-real-path-reselected-desktop.png",
+    "b": "sop-real-search-desktop.png",
+    "topic": "搜尋 SOP 文件"
+  }
+]

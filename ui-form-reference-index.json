@@ -5006,6 +5006,968 @@
           "minConfidence": 0.6
         }
       ]
+    },
+    {
+      "id": "sop-browser-current-desktop",
+      "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+      "sourceSHA": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+      "revision": "sop-library-v1",
+      "aspect": 1.28,
+      "states": [
+        {
+          "id": "01-list",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "1978700b1e7705f8a26614e5dd58ebaaea7c12024af6a470e35ab02c909c118e",
+              "width": 1280,
+              "height": 1000
+            }
+          ]
+        },
+        {
+          "id": "02-search",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "58c4087780b18520f9801ace288122200544048bf7d5656179bec7386ecb1b1e",
+              "width": 1280,
+              "height": 1000
+            }
+          ]
+        },
+        {
+          "id": "03-preview",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "3deaa0335fa5c25f7ec553e74947a52836482f5e3172fbb19a144cd969a0e794",
+              "width": 1280,
+              "height": 1000
+            }
+          ]
+        },
+        {
+          "id": "04-unstarred",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "37c3518c5a3cf4aca65d25704f51e79df113d49ee837e8674c54c1782f5fdbce",
+              "width": 1280,
+              "height": 1000
+            }
+          ]
+        },
+        {
+          "id": "05-starred",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65",
+              "width": 1280,
+              "height": 1000
+            }
+          ]
+        },
+        {
+          "id": "06-favorites",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790",
+              "width": 1280,
+              "height": 1000
+            }
+          ]
+        },
+        {
+          "id": "07-clear-selected",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "7cec089e88733dcf83a0391dfca71cf1f6730683e0eb2f22b095b14c82db314c",
+              "width": 1280,
+              "height": 1000
+            }
+          ]
+        },
+        {
+          "id": "08-clear-confirm",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "765ff11cd738a29c750152a072597eeb8f42cfc6d7676c5b589d701ea5174a5b",
+              "width": 1280,
+              "height": 1000
+            }
+          ]
+        },
+        {
+          "id": "09-cleared",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "9aaa160c44cac3c294891c20cd9c1f66f1349ac88c99faaa8153288ca418661a",
+              "width": 1280,
+              "height": 1000
+            }
+          ]
+        },
+        {
+          "id": "search-ready",
+          "anchors": [
+            {
+              "text": "直接搜尋機型",
+              "rect": {
+                "x": 0.2,
+                "y": 0.16,
+                "w": 0.77,
+                "h": 0.05
+              },
+              "minConfidence": 0.8
+            },
+            {
+              "text": "已讀取",
+              "rect": {
+                "x": 0.2,
+                "y": 0.24,
+                "w": 0.77,
+                "h": 0.05
+              },
+              "minConfidence": 0.8
+            },
+            {
+              "text": "交叉搜尋",
+              "rect": {
+                "x": 0.01,
+                "y": 0.3,
+                "w": 0.98,
+                "h": 0.07
+              },
+              "minConfidence": 0.6
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "searchQuery",
+              "test": "absent"
+            }
+          ]
+        },
+        {
+          "id": "search-shown",
+          "anchors": [
+            {
+              "text": "直接搜尋機型",
+              "rect": {
+                "x": 0.2,
+                "y": 0.16,
+                "w": 0.77,
+                "h": 0.05
+              },
+              "minConfidence": 0.8
+            },
+            {
+              "text": "已讀取",
+              "rect": {
+                "x": 0.2,
+                "y": 0.24,
+                "w": 0.77,
+                "h": 0.05
+              },
+              "minConfidence": 0.8
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "searchQuery",
+              "test": "present"
+            },
+            {
+              "probe": "searchResult",
+              "test": "present"
+            }
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "from": "01-list",
+          "to": "02-search",
+          "topic": "search-preview",
+          "title": "搜尋並開啟文件",
+          "action": "在搜尋欄輸入文件名稱。",
+          "result": "清單顯示符合搜尋的文件；本例2份篩為1份，尚未開啟預覽。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.24534912109375,
+                "y": 0.32925,
+                "w": 0.68714599609375,
+                "h": 0.018
+              },
+              "text": "輸入文件名",
+              "kind": "input"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.22296142578125,
+                "y": 0.668,
+                "w": 0.7017333984375,
+                "h": 0.061
+              },
+              "text": "符合文件",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.88731689453125,
+                "y": 0.5925,
+                "w": 0.0826904296875,
+                "h": 0.017
+              },
+              "text": "核對份數",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "02-search",
+          "to": "03-preview",
+          "topic": "search-preview",
+          "title": "搜尋並開啟文件",
+          "action": "選取符合的文件，開啟預覽。",
+          "result": "預覽上方顯示所選文件名稱。此原圖的純文字對比偏低，不宣稱已可清楚閱讀。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.22296142578125,
+                "y": 0.668,
+                "w": 0.7017333984375,
+                "h": 0.061
+              },
+              "text": "開啟預覽",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.00625,
+                "y": 0.01,
+                "w": 0.64072265625,
+                "h": 0.02
+              },
+              "text": "核對檔名",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "04-unstarred",
+          "to": "05-starred",
+          "topic": "favorites",
+          "title": "收藏常用文件",
+          "action": "點文件右側的星號。",
+          "result": "空心星號變為實心星號，代表這份文件已加入收藏。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.92469482421875,
+                "y": 0.668,
+                "w": 0.0359375,
+                "h": 0.061
+              },
+              "text": "收藏",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.92469482421875,
+                "y": 0.668,
+                "w": 0.0359375,
+                "h": 0.061
+              },
+              "text": "已收藏",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "05-starred",
+          "to": "06-favorites",
+          "topic": "favorites",
+          "title": "收藏常用文件",
+          "action": "切換左側「我的收藏」。",
+          "result": "清單僅顯示已收藏的文件，原始文件不會被移動。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.0140625,
+                "y": 0.2326875,
+                "w": 0.15546875,
+                "h": 0.038
+              },
+              "text": "收藏",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.21436767578125,
+                "y": 0.622,
+                "w": 0.7189208984375,
+                "h": 0.061
+              },
+              "text": "收藏文件",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "07-clear-selected",
+          "to": "08-clear-confirm",
+          "topic": "clear-folder",
+          "title": "清除已記住的資料夾",
+          "action": "選「目前／已記住的資料夾（含路徑）」，按清除選取項目。",
+          "result": "顯示清除範圍及再次確認提示；此時尚未清除。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.23057861328125,
+                "y": 0.44125,
+                "w": 0.2734375,
+                "h": 0.035
+              },
+              "text": "選資料夾記錄",
+              "kind": "control"
+            },
+            {
+              "rect": {
+                "x": 0.22432861328125,
+                "y": 0.47975,
+                "w": 0.090625,
+                "h": 0.037
+              },
+              "text": "清除選取",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.22432861328125,
+                "y": 0.42325,
+                "w": 0.7349365234375,
+                "h": 0.021
+              },
+              "text": "核對清除範圍",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.22432861328125,
+                "y": 0.48025,
+                "w": 0.14921875,
+                "h": 0.037
+              },
+              "text": "確認清除",
+              "kind": "control"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "08-clear-confirm",
+          "to": "09-cleared",
+          "topic": "clear-folder",
+          "title": "清除已記住的資料夾",
+          "action": "核對清除範圍後按確認清除。",
+          "result": "畫面顯示已關閉資料夾與預覽、清除已記住的路徑，清單0份；收藏仍保留，原始文件實測未更動。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.22432861328125,
+                "y": 0.48025,
+                "w": 0.14921875,
+                "h": 0.037
+              },
+              "text": "確認清除",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.22432861328125,
+                "y": 0.62325,
+                "w": 0.7349365234375,
+                "h": 0.021
+              },
+              "text": "已清除記錄",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.93804931640625,
+                "y": 0.8015,
+                "w": 0.0319580078125,
+                "h": 0.017
+              },
+              "text": "清單已清空",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.30714111328125,
+                "y": 0.51375,
+                "w": 0.05701904296875,
+                "h": 0.017
+              },
+              "text": "收藏仍保留",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "search-ready",
+          "to": "search-shown",
+          "topic": "source-search",
+          "title": "搜尋符合的文件",
+          "action": "在搜尋欄輸入要找的文件名稱。",
+          "result": "清單出現與目前輸入名稱一致的文件，尚未開啟預覽。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.245,
+                "y": 0.32,
+                "w": 0.7,
+                "h": 0.04
+              },
+              "text": "輸入文件名",
+              "kind": "input"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.27,
+                "y": 0.67,
+                "w": 0.67,
+                "h": 0.04
+              },
+              "text": "符合文件",
+              "kind": "status"
+            }
+          ],
+          "conditions": [
+            {
+              "test": "valueConfirmed",
+              "after": "searchQuery",
+              "witness": "searchResult"
+            }
+          ]
+        }
+      ],
+      "visualProbes": [
+        {
+          "id": "searchQuery",
+          "kind": "value",
+          "region": {
+            "x": 0.245,
+            "y": 0.32,
+            "w": 0.7,
+            "h": 0.04
+          },
+          "regex": "^[a-z0-9]+(?:-[a-z0-9]+)+$",
+          "normalized": true,
+          "caseFold": "upper",
+          "minConfidence": 0.7
+        },
+        {
+          "id": "searchResult",
+          "kind": "value",
+          "region": {
+            "x": 0.27,
+            "y": 0.67,
+            "w": 0.67,
+            "h": 0.04
+          },
+          "regex": "^[a-z0-9]+(?:-[a-z0-9]+)+$",
+          "normalized": true,
+          "caseFold": "upper",
+          "minConfidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "sop-browser-current-mobile",
+      "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+      "sourceSHA": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+      "revision": "sop-library-v1",
+      "aspect": 0.46208530805687204,
+      "states": [
+        {
+          "id": "01-list",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "40e639e56f19cd74b5d3b529335dbd4b3aa9bf01dd699b81aed303ad0034bf26",
+              "width": 390,
+              "height": 844
+            }
+          ]
+        },
+        {
+          "id": "02-search",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "74a940999184637246511d59f1997b1cb3ace7ef845d4433e55d65d9705df09c",
+              "width": 390,
+              "height": 844
+            }
+          ]
+        },
+        {
+          "id": "03-preview",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "10ddb3debd5a9be7443f88a3b7d603c61c182b5730f77303347e438e3d73a498",
+              "width": 390,
+              "height": 844
+            }
+          ]
+        },
+        {
+          "id": "04-unstarred",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "a177416b37dd0eeb0510dacc1712050f6eed6a57345c65bb3b5e759b87132652",
+              "width": 390,
+              "height": 844
+            }
+          ]
+        },
+        {
+          "id": "05-starred",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "f4b0a6dffe66910bfe07ee91442f6a22b6a339b37a7b2305e6e16746be42b01d",
+              "width": 390,
+              "height": 844
+            }
+          ]
+        },
+        {
+          "id": "07-clear-selected",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "bb9ab375a2ac4b5b51d09ae346e70af5eca09edd34068d42c349a49770dde6d6",
+              "width": 390,
+              "height": 844
+            }
+          ]
+        },
+        {
+          "id": "08-clear-confirm",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "a15a5715901219bed7d9ca841ea0d0ec8858094d14420802bc3921aa5b4a48ca",
+              "width": 390,
+              "height": 844
+            }
+          ]
+        },
+        {
+          "id": "09-cleared",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "b01501df49e62f0b6090d8ea0c9f798d48041d65c30b960f130f87de692d426f",
+              "width": 390,
+              "height": 844
+            }
+          ]
+        },
+        {
+          "id": "search-ready",
+          "anchors": [
+            {
+              "text": "直接搜尋機型",
+              "rect": {
+                "x": 0.02,
+                "y": 0.13,
+                "w": 0.96,
+                "h": 0.05
+              },
+              "minConfidence": 0.8
+            },
+            {
+              "text": "已讀取",
+              "rect": {
+                "x": 0.02,
+                "y": 0.35,
+                "w": 0.96,
+                "h": 0.04
+              },
+              "minConfidence": 0.8
+            },
+            {
+              "text": "交叉搜尋",
+              "rect": {
+                "x": 0.02,
+                "y": 0.43,
+                "w": 0.96,
+                "h": 0.06
+              },
+              "minConfidence": 0.6
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "searchQuery",
+              "test": "absent"
+            }
+          ]
+        },
+        {
+          "id": "search-shown",
+          "anchors": [
+            {
+              "text": "直接搜尋機型",
+              "rect": {
+                "x": 0.02,
+                "y": 0.13,
+                "w": 0.96,
+                "h": 0.05
+              },
+              "minConfidence": 0.8
+            },
+            {
+              "text": "已讀取",
+              "rect": {
+                "x": 0.02,
+                "y": 0.35,
+                "w": 0.96,
+                "h": 0.04
+              },
+              "minConfidence": 0.8
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "searchQuery",
+              "test": "present"
+            },
+            {
+              "probe": "searchResult",
+              "test": "present"
+            }
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "from": "01-list",
+          "to": "02-search",
+          "topic": "search-preview",
+          "title": "搜尋並開啟文件",
+          "action": "在搜尋欄輸入文件名稱。",
+          "result": "清單顯示符合搜尋的文件；本例2份篩為1份，尚未開啟預覽。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.13758012820512822,
+                "y": 0.44566424763033174,
+                "w": 0.790625,
+                "h": 0.02132701421800948
+              },
+              "text": "輸入文件名",
+              "kind": "input"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.05128205128205128,
+                "y": 0.8932353376777251,
+                "w": 0.8,
+                "h": 0.06398104265402843
+              },
+              "text": "符合文件",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.6952724358974359,
+                "y": 0.8037803613744076,
+                "w": 0.27139423076923075,
+                "h": 0.02014218009478673
+              },
+              "text": "核對份數",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "02-search",
+          "to": "03-preview",
+          "topic": "search-preview",
+          "title": "搜尋並開啟文件",
+          "action": "選取符合的文件，開啟預覽。",
+          "result": "預覽上方顯示所選文件名稱。此原圖的純文字對比偏低，不宣稱已可清楚閱讀。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.05128205128205128,
+                "y": 0.8932353376777251,
+                "w": 0.8,
+                "h": 0.06398104265402843
+              },
+              "text": "開啟預覽",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.020512820512820513,
+                "y": 0.013033175355450236,
+                "w": 0.35328525641025643,
+                "h": 0.023696682464454975
+              },
+              "text": "核對檔名",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "04-unstarred",
+          "to": "05-starred",
+          "topic": "favorites",
+          "title": "收藏常用文件",
+          "action": "點文件右側的星號。",
+          "result": "空心星號變為實心星號，代表這份文件已加入收藏。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.8512820512820513,
+                "y": 0.6669320201421801,
+                "w": 0.09743589743589744,
+                "h": 0.06398104265402843
+              },
+              "text": "收藏",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.8512820512820513,
+                "y": 0.6669320201421801,
+                "w": 0.09743589743589744,
+                "h": 0.06398104265402843
+              },
+              "text": "已收藏",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "07-clear-selected",
+          "to": "08-clear-confirm",
+          "topic": "clear-folder",
+          "title": "清除已記住的資料夾",
+          "action": "選「目前／已記住的資料夾（含路徑）」，按清除選取項目。",
+          "result": "顯示清除範圍及再次確認提示；此時尚未清除。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.0891025641025641,
+                "y": 0.40182538507109006,
+                "w": 0.8076923076923077,
+                "h": 0.041469194312796206
+              },
+              "text": "選資料夾記錄",
+              "kind": "control"
+            },
+            {
+              "rect": {
+                "x": 0.0685897435897436,
+                "y": 0.47587751777251186,
+                "w": 0.29743589743589743,
+                "h": 0.04383886255924171
+              },
+              "text": "清除選取",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.0685897435897436,
+                "y": 0.33428984004739337,
+                "w": 0.8628205128205129,
+                "h": 0.07464454976303317
+              },
+              "text": "核對清除範圍",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.0685897435897436,
+                "y": 0.4764699348341232,
+                "w": 0.4897435897435897,
+                "h": 0.04383886255924171
+              },
+              "text": "確認清除",
+              "kind": "control"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "08-clear-confirm",
+          "to": "09-cleared",
+          "topic": "clear-folder",
+          "title": "清除已記住的資料夾",
+          "action": "核對清除範圍後按確認清除。",
+          "result": "畫面顯示已關閉資料夾與預覽、清除已記住的路徑，清單0份；收藏仍保留，原始文件實測未更動。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.0685897435897436,
+                "y": 0.4764699348341232,
+                "w": 0.4897435897435897,
+                "h": 0.04383886255924171
+              },
+              "text": "確認清除",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.0685897435897436,
+                "y": 0.5072756220379147,
+                "w": 0.8628205128205129,
+                "h": 0.04976303317535545
+              },
+              "text": "已清除記錄",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.8617788461538461,
+                "y": 0.7895623518957346,
+                "w": 0.10488782051282051,
+                "h": 0.02014218009478673
+              },
+              "text": "清單已清空",
+              "kind": "status"
+            },
+            {
+              "rect": {
+                "x": 0.3403846153846154,
+                "y": 0.34910026658767773,
+                "w": 0.18713942307692308,
+                "h": 0.02014218009478673
+              },
+              "text": "收藏仍保留",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "search-ready",
+          "to": "search-shown",
+          "topic": "source-search",
+          "title": "搜尋符合的文件",
+          "action": "在搜尋欄輸入要找的文件名稱。",
+          "result": "清單出現與目前輸入名稱一致的文件，尚未開啟預覽。",
+          "beforeMarks": [
+            {
+              "rect": {
+                "x": 0.13,
+                "y": 0.44,
+                "w": 0.82,
+                "h": 0.04
+              },
+              "text": "輸入文件名",
+              "kind": "input"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rect": {
+                "x": 0.19,
+                "y": 0.89,
+                "w": 0.68,
+                "h": 0.05
+              },
+              "text": "符合文件",
+              "kind": "status"
+            }
+          ],
+          "conditions": [
+            {
+              "test": "valueConfirmed",
+              "after": "searchQuery",
+              "witness": "searchResult"
+            }
+          ]
+        }
+      ],
+      "visualProbes": [
+        {
+          "id": "searchQuery",
+          "kind": "value",
+          "region": {
+            "x": 0.13,
+            "y": 0.44,
+            "w": 0.82,
+            "h": 0.04
+          },
+          "regex": "^[a-z0-9]+(?:-[a-z0-9]+)+$",
+          "normalized": true,
+          "caseFold": "upper",
+          "minConfidence": 0.7
+        },
+        {
+          "id": "searchResult",
+          "kind": "value",
+          "region": {
+            "x": 0.19,
+            "y": 0.89,
+            "w": 0.68,
+            "h": 0.05
+          },
+          "regex": "^[a-z0-9]+(?:-[a-z0-9]+)+$",
+          "normalized": true,
+          "caseFold": "upper",
+          "minConfidence": 0.6
+        }
+      ]
     }
   ]
 }

@@ -1622,6 +1622,524 @@
           }
         ]
       }
+    },
+    {
+      "sourceId": "sop-browser/desktop",
+      "guideSHA": "03f2d0592e55c7d94998d74c0706e25d602f0b9e9ca39445c605c2c30eff283b",
+      "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+      "receiptSHA": "6a6b0543c6d1a1018d0badd9ea8854a1d20115c417a1f52061797e8bb4c3fe81",
+      "step": 1,
+      "sourceAction": "按「選擇本機資料夾」，開啟資料夾選取視窗。",
+      "observedResult": "系統資料夾視窗已開啟，顯示選定主目錄與子資料夾；尚未授權網頁讀取。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "7615c3447e89f4c198623f7181fd702ae9005d402e2fedaa095104edc4ebefff",
+        "width": 1440,
+        "height": 913,
+        "caption": "選擇 SOP 主目錄資料夾：操作前",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              1100.8125,
+              120.125,
+              129,
+              38
+            ],
+            "text": "選本機資料夾"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "7b695528a7eec9dcaaa584c8915410897e204d05b026edc2a563206cbd2c19c8",
+        "width": 1440,
+        "height": 1000,
+        "caption": "選擇 SOP 主目錄資料夾：操作結果",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              561,
+              102,
+              96,
+              34
+            ],
+            "text": "核對主目錄"
+          },
+          {
+            "kind": "status",
+            "pixelRect": [
+              321,
+              167,
+              105,
+              46
+            ],
+            "text": "查看子資料夾"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              1189,
+              878,
+              86,
+              35
+            ],
+            "text": "確認選取"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "sop-browser/desktop",
+      "guideSHA": "03f2d0592e55c7d94998d74c0706e25d602f0b9e9ca39445c605c2c30eff283b",
+      "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+      "receiptSHA": "6a6b0543c6d1a1018d0badd9ea8854a1d20115c417a1f52061797e8bb4c3fe81",
+      "step": 2,
+      "sourceAction": "核對主目錄與子資料夾，按確認選取。",
+      "observedResult": "瀏覽器顯示資料夾讀取授權提示；此時尚未載入文件清單。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "7b695528a7eec9dcaaa584c8915410897e204d05b026edc2a563206cbd2c19c8",
+        "width": 1440,
+        "height": 1000,
+        "caption": "選擇 SOP 主目錄資料夾：操作前",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              561,
+              102,
+              96,
+              34
+            ],
+            "text": "核對主目錄"
+          },
+          {
+            "kind": "status",
+            "pixelRect": [
+              321,
+              167,
+              105,
+              46
+            ],
+            "text": "查看子資料夾"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              1189,
+              878,
+              86,
+              35
+            ],
+            "text": "確認選取"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "3ed5165526da1d74585775a1c876de3641eb5fee2c2323d7997f210b7acce3b6",
+        "width": 1440,
+        "height": 1000,
+        "caption": "選擇 SOP 主目錄資料夾：操作結果",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              812,
+              195,
+              112,
+              38
+            ],
+            "text": "允許讀取"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "sop-browser/desktop",
+      "guideSHA": "03f2d0592e55c7d94998d74c0706e25d602f0b9e9ca39445c605c2c30eff283b",
+      "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+      "receiptSHA": "6a6b0543c6d1a1018d0badd9ea8854a1d20115c417a1f52061797e8bb4c3fe81",
+      "step": 3,
+      "sourceAction": "在瀏覽器提示按允許讀取。",
+      "observedResult": "網頁已載入主目錄；左側列出子資料夾、下拉選單也顯示可瀏覽的資料夾。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "3ed5165526da1d74585775a1c876de3641eb5fee2c2323d7997f210b7acce3b6",
+        "width": 1440,
+        "height": 1000,
+        "caption": "選擇 SOP 主目錄資料夾：操作前",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              812,
+              195,
+              112,
+              38
+            ],
+            "text": "允許讀取"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "e62107ab777fcc65889597b446720cd9193e29760ebc246226e697f8f71f2af6",
+        "width": 1440,
+        "height": 913,
+        "caption": "選擇 SOP 主目錄資料夾：操作結果",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              18,
+              355.6875,
+              199,
+              126
+            ],
+            "text": "已列出子目錄"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              278.1875,
+              460,
+              410,
+              36
+            ],
+            "text": "開啟資料夾選單"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "sop-browser/desktop",
+      "guideSHA": "03f2d0592e55c7d94998d74c0706e25d602f0b9e9ca39445c605c2c30eff283b",
+      "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+      "receiptSHA": "6a6b0543c6d1a1018d0badd9ea8854a1d20115c417a1f52061797e8bb4c3fe81",
+      "step": 4,
+      "sourceAction": "點開「瀏覽資料夾」下拉選單。",
+      "observedResult": "實際選單已展開，包含全部資料夾及可選的子資料夾。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "e62107ab777fcc65889597b446720cd9193e29760ebc246226e697f8f71f2af6",
+        "width": 1440,
+        "height": 913,
+        "caption": "檢視 SOP 子資料夾：操作前",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              18,
+              355.6875,
+              199,
+              126
+            ],
+            "text": "已列出子目錄"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              278.1875,
+              460,
+              410,
+              36
+            ],
+            "text": "開啟資料夾選單"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "8b477068bd0e4f3278f4401843280a13dff360a4c54ac3f5ab0f357b18a06676",
+        "width": 1440,
+        "height": 1000,
+        "caption": "檢視 SOP 子資料夾：操作結果",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              278,
+              583,
+              410,
+              76
+            ],
+            "text": "選所需子資料夾"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "sop-browser/desktop",
+      "guideSHA": "03f2d0592e55c7d94998d74c0706e25d602f0b9e9ca39445c605c2c30eff283b",
+      "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+      "receiptSHA": "6a6b0543c6d1a1018d0badd9ea8854a1d20115c417a1f52061797e8bb4c3fe81",
+      "step": 5,
+      "sourceAction": "從下拉選單選擇要檢視的子資料夾。",
+      "observedResult": "實際文件清單已依選定子資料夾篩選。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "8b477068bd0e4f3278f4401843280a13dff360a4c54ac3f5ab0f357b18a06676",
+        "width": 1440,
+        "height": 1000,
+        "caption": "檢視 SOP 子資料夾：操作前",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              278,
+              583,
+              410,
+              76
+            ],
+            "text": "選所需子資料夾"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "3f8c2323b850222fcfa692c45fb63034849da5d5274ea533e6479f49637c35fd",
+        "width": 1440,
+        "height": 913,
+        "caption": "檢視 SOP 子資料夾：操作結果",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              278,
+              621,
+              1118,
+              61
+            ],
+            "text": "核對篩選結果"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "sop-browser/desktop",
+      "guideSHA": "03f2d0592e55c7d94998d74c0706e25d602f0b9e9ca39445c605c2c30eff283b",
+      "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+      "receiptSHA": "6a6b0543c6d1a1018d0badd9ea8854a1d20115c417a1f52061797e8bb4c3fe81",
+      "step": 6,
+      "sourceAction": "於設定貼上完整路徑後按「儲存路徑」。",
+      "observedResult": "畫面顯示已儲存路徑，並可複製；這不等同重新授予檔案存取權。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "d872a6d5d38ec1ae4ef2a8007a3463fe5319928dd64138f7d2ae24866e49fa71",
+        "width": 1280,
+        "height": 960,
+        "caption": "儲存 SOP 資料夾路徑：操作前",
+        "marks": [
+          {
+            "kind": "input",
+            "pixelRect": [
+              287.140625,
+              585,
+              600,
+              36
+            ],
+            "text": "貼上完整路徑"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              287.140625,
+              627,
+              86,
+              37
+            ],
+            "text": "儲存"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "53322e7e76e2bf9350106ece327d37b836fb0616ceea671d8fd8091187bd02e4",
+        "width": 1280,
+        "height": 960,
+        "caption": "儲存 SOP 資料夾路徑：操作結果",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              273.390625,
+              288.25,
+              968.21875,
+              17
+            ],
+            "text": "核對已存路徑"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              273.390625,
+              309.25,
+              74,
+              36
+            ],
+            "text": "複製路徑"
+          },
+          {
+            "kind": "status",
+            "pixelRect": [
+              287.140625,
+              711.5,
+              940.71875,
+              21
+            ],
+            "text": "已儲存"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "sop-browser/desktop",
+      "guideSHA": "03f2d0592e55c7d94998d74c0706e25d602f0b9e9ca39445c605c2c30eff283b",
+      "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+      "receiptSHA": "6a6b0543c6d1a1018d0badd9ea8854a1d20115c417a1f52061797e8bb4c3fe81",
+      "step": 7,
+      "sourceAction": "按重新選取資料夾，選擇原本的資料夾。",
+      "observedResult": "確認仍是原路徑，原文件清單重新顯示。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "c86bcaef88074d92e532c464f8f6f1ca1fac28e8e79e81fdc09105e49dc1a3c3",
+        "width": 1280,
+        "height": 960,
+        "caption": "重新選取已記住的資料夾：操作前",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              945.609375,
+              120.625,
+              129,
+              38
+            ],
+            "text": "重新選資料夾"
+          },
+          {
+            "kind": "status",
+            "pixelRect": [
+              273.390625,
+              288.25,
+              968.21875,
+              17
+            ],
+            "text": "原記住路徑"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "ed1d3c315f51075dbfcaf1f21c88b7582c69997912f930d2fa06db7652340127",
+        "width": 1280,
+        "height": 960,
+        "caption": "重新選取已記住的資料夾：操作結果",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              273.390625,
+              288.25,
+              968.21875,
+              17
+            ],
+            "text": "確認仍為原路徑"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              273.390625,
+              309.25,
+              74,
+              36
+            ],
+            "text": "複製路徑"
+          },
+          {
+            "kind": "status",
+            "pixelRect": [
+              274.390625,
+              662,
+              920.21875,
+              63
+            ],
+            "text": "文件清單"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "sop-browser/desktop",
+      "guideSHA": "03f2d0592e55c7d94998d74c0706e25d602f0b9e9ca39445c605c2c30eff283b",
+      "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+      "receiptSHA": "6a6b0543c6d1a1018d0badd9ea8854a1d20115c417a1f52061797e8bb4c3fe81",
+      "step": 8,
+      "sourceAction": "在搜尋欄輸入文件名稱。",
+      "observedResult": "清單顯示符合輸入文件名的文件，可選取進一步預覽。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "ed1d3c315f51075dbfcaf1f21c88b7582c69997912f930d2fa06db7652340127",
+        "width": 1280,
+        "height": 960,
+        "caption": "搜尋 SOP 文件：操作前",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              273.390625,
+              288.25,
+              968.21875,
+              17
+            ],
+            "text": "確認仍為原路徑"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              273.390625,
+              309.25,
+              74,
+              36
+            ],
+            "text": "複製路徑"
+          },
+          {
+            "kind": "status",
+            "pixelRect": [
+              274.390625,
+              662,
+              920.21875,
+              63
+            ],
+            "text": "文件清單"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "5fd7b450523650db76b75e3c2da5daf1416cea94667fa8d7c5d265c4127a699c",
+        "width": 1280,
+        "height": 960,
+        "caption": "搜尋 SOP 文件：操作結果",
+        "marks": [
+          {
+            "kind": "input",
+            "pixelRect": [
+              273.390625,
+              353.25,
+              968.21875,
+              50
+            ],
+            "text": "輸入文件名"
+          },
+          {
+            "kind": "status",
+            "pixelRect": [
+              274.390625,
+              662,
+              920.21875,
+              63
+            ],
+            "text": "符合的文件"
+          }
+        ]
+      }
     }
   ]
 }

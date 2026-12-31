@@ -1,0 +1,600 @@
+{
+  "schema": "sop-browser-public-source-excerpt-v1",
+  "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+  "fullReceiptSHA": "bee1b84871b1c608280998e1ba68542a31f603252717b6b4f4977e7c61405bc8",
+  "guideSHA": "03f2d0592e55c7d94998d74c0706e25d602f0b9e9ca39445c605c2c30eff283b",
+  "formalShellSHA": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+  "native": {
+    "captureRun": 52797520440,
+    "captureCommit": "795cfe9",
+    "realNative": true,
+    "isolatedHome": true,
+    "noPrivateFiles": true,
+    "captures": [
+      {
+        "file": "topic-root-open.png",
+        "sha256": "7615c3447e89f4c198623f7181fd702ae9005d402e2fedaa095104edc4ebefff",
+        "bytes": 100930,
+        "dimensions": [
+          1440,
+          913
+        ],
+        "controls": [
+          {
+            "selector": "#pick-folder",
+            "x": 1100.8125,
+            "y": 120.125,
+            "width": 129,
+            "height": 38
+          }
+        ]
+      },
+      {
+        "file": "topic-root-native.png",
+        "sha256": "7b695528a7eec9dcaaa584c8915410897e204d05b026edc2a563206cbd2c19c8",
+        "bytes": 69246,
+        "dimensions": [
+          1440,
+          1000
+        ],
+        "windowTitle": "Select a folder this site can view",
+        "windowGeometry": {
+          "WINDOW": "6291463",
+          "X": "159",
+          "Y": "116",
+          "WIDTH": "1124",
+          "HEIGHT": "822",
+          "SCREEN": "0"
+        },
+        "expectedRootChildren": [
+          "01-Guide",
+          "02-License"
+        ],
+        "stage": "actual selected root before native confirmation"
+      },
+      {
+        "file": "topic-root-permission.png",
+        "sha256": "3ed5165526da1d74585775a1c876de3641eb5fee2c2323d7997f210b7acce3b6",
+        "bytes": 116178,
+        "dimensions": [
+          1440,
+          1000
+        ],
+        "windowTitle": "SOP 檔案庫 - Google Chrome for Testing"
+      },
+      {
+        "file": "topic-tree-loaded.png",
+        "sha256": "e62107ab777fcc65889597b446720cd9193e29760ebc246226e697f8f71f2af6",
+        "bytes": 136953,
+        "dimensions": [
+          1440,
+          913
+        ],
+        "controls": [
+          {
+            "selector": "#folder-tree",
+            "x": 18,
+            "y": 355.6875,
+            "width": 199,
+            "height": 126
+          },
+          {
+            "selector": "#folder-select",
+            "x": 278.1875,
+            "y": 460,
+            "width": 410,
+            "height": 36
+          }
+        ],
+        "options": [
+          "全部資料夾",
+          "01-Guide",
+          "02-License"
+        ],
+        "rows": "全部資料夾\n01-Guide\n1\n02-License\n1"
+      },
+      {
+        "file": "topic-dropdown-open.png",
+        "sha256": "8b477068bd0e4f3278f4401843280a13dff360a4c54ac3f5ab0f357b18a06676",
+        "bytes": 143406,
+        "dimensions": [
+          1440,
+          1000
+        ],
+        "options": [
+          "全部資料夾",
+          "01-Guide",
+          "02-License"
+        ],
+        "control": {
+          "selector": "#folder-select",
+          "x": 278.1875,
+          "y": 460,
+          "width": 410,
+          "height": 36
+        },
+        "stage": "actual native select popup open"
+      },
+      {
+        "file": "topic-folder-filtered.png",
+        "sha256": "3f8c2323b850222fcfa692c45fb63034849da5d5274ea533e6479f49637c35fd",
+        "bytes": 125538,
+        "dimensions": [
+          1440,
+          913
+        ],
+        "controls": [
+          {
+            "selector": "#folder-select",
+            "x": 278.1875,
+            "y": 460,
+            "width": 410,
+            "height": 36
+          }
+        ],
+        "selected": "01-Guide",
+        "visibleGuide": true
+      }
+    ],
+    "marks": [
+      {
+        "class": "topic-root-open-1",
+        "file": "topic-root-open.png",
+        "control": {
+          "x": 1100.8125,
+          "y": 120.125,
+          "width": 129,
+          "height": 38
+        }
+      },
+      {
+        "class": "topic-root-native-2",
+        "file": "topic-root-native.png",
+        "control": {
+          "x": 561,
+          "y": 102,
+          "width": 96,
+          "height": 34
+        }
+      },
+      {
+        "class": "topic-root-native-3",
+        "file": "topic-root-native.png",
+        "control": {
+          "x": 321,
+          "y": 167,
+          "width": 105,
+          "height": 46
+        }
+      },
+      {
+        "class": "topic-root-native-4",
+        "file": "topic-root-native.png",
+        "control": {
+          "x": 1189,
+          "y": 878,
+          "width": 86,
+          "height": 35
+        }
+      },
+      {
+        "class": "topic-root-permission-5",
+        "file": "topic-root-permission.png",
+        "control": {
+          "x": 812,
+          "y": 195,
+          "width": 112,
+          "height": 38
+        }
+      },
+      {
+        "class": "topic-tree-loaded-1",
+        "file": "topic-tree-loaded.png",
+        "control": {
+          "x": 18,
+          "y": 355.6875,
+          "width": 199,
+          "height": 126
+        }
+      },
+      {
+        "class": "topic-tree-loaded-2",
+        "file": "topic-tree-loaded.png",
+        "control": {
+          "x": 278.1875,
+          "y": 460,
+          "width": 410,
+          "height": 36
+        }
+      },
+      {
+        "class": "topic-dropdown-open-3",
+        "file": "topic-dropdown-open.png",
+        "control": {
+          "x": 278,
+          "y": 583,
+          "width": 410,
+          "height": 76
+        }
+      },
+      {
+        "class": "topic-folder-filtered-4",
+        "file": "topic-folder-filtered.png",
+        "control": {
+          "x": 278,
+          "y": 621,
+          "width": 1118,
+          "height": 61
+        }
+      }
+    ]
+  },
+  "path": {
+    "commit": "d4b714819cda5dfa2c6d2a56ec4a0dd627d3ce63",
+    "publicSampleOnly": true,
+    "isolatedProfile": true,
+    "noPrivateFiles": true,
+    "complete": true,
+    "captures": [
+      {
+        "file": "sop-real-path-entry-desktop.png",
+        "sha256": "d872a6d5d38ec1ae4ef2a8007a3463fe5319928dd64138f7d2ae24866e49fa71",
+        "bytes": 188144,
+        "dimensions": [
+          1280,
+          960
+        ],
+        "controls": [
+          {
+            "selector": "#folder-path-input",
+            "x": 287.140625,
+            "y": 585,
+            "width": 600,
+            "height": 36
+          },
+          {
+            "selector": "#save-folder-path",
+            "x": 287.140625,
+            "y": 627,
+            "width": 86,
+            "height": 37
+          }
+        ],
+        "inputValue": "/Volumes/DevilProjects/Workspace/SOP_Public_QA.ocHouN/SOP-Public"
+      },
+      {
+        "file": "sop-real-path-saved-desktop.png",
+        "sha256": "53322e7e76e2bf9350106ece327d37b836fb0616ceea671d8fd8091187bd02e4",
+        "bytes": 187014,
+        "dimensions": [
+          1280,
+          960
+        ],
+        "controls": [
+          {
+            "selector": "#folder-path-status",
+            "x": 273.390625,
+            "y": 288.25,
+            "width": 968.21875,
+            "height": 17
+          },
+          {
+            "selector": "#copy-folder-path",
+            "x": 273.390625,
+            "y": 309.25,
+            "width": 74,
+            "height": 36
+          },
+          {
+            "selector": "#folder-path-result",
+            "x": 287.140625,
+            "y": 711.5,
+            "width": 940.71875,
+            "height": 21
+          }
+        ],
+        "savedText": "目前資料夾（自行提供的路徑）：/Volumes/DevilProjects/Workspace/SOP_Public_QA.ocHouN/SOP-Public",
+        "savedResult": "已儲存路徑。"
+      },
+      {
+        "file": "sop-real-path-reselect-desktop.png",
+        "sha256": "c86bcaef88074d92e532c464f8f6f1ca1fac28e8e79e81fdc09105e49dc1a3c3",
+        "bytes": 118693,
+        "dimensions": [
+          1280,
+          960
+        ],
+        "controls": [
+          {
+            "selector": "#pick-folder",
+            "x": 945.609375,
+            "y": 120.625,
+            "width": 129,
+            "height": 38
+          },
+          {
+            "selector": "#folder-path-status",
+            "x": 273.390625,
+            "y": 288.25,
+            "width": 968.21875,
+            "height": 17
+          }
+        ],
+        "button": "選擇本機資料夾",
+        "pathText": "目前資料夾（自行提供的路徑）：/Volumes/DevilProjects/Workspace/SOP_Public_QA.ocHouN/SOP-Public"
+      },
+      {
+        "file": "sop-real-path-reselected-desktop.png",
+        "sha256": "ed1d3c315f51075dbfcaf1f21c88b7582c69997912f930d2fa06db7652340127",
+        "bytes": 118709,
+        "dimensions": [
+          1280,
+          960
+        ],
+        "controls": [
+          {
+            "selector": "#folder-path-status",
+            "x": 273.390625,
+            "y": 288.25,
+            "width": 968.21875,
+            "height": 17
+          },
+          {
+            "selector": "#copy-folder-path",
+            "x": 273.390625,
+            "y": 309.25,
+            "width": 74,
+            "height": 36
+          },
+          {
+            "selector": ".card .open",
+            "x": 274.390625,
+            "y": 662,
+            "width": 920.21875,
+            "height": 63
+          }
+        ],
+        "pathText": "目前資料夾（自行提供的路徑）：/Volumes/DevilProjects/Workspace/SOP_Public_QA.ocHouN/SOP-Public",
+        "filename": "PDF\nfoamtec-08\n根資料夾\n›"
+      },
+      {
+        "file": "sop-real-search-desktop.png",
+        "sha256": "5fd7b450523650db76b75e3c2da5daf1416cea94667fa8d7c5d265c4127a699c",
+        "bytes": 115953,
+        "dimensions": [
+          1280,
+          960
+        ],
+        "controls": [
+          {
+            "selector": ".search",
+            "x": 273.390625,
+            "y": 353.25,
+            "width": 968.21875,
+            "height": 50
+          },
+          {
+            "selector": ".card .open",
+            "x": 274.390625,
+            "y": 662,
+            "width": 920.21875,
+            "height": 63
+          }
+        ],
+        "input": "foamtec-08.pdf",
+        "filename": "PDF\nfoamtec-08\n根資料夾\n›"
+      },
+      {
+        "file": "sop-real-search-mobile.png",
+        "sha256": "ff7115bead42c65aec9d3f544c2f3a109f4c51b7ef0bdb7b79a22474be3e1651",
+        "bytes": 77192,
+        "dimensions": [
+          390,
+          844
+        ],
+        "controls": [
+          {
+            "selector": ".search",
+            "x": 13,
+            "y": 360.140625,
+            "width": 364,
+            "height": 50
+          },
+          {
+            "selector": ".card .open",
+            "x": 14,
+            "y": 680.890625,
+            "width": 324,
+            "height": 56
+          }
+        ],
+        "input": "foamtec-08.pdf",
+        "filename": "PDF\nfoamtec-08\n根資料夾\n›"
+      }
+    ],
+    "marks": [
+      {
+        "class": "real-path-sop-real-path-entry-desktop-1",
+        "file": "sop-real-path-entry-desktop.png",
+        "control": {
+          "selector": "#folder-path-input",
+          "x": 287.140625,
+          "y": 585,
+          "width": 600,
+          "height": 36
+        },
+        "text": "貼上完整路徑",
+        "position": "above-end"
+      },
+      {
+        "class": "real-path-sop-real-path-entry-desktop-2",
+        "file": "sop-real-path-entry-desktop.png",
+        "control": {
+          "selector": "#save-folder-path",
+          "x": 287.140625,
+          "y": 627,
+          "width": 86,
+          "height": 37
+        },
+        "text": "儲存路徑",
+        "position": "right"
+      },
+      {
+        "class": "real-path-sop-real-path-saved-desktop-1",
+        "file": "sop-real-path-saved-desktop.png",
+        "control": {
+          "selector": "#folder-path-status",
+          "x": 273.390625,
+          "y": 288.25,
+          "width": 968.21875,
+          "height": 17
+        },
+        "text": "核對完整路徑",
+        "position": "above-end"
+      },
+      {
+        "class": "real-path-sop-real-path-saved-desktop-2",
+        "file": "sop-real-path-saved-desktop.png",
+        "control": {
+          "selector": "#copy-folder-path",
+          "x": 273.390625,
+          "y": 309.25,
+          "width": 74,
+          "height": 36
+        },
+        "text": "複製路徑",
+        "position": "right"
+      },
+      {
+        "class": "real-path-sop-real-path-saved-desktop-3",
+        "file": "sop-real-path-saved-desktop.png",
+        "control": {
+          "selector": "#folder-path-result",
+          "x": 287.140625,
+          "y": 711.5,
+          "width": 940.71875,
+          "height": 21
+        },
+        "text": "確認已儲存",
+        "position": "above-end"
+      },
+      {
+        "class": "real-path-sop-real-path-reselect-desktop-1",
+        "file": "sop-real-path-reselect-desktop.png",
+        "control": {
+          "selector": "#pick-folder",
+          "x": 945.609375,
+          "y": 120.625,
+          "width": 129,
+          "height": 38
+        },
+        "text": "重新選資料夾",
+        "position": "above-end"
+      },
+      {
+        "class": "real-path-sop-real-path-reselect-desktop-2",
+        "file": "sop-real-path-reselect-desktop.png",
+        "control": {
+          "selector": "#folder-path-status",
+          "x": 273.390625,
+          "y": 288.25,
+          "width": 968.21875,
+          "height": 17
+        },
+        "text": "核對原路徑",
+        "position": "above-end"
+      },
+      {
+        "class": "real-path-sop-real-path-reselected-desktop-1",
+        "file": "sop-real-path-reselected-desktop.png",
+        "control": {
+          "selector": "#folder-path-status",
+          "x": 273.390625,
+          "y": 288.25,
+          "width": 968.21875,
+          "height": 17
+        },
+        "text": "確認路徑",
+        "position": "above-end"
+      },
+      {
+        "class": "real-path-sop-real-path-reselected-desktop-2",
+        "file": "sop-real-path-reselected-desktop.png",
+        "control": {
+          "selector": "#copy-folder-path",
+          "x": 273.390625,
+          "y": 309.25,
+          "width": 74,
+          "height": 36
+        },
+        "text": "複製路徑",
+        "position": "right"
+      },
+      {
+        "class": "real-path-sop-real-path-reselected-desktop-3",
+        "file": "sop-real-path-reselected-desktop.png",
+        "control": {
+          "selector": ".card .open",
+          "x": 274.390625,
+          "y": 662,
+          "width": 920.21875,
+          "height": 63
+        },
+        "text": "選文件",
+        "position": "above-center"
+      },
+      {
+        "class": "real-path-sop-real-search-desktop-1",
+        "file": "sop-real-search-desktop.png",
+        "control": {
+          "selector": ".search",
+          "x": 273.390625,
+          "y": 353.25,
+          "width": 968.21875,
+          "height": 50
+        },
+        "text": "輸入文件名稱",
+        "position": "above-end"
+      },
+      {
+        "class": "real-path-sop-real-search-desktop-2",
+        "file": "sop-real-search-desktop.png",
+        "control": {
+          "selector": ".card .open",
+          "x": 274.390625,
+          "y": 662,
+          "width": 920.21875,
+          "height": 63
+        },
+        "text": "選文件",
+        "position": "above-center"
+      },
+      {
+        "class": "real-path-sop-real-search-mobile-1",
+        "file": "sop-real-search-mobile.png",
+        "control": {
+          "selector": ".search",
+          "x": 13,
+          "y": 360.140625,
+          "width": 364,
+          "height": 50
+        },
+        "text": "輸入文件名稱",
+        "position": "above-end"
+      },
+      {
+        "class": "real-path-sop-real-search-mobile-2",
+        "file": "sop-real-search-mobile.png",
+        "control": {
+          "selector": ".card .open",
+          "x": 14,
+          "y": 680.890625,
+          "width": 324,
+          "height": 56
+        },
+        "text": "選文件",
+        "position": "above-center"
+      }
+    ]
+  }
+}
