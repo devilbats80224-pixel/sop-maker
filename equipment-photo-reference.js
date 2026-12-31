@@ -20,10 +20,12 @@
  function create(raw,digest){
   if(raw?.schema!=='sop-equipment-photo-knowledge-v1'||raw.operationAuthority!==false||!Array.isArray(raw.assets)||!Array.isArray(raw.cases))throw Error('設備圖源資料格式錯誤');
   if(digest(JSON.stringify(raw))!==PIN)throw Error('內建設備圖源索引校驗不符');
-  const assets=new Map(),cases=[],identities=new Set();for(const a of raw.assets){if(!valid(a.descriptor)||a.descriptor.assetSHA!==a.assetSHA||assets.has(a.assetSHA))throw Error('圖源特徵證據錯誤');assets.set(a.assetSHA,a.descriptor);}
+  const assets=new Map(),aliases=new Map(),cases=[],identities=new Set();for(const a of raw.assets){if(!valid(a.descriptor)||a.descriptor.assetSHA!==a.assetSHA||assets.has(a.assetSHA))throw Error('圖源特徵證據錯誤');assets.set(a.assetSHA,a.descriptor);}
+  // Explicit, source-reviewed encoding variants share one original photo; never collapse merely similar photos.
+  for(const a of raw.assets){if(a.aliases!==undefined&&!Array.isArray(a.aliases))throw Error('圖源版本關聯格式錯誤');for(const alias of a.aliases||[]){if(!hex(alias.assetSHA)||!hex(alias.evidenceSHA)||assets.has(alias.assetSHA)||aliases.has(alias.assetSHA))throw Error('重複或未核圖源版本關聯');aliases.set(alias.assetSHA,a.assetSHA);}}
   for(const r of raw.cases){if(!hex(r.sourceSHA)||!hex(r.evidenceSHA)||typeof r.sourceId!=='string'||!Number.isInteger(r.page)||!Array.isArray(r.figures)||r.figures.length!==2||!Array.isArray(r.assetSHAs)||r.assetSHAs.length!==2||r.assetSHAs.some(x=>!assets.has(x))||!Array.isArray(r.actions)||r.actions.some(a=>!hex(a.sourceSHA)||!hex(a.targetSHA))||r.operationAuthority!==false||!r.family||!r.part||!r.summary)throw Error('設備圖源操作關聯證據錯誤');const key=sourceKey(r);if(identities.has(key))throw Error('重複圖源關聯');identities.add(key);cases.push({...r,key});}
   function identify(frame){
-   if(!frame)return null;if(assets.has(frame.sha))return {assetSHA:frame.sha,kind:'exact-source-image',score:1,margin:1};
+   if(!frame)return null;if(assets.has(frame.sha)||aliases.has(frame.sha))return {assetSHA:aliases.get(frame.sha)||frame.sha,kind:'exact-source-image',score:1,margin:1};
    let d;try{d=describe(frame);}catch{return null;}const ranked=[...assets].map(([assetSHA,x])=>({assetSHA,score:score(d,x)})).sort((a,b)=>b.score-a.score);
    const a=ranked[0],b=ranked[1];if(a&&a.score>=threshold&&a.score-(b?.score||0)>=margin)return {...a,margin:a.score-(b?.score||0),kind:'visual-source-candidate'};return null;
   }
@@ -39,9 +41,9 @@
   }
   function mayMatch(w,h){const a=w/h*1000;return Number.isFinite(a)&&[...assets.values()].some(d=>Math.min(a,d.aspect)/Math.max(a,d.aspect)>=.97);}
   function browse({query='',sourceId=null,process=null,disabledKeys=[],offset=0,limit=30}={}){const q=String(query).toLowerCase().trim(),disabled=new Set(disabledKeys),all=cases.filter(r=>(!sourceId||r.sourceId===sourceId)&&(!process||process==='未分類')&&(!q||[r.sourceId,r.part,r.summary,r.family].join(' ').toLowerCase().includes(q)));return {total:cases.length,matched:all.length,disabledCount:cases.filter(r=>disabled.has(r.key)).length,items:all.slice(Math.max(0,offset),Math.max(0,offset)+Math.max(1,Math.min(100,limit))).map(r=>({key:r.key,sourceId:r.sourceId,manualLabel:r.part,page:r.page,sourceSHA:r.sourceSHA,evidenceSHA:r.evidenceSHA,evidenceKind:'manufacturer-photo-concept-only',labels:[{source:r.summary,target:r.summary,processes:['未分類']}],processes:['未分類'],roles:[{kind:r.role,label:'原廠圖文參考'}],operationAuthority:false,disabled:disabled.has(r.key)}))};}
-  return {lookup,lookupIdentified,identify,mayMatch,browse,assetCount:assets.size,caseCount:cases.length,version:digest(JSON.stringify(raw))};
+  return {lookup,lookupIdentified,identify,mayMatch,browse,assetCount:assets.size,aliasCount:aliases.size,caseCount:cases.length,version:digest(JSON.stringify(raw))};
  }
- const PIN='957efc7263c442cfe37b5b17c8e27c1c2d5e7f161a788bda30c37f37f6308982';
+ const PIN='3ad5c4b2b3ceb93a8b7f88af4f7219631f3e1f63662901ee46b4fae72c4b707d';
  function note(result){const sources=result.sources||[];return '原廠方法參考（'+(result.kind==='visual-source-reference'?'外觀符合原廠來源，非現場動作證明':'原廠來源圖，非現場動作證明')+'）：'+sources.map(r=>r.part+'｜'+r.sourceId+' 第'+r.page+'頁 圖'+r.figures.join('／')+'｜'+r.summary).join('；')+'。'+(result.related?.length?' 另有同類原廠方法（不同設備、用途及條件須依各來源核對）：'+[...new Map(result.related.map(r=>[r.sourceId+':'+r.page,r])).values()].slice(0,4).map(r=>r.part+' '+r.sourceId+' 第'+r.page+'頁').join('、')+'。':'')+' 不代表所拍現場已執行、已核准或已達成結果。';}
  const api={describe,score,sourceKey,note,create};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopEquipmentPhotoReference=api;
 })(globalThis);
