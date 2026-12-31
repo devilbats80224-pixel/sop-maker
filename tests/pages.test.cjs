@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const root=path.resolve(__dirname,'../pages-output'),read=n=>fs.readFileSync(path.join(root,n));
 test('deployable package is local-only exact allowlist with correct install metadata and icons',()=>{
  const release=JSON.parse(read('release.json')),html=read('index.html').toString(),m=JSON.parse(read('manifest.webmanifest'));
- assert.equal(release.schema,'sop-maker-release-v1');assert.equal(m.scope,'./');assert.equal(m.start_url,'./');assert.equal(m.display,'standalone');assert.match(html,/rel="manifest" href="manifest.webmanifest"/);assert.match(html,/rel="apple-touch-icon" sizes="180x180" href="icons\/icon-180.png"/);
+ assert.equal(release.schema,'sop-maker-release-v1');for(const n of ['operation-memory.js','operation-memory-idb.js','operation-memory-backup.js','operation-memory-ui.js','operation-memory-apply.js']){assert.ok(release.assets[n]);assert.ok(html.includes('src="'+n+'"'));}assert.equal(m.scope,'./');assert.equal(m.start_url,'./');assert.equal(m.display,'standalone');assert.match(html,/rel="manifest" href="manifest.webmanifest"/);assert.match(html,/rel="apple-touch-icon" sizes="180x180" href="icons\/icon-180.png"/);
  for(const [size,name] of [[180,'icons/icon-180.png'],[192,'icons/icon-192.png'],[512,'icons/icon-512.png']]){const b=read(name);assert.equal(b.readUInt32BE(16),size);assert.equal(b.readUInt32BE(20),size);}
  assert.deepEqual(m.icons.map(i=>i.src),['icons/icon-192.png','icons/icon-512.png']);
  const actual=fs.readdirSync(root,{recursive:true}).filter(n=>fs.statSync(path.join(root,n)).isFile()).sort();

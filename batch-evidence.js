@@ -15,7 +15,7 @@
  function rememberMark(m,pairKey){m.observed={...m.observed,batchPairKey:pairKey,batchOriginal:content(m)};}
  function rememberNote(step,key,note){if(step.note.includes(note))return false;const segment=(step.note?'\n':'')+note;step.note+=segment;step.batchSourceNotes=[...(step.batchSourceNotes||[]),{key,segment}];return true;}
  function prune(doc){const live=pairKeys(doc.steps),positions=new Map(doc.steps.map((s,i)=>[s.id,i]));
-  if(Array.isArray(doc.batchReview)){for(const r of doc.batchReview){if(r.kind!=='generic'||!live.has(r.key))continue;const i=positions.get(r.beforeId),following=doc.steps[i+2],basis='generic-v2:'+((img(following)&&following.sha)||'end');if(r.basis!==basis)live.delete(r.key);}doc.batchReview=doc.batchReview.filter(x=>live.has(x.key));}
+  if(Array.isArray(doc.batchReview)){for(const r of doc.batchReview){if(r.kind!=='generic'||r.memoryKey||!live.has(r.key))continue;const i=positions.get(r.beforeId),following=doc.steps[i+2],basis='generic-v2:'+((img(following)&&following.sha)||'end');if(r.basis!==basis)live.delete(r.key);}doc.batchReview=doc.batchReview.filter(x=>live.has(x.key));}
   for(const s of doc.steps){if(!img(s))continue;const stale=(Array.isArray(s.batchSourceNotes)?s.batchSourceNotes:[]).filter(x=>x&&typeof x.segment==='string'&&!live.has(x.key));for(const n of stale){if(s.note.includes(n.segment))s.note=s.note.replace(n.segment,'');else s.batchEditedStale=true;}if(Array.isArray(s.batchSourceNotes))s.batchSourceNotes=s.batchSourceNotes.filter(x=>live.has(x.key));
    s.marks=s.marks.filter(m=>{const k=m.observed?.batchPairKey;if(!k||live.has(k))return true;if(m.observed.batchOriginal===content(m))return false;m.observed.contextStale=true;return true;});
   }return doc;
