@@ -45,6 +45,8 @@
   let bundledGuidePromise=null;
   let bundledPhotoPromise=null,bundledPhotoState='available',bundledPhotoCount=null;
   async function photoIndex(){if(!bundledPhotoPromise)bundledPhotoPromise=fetch('builtin-manual-source-index.json',{cache:'default'}).then(r=>{if(!r.ok)throw Error('內建手冊來源無法讀取');return r.json();}).then(R.readBuiltIn).then(b=>{bundledPhotoState='loaded';bundledPhotoCount=b.records.length;refreshLocalVLM();return b;}).catch(()=>{bundledPhotoState='unavailable';refreshLocalVLM();return null;});const built=await bundledPhotoPromise;return R.effectiveReferences(built,doc.photoReferences);}
+  let knowledgePromise=null;
+  async function knowledgeIndex(){if(!knowledgePromise)knowledgePromise=fetch('builtin-manual-knowledge-index.json',{cache:'default'}).then(r=>{if(!r.ok)throw Error('來源概念索引無法讀取');return r.json();}).then(b=>globalThis.SopKnowledgeReference.createLookup(b,globalThis.SopTranslatorLexicon)).catch(()=>null);return knowledgePromise;}
   async function guideIndex(){if(!bundledGuidePromise)bundledGuidePromise=fetch('guide-action-index.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('SOP來源資料無法讀取');return r.json()}).then(G.read).catch(()=>null);const built=await bundledGuidePromise;return built?(doc.guideReferences?G.merge(built,doc.guideReferences):built):doc.guideReferences;}
   async function importSidecar(value){
     if(value?.schema==='sop-exact-guide-action-reference-v1'){const built=await guideIndex();G.merge(built,value);const merged=G.merge(doc.guideReferences,value);historyPush();doc.guideReferences=merged;changed();toast('已匯入既有 SOP 原圖關聯。');return;}
@@ -81,7 +83,7 @@
       const button=document.createElement('button');button.type='button';button.textContent='查看本主題原圖';button.onclick=()=>{if(topic.imageIds[0])selectStep(topic.imageIds[0]);};section.append(button);list.append(section);
     });
   }
-  function renderBatchReview(){renderTopicReview();const panel=$('batch-review'),list=$('batch-review-list');if(!panel||!list)return;const rows=doc.batchReview||[],map=new Map(rows.map(x=>[x.key,x])),ordered=doc.steps.flatMap((s,i)=>{const n=doc.steps[i+1];return n&&!C.isText(s)&&!C.isText(n)&&map.has(B.key(s,n))?[map.get(B.key(s,n))]:[];});panel.hidden=!ordered.length;list.replaceChildren();for(const r of ordered){const row=document.createElement('div'),text=document.createElement('span'),button=document.createElement('button');const i=layoutPositions.get(r.beforeId);text.textContent=(i+1)+' → '+(i+2)+'：'+({ 'guide-reference':'既有 SOP 關聯','photo-reference':'原廠方法參考（非現場動作）','evidence-draft':'畫面證據草稿','held':'待深入核對' }[r.status])+(r.action?'｜'+r.action:'')+(r.result?'｜'+r.result:'');button.type='button';button.textContent='查看';button.onclick=()=>selectStep(r.beforeId);row.append(text,button);list.append(row);}}
+  function renderBatchReview(){renderTopicReview();const panel=$('batch-review'),list=$('batch-review-list');if(!panel||!list)return;const rows=doc.batchReview||[],map=new Map(rows.map(x=>[x.key,x])),ordered=doc.steps.flatMap((s,i)=>{const n=doc.steps[i+1];return n&&!C.isText(s)&&!C.isText(n)&&map.has(B.key(s,n))?[map.get(B.key(s,n))]:[];});panel.hidden=!ordered.length;list.replaceChildren();for(const r of ordered){const row=document.createElement('div'),text=document.createElement('span'),button=document.createElement('button');const i=layoutPositions.get(r.beforeId);text.textContent=(i+1)+' → '+(i+2)+'：'+({ 'guide-reference':'既有 SOP 關聯','photo-reference':'原廠方法參考（非現場動作）','evidence-draft':'畫面證據草稿','held':'待深入核對' }[r.status])+(r.action?'｜'+r.action:'')+(r.result?'｜'+r.result:'')+(r.kind==='generic'&&r.source?'｜相關原廠知識（不等於操作）：'+r.source:'');button.type='button';button.textContent='查看';button.onclick=()=>selectStep(r.beforeId);row.append(text,button);list.append(row);}}
   async function recognizeAll(){
    if(batchOCR||localVLMJob||$('ocr').disabled)return;const engine=globalThis.SopOfflineOCR;if(!engine?.recognize)return;refreshLayout();const owner=doc,pending=doc.steps.filter(s=>!C.isText(s)).map(s=>({id:s.id,sha:s.sha}));if(!pending.length)return;
    batchOCR=true;$('ocr').disabled=true;$('ocr-all').disabled=true;$('ocr-all').textContent='核對來源關聯…';toast('正在整理圖片關聯與需要辨識的畫面。');let reused=0,read=0,failed=0,drafts=0,covered=0,historySaved=false,notes=0,knownReused=0;
@@ -114,7 +116,7 @@
     const genericDirty=new Set(plan.pairs.filter(p=>p.kind==='generic'&&dirty.has(p.key)&&livePair(p)).map(p=>p.key));
     // No reanalysis of exact confirmed pairs; one cached visual transition
     // per truly necessary adjacent generic pair.
-    const transitions=await visualPairs(pending,genericDirty);
+    const [transitions,knowledge]=await Promise.all([visualPairs(pending,genericDirty),genericDirty.size?knowledgeIndex():null]);
     for(const item of pending){const s=current(item);if(!s||plan.known.has(s.sha))continue;const i=layoutPositions.get(s.id),prev=doc.steps[i-1],next=doc.steps[i+1],after=doc.steps[i+2],incoming=prev&&!C.isText(prev)?pairByKey.get(B.key(prev,s)):null,outgoing=next&&!C.isText(next)?pairByKey.get(B.key(s,next)):null,inDirty=incoming&&genericDirty.has(incoming.key)&&livePair(incoming),outDirty=outgoing&&genericDirty.has(outgoing.key)&&livePair(outgoing),single=pending.length===1,terminal=!next||C.isText(next);
      if(!inDirty&&!outDirty&&!single&&!terminal)continue;
      try{
@@ -128,7 +130,7 @@
      }catch{failed++;}
     }
     if(doc!==owner)return;
-    for(const p of plan.pairs){if(p.kind!=='generic'||!genericDirty.has(p.key)||!livePair(p))continue;const q=progress.get(p.key),action=q?.action.join('；')||'',result=q?.result.join('；')||'';updates.set(p.key,entry(p,action&&result?'evidence-draft':'held',action,result||'尚無完整可確認畫面結果'));}
+    for(const p of plan.pairs){if(p.kind!=='generic'||!genericDirty.has(p.key)||!livePair(p))continue;const q=progress.get(p.key),action=q?.action.join('；')||'',result=q?.result.join('；')||'';const related=knowledge?.lookup({texts:[...(C.getOCRReading(p.before,engine.recipe)||[]),...(C.getOCRReading(p.after,engine.recipe)||[])]})||[];updates.set(p.key,entry(p,action&&result?'evidence-draft':'held',action,result||'尚無完整可確認畫面結果',globalThis.SopKnowledgeReference.describe(related)));}
     const latest=plan.pairs.filter(livePair).map(p=>updates.get(p.key)||prior.get(p.key)).filter(Boolean);if(JSON.stringify(latest)!==JSON.stringify(doc.batchReview||[])){saveHistory();doc.batchReview=latest;}const topicDrafts=T.draftTopics(doc);if(JSON.stringify(topicDrafts)!==JSON.stringify(doc.topicDrafts||[])){saveHistory();doc.topicDrafts=topicDrafts;}if(historySaved&&!drafts&&!notes&&!updates.size)history.pop();if(historySaved)changed();else renderBatchReview();
     const s=active(),result=C.getOCRReading(s,engine.recipe);if(result!==null&&!drafts&&!notes)showOCR(result,s.id,s.sha);
     const held=latest.filter(x=>x.status==='held').length;toast('自動整理完成：新增 '+drafts+' 個可編輯草稿、來源說明 '+notes+' 則；新辨識 '+read+' 張、重用 '+reused+' 張、既有原圖 '+knownReused+' 張，'+held+' 組待深入核對'+(failed?'、未完成 '+failed+' 張':'')+'。請核對草稿；可復原。');

@@ -1,0 +1,24 @@
+(function(root){
+ 'use strict';
+ const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/u.test(x);
+ const normalize=x=>String(x??'').toLowerCase().replace(/\s+/gu,' ').trim();
+ const escape=x=>x.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&');
+ const validRole=r=>r&&['operation','purpose','condition','result'].includes(r.kind)&&typeof r.label==='string'&&r.label.length>0&&r.label.length<30;
+ function createLookup(index,lex){
+  if(index?.schema!=='sop-manual-knowledge-index-v1'||index.operationAuthority!==false||!hex(index.ledgerSHA)||index.lexiconGroupSHA!==lex?.groupsSHA256||!Array.isArray(index.documents)||!Array.isArray(index.rows)||!Array.isArray(lex.groups))throw Error('來源概念索引版本不符');
+  const docs=new Map(index.documents.map(d=>[d.id,d])), terms=new Map(), inverted=new Map(), rows=[];
+  for(const r of index.rows){const d=docs.get(r.sourceId);if(!d||r.sourceSHA!==d.sourceSHA||!hex(r.auditSHA)||!hex(r.sourceSHA256)||!hex(r.translationSHA256)||!Number.isInteger(r.page)||r.page<1||r.page>d.pageCount||!Number.isInteger(r.ordinal)||!Array.isArray(r.termIds)||!Array.isArray(r.roles)||!r.roles.every(validRole)||r.confidence!=='verified-source-concept-only'||r.operationAuthority!==false)throw Error('來源概念索引證據不足');
+   rows.push(r);for(const i of new Set(r.termIds)){const t=lex.groups[i];if(!Number.isInteger(i)||!t||typeof t.source!=='string'||typeof t.target!=='string')throw Error('來源詞庫版本不符');if(!terms.has(i)){const s=normalize(t.source),z=normalize(t.target);terms.set(i,{...t,matcher:new RegExp('(?:^|[^a-z0-9])'+escape(s)+'(?:$|[^a-z0-9])','u'),zh:z});}if(!inverted.has(i))inverted.set(i,[]);inverted.get(i).push(r);}
+  }
+  function lookup({texts=[],sourceId=null}={}){
+   const text=normalize(texts.map(x=>typeof x==='string'?x:x?.text??'').join(' '));if(!text)return [];
+   const hits=new Set([...terms].filter(([i,t])=>t.matcher.test(text)||t.zh.length>=3&&text.includes(t.zh)).map(([i])=>i));const candidate=new Map();
+   for(const i of hits)for(const r of inverted.get(i)||[]){if(sourceId&&r.sourceId!==sourceId)continue;if(!candidate.has(r))candidate.set(r,[]);candidate.get(r).push(i);}
+   const ranked=[...candidate].filter(([r,ids])=>ids.length>=2||sourceId===r.sourceId&&ids.length>=1).sort((a,b)=>b[1].length-a[1].length||Number(b[0].roles.length>0)-Number(a[0].roles.length>0)||a[0].sourceId.localeCompare(b[0].sourceId)||a[0].page-b[0].page);
+   const options=[],seen=new Set();for(const [r,ids] of ranked){const key=r.sourceId+':'+r.page;if(seen.has(key))continue;seen.add(key);options.push({sourceId:r.sourceId,page:r.page,ordinal:r.ordinal,step:r.step,sourceSHA:r.sourceSHA,auditSHA:r.auditSHA,labels:ids.map(i=>({source:terms.get(i).source,target:terms.get(i).target,processes:terms.get(i).processes})),roles:r.roles,confidence:'context-candidate-only',operationAuthority:false});if(options.length===3)break;}return options;
+  }
+  return {lookup,count:rows.length};
+ }
+ function describe(options){return options.map(r=>r.sourceId+' 第'+r.page+'頁（'+r.labels.map(t=>t.target).join('、')+'；僅相關知識）').join('；');}
+ const api={createLookup,describe};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopKnowledgeReference=api;
+})(globalThis);
