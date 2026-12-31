@@ -1,0 +1,256 @@
+{
+  "sourceSHA": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b",
+  "frames": [
+    {
+      "file": "source-backup-export-ready.png",
+      "sha": "0c89b296aa065d3fd5f3c30a944fffea3dc993709de0289380f0a094ca163b8d",
+      "state": {
+        "recycle": 0,
+        "color": "#c1f0d0",
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              682,
+              83.328125,
+              37
+            ]
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              682,
+              155.171875,
+              37
+            ]
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              682,
+              96.65625,
+              37
+            ]
+          },
+          "recyclePanel": {
+            "label": "回收區保留自行建立或修改的已刪除資料。可還原；永久刪除前再確認。目前沒有回收資料",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "recycleList": {
+            "label": "目前沒有回收資料",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "more": {},
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "source-backup-import-ready.png",
+      "sha": "0c89b296aa065d3fd5f3c30a944fffea3dc993709de0289380f0a094ca163b8d",
+      "state": {
+        "recycle": 0,
+        "color": null,
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              682,
+              83.328125,
+              37
+            ]
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              682,
+              155.171875,
+              37
+            ]
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              682,
+              96.65625,
+              37
+            ]
+          },
+          "recyclePanel": {
+            "label": "回收區保留自行建立或修改的已刪除資料。可還原；永久刪除前再確認。目前沒有回收資料",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "recycleList": {
+            "label": "目前沒有回收資料",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "more": {},
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "source-backup-restored-result.png",
+      "sha": "5ab9ac1ab56220c432f1515e7dd648dcd5082869840683f44ed7084f2008c1cb",
+      "state": {
+        "recycle": 0,
+        "color": "#c1f0d0",
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              1037.90625,
+              83.328125,
+              37
+            ]
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              1037.90625,
+              155.171875,
+              37
+            ]
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              1037.90625,
+              96.65625,
+              37
+            ]
+          },
+          "recyclePanel": {
+            "label": "回收區保留自行建立或修改的已刪除資料。可還原；永久刪除前再確認。目前沒有回收資料",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "recycleList": {
+            "label": "目前沒有回收資料",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "more": {
+        "result": {
+          "x": 646.421875,
+          "y": 444,
+          "width": 104.546875,
+          "height": 48.796875
+        },
+        "actualColor": "rgb(238, 244, 255)",
+        "noteText": "備註：-"
+      },
+      "width": 1100,
+      "height": 900
+    }
+  ],
+  "dialogs": [
+    "欄位設定已更新",
+    "已完成匯出。\n影像檢查 6 筆，實際壓縮 4 筆。\n檔案大小約 706.9 KB -> 183.7 KB，減少 523.2 KB（約 74.0%）。\n此壓縮只套用在匯出檔，不會改動目前頁面資料。",
+    "欄位設定已更新",
+    "已匯入並覆蓋"
+  ],
+  "backupProof": {
+    "actualFilename": "gas_lookup_full_config.json",
+    "actualBytes": 188110,
+    "actualSHA": "0002833fb62e2f526f729a1a75cf548aee93998a330855862b1c40fd88ee4761",
+    "expectedColor": "#c1f0d0",
+    "actualRestored": true,
+    "actualOriginalNote": true
+  }
+}

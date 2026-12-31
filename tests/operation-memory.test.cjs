@@ -95,3 +95,12 @@ test('appending a following screenshot does not remove remembered before/after c
  const d={steps:[pair.before,pair.after,{id:'c',kind:'image',sha:'c'.repeat(64),w:100,h:100,note:'',marks:[]}],batchReview:[A.row(pair,rec)]};B.prune(d);assert.equal(d.batchReview.length,1);assert.equal(d.steps[0].marks.length,1);
  d.steps.splice(1,1);B.prune(d);assert.equal(d.batchReview.length,0);assert.equal(d.steps[0].marks.length,0);
 });
+test('source state transitions retain exact versioned confirmation scope, deduplicated by topic',()=>{
+ const a=M.open(storage()),pair={before:{sha:r.before.rawSHA,w:r.before.width,h:r.before.height},after:{sha:r.after.rawSHA,w:r.after.width,h:r.after.height}},profile={id:'gas-state',sourceCommit:'a'.repeat(40),sourceSHA:'c'.repeat(64),transitions:[{topic:'recycle'},{topic:'recycle'},{topic:'photos'}]},row={source:'gas-state/recycle',sourceCommit:profile.sourceCommit};
+ const resolved=M.resolvePair(a,pair,[profile],row);assert.equal(resolved.observation.source.id,row.source);assert.equal(M.pairSources(pair,[profile]).filter(x=>x?.id===row.source).length,1);
+ a.confirm({...resolved.observation,action:'還原資料',result:'確認已恢復實際資料'},{confirmed:true});assert.equal(M.resolvePair(a,pair,[profile]).lookup.status,'confirmed');assert.equal(M.resolvePair(a,pair,[{...profile,sourceCommit:'b'.repeat(40)}]).lookup.status,'unknown');
+});
+test('promoted exact guide sources retain pre-existing local confirmed operations',()=>{
+ const a=M.open(storage()),r2=require('../guide-action-index.json').records.find(x=>x.sourceId==='gas-detector-app/desktop'),pair={before:{sha:r2.before.rawSHA,w:r2.before.width,h:r2.before.height},after:{sha:r2.after.rawSHA,w:r2.after.width,h:r2.after.height}},q=M.resolvePair(a,pair);
+ const saved=a.confirm({...q.observation,action:'我已核對的操作',result:'我已核對的結果'},{confirmed:true});const promoted=M.resolvePair(a,{...pair,guide:{record:r2}});assert.equal(promoted.lookup.status,'confirmed');assert.equal(promoted.lookup.record.key,saved.key);
+});

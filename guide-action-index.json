@@ -158,6 +158,910 @@
           }
         ]
       }
+    },
+    {
+      "sourceId": "gas-detector-app/desktop",
+      "guideSHA": "feecb2b5776732ce0607d5071be98bb0c32b0f4bc329fb382f873d3b18fe9eb2",
+      "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+      "receiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+      "step": 1,
+      "sourceAction": "輸入要查詢的氣體後按查詢，以取得該氣體的偵測設定資訊。",
+      "observedResult": "顯示氣體名稱、相應偵測器、CLPX 紙帶和備註。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "bc4ac8f80037965c72b017bbe191559e864573c813f10b1c82de9d3ae240574a",
+        "width": 1100,
+        "height": 900,
+        "caption": "main-start：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "input",
+            "pixelRect": [
+              30,
+              119,
+              518,
+              48
+            ],
+            "text": "輸入要查詢的氣體"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              30,
+              380,
+              60,
+              42
+            ],
+            "text": "查詢氣體偵測資料"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "a94118aed5a3168752373d6814d8931608f8b979ceeb43447f4eb35911bbb64e",
+        "width": 1100,
+        "height": 900,
+        "caption": "main-result：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              43,
+              444,
+              800,
+              55
+            ],
+            "text": "確認氣體、偵測器、紙帶與備註"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-detector-app/desktop",
+      "guideSHA": "feecb2b5776732ce0607d5071be98bb0c32b0f4bc329fb382f873d3b18fe9eb2",
+      "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+      "receiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+      "step": 2,
+      "sourceAction": "展開可量測其他氣體，查看偵測器對應的其他氣體。",
+      "observedResult": "畫面顯示可量測其他氣體的展開結果。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "a94118aed5a3168752373d6814d8931608f8b979ceeb43447f4eb35911bbb64e",
+        "width": 1100,
+        "height": 900,
+        "caption": "main-result：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              43,
+              444,
+              800,
+              55
+            ],
+            "text": "確認查詢到的氣體資訊"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "42a56ecee36b7a35e62b2c472a1abadc169638aec516157f7001db57b855f601",
+        "width": 1100,
+        "height": 900,
+        "caption": "main-other：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              43,
+              502,
+              200,
+              56
+            ],
+            "text": "展開或收合其他可量測氣體"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-detector-app/desktop",
+      "guideSHA": "feecb2b5776732ce0607d5071be98bb0c32b0f4bc329fb382f873d3b18fe9eb2",
+      "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+      "receiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+      "step": 3,
+      "sourceAction": "展開資料總覽，以查閱資料庫及相關管理入口。",
+      "observedResult": "總覽展開後可查看資料並使用編輯、欄位、照片及備份管理功能。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "8efd1d8ef5b10b56169a70a540e210f8a796e3a369fdbbe359e3a67a6cdf87b8",
+        "width": 1100,
+        "height": 900,
+        "caption": "main-overview：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              30,
+              842,
+              114,
+              44
+            ],
+            "text": "展開資料總覽"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "91328b0636f4e18b95f080291b93eb78de2bb4069a90a87b00c9cda34da47da5",
+        "width": 1100,
+        "height": 900,
+        "caption": "main-management：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              411,
+              842,
+              115,
+              44
+            ],
+            "text": "進入總覽編輯"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              529,
+              842,
+              89,
+              44
+            ],
+            "text": "新增或設定欄位"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              621,
+              842,
+              89,
+              44
+            ],
+            "text": "管理資料照片"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              713,
+              842,
+              160,
+              44
+            ],
+            "text": "匯出目前完整設定"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              877,
+              842,
+              101,
+              44
+            ],
+            "text": "匯入備份設定"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              982,
+              842,
+              88,
+              44
+            ],
+            "text": "還原網站預設資料"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-detector-app/desktop",
+      "guideSHA": "feecb2b5776732ce0607d5071be98bb0c32b0f4bc329fb382f873d3b18fe9eb2",
+      "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+      "receiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+      "step": 4,
+      "sourceAction": "先清空目前查詢，再按查詢管理，調整查詢畫面的顯示項目。",
+      "observedResult": "查詢管理視窗提供查詢顯示欄位、字體大小、重設字體和關閉功能。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "91328b0636f4e18b95f080291b93eb78de2bb4069a90a87b00c9cda34da47da5",
+        "width": 1100,
+        "height": 900,
+        "caption": "query-actions：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              94,
+              127,
+              48,
+              44
+            ],
+            "text": "清空暫時查詢"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              146,
+              127,
+              88,
+              44
+            ],
+            "text": "開啟查詢管理"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "67500651d75afe83b6169745bcdc0e7dd179057f5e7b6e6ede06cf003101a3a5",
+        "width": 1100,
+        "height": 900,
+        "caption": "query-display：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              199,
+              381,
+              702,
+              43
+            ],
+            "text": "勾選需要顯示的查詢欄位"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              199,
+              611,
+              226,
+              23
+            ],
+            "text": "調整結果字體大小"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              497,
+              601,
+              62,
+              43
+            ],
+            "text": "恢復預設字體"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              854,
+              233,
+              62,
+              43
+            ],
+            "text": "關閉管理視窗"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-detector-app/desktop",
+      "guideSHA": "feecb2b5776732ce0607d5071be98bb0c32b0f4bc329fb382f873d3b18fe9eb2",
+      "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+      "receiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+      "step": 5,
+      "sourceAction": "按新增空白列，在總覽編輯中新增資料。",
+      "observedResult": "新增一列；需要移除該列時可按右側刪除。未儲存前仍為編輯草稿。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "ddc0fe7f67dd9170fa393291d5a340dcc0b60efe0bcef80126b7e1fd8a6bfd0e",
+        "width": 1100,
+        "height": 900,
+        "caption": "overview-actions：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              43,
+              820,
+              101,
+              43
+            ],
+            "text": "新增一列資料"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              529,
+              102,
+              89,
+              43
+            ],
+            "text": "放棄本次草稿"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              413,
+              103,
+              113,
+              41
+            ],
+            "text": "確認後儲存修改"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "add78e7c9b0472830d42ea734f7ba6e5aba9790d1a2522c57bb706158a42b413",
+        "width": 1100,
+        "height": 900,
+        "caption": "overview-row：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              931,
+              469,
+              55,
+              39
+            ],
+            "text": "移除本列"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-detector-app/desktop",
+      "guideSHA": "feecb2b5776732ce0607d5071be98bb0c32b0f4bc329fb382f873d3b18fe9eb2",
+      "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+      "receiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+      "step": 6,
+      "sourceAction": "按指定欄位的背景色控制，選擇顏色。",
+      "observedResult": "顏色選擇器出現，可選擇顏色或取消背景色。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "8f90629da60aedd016009bd5ed8f36d342bf440162655d94a40cb3b5ec19998b",
+        "width": 1100,
+        "height": 900,
+        "caption": "field-order：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              891,
+              190,
+              44,
+              42
+            ],
+            "text": "選擇欄位背景色"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "3f8ed60569e80a607dcf3657047f0a4ca7fe78c36157390cb757985d1550d092",
+        "width": 1100,
+        "height": 900,
+        "caption": "field-color：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              796,
+              239,
+              48,
+              42
+            ],
+            "text": "選擇需要的色彩"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              846,
+              239,
+              44,
+              42
+            ],
+            "text": "取消背景色"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-detector-app/desktop",
+      "guideSHA": "feecb2b5776732ce0607d5071be98bb0c32b0f4bc329fb382f873d3b18fe9eb2",
+      "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+      "receiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+      "step": 7,
+      "sourceAction": "確認備註欄顏色後套用欄位設定，再查詢氣體，核對實際顯示。",
+      "observedResult": "查詢結果的備註欄即顯示已選背景色；原本內容不變。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "a1299f99d4a2e881c1f2e4fbc6c7d8a4ca3bc4642737692bc4a5efb79bd5122a",
+        "width": 1100,
+        "height": 900,
+        "caption": "field-color-selected：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              891,
+              278,
+              44,
+              42
+            ],
+            "text": "確認目前選定的備註背景色"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              209,
+              375,
+              112,
+              41
+            ],
+            "text": "套用欄位設定"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "46d8ed52971c5395baa1e84422fa0870735c92a85aced43c1da32ad7a811faca",
+        "width": 1100,
+        "height": 900,
+        "caption": "field-color-result：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              683,
+              444,
+              160,
+              55
+            ],
+            "text": "確認備註結果顯示新背景色"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-detector-app/desktop",
+      "guideSHA": "feecb2b5776732ce0607d5071be98bb0c32b0f4bc329fb382f873d3b18fe9eb2",
+      "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+      "receiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+      "step": 8,
+      "sourceAction": "按匯入並覆蓋，從原生選檔視窗選擇先前完整設定備份，再查詢氣體確認還原。",
+      "observedResult": "真正匯入後，備註原文與備份中的背景色皆恢復。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "ad19fd58ee71958d47a93b8fd69088b0dfd33be54d4c5cb57149329bdc12ac95",
+        "width": 1100,
+        "height": 900,
+        "caption": "backup-import：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              877,
+              842,
+              101,
+              44
+            ],
+            "text": "匯入先前完整設定備份"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "3a73ed08b7e6ad929849f93ae2d2ac87c171ada612c7480594fe20855425154e",
+        "width": 1100,
+        "height": 900,
+        "caption": "backup-restore-result：電腦正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              683,
+              310,
+              160,
+              55
+            ],
+            "text": "核對還原後的備註原文及背景色"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-detector-app/mobile",
+      "guideSHA": "feecb2b5776732ce0607d5071be98bb0c32b0f4bc329fb382f873d3b18fe9eb2",
+      "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+      "receiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+      "step": 1,
+      "sourceAction": "輸入要查詢的氣體後按查詢，以取得該氣體的偵測設定資訊。",
+      "observedResult": "顯示氣體名稱、相應偵測器、CLPX 紙帶和備註。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "5afaa09708ed3b66ba22ac7ea8b5012e83088a88efaa1fcb873200324f8aa4cc",
+        "width": 390,
+        "height": 664,
+        "caption": "main-start：手機正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "input",
+            "pixelRect": [
+              20,
+              110,
+              350,
+              52
+            ],
+            "text": "輸入要查詢的氣體"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              20,
+              390,
+              286,
+              50
+            ],
+            "text": "查詢氣體偵測資料"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "99c9737eb149afd2f91661a3f8d2a7159bc49918c629bf03406983d6486881e2",
+        "width": 390,
+        "height": 664,
+        "caption": "main-result：手機正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              31,
+              310,
+              322,
+              86
+            ],
+            "text": "確認氣體、偵測器、紙帶與備註"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-detector-app/mobile",
+      "guideSHA": "feecb2b5776732ce0607d5071be98bb0c32b0f4bc329fb382f873d3b18fe9eb2",
+      "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+      "receiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+      "step": 2,
+      "sourceAction": "展開可量測其他氣體，查看偵測器對應的其他氣體。",
+      "observedResult": "畫面顯示可量測其他氣體的展開結果。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "99c9737eb149afd2f91661a3f8d2a7159bc49918c629bf03406983d6486881e2",
+        "width": 390,
+        "height": 664,
+        "caption": "main-result：手機正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              31,
+              310,
+              322,
+              86
+            ],
+            "text": "確認查詢到的氣體資訊"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "f2c568a02dbf0796436f0ebc7b2be226686107e8541289bd5adf50e866f53d0b",
+        "width": 390,
+        "height": 664,
+        "caption": "main-other：手機正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              31,
+              400,
+              150,
+              44
+            ],
+            "text": "展開或收合其他可量測氣體"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-detector-app/mobile",
+      "guideSHA": "feecb2b5776732ce0607d5071be98bb0c32b0f4bc329fb382f873d3b18fe9eb2",
+      "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+      "receiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+      "step": 3,
+      "sourceAction": "展開資料總覽，以查閱資料庫及相關管理入口。",
+      "observedResult": "總覽展開後可查看資料並使用編輯、欄位、照片及備份管理功能。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "bef27cc1a1bd388b9b548679810703ce8f2d957fb87a272e368df8b8a2a56aa6",
+        "width": 390,
+        "height": 664,
+        "caption": "main-overview：手機正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              20,
+              501,
+              125,
+              50
+            ],
+            "text": "展開資料總覽"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "ea240467e3b17b0fb19ce87dfd5f1782e986701d2bc2c19d9c37e3499c438ec6",
+        "width": 390,
+        "height": 664,
+        "caption": "main-management：手機正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              20,
+              177,
+              350,
+              50
+            ],
+            "text": "進入總覽編輯"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              20,
+              229,
+              350,
+              50
+            ],
+            "text": "新增或設定欄位"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              20,
+              281,
+              350,
+              50
+            ],
+            "text": "管理資料照片"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              20,
+              333,
+              350,
+              50
+            ],
+            "text": "匯出目前完整設定"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              20,
+              385,
+              350,
+              50
+            ],
+            "text": "匯入備份設定"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              20,
+              437,
+              350,
+              50
+            ],
+            "text": "還原網站預設資料"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-detector-app/mobile",
+      "guideSHA": "feecb2b5776732ce0607d5071be98bb0c32b0f4bc329fb382f873d3b18fe9eb2",
+      "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+      "receiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+      "step": 4,
+      "sourceAction": "先清空目前查詢，再按查詢管理，調整查詢畫面的顯示項目。",
+      "observedResult": "查詢管理視窗提供查詢顯示欄位、字體大小、重設字體和關閉功能。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "1ba9388367d304409da366aec0703d3f32476f2192ef7879eb267777103c022b",
+        "width": 390,
+        "height": 664,
+        "caption": "query-actions：手機正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              308,
+              307,
+              62,
+              50
+            ],
+            "text": "清空暫時查詢"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              20,
+              359,
+              350,
+              50
+            ],
+            "text": "開啟查詢管理"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "e83190ccdc35ca161d37c4ce401064512e6290c659cd2cf796019d1d08db2c31",
+        "width": 390,
+        "height": 664,
+        "caption": "query-display：手機正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              22,
+              205,
+              346,
+              67
+            ],
+            "text": "勾選需要顯示的查詢欄位"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              22,
+              496,
+              346,
+              23
+            ],
+            "text": "調整結果字體大小"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              86,
+              525,
+              63,
+              50
+            ],
+            "text": "恢復預設字體"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              318,
+              9,
+              63,
+              50
+            ],
+            "text": "關閉管理視窗"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-detector-app/mobile",
+      "guideSHA": "feecb2b5776732ce0607d5071be98bb0c32b0f4bc329fb382f873d3b18fe9eb2",
+      "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+      "receiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+      "step": 7,
+      "sourceAction": "確認備註欄顏色後套用欄位設定，再查詢氣體，核對實際顯示。",
+      "observedResult": "查詢結果的備註欄即顯示已選背景色；原本內容不變。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "ecf8aa40e3c25090113fa6fcbeade9cd4b45a86adde359862705c3bad90df6a4",
+        "width": 390,
+        "height": 664,
+        "caption": "field-color-selected：手機正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              290,
+              260,
+              40,
+              42
+            ],
+            "text": "確認目前選定的備註背景色"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              117,
+              360,
+              123,
+              50
+            ],
+            "text": "套用欄位設定"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "80c3065a2e0f671b2ece00112cc3f9b7df4828272419db3071add5e782d8ab82",
+        "width": 390,
+        "height": 664,
+        "caption": "field-color-result：手機正式實際操作畫面",
+        "marks": [
+          {
+            "kind": "status",
+            "pixelRect": [
+              235,
+              533,
+              118,
+              44
+            ],
+            "text": "確認備註結果顯示新背景色"
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "gas-detector-app/native",
+      "guideSHA": "feecb2b5776732ce0607d5071be98bb0c32b0f4bc329fb382f873d3b18fe9eb2",
+      "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+      "receiptSHA": "a7c005b01b9aeaf7d5c532b63c21bd7490c06f91920fcb268d473cc2330c1440",
+      "step": 1,
+      "sourceAction": "在實際系統選檔視窗找到先前備份，核對檔名，準備按 Open／開啟。",
+      "observedResult": "已輸入並顯示 gas_lookup_full_config.json 檔名；尚未代表匯入結果，按開啟後仍須核對網頁還原資訊。",
+      "verification": "existing-guide-actual-source-reviewed",
+      "before": {
+        "rawSHA": "f8c5f2adcb262b9660992977de44340816cdd7aa683471ccd3243107bcc0a3b8",
+        "width": 1440,
+        "height": 1000,
+        "caption": "真正系統選檔視窗，位於備份所在位置",
+        "marks": [
+          {
+            "kind": "control",
+            "pixelRect": [
+              328,
+              167,
+              140,
+              27
+            ],
+            "text": "找到備份所在位置"
+          }
+        ]
+      },
+      "after": {
+        "rawSHA": "75ecb7d055303dc0ae1c2c2e85f66fb46478f573350ef58644437914f0479dae",
+        "width": 1440,
+        "height": 1000,
+        "caption": "真正系統選檔已輸入備份路徑，未完成匯入",
+        "marks": [
+          {
+            "kind": "input",
+            "pixelRect": [
+              330,
+              103,
+              948,
+              35
+            ],
+            "text": "核對備份檔名"
+          },
+          {
+            "kind": "control",
+            "pixelRect": [
+              1188,
+              878,
+              90,
+              37
+            ],
+            "text": "按開啟，實際載入備份"
+          }
+        ]
+      }
     }
   ]
 }

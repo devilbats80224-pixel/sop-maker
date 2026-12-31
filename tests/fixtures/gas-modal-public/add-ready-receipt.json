@@ -1,0 +1,98 @@
+[
+  {
+    "name": "source",
+    "file": "source-05b-edit-add-ready.png",
+    "sha": "fda25e506a0e88b14d22358a92287794725c0bb5be3d3a5b67aaf0e7dfc0e31c",
+    "rowCount": 36,
+    "add": {
+      "x": 46,
+      "y": 823,
+      "width": 96.65625,
+      "height": 37
+    },
+    "cancel": {
+      "x": 525.1875,
+      "y": 105,
+      "width": 83.328125,
+      "height": 37
+    }
+  },
+  {
+    "name": "source",
+    "file": "source-06b-visible-new-row.png",
+    "sha": "8d5b4eed07d5bb2ca9bb0bc6049498f693cdf4e81b89952fa40745f4918c7a8c",
+    "rowCount": 37,
+    "row": {
+      "x": 46,
+      "y": 462.5,
+      "width": 1380,
+      "height": 52
+    },
+    "lastCell": {
+      "x": 46,
+      "y": 462.5,
+      "width": 442.296875,
+      "height": 52
+    },
+    "cancel": {
+      "x": 525.1875,
+      "y": 105,
+      "width": 83.328125,
+      "height": 37
+    }
+  },
+  {
+    "name": "source",
+    "file": "source-07b-cancel.png",
+    "sha": "b9af838c07c3427126c5854f827707494fc7fa1cfe0bfb03f589533e97c8a95d",
+    "rowCount": 36
+  },
+  {
+    "name": "blind",
+    "file": "blind-05b-edit-add-ready.png",
+    "sha": "fda25e506a0e88b14d22358a92287794725c0bb5be3d3a5b67aaf0e7dfc0e31c",
+    "rowCount": 36,
+    "add": {
+      "x": 46,
+      "y": 823,
+      "width": 96.65625,
+      "height": 37
+    },
+    "cancel": {
+      "x": 525.1875,
+      "y": 105,
+      "width": 83.328125,
+      "height": 37
+    }
+  },
+  {
+    "name": "blind",
+    "file": "blind-06b-visible-new-row.png",
+    "sha": "8d5b4eed07d5bb2ca9bb0bc6049498f693cdf4e81b89952fa40745f4918c7a8c",
+    "rowCount": 37,
+    "row": {
+      "x": 46,
+      "y": 462.5,
+      "width": 1380,
+      "height": 52
+    },
+    "lastCell": {
+      "x": 46,
+      "y": 462.5,
+      "width": 442.296875,
+      "height": 52
+    },
+    "cancel": {
+      "x": 525.1875,
+      "y": 105,
+      "width": 83.328125,
+      "height": 37
+    }
+  },
+  {
+    "name": "blind",
+    "file": "blind-07b-cancel.png",
+    "sha": "b9af838c07c3427126c5854f827707494fc7fa1cfe0bfb03f589533e97c8a95d",
+    "rowCount": 36
+  }
+]

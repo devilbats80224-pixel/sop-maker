@@ -1,0 +1,48 @@
+[
+  {
+    "name": "source",
+    "file": "source-04-restored-visible.png",
+    "sha": "e3216bd543b305b6a9598a00ac352c1ac72e0c610894035547c6802e65bebe3d",
+    "width": 1100,
+    "height": 900,
+    "select": {
+      "x": 107,
+      "y": 463,
+      "width": 794.671875,
+      "height": 43
+    },
+    "selected": "SOURCE-RECORD-01",
+    "list": {
+      "x": 120,
+      "y": 760,
+      "width": 860,
+      "height": 22
+    },
+    "actualRecord": "公開隔離測試資料",
+    "actualKept": "保留的公開隔離測試資料",
+    "actualRecycle": 0
+  },
+  {
+    "name": "blind",
+    "file": "blind-04-restored-visible.png",
+    "sha": "e8c7d3304626b9bb399e8da85de88c8944b942ad7db379291f0b397e29ff9cae",
+    "width": 1100,
+    "height": 900,
+    "select": {
+      "x": 107,
+      "y": 463,
+      "width": 794.671875,
+      "height": 43
+    },
+    "selected": "TRIAL-RECORD-07",
+    "list": {
+      "x": 120,
+      "y": 760,
+      "width": 860,
+      "height": 22
+    },
+    "actualRecord": "公開隔離測試資料",
+    "actualKept": "保留的公開隔離測試資料",
+    "actualRecycle": 0
+  }
+]
