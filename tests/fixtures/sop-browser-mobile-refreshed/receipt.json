@@ -1,0 +1,643 @@
+{
+  "sourceCommit": "6ccb10c8aaa22f8c360b03ba0ab1e9a5a2df1e98",
+  "sourceHashes": {
+    "index.html": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+    "app.js": "ed434f41582b8525e05d7f7e0753ce457ee0ea7c0619e932008aec786c07699c",
+    "style.css": "599d878a39efd9f1fa95d5bede8b68087ba442c0a8e1830a9a96ee18c89951f2",
+    "local-reader.js": "118874da8f4a67a6812906eaeb581199efd596b25ac36fd30911a936121d1b4d",
+    "manifest.webmanifest": "539019ad73b5254884e18e1925c2551bb01b8357b8521e466aef2a2e05f52c1e",
+    "icon-180.png": "19532d350dda36118a93b967e8a2b6aa347867cdebd3e745741c6e760b1e3837",
+    "icon-192.png": "510865af57a66a6e543a1cdf3b11c563dfdf5434ef284d41d6c9eef67c396acc",
+    "icon-512.png": "24c44c22d08366e4d5025f189a6f43d9baba9725682f52b9dbe4a1ae169a1fd4"
+  },
+  "syntheticOnly": true,
+  "externalRequests": 0,
+  "frames": [
+    {
+      "file": "mobile-new-all.png",
+      "sha": "2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d",
+      "width": 390,
+      "height": 844,
+      "state": {
+        "title": "全部手冊",
+        "activeShortcut": "all",
+        "cardNames": [
+          "TXT\nALPHA-TRAINING\n根資料夾\n›",
+          "TXT\nBETA-GUIDE\n根資料夾\n›"
+        ],
+        "controls": {
+          "#quick [data-mode=\"all\"]": {
+            "rect": [
+              8,
+              58,
+              122,
+              44
+            ],
+            "text": "▦\n全部手冊",
+            "visible": true
+          },
+          "#quick [data-mode=\"favorites\"]": {
+            "rect": [
+              134,
+              58,
+              122,
+              44
+            ],
+            "text": "☆\n我的收藏",
+            "visible": true
+          },
+          "#quick [data-mode=\"recent\"]": {
+            "rect": [
+              260,
+              58,
+              122,
+              44
+            ],
+            "text": "◷\n最近開啟",
+            "visible": true
+          },
+          "#list-title": {
+            "rect": [
+              13,
+              726.890625,
+              68,
+              24
+            ],
+            "text": "全部手冊",
+            "visible": true
+          },
+          ".card .open": {
+            "rect": [
+              14,
+              759.890625,
+              324,
+              56
+            ],
+            "text": "TXT\nALPHA-TRAINING\n根資料夾\n›",
+            "visible": true
+          },
+          ".card .star": {
+            "rect": [
+              338,
+              759.890625,
+              38,
+              56
+            ],
+            "text": "★",
+            "visible": true
+          },
+          "#preview-title": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "visible": false
+          },
+          ".literal-text": null,
+          "#minimize": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "−",
+            "visible": false
+          }
+        },
+        "foreground": "rgb(23, 36, 59)",
+        "background": null
+      }
+    },
+    {
+      "file": "mobile-new-favorite.png",
+      "sha": "be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6",
+      "width": 390,
+      "height": 844,
+      "state": {
+        "title": "我的收藏",
+        "activeShortcut": "favorites",
+        "cardNames": [
+          "TXT\nALPHA-TRAINING\n根資料夾\n›"
+        ],
+        "controls": {
+          "#quick [data-mode=\"all\"]": {
+            "rect": [
+              8,
+              58,
+              122,
+              44
+            ],
+            "text": "▦\n全部手冊",
+            "visible": true
+          },
+          "#quick [data-mode=\"favorites\"]": {
+            "rect": [
+              134,
+              58,
+              122,
+              44
+            ],
+            "text": "☆\n我的收藏",
+            "visible": true
+          },
+          "#quick [data-mode=\"recent\"]": {
+            "rect": [
+              260,
+              58,
+              122,
+              44
+            ],
+            "text": "◷\n最近開啟",
+            "visible": true
+          },
+          "#list-title": {
+            "rect": [
+              13,
+              726.890625,
+              68,
+              24
+            ],
+            "text": "我的收藏",
+            "visible": true
+          },
+          ".card .open": {
+            "rect": [
+              14,
+              759.890625,
+              324,
+              56
+            ],
+            "text": "TXT\nALPHA-TRAINING\n根資料夾\n›",
+            "visible": true
+          },
+          ".card .star": {
+            "rect": [
+              338,
+              759.890625,
+              38,
+              56
+            ],
+            "text": "★",
+            "visible": true
+          },
+          "#preview-title": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "",
+            "visible": false
+          },
+          ".literal-text": null,
+          "#minimize": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "−",
+            "visible": false
+          }
+        },
+        "foreground": "rgb(23, 36, 59)",
+        "background": null
+      }
+    },
+    {
+      "file": "mobile-new-preview.png",
+      "sha": "2ac86f3104979ab9e9194966980137622bdf2d6b7d072219612ad3df047e79d4",
+      "width": 390,
+      "height": 844,
+      "state": {
+        "title": "我的收藏",
+        "activeShortcut": "favorites",
+        "cardNames": [
+          "TXT\nALPHA-TRAINING\n根資料夾\n›"
+        ],
+        "controls": {
+          "#quick [data-mode=\"all\"]": {
+            "rect": [
+              8,
+              4,
+              122,
+              44
+            ],
+            "text": "▦\n全部手冊",
+            "visible": true
+          },
+          "#quick [data-mode=\"favorites\"]": {
+            "rect": [
+              134,
+              4,
+              122,
+              44
+            ],
+            "text": "☆\n我的收藏",
+            "visible": true
+          },
+          "#quick [data-mode=\"recent\"]": {
+            "rect": [
+              260,
+              4,
+              122,
+              44
+            ],
+            "text": "◷\n最近開啟",
+            "visible": true
+          },
+          "#list-title": {
+            "rect": [
+              13,
+              717.890625,
+              68,
+              24
+            ],
+            "text": "我的收藏",
+            "visible": true
+          },
+          ".card .open": {
+            "rect": [
+              14,
+              750.890625,
+              324,
+              56
+            ],
+            "text": "TXT\nALPHA-TRAINING\n根資料夾\n›",
+            "visible": true
+          },
+          ".card .star": {
+            "rect": [
+              338,
+              750.890625,
+              38,
+              56
+            ],
+            "text": "★",
+            "visible": true
+          },
+          "#preview-title": {
+            "rect": [
+              8,
+              11,
+              137.78125,
+              20
+            ],
+            "text": "ALPHA-TRAINING",
+            "visible": true
+          },
+          ".literal-text": {
+            "rect": [
+              38,
+              75,
+              314,
+              70.5
+            ],
+            "text": "PUBLIC SYNTHETIC TRAINING ONLY\nReadable preview text.",
+            "visible": true
+          },
+          "#minimize": {
+            "rect": [
+              314,
+              4,
+              34,
+              34
+            ],
+            "text": "−",
+            "visible": true
+          }
+        },
+        "foreground": "rgb(23, 36, 59)",
+        "background": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "file": "mobile-new-minimized.png",
+      "sha": "58f6441a054fb1cfd3820359cc2e2b99d33fd3c10c0682492e0247bf25fb59cb",
+      "width": 390,
+      "height": 844,
+      "state": {
+        "title": "我的收藏",
+        "activeShortcut": "favorites",
+        "cardNames": [
+          "TXT\nALPHA-TRAINING\n根資料夾\n›"
+        ],
+        "controls": {
+          "#quick [data-mode=\"all\"]": {
+            "rect": [
+              8,
+              58,
+              122,
+              44
+            ],
+            "text": "▦\n全部手冊",
+            "visible": true
+          },
+          "#quick [data-mode=\"favorites\"]": {
+            "rect": [
+              134,
+              58,
+              122,
+              44
+            ],
+            "text": "☆\n我的收藏",
+            "visible": true
+          },
+          "#quick [data-mode=\"recent\"]": {
+            "rect": [
+              260,
+              58,
+              122,
+              44
+            ],
+            "text": "◷\n最近開啟",
+            "visible": true
+          },
+          "#list-title": {
+            "rect": [
+              13,
+              726.890625,
+              68,
+              24
+            ],
+            "text": "我的收藏",
+            "visible": true
+          },
+          ".card .open": {
+            "rect": [
+              14,
+              759.890625,
+              324,
+              56
+            ],
+            "text": "TXT\nALPHA-TRAINING\n根資料夾\n›",
+            "visible": true
+          },
+          ".card .star": {
+            "rect": [
+              338,
+              759.890625,
+              38,
+              56
+            ],
+            "text": "★",
+            "visible": true
+          },
+          "#preview-title": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "ALPHA-TRAINING",
+            "visible": false
+          },
+          ".literal-text": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "PUBLIC SYNTHETIC TRAINING ONLY\nReadable preview text.",
+            "visible": false
+          },
+          "#minimize": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "−",
+            "visible": false
+          }
+        },
+        "foreground": "rgb(23, 36, 59)",
+        "background": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "file": "mobile-new-recent.png",
+      "sha": "db2cc5801b8203ac970444d6317d9d61be10f0e99e1df15a019a75c66feecbc7",
+      "width": 390,
+      "height": 844,
+      "state": {
+        "title": "最近開啟",
+        "activeShortcut": "recent",
+        "cardNames": [
+          "TXT\nALPHA-TRAINING\n根資料夾\n›"
+        ],
+        "controls": {
+          "#quick [data-mode=\"all\"]": {
+            "rect": [
+              8,
+              58,
+              122,
+              44
+            ],
+            "text": "▦\n全部手冊",
+            "visible": true
+          },
+          "#quick [data-mode=\"favorites\"]": {
+            "rect": [
+              134,
+              58,
+              122,
+              44
+            ],
+            "text": "☆\n我的收藏",
+            "visible": true
+          },
+          "#quick [data-mode=\"recent\"]": {
+            "rect": [
+              260,
+              58,
+              122,
+              44
+            ],
+            "text": "◷\n最近開啟",
+            "visible": true
+          },
+          "#list-title": {
+            "rect": [
+              13,
+              726.890625,
+              68,
+              24
+            ],
+            "text": "最近開啟",
+            "visible": true
+          },
+          ".card .open": {
+            "rect": [
+              14,
+              759.890625,
+              324,
+              56
+            ],
+            "text": "TXT\nALPHA-TRAINING\n根資料夾\n›",
+            "visible": true
+          },
+          ".card .star": {
+            "rect": [
+              338,
+              759.890625,
+              38,
+              56
+            ],
+            "text": "★",
+            "visible": true
+          },
+          "#preview-title": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "ALPHA-TRAINING",
+            "visible": false
+          },
+          ".literal-text": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "PUBLIC SYNTHETIC TRAINING ONLY\nReadable preview text.",
+            "visible": false
+          },
+          "#minimize": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "−",
+            "visible": false
+          }
+        },
+        "foreground": "rgb(23, 36, 59)",
+        "background": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "file": "mobile-new-return-all.png",
+      "sha": "da7c251469d6168bf76dbb55272b8ee85edc7c26538981d32cf9133b1e858db1",
+      "width": 390,
+      "height": 844,
+      "state": {
+        "title": "全部手冊",
+        "activeShortcut": "all",
+        "cardNames": [
+          "TXT\nALPHA-TRAINING\n根資料夾\n›",
+          "TXT\nBETA-GUIDE\n根資料夾\n›"
+        ],
+        "controls": {
+          "#quick [data-mode=\"all\"]": {
+            "rect": [
+              8,
+              58,
+              122,
+              44
+            ],
+            "text": "▦\n全部手冊",
+            "visible": true
+          },
+          "#quick [data-mode=\"favorites\"]": {
+            "rect": [
+              134,
+              58,
+              122,
+              44
+            ],
+            "text": "☆\n我的收藏",
+            "visible": true
+          },
+          "#quick [data-mode=\"recent\"]": {
+            "rect": [
+              260,
+              58,
+              122,
+              44
+            ],
+            "text": "◷\n最近開啟",
+            "visible": true
+          },
+          "#list-title": {
+            "rect": [
+              13,
+              726.890625,
+              68,
+              24
+            ],
+            "text": "全部手冊",
+            "visible": true
+          },
+          ".card .open": {
+            "rect": [
+              14,
+              759.890625,
+              324,
+              56
+            ],
+            "text": "TXT\nALPHA-TRAINING\n根資料夾\n›",
+            "visible": true
+          },
+          ".card .star": {
+            "rect": [
+              338,
+              759.890625,
+              38,
+              56
+            ],
+            "text": "★",
+            "visible": true
+          },
+          "#preview-title": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "ALPHA-TRAINING",
+            "visible": false
+          },
+          ".literal-text": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "PUBLIC SYNTHETIC TRAINING ONLY\nReadable preview text.",
+            "visible": false
+          },
+          "#minimize": {
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text": "−",
+            "visible": false
+          }
+        },
+        "foreground": "rgb(23, 36, 59)",
+        "background": "rgb(255, 255, 255)"
+      }
+    }
+  ]
+}
