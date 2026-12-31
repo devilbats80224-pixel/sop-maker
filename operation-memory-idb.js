@@ -34,8 +34,30 @@
     tx.onerror=tx.onabort=()=>reject(error||tx.error||Error('完整備份還原失敗，原資料未變更'));
    });
   }
+  function commitOfficeRevision({expectedCurrent,archiveKey,entries,buildDocument,confirmed}){
+   return new Promise((resolve,reject)=>{
+    if(confirmed!==true||!Array.isArray(entries)||typeof buildDocument!=='function')return reject(Error('須明確確認整份修訂'));
+    const tx=db.transaction([documentStore,caseStore],'readwrite'),docs=tx.objectStore(documentStore),cases=tx.objectStore(caseStore),reqs=[docs.get('current'),cases.getAll(),docs.get(archiveKey)];let pending=reqs.length,result,next,error;
+    const stage=()=>{if(--pending)return;try{
+     const [current,prior,archive]=reqs.map(q=>q.result);
+     if(JSON.stringify(current)!==JSON.stringify(expectedCurrent)||archive!==undefined)throw Error('目前手冊已變更或備份識別重複；請重新匯回確認');
+     next=engine(prior);const records=entries.map(e=>{
+      const found=next.lookup(e.observation),revision=found.status==='confirmed'?found.record.revision:found.status==='revoked'?found.revision:null;
+      if(revision!==e.expectedRevision)throw Error('案例版本已變更，整批修訂尚未套用');
+      if(revision===null)return next.confirm({...e.observation,...e.fields},{confirmed:true});
+      return next.revise(found.status==='confirmed'?found.record.key:found.key,revision,e.fields,{confirmed:true});
+     });
+     const document=buildDocument(records),before=new Map(prior.map(r=>[r.key,JSON.stringify(r)]));
+     for(const r of next.backup().records)if(before.get(r.key)!==JSON.stringify(r))cases.put(r);
+     if(current?.steps?.length||current?.trash?.length||current?.lexicon?.length)docs.put(current,archiveKey);
+     docs.put(document,'current');result={document,records};
+    }catch(e){error=e;tx.abort();}};
+    for(const q of reqs)q.onsuccess=stage;
+    tx.oncomplete=()=>{cache=next;channel?.postMessage('changed');resolve(result);};tx.onerror=tx.onabort=()=>reject(error||tx.error||Error('批次修訂未儲存，原稿與案例保持不變'));
+   });
+  }
   function setDisabled(keys,enabled){return new Promise((resolve,reject)=>{const tx=db.transaction(settingStore,'readwrite'),store=tx.objectStore(settingStore),q=store.get('disabled-public-knowledge');let next;q.onsuccess=()=>{try{M.read({schema:M.schema,records:[],disabledKeys:keys});next=new Set(q.result||[]);for(const k of keys)enabled?next.delete(k):next.add(k);store.put([...next].sort(),'disabled-public-knowledge');}catch(e){tx.abort();}};tx.oncomplete=()=>{disabledKeys=next;channel?.postMessage('changed');resolve([...next]);};tx.onerror=tx.onabort=()=>reject(tx.error||Error('本機共用資料設定儲存失敗'));});}
-  return {refresh,lookup:q=>cache.lookup(q),get:key=>cache.get(key),candidates:q=>cache.candidates(q),backup:()=>({...cache.backup(),disabledKeys:[...disabledKeys].sort()}),confirm:(...x)=>write('confirm',x),revise:(...x)=>write('revise',x),revoke:(...x)=>write('revoke',x),revokeMany:(...x)=>write('revokeMany',x),recoverMany:(...x)=>write('recoverMany',x),purge:(...x)=>write('purge',x),restore:(...x)=>write('restore',x),restoreDocuments,disabled:()=>new Set(disabledKeys),setDisabled,close(){closed=true;channel?.close();db.close();}};
+  return {refresh,lookup:q=>cache.lookup(q),get:key=>cache.get(key),candidates:q=>cache.candidates(q),backup:()=>({...cache.backup(),disabledKeys:[...disabledKeys].sort()}),confirm:(...x)=>write('confirm',x),revise:(...x)=>write('revise',x),revoke:(...x)=>write('revoke',x),revokeMany:(...x)=>write('revokeMany',x),recoverMany:(...x)=>write('recoverMany',x),purge:(...x)=>write('purge',x),restore:(...x)=>write('restore',x),restoreDocuments,commitOfficeRevision,disabled:()=>new Set(disabledKeys),setDisabled,close(){closed=true;channel?.close();db.close();}};
  }
  const api={open,dbOpen,dbName,dbVersion,documentStore,caseStore,settingStore};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopOperationMemoryIDB=api;
 })(globalThis);

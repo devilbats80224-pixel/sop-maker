@@ -26,7 +26,7 @@
    return out;
   });
  }
- function content(x){const valid=t=>typeof t==='string'&&t.trim().length>0&&t.length<=100000&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(t);if(!valid(x?.action)||!valid(x?.result))throw Error('操作及實際結果內容不完整');return {action:x.action.trim(),result:x.result.trim(),marks:markEvidence(x.marks)};}
+ function content(x){const valid=t=>typeof t==='string'&&t.trim().length>0&&t.length<=100000&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(t);if(!valid(x?.action)||!valid(x?.result))throw Error('操作及實際結果內容不完整');const out={action:x.action.trim(),result:x.result.trim(),marks:markEvidence(x.marks)};if(x.provenance!==undefined){const p=x.provenance;if(p?.kind!=='office-revision'||!clean(p.exportId,32)||!hex(p.fileSHA))throw Error('修訂文件來源不正確');out.provenance={kind:p.kind,exportId:p.exportId,fileSHA:p.fileSHA};}return out;}
  function read(x){
   if(x?.schema!==schema||!Array.isArray(x.records))throw Error('案例備份格式錯誤');
   const keys=new Set(),records=x.records.map(row=>{
@@ -73,7 +73,7 @@
   }
   function change(key,revision,patch,opt,status){requireConfirm(opt);const data=writeCopy(),row=locate(data,key);if(!row||current(row).revision!==revision)throw Error('案例版本已變更，請重新確認');
    const previous=current(row);if(status==='revoked'&&previous.status==='revoked')return previous;
-   const next=content({...content(previous),...patch});row.history.push({revision:revision+1,at:now(),status,...next});save(data);return current(row);
+   const next=content({...content(previous),...patch,...(status==='confirmed'&&!Object.hasOwn(patch,'provenance')?{provenance:undefined}:{})});row.history.push({revision:revision+1,at:now(),status,...next});save(data);return current(row);
   }
   function changeMany(entries,opt,status){
    requireConfirm(opt);if(!Array.isArray(entries)||new Set(entries.map(x=>x.key)).size!==entries.length)throw Error('案例清單衝突');
