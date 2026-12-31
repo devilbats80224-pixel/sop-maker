@@ -37,3 +37,7 @@
 .lexicon-controls{flex-wrap:wrap}.lexicon-controls #term-search{flex:1 1 13rem}.lexicon-controls #term-process{min-width:0;max-width:100%}#term-list details{margin:4px 0;font-size:.82rem;color:#244d6d}#term-list details summary{cursor:pointer}#term-list .term-scope{padding:5px 0 5px 10px;color:#557083;font-size:.82rem}#term-list .term-scope a{color:#0c6097}
 
 .selected-tools #mark-number-mode{min-width:72px;width:auto;padding:4px 7px;min-height:32px}.selected-tools #custom-number{width:80px;min-height:32px;padding:4px 7px}
+
+.operation-memory-panel{margin:1rem 0;padding:1rem;border:1px solid #b5c8d6;border-radius:12px}.operation-memory-panel strong,.operation-memory-panel label{display:block;margin:.35rem 0}.operation-memory-panel textarea{width:100%;box-sizing:border-box;margin:0 0 .5rem}.memory-buttons{display:flex;gap:.5rem;flex-wrap:wrap}#operation-memory-library [data-memory-list] section{padding:.7rem 0;border-bottom:1px solid #d9e5ec;overflow-wrap:anywhere}
+
+.knowledge-library{margin:1rem 0;padding:1rem;border:1px solid #b5c8d6;border-radius:12px;background:#fff}.memory-library-controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.memory-library-controls input,.memory-library-controls select{min-width:0;max-width:100%}.memory-library-controls p{flex-basis:100%}.memory-library-controls input[type=search]{flex:1}.memory-library-controls div{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.5rem}.knowledge-library section input[type=checkbox]{margin-right:.6rem}
