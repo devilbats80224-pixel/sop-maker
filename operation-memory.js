@@ -73,7 +73,7 @@
   }
   function change(key,revision,patch,opt,status){requireConfirm(opt);const data=writeCopy(),row=locate(data,key);if(!row||current(row).revision!==revision)throw Error('案例版本已變更，請重新確認');
    const previous=current(row);if(status==='revoked'&&previous.status==='revoked')return previous;
-   const next=content({...content(previous),...patch});row.history.push({revision:revision+1,at:now(),status,...next});save(data);return current(row);
+   const next=content({...content(previous),...patch,...(status==='confirmed'&&!Object.hasOwn(patch,'provenance')?{provenance:undefined}:{})});row.history.push({revision:revision+1,at:now(),status,...next});save(data);return current(row);
   }
   function changeMany(entries,opt,status){
    requireConfirm(opt);if(!Array.isArray(entries)||new Set(entries.map(x=>x.key)).size!==entries.length)throw Error('案例清單衝突');

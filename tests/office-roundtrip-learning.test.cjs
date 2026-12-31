@@ -15,3 +15,9 @@ test('apply committed batch receipt preserves manually revised topic title, acti
  assert.equal(revised.batchReview[0].status,'memory-confirmed');assert.equal(revised.topicDrafts[0].title,'使用者修訂主題');assert.deepEqual(revised.steps.map(s=>s.sha),images.map(s=>s.sha));
  assert.throws(()=>L.applyCommitted(doc,p.entries,[]),/數量/);
 });
+
+test('Office provenance follows exact revision only, later manual edits keep the file source solely in history',()=>{
+ const memory=M.open(storage()),p=L.plan({review,document:doc,cases:[pair],memory}),e=p.entries[0],r=memory.confirm({...e.observation,...e.fields},{confirmed:true});
+ assert.equal(r.provenance.fileSHA,review.revisionSHA);
+ const second=memory.revise(r.key,r.revision,{action:'網頁內修改'},{confirmed:true});assert.equal(second.provenance,undefined);assert.equal(memory.backup().records[0].history[0].provenance.fileSHA,review.revisionSHA);
+});
