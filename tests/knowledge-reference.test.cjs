@@ -55,3 +55,8 @@ test('eleven newly approved pages use exact current original source including th
 test('five reviewed pages retain source concepts and do not add camera dates as operation instructions',()=>{
  for(const [id,page] of [['foamtec-01',6],['foamtec-26',2],['foamtec-26',3],['tel-rie-pc',7],['foamtec-23',3]]){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===page);assert.ok(r.length,`${id}:${page}`);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[page-1].nativeMemberCount&&!x.operationAuthority));assert.ok(r.every(x=>!x.roles.some(y=>/MAY 10 2005/.test(y.label))));}
 });
+
+test('five approved pages preserve source heading and do not derive meaning from incomplete cross-page sentence',()=>{
+ for(const [id,p] of [['foamtec-19',6],['foamtec-31',3],['foamtec-31',4],['amat-wxp-wxz-correct',4],['amat-wxp-wxz-correct',6]]){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===p);assert.ok(r.length,`${id}:${p}`);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[p-1].nativeMemberCount&&!x.operationAuthority));}
+ const heading=I.rows.find(x=>x.sourceId==='foamtec-19'&&x.page===6&&x.ordinal===8);assert.ok(heading&&heading.translationSHA256===require('node:crypto').createHash('sha256').update('緩衝模組區域').digest('hex'));assert.ok(!I.rows.some(x=>x.sourceId==='amat-wxp-wxz-correct'&&x.page===6&&x.ordinal===13));
+});

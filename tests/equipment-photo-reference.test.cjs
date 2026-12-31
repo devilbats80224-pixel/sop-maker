@@ -89,3 +89,10 @@ test('five reviewed source pages keep conditional and grouped photo evidence ind
  const case26=I.cases.find(x=>x.sourceId==='foamtec-26'&&x.sourcePages?.join(',')==='2,3');assert.ok(case26);assert.equal(q.lookup(...case26.assetSHAs.map(sha=>({sha}))).operationAuthority,false);
  const liner=I.observations.filter(x=>x.sourceId==='foamtec-23'&&x.page===3&&x.figures[0].startsWith('物件'));assert.notEqual(q.lookup(...liner.map(x=>({sha:x.assetSHA}))).kind,'exact-source-reference');
 });
+
+test('five approved pages reuse ten proven raw photos; grouped dirty and clean views remain one original comparison',()=>{
+ const q=P.create(I,R.digestText);for(const [id,p,n] of [['foamtec-19',6,1],['foamtec-31',3,3],['foamtec-31',4,1],['amat-wxp-wxz-correct',4,5],['amat-wxp-wxz-correct',6,1]]){const rows=I.observations.filter(x=>x.sourceId===id&&x.page===p);assert.equal(rows.length,n);assert.ok(rows.every(x=>!x.operationAuthority));}
+ const buf=I.observations.find(x=>x.sourceId==='foamtec-19'&&x.page===6);assert.equal(buf.role,'comparison-only');assert.match(buf.summary,/已清潔的致動器活塞/);assert.ok(buf.actions.some(x=>x.ordinal===15)&&buf.actions.some(x=>x.ordinal===16));assert.equal(I.cases.filter(x=>x.sourceId==='foamtec-19'&&x.page===6).length,0);
+ const pad=I.observations.filter(x=>x.sourceId==='foamtec-31'&&x.page===3);assert.ok(pad.every(x=>I.observations.some(y=>y.sourceId==='amat-wxp-wxz-correct'&&y.page===4&&y.assetSHA===x.assetSHA)));const a=I.observations.find(x=>x.sourceId==='amat-wxp-wxz-correct'&&x.page===6);assert.equal(a.role,'comparison-only');assert.ok(a.actions.every(x=>x.ordinal!==13));assert.equal(I.cases.filter(x=>x.sourceId==='amat-wxp-wxz-correct'&&x.page===6).length,0);
+ const sponge=I.observations.find(x=>x.sourceId==='amat-wxp-wxz-correct'&&x.page===4&&x.figures.includes('8'));assert.ok(sponge.actions.some(x=>x.ordinal===11)&&sponge.actions.some(x=>x.ordinal===12));assert.ok(I.cases.filter(x=>x.sourceId==='foamtec-31'&&x.page===3).every(x=>q.lookup(...x.assetSHAs.map(sha=>({sha}))).operationAuthority===false));
+});
