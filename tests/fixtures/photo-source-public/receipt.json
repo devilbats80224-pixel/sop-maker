@@ -1,0 +1,294 @@
+{
+  "syntheticOnly": true,
+  "manualOnly": true,
+  "aiStatusBefore": "本機 AI 已內嵌在這個 HTML。首次啟動會慢一些，之後同一頁面可重複使用。",
+  "aiStatusUnchanged": true,
+  "externalRequests": 0,
+  "sourceCommit": "86f48c9726bc9939e92f9c2a2e2824f077fb4ed8",
+  "sourceSHA": "f919570056e6f3c7dd131dbe22387b8c2f02dcb9a07f70d81a0421e3a1e509a2",
+  "guideSHA": "9106e78ee750de84707da4f57c21ce8125291d8c34144ef3cc2a6f534040f0d1",
+  "frames": [
+    {
+      "id": "manual-ready",
+      "file": "manual-ready.png",
+      "sha": "b970c2a4d0a1da5571785a6b83fa88e8348ab445ccf1499fd2b3ee7f00fbc38b",
+      "width": 1500,
+      "height": 1050,
+      "marks": [
+        {
+          "text": "點背景去背",
+          "kind": "control",
+          "rect": {
+            "x": 0.3233333333333333,
+            "y": 0.2813095238095238,
+            "w": 0.0689375,
+            "h": 0.0419047619047619
+          }
+        }
+      ],
+      "facts": {
+        "sample": "#d8d8d8",
+        "width": "21",
+        "rotate": "0",
+        "ai": "本機 AI 已內嵌在這個 HTML。首次啟動會慢一些，之後同一頁面可重複使用。",
+        "export": "",
+        "composite": "前景已載入。可拖曳主體與控制點；滾輪縮放預覽，空白鍵 + 拖曳平移，Alt + 滾輪調主體大小。"
+      }
+    },
+    {
+      "id": "sample-mode",
+      "file": "sample-mode.png",
+      "sha": "b1f39cdf4dd1a8053e6f763924c645d33cbbfae774efe58d63f7b9e8edc4e748",
+      "width": 1500,
+      "height": 1050,
+      "marks": [
+        {
+          "text": "點前景圖的背景色",
+          "kind": "input",
+          "rect": {
+            "x": 0.324,
+            "y": 0.3308333333333333,
+            "w": 0.644,
+            "h": 0.669077380952381
+          }
+        }
+      ],
+      "facts": {
+        "sample": "#d8d8d8",
+        "width": "21",
+        "rotate": "0",
+        "ai": "本機 AI 已內嵌在這個 HTML。首次啟動會慢一些，之後同一頁面可重複使用。",
+        "export": "",
+        "composite": "前景已載入。可拖曳主體與控制點；滾輪縮放預覽，空白鍵 + 拖曳平移，Alt + 滾輪調主體大小。"
+      }
+    },
+    {
+      "id": "sample-applied",
+      "file": "sample-applied.png",
+      "sha": "277c0c2d89ade3080b848bac68b0c5dcd5eb06839253aef4df3a7f74de62a853",
+      "width": 1500,
+      "height": 1050,
+      "marks": [
+        {
+          "text": "核對已取樣背景色",
+          "kind": "status",
+          "rect": {
+            "x": 0.9369583333333333,
+            "y": 0.02892857142857143,
+            "w": 0.023041666666666665,
+            "h": 0.017142857142857144
+          }
+        }
+      ],
+      "facts": {
+        "sample": "#ffffff",
+        "width": "21",
+        "rotate": "0",
+        "ai": "本機 AI 已內嵌在這個 HTML。首次啟動會慢一些，之後同一頁面可重複使用。",
+        "export": "",
+        "composite": "前景已載入。可拖曳主體與控制點；滾輪縮放預覽，空白鍵 + 拖曳平移，Alt + 滾輪調主體大小。"
+      }
+    },
+    {
+      "id": "adjust-ready",
+      "file": "adjust-ready.png",
+      "sha": "0f5c0714b3d89f6028586839a5a08a0559b0a09b835b3c3975a3cbb6af7d6e27",
+      "width": 1500,
+      "height": 1050,
+      "marks": [
+        {
+          "text": "主體寬度",
+          "kind": "control",
+          "rect": {
+            "x": 0.7386666666666667,
+            "y": 0.4920833333333333,
+            "w": 0.09733333333333333,
+            "h": 0.015238095238095238
+          }
+        },
+        {
+          "text": "旋轉角度",
+          "kind": "control",
+          "rect": {
+            "x": 0.7386666666666667,
+            "y": 0.87875,
+            "w": 0.09733333333333333,
+            "h": 0.015238095238095238
+          }
+        }
+      ],
+      "facts": {
+        "sample": "#ffffff",
+        "width": "21",
+        "rotate": "0",
+        "ai": "本機 AI 已內嵌在這個 HTML。首次啟動會慢一些，之後同一頁面可重複使用。",
+        "export": "",
+        "composite": "前景已載入。可拖曳主體與控制點；滾輪縮放預覽，空白鍵 + 拖曳平移，Alt + 滾輪調主體大小。"
+      }
+    },
+    {
+      "id": "adjusted",
+      "file": "adjusted.png",
+      "sha": "2f550853f72e654b328b6d6db2da53aeb22037f8e9d98bf71888442c3809efc2",
+      "width": 1500,
+      "height": 1050,
+      "marks": [
+        {
+          "text": "已調整主體寬度",
+          "kind": "status",
+          "rect": {
+            "x": 0.7386666666666667,
+            "y": 0.4920833333333333,
+            "w": 0.09733333333333333,
+            "h": 0.015238095238095238
+          }
+        },
+        {
+          "text": "已調整旋轉",
+          "kind": "status",
+          "rect": {
+            "x": 0.7386666666666667,
+            "y": 0.87875,
+            "w": 0.09733333333333333,
+            "h": 0.015238095238095238
+          }
+        },
+        {
+          "text": "匯出 PNG",
+          "kind": "control",
+          "rect": {
+            "x": 0.11779166666666667,
+            "y": 0.37723214285714285,
+            "w": 0.06394791666666666,
+            "h": 0.0419047619047619
+          }
+        },
+        {
+          "text": "匯出 JPG",
+          "kind": "control",
+          "rect": {
+            "x": 0.18840625,
+            "y": 0.37723214285714285,
+            "w": 0.06239583333333333,
+            "h": 0.0419047619047619
+          }
+        }
+      ],
+      "facts": {
+        "sample": "#ffffff",
+        "width": "23",
+        "rotate": "15",
+        "ai": "本機 AI 已內嵌在這個 HTML。首次啟動會慢一些，之後同一頁面可重複使用。",
+        "export": "",
+        "composite": "前景已載入。可拖曳主體與控制點；滾輪縮放預覽，空白鍵 + 拖曳平移，Alt + 滾輪調主體大小。"
+      }
+    },
+    {
+      "id": "png-exported",
+      "file": "png-exported.png",
+      "sha": "379a77214cfe51a714e93e5bb1da340de5830b8eb1c24d33ca07a1afed35e435",
+      "width": 1500,
+      "height": 1050,
+      "marks": [
+        {
+          "text": "核對 PNG 匯出狀態",
+          "kind": "status",
+          "rect": {
+            "x": 0.03133333333333333,
+            "y": 0.7796279761904762,
+            "w": 0.6586666666666666,
+            "h": 0.01904761904761905
+          }
+        }
+      ],
+      "facts": {
+        "sample": "#ffffff",
+        "width": "23",
+        "rotate": "15",
+        "ai": "本機 AI 已內嵌在這個 HTML。首次啟動會慢一些，之後同一頁面可重複使用。",
+        "export": "已匯出 PNG。",
+        "composite": "前景已載入。可拖曳主體與控制點；滾輪縮放預覽，空白鍵 + 拖曳平移，Alt + 滾輪調主體大小。"
+      }
+    },
+    {
+      "id": "jpg-ready",
+      "file": "jpg-ready.png",
+      "sha": "0adc7a8fd16efc1c18546501ad41e1188c3d79b113ab4f99c43be65486d466a4",
+      "width": 1500,
+      "height": 1050,
+      "marks": [
+        {
+          "text": "匯出 JPG",
+          "kind": "control",
+          "rect": {
+            "x": 0.18840625,
+            "y": 0.47913690476190474,
+            "w": 0.06239583333333333,
+            "h": 0.0419047619047619
+          }
+        }
+      ],
+      "facts": {
+        "sample": "#ffffff",
+        "width": "23",
+        "rotate": "15",
+        "ai": "本機 AI 已內嵌在這個 HTML。首次啟動會慢一些，之後同一頁面可重複使用。",
+        "export": "已匯出 PNG。",
+        "composite": "前景已載入。可拖曳主體與控制點；滾輪縮放預覽，空白鍵 + 拖曳平移，Alt + 滾輪調主體大小。"
+      }
+    },
+    {
+      "id": "jpg-exported",
+      "file": "jpg-exported.png",
+      "sha": "25bf1ab94e727025c087b17b8acf7394cd7da9fcd81524544ff276d1f31c70f0",
+      "width": 1500,
+      "height": 1050,
+      "marks": [
+        {
+          "text": "核對 JPG 匯出狀態",
+          "kind": "status",
+          "rect": {
+            "x": 0.03133333333333333,
+            "y": 0.7796279761904762,
+            "w": 0.6586666666666666,
+            "h": 0.01904761904761905
+          }
+        }
+      ],
+      "facts": {
+        "sample": "#ffffff",
+        "width": "23",
+        "rotate": "15",
+        "ai": "本機 AI 已內嵌在這個 HTML。首次啟動會慢一些，之後同一頁面可重複使用。",
+        "export": "已匯出 JPG。",
+        "composite": "前景已載入。可拖曳主體與控制點；滾輪縮放預覽，空白鍵 + 拖曳平移，Alt + 滾輪調主體大小。"
+      }
+    }
+  ],
+  "downloads": {
+    "png": {
+      "sha": "1d7d350a6d14d6f25121896b45307bc47ebdc9d6f706cf5db32e92a9741dd3c1",
+      "width": 360,
+      "height": 240,
+      "signature": "89504e470d0a1a0a"
+    },
+    "jpg": {
+      "sha": "93f70884ecc6469f568b0580cf2b5d427f88234b1e12bf1fff7f18205386b6a6",
+      "signature": "ffd8"
+    }
+  },
+  "reusedIdenticalSourceFrame": {
+    "first": "adjusted",
+    "second": "export-ready",
+    "sha": "2f550853f72e654b328b6d6db2da53aeb22037f8e9d98bf71888442c3809efc2"
+  },
+  "manualSampleClick": {
+    "frame": "sample-mode",
+    "target": "sourceCanvas",
+    "fraction": {
+      "x": 0.1,
+      "y": 0.8
+    },
+    "proof": "actual white-background point clicked by source capture"
+  }
+}
