@@ -1,7 +1,7 @@
 /* Local-only SOP editor. Selected screenshots never leave the device. */
 (() => {
   'use strict';
-  const C=window.SopCore,R=window.SopPhotoReference,G=window.SopGuideActionReference,B=window.SopBatchEvidence,T=window.SopTopicLayout,$=id=>document.getElementById(id);
+  const C=window.SopCore,R=window.SopPhotoReference,G=window.SopGuideActionReference,B=window.SopBatchEvidence,T=window.SopTopicLayout,U=window.SopUIFormReference,$=id=>document.getElementById(id);
   function validatedDoc(input){const out=C.validate(input);if(out.photoReferences!==undefined)out.photoReferences=R.readBundle(out.photoReferences);if(out.guideReferences!==undefined)out.guideReferences=G.read(out.guideReferences);if(out.batchReview!==undefined){if(!Array.isArray(out.batchReview)||out.batchReview.length>20000||out.batchReview.some(x=>!x||typeof x.key!=='string'||typeof x.basis!=='string'||!['guide','photo','generic'].includes(x.kind)||!['guide-reference','photo-reference','evidence-draft','held'].includes(x.status)))throw Error('批次來源關聯格式不正確');B.prune(out);}if(out.topicDrafts!==undefined){if(!Array.isArray(out.topicDrafts)||out.topicDrafts.length>20000||out.topicDrafts.some(x=>!x||typeof x.key!=="string"||typeof x.title!=="string"||x.title.length>10000||!Array.isArray(x.steps)||x.steps.some(y=>!y||typeof y.action!=="string"||typeof y.result!=="string"||y.action.length>100000||y.result.length>100000)))throw Error("主題說明格式不正確");out.topicDrafts=T.draftTopics(out);}return out;}
   let doc=C.fresh(),activeId=null,selectedId=null,mode='draw',zoomed=false,history=[],db=null,writeTimer=null,writeChain=Promise.resolve(),revision=0,stream=null,captureTimer=null,toastTimer=null,gesture=null,pixels=null,loaded=false,insertAfterId=null,replaceTargetId=null;
   const active=()=>doc.steps.find(s=>s.id===activeId),selected=()=>active()?.marks.find(m=>m.id===selectedId);
@@ -89,13 +89,13 @@
    const getImage=async s=>{if(decoded.has(s.sha)){const x=decoded.get(s.sha);decoded.delete(s.sha);decoded.set(s.sha,x);return x;}const im=await decode(s.data);decoded.set(s.sha,im);while(decoded.size>concurrency+1)decoded.delete(decoded.keys().next().value);return im;};
    const saveHistory=()=>{if(!historySaved){historyPush();historySaved=true;}},progress=new Map();
    try{
-    const [guides,photos]=await Promise.all([guideIndex(),photoIndex()]);if(doc!==owner)return;const plan=B.plan(doc.steps,guides,photos),verified=new Set(),pairByKey=new Map(plan.pairs.map(p=>[p.key,p]));
+    const [guides,photos,uiProfiles]=await Promise.all([guideIndex(),photoIndex(),fetch('ui-form-reference-index.json').then(r=>r.json()).then(x=>x.profiles||[]).catch(()=>[])]);if(doc!==owner)return;const plan=B.plan(doc.steps,guides,photos),verified=new Set(),pairByKey=new Map(plan.pairs.map(p=>[p.key,p]));
     // Source identity is checked once per exact known image. No bitmap/OCR
     // or model is opened for a known-source-only reference.
     await B.pool(pending.filter(x=>plan.known.has(x.sha)),concurrency,async item=>{const s=current(item);if(!s)return;try{const old=knownByteEvidence.get(s);if((old?.sha===s.sha&&old.data===s.data||await sha(await fetch(s.data).then(r=>r.blob()))===s.sha)&&current(item)){knownByteEvidence.set(s,{sha:s.sha,data:s.data});verified.add(s.sha);knownReused++;}else failed++;}catch{failed++;}});
     if(doc!==owner)return;
     const newReadNeeded=new Set(pending.filter(x=>{const s=current(x);return s&&!plan.known.has(s.sha)&&C.getOCRReading(s,engine.recipe)===null;}).map(x=>x.sha));
-    const dirty=new Set(plan.pairs.filter(p=>!prior.has(p.key)||prior.get(p.key).basis!==p.basis||prior.get(p.key).kind!==p.kind||p.kind==='generic'&&(newReadNeeded.has(p.before.sha)||newReadNeeded.has(p.after.sha))).map(p=>p.key));
+    const uiAttemptByKey=new Map();const applicable=p=>uiProfiles.filter(f=>U.match(f,p.before)&&U.match(f,p.after));const dirty=new Set(plan.pairs.filter(p=>!prior.has(p.key)||prior.get(p.key).basis!==p.basis||prior.get(p.key).kind!==p.kind||p.kind==='generic'&&(newReadNeeded.has(p.before.sha)||newReadNeeded.has(p.after.sha)||prior.get(p.key).status==='held'&&applicable(p).some(f=>prior.get(p.key).uiAttempt!==f.sourceCommit))).map(p=>p.key));
     let done=0,ocrChain=Promise.resolve();
     // Decode/source preparation overlaps within a bounded pool. All commands
     // on the existing shared Tesseract worker remain in one lease because
@@ -114,6 +114,9 @@
     const genericDirty=new Set(plan.pairs.filter(p=>p.kind==='generic'&&dirty.has(p.key)&&livePair(p)).map(p=>p.key));
     // No reanalysis of exact confirmed pairs; one cached visual transition
     // per truly necessary adjacent generic pair.
+    // Source-scoped UI state evidence consumes cached OCR; only ambiguous result text
+    // receives one small, cached read. No VLM and no acceptance via pixel equality.
+    for(const p of plan.pairs){if(!genericDirty.has(p.key))continue;const candidates=[];for(const profile of applicable(p)){uiAttemptByKey.set(p.key,profile.sourceCommit);let q=U.pair(profile,p.before,p.after);if(!q){for(const s of [p.before,p.after]){const refs=C.getOCRRefinements(s)||[];const probes=U.probes(profile,s).filter(v=>!refs.some(r=>r.key===v.key));if(!probes.length)continue;const im=await getImage(s);for(const probe of probes){try{probe.candidates=U.readSourceLabel(im,probe);if(!probe.candidates.length)probe.candidates=await useOCR(()=>engine.recognizeRegion(im,probe.region));delete probe.forms;refs.push(probe);}catch{}}if(livePair(p)){C.saveOCRRefinements(s,refs);persist();}}q=U.pair(profile,p.before,p.after);}if(q)candidates.push(q);}if(candidates.length!==1||!livePair(p))continue;const q=candidates[0];saveHistory();for(const s of [p.before,p.after]){const list=q.marks.filter(m=>m.imageSHA===s.sha);if(!list.length)continue;const im=await getImage(s);const marks=C.applyAutomaticDrafts(s,list,makeBlankProof(im));for(const m of marks){m.observed={...m.observed,source:'source-scoped-ui-state',sourceId:q.source,sourceCommit:q.sourceCommit};B.rememberMark(m,p.key);}drafts+=marks.length;}updates.set(p.key,{...entry(p,'evidence-draft',q.action,q.result,q.source),topicTitle:q.topicTitle,uiAttempt:q.sourceCommit,sourceCommit:q.sourceCommit,stateEvidence:{before:q.before,after:q.after}});genericDirty.delete(p.key);covered++;}
     const transitions=await visualPairs(pending,genericDirty);
     for(const item of pending){const s=current(item);if(!s||plan.known.has(s.sha))continue;const i=layoutPositions.get(s.id),prev=doc.steps[i-1],next=doc.steps[i+1],after=doc.steps[i+2],incoming=prev&&!C.isText(prev)?pairByKey.get(B.key(prev,s)):null,outgoing=next&&!C.isText(next)?pairByKey.get(B.key(s,next)):null,inDirty=incoming&&genericDirty.has(incoming.key)&&livePair(incoming),outDirty=outgoing&&genericDirty.has(outgoing.key)&&livePair(outgoing),single=pending.length===1,terminal=!next||C.isText(next);
      if(!inDirty&&!outDirty&&!single&&!terminal)continue;
@@ -128,7 +131,7 @@
      }catch{failed++;}
     }
     if(doc!==owner)return;
-    for(const p of plan.pairs){if(p.kind!=='generic'||!genericDirty.has(p.key)||!livePair(p))continue;const q=progress.get(p.key),action=q?.action.join('；')||'',result=q?.result.join('；')||'';updates.set(p.key,entry(p,action&&result?'evidence-draft':'held',action,result||'尚無完整可確認畫面結果'));}
+    for(const p of plan.pairs){if(p.kind!=='generic'||!genericDirty.has(p.key)||!livePair(p))continue;const q=progress.get(p.key),action=q?.action.join('；')||'',result=q?.result.join('；')||'';updates.set(p.key,{...entry(p,action&&result?'evidence-draft':'held',action,result||'尚無完整可確認畫面結果'),...(uiAttemptByKey.has(p.key)?{uiAttempt:uiAttemptByKey.get(p.key)}:{})});}
     const latest=plan.pairs.filter(livePair).map(p=>updates.get(p.key)||prior.get(p.key)).filter(Boolean);if(JSON.stringify(latest)!==JSON.stringify(doc.batchReview||[])){saveHistory();doc.batchReview=latest;}const topicDrafts=T.draftTopics(doc);if(JSON.stringify(topicDrafts)!==JSON.stringify(doc.topicDrafts||[])){saveHistory();doc.topicDrafts=topicDrafts;}if(historySaved&&!drafts&&!notes&&!updates.size)history.pop();if(historySaved)changed();else renderBatchReview();
     const s=active(),result=C.getOCRReading(s,engine.recipe);if(result!==null&&!drafts&&!notes)showOCR(result,s.id,s.sha);
     const held=latest.filter(x=>x.status==='held').length;toast('自動整理完成：新增 '+drafts+' 個可編輯草稿、來源說明 '+notes+' 則；新辨識 '+read+' 張、重用 '+reused+' 張、既有原圖 '+knownReused+' 張，'+held+' 組待深入核對'+(failed?'、未完成 '+failed+' 張':'')+'。請核對草稿；可復原。');
