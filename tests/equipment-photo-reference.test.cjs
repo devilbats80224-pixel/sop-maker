@@ -59,3 +59,10 @@ test('new Endura Degas figure relationships preserve old common source and never
  const cmp=o.find(x=>x.page===4&&x.role==='comparison-only');assert.ok(cmp);assert.equal(q.observe({sha:cmp.assetSHA}).kind,'single-source-comparison');assert.notEqual(q.lookup({sha:cmp.assetSHA},{sha:cmp.assetSHA}).kind,'exact-source-reference');
  const grouped=o.filter(x=>x.page===14&&x.figures[0].startsWith('物件'));assert.ok(grouped.length>1);for(const left of grouped)for(const right of grouped){assert.notEqual(q.lookup({sha:left.assetSHA},{sha:right.assetSHA}).kind,'exact-source-reference');}
 });
+
+test('source-image groups distinguish actual photos from raster edge strips and inconsistent lift-ring steps remain source warnings',()=>{
+ const q=P.create(I,R.digestText),tel=I.observations.filter(r=>r.sourceId==='tel-rie-pc'&&r.page===5),lift=I.observations.filter(r=>r.sourceId==='foamtec-08'&&r.page===17);assert.equal(tel.length,8,'eight whole source photos, not seventeen tiny PDF objects');assert.ok(tel.every(r=>r.role==='constraint-only'&&r.figures[0].startsWith('物件')));
+ assert.equal(I.cases.filter(r=>r.sourceId==='tel-rie-pc'&&r.page===5).length,0,'group-caption photos do not prove individual order');assert.equal(lift.length,4);assert.equal(I.cases.filter(r=>r.sourceId==='foamtec-08'&&r.page===17).length,0,'conflicting procedure or equipment generations must not become executable pair');const warnings=lift.filter(r=>r.summary.includes('矛盾'));assert.equal(warnings.length,2);for(const r of warnings)assert.match(P.observationNote(q.observe({sha:r.assetSHA})),/矛盾.*不得當作可執行操作/);
+ for(const r of I.cases.filter(r=>[['foamtec-08',10],['foamtec-03',4],['foamtec-02',3],['foamtec-27',2]].some(([id,p])=>r.sourceId===id&&r.page===p))){const v=q.lookup(...r.assetSHAs.map(sha=>({sha})));assert.equal(v.kind,'exact-source-reference');assert.ok(v.sources.some(x=>x.evidenceSHA===r.evidenceSHA));assert.equal(v.operationAuthority,false);}
+ assert.ok(!I.observations.some(x=>x.sourceId==='kla-arizona-p15'&&[3,5].includes(x.page)));
+});
