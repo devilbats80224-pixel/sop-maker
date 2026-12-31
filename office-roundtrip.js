@@ -159,5 +159,15 @@
   }
   return doc;
  }
- const api={schema,part,createRegistry,pack,readManifest,relativeRect,splitRow,digest,parseXML,sourceDocument,extractPptx,extractDocx,diffObjects,inspect,applyReviewed};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopOfficeRoundtrip=api;
+ function caseDrafts(review,revised,selectedNames){
+  const selected=new Set(selectedNames),affected=new Set(),steps=new Map(revised.steps.map(s=>[s.id,s])),verified=new Set(review.verifiedMedia||[]);
+  for(const c of review.changes.filter(x=>selected.has(x.name))){const m=c.meta;if(m.rowEvidence)affected.add(m.rowEvidence);if(m.markId&&m.stepId){const mark=steps.get(m.stepId)?.marks.find(x=>x.id===m.markId);if(mark?.observed?.batchPairKey)affected.add(mark.observed.batchPairKey);}}
+  const rows=revised.batchReview||[],topics=revised.topicDrafts||[],out=[];
+  for(const key of affected){const row=rows.find(r=>r.key===key);if(!row)continue;const a=steps.get(row.beforeId),b=steps.get(row.afterId),at=revised.steps.indexOf(a);if(!a||!b||a.kind==='text'||b.kind==='text'||revised.steps[at+1]!==b||!verified.has(a.id)||!verified.has(b.id))continue;
+   const edited=topics.flatMap(t=>t.steps||[]).find(x=>x.evidence===key),action=edited?.action||row.action,result=edited?.result||row.result;if(!action?.trim()||!result?.trim()||row.status==='photo-reference'&&!edited)continue;
+   out.push({key,basis:row.basis,kind:row.kind,before:a,after:b,action,result,source:row.source||'',sourceCommit:row.sourceCommit||null});
+  }
+  return out;
+ }
+ const api={schema,part,createRegistry,pack,readManifest,relativeRect,splitRow,digest,parseXML,sourceDocument,extractPptx,extractDocx,diffObjects,inspect,applyReviewed,caseDrafts};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopOfficeRoundtrip=api;
 })(globalThis);
