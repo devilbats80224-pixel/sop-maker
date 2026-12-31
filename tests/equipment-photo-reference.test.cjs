@@ -103,3 +103,9 @@ test('five reviewed pages keep grouped cleaning images and machine identifiers f
  for(const [id,p] of [['foamtec-35',4],['tel-lithius-pm',16]])assert.equal(I.cases.filter(x=>x.sourceId===id&&x.page===p).length,0);const unity=I.observations.filter(x=>x.sourceId==='tel-unity-drm'&&x.page===2);assert.ok(unity.every(x=>I.observations.some(y=>y.sourceId==='amat-wxp-wxz-correct'&&y.page===4&&y.assetSHA===x.assetSHA)));
  const lit=I.observations.find(x=>x.sourceId==='tel-lithius-pm'&&x.page===16&&x.figures.includes('49'));assert.ok(lit.actions.some(x=>x.ordinal===9)&&lit.actions.some(x=>x.ordinal===10));assert.match(lit.summary,/非操作/);
 });
+
+test('material comparison is explicitly not an observed operating sequence; covers and visible identifiers never become instructions',()=>{
+ const q=P.create(I,R.digestText);for(const [id,p,n] of [['foamtec-29',1,2],['foamtec-26',5,4],['tel-lithius-pm',1,2],['foamtec-05',2,3],['foamtec-06',2,2],['foamtec-33',6,3]]){const rows=I.observations.filter(x=>x.sourceId===id&&x.page===p);assert.equal(rows.length,n);assert.ok(rows.every(x=>!x.operationAuthority));}
+ const m=I.cases.find(x=>x.sourceId==='foamtec-05'&&x.page===2);assert.equal(m.role,'material-comparison');const v=q.lookup(...m.assetSHAs.map(sha=>({sha})));assert.equal(v.operationAuthority,false);assert.match(P.note(v),/材料比較.*非操作順序/);assert.equal(I.cases.filter(x=>x.sourceId==='foamtec-05'&&x.page===2).length,1);
+ for(const [id,p] of [['foamtec-29',1],['tel-lithius-pm',1]])assert.equal(I.cases.filter(x=>x.sourceId===id&&x.page===p).length,0);const fig11=I.observations.find(x=>x.sourceId==='foamtec-26'&&x.page===5&&x.figures.includes('11'));assert.ok([14,15,16].every(n=>fig11.actions.some(x=>x.ordinal===n)));assert.match(fig11.summary,/靜電吸盤底部/);const label=I.observations.find(x=>x.sourceId==='foamtec-33'&&x.page===6&&x.figures.includes('20'));assert.match(label.summary,/Reset.*非操作/);
+});
