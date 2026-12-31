@@ -1,0 +1,163 @@
+(function(root){
+ 'use strict';
+ const schema='sop-office-roundtrip-v1',part='customXml/itemSopRoundtrip.xml',ns='urn:sop-maker:roundtrip:v1',relationship='http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml';
+ const types=new Set(['media','document-title','step-title','step-note','topic-title','topic-row','mark-label','mark-shape','mark-badge']);
+ const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/u.test(x);
+ const clone=x=>JSON.parse(JSON.stringify(x)),encode=x=>new TextEncoder().encode(x),decode=x=>new TextDecoder().decode(x);
+ const bytes64=x=>{let text='';for(let i=0;i<x.length;i+=8192)text+=String.fromCharCode(...x.subarray(i,i+8192));return btoa(text);};
+ const from64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+ async function digest(raw){const value=await crypto.subtle.digest('SHA-256',typeof raw==='string'?encode(raw):raw);return [...new Uint8Array(value)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+ function sourceDocument(doc){
+  // A round-trip export contains only the authored, visible SOP and its
+  // original media. Never embed deleted items, personal dictionaries, case
+  // history, OCR caches, credentials or other stored documents.
+  const steps=doc.steps.map(s=>{
+   if(s.kind==='text')return {id:s.id,kind:'text',title:s.title,note:s.note,marks:[]};
+   const marks=(s.marks||[]).map(m=>{const out={};for(const k of ['id','kind','rect','text','label','lineWidth','fontSize','autoFontSize','annotationVisible','shapeVisible','numberMode','customNumber','start','end'])if(m[k]!==undefined)out[k]=clone(m[k]);if(m.observed){const observed={};for(const k of ['batchPairKey','topicRole','source','sourceId','sourceCommit','sourceReceiptSHA'])if(typeof m.observed[k]==='string')observed[k]=m.observed[k];out.observed=observed;}if(m.annotationVisible===false){out.text='';out.label=null;}return out;});
+   return {id:s.id,kind:'image',title:s.title,note:s.note,marks,sha:s.sha,data:s.data,w:s.w,h:s.h,...(s.groupId?{groupId:s.groupId}:{})};
+  });
+  const out={version:1,title:doc.title,steps,trash:[]};if(Array.isArray(doc.batchReview))out.batchReview=doc.batchReview.map(r=>Object.fromEntries(['key','basis','kind','beforeId','afterId','status','action','result','source','topicTitle','knowledge'].filter(k=>r[k]!==undefined).map(k=>[k,clone(r[k])])));if(Array.isArray(doc.topicDrafts))out.topicDrafts=clone(doc.topicDrafts);return out;
+ }
+ function createRegistry(doc,format,{id=crypto.randomUUID().replaceAll('-','').slice(0,16)}={}){
+  if(!['pptx','docx','html'].includes(format)||!/[a-z0-9]{6,32}/u.test(id))throw Error('回匯格式或識別碼不正確');
+  const manifest={schema,format,exportId:id,sourceDoc:sourceDocument(doc),refs:{}};
+  return {ref(kind,meta={}){if(!types.has(kind))throw Error('不支援的回匯物件類型');const name='SOPRT_'+id+'_'+String(Object.keys(manifest.refs).length+1).padStart(5,'0');manifest.refs[name]={...clone(meta),kind};return name;},snapshot:()=>clone(manifest)};
+ }
+ const safeXML=s=>{if(typeof s!=='string'||/<!DOCTYPE|<!ENTITY/i.test(s))throw Error('Office XML 含不可使用的宣告');return s;};
+ function parseXML(text){safeXML(text);if(typeof DOMParser!=='function')throw Error('需在瀏覽器解析 Office XML');const d=new DOMParser().parseFromString(text,'application/xml');if(d.getElementsByTagName('parsererror').length)throw Error('Office XML 格式不完整');return d;}
+ const all=(n,name)=>Array.from(n?.getElementsByTagNameNS('*',name)||[]),first=(n,name)=>all(n,name)[0]||null,attr=(n,name)=>n?.getAttribute(name)||'';
+ function replaceClose(xml,tag,addition){safeXML(xml);const ending=new RegExp('</(?:[\\w.-]+:)?'+tag+'\\s*>\\s*$','u');if(!ending.test(xml))throw Error('Office 封裝關聯格式不正確');return xml.replace(ending,match=>addition+match);}
+ async function pack(value,registry,Zip){
+  const manifest=registry.snapshot();if(!['pptx','docx'].includes(manifest.format))throw Error('不屬於 Office 封裝');
+  const zip=await Zip.loadAsync(value),relPath=manifest.format==='pptx'?'ppt/_rels/presentation.xml.rels':'word/_rels/document.xml.rels',r=zip.file(relPath),types=zip.file('[Content_Types].xml');if(!r||!types||zip.file(part))throw Error('Office 封裝無法加入回匯來源');
+  const json=JSON.stringify(manifest),sha=await digest(json),xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><sop:roundtrip xmlns:sop="'+ns+'" sha="'+sha+'">'+bytes64(encode(json))+'</sop:roundtrip>';
+  zip.file(part,xml);
+  const rels=await r.async('string'),id='rIdSopRoundtrip';if(rels.includes('Id="'+id+'"'))throw Error('Office 回匯來源識別衝突');
+  zip.file(relPath,replaceClose(rels,'Relationships','<Relationship Id="'+id+'" Type="'+relationship+'" Target="../'+part+'"/>'));
+  const c=await types.async('string');if(!c.includes('/'+part))zip.file('[Content_Types].xml',replaceClose(c,'Types','<Override PartName="/'+part+'" ContentType="application/xml"/>'));
+  return zip.generateAsync({type:'uint8array',compression:'DEFLATE'});
+ }
+ async function readManifest(zip,format,validateDoc){
+  const file=zip.file(part);if(!file)return null;const raw=safeXML(await file.async('string'));let sha,payload;
+  if(typeof DOMParser==='function'){const d=parseXML(raw),e=d.documentElement;if(e.localName!=='roundtrip'||e.namespaceURI!==ns||e.children.length)throw Error('回匯來源格式不符');sha=attr(e,'sha');payload=e.textContent.trim();}
+  else {const m=raw.match(/<sop:roundtrip xmlns:sop="urn:sop-maker:roundtrip:v1" sha="([a-f0-9]{64})">([A-Za-z0-9+/=]+)<\/sop:roundtrip>\s*$/u);if(!m)throw Error('回匯來源格式不符');[,sha,payload]=m;}
+  const json=decode(from64(payload));if(!hex(sha)||await digest(json)!==sha)throw Error('回匯來源校驗失敗');
+  const manifest=JSON.parse(json);if(manifest.schema!==schema||manifest.format!==format||!/[a-z0-9]{6,32}/u.test(manifest.exportId)||!manifest.refs||typeof manifest.refs!=='object'||Array.isArray(manifest.refs))throw Error('回匯來源格式不符');
+  const doc=validateDoc?validateDoc(manifest.sourceDoc):manifest.sourceDoc;if(!Array.isArray(doc.steps))throw Error('回匯原稿格式不符');
+  for(const s of doc.steps){if(s.kind==='text')continue;if(!hex(s.sha)||typeof s.data!=='string'||!/^data:image\/(png|jpeg|webp);base64,/u.test(s.data)||await digest(from64(s.data.split(',')[1]))!==s.sha)throw Error('回匯原圖校驗不一致');}
+  for(const [key,r] of Object.entries(manifest.refs)){if(!key.startsWith('SOPRT_'+manifest.exportId+'_')||!types.has(r?.kind)||r.stepId&&!doc.steps.some(s=>s.id===r.stepId))throw Error('回匯物件來源不符');if(r.imageSHA&&!doc.steps.some(s=>s.id===r.stepId&&s.sha===r.imageSHA))throw Error('回匯圖片來源不符');if(r.emittedSHA&&!hex(r.emittedSHA))throw Error('回匯圖片版本不符');}
+  return {...manifest,sourceDoc:doc};
+ }
+ function relativeRect(shape,media){
+  if(!shape||!media||![shape.x,shape.y,shape.w,shape.h,media.x,media.y,media.w,media.h].every(Number.isFinite)||media.w<=0||media.h<=0||shape.w<=0||shape.h<=0)return null;
+  const r={x:(shape.x-media.x)/media.w,y:(shape.y-media.y)/media.h,w:shape.w/media.w,h:shape.h/media.h};
+  if(r.x<-.00001||r.y<-.00001||r.x+r.w>1.00001||r.y+r.h>1.00001)return null;
+  return Object.fromEntries(Object.entries(r).map(([k,v])=>[k,Math.round(Math.max(0,v)*1e6)/1e6]));
+ }
+ function splitRow(meta,text){
+  text=String(text).trim();const baseline=String(meta.baseline||''),action=String(meta.action||''),result=String(meta.result||''),prefix=action&&baseline.includes(action)?baseline.slice(0,baseline.indexOf(action)):'';
+  if(prefix&&text.startsWith(prefix))text=text.slice(prefix.length).trim();else text=text.replace(/^\d+[.．、]\s*/u,'');
+  if(!result)return text?{action:text,result:''}:null;
+  const suffix='；'+result;if(text.endsWith(suffix)&&text.length>suffix.length)return {action:text.slice(0,-suffix.length),result};
+  const start=action+'；';if(text.startsWith(start)&&text.length>start.length)return {action,result:text.slice(start.length)};
+  const p=text.split('；');return p.length===2&&p.every(x=>x.trim())?{action:p[0].trim(),result:p[1].trim()}:null;
+ }
+ function resolveTarget(base,target){
+  if(!target||/[:\\?#%]/u.test(target))return null;const parts=target.startsWith('/')?[]:base.split('/').slice(0,-1);
+  for(const p of target.split('/')){if(!p||p==='.')continue;if(p==='..'){if(!parts.length)return null;parts.pop();}else parts.push(p);}return parts.join('/');
+ }
+ async function relationships(zip,base){
+  const slash=base.lastIndexOf('/'),rp=base.slice(0,slash+1)+'_rels/'+base.slice(slash+1)+'.rels',entry=zip.file(rp);if(!entry)return new Map();
+  const xml=parseXML(await entry.async('string'));return new Map(all(xml,'Relationship').filter(r=>attr(r,'TargetMode')!=='External').map(r=>[attr(r,'Id'),resolveTarget(base,attr(r,'Target'))]));
+ }
+ const embed=n=>n?.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed')||n?.getAttribute('r:embed')||'';
+ const relationID=n=>n?.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||n?.getAttribute('r:id')||'';
+ function readText(node){
+  const ps=all(node,'p');if(!ps.length)return all(node,'t').map(x=>x.textContent).join('');
+  return ps.map(p=>all(p,'t').map(x=>x.textContent).join('')).join('\n');
+ }
+ function transform(node){const x=first(node,'xfrm'),off=first(x,'off'),ext=first(x,'ext');if(!off||!ext)return null;const o={x:Number(attr(off,'x')),y:Number(attr(off,'y')),w:Number(attr(ext,'cx')),h:Number(attr(ext,'cy')),flipH:['1','true'].includes(attr(x,'flipH')),flipV:['1','true'].includes(attr(x,'flipV'))};return ['x','y','w','h'].every(k=>Number.isFinite(o[k]))?o:null;}
+ async function imageFact(zip,rels,node){const record=rels.get(embed(first(node,'blip')));if(!record||!record.startsWith('ppt/media/')&&!record.startsWith('word/media/'))return null;const entry=zip.file(record);return entry?await digest(await entry.async('uint8array')):null;}
+ async function extractPptx(zip){
+  const file=zip.file('ppt/presentation.xml');if(!file)throw Error('PowerPoint 內容不存在');const slides=all(parseXML(await file.async('string')),'sldId'),rels=await relationships(zip,'ppt/presentation.xml'),objects=[];
+  for(const [i,slide] of slides.entries()){
+   const path=rels.get(relationID(slide));if(!path?.startsWith('ppt/slides/')||!zip.file(path))throw Error('PowerPoint 投影片關聯不完整');
+   const doc=parseXML(await zip.file(path).async('string')),map=await relationships(zip,path),tree=first(doc,'spTree'),page=i+1;
+   for(const n of [...all(tree,'pic'),...all(tree,'sp')]){
+    const name=attr(first(n,'cNvPr'),'name'),geometry=transform(n),grouped=n.parentNode!==tree;
+    if(n.localName==='pic'){objects.push({name,page,kind:'media',imageSHA:await imageFact(zip,map,n),geometry,grouped});}
+    else {const stroke=Number(attr(first(n,'ln'),'w'))||null,sz=Number(attr(first(n,'rPr'),'sz'))||null;objects.push({name,page,kind:'shape',text:readText(n),geometry,grouped,shape:attr(first(n,'prstGeom'),'prst'),stroke,fontSize:sz});}
+   }
+  }return objects;
+ }
+ async function extractDocx(zip){
+  const file=zip.file('word/document.xml');if(!file)throw Error('Word 內容不存在');const doc=parseXML(await file.async('string')),rels=await relationships(zip,'word/document.xml'),objects=[];
+  for(const s of all(doc,'sdt')){const name=attr(first(first(s,'sdtPr'),'tag'),'w:val')||first(first(s,'sdtPr'),'tag')?.getAttributeNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main','val')||'';objects.push({name,kind:'text',text:readText(first(s,'sdtContent')),page:null});}
+  for(const d of all(doc,'drawing')){const name=attr(first(d,'docPr'),'name');objects.push({name,kind:'media',imageSHA:await imageFact(zip,rels,d),page:null,geometry:null});}
+  // Preserve ordinary paragraphs as unbound candidates, but never treat
+  // unsupported Word floating shapes as verified image-relative geometry.
+  for(const p of all(doc,'p'))if(!p.parentElement?.closest?.('sdtContent')&&readText(p).trim()&&!all(p,'drawing').length)objects.push({name:'',kind:'text',text:readText(p),page:null});
+  return objects;
+ }
+ function geometryChange(meta,o,media){
+  if(!o.geometry||!media.geometry||o.grouped||media.grouped||o.page!==media.page)return null;
+  if(meta.markKind==='arrow'){
+   const a={x:o.geometry.x+(o.geometry.flipH?o.geometry.w:0),y:o.geometry.y+(o.geometry.flipV?o.geometry.h:0)},b={x:o.geometry.x+(o.geometry.flipH?0:o.geometry.w),y:o.geometry.y+(o.geometry.flipV?0:o.geometry.h)},p=x=>({x:Math.round((x.x-media.geometry.x)/media.geometry.w*1e6)/1e6,y:Math.round((x.y-media.geometry.y)/media.geometry.h*1e6)/1e6}),start=p(a),end=p(b);
+   if(![start.x,start.y,end.x,end.y].every(v=>v>=0&&v<=1)||start.x===end.x&&start.y===end.y)return null;return {start,end};
+  }
+  if(meta.markKind==='ellipse'&&o.shape!=='ellipse'||meta.markKind==='box'&&o.shape!=='rect')return null;
+  const rect=relativeRect(o.geometry,media.geometry);return rect?{rect}:null;
+ }
+ function nearlySame(a,b){if(typeof a==='number'&&typeof b==='number')return Math.abs(a-b)<1e-5;if(a===b)return true;if(!a||!b||typeof a!=='object'||typeof b!=='object')return false;const keys=new Set([...Object.keys(a),...Object.keys(b)]);return [...keys].every(k=>nearlySame(a[k],b[k]));}
+ function diffObjects(manifest,objects){
+  if(!manifest)return {status:'unbound',changes:[],held:objects.filter(o=>o.text||o.kind==='media').map(o=>({reason:'缺少回匯識別，不能推定原稿／位置',...o})),unchanged:0,verifiedMedia:[]};
+  const indexed=new Map();for(const o of objects){if(!indexed.has(o.name))indexed.set(o.name,[]);indexed.get(o.name).push(o);}
+  const one=name=>indexed.get(name)?.length===1?indexed.get(name)[0]:null,proof=new Map(),verifiedSteps=new Set(),changes=[],held=[];let unchanged=0;
+  for(const [name,meta] of Object.entries(manifest.refs)){if(meta.kind!=='media')continue;const o=one(name);if(o?.kind==='media'&&!o.grouped&&o.imageSHA===(meta.emittedSHA||meta.imageSHA)){proof.set(name,o);verifiedSteps.add(meta.stepId);unchanged++;}else held.push({name,kind:'media',meta,reason:'圖片已更換、重編碼、刪除或重複識別；未能確認原圖'});}
+  function source(meta){if(meta.mediaRef&&!proof.has(meta.mediaRef))return false;const ids=meta.imageIds||[meta.stepId].filter(Boolean),required=ids.filter(id=>manifest.sourceDoc.steps.some(s=>s.id===id&&s.kind!=='text'));return required.every(id=>verifiedSteps.has(id));}
+  const add=(name,meta,before,after)=>changes.push({name,kind:meta.kind,meta,before,after,authority:'verified-source-revision'});
+  for(const [name,meta] of Object.entries(manifest.refs)){
+   if(meta.kind==='media')continue;const o=one(name);if(!o){held.push({name,kind:meta.kind,meta,reason:'原物件缺失或有重複識別；不自動刪除原內容'});continue;}
+   if(!source(meta)){held.push({name,kind:meta.kind,meta,reason:'本次來源圖片無法確認'});continue;}
+   if(meta.kind==='mark-shape'){
+    const m=proof.get(meta.mediaRef),relative=m&&geometryChange(meta,o,m);if(!relative){held.push({name,kind:meta.kind,meta,reason:'圖形與原圖位置對應無法確認'});continue;}
+    const before=meta.geometry||{},after={...relative};if(o.stroke&&m.geometry?.w){const ratio=o.stroke/m.geometry.w;if(ratio>=.001&&ratio<=.010&&Number.isFinite(meta.lineWidth))after.lineWidth=Math.round(ratio*1e6)/1e6;}
+    if(meta.lineWidth!==undefined){before.lineWidth=meta.lineWidth;if(after.lineWidth===undefined)after.lineWidth=meta.lineWidth;}
+    if(!nearlySame(before,after))add(name,meta,before,after);else unchanged++;continue;
+   }
+   const text=String(o.text||'').trim(),baseline=String(meta.baseline||'').trim();if(text===baseline){unchanged++;continue;}
+   if(meta.kind==='topic-row'){
+    const parsed=splitRow(meta,text);if(!parsed){held.push({name,kind:meta.kind,meta,text,reason:'操作及結果分界變更；需確認兩欄，不自動猜測'});continue;}add(name,meta,{action:meta.action,result:meta.result},parsed);
+   }else if(meta.kind==='mark-label'){
+    const prior=String(meta.value||''),prefix=baseline.endsWith(prior)?baseline.slice(0,baseline.length-prior.length):'';
+    if(prefix&&!text.startsWith(prefix)){held.push({name,kind:meta.kind,meta,text,reason:'編號或圖旁文字格式變更；需核對'});continue;}add(name,meta,prior,prefix?text.slice(prefix.length):text);
+   }else if(meta.kind==='mark-badge'){held.push({name,kind:meta.kind,meta,text,reason:'圖內編號已變更，需核對對應步驟'});}
+   else add(name,meta,baseline,text);
+  }
+  for(const o of objects)if(!manifest.refs[o.name]&&(o.text||o.kind==='media'))held.push({reason:'新增或無回匯識別物件，僅列為候選',...o});
+  // The same original item can occur on separate continuation pages. If
+  // the edited values disagree, keep both as unresolved rather than choose.
+  const byTarget=new Map();for(const c of changes){const m=c.meta,k=JSON.stringify([c.kind,m.stepId,m.markId,m.topicKey,m.rowEvidence]);if(!byTarget.has(k))byTarget.set(k,[]);byTarget.get(k).push(c);}
+  const accepted=[];for(const list of byTarget.values()){if(list.some(c=>JSON.stringify(c.after)!==JSON.stringify(list[0].after))){for(const c of list)held.push({...c,reason:'相同原物件的多處修訂內容衝突'});}else accepted.push(list[0]);}
+  return {status:'review',manifest,changes:accepted,held,unchanged,verifiedMedia:[...verifiedSteps]};
+ }
+ async function inspect(value,format,Zip,validateDoc){
+  const zip=await Zip.loadAsync(value),manifest=await readManifest(zip,format,validateDoc),objects=format==='pptx'?await extractPptx(zip):format==='docx'?await extractDocx(zip):[];return diffObjects(manifest,objects);
+ }
+ function applyReviewed(review,names,confirmed){
+  if(confirmed!==true||review?.status!=='review')throw Error('須明確確認修訂內容');
+  const doc=clone(review.manifest.sourceDoc),wanted=new Set(names),changes=review.changes.filter(c=>wanted.has(c.name));if(changes.length!==wanted.size)throw Error('未核對的修改不可自動套用');
+  for(const c of changes){const m=c.meta,s=doc.steps.find(x=>x.id===m.stepId),t=doc.topicDrafts?.find(x=>x.key===m.topicKey),mark=s?.marks.find(x=>x.id===m.markId);
+   if(c.kind==='document-title')doc.title=c.after;
+   else if(c.kind==='step-title'&&s)s.title=c.after;
+   else if(c.kind==='step-note'&&s)s.note=c.after;
+   else if(c.kind==='topic-title'&&t){t.title=c.after;t.edited=true;}
+   else if(c.kind==='topic-row'&&t){const step=t.steps.find(x=>x.evidence===m.rowEvidence);if(!step)throw Error('原主題步驟不存在');Object.assign(step,c.after);t.edited=true;}
+   else if(c.kind==='mark-label'&&mark)mark.text=c.after;
+   else if(c.kind==='mark-shape'&&mark){Object.assign(mark,c.after);if(c.after.start&&c.after.end){const a=c.after.start,b=c.after.end,w=Math.max(Math.abs(a.x-b.x),1/s.w),h=Math.max(Math.abs(a.y-b.y),1/s.h);mark.rect={x:Math.min(Math.min(a.x,b.x),1-w),y:Math.min(Math.min(a.y,b.y),1-h),w,h};}}
+   else throw Error('修訂對應的原始物件不存在');
+  }
+  return doc;
+ }
+ const api={schema,part,createRegistry,pack,readManifest,relativeRect,splitRow,digest,parseXML,sourceDocument,extractPptx,extractDocx,diffObjects,inspect,applyReviewed};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopOfficeRoundtrip=api;
+})(globalThis);

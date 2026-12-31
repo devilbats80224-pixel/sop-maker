@@ -1,0 +1,37 @@
+const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto'),fs=require('node:fs'),Zip=require('../vendor/jszip.min.js'),C=require('../core.js'),R=require('../office-roundtrip.js');
+const bytes=fs.readFileSync('tests/fixtures/hybrid-unseen-public/before.png'),hash=crypto.createHash('sha256').update(bytes).digest('hex');
+const image={id:'actual-step',kind:'image',title:'原始畫面',note:'',marks:[],sha:hash,w:bytes.readUInt32BE(16),h:bytes.readUInt32BE(20),data:'data:image/png;base64,'+bytes.toString('base64')};
+const doc={version:1,title:'公開原始測試',steps:[image],trash:[]};
+test('export manifest binds native object identities to original material and is inert in standard Office package',async()=>{
+ const r=R.createRegistry(doc,'pptx',{id:'abc123'}),pic=r.ref('media',{stepId:image.id,imageSHA:hash,emittedSHA:hash}),label=r.ref('step-title',{stepId:image.id,baseline:'原始畫面'});
+ assert.notEqual(pic,label);assert.match(pic,/^SOPRT_abc123_/);assert.equal(r.snapshot().sourceDoc.steps[0].sha,hash);
+ const z=new Zip();z.file('[Content_Types].xml','<Types></Types>');z.file('ppt/_rels/presentation.xml.rels','<Relationships></Relationships>');
+ const packed=await R.pack(await z.generateAsync({type:'uint8array'}),r,Zip);const out=await Zip.loadAsync(packed),rels=await out.file('ppt/_rels/presentation.xml.rels').async('string');
+ assert.match(rels,/relationships\/customXml/);assert.match(rels,/itemSopRoundtrip/);
+ const manifest=await R.readManifest(out,'pptx',C.validate);assert.equal(manifest.refs[pic].imageSHA,hash);assert.equal(manifest.sourceDoc.steps[0].data,image.data);
+});
+test('invalid source hash and metadata integrity are refused; legacy file is not silently treated as confirmed',async()=>{
+ const r=R.createRegistry({...doc,steps:[{...image,sha:'b'.repeat(64)}]},'docx',{id:'abc123'}),z=new Zip();
+ z.file('[Content_Types].xml','<Types></Types>');z.file('word/_rels/document.xml.rels','<Relationships></Relationships>');
+ const out=await Zip.loadAsync(await R.pack(await z.generateAsync({type:'uint8array'}),r,Zip));await assert.rejects(R.readManifest(out,'docx',C.validate),/原圖/);
+ out.file('customXml/itemSopRoundtrip.xml',(await out.file('customXml/itemSopRoundtrip.xml').async('string')).replace(/sha="[a-f0-9]{64}"/,'sha="'+'1'.repeat(64)+'"'));await assert.rejects(R.readManifest(out,'docx',C.validate),/校驗/);
+ const blank=new Zip();assert.equal(await R.readManifest(blank,'docx',C.validate),null);
+});
+test('separate action and result revisions only when evidence supports split; geometry uses relative coordinates not pixel identity',()=>{
+ assert.deepEqual(R.splitRow({action:'按查詢',result:'顯示資料',baseline:'1. 按查詢；顯示資料'},'1. 選擇查詢；顯示資料'),{action:'選擇查詢',result:'顯示資料'});
+ assert.deepEqual(R.splitRow({action:'按查詢',result:'顯示資料',baseline:'按查詢；顯示資料'},'按查詢；顯示 HNO3'),{action:'按查詢',result:'顯示 HNO3'});
+ assert.equal(R.splitRow({action:'按查詢',result:'顯示資料',baseline:'按查詢；顯示資料'},'新操作；補充；新結果'),null);
+ assert.deepEqual(R.relativeRect({x:110,y:220,w:30,h:40},{x:100,y:200,w:100,h:100}),{x:.1,y:.2,w:.3,h:.4});assert.equal(R.relativeRect({x:80,y:200,w:30,h:40},{x:100,y:200,w:100,h:100}),null);
+});
+test('unbound or changed source image cannot silently turn revised text or shape into an authoritative result',()=>{
+ const d={...doc,steps:[{...image,marks:[{id:'m1',text:'原文',rect:{x:.1,y:.2,w:.3,h:.4},label:null}]}]},r=R.createRegistry(d,'pptx',{id:'abc123'}),media=r.ref('media',{stepId:image.id,imageSHA:hash,emittedSHA:hash}),shape=r.ref('mark-shape',{stepId:image.id,markId:'m1',mediaRef:media,geometry:{rect:{x:.1,y:.2,w:.3,h:.4}},markKind:'box'}),label=r.ref('mark-label',{stepId:image.id,markId:'m1',mediaRef:media,value:'原文',baseline:'1. 原文'});
+ const facts=[{name:media,page:1,kind:'media',imageSHA:hash,geometry:{x:100,y:200,w:100,h:100}},{name:shape,page:1,kind:'shape',shape:'rect',geometry:{x:120,y:220,w:30,h:40},text:''},{name:label,page:1,kind:'shape',text:'1. 新文'}];
+ const review=R.diffObjects(r.snapshot(),facts);assert.equal(review.changes.length,2);assert.equal(review.held.length,0);
+ assert.throws(()=>R.applyReviewed(review,[shape,label],false),/確認/);const revised=R.applyReviewed(review,[shape,label],true);assert.equal(revised.steps[0].marks[0].text,'新文');assert.equal(revised.steps[0].marks[0].rect.x,.2);assert.equal(d.steps[0].marks[0].text,'原文');
+ const wrong=R.diffObjects(r.snapshot(),[{...facts[0],imageSHA:'f'.repeat(64)},...facts.slice(1)]);assert.equal(wrong.changes.length,0);assert.equal(wrong.held.length,3);
+ const unknown=R.diffObjects(null,facts);assert.equal(unknown.status,'unbound');assert.equal(unknown.changes.length,0);
+});
+test('private export registry does not embed deleted originals, personal glossary, hidden annotation text or unrelated case history',()=>{
+ const d={...doc,trash:[{...image,id:'private-trash'}],lexicon:[{secret:'PRIVATE TERM'}],operationMemory:{secret:'PRIVATE HISTORY'},steps:[{...image,ocrReading:{secret:'PRIVATE OCR'},marks:[{id:'a',text:'HIDDEN',annotationVisible:false,rect:{x:.1,y:.1,w:.1,h:.1},label:null}]}]};
+ const text=JSON.stringify(R.createRegistry(d,'docx',{id:'abc123'}).snapshot());assert.doesNotMatch(text,/PRIVATE|HIDDEN|private-trash/);
+});
