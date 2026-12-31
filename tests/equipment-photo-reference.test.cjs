@@ -81,3 +81,11 @@ test('new source pages reuse common original photos without inferring group orde
  const s=I.cases.filter(x=>x.sourceId==='foamtec-29'&&x.sourcePages?.join(',')==='3,4');assert.equal(s.length,1);assert.equal(q.lookup(...s[0].assetSHAs.map(sha=>({sha}))).operationAuthority,false);
  const rit=I.observations.find(x=>x.sourceId==='rit-asml'&&x.page===4);assert.equal(rit.sourceKind,'public-lab-sop');assert.equal(rit.actions.length,3);assert.match(rit.summary,/Unload.*Load.*Reticle/);
 });
+
+test('five reviewed source pages keep conditional and grouped photo evidence independent of camera dates',()=>{
+ const q=P.create(I,R.digestText);for(const [id,p,n] of [['foamtec-01',6,4],['foamtec-26',2,2],['foamtec-26',3,2],['tel-rie-pc',7,5],['foamtec-23',3,4]]){const rows=I.observations.filter(x=>x.sourceId===id&&x.page===p);assert.equal(rows.length,n);assert.ok(rows.every(x=>!x.operationAuthority));}
+ const dps=I.observations.filter(x=>x.sourceId==='foamtec-01'&&x.page===6),conditional=dps.find(x=>x.figures.includes('17'));assert.match(conditional.summary,/若.*殘留/);assert.match(conditional.summary,/照片日期非操作條件/);const grouped=dps.filter(x=>x.figures[0].startsWith('物件'));assert.notEqual(q.lookup(...grouped.map(x=>({sha:x.assetSHA}))).kind,'exact-source-reference');
+ const tel=I.observations.filter(x=>x.sourceId==='tel-rie-pc'&&x.page===7),single=tel.find(x=>x.role==='comparison-only');assert.ok(single&&I.observations.some(x=>x.sourceId==='foamtec-19'&&x.page===5&&x.assetSHA===single.assetSHA));assert.equal(I.cases.filter(x=>x.sourceId==='tel-rie-pc'&&x.page===7).length,0);
+ const case26=I.cases.find(x=>x.sourceId==='foamtec-26'&&x.sourcePages?.join(',')==='2,3');assert.ok(case26);assert.equal(q.lookup(...case26.assetSHAs.map(sha=>({sha}))).operationAuthority,false);
+ const liner=I.observations.filter(x=>x.sourceId==='foamtec-23'&&x.page===3&&x.figures[0].startsWith('物件'));assert.notEqual(q.lookup(...liner.map(x=>({sha:x.assetSHA}))).kind,'exact-source-reference');
+});

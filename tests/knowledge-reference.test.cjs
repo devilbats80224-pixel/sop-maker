@@ -51,3 +51,7 @@ test('eleven newly approved pages use exact current original source including th
  for(const [id,page] of [['foamtec-29',3],['foamtec-29',4],['foamtec-29',10],['foamtec-19',2],['foamtec-19',5],['foamtec-34',3],['foamtec-34',6],['tel-rie-pc',3],['asml-cornell-stepper-training',8],['rit-asml',1],['rit-asml',4]]){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===page);assert.ok(r.length,`${id}:${page}`);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[page-1].nativeMemberCount&&!x.operationAuthority));}
  assert.equal(P.sourceIndex.docs.find(x=>x.sourceId==='rit-asml').pages[3].nativeSourceSHA,'b1dde9959f39d024d0dc387eca44f0345fa2f0ee664a0d9d96657187dafd2b93');const heading=I.rows.find(x=>x.sourceId==='foamtec-34'&&x.page===6&&x.ordinal===16);assert.ok(heading);assert.equal(heading.translationSHA256,require('node:crypto').createHash('sha256').update('狹窄角落、邊緣及 O 形環溝槽：').digest('hex'));assert.ok(heading.roles.every(x=>x.kind==='purpose'));
 });
+
+test('five reviewed pages retain source concepts and do not add camera dates as operation instructions',()=>{
+ for(const [id,page] of [['foamtec-01',6],['foamtec-26',2],['foamtec-26',3],['tel-rie-pc',7],['foamtec-23',3]]){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===page);assert.ok(r.length,`${id}:${page}`);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[page-1].nativeMemberCount&&!x.operationAuthority));assert.ok(r.every(x=>!x.roles.some(y=>/MAY 10 2005/.test(y.label))));}
+});
