@@ -1,0 +1,317 @@
+{
+  "syntheticOnly": true,
+  "externalRequests": 0,
+  "sourceCommit": "25b45428a9c57761c4174c065b82199927a4684a",
+  "sourceSHA": "1fbafaf4dfbde2a70c85ac73edfc7259e342642b1583b37f7ca78c009d0e1c08",
+  "guideSHA": "a91fc1eca6262062942fb2a5a35798490671809a091d3ba17f96b2c887bb2512",
+  "frames": [
+    {
+      "id": "dashboard",
+      "file": "dashboard.png",
+      "sha": "62e836aaa95e1ed41fe18c2bd5a74b83a8f7f2860b26bd9c1b5bc24eca3594b8",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "新增機台",
+          "kind": "control",
+          "rect": {
+            "x": 0.02421875,
+            "y": 0.4772222222222222,
+            "w": 0.9515625,
+            "h": 0.04576388888888889
+          }
+        }
+      ],
+      "facts": {
+        "machines": 6,
+        "records": 0,
+        "modal": false,
+        "selected": null,
+        "named": null,
+        "customValue": null,
+        "created": []
+      }
+    },
+    {
+      "id": "new-dialog",
+      "file": "new-dialog.png",
+      "sha": "a4b8b0c604cd67f906d327c24474639fc511d40a8b5e3053000b81cf998d2b93",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "機型選擇",
+          "kind": "control",
+          "rect": {
+            "x": 0.26171875,
+            "y": 0.5156770833333333,
+            "w": 0.4765625,
+            "h": 0.043333333333333335
+          }
+        },
+        {
+          "text": "機台名稱",
+          "kind": "input",
+          "rect": {
+            "x": 0.26171875,
+            "y": 0.4357986111111111,
+            "w": 0.4765625,
+            "h": 0.04576388888888889
+          }
+        }
+      ],
+      "facts": {
+        "machines": 6,
+        "records": 0,
+        "modal": true,
+        "selected": "other",
+        "named": "",
+        "customValue": "",
+        "created": []
+      }
+    },
+    {
+      "id": "custom-dialog",
+      "file": "custom-dialog.png",
+      "sha": "ebcccb2251e586a26282e1d14403d190ba0bc56f38bf4895fa6dfcc98e5a9321",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "新增自訂機型欄位",
+          "kind": "input",
+          "rect": {
+            "x": 0.26171875,
+            "y": 0.5562326388888889,
+            "w": 0.4765625,
+            "h": 0.042673611111111114
+          }
+        },
+        {
+          "text": "機台名稱",
+          "kind": "input",
+          "rect": {
+            "x": 0.26171875,
+            "y": 0.39590277777777777,
+            "w": 0.4765625,
+            "h": 0.04576388888888889
+          }
+        }
+      ],
+      "facts": {
+        "machines": 6,
+        "records": 0,
+        "modal": true,
+        "selected": "__custom__",
+        "named": "",
+        "customValue": "",
+        "created": []
+      }
+    },
+    {
+      "id": "custom-filled",
+      "file": "custom-filled.png",
+      "sha": "994ee6aba021afd658986ffcf1310f0a2decdf2888c97b8d63f17766bb4ea0d7",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "已輸入自訂機型，尚未儲存",
+          "kind": "status",
+          "rect": {
+            "x": 0.26171875,
+            "y": 0.5562326388888889,
+            "w": 0.4765625,
+            "h": 0.042673611111111114
+          }
+        },
+        {
+          "text": "合成機台名稱",
+          "kind": "status",
+          "rect": {
+            "x": 0.26171875,
+            "y": 0.39590277777777777,
+            "w": 0.4765625,
+            "h": 0.04576388888888889
+          }
+        },
+        {
+          "text": "儲存新增機台",
+          "kind": "control",
+          "rect": {
+            "x": 0.26171875,
+            "y": 0.6852430555555555,
+            "w": 0.4765625,
+            "h": 0.04576388888888889
+          }
+        }
+      ],
+      "facts": {
+        "machines": 6,
+        "records": 0,
+        "modal": true,
+        "selected": "__custom__",
+        "named": "DEMO SOP A",
+        "customValue": "demo training model",
+        "created": []
+      }
+    },
+    {
+      "id": "created",
+      "file": "created.png",
+      "sha": "2359b4db6671ed5b7abb2ad767b415eaa4740acbde72ce4d522ea536ca13518a",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "新機台報表，尚無硬套欄位",
+          "kind": "status",
+          "rect": {
+            "x": 0.03125,
+            "y": 0.4872222222222222,
+            "w": 0.1318603515625,
+            "h": 0.023697916666666666
+          }
+        },
+        {
+          "text": "再次新增機台",
+          "kind": "control",
+          "rect": {
+            "x": 0.02421875,
+            "y": 0.7082291666666667,
+            "w": 0.9515625,
+            "h": 0.04576388888888889
+          }
+        }
+      ],
+      "facts": {
+        "machines": 7,
+        "records": 0,
+        "modal": false,
+        "selected": null,
+        "named": null,
+        "customValue": null,
+        "created": [
+          {
+            "name": "DEMO SOP A",
+            "type": "DEMO TRAINING MODEL",
+            "role": "main",
+            "columns": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "reuse-model-eci",
+      "file": "reuse-model-eci.png",
+      "sha": "6c6f81a1532d3eb7aa316b5a2ce6b4da18c4fe1b9941aacb0dee7934ed811dd0",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "選擇已建立機型",
+          "kind": "status",
+          "rect": {
+            "x": 0.26171875,
+            "y": 0.5156770833333333,
+            "w": 0.4765625,
+            "h": 0.043333333333333335
+          }
+        },
+        {
+          "text": "ECI 角色獨立",
+          "kind": "status",
+          "rect": {
+            "x": 0.26171875,
+            "y": 0.593125,
+            "w": 0.4765625,
+            "h": 0.043333333333333335
+          }
+        },
+        {
+          "text": "第二台合成機台",
+          "kind": "status",
+          "rect": {
+            "x": 0.26171875,
+            "y": 0.4357986111111111,
+            "w": 0.4765625,
+            "h": 0.04576388888888889
+          }
+        },
+        {
+          "text": "儲存新機台",
+          "kind": "control",
+          "rect": {
+            "x": 0.26171875,
+            "y": 0.6453472222222222,
+            "w": 0.4765625,
+            "h": 0.04576388888888889
+          }
+        }
+      ],
+      "facts": {
+        "machines": 7,
+        "records": 0,
+        "modal": true,
+        "selected": "DEMO TRAINING MODEL",
+        "named": "DEMO SOP ECI",
+        "customValue": "",
+        "created": [
+          {
+            "name": "DEMO SOP A",
+            "type": "DEMO TRAINING MODEL",
+            "role": "main",
+            "columns": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "eci-created",
+      "file": "eci-created.png",
+      "sha": "08020b7d9f791b79b6938160dcc4d7469aa38dea00183abbfec79a4e59d2dfae",
+      "width": 1280,
+      "height": 900,
+      "marks": [
+        {
+          "text": "新ECI機台表格",
+          "kind": "status",
+          "rect": {
+            "x": 0.03125,
+            "y": 0.7182291666666667,
+            "w": 0.14281005859375,
+            "h": 0.023697916666666666
+          }
+        }
+      ],
+      "facts": {
+        "machines": 8,
+        "records": 0,
+        "modal": false,
+        "selected": null,
+        "named": null,
+        "customValue": null,
+        "created": [
+          {
+            "name": "DEMO SOP A",
+            "type": "DEMO TRAINING MODEL",
+            "role": "main",
+            "columns": []
+          },
+          {
+            "name": "DEMO SOP ECI",
+            "type": "DEMO TRAINING MODEL",
+            "role": "eci",
+            "columns": []
+          }
+        ]
+      }
+    }
+  ],
+  "reusedIdenticalSourceFrame": {
+    "first": "created",
+    "second": "next-machine-ready",
+    "sha": "2359b4db6671ed5b7abb2ad767b415eaa4740acbde72ce4d522ea536ca13518a"
+  }
+}

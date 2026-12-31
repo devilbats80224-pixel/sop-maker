@@ -1,0 +1,7 @@
+# Additive tool: actual source-qualified custom machine workflow
+
+Existing formal guide knowledge is used first (source commit 25b45428a9c57761c4174c065b82199927a4684a, guide SHA a91fc1eca6262062942fb2a5a35798490671809a091d3ba17f96b2c887bb2512). Official deployed HTML and public Git source matched SHA 1fbafaf4dfbde2a70c85ac73edfc7259e342642b1583b37f7ca78c009d0e1c08. The browser was isolated, with only invented model/machine names, no user backup, no added chemical values, and no external requests.
+
+The source shows opening a new machine form, selecting new model, filling but not saving, saving the first machine, subsequently reusing its new model with independent ECI role, and saving the second machine. The two byte-identical source captures between operations were combined into one frame with both control targets; seven distinct raw screenshots support six actual transitions. No physical tank/additive relationships are inferred, and neither inspection nor dosing record count changes. Unknown images, reversed order and unfilled dialog skipping to save remain unsupported. These are exact learned public source examples, not generalized unknown-image authority.
+
+Real candidate Chrome verification generated two logical topics and fifteen annotations, preserves all six source actions/result distinctions without OCR, VLM or egress. Any dense annotation with unsafe in-image positioning uses the common associated caption fallback, not coverage of existing screenshot text. No live application data or settings were changed.
