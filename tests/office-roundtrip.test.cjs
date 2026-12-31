@@ -52,3 +52,9 @@ test('edited annotation number, optional text and label layout remain independen
  const rev=R.diffObjects(r.snapshot(),[{name:pic,kind:'media',imageSHA:hash,page:1,geometry:{x:100,y:100,w:100,h:100}},{name:label,kind:'shape',text:'3 修訂文字',page:1,geometry:{x:120,y:140,w:30,h:10}}]);
  assert.deepEqual(rev.changes.map(c=>c.kind),['mark-number','mark-label','mark-label-layout']);const applied=R.applyReviewed(rev,rev.changes.map(c=>c.name),true),m=applied.steps[0].marks[0];assert.equal(m.customNumber,3);assert.equal(m.text,'修訂文字');assert.equal(m.label.x,.2);assert.equal(m.label.safe,false);
 });
+test('roundtrip manifest survives Office-style custom XML part renaming if its internal relationship remains valid',async()=>{
+ const r=R.createRegistry(doc,'docx',{id:'rename1'}),z=new Zip();z.file('[Content_Types].xml','<Types></Types>');z.file('word/_rels/document.xml.rels','<Relationships></Relationships>');
+ const out=await Zip.loadAsync(await R.pack(await z.generateAsync({type:'uint8array'}),r,Zip)),xml=await out.file('customXml/itemSopRoundtrip.xml').async('string');
+ out.file('customXml/item9.xml',xml);out.remove('customXml/itemSopRoundtrip.xml');out.file('word/_rels/document.xml.rels',(await out.file('word/_rels/document.xml.rels').async('string')).replace('itemSopRoundtrip.xml','item9.xml'));
+ assert.equal((await R.readManifest(out,'docx',C.validate)).exportId,'rename1');out.file('word/_rels/document.xml.rels','<Relationships></Relationships>');await assert.rejects(R.readManifest(out,'docx',C.validate),/關聯遺失/);
+});

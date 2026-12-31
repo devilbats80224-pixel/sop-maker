@@ -31,14 +31,22 @@
   const manifest=registry.snapshot();if(!['pptx','docx'].includes(manifest.format))throw Error('不屬於 Office 封裝');
   const zip=await Zip.loadAsync(value),relPath=manifest.format==='pptx'?'ppt/_rels/presentation.xml.rels':'word/_rels/document.xml.rels',r=zip.file(relPath),types=zip.file('[Content_Types].xml');if(!r||!types||zip.file(part))throw Error('Office 封裝無法加入回匯來源');
   const json=JSON.stringify(manifest),sha=await digest(json),xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><sop:roundtrip xmlns:sop="'+ns+'" sha="'+sha+'">'+bytes64(encode(json))+'</sop:roundtrip>';
-  zip.file(part,xml);
+  zip.file(part,xml);const props='customXml/itemPropsSopRoundtrip.xml',itemId=crypto.randomUUID().toUpperCase();
+  zip.file(props,'<?xml version="1.0" encoding="UTF-8"?><ds:datastoreItem xmlns:ds="http://schemas.openxmlformats.org/officeDocument/2006/customXml" ds:itemID="{'+itemId+'}"><ds:schemaRefs><ds:schemaRef ds:uri="'+ns+'"/></ds:schemaRefs></ds:datastoreItem>');
+  zip.file('customXml/_rels/itemSopRoundtrip.xml.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXmlProps" Target="itemPropsSopRoundtrip.xml"/></Relationships>');
   const rels=await r.async('string'),id='rIdSopRoundtrip';if(rels.includes('Id="'+id+'"'))throw Error('Office 回匯來源識別衝突');
   zip.file(relPath,replaceClose(rels,'Relationships','<Relationship Id="'+id+'" Type="'+relationship+'" Target="../'+part+'"/>'));
-  const c=await types.async('string');if(!c.includes('/'+part))zip.file('[Content_Types].xml',replaceClose(c,'Types','<Override PartName="/'+part+'" ContentType="application/xml"/>'));
+  const c=await types.async('string');if(!c.includes('/'+part))zip.file('[Content_Types].xml',replaceClose(c,'Types','<Override PartName="/'+part+'" ContentType="application/xml"/><Override PartName="/'+props+'" ContentType="application/vnd.openxmlformats-officedocument.customXmlProperties+xml"/>'));
   return zip.generateAsync({type:'uint8array',compression:'DEFLATE'});
  }
  async function readManifest(zip,format,validateDoc){
-  const file=zip.file(part);if(!file)return null;const raw=safeXML(await file.async('string'));let sha,payload;
+  const matching=[];for(const name of Object.keys(zip.files).filter(n=>/^customXml\/[^/]+\.xml$/u.test(n)&&!n.includes('itemProps'))){const file=zip.file(name);if(!file)continue;const text=await file.async('string');if(text.includes(ns))matching.push({name,raw:safeXML(text)});}
+  if(!matching.length)return null;if(matching.length!==1)throw Error('存在多份回匯來源；不可自動選擇');const {name:partName,raw}=matching[0];
+  const relPath=format==='pptx'?'ppt/_rels/presentation.xml.rels':'word/_rels/document.xml.rels',rel=zip.file(relPath);if(!rel)throw Error('回匯來源關聯遺失');
+  const relText=safeXML(await rel.async('string'));
+  if(typeof DOMParser==='function'){const base=format==='pptx'?'ppt/presentation.xml':'word/document.xml',xml=parseXML(relText);if(!all(xml,'Relationship').some(r=>attr(r,'Type')===relationship&&attr(r,'TargetMode')!=='External'&&resolveTarget(base,attr(r,'Target'))===partName))throw Error('回匯來源關聯遺失');}
+  else if(!relText.includes(relationship)||!relText.includes('../'+partName))throw Error('回匯來源關聯遺失');
+  let sha,payload;
   if(typeof DOMParser==='function'){const d=parseXML(raw),e=d.documentElement;if(e.localName!=='roundtrip'||e.namespaceURI!==ns||e.children.length)throw Error('回匯來源格式不符');sha=attr(e,'sha');payload=e.textContent.trim();}
   else {const m=raw.match(/<sop:roundtrip xmlns:sop="urn:sop-maker:roundtrip:v1" sha="([a-f0-9]{64})">([A-Za-z0-9+/=]+)<\/sop:roundtrip>\s*$/u);if(!m)throw Error('回匯來源格式不符');[,sha,payload]=m;}
   const json=decode(from64(payload));if(!hex(sha)||await digest(json)!==sha)throw Error('回匯來源校驗失敗');
@@ -83,17 +91,17 @@
   for(const [i,slide] of slides.entries()){
    const path=rels.get(relationID(slide));if(!path?.startsWith('ppt/slides/')||!zip.file(path))throw Error('PowerPoint 投影片關聯不完整');
    const doc=parseXML(await zip.file(path).async('string')),map=await relationships(zip,path),tree=first(doc,'spTree'),page=i+1;
-   for(const n of [...all(tree,'pic'),...all(tree,'sp')]){
+   for(const [order,n] of [...all(tree,'pic'),...all(tree,'sp')].entries()){
     const name=attr(first(n,'cNvPr'),'name'),geometry=transform(n),grouped=n.parentNode!==tree;
-    if(n.localName==='pic'){objects.push({name,page,kind:'media',imageSHA:await imageFact(zip,map,n),geometry,grouped});}
-    else {const stroke=Number(attr(first(n,'ln'),'w'))||null,sz=Number(attr(first(n,'rPr'),'sz'))||null;objects.push({name,page,kind:'shape',text:readText(n),geometry,grouped,shape:attr(first(n,'prstGeom'),'prst'),stroke,fontSize:sz});}
+    if(n.localName==='pic'){objects.push({name,page,order,kind:'media',imageSHA:await imageFact(zip,map,n),geometry,grouped});}
+    else {const stroke=Number(attr(first(n,'ln'),'w'))||null,sz=Number(attr(first(n,'rPr'),'sz'))||null;objects.push({name,page,order,kind:'shape',text:readText(n),geometry,grouped,shape:attr(first(n,'prstGeom'),'prst'),stroke,fontSize:sz});}
    }
   }return objects;
  }
  async function extractDocx(zip){
   const file=zip.file('word/document.xml');if(!file)throw Error('Word 內容不存在');const doc=parseXML(await file.async('string')),rels=await relationships(zip,'word/document.xml'),objects=[];
-  for(const s of all(doc,'sdt')){const name=attr(first(first(s,'sdtPr'),'tag'),'w:val')||first(first(s,'sdtPr'),'tag')?.getAttributeNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main','val')||'';objects.push({name,kind:'text',text:readText(first(s,'sdtContent')),page:null});}
-  for(const d of all(doc,'drawing')){const name=attr(first(d,'docPr'),'name');objects.push({name,kind:'media',imageSHA:await imageFact(zip,rels,d),page:null,geometry:null});}
+  for(const [order,s] of all(doc,'sdt').entries()){const name=attr(first(first(s,'sdtPr'),'tag'),'w:val')||first(first(s,'sdtPr'),'tag')?.getAttributeNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main','val')||'';objects.push({name,kind:'text',text:readText(first(s,'sdtContent')),page:null,order});}
+  for(const [order,d] of all(doc,'drawing').entries()){const name=attr(first(d,'docPr'),'name');objects.push({name,kind:'media',imageSHA:await imageFact(zip,rels,d),page:null,order,geometry:null});}
   // Preserve ordinary paragraphs as unbound candidates, but never treat
   // unsupported Word floating shapes as verified image-relative geometry.
   for(const p of all(doc,'p'))if(!p.parentElement?.closest?.('sdtContent')&&readText(p).trim()&&!all(p,'drawing').length)objects.push({name:'',kind:'text',text:readText(p),page:null});
@@ -145,6 +153,24 @@
     else add(name,meta,baseline,text);
    }
   }
+  // Step order is a document revision, not proof of a physical action.
+  // Only unique, source-proven native row identities may establish order.
+  const position=(x,y)=>(x.page??0)-(y.page??0)||(x.order??0)-(y.order??0);
+  for(const t of manifest.sourceDoc.topicDrafts||[]){
+   const expected=(t.steps||[]).map(x=>x.evidence).filter(Boolean);if(expected.length<2||new Set(expected).size!==expected.length)continue;
+   const entries=Object.entries(manifest.refs).filter(([,m])=>m.kind==='topic-row'&&m.topicKey===t.key&&expected.includes(m.rowEvidence));
+   if(entries.length!==expected.length||new Set(entries.map(([,m])=>m.rowEvidence)).size!==expected.length)continue;
+   const facts=entries.map(([name,meta])=>({meta,object:one(name)}));if(facts.some(x=>!x.object||!source(x.meta)||!Number.isFinite(x.object.order)))continue;
+   const actual=facts.sort((x,y)=>position(x.object,y.object)).map(x=>x.meta.rowEvidence);
+   if(actual.some((k,i)=>k!==expected[i]))add('topic-order:'+t.key,{kind:'topic-order',topicKey:t.key},expected,actual,'topic-order');
+  }
+  const imageSteps=manifest.sourceDoc.steps.filter(s=>s.kind!=='text'),ordered=[];
+  if(imageSteps.length===manifest.sourceDoc.steps.length&&imageSteps.length>1){
+   for(const s of imageSteps){const refs=Object.entries(manifest.refs).filter(([,m])=>m.kind==='media'&&m.stepId===s.id),items=refs.map(([name])=>proof.get(name)).filter(Boolean);if(items.length!==1||refs.length!==1)break;ordered.push({id:s.id,object:items[0]});}
+   if(ordered.length===imageSteps.length&&ordered.every(x=>Number.isFinite(x.object.order))&&(manifest.format==='docx'||new Set(ordered.map(x=>x.object.page)).size===ordered.length)){
+    const before=imageSteps.map(s=>s.id),after=ordered.sort((x,y)=>position(x.object,y.object)).map(x=>x.id);if(after.some((k,i)=>k!==before[i]))add('document-order',{kind:'document-order'},before,after,'document-order');
+   }
+  }
   for(const o of objects)if(!manifest.refs[o.name]&&(o.text||o.kind==='media'))held.push({reason:'新增或無回匯識別物件，僅列為候選',...o});
   // The same original item can occur on separate continuation pages. If
   // the edited values disagree, keep both as unresolved rather than choose.
@@ -160,6 +186,8 @@
   const doc=clone(review.manifest.sourceDoc),wanted=new Set(names),changes=review.changes.filter(c=>wanted.has(c.name));if(changes.length!==wanted.size)throw Error('未核對的修改不可自動套用');
   for(const c of changes){const m=c.meta,s=doc.steps.find(x=>x.id===m.stepId),t=doc.topicDrafts?.find(x=>x.key===m.topicKey),mark=s?.marks.find(x=>x.id===m.markId);
    if(c.kind==='document-title')doc.title=c.after;
+   else if(c.kind==='topic-order'&&t){const by=new Map(t.steps.map(x=>[x.evidence,x]));t.steps=c.after.map((id,i)=>({...by.get(id),number:i+1}));t.edited=true;}
+   else if(c.kind==='document-order'){const by=new Map(doc.steps.map(x=>[x.id,x]));doc.steps=c.after.map(id=>by.get(id));}
    else if(c.kind==='step-title'&&s)s.title=c.after;
    else if(c.kind==='step-note'&&s)s.note=c.after;
    else if(c.kind==='topic-title'&&t){t.title=c.after;t.edited=true;}
@@ -174,7 +202,7 @@
  }
  function caseDrafts(review,revised,selectedNames){
   const selected=new Set(selectedNames),affected=new Set(),steps=new Map(revised.steps.map(s=>[s.id,s])),verified=new Set(review.verifiedMedia||[]);
-  for(const c of review.changes.filter(x=>selected.has(x.name))){const m=c.meta;if(m.rowEvidence)affected.add(m.rowEvidence);if(m.markId&&m.stepId){const mark=steps.get(m.stepId)?.marks.find(x=>x.id===m.markId);if(mark?.observed?.batchPairKey)affected.add(mark.observed.batchPairKey);}}
+  for(const c of review.changes.filter(x=>selected.has(x.name)&&['topic-row','mark-label'].includes(x.kind))){const m=c.meta;if(m.rowEvidence)affected.add(m.rowEvidence);if(m.markId&&m.stepId){const mark=steps.get(m.stepId)?.marks.find(x=>x.id===m.markId);if(mark?.observed?.batchPairKey)affected.add(mark.observed.batchPairKey);}}
   const rows=revised.batchReview||[],topics=revised.topicDrafts||[],out=[];
   for(const key of affected){const row=rows.find(r=>r.key===key);if(!row)continue;const a=steps.get(row.beforeId),b=steps.get(row.afterId),at=revised.steps.indexOf(a);if(!a||!b||a.kind==='text'||b.kind==='text'||revised.steps[at+1]!==b||!verified.has(a.id)||!verified.has(b.id))continue;
    const edited=topics.flatMap(t=>t.steps||[]).find(x=>x.evidence===key),action=edited?.action||row.action,result=edited?.result||row.result;if(!action?.trim()||!result?.trim()||!['evidence-draft','guide-reference','memory-confirmed'].includes(row.status))continue;
@@ -184,7 +212,7 @@
  }
  function pendingCases(review,revised,selectedNames){
   const chosen=new Set(selectedNames),verified=new Set(review.verifiedMedia||[]),ready=new Set(caseDrafts(review,revised,selectedNames).map(x=>x.key)),out=new Map();
-  for(const c of review.changes.filter(x=>chosen.has(x.name))){
+  for(const c of review.changes.filter(x=>chosen.has(x.name)&&['topic-row','step-note','mark-label'].includes(x.kind))){
    const m=c.meta;
    if(m.rowEvidence&&!ready.has(m.rowEvidence)){
     const row=revised.batchReview?.find(r=>r.key===m.rowEvidence),a=revised.steps.find(s=>s.id===row?.beforeId),b=revised.steps.find(s=>s.id===row?.afterId);
