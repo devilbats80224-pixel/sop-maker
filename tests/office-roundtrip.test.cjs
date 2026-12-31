@@ -42,3 +42,8 @@ test('whole revised document yields only selected operation cases with exact two
  const review=R.diffObjects(r.snapshot(),facts),edited=R.applyReviewed(review,[text],true),drafts=R.caseDrafts(review,edited,[text]);assert.equal(drafts.length,1);assert.equal(drafts[0].action,'修訂動作');assert.equal(drafts[0].result,'原結果');
  assert.deepEqual(R.caseDrafts({...review,verifiedMedia:[image.id]},edited,[text]),[]);
 });
+test('revised explanatory notes or manufacturer references are held for user result confirmation rather than invented as an operation',()=>{
+ const nextBytes=fs.readFileSync('tests/fixtures/hybrid-unseen-public/after.png'),b={...image,id:'next',sha:crypto.createHash('sha256').update(nextBytes).digest('hex'),data:'data:image/png;base64,'+nextBytes.toString('base64')},d={...doc,steps:[image,b]},r=R.createRegistry(d,'docx',{id:'wordfixture'}),aRef=r.ref('media',{stepId:image.id,imageSHA:image.sha}),bRef=r.ref('media',{stepId:b.id,imageSHA:b.sha}),text=r.ref('step-note',{stepId:image.id,mediaRef:aRef,baseline:''});
+ const review=R.diffObjects(r.snapshot(),[{name:aRef,kind:'media',imageSHA:image.sha},{name:bRef,kind:'media',imageSHA:b.sha},{name:text,kind:'text',text:'此欄位用於手冊名稱'}]),edited=R.applyReviewed(review,[text],true);
+ assert.equal(R.caseDrafts(review,edited,[text]).length,0);const pending=R.pendingCases(review,edited,[text]);assert.equal(pending.length,1);assert.equal(pending[0].result,'');assert.match(pending[0].reason,/確認/);
+});

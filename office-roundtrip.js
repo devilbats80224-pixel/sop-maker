@@ -164,10 +164,24 @@
   for(const c of review.changes.filter(x=>selected.has(x.name))){const m=c.meta;if(m.rowEvidence)affected.add(m.rowEvidence);if(m.markId&&m.stepId){const mark=steps.get(m.stepId)?.marks.find(x=>x.id===m.markId);if(mark?.observed?.batchPairKey)affected.add(mark.observed.batchPairKey);}}
   const rows=revised.batchReview||[],topics=revised.topicDrafts||[],out=[];
   for(const key of affected){const row=rows.find(r=>r.key===key);if(!row)continue;const a=steps.get(row.beforeId),b=steps.get(row.afterId),at=revised.steps.indexOf(a);if(!a||!b||a.kind==='text'||b.kind==='text'||revised.steps[at+1]!==b||!verified.has(a.id)||!verified.has(b.id))continue;
-   const edited=topics.flatMap(t=>t.steps||[]).find(x=>x.evidence===key),action=edited?.action||row.action,result=edited?.result||row.result;if(!action?.trim()||!result?.trim()||row.status==='photo-reference'&&!edited)continue;
+   const edited=topics.flatMap(t=>t.steps||[]).find(x=>x.evidence===key),action=edited?.action||row.action,result=edited?.result||row.result;if(!action?.trim()||!result?.trim()||!['evidence-draft','guide-reference','memory-confirmed'].includes(row.status))continue;
    out.push({key,basis:row.basis,kind:row.kind,before:a,after:b,action,result,source:row.source||'',sourceCommit:row.sourceCommit||null});
   }
   return out;
  }
- const api={schema,part,createRegistry,pack,readManifest,relativeRect,splitRow,digest,parseXML,sourceDocument,extractPptx,extractDocx,diffObjects,inspect,applyReviewed,caseDrafts};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopOfficeRoundtrip=api;
+ function pendingCases(review,revised,selectedNames){
+  const chosen=new Set(selectedNames),verified=new Set(review.verifiedMedia||[]),ready=new Set(caseDrafts(review,revised,selectedNames).map(x=>x.key)),out=new Map();
+  for(const c of review.changes.filter(x=>chosen.has(x.name))){
+   const m=c.meta;
+   if(m.rowEvidence&&!ready.has(m.rowEvidence)){
+    const row=revised.batchReview?.find(r=>r.key===m.rowEvidence),a=revised.steps.find(s=>s.id===row?.beforeId),b=revised.steps.find(s=>s.id===row?.afterId);
+    if(a&&b&&verified.has(a.id)&&verified.has(b.id)&&revised.steps[revised.steps.indexOf(a)+1]===b)out.set(row.key,{key:row.key,before:a,after:b,action:c.after?.action||row.action||'',result:'',reason:'原稿只提供原廠方法或待確認說明，請確認本次實際結果'});
+   }else if(m.stepId&&!m.rowEvidence&&['step-note','mark-label'].includes(c.kind)){
+    const a=revised.steps.find(s=>s.id===m.stepId),i=revised.steps.indexOf(a),b=revised.steps[i+1];if(!a||!b||!verified.has(a.id)||!verified.has(b.id)||a.kind==='text'||b.kind==='text')continue;
+    const key=JSON.stringify([a.id,a.sha,b.id,b.sha]);if(ready.has(key))continue;
+    out.set(key,{key,before:a,after:b,action:String(c.after||''),result:'',reason:'文字修訂可對照原圖；需確認這是否為操作／用途及後一張實際結果'});
+   }
+  }return [...out.values()];
+ }
+ const api={schema,part,createRegistry,pack,readManifest,relativeRect,splitRow,digest,parseXML,sourceDocument,extractPptx,extractDocx,diffObjects,inspect,applyReviewed,caseDrafts,pendingCases};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopOfficeRoundtrip=api;
 })(globalThis);
