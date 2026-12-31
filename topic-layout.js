@@ -8,7 +8,7 @@ const core=()=>root.SopCore||(typeof require==='function'?require('./core.js'):n
 const image=s=>s&&s.kind!=='text';
 const unique=(v)=>[...new Set(v)];
 const sig=r=>JSON.stringify([r.key,r.basis,r.status,r.source,r.action,r.result]);
-const verified=r=>r.status==='guide-reference'||r.status==='evidence-draft'&&!!r.action&&!!r.result;
+const verified=r=>r.status==='memory-confirmed'||r.status==='guide-reference'||r.status==='evidence-draft'&&!!r.action&&!!r.result;
 const titleFor=r=>r.topicTitle||r.action?.split(/[。；\n]/u)[0]||'操作畫面待核對';
 function draftTopics(doc){
  const steps=doc.steps||[],by=new Map((doc.batchReview||[]).map(r=>[r.beforeId+'>'+r.afterId,r])),topics=[],old=new Map((doc.topicDrafts||[]).map(t=>[t.key,t]));

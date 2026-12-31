@@ -47,3 +47,10 @@ test('provider-neutral observation with no OCR candidates never creates marks; u
  assert.deepEqual(parseAnswer('{"selected":[],"observation":"可見兩個不同狀態"}',new Set()),{selected:[],observation:'可見兩個不同狀態'});
  assert.throws(()=>validateRequest({...pairRequest(),options:[{id:'1'}]}));assert.equal(validateRequest({...pairRequest(),options:[]}).options.length,0);
 });
+test('legacy loopback editor serves the exact same public script and source catalog allowlist as Pages, never private paths',()=>{
+ const {allowedAssets}=require('../scripts/local-vlm-server.cjs'),html=require('node:fs').readFileSync('index.html','utf8');
+ assert.ok(Array.isArray(allowedAssets),'expected a shared exact public package allowlist, got missing local allowlist');
+ for(const m of html.matchAll(/<script src="([^"]+)"/gu))assert.ok(allowedAssets.includes(m[1]),'missing public editor asset '+m[1]);
+ for(const n of ['builtin-manual-knowledge-index.json','ui-form-reference-index.json','release.json'])assert.ok(allowedAssets.includes(n),'missing public source catalog '+n);
+ assert.ok(!allowedAssets.some(n=>n.startsWith('private/')||n.includes('..')),'private/local model assets must never be served');
+});
