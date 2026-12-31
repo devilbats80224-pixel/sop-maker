@@ -42,3 +42,7 @@ test('eight newly accepted sources retain exact edition and original contradicti
  for(const [id,page] of expected){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===page);assert.ok(r.length,`missing accepted source ${id}:${page}`);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[page-1].nativeMemberCount&&!x.operationAuthority));}
  const k=K.createLookup(I,L),warning=k.browse({kind:'manual',sourceId:'foamtec-08',query:'步驟35正文與升降環圖說矛盾'});assert.ok(warning.matched>0);assert.ok(warning.items.every(x=>x.page===17&&!x.operationAuthority&&x.roles.every(r=>r.kind==='condition')));assert.ok(warning.items.every(x=>x.labels.length>0));
 });
+
+test('five new accepted pages preserve source edition and exact semantic knowledge',()=>{
+ for(const [id,page] of [['foamtec-03',6],['foamtec-07',4],['foamtec-14',8],['uic-kla-p7',7],['kla-tencor-utah',4]]){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===page);assert.ok(r.length);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[page-1].nativeMemberCount&&!x.operationAuthority));}
+});
