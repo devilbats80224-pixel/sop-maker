@@ -1,0 +1,47 @@
+(function(root){
+ 'use strict';
+ const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/u.test(x),N=24,C=6,bounded=(x,n)=>Array.isArray(x)&&x.length===n&&x.every(v=>Number.isInteger(v)&&v>=0&&v<=255);
+ // Area-averaged spatial luminance and chroma. No training/model. Different
+ // resolution and encoding may retrieve the same source illustration, but
+ // visual similarity never changes a photo into execution evidence.
+ function describe(frame){
+  if(!hex(frame?.sha)||!Number.isInteger(frame.w)||!Number.isInteger(frame.h)||frame.w<24||frame.h<24||frame.w>640||frame.h>640||frame.rgba?.length!==frame.w*frame.h*4)throw Error('invalid photo frame');
+  const {w,h,rgba}=frame,gray=[],color=[];
+  function area(n,fn){for(let y=0;y<n;y++)for(let x=0;x<n;x++){let r=0,g=0,b=0,count=0;for(let py=Math.floor(y*h/n);py<Math.floor((y+1)*h/n);py++)for(let px=Math.floor(x*w/n);px<Math.floor((x+1)*w/n);px++){const i=(py*w+px)*4;r+=rgba[i];g+=rgba[i+1];b+=rgba[i+2];count++;}fn(r/count,g/count,b/count);}}
+  area(N,(r,g,b)=>gray.push(Math.round(.299*r+.587*g+.114*b)));area(C,(r,g,b)=>color.push(Math.round(r),Math.round(g),Math.round(b)));
+  return {schema:'sop-equipment-photo-descriptor-v1',assetSHA:frame.sha,aspect:Math.round(w/h*1000),gray,color};
+ }
+ function valid(d){return d?.schema==='sop-equipment-photo-descriptor-v1'&&hex(d.assetSHA)&&Number.isInteger(d.aspect)&&d.aspect>0&&bounded(d.gray,N*N)&&bounded(d.color,C*C*3);}
+ function correlation(a,b){const ma=a.reduce((s,v)=>s+v,0)/a.length,mb=b.reduce((s,v)=>s+v,0)/b.length;let ab=0,aa=0,bb=0;for(let i=0;i<a.length;i++){const x=a[i]-ma,y=b[i]-mb;ab+=x*y;aa+=x*x;bb+=y*y;}return aa>1e-9&&bb>1e-9?Math.max(0,ab/Math.sqrt(aa*bb)):0;}
+ function gradient(x){const rows=[];for(let y=0;y<N-1;y++)for(let i=0;i<N-1;i++){let q=y*N+i;rows.push(x[q+1]-x[q],x[q+N]-x[q]);}return rows;}
+ function score(a,b){if(!valid(a)||!valid(b))return 0;const aspect=Math.min(a.aspect,b.aspect)/Math.max(a.aspect,b.aspect);if(aspect<.97)return 0;const structure=correlation(a.gray,b.gray),edges=correlation(gradient(a.gray),gradient(b.gray));const chroma=1-a.color.reduce((n,v,i)=>n+Math.abs(v-b.color[i]),0)/(a.color.length*255);return .55*structure+.35*edges+.10*chroma;}
+ const sourceKey=(r)=>'photo:'+ [r.sourceSHA,r.page,r.figures.join('-')].join(':');
+ const threshold=.94,margin=.035;
+ function create(raw,digest){
+  if(raw?.schema!=='sop-equipment-photo-knowledge-v1'||raw.operationAuthority!==false||!Array.isArray(raw.assets)||!Array.isArray(raw.cases))throw Error('設備圖源資料格式錯誤');
+  if(digest(JSON.stringify(raw))!==PIN)throw Error('內建設備圖源索引校驗不符');
+  const assets=new Map(),cases=[],identities=new Set();for(const a of raw.assets){if(!valid(a.descriptor)||a.descriptor.assetSHA!==a.assetSHA||assets.has(a.assetSHA))throw Error('圖源特徵證據錯誤');assets.set(a.assetSHA,a.descriptor);}
+  for(const r of raw.cases){if(!hex(r.sourceSHA)||!hex(r.evidenceSHA)||typeof r.sourceId!=='string'||!Number.isInteger(r.page)||!Array.isArray(r.figures)||r.figures.length!==2||!Array.isArray(r.assetSHAs)||r.assetSHAs.length!==2||r.assetSHAs.some(x=>!assets.has(x))||!Array.isArray(r.actions)||r.actions.some(a=>!hex(a.sourceSHA)||!hex(a.targetSHA))||r.operationAuthority!==false||!r.family||!r.part||!r.summary)throw Error('設備圖源操作關聯證據錯誤');const key=sourceKey(r);if(identities.has(key))throw Error('重複圖源關聯');identities.add(key);cases.push({...r,key});}
+  function identify(frame){
+   if(!frame)return null;if(assets.has(frame.sha))return {assetSHA:frame.sha,kind:'exact-source-image',score:1,margin:1};
+   let d;try{d=describe(frame);}catch{return null;}const ranked=[...assets].map(([assetSHA,x])=>({assetSHA,score:score(d,x)})).sort((a,b)=>b.score-a.score);
+   const a=ranked[0],b=ranked[1];if(a&&a.score>=threshold&&a.score-(b?.score||0)>=margin)return {...a,margin:a.score-(b?.score||0),kind:'visual-source-candidate'};return null;
+  }
+  function lookup(left,right,disabledKeys=[]){return lookupIdentified(identify(left),identify(right),disabledKeys);}
+  function lookupIdentified(a,b,disabledKeys=[]){
+   const disabled=new Set(disabledKeys),enabled=cases.filter(r=>!disabled.has(r.key));
+   if(!a||!b||a.assetSHA===b.assetSHA)return {kind:'unknown',operationAuthority:false};
+   const direct=enabled.filter(r=>r.assetSHAs[0]===a.assetSHA&&r.assetSHAs[1]===b.assetSHA),reverse=enabled.filter(r=>r.assetSHAs[0]===b.assetSHA&&r.assetSHAs[1]===a.assetSHA);
+   const leftCases=enabled.filter(r=>r.assetSHAs.includes(a.assetSHA)),rightCases=enabled.filter(r=>r.assetSHAs.includes(b.assetSHA));
+   if(!direct.length){const families=[...new Set(leftCases.map(r=>r.family))].filter(f=>rightCases.some(r=>r.family===f));return {kind:reverse.length?'reverse-source-only':families.length?'separate-source-concept-only':'separate-source-unrelated',families,operationAuthority:false};}
+   const families=[...new Set(direct.map(r=>r.family))];if(families.length!==1)return {kind:'ambiguous-source',operationAuthority:false};
+   const related=enabled.filter(r=>r.family===families[0]&&!direct.some(d=>d.sourceId===r.sourceId)).map(r=>({sourceId:r.sourceId,page:r.page,figures:r.figures,part:r.part,summary:r.summary}));return {kind:a.kind==='exact-source-image'&&b.kind==='exact-source-image'?'exact-source-reference':'visual-source-reference',matches:[a,b],sources:direct.map(r=>({key:r.key,sourceId:r.sourceId,page:r.page,figures:r.figures,part:r.part,summary:r.summary,role:r.role,evidenceSHA:r.evidenceSHA})),related,family:families[0],operationAuthority:false};
+  }
+  function mayMatch(w,h){const a=w/h*1000;return Number.isFinite(a)&&[...assets.values()].some(d=>Math.min(a,d.aspect)/Math.max(a,d.aspect)>=.97);}
+  function browse({query='',sourceId=null,process=null,disabledKeys=[],offset=0,limit=30}={}){const q=String(query).toLowerCase().trim(),disabled=new Set(disabledKeys),all=cases.filter(r=>(!sourceId||r.sourceId===sourceId)&&(!process||process==='未分類')&&(!q||[r.sourceId,r.part,r.summary,r.family].join(' ').toLowerCase().includes(q)));return {total:cases.length,matched:all.length,disabledCount:cases.filter(r=>disabled.has(r.key)).length,items:all.slice(Math.max(0,offset),Math.max(0,offset)+Math.max(1,Math.min(100,limit))).map(r=>({key:r.key,sourceId:r.sourceId,manualLabel:r.part,page:r.page,sourceSHA:r.sourceSHA,evidenceSHA:r.evidenceSHA,evidenceKind:'manufacturer-photo-concept-only',labels:[{source:r.summary,target:r.summary,processes:['未分類']}],processes:['未分類'],roles:[{kind:r.role,label:'原廠圖文參考'}],operationAuthority:false,disabled:disabled.has(r.key)}))};}
+  return {lookup,lookupIdentified,identify,mayMatch,browse,assetCount:assets.size,caseCount:cases.length,version:digest(JSON.stringify(raw))};
+ }
+ const PIN='957efc7263c442cfe37b5b17c8e27c1c2d5e7f161a788bda30c37f37f6308982';
+ function note(result){const sources=result.sources||[];return '原廠方法參考（'+(result.kind==='visual-source-reference'?'外觀符合原廠來源，非現場動作證明':'原廠來源圖，非現場動作證明')+'）：'+sources.map(r=>r.part+'｜'+r.sourceId+' 第'+r.page+'頁 圖'+r.figures.join('／')+'｜'+r.summary).join('；')+'。'+(result.related?.length?' 另有同類原廠方法（不同設備、用途及條件須依各來源核對）：'+[...new Map(result.related.map(r=>[r.sourceId+':'+r.page,r])).values()].slice(0,4).map(r=>r.part+' '+r.sourceId+' 第'+r.page+'頁').join('、')+'。':'')+' 不代表所拍現場已執行、已核准或已達成結果。';}
+ const api={describe,score,sourceKey,note,create};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopEquipmentPhotoReference=api;
+})(globalThis);
