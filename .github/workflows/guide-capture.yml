@@ -28,7 +28,7 @@ jobs:
           set -o pipefail
           xvfb-run -a -s '-screen 0 1440x1000x24' bash -c 'openbox >/dev/null 2>&1 & WM=$!; trap "kill $WM 2>/dev/null || true" EXIT; sleep 1; node tests/guide-capture.cjs "$RUNNER_TEMP/SOP-Public-Home" "$RUNNER_TEMP/sop-guide"' 2>&1 | tee "$RUNNER_TEMP/sop-guide.log" || {
             printf '### Guide capture failed\nExpected: exact isolated chosen image, real red label, inserted/reordered steps, HTML/PDF and mobile.\nFirst actual failure:\n```\n' >> "$GITHUB_STEP_SUMMARY"
-            head -100 "$RUNNER_TEMP/sop-guide.log" >> "$GITHUB_STEP_SUMMARY"
+            node scripts/ci-failure-summary.cjs "$RUNNER_TEMP/sop-guide.log" >> "$GITHUB_STEP_SUMMARY"
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"; exit 1
           }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -24,16 +24,19 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          npm test 2>&1 | tee "$RUNNER_TEMP/core.log" || { printf '### Source contract failed\nExpected: SHA dedupe, geometry, original bytes, safe label and backup.\nFirst failure:\n` ` `\n' >> "$GITHUB_STEP_SUMMARY"; head -80 "$RUNNER_TEMP/core.log" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          npm test 2>&1 | tee "$RUNNER_TEMP/core.log" || { printf '### Source contract failed\nExpected: SHA dedupe, geometry, original bytes, safe label and backup.\nFirst failure:\n' >> "$GITHUB_STEP_SUMMARY"; node scripts/ci-failure-summary.cjs "$RUNNER_TEMP/core.log" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
       - name: Build and verify exact Pages package
-        run: node scripts/build-pages.cjs && node --test tests/pages.test.cjs
+        shell: bash
+        run: |
+          set -o pipefail
+          (node scripts/build-pages.cjs && node --test tests/pages.test.cjs) 2>&1 | tee "$RUNNER_TEMP/package.log" || { printf '### Pages package failed\nExpected: validated exact public artifact.\n' >> "$GITHUB_STEP_SUMMARY"; node scripts/ci-failure-summary.cjs "$RUNNER_TEMP/package.log" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
       - name: Actual authoring on Chromium and WebKit
         env:
           SOP_MAKER_CAPTURE_DIR: ${{ runner.temp }}/sop-maker-proof
         shell: bash
         run: |
           set -o pipefail
-          npm run test:browser 2>&1 | tee "$RUNNER_TEMP/browser.log" || { printf '### Real authoring regression failed\nExpected: actual screenshots, edit, reorder, backup and restore; desktop and mobile.\nFirst failure:\n' >> "$GITHUB_STEP_SUMMARY"; head -100 "$RUNNER_TEMP/browser.log" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          npm run test:browser 2>&1 | tee "$RUNNER_TEMP/browser.log" || { printf '### Real authoring regression failed\nExpected: actual screenshots, edit, reorder, backup and restore; desktop and mobile.\nFirst failure:\n' >> "$GITHUB_STEP_SUMMARY"; node scripts/ci-failure-summary.cjs "$RUNNER_TEMP/browser.log" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: real-authoring-review
