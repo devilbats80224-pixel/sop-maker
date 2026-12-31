@@ -1,0 +1,259 @@
+name: Isolated Qwen3-VL public CPU comparison
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/vlm-public-poc.yml'
+      - 'tests/vlm-qwen3-cpu.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  model:
+    if: github.event.pull_request.head.ref == 'qa/local-vlm-public-browser-poc'
+    name: Real Qwen3-VL isolated semantic feasibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      MODEL_IMAGE: ollama/ollama@sha256:e9bc8a42cd42adeb2b53c7d8d0da89044b8f70e4a77980a6cf8093d0f61a96d0
+      MODEL_TAG: qwen3-vl:2b-instruct-q4_K_M
+      MODEL_SHA: afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reuse exact existing public construction and neutral photo proof
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p qwen-public-proof "${RUNNER_TEMP}/prior-public-photo"
+          gh run download 52713871552 --repo "$GITHUB_REPOSITORY" --name vlm-onevision-public-proof --dir "${RUNNER_TEMP}/prior-public-photo"
+          python3 -m venv "$RUNNER_TEMP/qwen-prep"
+          "$RUNNER_TEMP/qwen-prep/bin/pip" install --no-deps 'Pillow==11.3.0'
+          "$RUNNER_TEMP/qwen-prep/bin/python" - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          from PIL import Image,ImageChops
+          D=Path('qwen-public-proof')
+          def H(b):return hashlib.sha256(b).hexdigest()
+          base=Path('tests/fixtures/visual-transition-public')
+          raw=(base/'cached-reading.json').read_bytes()
+          assert H(raw)=='b262514bc834ae72fa90a20fd3c30c281212ec22441db7f5568ed936a45cf20d'
+          steps=json.loads(raw)['steps'];assert len(steps)==4
+          evidence=[]; images=[]
+          for i,s in enumerate(steps,1):
+           b=(base/f'{i:02}.png').read_bytes();assert H(b)==s['sha']
+           from io import BytesIO
+           im=Image.open(BytesIO(b)).convert('RGB');images.append(im)
+           resized=im.copy();resized.thumbnail((960,960));resized.save(D/f'ui-{i:02}.jpg',quality=88)
+           rows=[x for x in s['ocrReading']['candidates'] if x['confidence']>=.55 and 0<len(x['text'])<=120]
+           # Keep all existing machine observations; select only pair-relevant items under a measured bound later.
+           q={'image':i,'sourceSHA':s['sha'],'ocr':[{'text':x['text'],'confidence':x['confidence'],'rect':x['rect']} for x in rows]}
+           if i>1:q['pixelChangedBBox']=ImageChops.difference(images[-2],im).convert('L').point(lambda p:255 if p>24 else 0).getbbox()
+           evidence.append(q)
+          paths=Path(os.environ['RUNNER_TEMP'])/'prior-public-photo'
+          for name,sha in [('real-object-a.jpg','0cd88667b13d1742b76d2437667dc48c51cbe87192cb27973b6b11f82bc584e9'),('real-object-b.jpg','7da8f1be1e3aa983f1328f0a824c6ede945295a7f821e458e4f0617027e77616')]:
+           b=(paths/name).read_bytes();assert H(b)==sha
+           im=Image.open(paths/name).convert('RGB');im.thumbnail((960,960));im.save(D/name,quality=90)
+          (D/'input-evidence.json').write_text(json.dumps({'ocrCacheSHA':H(raw),'ui':evidence,'publicPhotoPriorArtifact':18224569464,'sourcePhotoSHA':['0cd88667b13d1742b76d2437667dc48c51cbe87192cb27973b6b11f82bc584e9','7da8f1be1e3aa983f1328f0a824c6ede945295a7f821e458e4f0617027e77616'],'attribution':(paths/'photo-attribution.txt').read_text()},ensure_ascii=False,indent=2))
+          PY
+          # Prepare fixed adjacent inputs and bounded request plans before any model download.
+          cat > "$RUNNER_TEMP/qwen-public-infer.py" <<'PY'
+          import base64,hashlib,json,sys,time,urllib.request,urllib.error
+          from pathlib import Path
+          D=Path('qwen-public-proof')
+          MAX_CONTEXT=8192
+          MAX_IMAGE_TOKENS=2116 # confirmed actual pinned runner vision cap in prior loaded-model log
+          OVERHEAD=256
+          OUTPUT=200
+          CASES=['ui-12','ui-23','ui-34','object','object-reverse']
+          def H(b):return hashlib.sha256(b).hexdigest()
+          def plan(case,compact=False):
+           evidence=json.loads((D/'input-evidence.json').read_text())
+           if case.startswith('ui-'):
+            pair=[int(x) for x in case[-2:]]
+            files=[D/f'ui-{i:02}.jpg' for i in pair]
+            prefix='比較這兩張依序的真實網頁截圖。用繁中寫一個可能操作、對象、用途、畫面實際可見結果；若不確定就說未知，不把未拍到的點擊說成事實。若有操作控件，附圖號與相對框[left,top,right,bottom]各0到1。下方僅為同兩圖未核對的機器OCR，不是答案：'
+            if compact:
+             prompt=prefix+'僅依兩張圖片；沒有OCR補充。'
+            else:
+             # Round-robin distinct source frames and prioritize short visible controls,
+             # without using any app-specific expected label.
+             observations=[]
+             source_rows=[]
+             for i in pair:
+              q=evidence['ui'][i-1]
+              candidates=sorted(q['ocr'],key=lambda x:(not (len(x['text'])<=20 and x['rect']['y']<.55),-x['confidence'],x['rect']['y'],x['rect']['x']))
+              source_rows.append(candidates)
+              observations.append({'image':i,'pixelChangedBBox':q.get('pixelChangedBBox'),'ocr':[]})
+             budget=MAX_CONTEXT-2*MAX_IMAGE_TOKENS-OVERHEAD-OUTPUT-256
+             for k in range(max(len(a) for a in source_rows)):
+              for j,rows in enumerate(source_rows):
+               if k>=len(rows):continue
+               x=rows[k];r=x['rect'];item=[x['text'],round(r['x'],3),round(r['y'],3),round(r['w'],3),round(r['h'],3),round(x['confidence'],2)]
+               observations[j]['ocr'].append(item)
+               if len((prefix+json.dumps(observations,ensure_ascii=False,separators=(',',':'))).encode('utf-8'))>budget:observations[j]['ocr'].pop()
+             prompt=prefix+json.dumps(observations,ensure_ascii=False,separators=(',',':'))
+           else:
+            files=[D/'real-object-a.jpg',D/'real-object-b.jpg']
+            if case=='object-reverse':files.reverse()
+            prompt='依照片順序，以繁體中文寫實際看得到的物件、前後狀態差異、可能動作與可見結果；不推測未拍攝操作。不確定就說未知。若可辨識部件請附相對座標[left,top,right,bottom]各0到1。'
+           assert len(files)==2 and all(p.is_file() for p in files)
+           # Qwen tokenizer is byte-based, so UTF-8 byte count is a conservative
+           # text token upper bound. Reserve image cap per image, chat overhead,
+           # and full output before any request. Never reuse the 4-image overrun.
+           text_bytes=len(prompt.encode('utf-8'));upper=2*MAX_IMAGE_TOKENS+text_bytes+OVERHEAD+OUTPUT
+           assert upper<=MAX_CONTEXT-128,(case,upper,MAX_CONTEXT)
+           options={'num_thread':4,'num_gpu':0,'num_ctx':MAX_CONTEXT,'num_predict':OUTPUT,'temperature':0.0,'seed':42}
+           meta={'case':case,'files':[p.name for p in files],'sha':[H(p.read_bytes()) for p in files],'prompt':prompt,'options':options,'budget':{'imageInputs':2,'imageTokenCapEach':MAX_IMAGE_TOKENS,'textUtf8Bytes':text_bytes,'overheadReserve':OVERHEAD,'outputReserve':OUTPUT,'maxTotalTokensConservative':upper,'context':MAX_CONTEXT},'compactRecovery':compact}
+           return files,meta
+          if sys.argv[1]=='--preflight':
+           rows=[plan(c)[1] for c in CASES]
+           (D/'request-budget-preflight.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+           print('PRE-INFERENCE EXACT INPUT BUDGET',[(r['case'],r['budget']) for r in rows])
+           sys.exit(0)
+          case=sys.argv[1];assert case in CASES
+          compact='--compact' in sys.argv[2:]
+          files,meta=plan(case,compact)
+          prefix=case+('-compact' if compact else '')
+          if not compact:
+           saved=json.loads((D/'request-budget-preflight.json').read_text())
+           assert meta==next(x for x in saved if x['case']==case),'preflight request not identical'
+          (D/(prefix+'-request-meta.json')).write_text(json.dumps(meta,ensure_ascii=False,indent=2))
+          payload={'model':'qwen3-vl:2b-instruct-q4_K_M','messages':[{'role':'user','content':meta['prompt'],'images':[base64.b64encode(p.read_bytes()).decode() for p in files]}],'stream':True,'think':False,'keep_alive':'10m','options':meta['options']}
+          request=urllib.request.Request('http://127.0.0.1:11434/api/chat',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'})
+          start=time.perf_counter();done=False;output=[]
+          try:
+           with urllib.request.urlopen(request,timeout=175) as resp,(D/(prefix+'-raw.jsonl')).open('w') as fp:
+            for line in resp:
+             obj=json.loads(line);fp.write(json.dumps({'elapsedSeconds':time.perf_counter()-start,'response':obj},ensure_ascii=False)+'\n');fp.flush()
+             if obj.get('error'):raise RuntimeError(obj['error'])
+             output.append(obj.get('message',{}).get('content',''));done=bool(obj.get('done'))
+          except urllib.error.HTTPError as exc:
+           body=exc.read().decode('utf-8','replace')
+           (D/(prefix+'-http-error.txt')).write_text(str(exc)+'\n'+body)
+           print(str(exc),body)
+           if exc.code==400 and 'context' in body.lower() and case.startswith('ui-') and not compact:sys.exit(78)
+           raise
+          assert done and ''.join(output).strip(),'nonempty complete model response required'
+          (D/(prefix+'-response.txt')).write_text(''.join(output))
+          print(prefix,round(time.perf_counter()-start,2),''.join(output))
+          PY
+          python3 "$RUNNER_TEMP/qwen-public-infer.py" --preflight
+      - name: Pin official runtime and exact model, download only once
+        shell: bash
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          curl -fsSL --max-time 90 'https://registry.ollama.ai/v2/library/qwen3-vl/manifests/2b-instruct-q4_K_M' > qwen-public-proof/model-manifest.json
+          printf '%s  %s\n' "$MODEL_SHA" qwen-public-proof/model-manifest.json | sha256sum --check
+          docker pull "$MODEL_IMAGE"
+          docker volume create qwen-model-public
+          docker run -d --name qwen-download --cpus 4 --memory 6g --memory-swap 6g --pids-limit 512 -e OLLAMA_NO_CLOUD=1 -e OLLAMA_NUM_PARALLEL=1 -v qwen-model-public:/root/.ollama "$MODEL_IMAGE"
+          for i in $(seq 1 20); do if docker exec qwen-download ollama list > qwen-public-proof/startup-list.txt 2>&1; then break; fi; sleep 1; done
+          timeout 260 docker exec qwen-download ollama pull "$MODEL_TAG" > qwen-public-proof/pull.log 2>&1 || { tail -15 qwen-public-proof/pull.log; docker logs qwen-download | tail -20; exit 1; }
+          docker cp qwen-download:/root/.ollama/models/manifests/registry.ollama.ai/library/qwen3-vl/2b-instruct-q4_K_M qwen-public-proof/local-manifest.json
+          # The registry and older Ollama versions may serialize metadata differently.
+          # Ordered exact config/layer digests, media types, sizes and full verified bytes are compulsory.
+          python3 - <<'PY'
+          import hashlib,json,subprocess,os
+          from pathlib import Path
+          D=Path('qwen-public-proof')
+          def H(b):return hashlib.sha256(b).hexdigest()
+          remote_b=(D/'model-manifest.json').read_bytes(); local_b=(D/'local-manifest.json').read_bytes()
+          remote=json.loads(remote_b);local=json.loads(local_b)
+          assert H(remote_b)==os.environ['MODEL_SHA']
+          assert remote['schemaVersion']==local['schemaVersion']==2 and remote['mediaType']==local['mediaType']
+          assert remote['runner']=='llamacpp' and remote['format']=='gguf'
+          for k in ('runner','format'):
+           assert k not in local or local[k]==remote[k],(k,local.get(k),remote[k])
+          def core(x):return (x['mediaType'],x['digest'],x['size'])
+          expected=[remote['config'],*remote['layers']]; local_all=[local['config'],*local['layers']]
+          # Actual prior retained runner had exactly this sole additional layer,
+          # the canonical registry manifest itself. It is not a model weight.
+          provenance={'mediaType':'application/vnd.docker.distribution.manifest.v2+json','digest':'sha256:'+os.environ['MODEL_SHA'],'size':1120}
+          assert len(remote_b)==1120 and len(expected)==5 and len(set(x['digest'] for x in expected))==5
+          assert len(local_all)==6 and local_all[-1]==provenance,(len(local_all),local_all[-1])
+          actual=local_all[:-1]
+          assert [core(x) for x in expected]==[core(x) for x in actual],([core(x) for x in expected],[core(x) for x in actual])
+          for old,new in zip(expected,actual):
+           assert set(new).issubset({'mediaType','digest','size','from'}) and ('from' not in new or new['from']==old.get('from'))
+          inventory=[]
+          for x in [*expected,provenance]:
+           digest=x['digest']; path='/root/.ollama/models/blobs/'+digest.replace(':','-')
+           size=int(subprocess.check_output(['docker','exec','qwen-download','stat','-c','%s',path],text=True))
+           actual_sha=subprocess.check_output(['docker','exec','qwen-download','sha256sum',path],text=True).split()[0]
+           assert size==x['size'] and 'sha256:'+actual_sha==digest,(x['mediaType'],size,actual_sha)
+           inventory.append({'mediaType':x['mediaType'],'expectedSHA':digest,'actualSHA':'sha256:'+actual_sha,'expectedBytes':x['size'],'actualBytes':size})
+          original_local=subprocess.check_output(['docker','exec','qwen-download','cat','/root/.ollama/models/blobs/'+provenance['digest'].replace(':','-')])
+          assert original_local==remote_b,'local provenance blob must equal official raw manifest byte for byte'
+          (D/'verified-identity.json').write_text(json.dumps({'remoteManifestSHA':H(remote_b),'localManifestSHA':H(local_b),'orderedCoreExact':True,'provenanceByteExact':True,'blobInventory':inventory,'bytesVerified':sum(x['actualBytes'] for x in inventory)},indent=2))
+          print('VERIFIED',len(inventory),'official blobs including exact manifest provenance',sum(x['actualBytes'] for x in inventory),'bytes; raw JSON hashes',H(remote_b),H(local_b))
+          PY
+          docker exec qwen-download ollama list > qwen-public-proof/model-list.txt
+          docker rm -f qwen-download
+          printf 'setupSeconds=%s\n' "$(( $(date +%s) - start ))" > qwen-public-proof/setup-time.txt
+      - name: Run five bounded adjacent public cases in an entirely offline network namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name qwen-offline --network none --cpus 4 --memory 6g --memory-swap 6g --pids-limit 512 -e OLLAMA_HOST=127.0.0.1:11434 -e OLLAMA_NO_CLOUD=1 -e OLLAMA_NUM_PARALLEL=1 -e OLLAMA_MAX_LOADED_MODELS=1 -v qwen-model-public:/root/.ollama "$MODEL_IMAGE"
+          docker inspect --format '{{.HostConfig.NetworkMode}} {{.HostConfig.Memory}} {{.HostConfig.NanoCpus}}' qwen-offline | tee qwen-public-proof/isolation.txt
+          grep -q '^none 6442450944 4000000000$' qwen-public-proof/isolation.txt
+          pid=$(docker inspect --format '{{.State.Pid}}' qwen-offline)
+          for i in $(seq 1 20); do if sudo nsenter -t "$pid" -n -- curl -fsS --max-time 2 http://127.0.0.1:11434/api/version > qwen-public-proof/version.json; then break; fi; sleep 1; done
+          test -s qwen-public-proof/version.json
+          sudo nsenter -t "$pid" -n -- ip -o addr > qwen-public-proof/network.txt
+          sudo nsenter -t "$pid" -n -- ip route >> qwen-public-proof/network.txt
+          failed=0
+          compact_used=0
+          for case in ui-12 ui-23 ui-34 object object-reverse; do
+            set +e
+            timeout --kill-after=3 180 sudo nsenter -t "$pid" -n -- python3 "$RUNNER_TEMP/qwen-public-infer.py" "$case"
+            code=$?
+            set -e
+            printf '%s=%s\n' "$case" "$code" | tee -a qwen-public-proof/case-status.txt
+            # At most one context-specific correction, same loaded model and same image pair.
+            # Never restart or redownload weights for a recoverable request.
+            if [ "$code" -eq 78 ] && [ "$compact_used" -eq 0 ]; then
+              compact_used=1
+              set +e
+              timeout --kill-after=3 180 sudo nsenter -t "$pid" -n -- python3 "$RUNNER_TEMP/qwen-public-infer.py" "$case" --compact
+              code=$?
+              set -e
+              printf '%s-compact=%s\n' "$case" "$code" | tee -a qwen-public-proof/case-status.txt
+            fi
+            docker stats --no-stream --format '{{.MemUsage}} {{.CPUPerc}}' qwen-offline >> qwen-public-proof/container-stats.txt || true
+            if [ "$code" -ne 0 ]; then failed=1; break; fi
+          done
+          sudo chown -R "$(id -u):$(id -g)" qwen-public-proof
+          docker logs qwen-offline > qwen-public-proof/ollama.log 2>&1 || true
+          if [ "$failed" -ne 0 ]; then
+            printf '### Inference did not complete within 180s or returned error\nExpected: five public local adjacent cases; actual:\n' >> "$GITHUB_STEP_SUMMARY"
+            cat qwen-public-proof/case-status.txt >> "$GITHUB_STEP_SUMMARY"
+            tail -30 qwen-public-proof/ollama.log >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - name: Preserve diagnostic receipt and stop test only
+        if: always()
+        shell: bash
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" qwen-public-proof || true
+          docker rm -f qwen-offline qwen-download || true
+          docker volume rm qwen-model-public || true
+          if [ -f qwen-public-proof/case-status.txt ]; then cat qwen-public-proof/case-status.txt; fi
+          if [ "${{ job.status }}" != success ]; then
+            printf '### First failing stage above\nExpected: exact public source, exact model, five isolated local adjacent inference cases; see failing stage and retained logs.\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: vlm-qwen3-public-cpu-proof
+          path: |
+            qwen-public-proof/*.json
+            qwen-public-proof/*.jsonl
+            qwen-public-proof/*.txt
+            qwen-public-proof/*.log
+          if-no-files-found: warn
+          retention-days: 7
