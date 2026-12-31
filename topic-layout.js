@@ -84,11 +84,11 @@ function topicMedia(topic,doc){
  const all=media.flatMap(s=>s.marks),numbers=C.markNumbers(all);let at=0;
  return media.map(s=>({...s,marks:s.marks.map(m=>{const copy={...m,topicNumber:numbers[at++]};projectionNumbers.set(copy,copy.topicNumber);return copy;})}));
 }
-function exportPlan(topic,doc,{width=1120,height=800,measure}={}){
+function exportPlan(topic,doc,{width=1120,height=800,measure,separateEvidence=false}={}){
  const C=core(),media=topicMedia(topic,doc),pairMap=new Map((topic.steps||[]).map((x,i)=>[x.evidence,{...x,rowId:'source:'+x.evidence,number:-(i+1),role:'summary'}])),covered=new Set(),annotations=[];
  for(const s of media)for(const m of s.marks.filter(C.annotationHasText)){const pair=pairMap.get(m.observed?.batchPairKey),first=pair&&!covered.has(pair.evidence);if(first)covered.add(pair.evidence);
-  annotations.push({rowId:m.topicMarkId,markId:m.topicMarkId,number:m.topicNumber,action:m.text,result:m.observed?.contextStale?'保留使用者編輯；原圖片順序已變更，請核對適用性。':first?[pair.action,pair.result].filter(Boolean).join('；'):'',imageIds:[s.id],role:m.topicRole});}
- const sourceRows=[...pairMap.values()].filter(x=>!covered.has(x.evidence));for(const s of media){if(!s.topicOwnsManual)continue;let note=s.note||'';for(const n of s.batchSourceNotes||[])if(typeof n.segment==='string'&&note.includes(n.segment))note=note.replace(n.segment,'');if(note.trim())sourceRows.push({rowId:'manual-note:'+s.id,number:null,action:note.trim(),result:s.batchEditedStale?'保留使用者修改的說明；原圖片順序已變更，請核對適用性。':'',role:'summary',imageIds:[s.id]});}
+  annotations.push({rowId:m.topicMarkId,markId:m.topicMarkId,number:m.topicNumber,action:m.text,result:m.observed?.contextStale?'保留使用者編輯；原圖片順序已變更，請核對適用性。':first&&!separateEvidence?[pair.action,pair.result].filter(Boolean).join('；'):'',imageIds:[s.id],role:m.topicRole});}
+ const sourceRows=[...pairMap.values()].filter(x=>separateEvidence||!covered.has(x.evidence));for(const s of media){if(!s.topicOwnsManual)continue;let note=s.note||'';for(const n of s.batchSourceNotes||[])if(typeof n.segment==='string'&&note.includes(n.segment))note=note.replace(n.segment,'');if(note.trim())sourceRows.push({rowId:'manual-note:'+s.id,number:null,action:note.trim(),result:s.batchEditedStale?'保留使用者修改的說明；原圖片順序已變更，請核對適用性。':'',role:'summary',imageIds:[s.id]});}
  const normalized=media.map(s=>{const factor=Math.min(1,width/s.w,(height-100)/s.h);return {...s,w:s.w*factor,h:s.h*factor};});
  const rows=[...sourceRows,...annotations],plan=planPages({...topic,steps:rows},normalized,{width,height,measure,minimumScale:.72}),out=[];
  const rowText=r=>(r.number>0?r.number+'. ':'')+r.action+(r.result?'；'+r.result:'');

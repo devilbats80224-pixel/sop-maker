@@ -2,7 +2,7 @@
  'use strict';
  const schema='sop-office-roundtrip-v1',part='customXml/itemSopRoundtrip.xml',ns='urn:sop-maker:roundtrip:v1',relationship='http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml';
  const stableDigest=typeof module==='object'&&module.exports?require('./photo-reference.js').digestText:root.SopPhotoReference?.digestText;
- const types=new Set(['media','document-title','step-title','step-note','topic-title','topic-row','mark-label','mark-shape','mark-badge']);
+ const types=new Set(['media','document-title','step-title','step-note','topic-title','topic-row','mark-label','mark-shape','mark-badge','text-fragment']);
  const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/u.test(x);
  const clone=x=>JSON.parse(JSON.stringify(x)),encode=x=>new TextEncoder().encode(x),decode=x=>new TextDecoder().decode(x);
  const bytes64=x=>{let text='';for(let i=0;i<x.length;i+=8192)text+=String.fromCharCode(...x.subarray(i,i+8192));return btoa(text);};
@@ -118,6 +118,13 @@
   const rect=relativeRect(o.geometry,media.geometry);return rect?{rect}:null;
  }
  function nearlySame(a,b){if(typeof a==='number'&&typeof b==='number')return Math.abs(a-b)<1e-5;if(a===b)return true;if(!a||!b||typeof a!=='object'||typeof b!=='object')return false;const keys=new Set([...Object.keys(a),...Object.keys(b)]);return [...keys].every(k=>nearlySame(a[k],b[k]));}
+ function rawText(meta,text){
+  if(meta.value===undefined)return text;
+  const value=String(meta.value),baseline=String(meta.baseline||'');if(!value)return text;
+  const i=baseline.indexOf(value);if(i<0||baseline.indexOf(value,i+value.length)>=0)return null;
+  const prefix=baseline.slice(0,i),suffix=baseline.slice(i+value.length);if(!text.startsWith(prefix)||!text.endsWith(suffix)||text.length<prefix.length+suffix.length)return null;
+  return text.slice(prefix.length,suffix?text.length-suffix.length:undefined);
+ }
  function diffObjects(manifest,objects){
   if(!manifest)return {status:'unbound',changes:[],held:objects.filter(o=>o.text||o.kind==='media').map(o=>({reason:'缺少回匯識別，不能推定原稿／位置',...o})),unchanged:0,verifiedMedia:[]};
   const indexed=new Map();for(const o of objects){if(!indexed.has(o.name))indexed.set(o.name,[]);indexed.get(o.name).push(o);}
@@ -131,10 +138,10 @@
    if(meta.kind==='mark-shape'){
     const m=proof.get(meta.mediaRef),relative=m&&geometryChange(meta,o,m);if(!relative){held.push({name,kind:meta.kind,meta,reason:'圖形與原圖位置對應無法確認'});continue;}
     const before=meta.geometry||{},after={...relative};if(o.stroke&&m.geometry?.w){const ratio=o.stroke/m.geometry.w;if(ratio>=.001&&ratio<=.010&&Number.isFinite(meta.lineWidth))after.lineWidth=Math.round(ratio*1e6)/1e6;}
-    if(meta.lineWidth!==undefined){before.lineWidth=meta.lineWidth;if(after.lineWidth===undefined)after.lineWidth=meta.lineWidth;}
+    if(meta.lineWidth!==undefined){before.lineWidth=meta.lineWidth;if(after.lineWidth===undefined||Number.isFinite(meta.renderedLineWidth)&&nearlySame(after.lineWidth,meta.renderedLineWidth))after.lineWidth=meta.lineWidth;}
     if(!nearlySame(before,after))add(name,meta,before,after);else unchanged++;continue;
    }
-   const text=String(o.text||'').trim(),baseline=String(meta.baseline||'').trim();
+   let text=String(o.text||'').trim();const baseline=String(meta.baseline||'').trim();
    if(meta.kind==='mark-label'){
     const mp=proof.get(meta.mediaRef),prior=String(meta.value||''),prefix=baseline.endsWith(prior)?baseline.slice(0,baseline.length-prior.length):'',oldNumber=prefix.match(/^(\d+)\s+$/u),newNumber=text.match(/^(\d+)\s+/u);
     let revised=text;if(prefix&&text.startsWith(prefix))revised=text.slice(prefix.length);
@@ -142,7 +149,7 @@
     else if(prefix){held.push({name,kind:meta.kind,meta,text,reason:'圖旁文字格式變更；需核對'});continue;}
     if(revised!==prior)add(name,meta,prior,revised);else unchanged++;
     if(meta.label&&mp?.geometry&&o.geometry&&!o.grouped&&!mp.grouped&&o.page===mp.page){
-     const label=relativeRect(o.geometry,mp.geometry),before={label:meta.label};if(label){const after={label:{...label,safe:false}};if(Number.isFinite(meta.fontSize)){before.fontSize=meta.fontSize;const ratio=o.fontSize?o.fontSize/100*12700/mp.geometry.w:meta.fontSize;after.fontSize=ratio>=.005&&ratio<=.08?Math.round(ratio*1e6)/1e6:meta.fontSize;}
+     const label=relativeRect(o.geometry,mp.geometry),before={label:meta.label};if(label){const after={label:{...label,safe:false}};if(Number.isFinite(meta.fontSize)){before.fontSize=meta.fontSize;const ratio=o.fontSize?o.fontSize/100*12700/mp.geometry.w:meta.fontSize;after.fontSize=Number.isFinite(meta.renderedFontSize)&&nearlySame(ratio,meta.renderedFontSize)?meta.fontSize:ratio>=.005&&ratio<=.08?Math.round(ratio*1e6)/1e6:meta.fontSize;}
       const oldRect={x:meta.label.x,y:meta.label.y,w:meta.label.w,h:meta.label.h};if(!nearlySame(oldRect,label)||before.fontSize!==undefined&&!nearlySame(before.fontSize,after.fontSize))add(name+'#label-layout',meta,before,after,'mark-label-layout');
      }else held.push({name:name+'#label-layout',kind:'mark-label-layout',meta,reason:'圖旁文字移到原圖外側，未確認可套入原圖的位置；文字可另行確認'});
     }
@@ -151,7 +158,7 @@
    }else{
     if(text===baseline){unchanged++;continue;}
     if(meta.kind==='topic-row'){const parsed=splitRow(meta,text);if(!parsed){held.push({name,kind:meta.kind,meta,text,reason:'操作及結果分界變更；需確認兩欄，不自動猜測'});continue;}add(name,meta,{action:meta.action,result:meta.result},parsed);}
-    else add(name,meta,baseline,text);
+    else if(meta.kind==='text-fragment'){held.push({name,kind:meta.kind,meta,text,reason:'跨頁文字片段改變，需核對完整操作與結果'});}else{const value=rawText(meta,text);if(value===null){held.push({name,kind:meta.kind,meta,text,reason:'標題或內容格式分界已變更，需核對原文'});continue;}add(name,meta,meta.value??baseline,value);}
    }
   }
   // Step order is a document revision, not proof of a physical action.
