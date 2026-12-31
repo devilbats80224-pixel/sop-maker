@@ -11,7 +11,7 @@
   function toast(s){$('toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',3800);}
   function historyPush(){history.push({doc:C.copy(doc),activeId,selectedId});if(history.length>18)history.shift();}
   const request=req=>new Promise((ok,no)=>{req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error);});
-  function openDB(){return new Promise((ok,no)=>{if(!window.indexedDB)return no(Error('此瀏覽器沒有 IndexedDB'));const q=indexedDB.open('sop-maker-local-v1',1);q.onupgradeneeded=()=>q.result.createObjectStore('documents');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error);q.onblocked=()=>no(Error('已有其他頁面使用資料庫'));});}
+  function openDB(){return MI.dbOpen(indexedDB);}
   function writeDB(snapshot){return new Promise((ok,no)=>{if(!db)return no(Error('本機儲存不可用'));const t=db.transaction('documents','readwrite');t.objectStore('documents').put(snapshot,'current');t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error||Error('本機寫入中斷'));});}
   function persist(){if(!loaded)return;clearTimeout(writeTimer);const n=++revision;
     if(!db){$('save-status').textContent='本機未儲存，請下載備份';return;}
@@ -356,12 +356,14 @@
   $('restore').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(!loaded)await initialized;
    const incoming=JSON.parse(await f.text()),archive=await MB.inspect(incoming),bundle=archive.memory===null?null:M.read(archive.memory),document={...archive.document};delete document.operationMemory;delete document.savedDocuments;delete document.backupMeta;
    const next=validatedDoc(document),extras=archive.extras.map(r=>({key:r.key,document:validatedDoc(r.document)}));await checkDocumentImages(next);for(const r of extras)await checkDocumentImages(r.document);
-   const existing=new Map((await savedDocuments()).map(x=>[x.key,x.document]));for(const r of extras)if(existing.has(r.key)&&JSON.stringify(existing.get(r.key))!==JSON.stringify(r.document))throw Error('已存手冊識別衝突，不覆寫原本手冊');
+   if(!db&&(extras.length||bundle?.records.length||bundle?.disabledKeys?.length))throw Error('本機資料庫不可用，無法完整還原案例或其他手冊；原資料未變更');
    if(!confirm((archive.localComplete===false?'此備份不完整，只會還原其中可取得的資料。':'還原備份：')+'目前手冊會取代，其他已存手冊及確認案例合併（衝突不覆寫）；舊內建快照只作存檔，不取代正式知識。確定已保留原備份？'))return;
-   if(bundle){if(!operationMemory)throw Error('本機案例儲存不可用');await operationMemory.restore(bundle,{confirmed:true});memoryList?.render();}
-   clearTimeout(writeTimer);writeTimer=null;await writeChain.catch(()=>{});await restoreDocuments(next,extras);
+   if(!db){historyPush();doc=next;activeId=doc.steps[0]?.id||null;selectedId=null;render();toast('已匯入目前手冊；本機資料庫不可用，僅暫存，請下載備份。');return;}
+   if(bundle&&!operationMemory)throw Error('本機案例資料庫不可用，尚未還原');
+   clearTimeout(writeTimer);writeTimer=null;await writeChain.catch(()=>{});
+   if(operationMemory){await operationMemory.restoreDocuments(bundle,next,extras);memoryList?.render();}else await restoreDocuments(next,extras);
    historyPush();doc=next;activeId=doc.steps.find(s=>s.id===archive.view.activeId)?.id||doc.steps[0]?.id||null;selectedId=null;render();toast('已匯入完整備份。');
-  }catch(err){toast('匯入失敗：'+err.message);}};
+  }catch(err){persist();toast('匯入失敗：'+err.message);}};
   $('trash').onclick=()=>{renderTrash();$('trash-dialog').showModal();};$('close-trash').onclick=()=>$('trash-dialog').close();
   function renderTrash(){const list=$('trash-list');list.replaceChildren();if(!doc.trash.length){list.textContent='沒有已刪除的步驟。';return;}for(const s of doc.trash){const row=document.createElement('div');row.className='trash-row';const image=C.isText(s)?document.createElement('span'):new Image();if(C.isText(s)){image.className='text-thumb';image.textContent='文字';}else{image.src=s.data;image.alt='';}const title=document.createElement('span');title.textContent=s.title;const restore=document.createElement('button');restore.textContent='還原';restore.onclick=()=>{historyPush();if(C.restoreStep(doc,s.id)){activeId=s.id;changed();renderTrash();}};const purge=document.createElement('button');purge.textContent='永久刪除';purge.onclick=()=>{if(!confirm('確定永久刪除這個步驟與所有內容？'))return;doc.trash=doc.trash.filter(x=>x.id!==s.id);history=[];changed();renderTrash();};row.append(image,title,restore,purge);list.append(row);}}
   document.addEventListener('paste',e=>{const files=[...e.clipboardData.files];if(files.length){e.preventDefault();ingest(files,null,false);return;}const t=e.clipboardData.getData('text/plain'),prefix='SOP_OBSERVED_CAPTURE_V1:';if(t.startsWith(prefix)){e.preventDefault();try{importSidecar(JSON.parse(t.slice(prefix.length))).catch(err=>toast('操作截圖匯入失敗：'+err.message));}catch{toast('操作截圖格式不正確。');}return;}const html=e.clipboardData.getData('text/html');if(/<img\b/i.test(html)){e.preventDefault();embeddedPictures(html).then(v=>v.length?ingest(v,null,false):toast('這些圖片仍是外部連結，請先從 OneNote 匯出圖片再批次加入。'));}});

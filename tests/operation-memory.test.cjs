@@ -83,3 +83,15 @@ test('selected multiple cases revoke and recover atomically; permanent removal n
  assert.throws(()=>a.purge([{key:r1.key,revision:3}],{confirmed:true,permanent:true}),/已撤銷/);
  assert.equal(a.purge([{key:r2.key,revision:2}],{confirmed:true,permanent:true}),1);assert.equal(a.get(r2.key),null);
 });
+test('revoking one of two competing exact cases leaves the remaining confirmed source applicable; multiline authoring retained',()=>{
+ const a=M.open(storage()),pair={before:{sha:r.before.rawSHA,w:r.before.width,h:r.before.height},after:{sha:r.after.rawSHA,w:r.after.width,h:r.after.height}},profile={id:'test',sourceCommit:'a'.repeat(40),sourceSHA:'c'.repeat(64),forms:[{id:'query'}]},q=M.resolvePair(a,pair,[profile],{source:'test/query',sourceCommit:profile.sourceCommit}),local=M.pairObservation(pair.before,pair.after);
+ const one=a.confirm({...q.observation,action:'先輸入\n再查詢',result:'已顯示\n注意結果'},{confirmed:true}),two=a.confirm({...local,action:'不同',result:'另一結果'},{confirmed:true});
+ assert.equal(M.resolvePair(a,pair,[profile]).lookup.status,'ambiguous');a.revoke(two.key,1,{confirmed:true});const selected=M.resolvePair(a,pair,[profile]);assert.equal(selected.lookup.record.key,one.key);assert.equal(selected.lookup.record.action,'先輸入\n再查詢');
+});
+test('appending a following screenshot does not remove remembered before/after case row or unedited red marks',()=>{
+ const B=require('../batch-evidence.js'),a=M.open(storage()),A=require('../operation-memory-apply.js');
+ const pair={before:{id:'a',kind:'image',sha:observation.before.sha,w:observation.before.width,h:observation.before.height,note:'',marks:[]},after:{id:'b',kind:'image',sha:observation.after.sha,w:observation.after.width,h:observation.after.height,note:'',marks:[]},basis:'generic-v2:end',kind:'generic'};pair.key=B.key(pair.before,pair.after);
+ const rec=a.confirm({...draft,marks:[{frame:'before',kind:'box',text:'已記住',rect:{x:.1,y:.1,w:.2,h:.1},label:null}]},{confirmed:true});A.applyMarks(pair,rec);
+ const d={steps:[pair.before,pair.after,{id:'c',kind:'image',sha:'c'.repeat(64),w:100,h:100,note:'',marks:[]}],batchReview:[A.row(pair,rec)]};B.prune(d);assert.equal(d.batchReview.length,1);assert.equal(d.steps[0].marks.length,1);
+ d.steps.splice(1,1);B.prune(d);assert.equal(d.batchReview.length,0);assert.equal(d.steps[0].marks.length,0);
+});

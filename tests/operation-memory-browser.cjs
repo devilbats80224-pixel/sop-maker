@@ -1,14 +1,14 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),{chromium,webkit}=require('playwright');
 const C=require('../core.js');
 const root=path.resolve(__dirname,'../pages-output'),fixture=path.join(__dirname,'fixtures','hybrid-unseen-public'),allowed=new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(root,'release.json'))).assets)),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
-const server=http.createServer((req,res)=>{const n=req.url.split('?')[0].slice(1)||'index.html';if(!allowed.has(n))return res.writeHead(404).end();res.writeHead(200,{'content-type':n.endsWith('.js')?'application/javascript':n.endsWith('.css')?'text/css':n.endsWith('.json')?'application/json':'text/html; charset=utf-8'}).end(fs.readFileSync(path.join(root,n)));});
+const server=http.createServer((req,res)=>{const n=req.url.split('?')[0].slice(1)||'index.html';if(n==='seed-v1')return res.writeHead(200,{'content-type':'text/html'}).end('<!doctype html><title>IndexedDB v1 upgrade fixture</title>');if(!allowed.has(n))return res.writeHead(404).end();res.writeHead(200,{'content-type':n.endsWith('.js')?'application/javascript':n.endsWith('.css')?'text/css':n.endsWith('.json')?'application/json':'text/html; charset=utf-8'}).end(fs.readFileSync(path.join(root,n)));});
 const original=JSON.parse(fs.readFileSync(path.join(fixture,'cached-reading.json'))).map((s,i)=>{const bytes=fs.readFileSync(path.join(fixture,i?'after.png':'before.png'));assert.equal(sha(bytes),s.sha);return {...s,data:'data:image/png;base64,'+bytes.toString('base64')};});
 const plain=original.map(s=>{const r={...s};delete r.ocrReading;delete r.ocrRefinement;delete r.visualTransition;return r;});
 const doc=(steps,extra={})=>({version:1,title:'Real public original operation cases',steps,trash:[],...extra});
 async function runBrowser(engine,url,options){
  const browser=await engine.launch(engine===chromium&&process.env.SOP_VISUAL_CHROME?{executablePath:process.env.SOP_VISUAL_CHROME}:{});let externals=0;const context=await browser.newContext({...options,acceptDownloads:true,serviceWorkers:'block'});
  const connect=async c=>{await c.route(/^https?:/u,r=>r.request().url().startsWith(url)?r.continue():(externals++,r.abort()));const p=await c.newPage();p.on('dialog',d=>d.accept());await p.goto(url);await p.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('本機')&&!document.querySelector('#save-status').textContent.includes('正在'));return p;};
- let p=await connect(context),newContext;
+ let p,newContext,fallbackContext;
  const restore=async(p,value)=>{await p.locator('#toast').evaluate(n=>n.textContent='');await p.locator('#restore').setInputFiles({name:'case-fixture.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(value))});await p.waitForFunction(()=>document.querySelector('#toast').textContent.includes('匯入')||document.querySelector('#toast').textContent.includes('衝突'));};
  const pairReady=async p=>{await p.locator('.step-item').first().click();await p.locator('#operation-memory-confirm').waitFor({state:'visible'});};
  const backup=async p=>{const d=p.waitForEvent('download');await p.locator('details.backup').evaluate(n=>n.open=true);await p.locator('#backup').click();return JSON.parse(fs.readFileSync(await(await d).path()));};
@@ -16,6 +16,8 @@ async function runBrowser(engine,url,options){
  const generate=async p=>{await p.locator('#ocr-all').click();await p.waitForFunction(()=>!document.querySelector('#ocr-all').disabled&&document.querySelector('#toast').textContent.includes('自動整理完成'),null,{timeout:90000});return backup(p);};
  const words=['將手冊名稱改為 SOP1234','後一張顯示手冊名稱 SOP1234'],corrected='在手冊名稱欄輸入 SOP1234';
  try{
+ const seed=await context.newPage();await seed.goto(url+'seed-v1');await seed.evaluate(d=>new Promise((resolve,reject)=>{const q=indexedDB.open('sop-maker-local-v1',1);q.onupgradeneeded=()=>q.result.createObjectStore('documents');q.onsuccess=()=>{const db=q.result,t=db.transaction('documents','readwrite');t.objectStore('documents').put(d,'current');t.oncomplete=()=>{db.close();resolve();};t.onerror=()=>reject(t.error);};q.onerror=()=>reject(q.error);}),doc([plain[0]]));await seed.close();
+ p=await connect(context);assert.equal(await p.locator('.step-item').count(),1,'existing v1 document retained after v2 upgrade');
   await restore(p,doc(plain));await pairReady(p);
   if(engine===chromium){
    await p.locator('#stage').scrollIntoViewIfNeeded();const b=await p.locator('#stage').boundingBox(),v=JSON.parse(fs.readFileSync(path.join(fixture,'source.json'))).field;
@@ -29,10 +31,11 @@ async function runBrowser(engine,url,options){
   await restore(p,doc(plain.map((s,i)=>({...s,id:'fresh-'+i}))));await pairReady(p);assert.equal(await p.locator('#operation-memory-action').inputValue(),corrected);
   const recalled=await generate(p);assert.equal(recalled.batchReview[0].status,'memory-confirmed');assert.equal(recalled.batchReview[0].action,corrected);assert.equal(await p.evaluate(()=>SopOfflineOCR.metrics().recognitions),0,'confirmed original data must not OCR again');
   assert.ok(recalled.topicDrafts.some(t=>t.steps.some(s=>s.action===corrected)));if(engine===chromium)assert.equal(recalled.steps[0].marks[0].text,'手冊名稱輸入欄');
+  const third=fs.readFileSync(path.join(fixture,'..','native-backup-open.png'));await p.locator('#files').setInputFiles({name:'new-following.png',mimeType:'image/png',buffer:third});await p.waitForFunction(()=>document.querySelectorAll('.step-item').length===3);const extended=await backup(p);assert.equal(extended.batchReview[0].status,'memory-confirmed');if(engine===chromium)assert.equal(extended.steps[0].marks[0].text,'手冊名稱輸入欄');
   const tb=fs.readFileSync(path.join(fixture,'..','native-backup-open.png')),trash={id:'deleted-original',kind:'image',title:'已刪除的原始畫面',note:'保留原資料',marks:[],sha:sha(tb),w:tb.readUInt32BE(16),h:tb.readUInt32BE(20),data:'data:image/png;base64,'+tb.toString('base64'),trashIndex:2};
   const lexicon=C.importTerms('custom test phrase = 自訂操作測試'),extra=doc([plain[0]],{title:'另一份已存手冊'});
   await restore(p,doc(plain,{trash:[trash],lexicon}));
-  await p.evaluate(d=>new Promise((resolve,reject)=>{const q=indexedDB.open('sop-maker-local-v1',1);q.onsuccess=()=>{const db=q.result,t=db.transaction('documents','readwrite');t.objectStore('documents').put(d,'saved-fixture');t.oncomplete=()=>{db.close();resolve();};t.onerror=()=>reject(t.error);};q.onerror=()=>reject(q.error);}),extra);
+  await p.evaluate(d=>new Promise((resolve,reject)=>{const q=indexedDB.open('sop-maker-local-v1');q.onsuccess=()=>{const db=q.result,t=db.transaction('documents','readwrite');t.objectStore('documents').put(d,'saved-fixture');t.oncomplete=()=>{db.close();resolve();};t.onerror=()=>reject(t.error);};q.onerror=()=>reject(q.error);}),extra);
   await p.locator('#operation-memory-library > summary').click();
   if(process.env.SOP_MEMORY_SKIP_BUILTIN!=='1'){
    await p.getByRole('button',{name:'內建共用知識',exact:true}).click();await p.waitForFunction(()=>document.querySelector('#operation-memory-count').textContent.includes('設備來源')&&document.querySelector('#operation-memory-count').textContent.includes('來源定位 51 份／38 冊有已核概念'));
@@ -42,6 +45,12 @@ async function runBrowser(engine,url,options){
   if(process.env.SOP_MEMORY_SKIP_BUILTIN!=='1'){assert.equal(full.operationMemory.disabledKeys.length,1);assert.equal(full.backupMeta.publicSnapshot.missing.length,0);assert.ok(full.backupMeta.publicSnapshot.assets.some(a=>a.name==='builtin-manual-knowledge-index.json'));}
   assert.equal(await p.evaluate(()=>localStorage.getItem(SopOperationMemory.storageKey)),null);
   newContext=await browser.newContext({...options,acceptDownloads:true,serviceWorkers:'block'});const other=await connect(newContext);
+  await restore(other,doc(plain));
+  // Force the document write to abort *after* case/settings writes have
+  // already been queued in the same IndexedDB transaction.
+  await other.evaluate(()=>{window.originalIDBPut=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(v,k){if(this.name==='documents'&&k==='current')throw new DOMException('fixture quota failure','QuotaExceededError');return window.originalIDBPut.apply(this,arguments);};});
+  await restore(other,full);await other.waitForFunction(()=>document.querySelector('#toast').textContent.includes('匯入失敗'));await other.evaluate(()=>{IDBObjectStore.prototype.put=window.originalIDBPut;});
+  const unchanged=await backup(other);assert.equal(unchanged.operationMemory.records.length,0,'failed document write rolled back imported case');assert.equal(unchanged.operationMemory.disabledKeys.length,0,'failed document write rolled back disabled shared keys');assert.equal(unchanged.savedDocuments.length,0);assert.deepEqual(unchanged.steps.map(s=>s.sha),plain.map(s=>s.sha));
   await restore(other,full);await pairReady(other);assert.equal(await other.locator('#operation-memory-action').inputValue(),corrected,'portable backup retains corrected confirmed case');
   const restoredFull=await backup(other);assert.deepEqual(restoredFull.savedDocuments,full.savedDocuments);assert.deepEqual(restoredFull.lexicon,lexicon);assert.equal(restoredFull.trash[0].sha,trash.sha);assert.equal(restoredFull.trash[0].data,trash.data);assert.deepEqual(restoredFull.operationMemory,full.operationMemory);
   await other.locator('#trash').click();await other.getByRole('button',{name:'還原',exact:true}).click();await other.locator('#close-trash').click();assert.equal((await backup(other)).trash.length,0);
@@ -52,12 +61,14 @@ async function runBrowser(engine,url,options){
   if(!(await p.locator('#operation-memory-library').evaluate(n=>n.open)))await p.locator('#operation-memory-library > summary').click();
   await p.getByRole('button',{name:'本機個人案例',exact:true}).click();await p.getByRole('button',{name:'復原案例',exact:true}).click();await p.waitForFunction(()=>document.querySelector('#operation-memory-count').textContent.includes('已確認 1 筆'));
   const gasDir=path.join(fixture,'..','hybrid-ui-public'),gas=['gas-start.png','gas-entered.png'].map((name,i)=>{const b=fs.readFileSync(path.join(gasDir,name));return {id:'other-real-'+i,kind:'image',title:'實際氣體查詢畫面',note:'',marks:[],sha:sha(b),w:b.readUInt32BE(16),h:b.readUInt32BE(20),data:'data:image/png;base64,'+b.toString('base64')};});
-  await restore(p,doc(gas));await pairReady(p);await confirm(p,'在氣體搜尋欄輸入 HNO3','欄位顯示 HNO3，結果尚未查詢');await p.waitForFunction(()=>document.querySelector('#operation-memory-count').textContent.includes('已確認 2 筆'));
+  await restore(p,doc(gas));await pairReady(p);await confirm(p,'在氣體搜尋欄輸入 HNO3\n輸入後先確認欄位','欄位顯示 HNO3，結果尚未查詢\n尚未點擊查詢');await p.waitForFunction(()=>document.querySelector('#operation-memory-count').textContent.includes('已確認 2 筆'));
   await p.getByRole('button',{name:'選取本頁',exact:true}).click();await p.getByRole('button',{name:'撤銷選取',exact:true}).click();await p.waitForFunction(()=>document.querySelector('#operation-memory-count').textContent.includes('已撤銷 2 筆'));
   await p.getByRole('button',{name:'選取本頁',exact:true}).click();await p.getByRole('button',{name:'復原選取',exact:true}).click();await p.waitForFunction(()=>document.querySelector('#operation-memory-count').textContent.includes('已確認 2 筆'));
   await p.getByRole('button',{name:'選取本頁',exact:true}).click();await p.getByRole('button',{name:'撤銷選取',exact:true}).click();await p.waitForFunction(()=>document.querySelector('#operation-memory-count').textContent.includes('已撤銷 2 筆'));
   await p.getByRole('button',{name:'選取本頁',exact:true}).click();await p.getByRole('button',{name:'永久刪除選取',exact:true}).click();await p.waitForFunction(()=>document.querySelector('#operation-memory-count').textContent.includes('已撤銷 0 筆'));assert.equal((await backup(p)).operationMemory.records.length,0);
+  fallbackContext=await browser.newContext({...options,acceptDownloads:true,serviceWorkers:'block'});await fallbackContext.addInitScript(()=>{Object.defineProperty(window,'indexedDB',{value:undefined});});const fallback=await connect(fallbackContext);
+  await restore(fallback,doc(plain));await fallback.waitForFunction(()=>document.querySelectorAll('.step-item').length===2);const partial=await backup(fallback);assert.equal(partial.backupMeta.localComplete,false);assert.deepEqual(partial.steps.map(s=>s.sha),plain.map(s=>s.sha));
   assert.equal(externals,0);
- }finally{await newContext?.close();await context.close();await browser.close();}
+ }finally{await fallbackContext?.close();await newContext?.close();await context.close();await browser.close();}
 }
 (async()=>{try{await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/';await runBrowser(chromium,url,{viewport:{width:1280,height:900}});if(process.env.SOP_MEMORY_CHROME_ONLY!=='1')await runBrowser(webkit,url,{viewport:{width:390,height:844},isMobile:true,hasTouch:true});console.log('PASS real '+(process.env.SOP_MEMORY_CHROME_ONLY==='1'?'Chromium desktop':'Chromium desktop and WebKit mobile')+' confirmed case memory, edit not learned, cross-session exact retrieval with zero repeated OCR, JSON portability, reversed negative and revocation conflict.');}finally{server.closeAllConnections();await new Promise(r=>server.close(r));}})().catch(e=>{console.error('operation memory real browser regression',e);process.exitCode=1;});

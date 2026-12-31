@@ -26,7 +26,7 @@
    return out;
   });
  }
- function content(x){if(!clean(x?.action,1500)||!clean(x?.result,1500))throw Error('操作及實際結果內容不完整');return {action:x.action.trim(),result:x.result.trim(),marks:markEvidence(x.marks)};}
+ function content(x){const valid=t=>typeof t==='string'&&t.trim().length>0&&t.length<=100000&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(t);if(!valid(x?.action)||!valid(x?.result))throw Error('操作及實際結果內容不完整');return {action:x.action.trim(),result:x.result.trim(),marks:markEvidence(x.marks)};}
  function read(x){
   if(x?.schema!==schema||!Array.isArray(x.records))throw Error('案例備份格式錯誤');
   const keys=new Set(),records=x.records.map(row=>{
@@ -101,8 +101,8 @@
  function resolvePair(memory,pair,profiles=[],row=null){
   const options=pairSources(pair,profiles).map(s=>pairObservation(pair.before,pair.after,s));
   const found=options.map(observation=>({observation,lookup:memory.lookup(observation)})).filter(x=>x.lookup.status!=='unknown');
-  if(found.length>1)return {observation:null,lookup:{status:'ambiguous'}};
-  if(found.length===1)return found[0];
+  const confirmed=found.filter(x=>x.lookup.status==='confirmed');if(confirmed.length>1)return {observation:null,lookup:{status:'ambiguous'}};if(confirmed.length===1)return confirmed[0];
+  if(found.length){const preferred=found.find(x=>x.observation.source.id===row?.source&&x.observation.source.version===row?.sourceCommit);return preferred||found[0];}
   const source=row?.source&&row?.sourceCommit?options.find(o=>o.source.id===row.source&&o.source.version===row.sourceCommit):null;
   return {observation:source||options[0],lookup:{status:'unknown'}};
  }
