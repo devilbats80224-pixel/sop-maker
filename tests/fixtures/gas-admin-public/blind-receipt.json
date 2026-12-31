@@ -1,0 +1,2707 @@
+{
+  "sourceSHA": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b",
+  "frames": [
+    {
+      "file": "blind-01-main.png",
+      "sha": "01504c89d4bb859d5e4c910c4e9e3afc85f107ffa383c3188dc2d3083da0575a",
+      "state": {
+        "gas": "CO",
+        "noteColor": null,
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              682,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "newFieldName": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnAddField": {
+            "label": "新增欄位",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnPhotoManager": {
+            "label": "照片管理",
+            "rect": [
+              618.515625,
+              682,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "selPhotoType": {
+            "label": "偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "selPhotoTarget": {
+            "label": "小黑機 SP-220四合一 GX-2012CLPXMidasNC-1000O2偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imgInput": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClosePhotoModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClearImgs": {
+            "label": "清除目前項目所有照片",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              682,
+              155.171875,
+              37
+            ],
+            "visible": true
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              682,
+              96.65625,
+              37
+            ],
+            "visible": true
+          },
+          "btnViewerZoomIn": {
+            "label": "＋",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnViewerZoomOut": {
+            "label": "－",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCloseImageViewer": {
+            "label": "✕",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "fieldDeleteModal": {
+            "label": "\n    \n      \n        欄位管理\n        關閉\n      \n      \n        拖曳 ≡ 排序，選擇輸入方式及背景色（色塊）；未確認",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "photoModal": {
+            "label": "\n    \n      \n        照片管理\n        關閉\n      \n      \n        \n          管理欄位\n          ",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imageViewerModal": {
+            "label": "放大圖片檢視",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        }
+      },
+      "more": {},
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "blind-02-field-manager.png",
+      "sha": "d32eac875e98f1d111aadb1d1272b27ea51b5d93a24eefd89c1a7352b79a6046",
+      "state": {
+        "gas": "CO",
+        "noteColor": null,
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              682,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              936.328125,
+              62,
+              56.671875,
+              37
+            ],
+            "visible": true
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              213.328125,
+              378,
+              107.984375,
+              35
+            ],
+            "visible": true
+          },
+          "newFieldName": {
+            "label": "",
+            "rect": [
+              120,
+              325,
+              860,
+              42
+            ],
+            "visible": true
+          },
+          "btnAddField": {
+            "label": "新增欄位",
+            "rect": [
+              120,
+              377,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnPhotoManager": {
+            "label": "照片管理",
+            "rect": [
+              618.515625,
+              682,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "selPhotoType": {
+            "label": "偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "selPhotoTarget": {
+            "label": "小黑機 SP-220四合一 GX-2012CLPXMidasNC-1000O2偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imgInput": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClosePhotoModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClearImgs": {
+            "label": "清除目前項目所有照片",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              682,
+              155.171875,
+              37
+            ],
+            "visible": true
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              682,
+              96.65625,
+              37
+            ],
+            "visible": true
+          },
+          "btnViewerZoomIn": {
+            "label": "＋",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnViewerZoomOut": {
+            "label": "－",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCloseImageViewer": {
+            "label": "✕",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "fieldDeleteModal": {
+            "label": "欄位管理\n關閉\n拖曳 ≡ 排序，選擇輸入方式及背景色（色塊）；未確認不代表「否」。\n≡\n文字輸入\n勾選\n／\n×\n≡\n文字輸入\n勾選\n／\n×\n≡\n文字輸入\n勾選\n／\n×\n≡",
+            "rect": [
+              0,
+              0,
+              1100,
+              900
+            ],
+            "visible": true
+          },
+          "photoModal": {
+            "label": "\n    \n      \n        照片管理\n        關閉\n      \n      \n        \n          管理欄位\n          ",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imageViewerModal": {
+            "label": "放大圖片檢視",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        }
+      },
+      "more": {},
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "blind-03-field-swatch.png",
+      "sha": "c43f505172a69d0d6e4bbc3d8a1a00027f2ca3b59aa50694c54bc026ca9a9392",
+      "state": {
+        "gas": "CO",
+        "noteColor": null,
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              682,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              936.328125,
+              62,
+              56.671875,
+              37
+            ],
+            "visible": true
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              213.328125,
+              378,
+              107.984375,
+              35
+            ],
+            "visible": true
+          },
+          "newFieldName": {
+            "label": "",
+            "rect": [
+              120,
+              325,
+              860,
+              42
+            ],
+            "visible": true
+          },
+          "btnAddField": {
+            "label": "新增欄位",
+            "rect": [
+              120,
+              377,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnPhotoManager": {
+            "label": "照片管理",
+            "rect": [
+              618.515625,
+              682,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "selPhotoType": {
+            "label": "偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "selPhotoTarget": {
+            "label": "小黑機 SP-220四合一 GX-2012CLPXMidasNC-1000O2偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imgInput": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClosePhotoModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClearImgs": {
+            "label": "清除目前項目所有照片",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              682,
+              155.171875,
+              37
+            ],
+            "visible": true
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              682,
+              96.65625,
+              37
+            ],
+            "visible": true
+          },
+          "btnViewerZoomIn": {
+            "label": "＋",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnViewerZoomOut": {
+            "label": "－",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCloseImageViewer": {
+            "label": "✕",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "fieldDeleteModal": {
+            "label": "欄位管理\n關閉\n拖曳 ≡ 排序，選擇輸入方式及背景色（色塊）；未確認不代表「否」。\n≡\n文字輸入\n勾選\n／\n×\n≡\n文字輸入\n勾選\n／\n×\n≡\n文字輸入\n勾選\n／\n×\n≡",
+            "rect": [
+              0,
+              0,
+              1100,
+              900
+            ],
+            "visible": true
+          },
+          "photoModal": {
+            "label": "\n    \n      \n        照片管理\n        關閉\n      \n      \n        \n          管理欄位\n          ",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imageViewerModal": {
+            "label": "放大圖片檢視",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        }
+      },
+      "more": {
+        "swatch": {
+          "x": 894,
+          "y": 281,
+          "width": 38,
+          "height": 36
+        }
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "blind-04-color-picker.png",
+      "sha": "fda825a40a1bf3367cbf3e3e276dbf61669403d8d5f934ea7f930c648c4723ba",
+      "state": {
+        "gas": "CO",
+        "noteColor": null,
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              682,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              936.328125,
+              62,
+              56.671875,
+              37
+            ],
+            "visible": true
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              213.328125,
+              378,
+              107.984375,
+              35
+            ],
+            "visible": true
+          },
+          "newFieldName": {
+            "label": "",
+            "rect": [
+              120,
+              325,
+              860,
+              42
+            ],
+            "visible": true
+          },
+          "btnAddField": {
+            "label": "新增欄位",
+            "rect": [
+              120,
+              377,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnPhotoManager": {
+            "label": "照片管理",
+            "rect": [
+              618.515625,
+              682,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "selPhotoType": {
+            "label": "偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "selPhotoTarget": {
+            "label": "小黑機 SP-220四合一 GX-2012CLPXMidasNC-1000O2偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imgInput": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClosePhotoModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClearImgs": {
+            "label": "清除目前項目所有照片",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              682,
+              155.171875,
+              37
+            ],
+            "visible": true
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              682,
+              96.65625,
+              37
+            ],
+            "visible": true
+          },
+          "btnViewerZoomIn": {
+            "label": "＋",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnViewerZoomOut": {
+            "label": "－",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCloseImageViewer": {
+            "label": "✕",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "fieldDeleteModal": {
+            "label": "欄位管理\n關閉\n拖曳 ≡ 排序，選擇輸入方式及背景色（色塊）；未確認不代表「否」。\n≡\n文字輸入\n勾選\n／\n×\n≡\n文字輸入\n勾選\n／\n×\n≡\n文字輸入\n勾選\n／\n×\n≡",
+            "rect": [
+              0,
+              0,
+              1100,
+              900
+            ],
+            "visible": true
+          },
+          "photoModal": {
+            "label": "\n    \n      \n        照片管理\n        關閉\n      \n      \n        \n          管理欄位\n          ",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imageViewerModal": {
+            "label": "放大圖片檢視",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        }
+      },
+      "more": {
+        "swatch": {
+          "x": 894,
+          "y": 281,
+          "width": 38,
+          "height": 36
+        },
+        "picker": {
+          "x": 799,
+          "y": 330,
+          "width": 42,
+          "height": 36
+        },
+        "clear": {
+          "x": 849,
+          "y": 330,
+          "width": 38.671875,
+          "height": 36
+        }
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "blind-05-color-chosen.png",
+      "sha": "f80b60602536d2c6133cd239bbe91edf831605935597798ab6c3e5601ec911b3",
+      "state": {
+        "gas": "CO",
+        "noteColor": null,
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              682,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              936.328125,
+              62,
+              56.671875,
+              37
+            ],
+            "visible": true
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              213.328125,
+              378,
+              107.984375,
+              35
+            ],
+            "visible": true
+          },
+          "newFieldName": {
+            "label": "",
+            "rect": [
+              120,
+              325,
+              860,
+              42
+            ],
+            "visible": true
+          },
+          "btnAddField": {
+            "label": "新增欄位",
+            "rect": [
+              120,
+              377,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnPhotoManager": {
+            "label": "照片管理",
+            "rect": [
+              618.515625,
+              682,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "selPhotoType": {
+            "label": "偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "selPhotoTarget": {
+            "label": "小黑機 SP-220四合一 GX-2012CLPXMidasNC-1000O2偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imgInput": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClosePhotoModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClearImgs": {
+            "label": "清除目前項目所有照片",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              682,
+              155.171875,
+              37
+            ],
+            "visible": true
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              682,
+              96.65625,
+              37
+            ],
+            "visible": true
+          },
+          "btnViewerZoomIn": {
+            "label": "＋",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnViewerZoomOut": {
+            "label": "－",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCloseImageViewer": {
+            "label": "✕",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "fieldDeleteModal": {
+            "label": "欄位管理\n關閉\n拖曳 ≡ 排序，選擇輸入方式及背景色（色塊）；未確認不代表「否」。\n≡\n文字輸入\n勾選\n／\n×\n≡\n文字輸入\n勾選\n／\n×\n≡\n文字輸入\n勾選\n／\n×\n≡",
+            "rect": [
+              0,
+              0,
+              1100,
+              900
+            ],
+            "visible": true
+          },
+          "photoModal": {
+            "label": "\n    \n      \n        照片管理\n        關閉\n      \n      \n        \n          管理欄位\n          ",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imageViewerModal": {
+            "label": "放大圖片檢視",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        }
+      },
+      "more": {
+        "swatch": {
+          "x": 894,
+          "y": 281,
+          "width": 38,
+          "height": 36
+        },
+        "actualColor": "rgb(173, 216, 230)"
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "blind-06-color-result.png",
+      "sha": "f46617c3fba1d5078be29741ffd884d1a55514a267b7174a6ac22e8c60ac8299",
+      "state": {
+        "gas": "AsH3 (0-50 PPB)",
+        "noteColor": "#add8e6",
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              1037.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "newFieldName": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnAddField": {
+            "label": "新增欄位",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnPhotoManager": {
+            "label": "照片管理",
+            "rect": [
+              618.515625,
+              1037.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "selPhotoType": {
+            "label": "偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "selPhotoTarget": {
+            "label": "小黑機 SP-220四合一 GX-2012CLPXMidasNC-1000O2偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imgInput": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClosePhotoModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClearImgs": {
+            "label": "清除目前項目所有照片",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              1037.90625,
+              155.171875,
+              37
+            ],
+            "visible": true
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              1037.90625,
+              96.65625,
+              37
+            ],
+            "visible": true
+          },
+          "btnViewerZoomIn": {
+            "label": "＋",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnViewerZoomOut": {
+            "label": "－",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCloseImageViewer": {
+            "label": "✕",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "fieldDeleteModal": {
+            "label": "\n    \n      \n        欄位管理\n        關閉\n      \n      \n        拖曳 ≡ 排序，選擇輸入方式及背景色（色塊）；未確認",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "photoModal": {
+            "label": "\n    \n      \n        照片管理\n        關閉\n      \n      \n        \n          管理欄位\n          ",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imageViewerModal": {
+            "label": "放大圖片檢視",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        }
+      },
+      "more": {
+        "result": {
+          "x": 788.546875,
+          "y": 444,
+          "width": 186.90625,
+          "height": 48.796875
+        },
+        "actualColor": "rgb(173, 216, 230)",
+        "noteText": "備註：Hydrides"
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "blind-07-photo-ready.png",
+      "sha": "379696bf9d4be101c17cf12786ca4e4dc32f73c2140271088ab1d9b2310ef1a8",
+      "state": {
+        "gas": "AsH3 (0-50 PPB)",
+        "noteColor": "#add8e6",
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              845.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "newFieldName": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnAddField": {
+            "label": "新增欄位",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnPhotoManager": {
+            "label": "照片管理",
+            "rect": [
+              618.515625,
+              845.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "selPhotoType": {
+            "label": "偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "selPhotoTarget": {
+            "label": "小黑機 SP-220四合一 GX-2012CLPXMidasNC-1000O2偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imgInput": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClosePhotoModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClearImgs": {
+            "label": "清除目前項目所有照片",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              845.90625,
+              155.171875,
+              37
+            ],
+            "visible": true
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              845.90625,
+              96.65625,
+              37
+            ],
+            "visible": true
+          },
+          "btnViewerZoomIn": {
+            "label": "＋",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnViewerZoomOut": {
+            "label": "－",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCloseImageViewer": {
+            "label": "✕",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "fieldDeleteModal": {
+            "label": "\n    \n      \n        欄位管理\n        關閉\n      \n      \n        拖曳 ≡ 排序，選擇輸入方式及背景色（色塊）；未確認",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "photoModal": {
+            "label": "\n    \n      \n        照片管理\n        關閉\n      \n      \n        \n          管理欄位\n          ",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imageViewerModal": {
+            "label": "放大圖片檢視",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        }
+      },
+      "more": {},
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "blind-08-photo-open.png",
+      "sha": "d419cdb6fd3d413978f0576a216eca6814733a28d3c931ab87b481078b13e1da",
+      "state": {
+        "gas": "AsH3 (0-50 PPB)",
+        "noteColor": "#add8e6",
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              845.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "newFieldName": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnAddField": {
+            "label": "新增欄位",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnPhotoManager": {
+            "label": "照片管理",
+            "rect": [
+              618.515625,
+              845.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "selPhotoType": {
+            "label": "偵測器",
+            "rect": [
+              39,
+              161.5,
+              503,
+              43
+            ],
+            "visible": true
+          },
+          "selPhotoTarget": {
+            "label": "小黑機 SP-220\n四合一 GX-2012\nCLPX\nMidas\nNC-1000\nO2偵測器",
+            "rect": [
+              558,
+              161.5,
+              503,
+              43
+            ],
+            "visible": true
+          },
+          "imgInput": {
+            "label": "",
+            "rect": [
+              39,
+              250.5,
+              253,
+              21
+            ],
+            "visible": true
+          },
+          "btnClosePhotoModal": {
+            "label": "關閉",
+            "rect": [
+              1004.328125,
+              84.5,
+              56.671875,
+              37
+            ],
+            "visible": true
+          },
+          "btnClearImgs": {
+            "label": "清除目前項目所有照片",
+            "rect": [
+              39,
+              279.5,
+              163.3125,
+              37
+            ],
+            "visible": true
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              845.90625,
+              155.171875,
+              37
+            ],
+            "visible": true
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              845.90625,
+              96.65625,
+              37
+            ],
+            "visible": true
+          },
+          "btnViewerZoomIn": {
+            "label": "＋",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnViewerZoomOut": {
+            "label": "－",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCloseImageViewer": {
+            "label": "✕",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "fieldDeleteModal": {
+            "label": "\n    \n      \n        欄位管理\n        關閉\n      \n      \n        拖曳 ≡ 排序，選擇輸入方式及背景色（色塊）；未確認",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "photoModal": {
+            "label": "照片管理\n關閉\n管理欄位\n偵測器\n偵測器（來自上方「資料總覽編輯」）\n小黑機 SP-220\n四合一 GX-2012\nCLPX\nMidas\nNC-1000\nO2偵測器\n選擇",
+            "rect": [
+              0,
+              0,
+              1100,
+              900
+            ],
+            "visible": true
+          },
+          "imageViewerModal": {
+            "label": "放大圖片檢視",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        }
+      },
+      "more": {},
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "blind-09-photo-selected.png",
+      "sha": "126d3c15b0b5675b871d03009784812ca1122e1b521a7d7865251173eed3ae2b",
+      "state": {
+        "gas": "AsH3 (0-50 PPB)",
+        "noteColor": "#add8e6",
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              845.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "newFieldName": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnAddField": {
+            "label": "新增欄位",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnPhotoManager": {
+            "label": "照片管理",
+            "rect": [
+              618.515625,
+              845.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "selPhotoType": {
+            "label": "偵測器",
+            "rect": [
+              39,
+              161.5,
+              503,
+              43
+            ],
+            "visible": true
+          },
+          "selPhotoTarget": {
+            "label": "小黑機 SP-220\n四合一 GX-2012\nCLPX\nMidas\nNC-1000\nO2偵測器",
+            "rect": [
+              558,
+              161.5,
+              503,
+              43
+            ],
+            "visible": true
+          },
+          "imgInput": {
+            "label": "",
+            "rect": [
+              39,
+              250.5,
+              253,
+              21
+            ],
+            "visible": true
+          },
+          "btnClosePhotoModal": {
+            "label": "關閉",
+            "rect": [
+              1004.328125,
+              84.5,
+              56.671875,
+              37
+            ],
+            "visible": true
+          },
+          "btnClearImgs": {
+            "label": "清除目前項目所有照片",
+            "rect": [
+              39,
+              279.5,
+              163.3125,
+              37
+            ],
+            "visible": true
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              845.90625,
+              155.171875,
+              37
+            ],
+            "visible": true
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              845.90625,
+              96.65625,
+              37
+            ],
+            "visible": true
+          },
+          "btnViewerZoomIn": {
+            "label": "＋",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnViewerZoomOut": {
+            "label": "－",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCloseImageViewer": {
+            "label": "✕",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "fieldDeleteModal": {
+            "label": "\n    \n      \n        欄位管理\n        關閉\n      \n      \n        拖曳 ≡ 排序，選擇輸入方式及背景色（色塊）；未確認",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "photoModal": {
+            "label": "照片管理\n關閉\n管理欄位\n偵測器\n偵測器（來自上方「資料總覽編輯」）\n小黑機 SP-220\n四合一 GX-2012\nCLPX\nMidas\nNC-1000\nO2偵測器\n選擇",
+            "rect": [
+              0,
+              0,
+              1100,
+              900
+            ],
+            "visible": true
+          },
+          "imageViewerModal": {
+            "label": "放大圖片檢視",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        }
+      },
+      "more": {
+        "target": "Midas",
+        "imageCount": 1
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "blind-10-photo-thumbnail.png",
+      "sha": "fe694085236382c3ff36c9a7ca5a2d98052d4ea5dda0b3384feaafaad72167e2",
+      "state": {
+        "gas": "AsH3 (0-50 PPB)",
+        "noteColor": "#add8e6",
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              1037.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "newFieldName": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnAddField": {
+            "label": "新增欄位",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnPhotoManager": {
+            "label": "照片管理",
+            "rect": [
+              618.515625,
+              1037.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "selPhotoType": {
+            "label": "偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "selPhotoTarget": {
+            "label": "小黑機 SP-220四合一 GX-2012CLPXMidasNC-1000O2偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imgInput": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClosePhotoModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClearImgs": {
+            "label": "清除目前項目所有照片",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              1037.90625,
+              155.171875,
+              37
+            ],
+            "visible": true
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              1037.90625,
+              96.65625,
+              37
+            ],
+            "visible": true
+          },
+          "btnViewerZoomIn": {
+            "label": "＋",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnViewerZoomOut": {
+            "label": "－",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCloseImageViewer": {
+            "label": "✕",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "fieldDeleteModal": {
+            "label": "\n    \n      \n        欄位管理\n        關閉\n      \n      \n        拖曳 ≡ 排序，選擇輸入方式及背景色（色塊）；未確認",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "photoModal": {
+            "label": "\n    \n      \n        照片管理\n        關閉\n      \n      \n        \n          管理欄位\n          ",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imageViewerModal": {
+            "label": "放大圖片檢視",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        }
+      },
+      "more": {
+        "image": {
+          "x": 53,
+          "y": 594.765625,
+          "width": 196,
+          "height": 150
+        }
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "blind-11-viewer-open.png",
+      "sha": "7c46fced3b959fa4d008a1b0442bda86a5e561d239d57351a4254fbbb090a45b",
+      "state": {
+        "gas": "AsH3 (0-50 PPB)",
+        "noteColor": "#add8e6",
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              1037.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "newFieldName": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnAddField": {
+            "label": "新增欄位",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnPhotoManager": {
+            "label": "照片管理",
+            "rect": [
+              618.515625,
+              1037.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "selPhotoType": {
+            "label": "偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "selPhotoTarget": {
+            "label": "小黑機 SP-220四合一 GX-2012CLPXMidasNC-1000O2偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imgInput": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClosePhotoModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClearImgs": {
+            "label": "清除目前項目所有照片",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              1037.90625,
+              155.171875,
+              37
+            ],
+            "visible": true
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              1037.90625,
+              96.65625,
+              37
+            ],
+            "visible": true
+          },
+          "btnViewerZoomIn": {
+            "label": "＋",
+            "rect": [
+              657.65625,
+              817,
+              39.34375,
+              33
+            ],
+            "visible": true
+          },
+          "btnViewerZoomOut": {
+            "label": "－",
+            "rect": [
+              274.3125,
+              817,
+              39.34375,
+              33
+            ],
+            "visible": true
+          },
+          "btnCloseImageViewer": {
+            "label": "✕",
+            "rect": [
+              1039.828125,
+              20,
+              40.171875,
+              33
+            ],
+            "visible": true
+          },
+          "fieldDeleteModal": {
+            "label": "\n    \n      \n        欄位管理\n        關閉\n      \n      \n        拖曳 ≡ 排序，選擇輸入方式及背景色（色塊）；未確認",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "photoModal": {
+            "label": "\n    \n      \n        照片管理\n        關閉\n      \n      \n        \n          管理欄位\n          ",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imageViewerModal": {
+            "label": "放大圖片檢視",
+            "rect": [
+              0,
+              0,
+              1100,
+              900
+            ],
+            "visible": true
+          }
+        }
+      },
+      "more": {},
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "blind-12-viewer-zoom.png",
+      "sha": "801bd70bc4eef7291e4ed83a2eb52bc132eea3943c59694f00b3d042b9f2e0b2",
+      "state": {
+        "gas": "AsH3 (0-50 PPB)",
+        "noteColor": "#add8e6",
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              1037.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "newFieldName": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnAddField": {
+            "label": "新增欄位",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnPhotoManager": {
+            "label": "照片管理",
+            "rect": [
+              618.515625,
+              1037.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "selPhotoType": {
+            "label": "偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "selPhotoTarget": {
+            "label": "小黑機 SP-220四合一 GX-2012CLPXMidasNC-1000O2偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imgInput": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClosePhotoModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClearImgs": {
+            "label": "清除目前項目所有照片",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              1037.90625,
+              155.171875,
+              37
+            ],
+            "visible": true
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              1037.90625,
+              96.65625,
+              37
+            ],
+            "visible": true
+          },
+          "btnViewerZoomIn": {
+            "label": "＋",
+            "rect": [
+              657.65625,
+              817,
+              39.34375,
+              33
+            ],
+            "visible": true
+          },
+          "btnViewerZoomOut": {
+            "label": "－",
+            "rect": [
+              274.3125,
+              817,
+              39.34375,
+              33
+            ],
+            "visible": true
+          },
+          "btnCloseImageViewer": {
+            "label": "✕",
+            "rect": [
+              1039.828125,
+              20,
+              40.171875,
+              33
+            ],
+            "visible": true
+          },
+          "fieldDeleteModal": {
+            "label": "\n    \n      \n        欄位管理\n        關閉\n      \n      \n        拖曳 ≡ 排序，選擇輸入方式及背景色（色塊）；未確認",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "photoModal": {
+            "label": "\n    \n      \n        照片管理\n        關閉\n      \n      \n        \n          管理欄位\n          ",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imageViewerModal": {
+            "label": "放大圖片檢視",
+            "rect": [
+              0,
+              0,
+              1100,
+              900
+            ],
+            "visible": true
+          }
+        }
+      },
+      "more": {
+        "image": {
+          "x": 330,
+          "y": 215,
+          "width": 440,
+          "height": 440
+        }
+      },
+      "width": 1100,
+      "height": 900
+    },
+    {
+      "file": "blind-13-viewer-close.png",
+      "sha": "fe694085236382c3ff36c9a7ca5a2d98052d4ea5dda0b3384feaafaad72167e2",
+      "state": {
+        "gas": "AsH3 (0-50 PPB)",
+        "noteColor": "#add8e6",
+        "controls": {
+          "btnFieldDelete": {
+            "label": "欄位管理",
+            "rect": [
+              525.1875,
+              1037.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "btnCloseFieldDeleteModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnSaveFieldLayout": {
+            "label": "套用欄位設定",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "newFieldName": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnAddField": {
+            "label": "新增欄位",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnPhotoManager": {
+            "label": "照片管理",
+            "rect": [
+              618.515625,
+              1037.90625,
+              83.328125,
+              37
+            ],
+            "visible": true
+          },
+          "selPhotoType": {
+            "label": "偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "selPhotoTarget": {
+            "label": "小黑機 SP-220四合一 GX-2012CLPXMidasNC-1000O2偵測器",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imgInput": {
+            "label": "",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClosePhotoModal": {
+            "label": "關閉",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnClearImgs": {
+            "label": "清除目前項目所有照片",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnExportFull": {
+            "label": "匯出完整設定(JSON)",
+            "rect": [
+              711.84375,
+              1037.90625,
+              155.171875,
+              37
+            ],
+            "visible": true
+          },
+          "btnImport": {
+            "label": "匯入並覆蓋",
+            "rect": [
+              877.015625,
+              1037.90625,
+              96.65625,
+              37
+            ],
+            "visible": true
+          },
+          "btnViewerZoomIn": {
+            "label": "＋",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnViewerZoomOut": {
+            "label": "－",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "btnCloseImageViewer": {
+            "label": "✕",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "fieldDeleteModal": {
+            "label": "\n    \n      \n        欄位管理\n        關閉\n      \n      \n        拖曳 ≡ 排序，選擇輸入方式及背景色（色塊）；未確認",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "photoModal": {
+            "label": "\n    \n      \n        照片管理\n        關閉\n      \n      \n        \n          管理欄位\n          ",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          },
+          "imageViewerModal": {
+            "label": "放大圖片檢視",
+            "rect": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visible": false
+          }
+        }
+      },
+      "more": {},
+      "width": 1100,
+      "height": 900
+    }
+  ],
+  "dialogs": [
+    "欄位設定已更新"
+  ]
+}
