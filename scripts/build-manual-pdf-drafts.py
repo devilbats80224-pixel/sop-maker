@@ -5,6 +5,7 @@ from pathlib import Path
 ap=argparse.ArgumentParser()
 for name in ['source-index','knowledge','baseline','pack','associations','literal-pins','output']:
  ap.add_argument('--'+name,type=Path,required=True)
+ap.add_argument('--prior-reviewed-ui',type=Path)
 a=ap.parse_args()
 read=lambda p:json.loads(p.read_bytes())
 H=lambda s:hashlib.sha256(s.encode() if isinstance(s,str) else s).hexdigest()
@@ -13,9 +14,9 @@ sourceIndex=read(a.source_index);index=sourceIndex['sourceIndex']['docs']; knowl
 assert association['ledgerSHA']==knowledge['ledgerSHA']
 assert len(index)==len(pack)==len(plan['documents'])==51
 plan_docs={d['id']:d for d in plan['documents']}
-pairs=collections.defaultdict(set); proof={}
+pairs=collections.defaultdict(set); proof={}; approvedTargets={}
 for r in association['pairs']:
- assert H(r['translation'])==r['targetSHA']
+ assert H(r['translation'])==r['targetSHA']; approvedTargets[r['targetSHA']]=r['translation']
  for o in r['origins']:
   if o['kind']=='body':
    key=(o['edition'],o['page'],r['sourceSHA']);pairs[key].add(r['targetSHA']);proof[(*key,r['targetSHA'])]=o['evidenceSHA']
@@ -23,7 +24,8 @@ concepts={(r['sourceId'],r['page'],r['sourceSHA256'],r['translationSHA256']):r f
 literals=read(a.literal_pins);assert literals['schema']=='exact-existing-printed-literal-policy-v1' and literals['packSHA']==H(a.pack.read_bytes());literal={(r['edition'],r['page'],r['sourceSHA']):r['role'] for r in literals['pins']}
 targets={};docs=[];counts=collections.Counter()
 safety=re.compile(r'\b(?:warning|caution|danger|safety|important|never|must|shall|do not|not allowed|only after|lockout|before proceeding|unless|until|required)\b',re.I)
-from manual_pdf_numbered_source import numbered_source,numbered_operation
+from manual_pdf_numbered_source import numbered_source,numbered_operation,unnumbered_ui_operation
+priorUI=read(a.prior_reviewed_ui) if a.prior_reviewed_ui else {}; priorPins={(q['edition'],q['page'],q['sourceSHA']):q for q in priorUI.get('rows',[])}
 def rect(unit,view):
  # PDF.js native extraction coordinates are original PDF units. Normalize
  # using exact stored affine source page transform, not painted target pixels.
@@ -60,12 +62,18 @@ for d in index:
     if numbered_source(u):boundaries.append(oi)
     n0=numbered_operation(u)
     if n0 is not None and n0.rstrip('.') not in parent_labels and units.count(u)==1:alternate.append({'ordinal':oi,'number':n0,'sourceSHA':H(u),'role':'printed-numbered-imperative'})
+  if shape and not legacy_steps and not alternate:
+   for oi,u in enumerate(units):
+    if unnumbered_ui_operation(u) and units.count(u)==1:alternate.append({'ordinal':oi,'number':None,'sourceSHA':H(u),'role':'unnumbered-ui-imperative'})
   source_steps=legacy_steps or alternate
   step_pins={st['sourceSHA']:st for st in source_steps if shape and st['ordinal']<len(units) and H(units[st['ordinal']])==st['sourceSHA'] and units.count(units[st['ordinal']])==1}
   rows=[];held=0;heldSafety=0
   for i,(s,z) in enumerate(zip(b['lines'],b['result'])):
    sh,zh=H(s),H(z);key=(edition,n,sh);concept=(id,n,sh,zh)
-   old=baseline[(sh,zh)]>0;baseline[(sh,zh)]-=1
+   old=baseline[(sh,zh)]>0; baseline[(sh,zh)]-=1; currentZH=zh; restored=False
+   prior=priorPins.get(key)
+   if (not old and prior and shape and units.count(s)==1 and b['lines'].count(s)==1 and unnumbered_ui_operation(s) and prior['currentTargetSHA']==zh and pairs[key]=={prior['targetSHA']} and baseline[(sh,prior['targetSHA'])]==1 and proof[(*key,prior['targetSHA'])]==prior['reviewSHA']):
+    zh=prior['targetSHA'];z=approvedTargets[zh];baseline[(sh,zh)]-=1;old=True;restored=True
    pe=eps.get(n,{})
    exactEvidence=pe.get('bodyTargetSHA'); route=None;evidence=None
    if s and z and old:
@@ -84,12 +92,14 @@ for d in index:
     held+=1;heldSafety+=bool(safety.search(s));counts['baselineConflict' if not old else 'unapprovedLiteral' if s==z else 'ambiguousTarget']+=1;continue
    targets[zh]=z;counts[route]+=1
    row={'ordinal':i,'sourceSHA':sh,'targetSHA':zh,'evidenceSHA':evidence,'route':route}
+   if restored:row['priorReviewedTarget']={'currentTargetSHA':currentZH,'reviewSHA':evidence}
    if safety.search(s):row['safetyReference']=True
    if (id,n,sh,zh) in concepts:
-    row['conceptRoles']=list(dict.fromkeys(q['kind'] for q in concepts[concept]['roles']));counts['concept']+=1
+    row['conceptRoles']=list(dict.fromkeys(q['kind'] for q in concepts[(id,n,sh,zh)]['roles']));counts['concept']+=1
    if shape and units.count(s)==1:
     ordinal=units.index(s)
     own=next((q for q in reversed(source_steps) if q['ordinal']<=ordinal),None)
+    if own and own['role']=='unnumbered-ui-imperative' and own['ordinal']!=ordinal:own=None
     if own and own['role']=='printed-numbered-imperative' and any(own['ordinal']<x<=ordinal for x in boundaries):own=None
     if own and own['sourceSHA'] in step_pins:row['stepOwner']=own['number'];row['stepOwnerSHA']=own['sourceSHA']
     if any(q['sourceSHA']==sh for q in p['captions']):row['caption']=True
@@ -104,6 +114,7 @@ for d in index:
   if shape:
    for j,st in enumerate(source_steps):
     start=st['ordinal'];end=source_steps[j+1]['ordinal'] if j+1<len(source_steps) else len(units)
+    if st['role']=='unnumbered-ui-imperative':end=start+1
     if st['role']=='printed-numbered-imperative':end=min([end]+[x for x in boundaries if x>start])
     selected=[r for r in rows if r.get('stepOwnerSHA')==st['sourceSHA']]
     marker=next((r for r in selected if r.get('step')==st['number'] and r['sourceSHA']==st['sourceSHA']),None)
@@ -115,10 +126,19 @@ for d in index:
     missing=sum(H(x) not in observed for x in unique)+(end-start-rawCount)
     regions=[rect(native['units'][k],native['view']) for k in range(start,end)]
     regions=[r for r in regions if r]
+    # Source-page raster context is not a verified figure/action association.
+    # Keep the authored command in its genuine UI page context, no guessed
+    # in-image control position; the separate exact command is the only mark.
+    if st['role']=='unnumbered-ui-imperative':
+     for asset in p['assets']:
+      box=asset.get('box')
+      if not isinstance(box,list) or len(box)!=4:continue
+      context=rect({'boxes':[{'x':box[0],'y':box[1],'w':box[2]-box[0],'h':box[3]-box[1]}]},native['view'])
+      if context:regions.append(context)
     if not regions:continue
     x=max(0,min(r[0] for r in regions)-.01);y=max(0,min(r[1] for r in regions)-.01);right=min(1,max(r[0]+r[2] for r in regions)+.01);bottom=min(1,max(r[1]+r[3] for r in regions)+.01)
     group={'number':st['number'],'sourceRole':st['role'],'ownerSourceSHA':marker['sourceSHA'],'rows':[r['ordinal'] for r in selected],'heldCount':missing,'rect':[x,y,right-x,bottom-y],'photos':[]}
-    for pair in sourceIndex['records']:
+    for pair in ([] if st['role']=='unnumbered-ui-imperative' else sourceIndex['records']):
      lineage=pair.get('sourceLineage',{})
      if pair.get('sourceId')!=id or pair.get('sourceSHA')!=edition or pair.get('page')!=n or pair.get('step')!=st['number'] or pair.get('translationVerification')!='reviewed' or lineage.get('sourceOnly')!=True or lineage.get('operationAuthority')!=False:continue
      if not any(r['sourceSHA']==lineage.get('actionSHA') and r['targetSHA']==lineage.get('actionTargetSHA') for r in selected):continue

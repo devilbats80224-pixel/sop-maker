@@ -41,3 +41,22 @@ if __name__ == '__main__':
  assert numbered_operation('7. Model: PAS 5500/300') is None
  assert numbered_operation('6. Never remove stuck wafers by hand.') is None
  print('exact printed-number imperative role controls pass')
+
+# Explicit complete UI commands are not numbered by the author. An actual
+# source action plus a UI object is required; an isolated noun, descriptive
+# prose, safety reminder, or incomplete/referential sequence is not a step.
+ui_command=re.compile(r'^(?:please\s+)?(?:(?:click|press|select|choose|check|uncheck|enter|type)\b\s+\S|indicate\s+(?:the|which)\s+\S)',re.I)
+def unnumbered_ui_operation(s):
+ return bool(not numbered_source(s) and ui_command.match(s) and re.search(r'[.!?]\s*$',s) and not re.search(r'\.{3,}',s) and not re.match(r'^(?:check|select)\s+(?:list|box|button)\.?$',s,re.I))
+
+if __name__ == '__main__':
+ assert unnumbered_ui_operation('Select Job Definition, then select Modify Job.')
+ assert unnumbered_ui_operation('Click Exit when finished.')
+ assert unnumbered_ui_operation('Indicate the layers where you want to expose alignment marks.')
+ assert not unnumbered_ui_operation('Clean CMP Part')
+ assert not unnumbered_ui_operation('Ensure all procedures are conducted in accordance with manufacturer and safety guidelines.')
+ assert not unnumbered_ui_operation('Click Selection')
+ assert not unnumbered_ui_operation('1. Click Selection.')
+ assert not unnumbered_ui_operation('Select button.')
+ assert not unnumbered_ui_operation('Repeat all steps for each mark.')
+ print('exact unnumbered UI source controls pass')
