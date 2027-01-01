@@ -166,3 +166,15 @@ test('qualified Fo35 and OXS1 source notes add only missing accepted origins; OX
  const ox=page('tel-oxs-appnote',1),od=M.pageDraft(1,ox);assert.equal(inc.scopes[1].reviewSHA,'633cc19341061e0897ff4ac8e17c5ad8ad58dc788fb099bb54cfccee38b11ee1');assert.equal(ox.rows.find(r=>r.ordinal===12).sectionHeading,true);assert.equal(ox.rows.find(r=>r.ordinal===8).translation,'清潔前');assert.match(od.note,/FoamTec.*預防保養套件零組件/u);assert.equal(page('tel-oxs-appnote',2).heldCount,0);
  assert.equal(K.rows.length,3317,'no new concept or operation data');withdrawReferenceFollowups(I);
 });
+
+test('current qualified Cornell, RIT and two mounted Foamtec source notes close only exact missing owners, keeping Stepper6 held',()=>{
+ const inc=I.referenceProjectionFollowups[3];
+ assert.deepEqual(inc.scopes.map(s=>[s.sourceId,s.page,s.addedOrdinals]),[['asml-cornell-job-programming',5,[0,2,3]],['asml-cornell-job-programming',11,[1,2,6]],['asml-cornell-job-programming',12,[1,2,3]],['asml-cornell-stepper-training',5,[5]],['rit-asml',4,[8]],['asml-cornell-job-programming',7,[0,5]],['foamtec-14',4,[6,7,8,12]],['foamtec-18',5,[12,14,15]]]);
+ const cat=M.readCatalog(I,R.digestText),p=(id,n)=>cat.page(I.documents.find(d=>d.id===id),n);
+ for(const s of inc.scopes){const page=p(s.sourceId,s.page);assert.equal(page.heldCount,0);assert.equal(s.operationAuthority,false);assert.deepEqual(page.procedures,s.priorProcedures);for(const g of s.sourceGroups){const r=page.rows.find(r=>r.ordinal===g.ownerOrdinal);assert.equal(r.targetSHA,g.approvedTargetSHA);assert.equal(r.evidenceSHA,g.approvedOriginEvidenceSHA);assert.equal(g.approvedTargetSHA,g.currentObservedTargetSHA);}}
+ const stepper=p('asml-cornell-stepper-training',6);assert.equal(stepper.heldCount,4);assert.equal(stepper.heldSafetyCount,1);assert.equal(stepper.rows.some(r=>r.ordinal===0),false);
+ const j=p('asml-cornell-job-programming',11);assert.equal(j.rows.find(r=>r.ordinal===1).sectionHeading,true);assert.match(M.pageDraft(11,j).note,/標記／影像合併曝光說明/);assert.match(M.pageDraft(11,j).note,/逐一取消勾選 Layer 0/);
+ const r=p('rit-asml',4).rows.find(r=>r.ordinal===8);assert.equal(r.sectionHeading,true);assert.equal(r.step,undefined);
+ const f=p('foamtec-18',5),owner=f.rows.find(r=>r.ordinal===14),link=f.rows.find(r=>r.ordinal===16);assert.deepEqual(owner.sourceGroup.memberOrdinals,[14,15,16]);assert.equal(link.linkedOwnerOrdinal,14);assert.equal(link.targetSHA,owner.targetSHA);assert.equal(M.pageDraft(5,f).note.split(owner.translation).length-1,1);
+ assert.equal(K.rows.length,3317);withdrawReferenceFollowups(I);
+});
