@@ -8,7 +8,7 @@ const PIN={revision:'1cd86afb9a95c410a6038ab3b40d8b578c892266',files:{[MODEL]:[2
 const SHA=x=>crypto.createHash('sha256').update(x).digest('hex'),MAX=12*1024*1024,MAX_BODY=34*1024*1024;
 const safeText=(s,n=300)=>typeof s==='string'&&s.length<=n&&!/[\u0000-\u001f]/u.test(s),hex=s=>typeof s==='string'&&/^[a-f0-9]{64}$/u.test(s);
 const allowed=Object.freeze([...require('./public-assets.cjs'),'release.json']);
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.txt':'text/plain; charset=utf-8'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.wasm':'application/wasm','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.txt':'text/plain; charset=utf-8'};
 function decodeImage(x){
  if(!x||!hex(x.sha)||typeof x.data!=='string'||x.data.length>MAX*4/3+80)throw Error('invalid image');
  const m=x.data.match(/^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/u);if(!m)throw Error('invalid image');

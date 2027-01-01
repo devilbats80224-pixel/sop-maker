@@ -42,5 +42,6 @@
   "tests/parts-source-browser.cjs",
   "tests/f20-photo-source-browser.cjs",
   "tests/logbook-responsive-browser.cjs",
-  "tests/parts-photo-responsive-browser.cjs"
+  "tests/parts-photo-responsive-browser.cjs",
+  "tests/manual-pdf-source-browser.cjs"
 ]
