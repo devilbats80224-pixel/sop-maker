@@ -62,7 +62,7 @@
     const font=markFontSize(mark,w)*w,lines=String(text).split('\n'),unit=c=>/\s/u.test(c)?.5:(c.codePointAt(0)>0xffff?1.2:1),weight=l=>Array.from(l).reduce((n,c)=>n+unit(c),0);
     const max=Math.max(...lines.map(weight),3),pxWidth=Math.min(w*.92,max*font+14,Number.isFinite(wrapWidth)?wrapWidth*w:Infinity),available=Math.max(1,pxWidth-6);
     let wrapped=0;for(const line of lines){let row=0;wrapped++;for(const c of Array.from(line)){const advance=unit(c)*font;if(row+advance>available&&row>0){wrapped++;row=0;}row+=advance;}}
-    const pxHeight=wrapped*font*1.35+8;return {w:pxWidth/w,h:pxHeight/h,font,fits:pxHeight<=h*.85&&pxWidth>=font*2};
+    const pxHeight=wrapped*font*1.35+8;return {w:pxWidth/w,h:pxHeight/h,font,wrapped,fits:pxHeight<=h*.85&&pxWidth>=font*2};
   }
   // Bounded candidate search, outside every marked rectangle + existing labels.
   // Blank predicate is provided by sampling the ORIGINAL image, not a painted view.
@@ -78,10 +78,11 @@
     return null;
   }
   // Default size remains readable and selects the closest safe position on
-  // actual blank original geometry, with larger text breaking equal gaps.
+  // actual blank original geometry, balancing proximity against wrapped lines;
+  // larger text breaks equal readability costs.
   // Explicit user-selected sizes never shrink, and manually placed labels
   // are not automatically moved to accommodate another annotation.
-  function placeAnnotationLabel(m,text,w,h,blocked,blank){const initial=markFontSize(m,w),sizes=m.autoFontSize===true?[.035,.028,.023,.019,.016,.013,Math.max(.005,Math.max(15,Math.min(22,w*.016))/w)].filter((v,i,a)=>v<=.035&&a.indexOf(v)===i).sort((a,b)=>b-a):[initial];let first=null,best=null;const gap=r=>{const x=Math.max(0,m.rect.x-r.x-r.w,r.x-m.rect.x-m.rect.w)*w,y=Math.max(0,m.rect.y-r.y-r.h,r.y-m.rect.y-m.rect.h)*h;return Math.hypot(x,y);};for(const size of sizes){const natural=labelSize(text,w,h,{fontSize:size}),widths=m.autoFontSize===true?[natural.w,m.rect.x-4/w,1-m.rect.x-m.rect.w-4/w,m.rect.w].filter((v,i,a)=>v>0&&v<=natural.w&&a.indexOf(v)===i):[natural.w];for(const width of widths){const label=placeLabel(m.rect,labelSize(text,w,h,{fontSize:size},width),blocked,blank);if(!first&&label)first={label,size};if(label?.safe){const distance=gap(label);if(!best||distance<best.distance-1e-7)best={label,size,distance};}}}const choice=best||first;if(choice&&m.autoFontSize===true)m.fontSize=choice.size;return choice?.label??null;}
+  function placeAnnotationLabel(m,text,w,h,blocked,blank){const initial=markFontSize(m,w),sizes=m.autoFontSize===true?[.035,.028,.023,.019,.016,.013,Math.max(.005,Math.max(15,Math.min(22,w*.016))/w)].filter((v,i,a)=>v<=.035&&a.indexOf(v)===i).sort((a,b)=>b-a):[initial];let first=null,best=null;const gap=r=>{const x=Math.max(0,m.rect.x-r.x-r.w,r.x-m.rect.x-m.rect.w)*w,y=Math.max(0,m.rect.y-r.y-r.h,r.y-m.rect.y-m.rect.h)*h;return Math.hypot(x,y);};for(const size of sizes){const natural=labelSize(text,w,h,{fontSize:size}),widths=m.autoFontSize===true?[natural.w,m.rect.x-4/w,1-m.rect.x-m.rect.w-4/w,m.rect.w].filter((v,i,a)=>v>0&&v<=natural.w&&a.indexOf(v)===i):[natural.w];for(const width of widths){const dimensions=labelSize(text,w,h,{fontSize:size},width),label=placeLabel(m.rect,dimensions,blocked,blank);if(!first&&label)first={label,size};if(label?.safe){const distance=gap(label),readabilityCost=distance+dimensions.font*Math.max(0,dimensions.wrapped-1);if(!best||readabilityCost<best.readabilityCost-1e-7)best={label,size,distance,readabilityCost};}}}const choice=best||first;if(choice&&m.autoFontSize===true)m.fontSize=choice.size;return choice?.label??null;}
   const imageURL=/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
   function validate(input){if(!input||input.version!==1||typeof input.title!=='string'||!Array.isArray(input.steps)||!Array.isArray(input.trash))throw Error('不是有效的 SOP 備份');
     const ids=new Set(),hash=new Set();
@@ -213,7 +214,7 @@
     if(!step||!Array.isArray(marks)||!marks.length||marks.some(m=>!step.marks.includes(m)||m.autoFontSize!==true||!m.observed?.draft||m.observed.batchOriginal!==JSON.stringify({text:m.text,rect:m.rect,label:m.label,lineWidth:m.lineWidth,fontSize:m.fontSize,annotationVisible:m.annotationVisible,kind:m.kind,start:m.start,end:m.end})))return false;
     const target=new Set(marks),fixed=[...step.marks.filter(shapeVisible).map(m=>m.rect),...step.marks.filter(m=>!target.has(m)&&annotationHasText(m)&&m.label).map(m=>m.label)];
     const plan=order=>{const out=new Map(),reserved=[...fixed];for(const m of order){const q={...m},label=placeAnnotationLabel(q,annotationLabelText(step.marks,step.marks.indexOf(m)),step.w,step.h,reserved,blank);out.set(m,{label,fontSize:q.fontSize});if(label?.safe)reserved.push(label);}return out;};
-    const metric=out=>{const gaps=[];let safe=0;for(const [m,p]of out){if(!p.label?.safe)continue;safe++;const r=p.label,x=Math.max(0,m.rect.x-r.x-r.w,r.x-m.rect.x-m.rect.w)*step.w,y=Math.max(0,m.rect.y-r.y-r.h,r.y-m.rect.y-m.rect.h)*step.h;gaps.push(Math.hypot(x,y));}return [safe,-Math.max(0,...gaps),-gaps.reduce((a,b)=>a+b,0)];};
+    const metric=out=>{const gaps=[];let safe=0;for(const [m,p]of out){if(!p.label?.safe)continue;safe++;const r=p.label,x=Math.max(0,m.rect.x-r.x-r.w,r.x-m.rect.x-m.rect.w)*step.w,y=Math.max(0,m.rect.y-r.y-r.h,r.y-m.rect.y-m.rect.h)*step.h;const dimensions=labelSize(annotationLabelText(step.marks,step.marks.indexOf(m)),step.w,step.h,{fontSize:p.fontSize},r.w);gaps.push(Math.hypot(x,y)+dimensions.font*Math.max(0,dimensions.wrapped-1));}return [safe,-Math.max(0,...gaps),-gaps.reduce((a,b)=>a+b,0)];};
     const better=(a,b)=>{const x=metric(a),y=metric(b);for(let i=0;i<x.length;i++)if(Math.abs(x[i]-y[i])>1e-7)return x[i]>y[i];return false;};
     let best=new Map(marks.map(m=>[m,{label:m.label,fontSize:m.fontSize}]));for(const order of [marks,[...marks].reverse(),[...marks].sort((a,b)=>(b.label?.delta||0)-(a.label?.delta||0))]){const next=plan(order);if(better(next,best))best=next;}
     for(const [m,q]of best){m.label=q.label;m.fontSize=q.fontSize;}return true;
