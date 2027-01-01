@@ -207,7 +207,7 @@
           const raw=[];for(const x of xs)for(const y of [...top,...bottom])raw.push([x,y,'vertical']);for(const y of ys)for(const x of [...left,...right])raw.push([x,y,'horizontal']);
           if(m.label?.safe)raw.push([m.label.x,m.label.y,'existing']);
           for(const [x,y,axis] of raw){const l={x:clamp(x,0,1-z.w),y:clamp(y,0,1-z.h),w:z.w,h:z.h},id=[l.x,l.y,l.w,l.h,font].join(':');if(seen.has(id))continue;seen.add(id);if(!validRect(l)||[...hard,...reserved].some(b=>overlaps(l,b)))continue;
-            const table=sourcePlacementContext(step)?.essentialTableProofs?.find(v=>same(v.rowRect,r)||r.x>=v.rowRect.x&&r.x+r.w<=v.rowRect.x+v.rowRect.w+Number.EPSILON&&Math.abs(r.y-v.rowRect.y)<=Number.EPSILON&&Math.abs(r.h-v.rowRect.h)<=Number.EPSILON),header=table?.headerRect,overHeader=header&&axis==='vertical'&&horizontalOverlap(r,l)>0&&l.y+l.h<=header.y+Number.EPSILON&&Math.abs(header.y-l.y-l.h-dy)<=Number.EPSILON*4;
+            const table=sourcePlacementContext(step)?.essentialTableProofs?.find(v=>same(v.rowRect,r)||r.x>=v.rowRect.x&&r.x+r.w<=v.rowRect.x+v.rowRect.w+Number.EPSILON&&r.y>=v.rowRect.y&&r.y+r.h<=v.rowRect.y+v.rowRect.h+Number.EPSILON),header=table?.headerRect,overHeader=header&&axis==='vertical'&&horizontalOverlap(r,l)>0&&l.y+l.h<=header.y+Number.EPSILON&&Math.abs(header.y-l.y-l.h-dy)<=Number.EPSILON*4;
             // A whole-record label immediately above its own visible header
             // names the outlined row below. No connecting stroke may cross
             // the header/data. This is a source-proven association, not a
