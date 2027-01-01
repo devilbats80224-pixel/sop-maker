@@ -125,3 +125,10 @@ test('five cover pages distinguish equipment, original claims, kit labels and wh
  assert.ok(at('foamtec-07',19).roles.every(x=>x.kind==='result'));
  assert.equal(at('foamtec-35',24).memberOrdinals.join(','),'24,25');assert.ok(at('foamtec-35',17).roles.every(x=>x.kind==='condition'));assert.equal(at('foamtec-35',25),undefined);
 });
+test('seven new approved pages preserve authored marker correction and source-specific UI safety conditions',()=>{
+ for(const [id,p] of [['foamtec-02',1],['tel-lithius-pm',17],['uic-kla-p7',6],...[1,2,3,4].map(p=>['amat-p5000-arizona-pecvd',p])]){const r=I.rows.filter(x=>x.sourceId===id&&x.page===p);assert.ok(r.length,id);assert.ok(r.every(x=>!x.operationAuthority));}
+ const at=(id,p,o)=>I.rows.find(x=>x.sourceId===id&&x.page===p&&x.ordinal===o);
+ const d=P.sourceIndex.docs.find(x=>x.sourceId==='foamtec-02').pages[0];assert.equal(d.nativeMemberCount,27);assert.equal(d.nativeSourceSHA,'a2fdc130d2992410f26fd53890e0d89c062956c67c7d7804783fff276643ee1d');assert.ok(at('foamtec-02',1,22).roles.some(x=>x.label.includes('HT4513PD-10-1')));
+ assert.equal(at('uic-kla-p7',6,0).memberOrdinals.join(','),'0,1');assert.equal(at('uic-kla-p7',6,8).memberOrdinals.join(','),'8,9');
+ const id='amat-p5000-arizona-pecvd';assert.ok(at(id,1,1).roles.every(x=>x.kind==='condition'));assert.ok(at(id,2,2).roles.some(x=>x.kind==='condition'&&x.label.includes('來源限定')));assert.equal(at(id,3,4).memberOrdinals.join(','),'4,5');assert.ok(at(id,3,4).roles.some(x=>x.kind==='condition'&&x.label.includes('多片')));assert.ok(at(id,4,4).roles.every(x=>x.kind==='condition'));
+});
