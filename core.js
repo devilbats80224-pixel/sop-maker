@@ -196,9 +196,31 @@
     if(!annotationHasText(m))return null;const geometry=teachingGeometry(m,step.marks,step.w,step.h,numbers[index]),callout=group?.items.find(x=>x.index===index);
     return geometry.automatic&&(geometry.label||callout&&callout.text===annotationLabelText(step.marks,index,numbers))?{geometry,callout}:null;
   }
+  // Deliberate label movement is not source recognition. Preserve the chosen
+  // position/font, with a white backing on nonblank context. Actual source
+  // controls and other annotations still cannot be covered. An unknown frame
+  // may carry a user-positioned label, never a fabricated source match.
+  function manualLabelPlacement(step,m,rect,{regions=[],keys=[],blank=()=>false,existing=false}={}){
+    if(!step?.marks.includes(m)||!validRect(rect))return null;
+    const known=keys.length>0&&regions.length>0,shapes=step.marks.filter(shapeVisible).map(v=>v.rect),labels=step.marks.filter(v=>v!==m&&annotationHasText(v)&&v.label).map(v=>v.label),actual=regions.filter(validRect),blocked=[...shapes,...labels,...actual],label={x:rect.x,y:rect.y,w:rect.w,h:rect.h};
+    label.safe=!blocked.some(r=>overlaps(label,r));label.overlay=existing?rect.overlay===true:!blank(label);
+    label.manualPlacement={imageSHA:step.sha,sourceKeys:known?[...keys]:[],userDirected:true};
+    if(label.safe&&shapeVisible(m)){
+      const q=labelConnection(m.rect,label,step.w,step.h),other=[...shapes.filter(r=>r!==m.rect),...labels,...actual.filter(r=>!['x','y','w','h'].every(k=>r[k]===m.rect[k]))];
+      if(q.distance>markFontSize(m,step.w)*step.w*.7&&connectionSamples(q,step.w,step.h).every(r=>!other.some(b=>overlaps(r,b))&&(known||!existing&&blank(r))))label.localRoute=[q.a,q.b];
+    }
+    delete m.autoFontSize;m.label=label;
+    return {safe:label.safe,known,overlay:label.overlay,connected:!!label.localRoute};
+  }
   function teachingGeometry(m,marks,w,h,number){
     const label=m.label,original=m.observed?.batchOriginal||m.observed?.functionGeometry||m.observed?.manualGeometry,current=JSON.stringify({text:m.text,rect:m.rect,label:m.label,lineWidth:m.lineWidth,fontSize:m.fontSize,annotationVisible:m.annotationVisible,kind:m.kind,start:m.start,end:m.end}),sourceBound=original&&original===current&&['source-scoped-ui-state','source-scoped-ui-function','manual-pdf-source-reference'].includes(m.observed?.source),automatic=!!((m.observed?.draft||sourceBound)&&m.autoFontSize===true&&shapeVisible(m)&&(!original||original===current)),text=annotationHasText(m),safe=!!(text&&label&&label.safe!==false);
-    if(!automatic)return {label:safe?label:null,badge:null,number,leader:null,automatic:false};
+    if(!automatic){
+     const path=label?.manualPlacement?.userDirected&&label.localRoute,other=marks.filter(v=>v!==m&&shapeVisible(v)),leader=safe&&shapeVisible(m)&&Array.isArray(path)&&path.length>=2&&path.every(validPoint)&&onEdge(path[0],m.rect,w,h)&&onEdge(path.at(-1),label,w,h)&&routeSamples(path,w,h).every(r=>!other.some(v=>overlaps(r,v.rect)||v.label?.safe&&overlaps(r,v.label)))?{a:path[0],b:path.at(-1),path}:null;
+     // Without a proven route, a distant manual label still uses its optional
+     // matching number on the actual shape rather than an invented connector.
+     let badge=null;if(safe&&shapeVisible(m)&&number!==null&&label?.manualPlacement&&!leader&&labelConnection(m.rect,label,w,h).distance>markFontSize(m,w)*w*.7){const bh=Math.min(m.rect.h,Math.max(16,w*.020)/h),bw=Math.min(m.rect.w,Math.max(22,w*.028,numberLabel(number).length*w*.014)/w);badge={x:m.rect.x+m.rect.w-bw,y:m.rect.y,w:bw,h:bh};}
+     return {label:safe?label:null,badge,number,leader,automatic:false};
+    }
     const r=m.rect,q=safe?labelConnection(r,label,w,h):null,font=markFontSize(m,w)*w,other=marks.filter(v=>v!==m&&shapeVisible(v)),span=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*w,vertical=(a,b)=>Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y))*h,aligned=q&&(span(r,label)>=Math.min(font*.55,r.w*w,label.w*w)||vertical(r,label)>=Math.min(font*.55,r.h*h,label.h*h)),near=q&&aligned&&q.distance<=font*.7&&!other.some(v=>labelConnection(v.rect,label,w,h).distance<q.distance+font*.3&&(span(v.rect,label)>0||vertical(v.rect,label)>0));
     const stored=label?.connection,exact=q&&stored&&['a','b'].every(k=>validPoint(stored[k])&&Math.abs(stored[k].x-q[k].x)<1e-8&&Math.abs(stored[k].y-q[k].y)<1e-8);
     const path=label?.localRoute,local=safe&&Array.isArray(path)&&path.length>=2&&path.length<=3&&path.every(validPoint)&&onEdge(path[0],r,w,h)&&onEdge(path.at(-1),label,w,h)&&routeSamples(path,w,h).every(s=>!other.some(v=>overlaps(s,v.rect)||v.label?.safe&&overlaps(s,v.label)))?{a:path[0],b:path.at(-1),path}:null,leader=local||(!near&&exact&&q.distance>font*.7&&connectionSamples(q,w,h).every(s=>!other.some(v=>overlaps(s,v.rect)||v.label?.safe&&overlaps(s,v.label)))?stored:null);
@@ -601,6 +623,6 @@
     }
     return {imageSHA:step?.sha,candidates:items};
   }
-  const api={alignObservedRows,visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,markFontSize,setMarkFontSize,annotationVisible,annotationHasText,setAnnotationVisible,shapeVisible,setShapeVisible,clearMarkAnnotation,setAnnotationText,markNumberMode,setMarkNumber,markNumbers,setMarkNumberInStep,numberLabel,annotationLabelText,annotationActionText,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,reorderMark,labelSize,placeLabel,placeAnnotationLabel,teachingGeometry,teachingSnapshot,invalidateTeachingLabel,namedTeachingAnnotation,planLocalTeachingLanes,planRelevantTeachingLabels,teachingCallouts,presentationSideCallouts,teachingBandHTML,labelConnection,teachingLeaderSVG,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,lexiconPage,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,reflowCurrentAutomaticMarks,applyAutomaticDrafts,addOCRMark};
+  const api={alignObservedRows,visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,markFontSize,setMarkFontSize,annotationVisible,annotationHasText,setAnnotationVisible,shapeVisible,setShapeVisible,clearMarkAnnotation,setAnnotationText,markNumberMode,setMarkNumber,markNumbers,setMarkNumberInStep,numberLabel,annotationLabelText,annotationActionText,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,reorderMark,labelSize,placeLabel,placeAnnotationLabel,teachingGeometry,teachingSnapshot,invalidateTeachingLabel,namedTeachingAnnotation,planLocalTeachingLanes,planRelevantTeachingLabels,manualLabelPlacement,teachingCallouts,presentationSideCallouts,teachingBandHTML,labelConnection,teachingLeaderSVG,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,lexiconPage,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,reflowCurrentAutomaticMarks,applyAutomaticDrafts,addOCRMark};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopCore=api;
 })(globalThis);
