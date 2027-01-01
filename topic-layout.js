@@ -86,6 +86,10 @@ function topicMedia(topic,doc){
  return media.map(s=>({...s,marks:s.marks.map(m=>{const copy={...m,topicNumber:numbers[at++]};projectionNumbers.set(copy,copy.topicNumber);return copy;})}));
 }
 function originalSourceMark(m){return m.observed?.source==='source-scoped-ui-state'&&!m.observed.contextStale&&m.observed.batchOriginal===JSON.stringify({text:m.text,rect:m.rect,label:m.label,lineWidth:m.lineWidth,fontSize:m.fontSize,annotationVisible:m.annotationVisible,kind:m.kind,start:m.start,end:m.end});}
+// The source may already put a short result fact beside the red box. Do
+// not repeat that identical fact in the same event's own explanation.
+// Distinct facts and repeated observations in other events stay separate.
+function resultBeyondMark(result,text){const fact=String(text||'').trim();return String(result||'').split('；').map(x=>x.trim()).filter(x=>x!==fact).join('；');}
 function exportPlan(topic,doc,{width=1120,height=800,measure,separateEvidence=false}={}){
  const C=core(),media=topicMedia(topic,doc),pairMap=new Map((topic.steps||[]).map((x,i)=>[x.evidence,{...x,rowId:'source:'+x.evidence,number:-(i+1),role:'summary'}])),covered=new Set(),annotations=[],resultMarks=new Map();
  // Put the actual observed outcome on the associated after screenshot,
@@ -94,7 +98,7 @@ function exportPlan(topic,doc,{width=1120,height=800,measure,separateEvidence=fa
  if(!separateEvidence)for(const s of media)for(const m of s.marks.filter(C.annotationHasText)){const pair=pairMap.get(m.observed?.batchPairKey);if(pair?.result&&pair.imageIds?.[1]===s.id&&originalSourceMark(m)&&m.topicRole==='result'&&!resultMarks.has(pair.evidence))resultMarks.set(pair.evidence,m.topicMarkId);}
  for(const s of media)for(const m of s.marks.filter(C.annotationHasText)){const pair=pairMap.get(m.observed?.batchPairKey),first=pair&&!covered.has(pair.evidence);if(first)covered.add(pair.evidence);
   const sourceExplained=first&&!separateEvidence&&originalSourceMark(m)&&['action','function'].includes(m.topicRole),resultHere=pair&&resultMarks.get(pair.evidence)===m.topicMarkId,elsewhere=pair&&resultMarks.has(pair.evidence);
-  annotations.push({rowId:m.topicMarkId,markId:m.topicMarkId,number:m.topicNumber,action:sourceExplained?pair.action:m.text,result:m.observed?.contextStale?'保留使用者編輯；原圖片順序已變更，請核對適用性。':resultHere?pair.result:first&&!separateEvidence?(sourceExplained?(elsewhere?'':pair.result):[pair.action,elsewhere?'':pair.result].filter(Boolean).join('；')):'',imageIds:[s.id],role:m.topicRole});}
+  annotations.push({rowId:m.topicMarkId,markId:m.topicMarkId,number:m.topicNumber,action:sourceExplained?pair.action:m.text,result:m.observed?.contextStale?'保留使用者編輯；原圖片順序已變更，請核對適用性。':resultHere?resultBeyondMark(pair.result,m.text):first&&!separateEvidence?(sourceExplained?(elsewhere?'':pair.result):[pair.action,elsewhere?'':pair.result].filter(Boolean).join('；')):'',imageIds:[s.id],role:m.topicRole});}
  const sourceRows=[...pairMap.values()].filter(x=>separateEvidence||!covered.has(x.evidence));for(const s of media){if(!s.topicOwnsManual)continue;let note=s.note||'';for(const n of s.batchSourceNotes||[])if(typeof n.segment==='string'&&note.includes(n.segment)){if(observationSegment(s,n))sourceRows.push({rowId:'observation:'+s.id,number:null,action:n.segment.trim(),result:'',role:'summary',imageIds:[s.id]});note=note.replace(n.segment,'');}if(note.trim())sourceRows.push({rowId:'manual-note:'+s.id,number:null,action:note.trim(),result:s.batchEditedStale?'保留使用者修改的說明；原圖片順序已變更，請核對適用性。':'',role:'summary',imageIds:[s.id]});}
  const normalized=media.map(s=>{const factor=Math.min(1,width/s.w,(height-100)/s.h);return {...s,w:s.w*factor,h:s.h*factor};});
  const rows=[...sourceRows,...annotations],plan=planPages({...topic,steps:rows},normalized,{width,height,measure,minimumScale:.72}),out=[];
