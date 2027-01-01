@@ -55,3 +55,38 @@ test('fit-page needs actual document reduction in observed toolbar coordinates, 
  set(c,r(300,60,600,650,c.w,c.h));assert.match(U.pair(p,a,c,{visualFacts:facts})?.action||'',/適合整頁/);
  set(c,r(0,35,600,650,c.w,c.h));assert.equal(U.pair(p,a,c,{visualFacts:facts}),null,'clipped destination page not a proven fit result');
 });
+
+test('new synthetic orders and recycle states use source semantics, not guide screenshot hashes',()=>{
+ const U=require('../ui-form-reference.js'),p=require('../ui-form-reference-index.json').profiles.find(p=>p.responsiveParts);assert.ok(p);
+ for(const {mode,steps,visualFacts,controls} of require('./fixtures/parts-responsive-synthetic-ocr.json')){
+  const v=new Map(steps.map((s,i)=>[p.id+':'+s.sha,visualFacts[i]])),opts={visualFacts:v};
+  const expected=['新增訂單','儲存訂單','刪除整單','已刪除訂單','還原'],C=require('../core.js'),editable=steps.map(s=>({...s,marks:[]}));
+  for(let i=0;i<5;i++){assert.ok(!p.knownLegacyFrames.includes(steps[i].sha));const q=U.pair(p,steps[i],steps[i+1],opts);assert.ok(q,mode+' '+i);assert.ok(q.action.includes(expected[i]));for(let j=i;j<=i+1;j++)C.applyAutomaticDrafts(editable[j],q.marks.filter(x=>x.imageSHA===steps[j].sha),()=>true);const m=q.marks.find(x=>x.imageSHA===steps[i].sha&&x.kind==='control');assert.ok(m);assert.ok(editable[i].marks.some(z=>z.observed?.autoDraftKey===m.key),mode+' editable control survives previous result marking '+i);const [l,t,r,b]=controls[i][0].rect,{w,h}=steps[i],x=m.rect.x*w,y=m.rect.y*h,X=x+m.rect.w*w,Y=y+m.rect.h*h;assert.ok(Math.min(X,r)>Math.max(x,l)&&Math.min(Y,b)>Math.max(y,t),mode+' correct control '+i);if(i===4){const [L,T,R,B]=controls[i][1].rect;assert.ok(X<=L||x>=R||Y<=T||y>=B,mode+' does not mark irreversible deletion');}}
+  const wrongAmount=structuredClone(steps[2]);for(const c of wrongAmount.ocrReading.candidates)if(c.text.replace(/\s/g,'').includes('本單合計'))c.text=c.text.replace(/(?:750|875)\.00/,'999.00');assert.equal(U.pair(p,steps[1],wrongAmount,opts),null,'different visible saved amount must not establish source action');
+  const wrongOrder=structuredClone(steps[5]);for(const c of wrongOrder.ocrReading.candidates)c.text=c.text.replace(/第\s*2\s*單/g,'第 9 單');assert.equal(U.pair(p,steps[4],wrongOrder,opts),null,'different order number is not proof of restoring original order');
+  assert.equal(U.pair(p,steps[0],steps[0],opts),null);assert.equal(U.pair(p,steps[4],steps[2],{visualFacts:new Map()}),null,'reverse order needs correct source result');
+ }
+});
+
+test('new actual photo cutout images establish only the visible source workflow, including gradient export and real mask change',()=>{
+ const U=require('../ui-form-reference.js'),C=require('../core.js'),p=require('../ui-form-reference-index.json').profiles.find(p=>p.responsivePhotoCutout);assert.ok(p);
+ for(const {mode,steps,visualFacts,controls} of require('./fixtures/photo-responsive-synthetic-ocr.json')){
+  const opts={visualFacts:new Map(steps.map((s,i)=>[p.id+':'+s.sha,visualFacts[i]]))},editable=steps.map(s=>({...s,marks:[]}));
+  const expected=mode==='desktop'?['背景照片與前景照片','確認點背景去背模式','不是主體','往下查看','放大','匯出 PNG']:['背景照片與前景照片','確認點背景去背模式','不是主體','往下查看','放大','往上回到','匯出 PNG'];
+  for(let i=0;i<steps.length-1;i++){
+   assert.ok(!p.knownLegacyFrames.includes(steps[i].sha));const q=U.pair(p,steps[i],steps[i+1],opts);assert.ok(q,mode+' step '+i);assert.ok(q.action.includes(expected[i]));
+   for(let j=i;j<=i+1;j++)C.applyAutomaticDrafts(editable[j],q.marks.filter(m=>m.imageSHA===steps[j].sha),()=>true);
+   const source=q.marks.filter(m=>m.imageSHA===steps[i].sha&&m.kind==='control');
+   if([0,2,4,steps.length-2].includes(i)){assert.ok(source.length,mode+' missing control');for(const m of source){
+    assert.ok(editable[i].marks.some(z=>z.observed?.autoDraftKey===m.key),mode+' editable source mark');const {w,h}=steps[i],x=m.rect.x*w,y=m.rect.y*h,X=x+m.rect.w*w,Y=y+m.rect.h*h;assert.ok(controls[i].some(c=>{const [l,t,r,b]=c.rect;return Math.min(X,r)>Math.max(x,l)&&Math.min(Y,b)>Math.max(y,t);}),mode+' mark must overlap actual source control');
+   }}
+  }
+  assert.equal(U.pair(p,steps[0],steps[0],opts),null);const bad=new Map(opts.visualFacts),after=structuredClone(visualFacts[3]);after['photo-canvas'].values.forEach(z=>{z.observation=visualFacts[2]['photo-canvas'].values[0].observation;});bad.set(p.id+':'+steps[3].sha,after);assert.equal(U.pair(p,steps[2],steps[3],{visualFacts:bad}),null,'same unchanged canvas cannot prove mask removal');const missing=new Map(opts.visualFacts),last=structuredClone(visualFacts.at(-1));delete last['photo-export-status'];missing.set(p.id+':'+steps.at(-1).sha,last);assert.equal(U.pair(p,steps.at(-2),steps.at(-1),{visualFacts:missing}),null,'ordinary PNG help or download button alone is not successful export');
+ }
+});
+test('actual source gradient button requires independently matching ink, not orange color alone',()=>{
+ const U=require('../ui-form-reference.js'),fs=require('node:fs'),crypto=require('node:crypto'),dir=require('node:path').join(__dirname,'fixtures/photo-responsive-control-source'),r=require('./fixtures/photo-responsive-control-source/receipt.json').controls[0],p=require('../ui-form-reference-index.json').profiles.find(p=>p.responsivePhotoCutout).visualProbes.find(q=>q.kind==='css-gradient-role'),raw=fs.readFileSync(require('node:path').join(dir,r.file));
+ assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),r.rgbaSHA);assert.equal(U.sourceGradientRoles(raw,r.width,r.height,p).length,1);
+ const noInk=Uint8Array.from(raw);for(let i=0;i<noInk.length;i+=4)if(noInk[i]>225&&noInk[i+1]>225&&noInk[i+2]>225){noInk[i]=255;noInk[i+1]=125;noInk[i+2]=76;}
+ assert.equal(U.sourceGradientRoles(noInk,r.width,r.height,p).length,0);
+});

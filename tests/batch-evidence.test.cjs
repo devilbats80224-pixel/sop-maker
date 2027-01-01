@@ -13,3 +13,12 @@ test('only affected pair loses generated unchanged draft; user-modified marks st
 test('bounded prep pool yields ordered outputs and no more than resource width',async()=>{assert.equal(B.width({cores:2,memory:1}),1);assert.equal(B.width({cores:4,memory:4}),2);assert.equal(B.width({cores:8,memory:8}),3);let active=0,max=0;const result=await B.pool([1,2,3,4],2,async x=>{active++;max=Math.max(max,active);await new Promise(r=>setTimeout(r,3));active--;return x*2;});assert.deepEqual(result,[2,4,6,8]);assert.equal(max,2);});
 
 test('single-source comparison note remains across unrelated reorder, can update without duplication, and preserves a user edited note',()=>{const s={id:'observation',sha:'a'.repeat(64),kind:'image',note:'我的備註',marks:[]},other={id:'other',sha:'b'.repeat(64),kind:'image',note:'',marks:[]};assert.equal(B.setObservationNote(s,'比較參考：甲'),true);assert.equal(B.setObservationNote(s,'比較參考：甲'),false);assert.equal(s.note,'我的備註\n比較參考：甲');B.prune({steps:[other,s]});assert.match(s.note,/比較參考：甲/);assert.equal(B.setObservationNote(s,'比較參考：乙'),true);assert.equal(s.note,'我的備註\n比較參考：乙');s.note=s.note.replace('比較參考：乙','我自行改寫');B.setObservationNote(s,'');assert.equal(s.note,'我的備註\n我自行改寫');assert.equal(s.batchEditedStale,true);const t={...other,note:'',batchSourceNotes:[]};B.setObservationNote(t,'自動比較');B.setObservationNote(t,'');assert.equal(t.note,'');B.setObservationNote(t,'自動比較');t.sha='c'.repeat(64);B.prune({steps:[t]});assert.equal(t.note,'');});
+test('explicitly separate image groups are individual source topics, not invented cross-topic actions',()=>{
+ const mk=(id,g)=>({id,sha:id.repeat(64),kind:'image',w:100,h:100,...(g?{sourceTopicId:g}:{})});
+ const a=mk('a','one'),b=mk('b','one'),c=mk('c','two'),d=mk('d','two'),q=mk('e');
+ const rows=B.plan([a,b,c,d,q],null,null).pairs;
+ assert.deepEqual(rows.map(r=>[r.before.id,r.after.id]),[['a','b'],['c','d'],['d','e']]);
+ assert.equal(rows[0].basis,'generic-v2:end');
+ assert.deepEqual([...B.pairKeys([a,b,c,d,q])],rows.map(r=>r.key));
+ assert.equal(B.plan([a,{...b,sourceTopicId:undefined},c,d,q],null,null).pairs.length,4,'untagged adjacency remains ordinary evidence');assert.equal(B.plan([{...a,sourceTopicId:undefined,groupId:'page-one'},{...b,sourceTopicId:undefined,groupId:'page-two'}],null,null).pairs.length,1,'visual page grouping is not a semantic source boundary');
+});

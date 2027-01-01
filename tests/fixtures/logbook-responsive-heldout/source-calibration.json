@@ -1,0 +1,76 @@
+{
+  "commit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+  "sourcePackageSHA": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+  "mode": "actual source standalone builtin synthetic record; not heldout input",
+  "outward": 0,
+  "frames": [
+    {
+      "device": "desktop",
+      "key": "edit",
+      "file": "desktop-edit.png",
+      "sha": "9c25ae400332cab6beff1ea974b915f9dcab8b7012573493ec745eb7b79844b6",
+      "cropFile": "desktop-edit-control.png",
+      "cropSHA": "cd9bc8e3dd7e71976a6ce3f695877cde5477c9e05b9082e2a29dfcbc9112e590",
+      "bounds": {
+        "x": 202.78125,
+        "y": 420.234375,
+        "width": 44,
+        "height": 40
+      },
+      "expected": "編輯",
+      "width": 1180,
+      "height": 880
+    },
+    {
+      "device": "desktop",
+      "key": "cancel-edit",
+      "file": "desktop-cancel-edit.png",
+      "sha": "bf24b9d247ea89fa432e3a69cfa4ba2ff69182c0a02e3d117f9d4cef47e45ca8",
+      "cropFile": "desktop-cancel-edit-control.png",
+      "cropSHA": "8b72abeb2180bd3a51b10292b510f83fc9a82a628e794a7fdc3d309a11de0db4",
+      "bounds": {
+        "x": 263.375,
+        "y": 419.921875,
+        "width": 76,
+        "height": 40
+      },
+      "expected": "取消編輯",
+      "width": 1180,
+      "height": 880
+    },
+    {
+      "device": "mobile",
+      "key": "edit",
+      "file": "mobile-edit.png",
+      "sha": "a4c525cbe2b1d83f19ce9bac529c0667eac891a1f4eb3d78864c3a989d4f028b",
+      "cropFile": "mobile-edit-control.png",
+      "cropSHA": "e376eef409733ca04ae6cdcb2383ee221440d07be8407f4334534bd461b3a607",
+      "bounds": {
+        "x": 76.21875,
+        "y": 406.296875,
+        "width": 44,
+        "height": 40
+      },
+      "expected": "編輯",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "device": "mobile",
+      "key": "cancel-edit",
+      "file": "mobile-cancel-edit.png",
+      "sha": "ab3e7078793f94104698048c4da449e7e546e0a42c59213e055c951dacbcf139",
+      "cropFile": "mobile-cancel-edit-control.png",
+      "cropSHA": "3dde946141067960d784e22ea9881bc0b29ca49683ef8bd8e4dd338d88bcd31e",
+      "bounds": {
+        "x": 136.8125,
+        "y": 406.078125,
+        "width": 76,
+        "height": 40
+      },
+      "expected": "取消編輯",
+      "width": 393,
+      "height": 852
+    }
+  ]
+}

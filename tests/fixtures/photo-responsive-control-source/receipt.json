@@ -1,0 +1,39 @@
+{
+  "sourceSHA": "f919570056e6f3c7dd131dbe22387b8c2f02dcb9a07f70d81a0421e3a1e509a2",
+  "controls": [
+    {
+      "id": "png",
+      "selector": "#btnExportPng",
+      "sha": "1669f6be97ad4e1c32d9e87a162edb4351e08961cbf56d6675773ee7b90faeaf",
+      "width": 97,
+      "height": 45,
+      "sourceSHA": "f919570056e6f3c7dd131dbe22387b8c2f02dcb9a07f70d81a0421e3a1e509a2",
+      "file": "png-gradient.rgba",
+      "rgbaSHA": "43cfa50fb2cb1044c9080d04191930896d903e3a26e9f727dd05ab00476c467c"
+    },
+    {
+      "id": "zoom",
+      "selector": "#btnPreviewZoomIn",
+      "sha": "fb3eef1befb30ffaf596db5eabbba0bf40d54d10a3b3edb7bd5a40cb42bb6713",
+      "width": 49,
+      "height": 34,
+      "sourceSHA": "f919570056e6f3c7dd131dbe22387b8c2f02dcb9a07f70d81a0421e3a1e509a2",
+      "file": "zoom.rgba",
+      "rgbaSHA": "087078d6b50f20210170d4160aa0849eab3fdfe22334e0cb1a4d5b5e60687081"
+    },
+    {
+      "id": "old-status",
+      "file": "old-status.rgba",
+      "width": 88,
+      "height": 20,
+      "sourceImageSHA": "379a77214cfe51a714e93e5bb1da340de5830b8eb1c24d33ca07a1afed35e435",
+      "sourceCrop": [
+        44,
+        817,
+        132,
+        837
+      ],
+      "rgbaSHA": "579888f21469791ef45b6d56e7c36776302ebad80777c95488789cba59cdf8ad"
+    }
+  ]
+}
