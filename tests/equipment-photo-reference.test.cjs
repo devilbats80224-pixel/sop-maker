@@ -131,3 +131,9 @@ test('cover photos require printed before-after; logo and vector are never separ
  for(const id of ['foamtec-30','foamtec-18','foamtec-06'])assert.equal(I.cases.find(x=>x.sourceId===id&&x.page===1).role,'before-after-states');
  assert.equal(I.cases.filter(x=>x.sourceId==='kla-arizona-p15'&&x.page===1).length,0);
 });
+test('eleven original photos distinguish common caption, before-after and covered package marks',()=>{
+ for(const [id,p,n] of [['foamtec-07',8,4],['foamtec-08',1,3],['foamtec-08',11,4],['foamtec-11',1,0]])assert.equal(I.observations.filter(x=>x.sourceId===id&&x.page===p).length,n);
+ assert.equal(I.cases.find(x=>x.sourceId==='foamtec-08'&&x.page===1).role,'before-after-states');
+ assert.ok(I.cases.find(x=>x.sourceId==='foamtec-08'&&x.page===11&&x.figures.join(',')==='40,41').role==='shared-source-caption');
+ assert.ok(I.cases.find(x=>x.sourceId==='foamtec-07'&&x.page===8&&x.figures.join(',')==='24,25').role==='shared-source-caption');
+});
