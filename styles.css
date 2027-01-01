@@ -44,3 +44,7 @@
 
 /* The revised file review needs no page-wide horizontal scrolling. */
 .office-review-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block:12px}.office-review-controls label{flex:1 1 220px}.office-review-controls button{white-space:normal}.office-review-list>section{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:10px;overflow-wrap:anywhere}.office-review-list p{margin:6px 0}
+
+#marks .teaching-leader{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3} .teaching-badge-editor{position:absolute;background:#d00019;color:white;font-weight:700;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:4}
+
+#teaching-band-editor{max-width:100%;margin:auto}.teaching-band{position:relative;max-width:100%;margin:auto;container-type:inline-size;background:white}.teaching-band-label{position:absolute;color:#c00013;font-weight:800;line-height:1.1;white-space:nowrap;text-align:center}#teaching-band-editor .arrow-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

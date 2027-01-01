@@ -1,0 +1,161 @@
+{
+  "desktop": [
+    {
+      "file": "context-desktop-main-other-03.png",
+      "sha": "42a56ecee36b7a35e62b2c472a1abadc169638aec516157f7001db57b855f601",
+      "title": "檢視可量測其他氣體"
+    },
+    {
+      "file": "context-desktop-main-reverse-04.png",
+      "sha": "ccb8507592cd965adff5344d2125daf77bebd396044ae0748240884ab3c9fea2",
+      "title": "以紙帶編號反查氣體"
+    },
+    {
+      "file": "context-desktop-main-overview-05.png",
+      "sha": "8efd1d8ef5b10b56169a70a540e210f8a796e3a369fdbbe359e3a67a6cdf87b8",
+      "title": "檢視資料總覽"
+    },
+    {
+      "file": "context-desktop-main-management-06.png",
+      "sha": "91328b0636f4e18b95f080291b93eb78de2bb4069a90a87b00c9cda34da47da5",
+      "title": "資料管理與備份入口"
+    },
+    {
+      "file": "context-desktop-query-display-08.png",
+      "sha": "67500651d75afe83b6169745bcdc0e7dd179057f5e7b6e6ede06cf003101a3a5",
+      "title": "設定查詢結果顯示方式"
+    },
+    {
+      "file": "context-desktop-overview-actions-09.png",
+      "sha": "ddc0fe7f67dd9170fa393291d5a340dcc0b60efe0bcef80126b7e1fd8a6bfd0e",
+      "title": "新增及儲存資料"
+    },
+    {
+      "file": "context-desktop-overview-row-10.png",
+      "sha": "add78e7c9b0472830d42ea734f7ba6e5aba9790d1a2522c57bb706158a42b413",
+      "title": "刪除資料列"
+    },
+    {
+      "file": "context-desktop-field-create-01.png",
+      "sha": "36f21dd176801114c7920ff232488f954a199cc69ae56a549dfed7f822fac0f9",
+      "title": "新增欄位"
+    },
+    {
+      "file": "context-desktop-field-order-02.png",
+      "sha": "8f90629da60aedd016009bd5ed8f36d342bf440162655d94a40cb3b5ec19998b",
+      "title": "調整欄位設定"
+    },
+    {
+      "file": "context-desktop-field-color-03.png",
+      "sha": "3f8ed60569e80a607dcf3657047f0a4ca7fe78c36157390cb757985d1550d092",
+      "title": "設定欄位背景色"
+    },
+    {
+      "file": "context-desktop-field-values-04.png",
+      "sha": "6d256d1dc9477015f94b90bb76484af0d2a0e48977f605603e2778489de61047",
+      "title": "管理欄位預設內容"
+    },
+    {
+      "file": "context-desktop-photo-selection-15.png",
+      "sha": "2af60594b8e7fc04ad72b4fd901a754dbb23878e55ff99ac96b0aefd73d035fb",
+      "title": "管理照片與顯示方式"
+    },
+    {
+      "file": "context-desktop-image-viewer-17.png",
+      "sha": "6bc0be24ca73a420d852de7ec106abbed67faef4d087f32037a9cc3216b17c9b",
+      "title": "檢視及縮放照片"
+    },
+    {
+      "file": "native-backup-selected.png",
+      "sha": "75ecb7d055303dc0ae1c2c2e85f66fb46478f573350ef58644437914f0479dae",
+      "title": "選取完整設定備份檔"
+    },
+    {
+      "file": "context-desktop-backup-restore-result-05.png",
+      "sha": "3a73ed08b7e6ad929849f93ae2d2ac87c171ada612c7480594fe20855425154e",
+      "title": "核對備份還原結果"
+    },
+    {
+      "file": "recycle-desktop.png",
+      "sha": "13d5d921bc9d5a9f96f32ae2ddd15dfa907d6373f46cf02bae57f64b13c0beb9",
+      "title": "回收區及還原資料"
+    }
+  ],
+  "mobile": [
+    {
+      "file": "context-mobile-main-other-03.png",
+      "sha": "f2c568a02dbf0796436f0ebc7b2be226686107e8541289bd5adf50e866f53d0b",
+      "title": "檢視可量測其他氣體"
+    },
+    {
+      "file": "context-mobile-main-reverse-04.png",
+      "sha": "bef27cc1a1bd388b9b548679810703ce8f2d957fb87a272e368df8b8a2a56aa6",
+      "title": "以紙帶編號反查氣體"
+    },
+    {
+      "file": "context-mobile-main-management-06.png",
+      "sha": "ea240467e3b17b0fb19ce87dfd5f1782e986701d2bc2c19d9c37e3499c438ec6",
+      "title": "資料管理與備份入口"
+    },
+    {
+      "file": "context-mobile-query-display-08.png",
+      "sha": "e83190ccdc35ca161d37c4ce401064512e6290c659cd2cf796019d1d08db2c31",
+      "title": "設定查詢結果顯示方式"
+    },
+    {
+      "file": "context-mobile-overview-actions-09.png",
+      "sha": "1a52e91e0050f483316b56f09e2136b1c8039ea1df4491d0d4127818715251b6",
+      "title": "新增及儲存資料"
+    },
+    {
+      "file": "context-mobile-overview-actions-10.png",
+      "sha": "31d2b8c5875931ec6dc4d371abe9e7ebc2d9b0ee880d0aad0df89cc6efc82095",
+      "title": "新增及儲存資料"
+    },
+    {
+      "file": "context-mobile-overview-row-11.png",
+      "sha": "ee293845ceb5f0d074492ab8131dbd09084ab1a431cdb40f84473e23e950c487",
+      "title": "刪除資料列"
+    },
+    {
+      "file": "context-mobile-field-create-01.png",
+      "sha": "8841306122f98f5a2be3ecfc3720108091669e9355cfa644f3907815a07c7db0",
+      "title": "新增及調整欄位"
+    },
+    {
+      "file": "context-mobile-field-color-03.png",
+      "sha": "0be57da69b344d8878dc323efbe1ec19943c85042af721e6c0b1bd97f6694566",
+      "title": "設定欄位背景色"
+    },
+    {
+      "file": "context-mobile-field-values-04.png",
+      "sha": "37372ce85667414f20372440c2f55305f1f7968c7c8f96c89b9ca35526bd0358",
+      "title": "管理欄位預設內容"
+    },
+    {
+      "file": "context-mobile-photo-selection-15.png",
+      "sha": "0ce1086235fa08c68af764a68675d8738d9f12baee1d8dafec17e955df1f8984",
+      "title": "選擇及管理照片"
+    },
+    {
+      "file": "context-mobile-photo-selection-16.png",
+      "sha": "ff415d2d77b6fe69382a3ddb87e3125723467102a686f4cb5ee6193a9901bf52",
+      "title": "選擇及管理照片"
+    },
+    {
+      "file": "context-mobile-photo-actions-17.png",
+      "sha": "917aebceb76b02ffc2b6aea46fc6d0f20126fe7c1addd98501da0c89e2be8d00",
+      "title": "刪除目前項目照片"
+    },
+    {
+      "file": "context-mobile-image-viewer-18.png",
+      "sha": "3b7bf077b7257ffb4057fc8cbdcffa57d4a84474ea9a4f12064a56495ad37988",
+      "title": "檢視及縮放照片"
+    },
+    {
+      "file": "recycle-mobile.png",
+      "sha": "97cdc6e2e0d8f3153ca5f3a9475ed088afb6a77455debe7cc2b73074d2d53c79",
+      "title": "回收區及還原資料"
+    }
+  ]
+}

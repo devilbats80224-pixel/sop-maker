@@ -21,6 +21,7 @@
   "tests/office-roundtrip-browser.cjs",
   "tests/gas-variant-browser.cjs",
   "tests/gas-responsive-browser.cjs",
+  "tests/gas-keyword-source-browser.cjs",
   "tests/gas-modal-browser.cjs",
   "tests/gas-admin-browser.cjs",
   "tests/gas-recycle-browser.cjs",
@@ -34,8 +35,12 @@
   "tests/sop-browser-mobile-refresh-browser.cjs",
   "tests/dense-guide-layout-browser.cjs",
   "tests/construction-source-browser.cjs",
+  "tests/construction-responsive-browser.cjs",
   "tests/additive-source-browser.cjs",
+  "tests/additive-responsive-browser.cjs",
   "tests/logbook-source-browser.cjs",
   "tests/parts-source-browser.cjs",
-  "tests/f20-photo-source-browser.cjs"
+  "tests/f20-photo-source-browser.cjs",
+  "tests/logbook-responsive-browser.cjs",
+  "tests/parts-photo-responsive-browser.cjs"
 ]

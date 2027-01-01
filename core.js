@@ -41,12 +41,13 @@
   function setAnnotationVisible(m,v){if(!m||typeof v!=='boolean'||!v&&!shapeVisible(m))return false;m.annotationVisible=v;return true;}
   function setAnnotationText(m,text){if(!m||typeof text!=='string'||!shapeVisible(m)&&!text.trim())return false;m.text=text;return true;}
   function clearMarkAnnotation(m){if(!m||!shapeVisible(m))return false;m.text='';m.label=null;m.annotationVisible=false;return true;}
+  const numberLabel=n=>n===null?'':String(n)+'.';
   const validCustomNumber=n=>Number.isSafeInteger(n)&&n>0;
   function markNumberMode(m){return ['auto','custom','none'].includes(m?.numberMode)?m.numberMode:annotationHasText(m)?'auto':'none';}
   function setMarkNumber(m,mode,value){if(!m||!['auto','custom','none'].includes(mode)||mode==='custom'&&!validCustomNumber(value))return false;m.numberMode=mode;if(mode==='custom')m.customNumber=value;return true;}
   function markNumbers(marks){let at=0;return marks.map(m=>{const mode=markNumberMode(m);if(mode==='none')return null;at++;return mode==='custom'&&validCustomNumber(m.customNumber)?m.customNumber:at;});}
-  function annotationLabelText(marks,index,numbers=markNumbers(marks)){const m=marks[index];if(!annotationHasText(m))return '';const n=numbers[index];return (n===null?'':n+' ')+m.text;}
-  function annotationActionText(marks,index,numbers=markNumbers(marks)){const m=marks[index];if(!annotationHasText(m))return '';const n=numbers[index];return (n===null?'':n+'．')+m.text;}
+  function annotationLabelText(marks,index,numbers=markNumbers(marks)){const m=marks[index];if(!annotationHasText(m))return '';const n=numbers[index];return (n===null?'':n+'. ')+m.text;}
+  function annotationActionText(marks,index,numbers=markNumbers(marks)){const m=marks[index];if(!annotationHasText(m))return '';const n=numbers[index];return (n===null?'':n+'. ')+m.text;}
   function markFontSize(m,w){return validFontSize(m?.fontSize)?m.fontSize:Math.max(15,Math.min(22,w*.016))/w;}
   function setMarkFontSize(m,v){if(!m||!validFontSize(v))return false;m.fontSize=v;delete m.autoFontSize;return true;}
   function addEllipse(step,r){const m=addMark(step,r);if(m)m.kind='ellipse';return m;}
@@ -82,13 +83,157 @@
   // larger text breaks equal readability costs.
   // Explicit user-selected sizes never shrink, and manually placed labels
   // are not automatically moved to accommodate another annotation.
-  function placeAnnotationLabel(m,text,w,h,blocked,blank){const initial=markFontSize(m,w),sizes=m.autoFontSize===true?[.035,.028,.023,.019,.016,.013,Math.max(.005,Math.max(15,Math.min(22,w*.016))/w)].filter((v,i,a)=>v<=.035&&a.indexOf(v)===i).sort((a,b)=>b-a):[initial];let first=null,best=null;const gap=r=>{const x=Math.max(0,m.rect.x-r.x-r.w,r.x-m.rect.x-m.rect.w)*w,y=Math.max(0,m.rect.y-r.y-r.h,r.y-m.rect.y-m.rect.h)*h;return Math.hypot(x,y);};for(const size of sizes){const natural=labelSize(text,w,h,{fontSize:size}),widths=m.autoFontSize===true?[natural.w,m.rect.x-4/w,1-m.rect.x-m.rect.w-4/w,m.rect.w].filter((v,i,a)=>v>0&&v<=natural.w&&a.indexOf(v)===i):[natural.w];for(const width of widths){const dimensions=labelSize(text,w,h,{fontSize:size},width),label=placeLabel(m.rect,dimensions,blocked,blank);if(!first&&label)first={label,size};if(label?.safe){const distance=gap(label),readabilityCost=distance+dimensions.font*Math.max(0,dimensions.wrapped-1);if(!best||readabilityCost<best.readabilityCost-1e-7)best={label,size,distance,readabilityCost};}}}const choice=best||first;if(choice&&m.autoFontSize===true)m.fontSize=choice.size;return choice?.label??null;}
+  function placeAnnotationLabel(m,text,w,h,blocked,blank){const initial=markFontSize(m,w),sizes=m.autoFontSize===true?[.035,.028,.023,.019,.016,.013,Math.max(.005,Math.max(15,Math.min(22,w*.016))/w)].filter((v,i,a)=>v<=.035&&a.indexOf(v)===i).sort((a,b)=>b-a):[initial];let first=null,best=null;const gap=r=>{const x=Math.max(0,m.rect.x-r.x-r.w,r.x-m.rect.x-m.rect.w)*w,y=Math.max(0,m.rect.y-r.y-r.h,r.y-m.rect.y-m.rect.h)*h;return Math.hypot(x,y);};for(const size of sizes){const natural=labelSize(text,w,h,{fontSize:size}),widths=m.autoFontSize===true?[natural.w,m.rect.x-4/w,1-m.rect.x-m.rect.w-4/w,m.rect.w].filter((v,i,a)=>v>0&&v<=natural.w&&a.indexOf(v)===i):[natural.w];for(const width of widths){const dimensions=labelSize(text,w,h,{fontSize:size},width),label=placeLabel(m.rect,dimensions,blocked,blank);if(!first&&label)first={label,size};if(label?.safe){const distance=gap(label),readabilityCost=distance+dimensions.font*Math.max(0,dimensions.wrapped-1);if(!best||readabilityCost<best.readabilityCost-1e-7)best={label,size,distance,readabilityCost};}}}const choice=best||first;if(choice&&m.autoFontSize===true)m.fontSize=choice.size;if(choice?.label)planTeachingProof(m,choice.label,w,h,blocked,blank);return choice?.label??null;}
+  // Automatic teaching labels must unambiguously belong to their own control.
+  // A distant label is retained only with a source-pixel-proven connector.
+  function labelConnection(r,l,w,h){
+    const axis=(a,b,c,d)=>b<c?[b,c]:d<a?[a,d]:[(Math.max(a,c)+Math.min(b,d))/2,(Math.max(a,c)+Math.min(b,d))/2];
+    const [ax,bx]=axis(r.x,r.x+r.w,l.x,l.x+l.w),[ay,by]=axis(r.y,r.y+r.h,l.y,l.y+l.h);
+    return {a:{x:ax,y:ay},b:{x:bx,y:by},distance:Math.hypot((ax-bx)*w,(ay-by)*h)};
+  }
+  function connectionSamples(q,w,h){
+    const n=Math.max(1,Math.ceil(q.distance/3)),out=[];
+    for(let i=1;i<n;i++){const x=q.a.x+(q.b.x-q.a.x)*i/n,y=q.a.y+(q.b.y-q.a.y)*i/n;out.push({x:clamp(x-1/w,0,1-2/w),y:clamp(y-1/h,0,1-2/h),w:2/w,h:2/h});}return out;
+  }
+  function planTeachingProof(m,l,w,h,blocked,blank){
+    if(!l||!shapeVisible(m))return;
+    const q=labelConnection(m.rect,l,w,h),font=markFontSize(m,w)*w;
+    if(l.safe&&q.distance>font*.7&&connectionSamples(q,w,h).every(r=>blank(r)&&!blocked.some(b=>b!==m.rect&&overlaps(b,r))))l.connection={a:q.a,b:q.b};
+    // A compact badge in a genuine adjacent empty patch is preferred; if the
+    // interface is packed, the fallback lies inside its own marked region.
+    const bh=Math.min(.06,Math.max(13,w*.014)/h),bw=Math.min(.10,Math.max(19,w*.021)/w),r=m.rect;
+    const ax=r.x+r.w/2,edge={a:{x:ax,y:r.y+r.h},b:{x:ax,y:1},distance:(1-r.y-r.h)*h};if(edge.distance>=0&&connectionSamples(edge,w,h).every(a=>blank(a)&&!blocked.some(b=>b!==r&&overlaps(a,b))))l.edgeCallout=edge.a;
+    const candidates=[[r.x,r.y-bh],[r.x+r.w-bw,r.y-bh],[r.x,r.y+r.h],[r.x+r.w-bw,r.y+r.h],[r.x-bw,r.y],[r.x+r.w,r.y]];
+    for(const [x,y]of candidates){const b={x,y,w:bw,h:bh};if(validRect(b)&&!blocked.some(a=>overlaps(a,b))&&!overlaps(l,b)&&blank(b)){l.badge=b;break;}}
+  }
+  function routeSamples(points,w,h){return points.slice(1).flatMap((b,i)=>{const a=points[i];return connectionSamples({a,b,distance:Math.hypot((a.x-b.x)*w,(a.y-b.y)*h)},w,h);});}
+  function onEdge(p,r,w,h){return validPoint(p)&&p.x>=r.x-1/w&&p.x<=r.x+r.w+1/w&&p.y>=r.y-1/h&&p.y<=r.y+r.h+1/h&&(Math.min(Math.abs(p.x-r.x),Math.abs(p.x-r.x-r.w))*w<=1||Math.min(Math.abs(p.y-r.y),Math.abs(p.y-r.y-r.h))*h<=1);}
+  // Source-safe local routing for two neighboring controls below a broader
+  // control. The broader label moves only if it is a newly generated draft.
+  // Two independent lanes end at the corresponding red label, never at
+  // another control. No filename, source title or control word is required.
+  function planLocalTeachingLanes(step,added,blank,lineBlank=blank){
+    const w=step.w,h=step.h,marks=step.marks,nums=markNumbers(marks),auto=added.filter(m=>m.autoFontSize===true&&m.observed?.draft&&shapeVisible(m)&&annotationHasText(m)&&!isArrow(m)&&markNumberMode(m)!=='none');
+    for(const left of auto)for(const right of auto){
+      const l=left.rect,r=right.rect;if(l.x>=r.x||Math.abs(r.x-l.x-l.w)*w>Math.max(l.h,r.h)*h*.35||Math.min(l.y+l.h,r.y+r.h)-Math.max(l.y,r.y)<Math.min(l.h,r.h)*.7)continue;
+      if(teachingGeometry(left,marks,w,h,nums[marks.indexOf(left)]).label&&teachingGeometry(right,marks,w,h,nums[marks.indexOf(right)]).label)continue;
+      const above=auto.find(m=>m!==left&&m!==right&&m.rect.x<=l.x+1/w&&m.rect.x+m.rect.w>r.x+r.w&&m.rect.y+m.rect.h<=Math.min(l.y,r.y)+1/h&&Math.min(l.y,r.y)-m.rect.y-m.rect.h<=Math.max(l.h,r.h));
+      if(!above)continue;const a=above.rect,rows=[left,right,above],fixed=marks.filter(m=>!rows.includes(m)&&annotationHasText(m)&&m.label?.safe).map(m=>m.label),shapes=marks.filter(shapeVisible).map(m=>m.rect);
+      const x0=r.x+r.w+Math.max(8,w*.009)/w,x1=a.x+a.w-3/w,slot=(x1-x0)/3,top=Math.min(l.y,r.y),bottom=Math.max(l.y+l.h,r.y+r.h),minFont=Math.max(14,w*.013);
+      if(slot<=0)continue;
+      const texts=rows.map(m=>annotationLabelText(marks,marks.indexOf(m),nums)),upper=Math.min(w*.032,(bottom-top)*h*.62,...texts.map(t=>slot*w*.90/Math.max(1,Array.from(t).length)));
+      for(let font=Math.floor(upper);font>=minFont;font--){
+       const sizes=texts.map(t=>labelSize(t,w,h,{fontSize:font/w},slot*.96));if(sizes.some(v=>!v.fits||v.w>slot||v.wrapped>1))continue;
+       for(const pad of [10,7,5,3]){
+        const laneY=bottom+pad/h,upperY=top+Math.max(2,(bottom-top)*h*.14)/h,xs=rows.map((_,i)=>x0+i*slot),labels=[{x:xs[0],y:bottom+3/h-sizes[0].h*.84,w:sizes[0].w,h:sizes[0].h,safe:true},{x:xs[1],y:top+2/h,w:sizes[1].w,h:sizes[1].h,safe:true},{x:xs[2],y:a.y+a.h+3/h,w:sizes[2].w,h:sizes[2].h,safe:true}];
+        if(labels.some((q,i)=>!validRect(q)||!blank(q)||[...shapes,...fixed,...labels.filter((_,j)=>j!==i)].some(b=>overlaps(q,b))))continue;
+        if(laneY>=labels[0].y+labels[0].h||upperY>=labels[0].y-2/h||upperY<=labels[1].y||upperY>=labels[1].y+labels[1].h)continue;
+        const leftStart={x:l.x+l.w/2,y:l.y+l.h},rightStart={x:r.x+r.w,y:upperY},paths=[[leftStart,{x:leftStart.x,y:laneY},{x:labels[0].x,y:laneY}],[rightStart,{x:labels[1].x,y:upperY}]];
+        const clean=paths.every((path,i)=>routeSamples(path,w,h).every(q=>lineBlank(q,rows[i].rect)&&![...shapes.filter(b=>b!==rows[i].rect),...fixed,...labels.filter((_,j)=>j!==i)].some(b=>overlaps(q,b))));
+        if(!clean)continue;
+        labels[0].localRoute=paths[0];labels[1].localRoute=paths[1];for(const [i,m]of rows.entries()){m.label=labels[i];m.fontSize=font/w;}return true;
+       }
+      }
+    }return false;
+  }
+  // For generated annotations the evidence protects the controls/results and
+  // any explicit source-owned photo, not every visible pixel in the image.
+  // Place the label on irrelevant content if necessary, using a white backing
+  // and a separate geometrically bound leader. Manual markings never move.
+  function planRelevantTeachingLabels(step,added,protectedRegions=[],blank=()=>false){
+    const w=step.w,h=step.h,marks=step.marks,nums=markNumbers(marks);
+    const auto=added.filter(m=>m.autoFontSize===true&&m.observed?.draft&&shapeVisible(m)&&annotationHasText(m)&&!isArrow(m));
+    if(!auto.length)return false;
+    const sameRect=(a,b)=>['x','y','w','h'].every(k=>Math.abs(a[k]-b[k])<1e-8);
+    const shapes=marks.filter(shapeVisible).map(m=>m.rect),protectedRects=protectedRegions.filter(validRect),fixed=marks.filter(m=>!auto.includes(m)&&annotationHasText(m)&&m.label?.safe).map(m=>m.label),reserved=[...fixed],routes=[];
+    const inRow=(a,b)=>a!==b&&Math.min(a.rect.y+a.rect.h,b.rect.y+b.rect.h)-Math.max(a.rect.y,b.rect.y)>=Math.min(a.rect.h,b.rect.h)*.5&&Math.max(0,a.rect.x-b.rect.x-b.rect.w,b.rect.x-a.rect.x-a.rect.w)*w<=Math.max(a.rect.h,b.rect.h)*h;
+    const rank=m=>auto.some(v=>inRow(m,v));
+    const order=[...auto].sort((a,b)=>Number(rank(b))-Number(rank(a))||a.rect.y-b.rect.y||a.rect.x-b.rect.x);
+    for(const m of order){
+      const r=m.rect,t=annotationLabelText(marks,marks.indexOf(m),nums),hard=[...shapes,...protectedRects],foreign=hard.filter(q=>!sameRect(q,r)),old=m.label,oldFont=markFontSize(m,w);
+      const dense=rank(m),okLabel=q=>validRect(q)&&![...hard,...reserved,...routes].some(b=>overlaps(q,b,.002));
+      const cleanPath=path=>routeSamples(path,w,h).every(p=>![...foreign,...reserved,...routes].some(q=>overlaps(p,q)));
+      const accept=(label,font,path)=>{if(!okLabel(label)||!cleanPath(path))return false;m.label={...label,safe:true,overlay:!blank(label),localRoute:path};m.fontSize=font/w;reserved.push(m.label);routes.push(...routeSamples(path,w,h));return true;};
+      let done=false;
+      // A cluster of neighboring controls must point downward separately.
+      // Start at distinct bottom-edge anchors; choose actual free rectangles
+      // and do not permit one leader to cross another or another annotation.
+      for(const font of [...new Set([Math.max(22,w*.026),Math.max(18,w*.020),Math.max(16,w*.016)].map(x=>Math.min(w*.08,x)))].sort((a,b)=>b-a)){
+       if(done)break;const dims=labelSize(t,w,h,{fontSize:font/w});if(!dims.fits)continue;
+       const ax=r.x+r.w/2,ay=r.y+r.h,spacing=Math.max(3,font*.35)/h;
+       const centers=[ax,ax+dims.w*.45,ax-dims.w*.45,ax+dims.w*.9,ax-dims.w*.9,ax+dims.w*1.35,ax-dims.w*1.35];
+       const offsets=[spacing,spacing+dims.h*.65,spacing+dims.h,spacing+dims.h*1.55,spacing+dims.h*2.15];
+       if(dense)for(const dy of offsets){for(const cx of centers){const label={x:clamp(cx-dims.w/2,0,1-dims.w),y:ay+dy,w:dims.w,h:dims.h},end={x:clamp(ax,label.x+1/w,label.x+label.w-1/w),y:label.y},start={x:ax,y:ay},path=[start,end];if(accept(label,font,path)){done=true;break;}}if(done)break;}
+       if(done)break;
+       // Existing blank, unambiguous source label remains preferred.
+       if(!dense&&old?.safe&&oldFont*w>=font*.88&&labelSize(t,w,h,{fontSize:oldFont},old.w).wrapped===1&&okLabel(old)){const q=labelConnection(r,old,w,h);if(q.distance>0&&cleanPath([q.a,q.b])){done=accept({...old},oldFont*w,[q.a,q.b]);if(done)break;}}
+       const candidates=[];
+       for(const dy of offsets)for(const cx of centers){const x=clamp(cx-dims.w/2,0,1-dims.w);candidates.push({x,y:ay+dy,w:dims.w,h:dims.h},{x,y:r.y-dims.h-dy,w:dims.w,h:dims.h});}
+       for(const dy of offsets)for(const y of [r.y,r.y+r.h/2-dims.h/2,r.y+r.h-dims.h]){const dx=dy*h/w;candidates.push({x:r.x+r.w+dx,y:clamp(y,0,1-dims.h),w:dims.w,h:dims.h},{x:r.x-dims.w-dx,y:clamp(y,0,1-dims.h),w:dims.w,h:dims.h});}
+       for(const label of candidates){const q=labelConnection(r,label,w,h);if(q.distance>0&&accept(label,font,[q.a,q.b])){done=true;break;}}
+      }
+      if(!done){m.label=old?{...old,safe:false}:null;m.fontSize=oldFont;}
+    }
+    return true;
+  }
+  const teachingSnapshot=m=>JSON.stringify({text:m.text,rect:m.rect,label:m.label,lineWidth:m.lineWidth,fontSize:m.fontSize,annotationVisible:m.annotationVisible,kind:m.kind,start:m.start,end:m.end});
+  // Collision invalidation is an internal layout change, not a human edit.
+  // Re-seal only a current untouched source-generated mark; never rebrand
+  // a genuine edit or context-stale mark as automatically generated.
+  function invalidateTeachingLabel(m){
+    if(!m?.label||m.label.safe===false)return false;
+    const o=m.observed,field=o?.source==='source-scoped-ui-state'?'batchOriginal':o?.source==='source-scoped-ui-function'?'functionGeometry':null,owned=field&&m.autoFontSize===true&&!o.contextStale&&o[field]===teachingSnapshot(m);
+    m.label.safe=false;if(owned)m.observed={...o,[field]:teachingSnapshot(m)};return true;
+  }
+  function namedTeachingAnnotation(step,m,index,numbers=markNumbers(step.marks),group=teachingCallouts(step,numbers)){
+    if(!annotationHasText(m))return null;const geometry=teachingGeometry(m,step.marks,step.w,step.h,numbers[index]),callout=group?.items.find(x=>x.index===index);
+    return geometry.automatic&&(geometry.label||callout&&callout.text===annotationLabelText(step.marks,index,numbers))?{geometry,callout}:null;
+  }
+  function teachingGeometry(m,marks,w,h,number){
+    const label=m.label,original=m.observed?.batchOriginal||m.observed?.functionGeometry,current=JSON.stringify({text:m.text,rect:m.rect,label:m.label,lineWidth:m.lineWidth,fontSize:m.fontSize,annotationVisible:m.annotationVisible,kind:m.kind,start:m.start,end:m.end}),sourceBound=original&&original===current&&['source-scoped-ui-state','source-scoped-ui-function'].includes(m.observed?.source),automatic=!!((m.observed?.draft||sourceBound)&&m.autoFontSize===true&&shapeVisible(m)&&(!original||original===current)),text=annotationHasText(m),safe=!!(text&&label&&label.safe!==false);
+    if(!automatic)return {label:safe?label:null,badge:null,number,leader:null,automatic:false};
+    const r=m.rect,q=safe?labelConnection(r,label,w,h):null,font=markFontSize(m,w)*w,other=marks.filter(v=>v!==m&&shapeVisible(v)),span=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*w,vertical=(a,b)=>Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y))*h,aligned=q&&(span(r,label)>=Math.min(font*.55,r.w*w,label.w*w)||vertical(r,label)>=Math.min(font*.55,r.h*h,label.h*h)),near=q&&aligned&&q.distance<=font*.7&&!other.some(v=>labelConnection(v.rect,label,w,h).distance<q.distance+font*.3&&(span(v.rect,label)>0||vertical(v.rect,label)>0));
+    const stored=label?.connection,exact=q&&stored&&['a','b'].every(k=>validPoint(stored[k])&&Math.abs(stored[k].x-q[k].x)<1e-8&&Math.abs(stored[k].y-q[k].y)<1e-8);
+    const path=label?.localRoute,local=safe&&Array.isArray(path)&&path.length>=2&&path.length<=3&&path.every(validPoint)&&onEdge(path[0],r,w,h)&&onEdge(path.at(-1),label,w,h)&&routeSamples(path,w,h).every(s=>!other.some(v=>overlaps(s,v.rect)||v.label?.safe&&overlaps(s,v.label)))?{a:path[0],b:path.at(-1),path}:null,leader=local||(!near&&exact&&q.distance>font*.7&&connectionSamples(q,w,h).every(s=>!other.some(v=>overlaps(s,v.rect)||v.label?.safe&&overlaps(s,v.label)))?stored:null);
+    const visible=safe&&(near||leader)?label:null;
+    let badge=null;if(number!==null&&(!visible||leader&&!leader.path)){
+      const saved=label?.badge;
+      if(validRect(saved)&&!marks.some(v=>shapeVisible(v)&&overlaps(v.rect,saved)||v.label?.safe&&overlaps(v.label,saved)))badge=saved;
+      else {const bh=Math.min(r.h,Math.max(16,w*.020)/h),bw=Math.min(r.w,Math.max(22,w*.028,numberLabel(number).length*w*.014)/w);badge={x:r.x+r.w-bw,y:r.y,w:bw,h:bh};}
+    }
+    return {label:visible,leader,badge,number,automatic:true};
+  }
+  function teachingCallouts(s,numbers=effectiveExportNumbers(s.marks)){
+    const w=s.w,h=s.h,marks=s.marks,eligible=marks.map((m,i)=>({m,i,n:numbers[i],g:teachingGeometry(m,marks,w,h,numbers[i]),a:m.label?.edgeCallout})).filter(v=>v.g.automatic&&v.n!==null&&annotationHasText(v.m)&&validPoint(v.a)&&Math.abs(v.a.x-v.m.rect.x-v.m.rect.w/2)<1e-8&&Math.abs(v.a.y-v.m.rect.y-v.m.rect.h)<1e-8&&connectionSamples({a:v.a,b:{x:v.a.x,y:1},distance:(1-v.a.y)*h},w,h).every(r=>!marks.some(m=>m!==v.m&&shapeVisible(m)&&overlaps(r,m.rect))));
+    eligible.sort((a,b)=>a.a.x-b.a.x);
+    // Adjacent controls on the same row need separate, readable callouts.
+    // Only the source-proven clear exit to the image edge may carry a line.
+    const groups=[];for(const v of eligible){const last=groups.at(-1),p=last?.at(-1),r=v.m.rect,q=p?.m.rect;if(p&&Math.min(r.y+r.h,q.y+q.h)-Math.max(r.y,q.y)>=Math.min(r.h,q.h)*.5&&(r.x-q.x-q.w)*w<=Math.max(markFontSize(v.m,w),markFontSize(p.m,w))*w)last.push(v);else groups.push([v]);}
+    const group=groups.filter(g=>g.length>=2).sort((a,b)=>b.length-a.length)[0]||[];
+    // Complete every untouched source-generated named annotation. If the
+    // protected geometry leaves no local lane, use a readable red band.
+    // A real clear edge is connected; otherwise the attached number is
+    // paired with the same full red text, never an isolated-number fallback.
+    const remaining=marks.map((m,i)=>({m,i,n:numbers[i],g:teachingGeometry(m,marks,w,h,numbers[i]),a:m.label?.edgeCallout})).filter(v=>v.g.automatic&&v.n!==null&&annotationHasText(v.m)&&!v.g.label&&!group.some(q=>q.i===v.i));
+    const selected=[...group,...remaining].sort((a,b)=>(a.a?.x??a.m.rect.x+a.m.rect.w/2)-(b.a?.x??b.m.rect.x+b.m.rect.w/2));
+    if(!selected.length)return null;
+    const maxText=Math.max(...selected.map(v=>Array.from(numberLabel(v.n)+' '+v.m.text).length)),preferred=Math.max(22,w*.028),slots=Math.max(1,Math.floor(w/(preferred*maxText+14))),cols=Math.min(selected.length,slots),slot=1/cols,font=Math.min(preferred,slot*w*.9/maxText),rowHeight=(font*1.5+Math.max(12,font*.8))/h,rows=Math.ceil(selected.length/cols),height=rowHeight*rows;
+    const items=selected.map((v,i)=>{const row=Math.floor(i/cols),column=i%cols,connected=!!(row===0&&validPoint(v.a)&&eligible.some(q=>q.i===v.i)),cx=(column+.5)*slot,cy=1+row*rowHeight+rowHeight*.40;return {mark:v.m,index:v.i,number:v.n,text:numberLabel(v.n)+' '+v.m.text,connected,a:connected?v.a:null,b:connected?{x:v.a.x,y:1}:null,c:{x:cx,y:cy},label:{x:column*slot+slot*.03,y:cy,w:slot*.94,h:rowHeight*.60},font:font/w};});
+    return {items,height};
+  }
+
+  function teachingBandHTML(s,group=teachingCallouts(s)){
+    if(!group)return '';const {w,h}=s,H=group.height*h;
+    const lines=group.items.filter(v=>v.connected).map(v=>'<line x1="'+v.b.x*w+'" y1="0" x2="'+v.c.x*w+'" y2="'+(v.c.y-1)*h+'" stroke="#d00019" stroke-width="'+Math.max(1,w*.0018)+'"/>').join('');
+    return '<div class="teaching-band" style="width:'+w+'px;aspect-ratio:'+w+'/'+H+'"><svg viewBox="0 0 '+w+' '+H+'" class="arrow-art">'+lines+'</svg>'+group.items.map(v=>'<div class="teaching-band-label" style="'+styleRect({...v.label,y:(v.label.y-1)/group.height,h:v.label.h/group.height})+';font-size:'+v.font*100+'cqw">'+html(v.text)+'</div>').join('')+'</div>';
+  }
+  function teachingLeaderSVG(q,w,h){return q?'<svg class="arrow-art teaching-leader" viewBox="0 0 '+w+' '+h+'" aria-label="註解連線"><polyline points="'+(q.path||[q.a,q.b]).map(p=>p.x*w+','+p.y*h).join(' ')+'" stroke="#d00019" stroke-width="'+Math.max(1,w*.0018)+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>':'';}
   const imageURL=/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
   function validate(input){if(!input||input.version!==1||typeof input.title!=='string'||!Array.isArray(input.steps)||!Array.isArray(input.trash))throw Error('不是有效的 SOP 備份');
     const ids=new Set(),hash=new Set();
     for(const s of [...input.steps,...input.trash]){if(!s||typeof s.id!=='string'||ids.has(s.id)||typeof s.title!=='string'||typeof s.note!=='string'||!Array.isArray(s.marks))throw Error('備份內有不正確的步驟');
       if(isText(s)){if(s.marks.length||s.data||s.sha)throw Error('文字步驟格式不正確');ids.add(s.id);continue;}
-      if(s.groupId!==undefined&&(typeof s.groupId!=='string'||!s.groupId||s.groupId.length>160))throw Error('圖片群組格式不正確');if((s.kind&&s.kind!=='image')||typeof s.sha!=='string'||!/^([a-f0-9]{64})$/.test(s.sha)||hash.has(s.sha)||!imageURL.test(s.data)||!Number.isInteger(s.w)||!Number.isInteger(s.h)||s.w<=0||s.h<=0)throw Error('備份內有不正確或重複的截圖');
+      if(s.sourceTopicId!==undefined&&(typeof s.sourceTopicId!=='string'||!s.sourceTopicId||s.sourceTopicId.length>160))throw Error('來源主題格式不正確');if(s.groupId!==undefined&&(typeof s.groupId!=='string'||!s.groupId||s.groupId.length>160))throw Error('圖片群組格式不正確');if((s.kind&&s.kind!=='image')||typeof s.sha!=='string'||!/^([a-f0-9]{64})$/.test(s.sha)||hash.has(s.sha)||!imageURL.test(s.data)||!Number.isInteger(s.w)||!Number.isInteger(s.h)||s.w<=0||s.h<=0)throw Error('備份內有不正確或重複的截圖');
       if(s.sourceTime!==undefined&&!validTime(s.sourceTime))throw Error('圖片時間資料不正確');if(s.visualTransition!==undefined&&!validVisualTransition(s.visualTransition,s.sha))throw Error('畫面比較備份不正確');if(s.ocrRefinement!==undefined&&!validRefinement(s.ocrRefinement,s.sha))throw Error('局部辨識備份不正確');if(s.dismissedAutoDraftKeys!==undefined&&(!Array.isArray(s.dismissedAutoDraftKeys)||s.dismissedAutoDraftKeys.length>1000||s.dismissedAutoDraftKeys.some(k=>!short(k))))throw Error('已取消的草稿格式不正確');if(s.ocrReading!==undefined){const r=s.ocrReading;if(!short(r?.recipe)||r.imageSHA!==s.sha||validateOCR(r,s.sha).length!==r.candidates.length)throw Error('圖片辨識備份不正確');}ids.add(s.id);hash.add(s.sha);const markids=new Set();
       for(const m of s.marks){if(m?.kind!==undefined&&!['box','ellipse','arrow'].includes(m.kind))throw Error('標記形狀不正確');if(m?.lineWidth!==undefined&&!validLineWidth(m.lineWidth))throw Error('線條粗細不正確');if(m?.fontSize!==undefined&&!validFontSize(m.fontSize))throw Error('文字大小不正確');if(m?.autoFontSize!==undefined&&typeof m.autoFontSize!=='boolean')throw Error('自動文字大小設定不正確');if(m?.annotationVisible!==undefined&&typeof m.annotationVisible!=='boolean')throw Error('註解顯示設定不正確');if(m?.shapeVisible!==undefined&&typeof m.shapeVisible!=='boolean'||!shapeVisible(m)&&!annotationHasText(m))throw Error('圖形顯示設定不正確');if(m?.numberMode!==undefined&&!['auto','custom','none'].includes(m.numberMode)||m?.customNumber!==undefined&&!validCustomNumber(m.customNumber)||m?.numberMode==='custom'&&!validCustomNumber(m.customNumber))throw Error('註解編號不正確');if(isArrow(m)&&(!validPoint(m.start)||!validPoint(m.end)||arrowLength(m.start,m.end,s.w,s.h)<=0||!['x','y','w','h'].every(k=>Math.abs(m.rect?.[k]-arrowRect(m.start,m.end,s.w,s.h)[k])<1e-8)))throw Error('箭頭座標不正確');if(!m||typeof m.id!=='string'||markids.has(m.id)||!validRect(m.rect)||typeof m.text!=='string'||(m.label!==null&&!validRect(m.label)))throw Error('備份內有不正確的紅框');markids.add(m.id);}
     }
@@ -97,10 +242,10 @@
   }
   const html = t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const styleRect=r=>`left:${r.x*100}%;top:${r.y*100}%;width:${r.w*100}%;height:${r.h*100}%`;
-  function markHTML(m,j,marks,w,h,numbers){const n=numbers[j],text=annotationLabelText(marks,j,numbers),safe=!!(text&&m.label&&m.label.safe!==false),needsBadge=n!==null&&!safe;let shape='';if(shapeVisible(m)){if(isArrow(m))shape=arrowSVG(m,w,h)+(needsBadge?'<span class="badge" style="left:'+m.start.x*100+'%;top:'+m.start.y*100+'%">'+n+'</span>':'');else shape='<div class="box'+(isEllipse(m)?' ellipse':'')+'" style="'+styleRect(m.rect)+(m.lineWidth!==undefined?';--stroke:max(1px,'+(markLineWidth(m)*100)+'cqw)':'')+'">'+(needsBadge?'<span class="badge">'+n+'</span>':'')+'</div>';}return shape+(safe?'<div class="label" style="'+styleRect(m.label)+';--f:'+markFontSize(m,w)*100+'cqw">'+html(text)+'</div>':'');}
-  function imageMarkHTML(s){const numbers=effectiveExportNumbers(s.marks);return s.marks.map((m,j)=>markHTML(m,j,s.marks,s.w,s.h,numbers)).join('');}
-  function imageActionHTML(s){const numbers=effectiveExportNumbers(s.marks),rows=s.marks.flatMap((m,j)=>annotationHasText(m)&&(!m.label||m.label.safe===false)?['<p>'+html(annotationActionText(s.marks,j,numbers))+'</p>']:[]);return rows.length?'<div class="actions">'+rows.join('')+'</div>':'';}
-  function legacyExportHTML(doc){return '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+html(doc.title)+'</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1100px;margin:auto;padding:20px;color:#142235}h1{font-size:1.9rem}section{margin:24px 0;break-inside:avoid-page}h2{font-size:1.2rem}.plane{position:relative;max-width:100%;margin:auto;container-type:inline-size}.plane img{width:100%;display:block;height:auto}.box,.label{position:absolute;box-sizing:border-box}.arrow-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.box{border:var(--stroke,max(2px,.35cqw)) solid #d00019}.box.ellipse{border-radius:50%}.badge{position:absolute;left:0;top:-1em;background:#d00019;color:white;border-radius:3px;padding:0 .2em;font-size:clamp(9px,1.8cqw,22px);font-weight:bold;line-height:1.15}.label{color:#c00013;font-size:var(--f);font-weight:800;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}.label.unsafe{background:white;border:1px dashed #c00013}.hint{color:#38516c;font-size:.9rem}.actions{padding-left:1.4rem}.print{padding:10px 16px;border:1px solid #ccc;background:white;border-radius:8px}@media print{.print{display:none}body{padding:0}section{break-inside:avoid-page}}@media(max-width:600px){body{padding:10px}.plane{overflow:auto}.label{min-width:0}.actions{font-size:.95rem}}</style><h1>'+html(doc.title)+'</h1><button class="print" onclick="print()">列印／PDF</button>'+stepGroups(doc.steps).map((group,i)=>'<section><h2>'+String(i+1)+'．'+html(group[0].title)+'</h2>'+group.map((s,k)=>isText(s)?'<p>'+html(s.note).replace(/\n/g,'<br>')+'</p>':(k?'<h3>'+html(s.title)+'</h3>':'')+'<div class="plane" style="width:'+s.w+'px"><img src="'+s.data+'" alt="'+html(s.title)+'">'+imageMarkHTML(s)+'</div>'+(s.note?'<p>'+html(s.note).replace(/\n/g,'<br>')+'</p>':'')+imageActionHTML(s)).join('')+'</section>').join('')+'</html>';}
+  function markHTML(m,j,marks,w,h,numbers,callout){const n=numbers[j],text=annotationLabelText(marks,j,numbers),g=teachingGeometry(m,marks,w,h,n),safe=!!g.label&&!callout,needsBadge=n!==null&&!safe&&!g.automatic;let shape='';if(shapeVisible(m)){if(isArrow(m))shape=arrowSVG(m,w,h)+(needsBadge?'<span class="badge" style="left:'+m.start.x*100+'%;top:'+m.start.y*100+'%">'+numberLabel(n)+'</span>':'');else shape='<div class="box'+(isEllipse(m)?' ellipse':'')+'" style="'+styleRect(m.rect)+(m.lineWidth!==undefined?';--stroke:max(1px,'+(markLineWidth(m)*100)+'cqw)':'')+'">'+(needsBadge?'<span class="badge">'+numberLabel(n)+'</span>':'')+'</div>';}return shape+teachingLeaderSVG(callout?.connected?{a:callout.a,b:callout.b}:callout?null:g.leader,w,h)+(g.badge&&(!callout||!callout.connected)?'<span class="badge teaching-badge" style="'+styleRect(g.badge)+';top:'+g.badge.y*100+'%;font-size:'+Math.min(g.badge.h*h/w*.72,g.badge.w/Math.max(1,numberLabel(n).length)*.83)*100+'cqw;line-height:1;text-align:center;padding:0">'+numberLabel(n)+'</span>':'')+(safe?'<div class="label" style="'+styleRect(g.label)+(g.label.overlay?';background:white':'')+';--f:'+markFontSize(m,w)*100+'cqw">'+html(text)+'</div>':'');}
+  function imageMarkHTML(s){const numbers=effectiveExportNumbers(s.marks),group=teachingCallouts(s,numbers);return s.marks.map((m,j)=>markHTML(m,j,s.marks,s.w,s.h,numbers,group?.items.find(v=>v.index===j))).join('');}
+  function imageActionHTML(s){const numbers=effectiveExportNumbers(s.marks),group=teachingCallouts(s,numbers),rows=s.marks.flatMap((m,j)=>annotationHasText(m)&&!group?.items.some(v=>v.index===j)&&!teachingGeometry(m,s.marks,s.w,s.h,numbers[j]).label?['<p>'+html(annotationActionText(s.marks,j,numbers))+'</p>']:[]);return rows.length?'<div class="actions">'+rows.join('')+'</div>':'';}
+  function legacyExportHTML(doc){return '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+html(doc.title)+'</title><style>body{font:16px/1.65 system-ui,sans-serif;max-width:1100px;margin:auto;padding:20px;color:#142235}h1{font-size:1.9rem}section{margin:24px 0;break-inside:avoid-page}h2{font-size:1.2rem}.plane{position:relative;max-width:100%;margin:auto;container-type:inline-size}.plane img{width:100%;display:block;height:auto}.box,.label{position:absolute;box-sizing:border-box}.arrow-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.box{border:var(--stroke,max(2px,.35cqw)) solid #d00019}.box.ellipse{border-radius:50%}.badge{position:absolute;left:0;top:-1em;background:#d00019;color:white;border-radius:3px;padding:0 .2em;font-size:clamp(9px,1.8cqw,22px);font-weight:bold;line-height:1.15}.label{color:#c00013;font-size:var(--f);font-weight:800;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}.teaching-band{position:relative;max-width:100%;margin:auto;container-type:inline-size;background:white}.teaching-band-label{position:absolute;color:#c00013;font-weight:800;line-height:1.1;text-align:center;white-space:nowrap}.label.unsafe{background:white;border:1px dashed #c00013}.hint{color:#38516c;font-size:.9rem}.actions{padding-left:1.4rem}.print{padding:10px 16px;border:1px solid #ccc;background:white;border-radius:8px}@media print{.print{display:none}body{padding:0}section{break-inside:avoid-page}}@media(max-width:600px){body{padding:10px}.plane{overflow:auto}.label{min-width:0}.actions{font-size:.95rem}}</style><h1>'+html(doc.title)+'</h1><button class="print" onclick="print()">列印／PDF</button>'+stepGroups(doc.steps).map((group,i)=>'<section><h2>'+String(i+1)+'．'+html(group[0].title)+'</h2>'+group.map((s,k)=>isText(s)?'<p>'+html(s.note).replace(/\n/g,'<br>')+'</p>':(k?'<h3>'+html(s.title)+'</h3>':'')+'<div class="plane" style="width:'+s.w+'px"><img src="'+s.data+'" alt="'+html(s.title)+'">'+imageMarkHTML(s)+'</div>'+teachingBandHTML(s)+(s.note?'<p>'+html(s.note).replace(/\n/g,'<br>')+'</p>':'')+imageActionHTML(s)).join('')+'</section>').join('')+'</html>';}
   function effectiveExportNumbers(marks){const normal=markNumbers(marks);return marks.map((m,i)=>{const n=globalThis.SopTopicLayout?.projectionNumber(m);return n===null||validCustomNumber(n)?n:normal[i];});}
   function exportHTML(doc){
     const T=globalThis.SopTopicLayout;if(!T||!doc.topicDrafts?.length)return legacyExportHTML(doc);
@@ -109,13 +254,14 @@
      const source=topic.status==='reference'?'原廠方法參考，非現場動作證明。':topic.status==='review'?'仍需核對實際操作；未確認項目不當成指令。':'';
      const pages=T.exportPlan(topic,doc,{measure:T.browserMeasure});
      for(const page of pages){
-      const summary=page.steps.filter(x=>x.role==='summary').map(x=>'<li>'+html(x.action||'操作尚待核對')+(x.result?'；'+html(x.result):'')+'</li>').join('');
-      const noteList=page.steps.filter(x=>x.role!=='summary').map(m=>'<li'+(m.number===null?' style="list-style:none"':' value="'+m.number+'"')+'>'+html(m.action)+(m.result?'；'+html(m.result):'')+'</li>').join('');
-      const content=page.media.map(({step:s})=>{const single=legacyExportHTML({...doc,steps:[{...s,note:'',groupId:undefined}]}),begin=single.indexOf('<div class="plane"'),end=single.lastIndexOf('</section>');return '<figure><figcaption>'+html(s.title)+'</figcaption>'+single.slice(begin,end)+'</figure>';}).join('');
-      parts.push('<section class="sop-topic"><h2>'+String(i+1)+'．'+html(topic.title)+(page.continuation?'（續 '+page.page+'）':'')+'</h2>'+(source&&!page.continuation?'<p class="hint">'+source+'</p>':'')+(summary?'<ul>'+summary+'</ul>':'')+(noteList?'<ol class="topic-numbered">'+noteList+'</ol>':'')+'<div class="topic-images">'+content+'</div></section>');
+      const content=(steps,media)=>{const summary=steps.filter(x=>x.role==='summary').map(x=>'<li>'+html(x.action||'操作尚待核對')+(x.result?'；'+html(x.result):'')+'</li>').join('');
+       const noteList=steps.filter(x=>x.role!=='summary').map(m=>'<li'+(m.number===null?' style="list-style:none"':' value="'+m.number+'"')+'>'+html(m.action)+(m.result?'；'+html(m.result):'')+'</li>').join('');
+       const figures=media.map(({step:s})=>{const single=legacyExportHTML({...doc,steps:[{...s,note:'',groupId:undefined}]}),begin=single.indexOf('<div class="plane"'),end=single.lastIndexOf('</section>');return '<figure><figcaption>'+html(s.title)+'</figcaption>'+single.slice(begin,end)+'</figure>';}).join('');return (summary?'<ul>'+summary+'</ul>':'')+(noteList?'<ol class="topic-numbered">'+noteList+'</ol>':'')+'<div class="topic-images">'+figures+'</div>';};
+      const columns=page.columns?.length?'<div class="topic-columns">'+page.columns.map(c=>'<div class="topic-column" style="flex:'+c.width.toFixed(3)+' 1 '+Math.ceil(c.media[0].width)+'px;min-width:min(100%,'+Math.ceil(c.media[0].width)+'px)">'+content(c.steps,c.media)+'</div>').join('')+'</div>':content(page.steps,page.media);
+      parts.push('<section class="sop-topic"><h2>'+String(i+1)+'．'+html(topic.title)+(page.continuation?'（續 '+page.page+'）':'')+'</h2>'+(source&&!page.continuation?'<p class="hint">'+source+'</p>':'')+columns+'</section>');
      }
     }
-    return shell.replace('</style>','.sop-topic{break-inside:auto}.topic-images figure{margin:16px 0;break-inside:avoid}.topic-numbered{break-after:avoid;color:#111}.topic-images .plane{max-width:100%}@media(min-width:1700px){body{max-width:1600px}.topic-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}@media print{.sop-topic{break-before:page}.topic-images{display:block}.topic-images figure{break-inside:avoid-page}}</style>').replace('</html>',parts.join('')+'</html>');
+    return shell.replace('</style>','.sop-topic{break-inside:auto}.topic-images figure{margin:16px 0;break-inside:avoid}.topic-numbered{break-after:avoid;color:#111}.topic-images .plane{max-width:100%}@media(min-width:1700px){body{max-width:1600px}.topic-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}.topic-columns{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}.topic-column{min-width:0;break-inside:avoid}.topic-columns .topic-images{display:block}@media print{.sop-topic{break-before:page}.topic-images{display:block}.topic-images figure{break-inside:avoid-page}}</style>').replace('</html>',parts.join('')+'</html>');
   }
   // Exact labels only. Imported domain-specific or conflicting targets never broaden by substring.
   const uiTerms = [
@@ -210,20 +356,15 @@
   function validRefinement(record,sha){return record?.imageSHA===sha&&record.version===refinementVersion&&record.complete===true&&(record.resultContexts===undefined||Array.isArray(record.resultContexts)&&record.resultContexts.length<=50&&record.resultContexts.every(x=>/^[a-f0-9]{64}$/u.test(x)))&&Array.isArray(record.results)&&record.results.length<=30&&record.results.every(r=>r?.imageSHA===sha&&short(r.key)&&validRect(r.region)&&Array.isArray(r.candidates)&&r.candidates.length<=200&&r.candidates.every(v=>short(v?.text)&&validRect(v.rect)&&(v.confidence===null||Number.isFinite(v.confidence)&&v.confidence>=0&&v.confidence<=1)));}
   function saveOCRRefinements(step,results,{resultContexts=step.ocrRefinement?.resultContexts||[]}={}){const r={imageSHA:step.sha,version:refinementVersion,complete:true,results:copy(results),resultContexts:[...new Set(resultContexts)].slice(-50)};if(!validRefinement(r,step.sha))throw Error('局部辨識結果不正確');step.ocrRefinement=r;return r.results;}
   function getOCRRefinements(step){return step&&validRefinement(step.ocrRefinement,step.sha)?step.ocrRefinement.results:null;}
-  function reflowCurrentAutomaticMarks(step,marks,blank){
+  function reflowCurrentAutomaticMarks(step,marks,blank,protectedRegions=[]){
     if(!step||!Array.isArray(marks)||!marks.length||marks.some(m=>!step.marks.includes(m)||m.autoFontSize!==true||!m.observed?.draft||m.observed.batchOriginal!==JSON.stringify({text:m.text,rect:m.rect,label:m.label,lineWidth:m.lineWidth,fontSize:m.fontSize,annotationVisible:m.annotationVisible,kind:m.kind,start:m.start,end:m.end})))return false;
-    const target=new Set(marks),fixed=[...step.marks.filter(shapeVisible).map(m=>m.rect),...step.marks.filter(m=>!target.has(m)&&annotationHasText(m)&&m.label).map(m=>m.label)];
-    const plan=order=>{const out=new Map(),reserved=[...fixed];for(const m of order){const q={...m},label=placeAnnotationLabel(q,annotationLabelText(step.marks,step.marks.indexOf(m)),step.w,step.h,reserved,blank);out.set(m,{label,fontSize:q.fontSize});if(label?.safe)reserved.push(label);}return out;};
-    const metric=out=>{const gaps=[];let safe=0;for(const [m,p]of out){if(!p.label?.safe)continue;safe++;const r=p.label,x=Math.max(0,m.rect.x-r.x-r.w,r.x-m.rect.x-m.rect.w)*step.w,y=Math.max(0,m.rect.y-r.y-r.h,r.y-m.rect.y-m.rect.h)*step.h;const dimensions=labelSize(annotationLabelText(step.marks,step.marks.indexOf(m)),step.w,step.h,{fontSize:p.fontSize},r.w);gaps.push(Math.hypot(x,y)+dimensions.font*Math.max(0,dimensions.wrapped-1));}return [safe,-Math.max(0,...gaps),-gaps.reduce((a,b)=>a+b,0)];};
-    const better=(a,b)=>{const x=metric(a),y=metric(b);for(let i=0;i<x.length;i++)if(Math.abs(x[i]-y[i])>1e-7)return x[i]>y[i];return false;};
-    let best=new Map(marks.map(m=>[m,{label:m.label,fontSize:m.fontSize}]));for(const order of [marks,[...marks].reverse(),[...marks].sort((a,b)=>(b.label?.delta||0)-(a.label?.delta||0))]){const next=plan(order);if(better(next,best))best=next;}
-    for(const [m,q]of best){m.label=q.label;m.fontSize=q.fontSize;}return true;
+    return planRelevantTeachingLabels(step,marks,protectedRegions,blank);
   }
   function dismissAutoDraft(step,mark){const k=mark?.observed?.autoDraftKey;if(!short(k))return;step.dismissedAutoDraftKeys=[...new Set([...(step.dismissedAutoDraftKeys||[]),k])];}
   // Only source-bound control proposals from the local evidence resolver enter this path.
   // A proposal is an editable draft, not evidence of an action having been performed.
-  function applyAutomaticDrafts(step,proposals,blank){const added=[];if(!step||isText(step)||!Array.isArray(proposals))return added;for(const p of proposals){if(!p||p.imageSHA!==step.sha||!short(p.key)||!short(p.text)||!validRect(p.rect)||!['visible-control','state-change','visible-photo-label','local-ocr-text'].includes(p.evidence)||!['control','photo','status','input'].includes(p.kind))continue;if(step.dismissedAutoDraftKeys?.includes(p.key)||step.marks.some(m=>m.observed?.autoDraftKey===p.key||overlaps(m.rect,p.rect)&&Math.min(m.rect.w*m.rect.h,p.rect.w*p.rect.h)/Math.max(m.rect.w*m.rect.h,p.rect.w*p.rect.h)>.75&&Math.abs(m.rect.x-p.rect.x)<.015&&Math.abs(m.rect.y-p.rect.y)<.015))continue;
-    const m=addMark(step,p.rect,true);if(!m)continue;m.text=p.text.trim();m.observed={source:'ocr-candidate',label:typeof p.label==='string'?p.label:p.text,role:'other',draft:true,autoDraftKey:p.key,evidence:p.evidence,confidence:Number.isFinite(p.confidence)?p.confidence:null,topicRole:p.kind};const n=step.marks.indexOf(m)+1,blocks=[...step.marks.filter(shapeVisible).map(x=>x.rect),...step.marks.filter(x=>x.id!==m.id&&annotationHasText(x)&&x.label).map(x=>x.label)];m.label=placeAnnotationLabel(m,annotationLabelText(step.marks,n-1),step.w,step.h,blocks,blank);for(const old of step.marks)if(old!==m&&annotationVisible(old)&&old.label&&(overlaps(old.label,m.rect,.002)||(m.label&&overlaps(old.label,m.label,.002))))old.label.safe=false;added.push(m);} // A later new shape may invalidate an otherwise safe earlier label. Reflow only newly generated unsafe annotations once, against the completed shape set; never move a user-authored prior label.
+  function applyAutomaticDrafts(step,proposals,blank,{lineBlank=blank,protectedRegions=[]}={}){const added=[];if(!step||isText(step)||!Array.isArray(proposals))return added;for(const p of proposals){if(!p||p.imageSHA!==step.sha||!short(p.key)||!short(p.text)||!validRect(p.rect)||!['visible-control','state-change','visible-photo-label','local-ocr-text'].includes(p.evidence)||!['control','photo','status','input'].includes(p.kind))continue;if(step.dismissedAutoDraftKeys?.includes(p.key)||step.marks.some(m=>m.observed?.autoDraftKey===p.key||overlaps(m.rect,p.rect)&&Math.min(m.rect.w*m.rect.h,p.rect.w*p.rect.h)/Math.max(m.rect.w*m.rect.h,p.rect.w*p.rect.h)>.75&&Math.abs(m.rect.x-p.rect.x)<.015&&Math.abs(m.rect.y-p.rect.y)<.015))continue;
+    const m=addMark(step,p.rect,true);if(!m)continue;m.text=p.text.trim();m.observed={source:'ocr-candidate',label:typeof p.label==='string'?p.label:p.text,role:'other',draft:true,autoDraftKey:p.key,evidence:p.evidence,confidence:Number.isFinite(p.confidence)?p.confidence:null,topicRole:p.kind};const n=step.marks.indexOf(m)+1,blocks=[...step.marks.filter(shapeVisible).map(x=>x.rect),...step.marks.filter(x=>x.id!==m.id&&annotationHasText(x)&&x.label).map(x=>x.label)];m.label=placeAnnotationLabel(m,annotationLabelText(step.marks,n-1),step.w,step.h,blocks,blank);for(const old of step.marks)if(old!==m&&annotationVisible(old)&&old.label&&(overlaps(old.label,m.rect,.002)||(m.label&&overlaps(old.label,m.label,.002))))invalidateTeachingLabel(old);added.push(m);} // A later new shape may invalidate an otherwise safe earlier label. Reflow only newly generated unsafe annotations once, against the completed shape set; never move a user-authored prior label.
     for(const m of added.filter(q=>q.label?.safe===false)){const blockers=[...step.marks.filter(shapeVisible).map(q=>q.rect),...step.marks.filter(q=>q.id!==m.id&&annotationHasText(q)&&q.label).map(q=>q.label)],oldSize=m.fontSize,planned=placeAnnotationLabel(m,annotationLabelText(step.marks,step.marks.indexOf(m)),step.w,step.h,blockers,blank);if(planned?.safe)m.label=planned;else m.fontSize=oldSize;}
     // A cramped later control can have only one safe blank region that an
     // earlier auto-label occupied. Try the inverse placement order once while
@@ -237,6 +378,7 @@
       }
       if([...placed.values()].filter(x=>x.label?.safe).length>added.filter(m=>m.label?.safe).length)for(const m of added){const q=placed.get(m);m.label=q.label;m.fontSize=q.fontSize;}
     }
+    planRelevantTeachingLabels(step,added,protectedRegions,blank);
     if(added.length&&step.title==='操作畫面'&&step.marks.length===added.length){const first=proposals.find(p=>p.key===added[0].observed.autoDraftKey),text=added[0].text.replace(/（例如[^）]*）|（請核對）/gu,'').trim();if(text)step.title=(first?.kind==='status'?'查看結果':text).slice(0,70);}return added;}
   function addOCRMark(step,row,rows=[],selectedAction=false){
     if(!row||!short(row.text)||!validRect(row.rect))return null;
@@ -418,6 +560,6 @@
     }
     return {imageSHA:step?.sha,candidates:items};
   }
-  const api={alignObservedRows,visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,markFontSize,setMarkFontSize,annotationVisible,annotationHasText,setAnnotationVisible,shapeVisible,setShapeVisible,clearMarkAnnotation,setAnnotationText,markNumberMode,setMarkNumber,markNumbers,annotationLabelText,annotationActionText,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,reorderMark,labelSize,placeLabel,placeAnnotationLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,lexiconPage,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,reflowCurrentAutomaticMarks,applyAutomaticDrafts,addOCRMark};
+  const api={alignObservedRows,visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,markFontSize,setMarkFontSize,annotationVisible,annotationHasText,setAnnotationVisible,shapeVisible,setShapeVisible,clearMarkAnnotation,setAnnotationText,markNumberMode,setMarkNumber,markNumbers,numberLabel,annotationLabelText,annotationActionText,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,reorderMark,labelSize,placeLabel,placeAnnotationLabel,teachingGeometry,teachingSnapshot,invalidateTeachingLabel,namedTeachingAnnotation,planLocalTeachingLanes,planRelevantTeachingLabels,teachingCallouts,teachingBandHTML,labelConnection,teachingLeaderSVG,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,lexiconPage,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,reflowCurrentAutomaticMarks,applyAutomaticDrafts,addOCRMark};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopCore=api;
 })(globalThis);

@@ -1,0 +1,22 @@
+{
+  "source": "https://devilbats80224-pixel.github.io/gas-detector-app/index.single.html",
+  "sourceSHA": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b",
+  "keyword": "CH",
+  "selected": "CH4",
+  "result": "氣體：CH4；偵測器：小黑機 SP-220、四合一 GX-2012；CLPX紙帶：-；備註：-",
+  "captureMethod": "isolated Chrome window native OS capture including actual browser datalist popup, native selection click verified input value CH4, then actual button query",
+  "captures": [
+    {
+      "sha": "c8e83787b105312ab8cf12881f9fba7202e472490d49cf42be21ebfb9247c017",
+      "width": 2200,
+      "height": 1648,
+      "file": "desktop-keyword-dropdown.png"
+    },
+    {
+      "sha": "6ab324839234a1a1bf4720c4b9bf481a8d20ebe22c5feba02c1adf1babeb180f",
+      "width": 2200,
+      "height": 1648,
+      "file": "desktop-success-result.png"
+    }
+  ]
+}

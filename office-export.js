@@ -13,16 +13,16 @@
  async function render(s,C,annotate=true){
   const image=new Image();image.src=s.data;await image.decode();
   const scale=Math.min(1,4096/Math.max(s.w,s.h),Math.sqrt(16000000/(s.w*s.h)));
-  const c=document.createElement('canvas');c.width=Math.round(s.w*scale);c.height=Math.round(s.h*scale);const ctx=c.getContext('2d');ctx.drawImage(image,0,0,c.width,c.height);
-  const W=c.width,H=c.height;ctx.textBaseline='top';ctx.textAlign='left';
-  const numbers=effectiveNumbers(s,C);if(annotate)s.marks.forEach((m,j)=>{const r=m.rect,number=numbers[j];ctx.strokeStyle='#d00019';ctx.lineWidth=Math.max(m.lineWidth===undefined?2:1,W*(m.lineWidth??.0035));
+  const numbers=effectiveNumbers(s,C),group=annotate?C.teachingCallouts(s,numbers):null,c=document.createElement('canvas');c.width=Math.round(s.w*scale);const W=c.width,H=Math.round(s.h*scale);c.height=H+Math.ceil((group?.height||0)*H);const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(image,0,0,W,H);
+  ctx.textBaseline='top';ctx.textAlign='left';
+  if(annotate)s.marks.forEach((m,j)=>{const r=m.rect,number=numbers[j];ctx.strokeStyle='#d00019';ctx.lineWidth=Math.max(m.lineWidth===undefined?2:1,W*(m.lineWidth??.0035));
    if(C.shapeVisible(m)){if(m.kind==='arrow'){const x=m.start.x*W,y=m.start.y*H,ex=m.end.x*W,ey=m.end.y*H,dx=ex-x,dy=ey-y,L=Math.hypot(dx,dy);
     if(L){const size=Math.min(L*.42,Math.max(8,ctx.lineWidth*4));const ux=dx/L,uy=dy/L,bx=ex-ux*size,by=ey-uy*size;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke();ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(bx-uy*size*.48,by+ux*size*.48);ctx.lineTo(bx+uy*size*.48,by-ux*size*.48);ctx.closePath();ctx.fillStyle='#d00019';ctx.fill();}
    }else if(m.kind==='ellipse'){ctx.beginPath();ctx.ellipse((r.x+r.w/2)*W,(r.y+r.h/2)*H,r.w*W/2,r.h*H/2,0,0,2*Math.PI);ctx.stroke();}else ctx.strokeRect(r.x*W,r.y*H,r.w*W,r.h*H);}const text=C.annotationLabelText(s.marks,j,numbers);
-   const a=m.label;if(text&&a?.safe!==false&&a){const font=C.labelSize(text,s.w,s.h,m).font*scale;ctx.font='bold '+font+'px sans-serif';ctx.fillStyle='#c00013';const lines=wrap(ctx,text,a.w*W-2);if(lines.length*font*1.35<=a.h*H+2){lines.forEach((l,i)=>ctx.fillText(l,a.x*W,a.y*H+i*font*1.35));return;}}
-   if(!C.shapeVisible(m)||number===null)return;const font=Math.max(11,W*.015);ctx.font='bold '+font+'px sans-serif';ctx.fillStyle='#d00019';const badge=String(number),bw=ctx.measureText(badge).width+6;const y=Math.max(0,r.y*H-font-4);ctx.fillRect(r.x*W,y,bw,font+3);ctx.fillStyle='white';ctx.fillText(badge,r.x*W+3,y+1);
+   const g=C.teachingGeometry(m,s.marks,s.w,s.h,number),callout=group?.items.find(v=>v.index===j),a=g.label;if(callout){if(callout.connected){ctx.strokeStyle='#d00019';ctx.lineWidth=Math.max(1,W*.0018);ctx.beginPath();ctx.moveTo(callout.a.x*W,callout.a.y*H);ctx.lineTo(callout.b.x*W,H);ctx.lineTo(callout.c.x*W,callout.c.y*H);ctx.stroke();}const font=callout.font*W;ctx.font='bold '+font+'px sans-serif';ctx.fillStyle='#c00013';ctx.fillText(callout.text,callout.c.x*W-ctx.measureText(callout.text).width/2,callout.c.y*H);if(callout.connected)return;}if(g.leader){const path=g.leader.path||[g.leader.a,g.leader.b];ctx.beginPath();ctx.moveTo(path[0].x*W,path[0].y*H);for(const q of path.slice(1))ctx.lineTo(q.x*W,q.y*H);ctx.lineWidth=Math.max(1,W*.0018);ctx.stroke();}if(text&&a){if(a.overlay){ctx.fillStyle='white';ctx.fillRect(a.x*W,a.y*H,a.w*W,a.h*H);}const font=C.labelSize(text,s.w,s.h,m).font*scale;ctx.font='bold '+font+'px sans-serif';ctx.fillStyle='#c00013';const lines=wrap(ctx,text,a.w*W-2);if(lines.length*font*1.35<=a.h*H+2){lines.forEach((l,i)=>ctx.fillText(l,a.x*W,a.y*H+i*font*1.35));if(!g.badge)return;}}
+   if(g.badge){const b=g.badge,font=Math.min(b.h*H*.72,b.w*W/Math.max(1,C.numberLabel(number).length)*.83);ctx.font='bold '+font+'px sans-serif';ctx.fillStyle='#d00019';ctx.fillRect(b.x*W,b.y*H,b.w*W,b.h*H);ctx.fillStyle='white';ctx.fillText(C.numberLabel(number),b.x*W+(b.w*W-ctx.measureText(C.numberLabel(number)).width)/2,b.y*H+(b.h*H-font)/2);return;}if(!C.shapeVisible(m)||number===null)return;const font=Math.max(11,W*.015);ctx.font='bold '+font+'px sans-serif';ctx.fillStyle='#d00019';const badge=C.numberLabel(number),bw=ctx.measureText(badge).width+6;const y=Math.max(0,r.y*H-font-4);ctx.fillRect(r.x*W,y,bw,font+3);ctx.fillStyle='white';ctx.fillText(badge,r.x*W+3,y+1);
   });
-  return {data:c.toDataURL('image/png'),w:W,h:H};
+  return {data:c.toDataURL('image/png'),w:W,h:c.height};
  }
  const big=(w,h,maxW,maxH)=>{const v=Math.min(maxW/w,maxH/h);return {w:w*v,h:h*v};};
  const NS='http://schemas.openxmlformats.org/';
@@ -30,6 +30,34 @@
  const decl='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
  const p=(t,{size=22,bold=false,color='172B40',heading=false}={})=>'<w:p><w:pPr>'+(heading?'<w:keepNext/><w:spacing w:before="180" w:after="100"/>':'<w:spacing w:after="100"/>')+'</w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Microsoft JhengHei"/><w:sz w:val="'+size+'"/><w:color w:val="'+color+'"/>'+(bold?'<w:b/>':'')+'</w:rPr>'+String(t).split('\n').map((ln,i)=>(i?'<w:br/>':'')+'<w:t xml:space="preserve">'+xml(ln)+'</w:t>').join('')+'</w:r></w:p>';
  function drawing(rel,i,w,h,title,name="Picture "+i){const cx=Math.round(w*914400),cy=Math.round(h*914400);return '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+i+'" name="'+xml(name)+'" descr="'+xml(title)+'"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="'+NS+'drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="Picture '+i+'"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="'+rel+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';}
+ // Older native mobile preview renderers can cache a slide-local shape ID
+ // across slides. Use deck-unique numeric IDs and descriptive names while
+ // retaining every original native object, geometry and round-trip identity.
+ // The source image bytes and all relationship targets remain unchanged.
+ async function uniqueSlideObjects(bytes,Zip){
+  const zip=await Zip.loadAsync(bytes),names=Object.keys(zip.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>Number(a.match(/(\d+)\.xml$/)[1])-Number(b.match(/(\d+)\.xml$/)[1]));
+  if(!names.length)return bytes;
+  const parts=Object.keys(zip.files).filter(n=>/^ppt\/(?:slides|slideLayouts|slideMasters|notesSlides|notesMasters)\/[^/]+\.xml$/.test(n)),texts=new Map();let maximum=0;
+  for(const n of parts){const t=await zip.file(n).async('string');texts.set(n,t);for(const hit of t.matchAll(/<p:cNvPr\b[^>]*\bid="(\d+)"/g))maximum=Math.max(maximum,Number(hit[1]));}
+  let next=maximum+1;const registryNames=new Set();
+  for(const [slide,n] of names.entries()){
+   const mapping=new Map();let count=0;
+   let t=texts.get(n).replace(/<p:cNvPr\b[^>]*>/g,tag=>{
+    const id=tag.match(/\bid="(\d+)"/),name=tag.match(/\bname="([^"]*)"/);
+    if(!id||!name||mapping.has(id[1])||!Number.isSafeInteger(next)||next>4294967295)throw Error('PowerPoint 物件識別不完整，無法安全匯出');
+    const value=next++;mapping.set(id[1],String(value));count++;
+    const registered=name[1].startsWith('SOPRT_');if(registered){if(registryNames.has(name[1]))throw Error('PowerPoint 回匯物件識別重複');registryNames.add(name[1]);}
+    const descriptive='SOP-S'+(slide+1)+'-O'+count+(name[1]?' '+name[1]:'');
+    return tag.replace(id[0],'id="'+value+'"').replace(name[0],'name="'+(registered?name[1]:descriptive)+'"');
+   });
+   t=t.replace(/<(?:a:stCxn|a:endCxn|p:spTgt|p:subSp|p:oleObj|p:control)\b[^>]*>/g,tag=>tag.replace(/\b(id|spid)="(\d+)"/g,(_,key,old)=>{const id=mapping.get(old);if(!id)throw Error('PowerPoint 物件連結遺失');return key+'="'+id+'"';}));
+   // A fully transparent white fill has the same appearance as explicit
+   // no-fill; the latter avoids retaining a cached transparent shape layer.
+   t=t.replace(/<p:sp(?:\s[^>]*)?>[\s\S]*?<\/p:sp>/g,shape=>shape.includes('val="D00019"')?shape.replace(/<a:solidFill><a:srgbClr val="FFFFFF"><a:alpha val="0"\/><\/a:srgbClr><\/a:solidFill>(?=<a:ln\b)/g,'<a:noFill/>'):shape);
+   zip.file(n,t);
+  }
+  return zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:3}});
+ }
  async function generate(format,doc,{C=g.SopCore,Zip=g.JSZip,Pptx=g.PptxGenJS,renderImage=render,roundtrip=false,registryId}={}){
   if(!formats[format]||!C||!Zip)throw Error('匯出功能尚未載入');
   if(roundtrip&&['pptx','docx'].includes(format)){
@@ -59,7 +87,7 @@
   const fontFace='Microsoft JhengHei';
   const addHeader=(slide,title)=>slide.addText(title,{x:.4,y:.25,w:12.5,h:.7,fontFace,fontSize:23,bold:true,color:'172B40',fit:'shrink',margin:0});
   const titleSlide=ppt.addSlide();titleSlide.addText(doc.title,{x:.6,y:2.5,w:12.1,h:2,fontFace,fontSize:36,bold:true,color:'172B40',fit:'shrink'});
-  for(const e of list){const s=e.step;if(s.kind!=='text'){const im=/^data:image\/(png|jpeg);/.test(s.data)?{data:s.data,w:s.w,h:s.h}:await render(s,C,false),slide=ppt.addSlide();addHeader(slide,e.title);const f=big(im.w,im.h,12.5,6.15),x=(13.333-f.w)/2,y=1+(6.15-f.h)/2;slide.addImage({data:im.data,x,y,w:f.w,h:f.h});
+  for(const e of list){const s=e.step;if(s.kind!=='text'){const im=/^data:image\/(png|jpeg);/.test(s.data)?{data:s.data,w:s.w,h:s.h}:await render(s,C,false),slide=ppt.addSlide();addHeader(slide,e.title);const group=C.teachingCallouts(s,effectiveNumbers(s,C)),f=big(im.w,im.h,12.5,6.15/(1+(group?.height||0))),x=(13.333-f.w)/2,y=1+(6.15-f.h*(1+(group?.height||0)))/2;slide.addImage({data:im.data,x,y,w:f.w,h:f.h});
     nativeMarks(ppt,slide,s,C,x,y,f,fontFace);
     }
    const lines=[...actionLines(s,C),...(s.note?[s.note]:[])];if(s.kind==='text'&&!lines.length)lines.push('');
@@ -67,19 +95,19 @@
    const rows=lines.flatMap(t=>String(t).split('\n').flatMap(l=>{const a=Array.from(l);return a.length?Array.from({length:Math.ceil(a.length/52)},(_,i)=>a.slice(i*52,i*52+52).join('')):[''];}));
    for(let i=0;i<rows.length;i+=10){const slide=ppt.addSlide();addHeader(slide,e.title+(s.kind==='text'?'':'｜操作說明'));slide.addText(rows.slice(i,i+10).join('\n'),{x:.45,y:1.1,w:12.4,h:5.9,fontFace,fontSize:18,color:'172B40',breakLine:false,fit:'shrink',valign:'top',margin:0});}
   }
-  return new Uint8Array(await ppt.write({outputType:'arraybuffer'}));
+  return uniqueSlideObjects(new Uint8Array(await ppt.write({outputType:'arraybuffer'})),Zip);
  }
  function nativeMarks(ppt,slide,s,C,x,y,f,fontFace,registry=null,mediaRef){
-    const numbers=effectiveNumbers(s,C);for(const [j,m] of s.marks.entries()){const r=m.rect,number=numbers[j],line=m.lineWidth===undefined?1.8:Math.max(.1,f.w*72*m.lineWidth),ref=(k,extra)=>registry?registry.ref(k,{stepId:s.id,markId:m.id,mediaRef,...extra}):undefined;
+    const numbers=effectiveNumbers(s,C),group=C.teachingCallouts(s,numbers);for(const [j,m] of s.marks.entries()){const r=m.rect,number=numbers[j],line=m.lineWidth===undefined?1.8:Math.max(.1,f.w*72*m.lineWidth),ref=(k,extra)=>registry?registry.ref(k,{stepId:s.id,markId:m.id,mediaRef,...extra}):undefined;
      const shape=()=>ref('mark-shape',{markKind:m.kind,geometry:m.kind==='arrow'?{start:m.start,end:m.end}:{rect:r},lineWidth:C.markLineWidth(m),renderedLineWidth:line/(f.w*72)});
      if(C.shapeVisible(m)){if(m.kind==='arrow'){const a=m.start,b=m.end;slide.addShape(ppt.ShapeType.line,{objectName:shape(),x:x+Math.min(a.x,b.x)*f.w,y:y+Math.min(a.y,b.y)*f.h,w:Math.abs(a.x-b.x)*f.w,h:Math.abs(a.y-b.y)*f.h,flipH:a.x>b.x,flipV:a.y>b.y,line:{color:'D00019',width:m.lineWidth===undefined?1.8:Math.max(.1,f.w*72*m.lineWidth),endArrowType:'triangle'}});}
      else slide.addShape(m.kind==='ellipse'?ppt.ShapeType.ellipse:ppt.ShapeType.rect,{objectName:shape(),x:x+r.x*f.w,y:y+r.y*f.h,w:r.w*f.w,h:r.h*f.h,line:{color:'D00019',width:m.lineWidth===undefined?1.8:Math.max(.1,f.w*72*m.lineWidth)},fill:{color:'FFFFFF',transparency:100}});}
-     const label=m.label,text=C.annotationLabelText(s.marks,j,numbers);if(text&&label&&label.safe!==false){slide.addText(text,{objectName:ref('mark-label',{value:m.text,baseline:text,label,fontSize:C.markFontSize(m,s.w),renderedFontSize:Math.max(4,C.labelSize(text,s.w,s.h,m).font/s.w*f.w*72)/(f.w*72)}),x:x+label.x*f.w,y:y+label.y*f.h,w:label.w*f.w,h:label.h*f.h,fontFace,fontSize:Math.max(4,C.labelSize(text,s.w,s.h,m).font/s.w*f.w*72),margin:0,bold:true,color:'C00013',valign:'top',fit:'shrink'});}else if(C.shapeVisible(m)&&number!==null){const badgeW=Math.max(.13,Math.min(f.w*.18,Math.max(.27,String(number).length*.13)));slide.addText(String(number),{objectName:ref('mark-badge',{baseline:String(number)}),x:x+r.x*f.w,y:Math.max(y,y+r.y*f.h-.22),w:Math.max(.13,badgeW),h:.22,fontFace,fontSize:10,bold:true,margin:0,color:'FFFFFF',fill:{color:'D00019'},align:'center'});}
+     const callout=group?.items.find(v=>v.index===j);if(callout){const add=(a,b)=>slide.addShape(ppt.ShapeType.line,{objectName:'Teaching edge connector '+m.id,x:x+Math.min(a.x,b.x)*f.w,y:y+Math.min(a.y,b.y)*f.h,w:Math.abs(a.x-b.x)*f.w,h:Math.abs(a.y-b.y)*f.h,flipH:a.x>b.x,flipV:a.y>b.y,line:{color:'D00019',width:Math.max(.7,f.w*72*.0018)}});if(callout.connected){add(callout.a,callout.b);add(callout.b,callout.c);}const l=callout.label;slide.addText(callout.text,{objectName:ref('mark-label',{value:m.text,baseline:callout.text}),x:x+l.x*f.w,y:y+l.y*f.h,w:l.w*f.w,h:l.h*f.h,fontFace,fontSize:callout.font*f.w*72,margin:0,bold:true,color:'C00013',align:'center',valign:'top',fit:'shrink'});if(callout.connected)continue;}const g=C.teachingGeometry(m,s.marks,s.w,s.h,number),label=g.label,text=C.annotationLabelText(s.marks,j,numbers);if(g.leader){const points=g.leader.path||[g.leader.a,g.leader.b];for(const [i,b]of points.slice(1).entries()){const a=points[i];slide.addShape(ppt.ShapeType.line,{objectName:'Teaching connector '+m.id,x:x+Math.min(a.x,b.x)*f.w,y:y+Math.min(a.y,b.y)*f.h,w:Math.abs(a.x-b.x)*f.w,h:Math.abs(a.y-b.y)*f.h,flipH:a.x>b.x,flipV:a.y>b.y,line:{color:'D00019',width:Math.max(.6,f.w*72*.0018)}});}}if(text&&label){slide.addText(text,{objectName:ref('mark-label',{value:m.text,baseline:text,label,fontSize:C.markFontSize(m,s.w),renderedFontSize:Math.max(4,C.labelSize(text,s.w,s.h,m).font/s.w*f.w*72)/(f.w*72)}),x:x+label.x*f.w,y:y+label.y*f.h,w:label.w*f.w,h:label.h*f.h,fontFace,fontSize:Math.max(4,C.labelSize(text,s.w,s.h,m).font/s.w*f.w*72),margin:0,bold:true,color:'C00013',...(label.overlay?{fill:{color:'FFFFFF'}}:{}),valign:'top',fit:'shrink'});}if(g.badge){const b=g.badge,font=Math.min(b.h*f.h*72*.72,b.w*f.w*72/Math.max(1,C.numberLabel(number).length)*.83);slide.addText(C.numberLabel(number),{objectName:ref('mark-badge',{baseline:C.numberLabel(number)}),x:x+b.x*f.w,y:y+b.y*f.h,w:b.w*f.w,h:b.h*f.h,fontFace,fontSize:font,bold:true,margin:0,color:'FFFFFF',fill:{color:'D00019'},align:'center',valign:'mid'});}else if(!label&&C.shapeVisible(m)&&number!==null){const badgeW=Math.max(.13,Math.min(f.w*.18,Math.max(.27,C.numberLabel(number).length*.13)));slide.addText(C.numberLabel(number),{objectName:ref('mark-badge',{baseline:C.numberLabel(number)}),x:x+r.x*f.w,y:Math.max(y,y+r.y*f.h-.22),w:Math.max(.13,badgeW),h:.22,fontFace,fontSize:10,bold:true,margin:0,color:'FFFFFF',fill:{color:'D00019'},align:'center'});}
     }
  }
  async function generateTopic(format,doc,{C,Zip,Pptx,renderImage,T,registry=null}){
   const specs=format==='docx'?{width:630,height:830}:{width:1200,height:625},topics=T.draftTopics(doc),pages=topics.flatMap((t,i)=>T.exportPlan(t,doc,{...specs,measure:T.browserMeasure,separateEvidence:!!registry}).map(p=>({...p,topic:t,title:(i+1)+'．'+t.title+(p.continuation?'（續 '+p.page+'）':'')})));
-  const rowText=r=>(r.number>0?r.number+'．':'')+r.action+(r.result?'；'+r.result:'');
+  const rowText=r=>(r.number>0?r.number+'. ':'')+r.action+(r.result?'；'+r.result:'');
   const ref=(kind,meta)=>registry?registry.ref(kind,meta):undefined;
   const titleRef=page=>ref('topic-title',{topicKey:page.topic.key,value:page.topic.title,baseline:page.title,imageIds:page.topic.imageIds});
   const tagged=(paragraph,name)=>name?'<w:sdt><w:sdtPr><w:tag w:val="'+xml(name)+'"/></w:sdtPr><w:sdtContent>'+paragraph+'</w:sdtContent></w:sdt>':paragraph;
@@ -102,8 +130,12 @@
   }
   if(format==='docx'){
    const zip=new Zip(),rels=[],body=[tagged(p(doc.title,{size:36,bold:true,heading:true}),ref('document-title',{value:doc.title,baseline:doc.title}))];let i=0;
-   for(const [pi,page] of pages.entries()){if(pi)body.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');body.push(tagged(p(page.title,{size:28,bold:true,heading:true}),titleRef(page)));for(const row of page.steps)body.push(tagged(p(rowText(row),{color:'171717'}),rowRef(page,row)));
-    for(const m of page.media){const s=m.step,im=await renderImage(s,C);++i;zip.file('word/media/image'+i+'.png',b64(im.data),{base64:true});const rel='rId'+i;rels.push('<Relationship Id="'+rel+'" Type="'+OD+'/image" Target="media/image'+i+'.png"/>');const fit=big(im.w,im.h,Math.min(6.55,m.width/96),Math.min(6,m.height/96));body.push(drawing(rel,i,fit.w,fit.h,s.title,await mediaRef(s,im)));}
+   const wordRows=(page,rows)=>rows.map(row=>tagged(p(rowText(row),{color:'171717'}),rowRef(page,row)));
+   const wordMedia=async(m,maxWidth=6.55)=>{const s=m.step,im=await renderImage(s,C);++i;zip.file('word/media/image'+i+'.png',b64(im.data),{base64:true});const rel='rId'+i;rels.push('<Relationship Id="'+rel+'" Type="'+OD+'/image" Target="media/image'+i+'.png"/>');const fit=big(im.w,im.h,Math.min(maxWidth,m.width/96),Math.min(6,m.height/96));return drawing(rel,i,fit.w,fit.h,s.title,await mediaRef(s,im));};
+   for(const [pi,page] of pages.entries()){if(pi)body.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');body.push(tagged(p(page.title,{size:28,bold:true,heading:true}),titleRef(page)));
+    if(page.columns?.length){const cells=[],grid=[];let last=0;for(const col of page.columns){const space=Math.round((col.x-last)*15);if(space>0){grid.push('<w:gridCol w:w="'+space+'"/>');cells.push('<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="'+space+'"/></w:tcPr><w:p/></w:tc>');}const w=Math.floor(col.width*15);grid.push('<w:gridCol w:w="'+w+'"/>');const content=[...wordRows(page,col.steps)];for(const m of col.media)content.push(await wordMedia(m,col.width/96));cells.push('<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="'+w+'"/><w:vAlign w:val="top"/></w:tcPr>'+content.join('')+'</w:tc>');last=col.x+col.width;}
+     body.push('<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="'+Math.floor(specs.width*15)+'"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+grid.join('')+'</w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>'+cells.join('')+'</w:tr></w:tbl>');}
+    else{body.push(...wordRows(page,page.steps));for(const m of page.media)body.push(await wordMedia(m));}
    }
    zip.file('[Content_Types].xml',decl+'<Types xmlns="'+NS+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
    zip.file('_rels/.rels',decl+'<Relationships xmlns="'+REL+'"><Relationship Id="rId1" Type="'+OD+'/officeDocument" Target="word/document.xml"/></Relationships>');
@@ -113,13 +145,14 @@
   }
   if(!Pptx)throw Error('PowerPoint 匯出功能尚未載入');
   const ppt=new Pptx();ppt.layout='LAYOUT_WIDE';ppt.title=doc.title;const fontFace='Microsoft JhengHei';
-  for(const page of pages){const slide=ppt.addSlide();slide.addText(page.title,{objectName:titleRef(page),x:.4,y:.2,w:12.5,h:.55,fontFace,fontSize:23,bold:true,color:'172B40',margin:0});let y=.9;
-   for(const row of page.steps){const text=rowText(row),h=T.browserMeasure(text,specs.width)/96+.075;slide.addText(text,{objectName:rowRef(page,row),x:.45,y,w:12.4,h,fontFace,fontSize:14.25,color:'171717',margin:0,valign:'top',breakLine:false});y+=h;}
-   const remaining=Math.max(.1,7.25-y),total=page.media.reduce((n,m)=>n+m.height,0);
-   for(const m of page.media){const s=m.step,im=/^data:image\/(png|jpeg);/.test(s.data)?{data:s.data,w:s.w,h:s.h}:await render(s,C,false),available=Math.max(.1,(remaining-.1*(page.media.length-1))*m.height/(total||1)),f=big(im.w,im.h,12.4,available),x=(13.333-f.w)/2;const media=await mediaRef(s,im);slide.addImage({data:im.data,x,y,w:f.w,h:f.h,objectName:media});nativeMarks(ppt,slide,s,C,x,y,f,fontFace,registry,media);y+=f.h+.1;}
+  for(const page of pages){const slide=ppt.addSlide();slide.addText(page.title,{objectName:titleRef(page),x:.4,y:.2,w:12.5,h:.55,fontFace,fontSize:23,bold:true,color:'172B40',margin:0});
+   const addRows=(rows,x,w,measureWidth)=>{let top=.9;for(const row of rows){const text=rowText(row),h=T.browserMeasure(text,measureWidth)/96+.075;slide.addText(text,{objectName:rowRef(page,row),x,y:top,w,h,fontFace,fontSize:14.25,color:'171717',margin:0,valign:'top',breakLine:false});top+=h;}return top;};
+   const addMedia=async(list,x,w,y)=>{const remaining=Math.max(.1,7.25-y),total=list.reduce((n,m)=>n+m.height,0);for(const m of list){const s=m.step,im=/^data:image\/(png|jpeg);/.test(s.data)?{data:s.data,w:s.w,h:s.h}:await render(s,C,false),available=Math.max(.1,(remaining-.1*(list.length-1))*m.height/(total||1)),group=C.teachingCallouts(s,effectiveNumbers(s,C)),f=big(im.w,im.h,w,available/(1+(group?.height||0))),left=x+(w-f.w)/2;const media=await mediaRef(s,im);slide.addImage({data:im.data,x:left,y,w:f.w,h:f.h,objectName:media});nativeMarks(ppt,slide,s,C,left,y,f,fontFace,registry,media);y+=f.h*(1+(group?.height||0))+.1;}};
+   if(page.columns?.length){for(const col of page.columns){const x=.45+col.x/specs.width*12.4,w=col.width/specs.width*12.4;await addMedia(col.media,x,w,addRows(col.steps,x,w,col.width));}}
+   else await addMedia(page.media,.45,12.4,addRows(page.steps,.45,12.4,specs.width));
   }
   if(!pages.length){const slide=ppt.addSlide();slide.addText(doc.title,{x:.6,y:2,w:12,h:2,fontFace,fontSize:24});}
-  return new Uint8Array(await ppt.write({outputType:'arraybuffer'}));
+  return uniqueSlideObjects(new Uint8Array(await ppt.write({outputType:'arraybuffer'})),Zip);
  }
- const api={formats,generate,entries,groups,render};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopOffice=api;
+ const api={formats,generate,entries,groups,render,uniqueSlideObjects};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopOffice=api;
 })(globalThis);

@@ -1,0 +1,77 @@
+{
+  "source": "https://devilbats80224-pixel.github.io/gas-detector-app/index.single.html",
+  "sourceSHA": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b",
+  "captures": [
+    {
+      "name": "keyword-dropdown",
+      "rects": {
+        "#q1": {
+          "x": 23,
+          "y": 126,
+          "width": 344,
+          "height": 46
+        },
+        ".query-dropdown-panel:not(.hidden)": {
+          "x": 23,
+          "y": 178,
+          "width": 344,
+          "height": 46
+        },
+        ".query-dropdown-option[data-value=\"CH4\"]": {
+          "x": 24,
+          "y": 179,
+          "width": 342,
+          "height": 44
+        }
+      },
+      "file": "keyword-dropdown.png",
+      "sha": "d331da1f3270901e1939cca29c35074749f07a50979329ae708ff0e5b28b3463",
+      "w": 390,
+      "h": 844
+    },
+    {
+      "name": "success-result",
+      "rects": {
+        "#q1": {
+          "x": 23,
+          "y": 126,
+          "width": 344,
+          "height": 46
+        },
+        "#gasRow": {
+          "x": 23,
+          "y": 126,
+          "width": 344,
+          "height": 270
+        },
+        "#resultGas": {
+          "x": 23,
+          "y": 577.53125,
+          "width": 344,
+          "height": 570.875
+        },
+        "#btnSearch": {
+          "x": 23,
+          "y": 406,
+          "width": 280,
+          "height": 44
+        },
+        "#btnResetSearch": {
+          "x": 311,
+          "y": 406,
+          "width": 56,
+          "height": 44
+        }
+      },
+      "file": "success-result.png",
+      "sha": "0ccfa0364c675c657b1c2656984c22b1cc692d9e572afbf54c65a6e12dd5e531",
+      "w": 390,
+      "h": 844
+    }
+  ],
+  "keyword": "CH",
+  "options": [
+    "CH4"
+  ],
+  "resultText": "氣體：CH4偵測器：小黑機 SP-220、四合一 GX-2012CLPX紙帶：-備註：-\n可量測其他氣體\n偵測器（縮圖）\n偵測器｜小黑機 SP-220\n偵測器｜四合一 GX-2012"
+}
