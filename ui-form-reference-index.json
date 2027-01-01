@@ -8546,18 +8546,12 @@
               "text": "尚未選擇資料夾",
               "local": true,
               "relations": []
-            },
+            }
+          ],
+          "visualConditions": [
             {
-              "text": "選擇本機資料夾",
-              "local": true,
-              "relations": [
-                {
-                  "where": "above",
-                  "anchor": {
-                    "text": "直接搜尋機型"
-                  }
-                }
-              ]
+              "probe": "pick",
+              "test": "present"
             }
           ]
         },
@@ -8575,34 +8569,24 @@
               "relations": []
             },
             {
-              "text": "瀏覽資料夾",
-              "local": true,
-              "relations": []
-            },
-            {
-              "text": "全部格式",
-              "local": true,
-              "relations": []
-            },
-            {
               "text": "交叉搜尋",
               "local": true,
               "relations": []
             },
             {
-              "text": "全部資料夾",
+              "text": "Word",
               "local": true,
+              "relations": []
+            },
+            {
+              "text": "全部手冊",
+              "local": true,
+              "minConfidence": 0.65,
               "relations": [
                 {
                   "where": "below",
                   "anchor": {
-                    "text": "瀏覽資料夾"
-                  }
-                },
-                {
-                  "where": "above",
-                  "anchor": {
-                    "text": "全部格式"
+                    "text": "Word"
                   }
                 }
               ]
@@ -8618,11 +8602,11 @@
           "visualConditions": [
             {
               "probe": "allFormat",
-              "test": "colored"
+              "test": "present"
             },
             {
-              "probe": "pdfFilter",
-              "test": "neutral"
+              "probe": "queryPlaceholder",
+              "test": "present"
             }
           ]
         },
@@ -8640,22 +8624,17 @@
               "relations": []
             },
             {
-              "text": "瀏覽資料夾",
-              "local": true,
-              "relations": []
-            },
-            {
-              "text": "全部格式",
-              "local": true,
-              "relations": []
-            },
-            {
               "text": "此分類",
               "local": true,
               "relations": []
             },
             {
               "text": "交叉搜尋",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "Word",
               "local": true,
               "relations": []
             }
@@ -8667,7 +8646,11 @@
             },
             {
               "probe": "allFormat",
-              "test": "colored"
+              "test": "present"
+            },
+            {
+              "probe": "queryPlaceholder",
+              "test": "present"
             }
           ]
         },
@@ -8685,14 +8668,22 @@
               "relations": []
             },
             {
-              "text": "瀏覽資料夾",
+              "text": "Word",
               "local": true,
               "relations": []
             },
             {
-              "text": "全部格式",
+              "text": "全部手冊",
               "local": true,
-              "relations": []
+              "minConfidence": 0.65,
+              "relations": [
+                {
+                  "where": "below",
+                  "anchor": {
+                    "text": "Word"
+                  }
+                }
+              ]
             }
           ],
           "excludes": [
@@ -8714,7 +8705,7 @@
             },
             {
               "probe": "allFormat",
-              "test": "colored"
+              "test": "present"
             }
           ]
         },
@@ -8732,52 +8723,24 @@
               "relations": []
             },
             {
-              "text": "瀏覽資料夾",
-              "local": true,
-              "relations": []
-            },
-            {
-              "text": "全部格式",
-              "local": true,
-              "relations": []
-            },
-            {
               "text": "交叉搜尋",
               "local": true,
               "relations": []
             },
             {
-              "text": "全部資料夾",
+              "text": "Word",
               "local": true,
+              "relations": []
+            },
+            {
+              "text": "全部手冊",
+              "local": true,
+              "minConfidence": 0.65,
               "relations": [
                 {
                   "where": "below",
                   "anchor": {
-                    "text": "瀏覽資料夾"
-                  }
-                },
-                {
-                  "where": "above",
-                  "anchor": {
-                    "text": "全部格式"
-                  }
-                }
-              ]
-            },
-            {
-              "text": "PDF",
-              "local": true,
-              "relations": [
-                {
-                  "where": "same-line",
-                  "anchor": {
                     "text": "Word"
-                  }
-                },
-                {
-                  "where": "same-line",
-                  "anchor": {
-                    "text": "全部格式"
                   }
                 }
               ]
@@ -8797,7 +8760,11 @@
             },
             {
               "probe": "allFormat",
-              "test": "neutral"
+              "test": "absent"
+            },
+            {
+              "probe": "queryPlaceholder",
+              "test": "present"
             }
           ]
         },
@@ -8805,22 +8772,18 @@
           "id": "preview",
           "anchors": [
             {
-              "text": "適合整頁",
               "local": true,
-              "relations": []
-            },
-            {
-              "text": "框選翻譯",
-              "local": true,
-              "relations": []
-            },
-            {
-              "text": "翻成中文",
-              "local": true,
-              "relations": []
+              "pattern": "^(?=.*\\p{L})[\\p{L}\\p{N}._-]+$",
+              "topmost": true,
+              "relations": [],
+              "leftmost": true
             }
           ],
           "visualConditions": [
+            {
+              "probe": "fit",
+              "test": "present"
+            },
             {
               "probe": "previewName",
               "test": "present"
@@ -8835,20 +8798,98 @@
       ],
       "visualProbes": [
         {
-          "id": "pick",
-          "kind": "local-anchor",
-          "anchor": {
-            "text": "選擇本機資料夾",
-            "local": true,
-            "relations": [
-              {
-                "where": "above",
-                "anchor": {
-                  "text": "直接搜尋機型"
-                }
-              }
+          "id": "fit",
+          "kind": "css-role",
+          "rgb": [
+            59,
+            61,
+            64
+          ],
+          "glyphs": [
+            {
+              "text": "適合整頁",
+              "aspect": 4.461538461538462,
+              "grid": "100001000011100001101110011111110001010001101100111110100001100000011100010001001011101001111110011010101000011001110110010000001000101010000010011001100111111010001010000000001011101101000000110010100000000000000000010000100100011001000100011111100100001001000110010001000001000001000000010011100100010001011110011111101100000001000100010100000001010010111110010001001111111111000011",
+              "sourceImageSHA": "3deaa0335fa5c25f7ec553e74947a52836482f5e3172fbb19a144cd969a0e794"
+            }
+          ],
+          "lightInk": true,
+          "alternateRGB": [
+            [
+              85,
+              88,
+              92
             ]
-          }
+          ]
+        },
+        {
+          "id": "queryControl",
+          "kind": "local-control",
+          "rgb": [
+            204,
+            216,
+            233
+          ],
+          "above": {
+            "text": "已讀取"
+          },
+          "below": {
+            "text": "Word"
+          },
+          "align": {
+            "text": "直接搜尋機型"
+          },
+          "minConfidence": 0.6,
+          "alternateRGB": [
+            [
+              78,
+              170,
+              158
+            ]
+          ]
+        },
+        {
+          "id": "folderControl",
+          "kind": "local-control",
+          "rgb": [
+            223,
+            229,
+            239
+          ],
+          "above": {
+            "text": "已讀取"
+          },
+          "below": {
+            "text": "Word"
+          },
+          "align": {
+            "text": "直接搜尋機型"
+          },
+          "minConfidence": 0.6
+        },
+        {
+          "id": "pick",
+          "kind": "css-role",
+          "rgb": [
+            13,
+            112,
+            105
+          ],
+          "glyphs": [
+            {
+              "text": "選擇本機資料夾",
+              "aspect": 3.3947368421052633,
+              "grid": "100000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000011001000000000001000000000000001111111111111111111111111100000011101110110111011101111111000000111111111111110111110101100000001110011000001101010001100100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000001",
+              "sourceImageSHA": "1978700b1e7705f8a26614e5dd58ebaaea7c12024af6a470e35ab02c909c118e"
+            },
+            {
+              "text": "選擇本機資料夾",
+              "aspect": 2.7,
+              "grid": "100000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111011001000100110100111000000001111110111111101111101110000000011111101111110111111111100000000111101001000101010000101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000001",
+              "sourceImageSHA": "40e639e56f19cd74b5d3b529335dbd4b3aa9bf01dd699b81aed303ad0034bf26"
+            }
+          ],
+          "lightInk": true
         },
         {
           "id": "loadedCount",
@@ -8870,95 +8911,66 @@
         },
         {
           "id": "allFolder",
-          "kind": "local-anchor",
-          "anchor": {
-            "text": "全部資料夾",
-            "local": true,
-            "relations": [
-              {
-                "where": "below",
-                "anchor": {
-                  "text": "瀏覽資料夾"
-                }
-              },
-              {
-                "where": "above",
-                "anchor": {
-                  "text": "全部格式"
-                }
-              }
-            ]
-          }
+          "kind": "control-value",
+          "control": "folderControl",
+          "pattern": null,
+          "excludes": [],
+          "allowControlOnly": true
         },
         {
           "id": "selectedFolder",
-          "kind": "local-value",
-          "anchor": {
-            "local": true,
-            "pattern": "[\\p{L}\\p{N}]",
-            "relations": [
-              {
-                "where": "below",
-                "anchor": {
-                  "text": "瀏覽資料夾"
-                }
-              },
-              {
-                "where": "above",
-                "anchor": {
-                  "text": "全部格式"
-                }
-              }
-            ],
-            "excludes": [
-              "全部資料夾"
-            ]
-          }
+          "kind": "control-value",
+          "control": "folderControl",
+          "pattern": "[\\p{L}\\p{N}]",
+          "excludes": [],
+          "allowControlOnly": false,
+          "minConfidence": 0.8
         },
         {
           "id": "queryPlaceholder",
-          "kind": "local-anchor",
-          "anchor": {
-            "text": "交叉搜尋",
-            "local": true,
-            "relations": []
-          }
+          "kind": "control-value",
+          "control": "queryControl",
+          "pattern": null,
+          "excludes": [],
+          "allowControlOnly": true,
+          "parts": [
+            "交叉",
+            "搜尋"
+          ],
+          "minConfidence": 0.8
         },
         {
           "id": "queryValue",
-          "kind": "local-value",
-          "anchor": {
-            "local": true,
-            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} ._\\-]+$",
-            "relations": [
-              {
-                "where": "below",
-                "anchor": {
-                  "text": "完整路徑由瀏覽器保護"
-                }
-              },
-              {
-                "where": "above",
-                "anchor": {
-                  "text": "設定"
-                }
-              }
-            ],
-            "excludes": [
-              "交叉搜尋",
-              "完整路徑",
-              "設定"
-            ]
-          }
+          "kind": "control-value",
+          "control": "queryControl",
+          "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}._\\-]+$",
+          "excludes": [],
+          "allowControlOnly": false,
+          "minConfidence": 0.8
         },
         {
           "id": "allFormat",
-          "kind": "local-color",
-          "anchor": {
-            "text": "全部格式",
-            "local": true,
-            "relations": []
-          }
+          "kind": "css-role",
+          "rgb": [
+            219,
+            245,
+            237
+          ],
+          "glyphs": [
+            {
+              "text": "全部格式",
+              "aspect": 4.2727272727272725,
+              "grid": "011110000110111001011100000011100011100011111110010111100001111001101110101110101111111011111111111111101110111001011100000011001111110011111110011111100111110000010000111110101111111111111100011111001111101011111111011011001111111011111010110111100110110000010000101111100101001001110111111111101111111001011110111101111111111011111000010111101000011000000000000000000000000000000000",
+              "sourceImageSHA": "1978700b1e7705f8a26614e5dd58ebaaea7c12024af6a470e35ab02c909c118e"
+            },
+            {
+              "text": "全部格式",
+              "aspect": 4.363636363636363,
+              "grid": "001110000110111001101000000010100011100011111110011111100000101001101110111110101111111011111110111111111111111001111110000010001111111011111110111011101111100000011000111110101111101111111000011111101111101011111110001011000111111011111011111111100010110000011000110111100111101000111111111111101111111001111110111101101111111011111000011111101000011000000000000000000000000000000000",
+              "sourceImageSHA": "40e639e56f19cd74b5d3b529335dbd4b3aa9bf01dd699b81aed303ad0034bf26"
+            }
+          ],
+          "lightInk": false
         },
         {
           "id": "pdfFilter",
@@ -8972,14 +8984,24 @@
                 "anchor": {
                   "text": "Word"
                 }
-              },
-              {
-                "where": "same-line",
-                "anchor": {
-                  "text": "全部格式"
-                }
               }
+            ],
+            "minConfidence": 0.6
+          },
+          "encloseRGB": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              219,
+              245,
+              237
             ]
+          ],
+          "distinctAnchor": {
+            "text": "Word"
           }
         },
         {
@@ -9015,37 +9037,20 @@
           "anchor": {
             "local": true,
             "pattern": "^(?=.*\\p{L})[\\p{L}\\p{N}._-]+$",
-            "relations": [
-              {
-                "where": "left-line",
-                "anchor": {
-                  "text": "翻成中文"
-                }
-              }
-            ],
+            "relations": [],
             "excludes": [
               "1/1",
               "翻成中文"
-            ]
-          }
-        },
-        {
-          "id": "fit",
-          "kind": "local-anchor",
-          "anchor": {
-            "text": "適合整頁",
-            "local": true,
-            "relations": []
-          }
+            ],
+            "topmost": true,
+            "leftmost": true
+          },
+          "rectFact": "fit"
         },
         {
           "id": "viewerBounds",
           "kind": "local-bounds",
-          "anchor": {
-            "text": "適合整頁",
-            "local": true,
-            "relations": []
-          }
+          "rectFact": "fit"
         }
       ],
       "transitions": [
@@ -9215,6 +9220,15 @@
             }
           ]
         }
+      ],
+      "protectedProbes": [
+        "pick",
+        "folderControl",
+        "queryControl",
+        "allFormat",
+        "pdfFilter",
+        "fit",
+        "previewName"
       ]
     }
   ]

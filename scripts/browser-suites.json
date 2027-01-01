@@ -30,6 +30,7 @@
   "tests/radiation-source-browser.cjs",
   "tests/sop-browser-guide-browser.cjs",
   "tests/sop-browser-current-browser.cjs",
+  "tests/sop-browser-responsive-browser.cjs",
   "tests/sop-browser-mobile-refresh-browser.cjs",
   "tests/dense-guide-layout-browser.cjs",
   "tests/construction-source-browser.cjs",
