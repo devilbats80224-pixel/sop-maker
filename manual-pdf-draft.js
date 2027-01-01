@@ -3,7 +3,7 @@
 // is never evidence that a field operation actually occurred.
 (function(root){
  'use strict';
- const pin='7127df70918d0e49b2a41fbb1e8766b16449789eb1ac3b29ebeed99cb4585500';
+ const pin='39eb316ccfc7e88a2baf872d5690a9e11e08b219aac18cee7653811cee86b8e9';
  const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
  const validRect=r=>Array.isArray(r)&&r.length===4&&r.every(Number.isFinite)&&r[0]>=0&&r[1]>=0&&r[2]>0&&r[3]>0&&r[0]+r[2]<=1.00000001&&r[1]+r[3]<=1.00000001;
  const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),enc=new TextEncoder();
@@ -18,7 +18,7 @@
      if(!Number.isSafeInteger(r.ordinal)||r.ordinal<=prev||r.ordinal>=p.sourceCount||!hex(r.sourceSHA)||!target.has(r.targetSHA)||!hex(r.evidenceSHA)||!['accepted-page-association','accepted-printed-literal','accepted-page-source-target'].includes(r.route)||r.route==='accepted-printed-literal'&&r.sourceSHA!==r.targetSHA||r.conceptRoles!==undefined&&(!Array.isArray(r.conceptRoles)||r.conceptRoles.some(k=>!['operation','purpose','condition','result'].includes(k)))||r.stepOwner!==undefined&&!Number.isSafeInteger(r.stepOwner))throw Error('手冊來源關聯不符');prev=r.ordinal;
      if(r.step!==undefined&&(!p.sourceGeometryBound||!Number.isSafeInteger(r.step)||r.step<0||!Array.isArray(r.rect)||r.rect.length!==4||!r.rect.every(Number.isFinite)||r.rect[0]<0||r.rect[1]<0||r.rect[2]<=0||r.rect[3]<=0||r.rect[0]+r.rect[2]>1||r.rect[1]+r.rect[3]>1))throw Error('手冊步驟原文位置不符');
     }
-    if(!Array.isArray(p.procedures))throw Error('手冊步驟範圍不符');
+    if(!Array.isArray(p.sourceStepNumbers)||p.sourceStepNumbers.some(n=>!Number.isSafeInteger(n))||!Array.isArray(p.procedures))throw Error('手冊步驟範圍不符');
     for(const g of p.procedures){if(!Number.isSafeInteger(g.number)||!hex(g.ownerSourceSHA)||!p.sourceGeometryBound||!validRect(g.rect)||!Number.isSafeInteger(g.heldCount)||g.heldCount<0||!Array.isArray(g.rows)||!g.rows.length||new Set(g.rows).size!==g.rows.length||!g.rows.every(o=>p.rows.some(r=>r.ordinal===o&&r.stepOwner===g.number))||!p.rows.some(r=>r.step===g.number&&r.sourceSHA===g.ownerSourceSHA)||!Array.isArray(g.photos)||g.photos.some(f=>!validRect(f.rect)||!hex(f.assetSHA)||!hex(f.evidenceSHA)||typeof f.figure!=='string'))throw Error('手冊步驟來源關聯不符');}
    }
    docs.set(d.sourceSHA,d);
@@ -28,7 +28,7 @@
  // The imported original page is kept unmodified. Notes from exact approved
  // source pairs follow original member order. Every missing member is visible.
  function pageDraft(p,known,nativeText=''){
-  if(!known)return {title:'原始文件第 '+p+' 頁（未建立來源關聯）',note:'未核對的 PDF 原文參考，不是已驗證的操作指令。\n'+nativeText,marks:[],procedures:[],summary:{page:p,held:true,heldCount:null,heldSafetyCount:null,conditions:[],context:[nativeText].filter(Boolean)},held:true};
+  if(!known)return {title:'原始文件第 '+p+' 頁（未建立來源關聯）',note:'未核對的 PDF 原文參考，不是已驗證的操作指令。\n'+nativeText,marks:[],procedures:[],summary:{page:p,held:true,heldCount:null,heldSafetyCount:null,conditions:[],omittedSteps:[],context:[nativeText].filter(Boolean)},held:true};
   const lines=[];let held=0;
   const flush=()=>{if(held){lines.push('［'+held+' 個原文項目尚無一致核對譯文，請對照原圖］');held=0;}};
   for(let i=0,j=0;i<known.sourceCount;i++){
@@ -59,7 +59,7 @@
    return {key:String(i),number:group.number,rect:group.rect,photos:group.photos,mark,note,held:group.heldCount>0||incomplete};
   });
   const covered=new Set(known.procedures.flatMap(g=>g.rows)),conditions=known.rows.filter(r=>!covered.has(r.ordinal)&&(r.safetyReference||r.conceptRoles?.includes('condition')||r.conceptRoles?.includes('purpose'))).map(r=>r.translation),context=known.rows.filter(r=>!covered.has(r.ordinal)&&r.conceptRoles?.length).map(r=>r.translation);
-  const summary={page:p,held:known.heldCount>0,heldCount:known.heldCount,heldSafetyCount:known.heldSafetyCount,conditions,context};
+  const summary={page:p,held:known.heldCount>0,heldCount:known.heldCount,heldSafetyCount:known.heldSafetyCount,conditions,context,omittedSteps:known.sourceStepNumbers.filter(n=>!known.procedures.some(g=>g.number===n))};
   const role=marks.length?'原文已編號步驟':known.rows.some(r=>r.conceptRoles?.includes('operation'))?'未編號操作相關原文':'背景、規格及原文參考';
   return {title:'原廠／公開手冊第 '+p+' 頁 · '+role+(known.heldCount?'（部分待核對）':''),note:'原始手冊內容參考（非現場操作／完成證明）\n'+lines.join('\n'),marks,procedures,summary,held:known.heldCount>0};
 
@@ -140,6 +140,7 @@
    for(const s of g.refs){const p=s.sourceManual.summary,n=s.sourceManual.page;if(!p){issues.push('第 '+n+' 頁：來源說明需要重新核對。');continue;}
     const conditions=p.conditions.filter(x=>!seen.has(x)&&seen.add(x));if(conditions.length)safety.push('第 '+n+' 頁：\n'+conditions.join('\n'));
     if(!g.procedure){const rows=p.context.filter(x=>!seenCtx.has(x)&&seenCtx.add(x));if(rows.length)context.push('第 '+n+' 頁：\n'+rows.join('\n'));}
+    if(p.omittedSteps?.length)issues.push('第 '+n+' 頁：原文步驟 '+p.omittedSteps.join('、')+' 尚未建立可用的完整操作群組。');
     if(p.held||s.sourceManual.held){issues.push('第 '+n+' 頁：'+(p.heldCount===null?'原文尚無核對關聯':p.heldCount+' 個來源項目待核對')+(p.heldSafetyCount?'（含 '+p.heldSafetyCount+' 個安全／限制相關項目）':'')+'。');}
    }
    const pages=g.refs.map(s=>s.sourceManual.page).join('、'),name=g.refs[0].sourceManual.sourceId||'原始 PDF';

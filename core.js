@@ -245,6 +245,10 @@
   }
   function teachingBandHTML(s,group=teachingCallouts(s),side=new Map()){
     if(!group)return '';const {w,h}=s,H=group.height*h;
+    // Source-manual text is external to the genuine page crop. A flowing
+    // label stays readable on mobile instead of scaling the text with the
+    // original screenshot or clipping a fixed-height callout.
+    if(group.items.every(v=>v.wrap))return '<div class="teaching-band manual-reference-band" style="width:'+w+'px;max-width:100%;box-sizing:border-box">'+group.items.map(v=>'<div class="teaching-band-label" style="position:static;padding:.4em .75em;font-size:clamp(16px,2.8cqw,28px);text-align:left;white-space:normal;overflow-wrap:anywhere;line-height:1.35">'+html(v.text)+'</div>').join('')+'</div>';
     const lines=group.items.filter(v=>v.connected).map(v=>'<line x1="'+v.b.x*w+'" y1="0" x2="'+v.c.x*w+'" y2="'+(v.c.y-1)*h+'" stroke="#d00019" stroke-width="'+Math.max(1,w*.0018)+'"/>').join('');
     const sideLines=[...side.values()].map(v=>'<polyline points="'+v.path.map(p=>p.x*w+','+(p.y-1)*h).join(' ')+'" stroke="#d00019" stroke-width="'+Math.max(1,w*.0018)+'" fill="none"/>').join('');
     return '<div class="teaching-band" style="width:'+w+'px;aspect-ratio:'+w+'/'+H+'"><svg viewBox="0 0 '+w+' '+H+'" class="arrow-art">'+lines+'</svg>'+(sideLines?'<svg viewBox="0 0 '+w+' '+H+'" class="arrow-art presentation-side-lines" style="display:none">'+sideLines+'</svg>':'')+group.items.map(v=>{const q=side.get(v.index),style=q?';--side-left:'+q.label.x*100+'%;--side-top:'+(q.label.y-1)/group.height*100+'%;--side-width:'+q.label.w*100+'%;--side-height:'+q.label.h/group.height*100+'%;--side-font:'+q.font*100+'cqw;--side-align:'+(q.label.x<0?'right':'left'):'';return '<div class="teaching-band-label'+(q?' presentation-side-label':'')+'" style="'+styleRect({...v.label,y:(v.label.y-1)/group.height,h:v.label.h/group.height})+';font-size:'+v.font*100+'cqw'+(v.wrap?';white-space:normal;overflow-wrap:anywhere;text-align:left;line-height:1.35':'')+style+'">'+html(v.text)+'</div>';}).join('')+'</div>';

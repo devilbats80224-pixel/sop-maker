@@ -111,7 +111,7 @@ for d in index:
       photo.append({'figure':str(f['figure']),'rect':crop,'assetSHA':f['assetSHA'],'evidenceSHA':lineage['sourcePhotoReviewSHA']})
      if len(photo)==2:group['photos'].extend(photo)
     procedures.append(group);counts['procedureGroups']+=1;counts['exactPhotos']+=len(group['photos'])
-  pages.append({'page':n,'nativeSourceSHA':p['nativeSourceSHA'],'sourceCount':len(b['lines']),'heldCount':held,'heldSafetyCount':heldSafety,'sourceGeometryBound':shape,'view':[native['view']['width'],native['view']['height'],native['view']['rotation']],'rows':rows,'procedures':procedures})
+  pages.append({'page':n,'nativeSourceSHA':p['nativeSourceSHA'],'sourceCount':len(b['lines']),'heldCount':held,'heldSafetyCount':heldSafety,'sourceGeometryBound':shape,'view':[native['view']['width'],native['view']['height'],native['view']['rotation']],'rows':rows,'sourceStepNumbers':[q['number'] for q in p['steps']],'procedures':procedures})
   counts['pages']+=1;counts['rows']+=len(rows);counts['held']+=held;counts['pagesWithRows']+=bool(rows)
  docs.append({'id':id,'sourceSHA':edition,'bytes':d['sourceBytes'],'pages':pages})
 out={'schema':'manual-pdf-source-draft-v1','operationAuthority':False,'automaticStore':False,'ledgerSHA':knowledge['ledgerSHA'],'sourceIndexSHA':H(a.source_index.read_bytes()),'knowledgeSHA':H(a.knowledge.read_bytes()),'associationSHA':H(a.associations.read_bytes()),'baselineSHA':H(a.baseline.read_bytes()),'literalPinsSHA':H(a.literal_pins.read_bytes()),'targets':targets,'documents':docs}
