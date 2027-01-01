@@ -164,7 +164,7 @@ test('automatic teaching geometry labels only own control; distant label require
 test('adjacent source controls with proved bottom exits get separated, numbered red callouts beyond the image; unknown exit stays held',()=>{
  const C=require('../core.js'),s={w:1000,h:600,marks:[.4,.5,.6].map((x,i)=>({id:'m'+i,rect:{x,y:.93,w:.095,h:.06},text:['編輯資料','欄位管理','照片管理'][i],autoFontSize:true,fontSize:.02,observed:{draft:true},label:{x,y:.8,w:.08,h:.05,safe:false,edgeCallout:{x:x+.0475,y:.99}}}))};
  const g=C.teachingCallouts(s,[1,2,3]);assert.equal(g.items.length,3);assert.deepEqual(g.items.map(v=>v.text),['1. 編輯資料','2. 欄位管理','3. 照片管理']);assert.ok(g.items.every(v=>v.a.y===.99&&v.b.y===1&&v.label.y>1));assert.ok(g.items.every((v,i)=>i===0||v.c.x>g.items[i-1].c.x));assert.match(C.teachingBandHTML(s,g),/1\. 編輯資料/);
- delete s.marks[1].label.edgeCallout;const held=C.teachingCallouts(s,[1,2,3]);assert.equal(held.items.length,3);assert.equal(held.items.find(q=>q.index===1).connected,false,'unproven exit retains named annotation but never invents a cross-control line');s.marks[1].label.edgeCallout={x:.5475,y:.99};assert.ok(!C.teachingCallouts(s,[1,null,3]).items.some(q=>q.index===1),'number cancellation preserves user choice');
+ delete s.marks[1].label.edgeCallout;const held=C.teachingCallouts(s,[1,2,3]);assert.equal(held.items.length,3);assert.equal(held.items.find(q=>q.index===1).connected,false,'unproven exit retains named annotation but never invents a cross-control line');s.marks[1].label.edgeCallout={x:.5475,y:.99};const unnamed=C.teachingCallouts(s,[1,null,3]).items.find(q=>q.index===1);assert.ok(unnamed&&unnamed.text==='欄位管理'&&unnamed.connected,'only the number is cancelled, not the independently named source label');
 });
 
 test('neighboring controls below a wide input use separate source-blank local lanes without moving controls or touching an existing manual label',()=>{
@@ -197,4 +197,28 @@ test('actual narrow source field geometry uses available presentation space for 
  const s={w:390,h:844,marks:[{text:'氣體及對應偵測器等資料',rect:{x:.08461538461538462,y:.7014218009478673,w:.8205128205128205,h:.17654028436018956},label:{x:.24,y:.65,w:.51,h:.031,safe:false}},{text:'清空查詢',rect:{x:.7974358974358975,y:.48104265402843605,w:.14358974358974358,h:.052132701421800945},label:{x:.944,y:.481,w:.049,h:.034,safe:false}},{text:'查詢管理',rect:{x:.06,y:.54,w:.88,h:.054},label:{x:.3,y:.6,w:.3,h:.03,safe:true}}].map((m,i)=>({...m,id:'source'+i,autoFontSize:true,fontSize:.035,observed:{draft:true}}))};
  const old=JSON.stringify(s),group=c.teachingCallouts(s,[2,3,4]),side=c.presentationSideCallouts(s,group,.9,.9);assert.equal(side.size,2);assert.equal(JSON.stringify(s),old);for(const [index,x]of side){assert.ok(x.connected&&x.path.length===3);const r=s.marks[index].rect,first=x.path[0],last=x.path.at(-1);assert.ok(first.x===r.x||first.x===r.x+r.w);assert.ok(first.y>=r.y&&first.y<=r.y+r.h);assert.ok(last.x===x.label.x||last.x===x.label.x+x.label.w);assert.ok(x.label.x<0||x.label.x>=1);}
  assert.ok(c.presentationSideCallouts(s,group,0,0).size===0);const html=c.teachingBandHTML(s,group,side);assert.equal((html.match(/氣體及對應偵測器等資料/g)||[]).length,1);assert.match(html,/presentation-side-lines/);assert.match(html,/presentation-side-label/);
+});
+
+test('unnumbering an automatically sourced label preserves complete named red callout and proven physical connection',()=>{
+ const C=require('../core.js'),s={w:1000,h:600,marks:[.4,.5,.6].map((x,i)=>({id:'m'+i,rect:{x,y:.93,w:.095,h:.06},text:['編輯資料','欄位管理','照片管理'][i],autoFontSize:true,fontSize:.02,observed:{draft:true},label:{x,y:.8,w:.08,h:.05,safe:false,edgeCallout:{x:x+.0475,y:.99}}}))};
+ const old=s.marks[1].label;assert.ok(C.setMarkNumber(s.marks[1],'none'));const nums=C.markNumbers(s.marks),g=C.teachingCallouts(s,nums);
+ assert.deepEqual(nums,[1,null,2]);const label=g.items.find(v=>v.index===1);assert.ok(label,'turning off just the number must not delete the named annotation');assert.equal(label.text,'欄位管理');assert.equal(label.connected,true);assert.equal(s.marks[1].label,old);assert.match(C.teachingBandHTML(s,g),/欄位管理/);assert.equal(C.teachingGeometry(s.marks[1],s.marks,s.w,s.h,null).badge,null);
+ delete s.marks[1].label.edgeCallout;const held=C.teachingCallouts(s,nums).items.find(v=>v.index===1);assert.ok(held&&held.text==='欄位管理');assert.equal(held.connected,false);assert.equal(held.needsReview,true);
+});
+
+test('exact retained desktop/mobile gas controls preserve unnumbered labels and point from the correct source box to available presentation side space',()=>{
+ const C=require('../core.js'),fixture=require('./fixtures/verified-gas-named-annotation-geometry.json'),surfaces=new Set();
+ assert.equal(fixture.sourceOnly,true);assert.equal(fixture.operationAuthority,false);
+ for(const record of fixture.records){surfaces.add(record.surface);for(const index of record.indices){const s=C.copy(record),m=s.marks[index],geometry=C.copy({rect:m.rect,label:m.label,font:m.fontSize}),old=C.teachingCallouts(s)?.items.find(v=>v.index===index);assert.ok(old);
+  assert.deepEqual(C.setMarkNumberInStep(s,m,'none'),{ok:true,reflow:false});const numbers=C.markNumbers(s.marks),g=C.teachingCallouts(s,numbers),v=g.items.find(q=>q.index===index);assert.ok(v);assert.equal(v.text,m.text);assert.equal(numbers[index],null);assert.deepEqual({rect:m.rect,label:m.label,font:m.fontSize},geometry);assert.ok(C.namedTeachingAnnotation(s,m,index,numbers,g));assert.equal(C.teachingGeometry(m,s.marks,s.w,s.h,null).badge,null);
+  const available=1200/Math.min(1200,625*s.w/s.h),side=C.presentationSideCallouts(s,g,(available-1)/2,(available-1)/2);assert.ok(v.connected||side.has(index),'real retained geometry permits an unambiguous presentation connection');
+  if(side.has(index)){const a=side.get(index).path[0],r=m.rect;assert.ok(Math.abs(a.x-r.x)<1e-8||Math.abs(a.x-r.x-r.w)<1e-8);assert.ok(a.y>=r.y&&a.y<=r.y+r.h);}
+  assert.match(C.teachingBandHTML(s,g,side),new RegExp(m.text.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\$&')));
+ }}
+ assert.ok(surfaces.has('gas-detector-desktop')&&surfaces.has('gas-detector-mobile')&&surfaces.has('gas-leak-mobile')&&surfaces.has('gas-chemical-mobile'));
+});
+
+test('custom numbering preserves user-placed annotation position and font instead of silently reflowing it',()=>{
+ const C=require('../core.js'),m={rect:{x:.1,y:.1,w:.1,h:.1},label:{x:.3,y:.3,w:.07,h:.025,safe:true},text:'查詢',fontSize:.025,autoFontSize:false},s={w:1000,h:600,marks:[m]},old=C.copy(m.label);
+ const result=C.setMarkNumberInStep(s,m,'custom',123456789);assert.equal(result.ok,true);assert.equal(result.reflow,false);assert.equal(result.needsReview,true);assert.deepEqual(m.label,old);assert.equal(m.fontSize,.025);assert.equal(C.annotationLabelText(s.marks,0),'123456789. 查詢');
 });
