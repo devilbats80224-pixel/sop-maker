@@ -109,3 +109,12 @@ test('eight further Cornell UI pages preserve exact source conditions and no exa
  const id='asml-cornell-job-programming';for(const p of [3,4,6,7,8,10,11,15]){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===p);assert.ok(r.length,p);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[p-1].nativeMemberCount&&!x.operationAuthority));}
  const r=I.rows.filter(x=>x.sourceId===id);for(const [p,ord,term] of [[4,2,'深灰'],[4,3,'來源限定'],[4,4,'來源限定'],[10,4,'不建議'],[11,1,'不建議'],[15,2,'Zero'],[15,5,'來源限定']])assert.ok(r.find(x=>x.page===p&&x.ordinal===ord).roles.some(x=>x.kind==='condition'&&x.label.includes(term)));
 });
+test('three native-only approved pages retain full safety conditions and source-specific continuations',()=>{
+ const crypto=require('node:crypto'),H=s=>crypto.createHash('sha256').update(s).digest('hex');
+ for(const [id,p] of [['rit-asml',3],['rit-asml',7],['amat-wxp-wxz-correct',7]]){const d=P.sourceIndex.docs.find(x=>x.sourceId===id),rr=I.rows.filter(x=>x.sourceId===id&&x.page===p);assert.ok(rr.length);assert.equal(d.pages[p-1].assets.length,0);assert.ok(rr.every(x=>x.operationAuthority===false&&x.sourceSHA===d.sourceSHA));}
+ const at=(p,o)=>I.rows.find(x=>x.sourceId==='rit-asml'&&x.page===p&&x.ordinal===o);
+ assert.equal(at(3,10).memberOrdinals.join(','),'10,11');assert.equal(at(3,10).translationSHA256,H('5.1.1 紫外光－ASML 使用紫外光及雷射，僅在所有護蓋均關閉時才可操作。全程應配戴安全護目鏡。'));assert.ok(at(3,10).roles.every(x=>x.kind==='condition'));assert.equal(at(3,16).memberOrdinals.join(','),'16,17');assert.ok(at(3,16).roles.some(x=>x.label.includes('切勿手動')));
+ assert.equal(at(7,9).memberOrdinals.join(','),'9,10');assert.ok(at(7,9).roles.every(x=>x.kind==='condition'));assert.equal(at(7,26).memberOrdinals.join(','),'26,27');assert.ok(at(7,26).roles.some(x=>x.label.includes('切勿手動')));assert.equal(at(7,27),undefined);
+ const w=I.rows.filter(x=>x.sourceId==='amat-wxp-wxz-correct'&&x.page===7);assert.ok(w.find(x=>x.ordinal===4).roles.every(x=>x.kind==='condition'));assert.ok(w.find(x=>x.ordinal===4).roles.some(x=>x.label.includes('接續第6頁')));assert.ok(!w.some(x=>x.ordinal===0));
+ const k=K.createLookup(I,L);assert.ok(k.browse({sourceId:'rit-asml',query:'切勿手動'}).items.some(x=>x.page===3));assert.ok(k.browse({sourceId:'amat-wxp-wxz-correct',query:'接續第6頁'}).items.some(x=>x.page===7));assert.equal(k.browse({sourceId:'rit-asml',query:'接續第6頁'}).matched,0);
+});
