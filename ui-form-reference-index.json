@@ -8517,6 +8517,705 @@
           "conditions": []
         }
       ]
+    },
+    {
+      "id": "sop-browser-local-responsive-flow",
+      "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+      "sourceSHA": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+      "revision": "source-local-role-v1",
+      "aspect": 1.44,
+      "sourceEvidence": {
+        "01-select-folder": "acdba4f3b85e82a0c306060d1d814e3381ad4eef01614df5fc384b65c4f5c344",
+        "02-subfolders": "e312ab0e955de3bff5b6e05c41f336749a58409a19f6f6561202a717f2b5fa60",
+        "04-subfolder-selected": "05a792b79a686ffd0699dd83915dc1c0fa41ca1a12a5ab979f783f674561eac3",
+        "05-search": "d3eb909636fb252fe422753eb2c05b892a19d58a2e6dbbce9a6b5382e99eb02f",
+        "06-pdf-filter": "dc5248967db0bb938c46dd602efdcd2aced009fb93004110a77aab5d2c16ea04",
+        "07-preview": "7e161a52b0fdddd38039f861b0bd25cbc939db85ccfa64dea38d592c4a81b75d",
+        "08-fit-page": "7e53bff8221393ae8a870d0989eead8f969752d050cb1a4731c6745814f54546"
+      },
+      "states": [
+        {
+          "id": "empty",
+          "anchors": [
+            {
+              "text": "直接搜尋機型",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "尚未選擇資料夾",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "選擇本機資料夾",
+              "local": true,
+              "relations": [
+                {
+                  "where": "above",
+                  "anchor": {
+                    "text": "直接搜尋機型"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "loaded",
+          "anchors": [
+            {
+              "text": "直接搜尋機型",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "已讀取",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "瀏覽資料夾",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "全部格式",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "交叉搜尋",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "全部資料夾",
+              "local": true,
+              "relations": [
+                {
+                  "where": "below",
+                  "anchor": {
+                    "text": "瀏覽資料夾"
+                  }
+                },
+                {
+                  "where": "above",
+                  "anchor": {
+                    "text": "全部格式"
+                  }
+                }
+              ]
+            }
+          ],
+          "excludes": [
+            {
+              "text": "此分類",
+              "local": true,
+              "relations": []
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "allFormat",
+              "test": "colored"
+            },
+            {
+              "probe": "pdfFilter",
+              "test": "neutral"
+            }
+          ]
+        },
+        {
+          "id": "subfolder",
+          "anchors": [
+            {
+              "text": "直接搜尋機型",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "已讀取",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "瀏覽資料夾",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "全部格式",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "此分類",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "交叉搜尋",
+              "local": true,
+              "relations": []
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "selectedFolder",
+              "test": "present"
+            },
+            {
+              "probe": "allFormat",
+              "test": "colored"
+            }
+          ]
+        },
+        {
+          "id": "searched",
+          "anchors": [
+            {
+              "text": "直接搜尋機型",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "已讀取",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "瀏覽資料夾",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "全部格式",
+              "local": true,
+              "relations": []
+            }
+          ],
+          "excludes": [
+            {
+              "text": "交叉搜尋",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "此分類",
+              "local": true,
+              "relations": []
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "queryValue",
+              "test": "present"
+            },
+            {
+              "probe": "allFormat",
+              "test": "colored"
+            }
+          ]
+        },
+        {
+          "id": "pdf",
+          "anchors": [
+            {
+              "text": "直接搜尋機型",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "已讀取",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "瀏覽資料夾",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "全部格式",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "交叉搜尋",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "全部資料夾",
+              "local": true,
+              "relations": [
+                {
+                  "where": "below",
+                  "anchor": {
+                    "text": "瀏覽資料夾"
+                  }
+                },
+                {
+                  "where": "above",
+                  "anchor": {
+                    "text": "全部格式"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "PDF",
+              "local": true,
+              "relations": [
+                {
+                  "where": "same-line",
+                  "anchor": {
+                    "text": "Word"
+                  }
+                },
+                {
+                  "where": "same-line",
+                  "anchor": {
+                    "text": "全部格式"
+                  }
+                }
+              ]
+            }
+          ],
+          "excludes": [
+            {
+              "text": "此分類",
+              "local": true,
+              "relations": []
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "pdfFilter",
+              "test": "colored"
+            },
+            {
+              "probe": "allFormat",
+              "test": "neutral"
+            }
+          ]
+        },
+        {
+          "id": "preview",
+          "anchors": [
+            {
+              "text": "適合整頁",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "框選翻譯",
+              "local": true,
+              "relations": []
+            },
+            {
+              "text": "翻成中文",
+              "local": true,
+              "relations": []
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "previewName",
+              "test": "present"
+            },
+            {
+              "probe": "viewerBounds",
+              "test": "present"
+            }
+          ],
+          "darkCanvas": true
+        }
+      ],
+      "visualProbes": [
+        {
+          "id": "pick",
+          "kind": "local-anchor",
+          "anchor": {
+            "text": "選擇本機資料夾",
+            "local": true,
+            "relations": [
+              {
+                "where": "above",
+                "anchor": {
+                  "text": "直接搜尋機型"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "loadedCount",
+          "kind": "local-anchor",
+          "anchor": {
+            "text": "已讀取",
+            "local": true,
+            "relations": []
+          }
+        },
+        {
+          "id": "folder",
+          "kind": "local-anchor",
+          "anchor": {
+            "text": "瀏覽資料夾",
+            "local": true,
+            "relations": []
+          }
+        },
+        {
+          "id": "allFolder",
+          "kind": "local-anchor",
+          "anchor": {
+            "text": "全部資料夾",
+            "local": true,
+            "relations": [
+              {
+                "where": "below",
+                "anchor": {
+                  "text": "瀏覽資料夾"
+                }
+              },
+              {
+                "where": "above",
+                "anchor": {
+                  "text": "全部格式"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "selectedFolder",
+          "kind": "local-value",
+          "anchor": {
+            "local": true,
+            "pattern": "[\\p{L}\\p{N}]",
+            "relations": [
+              {
+                "where": "below",
+                "anchor": {
+                  "text": "瀏覽資料夾"
+                }
+              },
+              {
+                "where": "above",
+                "anchor": {
+                  "text": "全部格式"
+                }
+              }
+            ],
+            "excludes": [
+              "全部資料夾"
+            ]
+          }
+        },
+        {
+          "id": "queryPlaceholder",
+          "kind": "local-anchor",
+          "anchor": {
+            "text": "交叉搜尋",
+            "local": true,
+            "relations": []
+          }
+        },
+        {
+          "id": "queryValue",
+          "kind": "local-value",
+          "anchor": {
+            "local": true,
+            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} ._\\-]+$",
+            "relations": [
+              {
+                "where": "below",
+                "anchor": {
+                  "text": "完整路徑由瀏覽器保護"
+                }
+              },
+              {
+                "where": "above",
+                "anchor": {
+                  "text": "設定"
+                }
+              }
+            ],
+            "excludes": [
+              "交叉搜尋",
+              "完整路徑",
+              "設定"
+            ]
+          }
+        },
+        {
+          "id": "allFormat",
+          "kind": "local-color",
+          "anchor": {
+            "text": "全部格式",
+            "local": true,
+            "relations": []
+          }
+        },
+        {
+          "id": "pdfFilter",
+          "kind": "local-color",
+          "anchor": {
+            "text": "PDF",
+            "local": true,
+            "relations": [
+              {
+                "where": "same-line",
+                "anchor": {
+                  "text": "Word"
+                }
+              },
+              {
+                "where": "same-line",
+                "anchor": {
+                  "text": "全部格式"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "files",
+          "kind": "local-values",
+          "anchor": {
+            "local": true,
+            "pattern": "[\\p{L}\\p{N}][\\p{L}\\p{N}._ -]+",
+            "relations": [
+              {
+                "where": "below",
+                "anchor": {
+                  "text": "全部格式"
+                }
+              }
+            ],
+            "excludes": [
+              "全部手冊",
+              "PDF",
+              "Word",
+              "PowerPoint",
+              "Excel",
+              "純文字",
+              "此分類",
+              "個子分類",
+              "份"
+            ]
+          }
+        },
+        {
+          "id": "previewName",
+          "kind": "local-value",
+          "anchor": {
+            "local": true,
+            "pattern": "^(?=.*\\p{L})[\\p{L}\\p{N}._-]+$",
+            "relations": [
+              {
+                "where": "left-line",
+                "anchor": {
+                  "text": "翻成中文"
+                }
+              }
+            ],
+            "excludes": [
+              "1/1",
+              "翻成中文"
+            ]
+          }
+        },
+        {
+          "id": "fit",
+          "kind": "local-anchor",
+          "anchor": {
+            "text": "適合整頁",
+            "local": true,
+            "relations": []
+          }
+        },
+        {
+          "id": "viewerBounds",
+          "kind": "local-bounds",
+          "anchor": {
+            "text": "適合整頁",
+            "local": true,
+            "relations": []
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "from": "empty",
+          "to": "loaded",
+          "topic": "source-library-workflow",
+          "title": "本機文件查詢與預覽",
+          "action": "選擇本機資料夾，讓 SOP 檔案庫唯讀列出本機文件。",
+          "result": "已讀取本機文件，並顯示可瀏覽的資料夾與文件清單。",
+          "beforeMarks": [
+            {
+              "rectFact": "pick",
+              "text": "選擇本機資料夾",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "loadedCount",
+              "text": "確認已讀取文件",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "loaded",
+          "to": "subfolder",
+          "topic": "source-library-workflow",
+          "title": "本機文件查詢與預覽",
+          "action": "選擇要瀏覽的子資料夾，縮小文件清單範圍。",
+          "result": "畫面顯示所選子資料夾及此分類文件。",
+          "beforeMarks": [
+            {
+              "rectFact": "allFolder",
+              "text": "選擇子資料夾",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "selectedFolder",
+              "text": "目前子資料夾",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "subfolder",
+          "to": "searched",
+          "topic": "source-library-workflow",
+          "title": "本機文件查詢與預覽",
+          "action": "回到全部資料夾，輸入文件名稱或關鍵字搜尋。",
+          "result": "畫面顯示目前輸入的關鍵字及搜尋清單。",
+          "beforeMarks": [
+            {
+              "rectFact": "selectedFolder",
+              "text": "返回全部資料夾",
+              "kind": "control"
+            },
+            {
+              "rectFact": "queryPlaceholder",
+              "text": "輸入搜尋關鍵字",
+              "kind": "input"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "queryValue",
+              "text": "目前查詢內容",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "searched",
+          "to": "pdf",
+          "topic": "source-library-workflow",
+          "title": "本機文件查詢與預覽",
+          "action": "清除搜尋關鍵字後選擇 PDF 格式篩選。",
+          "result": "搜尋欄恢復未輸入，PDF 格式已選取。",
+          "beforeMarks": [
+            {
+              "rectFact": "queryValue",
+              "text": "清除搜尋字詞",
+              "kind": "input"
+            },
+            {
+              "rectFact": "pdfFilter",
+              "text": "選擇 PDF",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "pdfFilter",
+              "text": "PDF 格式已選取",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "pdf",
+          "to": "preview",
+          "topic": "source-library-workflow",
+          "title": "本機文件查詢與預覽",
+          "action": "點選清單中的同一份 PDF 文件開啟預覽。",
+          "result": "預覽視窗顯示該文件，可使用上方工具列。",
+          "beforeMarks": [
+            {
+              "rectFact": "files",
+              "text": "開啟此 PDF",
+              "kind": "control",
+              "matchAfter": "previewName"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "previewName",
+              "text": "目前預覽文件",
+              "kind": "status"
+            }
+          ],
+          "conditions": [
+            {
+              "before": "files",
+              "after": "previewName",
+              "test": "valueIn"
+            }
+          ]
+        },
+        {
+          "from": "preview",
+          "to": "preview",
+          "topic": "source-library-workflow",
+          "title": "本機文件查詢與預覽",
+          "action": "按「適合整頁」調整同一份 PDF 的顯示大小。",
+          "result": "同一份 PDF 的整頁範圍縮放後完整位於畫面中。",
+          "beforeMarks": [
+            {
+              "rectFact": "fit",
+              "text": "適合整頁",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "fit",
+              "text": "已調整整頁檢視",
+              "kind": "status"
+            }
+          ],
+          "conditions": [
+            {
+              "before": "previewName",
+              "after": "previewName",
+              "test": "sameValue"
+            },
+            {
+              "before": "viewerBounds",
+              "after": "viewerBounds",
+              "test": "sizeFit"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

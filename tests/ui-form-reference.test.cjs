@@ -28,3 +28,15 @@ test('actual held-out responsive gas screenshots register independently of viewp
  const alien={...s[0],ocrReading:{...s[0].ocrReading,candidates:s[0].ocrReading.candidates.filter(r=>!r.text.replace(/\s+/gu,'').includes('氣體偵測器與CLPX紙帶查詢'))}};assert.equal(U.registeredProfile(profile,alien),null);assert.equal(U.pair(profile,alien,s[1],{visualFacts}),null);
  const changed=new Map(visualFacts),fact=structuredClone(changed.get(profile.id+':'+s[3].sha));fact['form-slot:gas-query:2'].value='OTHER9';changed.set(profile.id+':'+s[3].sha,fact);assert.equal(U.pair(profile,s[0],s[1],{visualFacts:changed}),null,'conflicting corroboration cannot mint a value');
 });
+
+test('current SOP Browser uses local source roles, not exact screenshot dimensions or raw-frame matches',()=>{
+ const p=require('../ui-form-reference-index.json').profiles.find(q=>q.id==='sop-browser-local-responsive-flow'),row=(text,x,y,w=.12,h=.025)=>({text,confidence:.95,rect:{x,y,w,h}}),frame=(sha,w,h,rows)=>({sha:sha.repeat(64),w,h,ocrReading:{imageSHA:sha.repeat(64),candidates:rows}});
+ assert.ok(Object.values(p.sourceEvidence).every(s=>/^[0-9a-f]{64}$/.test(s)));assert.ok(p.states.every(s=>!s.rawFrames));
+ const empty=frame('a',1440,1000,[row('選擇本機資料夾',.75,.12),row('直接搜尋機型',.2,.18),row('尚未選擇資料夾',.52,.55)]);
+ const loaded=frame('b',1680,920,[row('直接搜尋機型',.18,.16),row('已讀取 3 份本機文件',.18,.25),row('交叉搜尋',.2,.33),row('瀏覽資料夾',.18,.43),row('全部資料夾',.18,.47),row('全部格式',.18,.52),row('PDF',.33,.52,.04),row('Word',.38,.52,.05)]);
+ const preview=frame('c',1100,900,[row('EXAMPLE-X2',.01,.01,.2),row('翻成中文',.45,.01,.09),row('框選翻譯',.58,.01,.10),row('適合整頁',.81,.01,.10)]);
+ const facts=new Map([[p.id+':'+empty.sha,{pick:{rect:empty.ocrReading.candidates[0].rect}}],[p.id+':'+loaded.sha,{loadedCount:{rect:loaded.ocrReading.candidates[1].rect},allFormat:{colored:true},pdfFilter:{colored:false}}],[p.id+':'+preview.sha,{previewName:{value:'EXAMPLE-X2',rect:preview.ocrReading.candidates[0].rect},viewerBounds:{rect:{x:.16,y:.05,w:.68,h:.9}},fit:{rect:preview.ocrReading.candidates[3].rect}}]]);
+ assert.equal(U.stateMatch(p,empty,{visualFacts:facts})?.state.id,'empty');assert.equal(U.stateMatch(p,loaded,{visualFacts:facts})?.state.id,'loaded');assert.match(U.pair(p,empty,loaded,{visualFacts:facts})?.action||'',/選擇本機資料夾/);assert.equal(U.pair(p,loaded,preview,{visualFacts:facts}),null,'no PDF filter or same file witness cannot claim opening');
+ const wrong={...empty,ocrReading:{...empty.ocrReading,candidates:empty.ocrReading.candidates.filter(q=>q.text!=='直接搜尋機型')}};assert.equal(U.stateMatch(p,wrong,{visualFacts:facts}),null);
+ const duplicate={...empty,ocrReading:{...empty.ocrReading,candidates:[...empty.ocrReading.candidates,row('選擇本機資料夾',.55,.06)]}};assert.equal(U.stateMatch(p,duplicate,{visualFacts:facts}),null,'indistinguishable control anchors are not source proof');
+});
