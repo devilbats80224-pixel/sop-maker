@@ -3,7 +3,7 @@
 // is never evidence that a field operation actually occurred.
 (function(root){
  'use strict';
- const pin='4ea8e58706c1265ef9a0cb7d738d1760c05d941faa5d3d51bbce708bd9996961';
+ const pin='fd5c91b2c49e2d205b788a1821d0b2ddc16faa1e3d81665d86f28ee114fa1151';
  const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
  const validNumber=n=>Number.isSafeInteger(n)&&n>=0||typeof n==='string'&&/^(?:\d+(?:\.\d+)+\.?|\d+[.)]|[A-Za-z][.)])$/u.test(n);
  const stepRole=r=>['indexed-source-step','printed-numbered-imperative','unnumbered-ui-imperative'].includes(r);

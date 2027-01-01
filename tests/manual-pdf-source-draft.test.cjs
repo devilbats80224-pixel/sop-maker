@@ -190,3 +190,12 @@ test('corrected cross-page timing, source-bound Stepper group and exact selected
  const bad=structuredClone(I);bad.documents.find(d=>d.id==='asml-cornell-stepper-training').pages[5].rows.find(r=>r.ordinal===0).crossPageSourceGroup.targetSHA='f'.repeat(64);assert.throws(()=>M.readCatalog(bad,R.digestText),/跨頁完整譯文指紋/);
  assert.equal(K.rows.length,3317);withdrawReferenceFollowups(I);
 });
+
+test('Fo19 p5 selected Save and corrected UIC6 include only six missing approved source members, not new terms or guessed controls',()=>{
+ const inc=I.referenceProjectionFollowups[5],cat=M.readCatalog(I,R.digestText),p=(id,n)=>cat.page(I.documents.find(d=>d.id===id),n);
+ assert.deepEqual(inc.scopes.map(s=>[s.sourceId,s.page,s.addedOrdinals]),[['foamtec-19',5,[14,15,19]],['uic-kla-p7',6,[0,1,4]]]);
+ for(const s of inc.scopes){const page=p(s.sourceId,s.page);assert.equal(page.heldCount,0);assert.equal(page.heldSafetyCount,0);assert.deepEqual(page.procedures,s.priorProcedures);assert.equal(s.operationAuthority,false);for(const g of s.sourceGroups){const r=page.rows.find(r=>r.ordinal===g.ownerOrdinal);assert.equal(r.targetSHA,g.approvedTargetSHA);assert.equal(r.evidenceSHA,g.approvedOriginEvidenceSHA);}}
+ const fo=p('foamtec-19',5);assert.equal(inc.scopes[0].reviewSHA,'e0f082f7f4dadd77ed54ac5bc4acd40bad9bca5ba5204c60a182f1deb6e3a1fa');assert.match(fo.rows.find(r=>r.ordinal===19).translation,/HT5790S.*總成.*石英視窗.*槽口.*真空密封面/);
+ const u=p('uic-kla-p7',6),g=u.rows.find(r=>r.ordinal===0),link=u.rows.find(r=>r.ordinal===1);assert.deepEqual(g.sourceGroup.memberOrdinals,[0,1]);assert.equal(g.sourceGroup.sourceSHA,'c9b1422f987650ab47b69de0d3be95ee3500312e51214671298397d519ea65c2');assert.equal(g.targetSHA,'df04c1d48a86af9163a4bd270eaf5fc242e373b73429c65674e744223f8e7704');assert.equal(link.linkedOwnerOrdinal,0);assert.equal(g.step,undefined);assert.match(g.translation,/Calc.*重新計算先前選取的參數/);assert.equal(M.pageDraft(6,u).note.split(g.translation).length-1,1);assert.match(u.rows.find(r=>r.ordinal===4).translation,/參閱附錄/);
+ assert.equal(K.rows.length,3317);withdrawReferenceFollowups(I);
+});
