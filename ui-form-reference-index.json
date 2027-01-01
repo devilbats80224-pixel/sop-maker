@@ -15724,7 +15724,8 @@
             {
               "rectFact": "settingsRole",
               "text": "開啟設定",
-              "kind": "control"
+              "kind": "control",
+              "instruction": "開啟「設定」，查看本機設定的匯出與匯入操作。"
             }
           ],
           "afterMarks": [
@@ -15758,7 +15759,8 @@
             {
               "rectFact": "importRole",
               "text": "匯入設定功能",
-              "kind": "control"
+              "kind": "control",
+              "instruction": "核對待套用的頁面標題與分頁內容；可用匯入設定帶入資料。"
             }
           ],
           "afterMarks": [
@@ -15797,7 +15799,8 @@
             {
               "rectFact": "saveRole",
               "text": "儲存套用設定",
-              "kind": "control"
+              "kind": "control",
+              "instruction": "核對設定後按「儲存套用」。"
             }
           ],
           "afterMarks": [
@@ -15821,7 +15824,8 @@
             {
               "rectFact": "loadedStatus",
               "text": "確認已載入本機設定",
-              "kind": "status"
+              "kind": "status",
+              "instruction": "重新開啟網頁，確認本機設定已載入。"
             }
           ],
           "conditions": [
@@ -16142,7 +16146,8 @@
             {
               "rectFact": "manualTitle",
               "text": "輸入手冊名稱",
-              "kind": "input"
+              "kind": "input",
+              "instruction": "輸入手冊名稱，加入要使用的照片或截圖。"
             },
             {
               "rectFact": "addPhotos",
@@ -16169,7 +16174,8 @@
             {
               "rectFact": "editorToolbar",
               "text": "拖曳畫框或箭頭",
-              "kind": "control"
+              "kind": "control",
+              "instruction": "在圖片上拖曳標記；可輸入獨立紅色短註解。"
             }
           ],
           "afterMarks": [
@@ -16196,7 +16202,8 @@
             {
               "rectFact": "annotationEditor",
               "text": "核對圖旁註解",
-              "kind": "status"
+              "kind": "status",
+              "instruction": "核對標記後選擇輸出格式並按匯出。"
             }
           ],
           "afterMarks": [
@@ -16218,7 +16225,8 @@
             {
               "rectFact": "manualTitle",
               "text": "輸入手冊名稱",
-              "kind": "input"
+              "kind": "input",
+              "instruction": "輸入手冊名稱，加入要使用的照片或截圖。"
             },
             {
               "rectFact": "addPhotos",
@@ -16240,7 +16248,8 @@
             {
               "rectFact": "redShape",
               "text": "紅框標示區域",
-              "kind": "status"
+              "kind": "status",
+              "instruction": "在圖片上拖曳標記；可輸入獨立紅色短註解。"
             },
             {
               "rectFact": "annotationEditor",
@@ -16491,7 +16500,8 @@
             {
               "rectFact": "openSOP",
               "text": "打開 SOP 管理",
-              "kind": "control"
+              "kind": "control",
+              "instruction": "找到要使用的工具，按「打開」。本例選擇 SOP 管理。"
             },
             {
               "rectFact": "mobileInstall",
@@ -16697,7 +16707,8 @@
             {
               "rectFact": "selectFile",
               "text": "選擇要翻譯的文件",
-              "kind": "control"
+              "kind": "control",
+              "instruction": "選擇要翻譯的文件，等待譯文預覽；先看待核對提示。"
             }
           ],
           "afterMarks": [
@@ -16730,7 +16741,8 @@
             {
               "rectFact": "sourceActive",
               "text": "切換原文核對",
-              "kind": "control"
+              "kind": "control",
+              "instruction": "切換原文，比對譯稿與原始內容。"
             }
           ]
         },
@@ -16746,7 +16758,8 @@
             {
               "rectFact": "translationActive",
               "text": "切回繁中",
-              "kind": "control"
+              "kind": "control",
+              "instruction": "切回繁中，再依需要下載譯稿。"
             },
             {
               "rectFact": "downloadDraft",
