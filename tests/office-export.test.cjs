@@ -20,3 +20,19 @@ test('native PowerPoint outlines have deck-unique identities and explicit no-fil
  assert.equal(new Set(ids).size,6);assert.ok(ids.every(id=>Number(id)>19));assert.equal(new Set(names).size,6);assert.ok(names.includes('SOPRT_test_a_1')&&names.includes('SOPRT_test_b_1'));for(const t of texts){assert.match(t,/<a:off x="111" y="222"\/><a:ext cx="333" cy="444"\/>/);assert.match(t,/<a:noFill\/><a:ln w="22860">/);const shape=t.match(/<p:cNvPr id="(\d+)" name="SOP-S\d+-O3 Shape 2"/)[1];assert.ok(t.includes('<a:stCxn id="'+shape+'" idx="0"/>'));}
  assert.deepEqual(await out.file('ppt/media/image1.png').async('uint8array'),new Uint8Array([1,2,3]));assert.equal(await out.file('ppt/slideMasters/slideMaster1.xml').async('string'),'<p:cNvPr id="19" name="Master"/>');
 });
+
+test('combined editable PowerPoint preserves narrow site connectors and separate manual source panel without duplicating annotations',async()=>{
+ const vm=require('node:vm'),crypto=require('node:crypto'),C=require('../core.js'),O=require('../office-export.js'),Zip=require('../vendor/jszip.min.js');
+ // Use a tiny invented image solely to exercise native Office output. Actual
+ // source screenshots and manuals are verified in separate source cohorts.
+ const png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/XdcAAAAASUVORK5CYII=';
+ const sha=crypto.createHash('sha256').update(Buffer.from(png.split(',')[1],'base64')).digest('hex'),id=crypto.randomUUID;
+ const side={id:id(),kind:'image',title:'Site navigation',w:390,h:844,data:png,sha,note:'',marks:[{text:'氣體及對應偵測器等資料',rect:{x:.08461538461538462,y:.7014218009478673,w:.8205128205128205,h:.17654028436018956},label:{x:.24,y:.65,w:.51,h:.031,safe:false}},{text:'清空查詢',rect:{x:.7974358974358975,y:.48104265402843605,w:.14358974358974358,h:.052132701421800945},label:{x:.944,y:.481,w:.049,h:.034,safe:false}},{text:'查詢管理',rect:{x:.06,y:.54,w:.88,h:.054},label:{x:.3,y:.6,w:.3,h:.03,safe:true}}].map(m=>({...m,id:id(),kind:'rect',autoFontSize:true,fontSize:.035,observed:{draft:true}}))};
+ const note='原文步驟：確認測試來源圖說',manual={id:id(),kind:'image',title:'Documented source exercise',w:800,h:350,data:png,sha,note:'來源待核對',sourceManual:{kind:'procedure'},marks:[{id:id(),kind:'rect',text:note,rect:{x:.05,y:.1,w:.88,h:.3},autoFontSize:true,observed:{source:'manual-pdf-source-reference',draft:true}}]};
+ const sandbox={JSZip:Zip,console,TextEncoder,TextDecoder,Buffer,setTimeout,clearTimeout,Promise,process};
+ vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require.resolve('../vendor/pptxgen.min.js'),'utf8'),sandbox,{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
+ const doc={title:'Synthetic mixed source fixture',steps:[side,manual],trash:[]},out=await O.generate('pptx',doc,{C,Zip,Pptx:sandbox.PptxGenJS}),z=await Zip.loadAsync(out);
+ const slides=await Promise.all(Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).map(n=>z.file(n).async('string'))),gas=slides.find(x=>x.includes('氣體及對應偵測器等資料')&&x.includes('清空查詢')),source=slides.find(x=>x.includes(note)&&x.includes('<p:pic>'));
+ assert.ok(gas);assert.ok((gas.match(/Teaching edge connector/g)||[]).length>=4);assert.ok(source);assert.equal((source.match(/Teaching edge connector/g)||[]).length,0);assert.ok(source.includes('C00013'));assert.equal((source.match(new RegExp(note,'gu'))||[]).length,1);
+ const media=await Promise.all(Object.keys(z.files).filter(n=>n.startsWith('ppt/media/')&&!n.endsWith('/')).map(n=>z.file(n).async('nodebuffer').then(b=>crypto.createHash('sha256').update(b).digest('hex'))));assert.ok(media.every(h=>h===sha));
+});
