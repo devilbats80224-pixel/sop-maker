@@ -150,3 +150,13 @@ test('generic OCR source registration accepts changed viewport only with indepen
 test('automatic label prefers a readable horizontal word group over a vertical column in the actual PDF viewer gutter',()=>{
  const C=require('../core.js'),m={rect:{x:.86527777778,y:.005,w:.05138888889,h:.03},fontSize:.035,autoFontSize:true},viewer={x:.266,y:.041,w:.458,h:.93},label=C.placeAnnotationLabel(m,'12 已調整整頁檢視',1440,1000,[m.rect],r=>r.y>=.041&&!C.overlaps(r,viewer,.002));assert.ok(label?.safe);assert.ok(label.w*1440>=label.h*1000,'actual available horizontal gutter should not become a vertical word column');assert.ok(!C.overlaps(label,viewer,.002));assert.ok(m.fontSize*1440>=15);
 });
+
+test('automatic teaching geometry labels only own control; distant label requires a clear source connector or an anchored matching badge',()=>{
+ const C=require('../core.js'),w=1000,h=500,r={x:.1,y:.1,w:.2,h:.08},other={rect:{x:.1,y:.21,w:.2,h:.08},text:'Other',label:null},m={rect:r,text:'套用欄位設定',fontSize:.02,autoFontSize:true,observed:{draft:true},label:{x:.13,y:.31,w:.18,h:.05,safe:true}};
+ const before=C.teachingGeometry(m,[m,other],w,h,3);assert.equal(before.label,null);assert.ok(before.badge);assert.ok(before.badge.x>=r.x&&before.badge.y>=r.y&&before.badge.x+before.badge.w<=r.x+r.w+1e-9&&before.badge.y+before.badge.h<=r.y+r.h+1e-9);assert.ok(!C.overlaps(before.badge,other.rect));
+ const connection=C.labelConnection(r,m.label,w,h);m.label.connection={a:connection.a,b:connection.b};assert.equal(C.teachingGeometry(m,[m,other],w,h,3).leader,null,'cannot cross another real control');
+ const clear=C.teachingGeometry(m,[m],w,h,3);assert.ok(clear.leader&&clear.label&&clear.badge);assert.deepEqual(clear.leader,m.label.connection);assert.ok(C.teachingLeaderSVG(clear.leader,w,h).includes('註解連線'));
+ m.label={x:.1,y:.184,w:.18,h:.03,safe:true};const near=C.teachingGeometry(m,[m],w,h,3);assert.ok(near.label);assert.equal(near.leader,null);assert.equal(near.badge,null);
+ m.label={x:.13,y:.31,w:.18,h:.05,safe:true};m.observed.batchOriginal='user moved';assert.ok(C.teachingGeometry(m,[m,other],w,h,3).label,'manual label location is preserved');
+ m.observed={source:'source-scoped-ui-function',functionGeometry:JSON.stringify({text:m.text,rect:m.rect,label:m.label,lineWidth:m.lineWidth,fontSize:m.fontSize,annotationVisible:m.annotationVisible,kind:m.kind,start:m.start,end:m.end})};assert.ok(C.teachingGeometry(m,[m,other],w,h,3).badge,'same retained native source geometry survives the Office registry without a draft authority flag');m.observed={draft:true};m.numberMode='none';assert.equal(C.teachingGeometry(m,[m,other],w,h,null).badge,null,'explicit non-numbering remains respected');
+});
