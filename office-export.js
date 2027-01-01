@@ -93,7 +93,10 @@
   const sourceSeen=new Set(),sourceFont=18,sourceMeasure=typeof document!=='undefined'?document.createElement('canvas').getContext('2d'):null;
   if(sourceMeasure)sourceMeasure.font=(sourceFont*96/72)+'px '+fontFace;
   function sourceLines(text,width){
-   const limit=width*72,measure=t=>sourceMeasure?sourceMeasure.measureText(t).width*72/96:Array.from(t).reduce((n,c)=>n+(c.codePointAt(0)<128?sourceFont*.65:sourceFont),0);
+   const measure=t=>sourceMeasure?sourceMeasure.measureText(t).width*72/96:Array.from(t).reduce((n,c)=>n+(c.codePointAt(0)<128?sourceFont*.65:sourceFont),0);
+   // Reserve one actual widest glyph advance for cross-viewer font substitution
+   // and native text bounds, not an arbitrary character or width cap.
+   const advance=Math.max(sourceFont,...Array.from(new Set(Array.from(String(text))),c=>measure(c))),limit=Math.max(advance,width*72-advance);
    const out=[];for(const line of String(text).split('\n')){let cur='';const push=()=>{out.push({text:cur,breakAfter:false});cur='';};for(const token of line.match(/[A-Za-z0-9®™µμ%+./_-]+|./gu)||[]){if(cur&&measure(cur+token)>limit)push();if(measure(token)<=limit)cur+=token;else for(const c of token){if(cur&&measure(cur+c)>limit)push();cur+=c;}}out.push({text:cur,breakAfter:true});}return out;
   }
   // Office defaults differ across viewers and may add a second implicit
