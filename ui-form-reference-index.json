@@ -8805,6 +8805,148 @@
             }
           ],
           "darkCanvas": true
+        },
+        {
+          "id": "mobile-trial",
+          "anchors": [
+            {
+              "local": true,
+              "text": "直接搜尋機型"
+            },
+            {
+              "local": true,
+              "text": "瀏覽資料夾"
+            },
+            {
+              "local": true,
+              "text": "目前顯示內建試點資料夾"
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "pick",
+              "test": "present"
+            }
+          ],
+          "excludes": []
+        },
+        {
+          "id": "mobile-loaded",
+          "anchors": [
+            {
+              "text": "檔案庫",
+              "local": true
+            },
+            {
+              "text": "瀏覽資料夾",
+              "local": true
+            },
+            {
+              "pattern": "全部手冊.*我的收藏",
+              "local": true,
+              "minConfidence": 0.65
+            },
+            {
+              "local": true,
+              "pattern": "全部手冊\\d+/\\d+"
+            },
+            {
+              "local": true,
+              "text": "交叉搜尋"
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "pick",
+              "test": "present"
+            },
+            {
+              "probe": "mobileListCount",
+              "test": "present"
+            },
+            {
+              "probe": "mobileQueryPlaceholder",
+              "test": "present"
+            }
+          ],
+          "excludes": []
+        },
+        {
+          "id": "mobile-searched",
+          "anchors": [
+            {
+              "text": "檔案庫",
+              "local": true
+            },
+            {
+              "text": "瀏覽資料夾",
+              "local": true
+            },
+            {
+              "pattern": "全部手冊.*我的收藏",
+              "local": true,
+              "minConfidence": 0.65
+            },
+            {
+              "local": true,
+              "pattern": "全部手冊\\d+/\\d+"
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "pick",
+              "test": "present"
+            },
+            {
+              "probe": "mobileListCount",
+              "test": "present"
+            },
+            {
+              "probe": "mobileQueryValue",
+              "test": "present"
+            },
+            {
+              "probe": "mobileFiles",
+              "test": "present"
+            }
+          ],
+          "excludes": [
+            {
+              "local": true,
+              "text": "交叉搜尋"
+            }
+          ]
+        },
+        {
+          "id": "mobile-text-preview",
+          "anchors": [
+            {
+              "local": true,
+              "pattern": "^(?=.*[A-Za-z])[A-Za-z0-9._-]+$",
+              "topmost": true,
+              "leftmost": true,
+              "excludes": [
+                "100",
+                "翻成中文"
+              ]
+            },
+            {
+              "local": true,
+              "text": "100",
+              "topmost": true
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "mobilePreviewName",
+              "test": "present"
+            },
+            {
+              "probe": "mobileViewer",
+              "test": "present"
+            }
+          ],
+          "excludes": []
         }
       ],
       "visualProbes": [
@@ -9062,6 +9204,78 @@
           "id": "viewerBounds",
           "kind": "local-bounds",
           "rectFact": "fit"
+        },
+        {
+          "id": "mobileListCount",
+          "kind": "local-value",
+          "anchor": {
+            "local": true,
+            "pattern": "全部手冊\\d+/\\d+"
+          },
+          "capture": "全部手冊(\\d+/\\d+)"
+        },
+        {
+          "id": "mobileQueryPlaceholder",
+          "kind": "border-anchored-control",
+          "rgb": [
+            204,
+            216,
+            233
+          ],
+          "anchor": {
+            "local": true,
+            "text": "交叉搜尋"
+          }
+        },
+        {
+          "id": "mobileQueryValue",
+          "kind": "control-value",
+          "control": "queryControl",
+          "pattern": "^[A-Za-z0-9._-]+$",
+          "captureRaw": "^\\s*[©○◉]?\\s*([A-Za-z0-9._-]+)\\s+[x×]\\s*$",
+          "minConfidence": 0.7
+        },
+        {
+          "id": "mobileFiles",
+          "kind": "local-values",
+          "anchor": {
+            "local": true,
+            "pattern": "^(?=.*[A-Za-z])[A-Za-z0-9._-]+$",
+            "relations": [
+              {
+                "where": "below",
+                "anchor": {
+                  "local": true,
+                  "pattern": "全部手冊\\d+/\\d+"
+                }
+              }
+            ],
+            "excludes": [
+              "Word",
+              "Excel",
+              "PDF",
+              "PowerPoint"
+            ]
+          }
+        },
+        {
+          "id": "mobilePreviewName",
+          "kind": "local-value",
+          "anchor": {
+            "local": true,
+            "pattern": "^(?=.*[A-Za-z])[A-Za-z0-9._-]+$",
+            "topmost": true,
+            "leftmost": true,
+            "excludes": [
+              "100",
+              "翻成中文"
+            ]
+          }
+        },
+        {
+          "id": "mobileViewer",
+          "kind": "local-bounds",
+          "rectFact": "mobilePreviewName"
         }
       ],
       "transitions": [
@@ -9230,6 +9444,87 @@
               "test": "sizeFit",
               "referenceBefore": "fit",
               "referenceAfter": "fit"
+            }
+          ]
+        },
+        {
+          "from": "mobile-trial",
+          "to": "mobile-loaded",
+          "topic": "source-library-workflow",
+          "title": "本機文件查詢與預覽",
+          "action": "按「選擇本機資料夾」，開啟要查詢的文件來源。",
+          "result": "顯示本機文件及資料夾清單。",
+          "beforeMarks": [
+            {
+              "rectFact": "pick",
+              "text": "選擇本機資料夾",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "mobileListCount",
+              "text": "確認本機文件清單",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "mobile-loaded",
+          "to": "mobile-searched",
+          "topic": "source-library-workflow",
+          "title": "本機文件查詢與預覽",
+          "action": "在交叉搜尋欄輸入文件名稱。",
+          "result": "文件清單縮小為符合搜尋的項目。",
+          "beforeMarks": [
+            {
+              "rectFact": "mobileQueryPlaceholder",
+              "text": "輸入搜尋關鍵字",
+              "kind": "input"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "mobileQueryValue",
+              "text": "確認搜尋關鍵字",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "mobile-searched",
+          "to": "mobile-text-preview",
+          "topic": "source-library-workflow",
+          "title": "本機文件查詢與預覽",
+          "action": "點選搜尋結果中的文件。",
+          "result": "已顯示該文件的原始內容，可直接閱讀。",
+          "beforeMarks": [
+            {
+              "rectFact": "mobileFiles",
+              "matchAfter": "mobilePreviewName",
+              "text": "開啟搜尋結果",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "mobilePreviewName",
+              "text": "核對開啟的文件",
+              "kind": "status"
+            }
+          ],
+          "conditions": [
+            {
+              "before": "mobileFiles",
+              "after": "mobilePreviewName",
+              "test": "valueIn"
+            },
+            {
+              "before": "mobileQueryValue",
+              "after": "mobilePreviewName",
+              "test": "sameValue"
             }
           ]
         }
@@ -9551,7 +9846,7 @@
             },
             {
               "text": "取消編輯",
-              "aspect": 4.0,
+              "aspect": 4,
               "grid": "111111101110110001011110011011100101111101011110011111101110101001011010000111101111111111101110011110101001111011011111111111100101111001010010011111101111111001110110010111100111111111101110011101100101111011111111111011100101011001111110101111111110111011110110011111101111111111111010011110101110001011111111011111111111111111111111111111111111111111111111111111111111111111111111",
               "sourceImageSHA": "3dde946141067960d784e22ea9881bc0b29ca49683ef8bd8e4dd338d88bcd31e",
               "sourcePhase": [
@@ -9645,7 +9940,7 @@
             },
             {
               "text": "編輯",
-              "aspect": 2.0,
+              "aspect": 2,
               "grid": "001100011111110001111110111111100011001111111110011111101100011000101111111111100011110011111110011111011111111001111111111111100011100111111110011111111111111000111111111111100111111011111110011111111111111001111110111111100000011111111110001111001111111001111111111111100011111011001110011111111111111001111111111111101111111111111111111111111111111101111111111111111111111111111111",
               "sourceImageSHA": "cd9bc8e3dd7e71976a6ce3f695877cde5477c9e05b9082e2a29dfcbc9112e590",
               "sourcePhase": [
@@ -9667,7 +9962,7 @@
             },
             {
               "text": "編輯",
-              "aspect": 2.0,
+              "aspect": 2,
               "grid": "001100111111110001111100111111000010101111111100011111001000110001101011111111100111110011111100011110111111111001111111111111100011101111111100011111111111110000101011111111100111110011111100011111111111111001111100111111000100111111111110011111001111110001111111111111100111110111001100110111101010111001111111111111101111111111111111111111111111111111111111111111111111111111111111",
               "sourceImageSHA": "cd9bc8e3dd7e71976a6ce3f695877cde5477c9e05b9082e2a29dfcbc9112e590",
               "sourcePhase": [
@@ -9700,7 +9995,7 @@
             },
             {
               "text": "編輯",
-              "aspect": 2.0,
+              "aspect": 2,
               "grid": "000100011111111001111110111111100011010111111110011111101100011000101101111111100011111011111110011110011111111001111111111111100001110111111110011111101111111000111101111111100111111011111110011111111111111001111110111111100101011111111110001111101111111001010111111111100111111011000110010101101010101001111111111111111111111111111111111111111111111111111111111111111111111111111111",
               "sourceImageSHA": "e376eef409733ca04ae6cdcb2383ee221440d07be8407f4334534bd461b3a607",
               "sourcePhase": [
@@ -15304,6 +15599,1163 @@
         }
       ],
       "transitions": []
+    },
+    {
+      "id": "all-sites-f20-mobile",
+      "sourceSHA": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+      "sourceCommit": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+      "revision": "source-public-current-v1",
+      "aspect": 0.46208530805687204,
+      "states": [
+        {
+          "id": "home-loaded-role",
+          "anchors": [
+            {
+              "local": true,
+              "pattern": "^.+設定$",
+              "topmost": true
+            },
+            {
+              "text": "本機設定已載入",
+              "local": true
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "settingsRole",
+              "test": "present"
+            },
+            {
+              "probe": "loadedStatus",
+              "test": "present"
+            },
+            {
+              "probe": "homeTitle",
+              "test": "present"
+            }
+          ],
+          "excludes": [
+            {
+              "text": "系統設定",
+              "local": true
+            }
+          ]
+        },
+        {
+          "id": "modal-role",
+          "anchors": [
+            {
+              "text": "系統設定",
+              "local": true
+            },
+            {
+              "text": "分頁管理",
+              "local": true
+            },
+            {
+              "text": "已上傳HTML",
+              "local": true
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "saveRole",
+              "test": "present"
+            },
+            {
+              "probe": "modalTitleControl",
+              "test": "present"
+            },
+            {
+              "probe": "modalTitleValue",
+              "test": "present"
+            },
+            {
+              "probe": "modalHtmlName",
+              "test": "present"
+            }
+          ],
+          "excludes": []
+        },
+        {
+          "id": "home-saved-role",
+          "anchors": [
+            {
+              "local": true,
+              "pattern": "^.+設定$",
+              "topmost": true
+            },
+            {
+              "text": "已儲存",
+              "local": true
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "settingsRole",
+              "test": "present"
+            },
+            {
+              "probe": "savedStatus",
+              "test": "present"
+            },
+            {
+              "probe": "homeTitle",
+              "test": "present"
+            }
+          ],
+          "excludes": [
+            {
+              "text": "系統設定",
+              "local": true
+            }
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "from": "home-loaded-role",
+          "to": "modal-role",
+          "topic": "f20-local-setting",
+          "title": "備份、匯入與套用本機分頁設定",
+          "action": "開啟「設定」，查看本機設定的匯出與匯入操作。",
+          "result": "設定畫面顯示匯出、匯入及儲存套用控制。",
+          "beforeMarks": [
+            {
+              "rectFact": "settingsRole",
+              "text": "開啟設定",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "exportRole",
+              "text": "匯出設定",
+              "kind": "control"
+            },
+            {
+              "rectFact": "importRole",
+              "text": "匯入設定",
+              "kind": "control"
+            }
+          ],
+          "conditions": [
+            {
+              "before": "homeTitle",
+              "after": "modalTitleValue",
+              "test": "sameValue"
+            }
+          ]
+        },
+        {
+          "from": "modal-role",
+          "to": "modal-role",
+          "topic": "f20-local-setting",
+          "title": "備份、匯入與套用本機分頁設定",
+          "action": "核對待套用的頁面標題與分頁內容；可用匯入設定帶入資料。",
+          "result": "畫面顯示不同的待套用標題及 HTML 檔名；尚未出現已儲存結果。",
+          "beforeMarks": [
+            {
+              "rectFact": "importRole",
+              "text": "匯入設定功能",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "modalTitleControl",
+              "text": "核對待套用標題",
+              "kind": "status"
+            },
+            {
+              "rectFact": "modalHtmlName",
+              "text": "核對待套用 HTML",
+              "kind": "status"
+            }
+          ],
+          "conditions": [
+            {
+              "before": "modalTitleValue",
+              "after": "modalTitleValue",
+              "test": "valueChanged"
+            },
+            {
+              "before": "modalHtmlName",
+              "after": "modalHtmlName",
+              "test": "valueChanged"
+            }
+          ]
+        },
+        {
+          "from": "modal-role",
+          "to": "home-saved-role",
+          "topic": "f20-local-setting",
+          "title": "備份、匯入與套用本機分頁設定",
+          "action": "核對設定後按「儲存套用」。",
+          "result": "設定視窗關閉，畫面顯示本機已儲存提示。",
+          "beforeMarks": [
+            {
+              "rectFact": "saveRole",
+              "text": "儲存套用設定",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "savedStatus",
+              "text": "確認已儲存",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        },
+        {
+          "from": "home-saved-role",
+          "to": "home-loaded-role",
+          "topic": "f20-local-setting",
+          "title": "備份、匯入與套用本機分頁設定",
+          "action": "重新開啟網頁，確認本機設定已載入。",
+          "result": "頁面標題保持一致，載入狀態顯示本機設定已讀回。",
+          "beforeMarks": [],
+          "afterMarks": [
+            {
+              "rectFact": "loadedStatus",
+              "text": "確認已載入本機設定",
+              "kind": "status"
+            }
+          ],
+          "conditions": [
+            {
+              "before": "homeTitle",
+              "after": "homeTitle",
+              "test": "sameValue"
+            }
+          ]
+        }
+      ],
+      "visualProbes": [
+        {
+          "id": "settingsRole",
+          "kind": "css-border-role",
+          "rgb": [
+            204,
+            211,
+            223
+          ],
+          "glyphs": [
+            {
+              "text": "設定",
+              "aspect": 2,
+              "grid": "011000011101100000000001100000001111100110011000011110111101111000000001000110000100000000000010111110110000110001011011110110100000001000000000000000011000000011110011110111000001000110000000000000011000100000010001100000001111000010011000001100011101110010011000110100000011000110000000100110000101000000111001100000001111100111011000011010111000000011111011000011100100000111011110",
+              "box": {
+                "x": 16,
+                "y": 12,
+                "w": 26,
+                "h": 13
+              },
+              "sourceImageSHA": "792f02884fe1f828a3c22529afbab825958594eab83b9b9a2dcf68164fe43fea"
+            }
+          ],
+          "lightInk": false
+        },
+        {
+          "id": "backupRoleOrder",
+          "kind": "ordered-border-roles",
+          "rgb": [
+            204,
+            211,
+            223
+          ],
+          "roles": [
+            {
+              "id": "exportRole",
+              "glyphs": [
+                {
+                  "text": "匯出設定",
+                  "aspect": 4.153846153846154,
+                  "grid": "111111100001000001001110000110001000000010010010111011101111111111111100100100100000111010000001101111101001001011111011101111111111110011111110000100000001100011111100000100001111111100111000101111000001000000001010001110001111110010010010111011100111111011111100100100101010110001111000111111101001001010100100011110001000000011111110111011101111100011111110111111101111101110011111",
+                  "box": {
+                    "x": 14,
+                    "y": 11,
+                    "w": 54,
+                    "h": 13
+                  },
+                  "sourceImageSHA": "dc5967763035436756cb7906a8133f959753bac62442e0589222bfad436c2f69"
+                }
+              ]
+            },
+            {
+              "id": "importRole",
+              "glyphs": [
+                {
+                  "text": "匯入設定",
+                  "aspect": 4.153846153846154,
+                  "grid": "111111100011000001001110000110001000000000010000111011101111111111111100000100000000111010000001101111100001000011111011101111111111110000111000000100000001100011111100001010001111111100111000101111000010110000001010001110001111110000100100111011100111111011111100011001001010110001111000111111101100011010100100011110001000000010000010111011101111100011111110100000101111101110011111",
+                  "box": {
+                    "x": 14,
+                    "y": 11,
+                    "w": 54,
+                    "h": 13
+                  },
+                  "sourceImageSHA": "dc5967763035436756cb7906a8133f959753bac62442e0589222bfad436c2f69"
+                }
+              ]
+            }
+          ],
+          "alternateRGB": [
+            [
+              15,
+              95,
+              207
+            ]
+          ]
+        },
+        {
+          "id": "saveRole",
+          "kind": "css-role",
+          "rgb": [
+            15,
+            95,
+            207
+          ],
+          "glyphs": [
+            {
+              "text": "儲存套用",
+              "aspect": 2.2777777777777777,
+              "grid": "100000000000000000000000000000110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111011110111110111110000000000111110101100111101111100000000001111101111101111011111000000000011111010110011101111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000011",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "w": 82,
+                "h": 36
+              },
+              "sourceImageSHA": "d6178eb0d80b647a9a6633d938216c81a4dc33c2145d353d66527869173a4712"
+            }
+          ],
+          "lightInk": true
+        },
+        {
+          "id": "modalTitleControl",
+          "kind": "local-control",
+          "rgb": [
+            204,
+            211,
+            223
+          ],
+          "above": {
+            "text": "系統設定"
+          },
+          "below": {
+            "text": "分頁管理"
+          },
+          "align": {
+            "text": "分頁管理"
+          },
+          "minConfidence": 0.65
+        },
+        {
+          "id": "modalTitleValue",
+          "kind": "control-value",
+          "control": "modalTitleControl",
+          "pattern": "^.{4,}$",
+          "minConfidence": 0.7
+        },
+        {
+          "id": "modalHtmlName",
+          "kind": "local-value",
+          "anchor": {
+            "text": "已上傳HTML"
+          },
+          "capture": "已上傳html[:：](.+)"
+        },
+        {
+          "id": "homeTitle",
+          "kind": "local-value",
+          "anchor": {
+            "pattern": "^.+設定$",
+            "topmost": true
+          },
+          "capture": "^(.+)設定$"
+        },
+        {
+          "id": "loadedStatus",
+          "kind": "local-anchor",
+          "anchor": {
+            "text": "本機設定已載入"
+          }
+        },
+        {
+          "id": "savedStatus",
+          "kind": "local-anchor",
+          "anchor": {
+            "text": "已儲存"
+          }
+        }
+      ]
+    },
+    {
+      "id": "all-sites-maker-desktop",
+      "sourceSHA": "36bd53d4edbd2bf0c4cf3d44b03d270252b1b922064d366418b085c22dfa8325",
+      "sourceCommit": "6483fb7e9796c9107528a1e5fb5aa035fd025207",
+      "revision": "source-public-current-v1",
+      "aspect": 1.28,
+      "states": [
+        {
+          "id": "initial-role",
+          "anchors": [
+            {
+              "pattern": "sop快速製作",
+              "local": true,
+              "minConfidence": 0.6,
+              "topmost": true
+            },
+            {
+              "pattern": "手冊名稱",
+              "local": true,
+              "topmost": true
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "addPhotos",
+              "test": "present"
+            },
+            {
+              "probe": "manualTitle",
+              "test": "present"
+            },
+            {
+              "probe": "exportSaved",
+              "test": "absent"
+            }
+          ]
+        },
+        {
+          "id": "loaded-role",
+          "anchors": [
+            {
+              "pattern": "步驟標題.*操作畫面",
+              "local": true,
+              "minConfidence": 0.65
+            },
+            {
+              "pattern": "拖曳畫框.*圓框或箭頭",
+              "local": true,
+              "minConfidence": 0.65
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "stepTitle",
+              "test": "present"
+            },
+            {
+              "probe": "editorToolbar",
+              "test": "present"
+            },
+            {
+              "probe": "annotationEditor",
+              "test": "absent"
+            },
+            {
+              "probe": "exportSaved",
+              "test": "absent"
+            }
+          ]
+        },
+        {
+          "id": "marked-role",
+          "anchors": [
+            {
+              "pattern": "拖曳畫框.*圓框或箭頭",
+              "local": true,
+              "minConfidence": 0.65
+            },
+            {
+              "pattern": "正在編輯註.{1,3}.*紅框",
+              "local": true,
+              "minConfidence": 0.7
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "annotationEditor",
+              "test": "present"
+            },
+            {
+              "probe": "editorToolbar",
+              "test": "present"
+            },
+            {
+              "probe": "redShape",
+              "test": "present"
+            }
+          ]
+        },
+        {
+          "id": "export-role",
+          "anchors": [
+            {
+              "pattern": "sop快速製作",
+              "local": true,
+              "minConfidence": 0.6,
+              "topmost": true
+            },
+            {
+              "pattern": "手冊名稱",
+              "local": true,
+              "topmost": true
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "exportHTML",
+              "test": "present"
+            },
+            {
+              "probe": "exportSaved",
+              "test": "present"
+            }
+          ]
+        },
+        {
+          "id": "mobile-02-import",
+          "anchors": [],
+          "rawFrames": [
+            {
+              "sha": "d53dae8b2af93e6de65413dfc93da8bc823db827985e42480160bb6c7147bf87",
+              "width": 390,
+              "height": 844
+            }
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "from": "initial-role",
+          "to": "loaded-role",
+          "topic": "maker-source-edit-export",
+          "title": "建立紅框註解並匯出 SOP",
+          "action": "輸入手冊名稱，加入要使用的照片或截圖。",
+          "result": "畫面已顯示步驟標題及標記工具。",
+          "beforeMarks": [
+            {
+              "rectFact": "manualTitle",
+              "text": "輸入手冊名稱",
+              "kind": "input"
+            },
+            {
+              "rectFact": "addPhotos",
+              "text": "一次加入照片與截圖",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "stepTitle",
+              "text": "編輯步驟標題",
+              "kind": "status"
+            }
+          ]
+        },
+        {
+          "from": "loaded-role",
+          "to": "marked-role",
+          "topic": "maker-source-edit-export",
+          "title": "建立紅框註解並匯出 SOP",
+          "action": "在圖片上拖曳標記；可輸入獨立紅色短註解。",
+          "result": "畫面已有紅框及註解編輯控制，可再修改。",
+          "beforeMarks": [
+            {
+              "rectFact": "editorToolbar",
+              "text": "拖曳畫框或箭頭",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "redShape",
+              "text": "紅框標示區域",
+              "kind": "status"
+            },
+            {
+              "rectFact": "annotationEditor",
+              "text": "編輯紅框及註解",
+              "kind": "status"
+            }
+          ]
+        },
+        {
+          "from": "marked-role",
+          "to": "export-role",
+          "topic": "maker-source-edit-export",
+          "title": "建立紅框註解並匯出 SOP",
+          "action": "核對標記後選擇輸出格式並按匯出。",
+          "result": "畫面顯示匯出 HTML 控制及本機已儲存狀態。",
+          "beforeMarks": [
+            {
+              "rectFact": "annotationEditor",
+              "text": "核對圖旁註解",
+              "kind": "status"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "exportHTML",
+              "text": "匯出 HTML",
+              "kind": "control"
+            }
+          ]
+        },
+        {
+          "from": "initial-role",
+          "to": "mobile-02-import",
+          "topic": "maker-source-edit-export",
+          "title": "建立紅框註解並匯出 SOP",
+          "action": "輸入手冊名稱，加入要使用的照片或截圖。",
+          "result": "圖片出現在編輯畫面，可對原圖標記。",
+          "beforeMarks": [
+            {
+              "rectFact": "manualTitle",
+              "text": "輸入手冊名稱",
+              "kind": "input"
+            },
+            {
+              "rectFact": "addPhotos",
+              "text": "一次加入照片與截圖",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": []
+        },
+        {
+          "from": "mobile-02-import",
+          "to": "marked-role",
+          "topic": "maker-source-edit-export",
+          "title": "建立紅框註解並匯出 SOP",
+          "action": "在圖片上拖曳標記；可輸入獨立紅色短註解。",
+          "result": "畫面已有紅框及註解編輯控制，可再修改。",
+          "beforeMarks": [],
+          "afterMarks": [
+            {
+              "rectFact": "redShape",
+              "text": "紅框標示區域",
+              "kind": "status"
+            },
+            {
+              "rectFact": "annotationEditor",
+              "text": "編輯紅框及註解",
+              "kind": "status"
+            }
+          ]
+        }
+      ],
+      "visualProbes": [
+        {
+          "id": "addPhotos",
+          "kind": "css-role",
+          "rgb": [
+            12,
+            96,
+            151
+          ],
+          "lightInk": true,
+          "glyphs": [
+            {
+              "text": "一次加入照片與截圖",
+              "aspect": 4.409090909090909,
+              "grid": "100000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001011000111010111111110000010011011111001111101111111100000100000100110111011011111111000000000001111100010000010111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000001",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "w": 194,
+                "h": 44
+              },
+              "sourceImageSHA": "c36aa81cb77c30e8a0304afa6a4145bfe4b577b38f38df50e598b91581fe6112"
+            },
+            {
+              "text": "一次加入照片與截圖",
+              "aspect": 4.409090909090909,
+              "grid": "100000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001011000111010111111110000010011011111001111101111111100000100000100110111011011111111000000000001111100010000010111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000001",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "w": 194,
+                "h": 44
+              },
+              "sourceImageSHA": "6a93f15cceaba8fec625f1c0c64b3188fd6dade669375ecbec6ea387185ee7e5"
+            }
+          ]
+        },
+        {
+          "id": "exportHTML",
+          "kind": "css-role",
+          "rgb": [
+            12,
+            96,
+            151
+          ],
+          "lightInk": true,
+          "glyphs": [
+            {
+              "text": "匯出 HTML",
+              "aspect": 2.522727272727273,
+              "grid": "100000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111100000000010101001000000000001111011110011101011111000000000011110100100101010111110000000000111101111000010000001110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000001",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "w": 111,
+                "h": 44
+              },
+              "sourceImageSHA": "586a0aa6e3ce5a305959c6b223096ab5d24a8ccf99ee47be211d769e1e71cb31"
+            },
+            {
+              "text": "匯出 HTML",
+              "aspect": 2.522727272727273,
+              "grid": "100000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111100000000010101001000000000001111011110011101011111000000000011110100100101010111110000000000111101111000010000001110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000001",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "w": 111,
+                "h": 44
+              },
+              "sourceImageSHA": "9dd970c2762bcc462bf680495c9f3d2381e5117dca1935f902d78f43cc44955e"
+            }
+          ]
+        },
+        {
+          "id": "stepTitle",
+          "kind": "local-anchor",
+          "anchor": {
+            "pattern": "步驟標題.*操作畫面",
+            "minConfidence": 0.65
+          }
+        },
+        {
+          "id": "editorToolbar",
+          "kind": "local-anchor",
+          "anchor": {
+            "pattern": "拖曳畫框.*圓框或箭頭",
+            "minConfidence": 0.65
+          }
+        },
+        {
+          "id": "annotationEditor",
+          "kind": "local-anchor",
+          "anchor": {
+            "pattern": "正在編輯註.{1,3}.*紅框",
+            "minConfidence": 0.7
+          }
+        },
+        {
+          "id": "redShape",
+          "kind": "source-outline-pair",
+          "rgb": [
+            237,
+            0,
+            28
+          ],
+          "witness": "annotationEditor"
+        },
+        {
+          "id": "manualTitle",
+          "kind": "local-anchor",
+          "anchor": {
+            "pattern": "手冊名稱",
+            "minConfidence": 0.7,
+            "topmost": true
+          }
+        },
+        {
+          "id": "exportSaved",
+          "kind": "local-anchor",
+          "anchor": {
+            "pattern": "已儲存在本機",
+            "minConfidence": 0.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "fabhub-source-local-role",
+      "sourceCommit": "f924e6ff9d852762a70eba518aa1774ac24ecf91",
+      "sourceSHA": "96ea380631353046b23075c020e2e53980c839f9adf6def7cd78c758b06c2c36",
+      "revision": "source-local-role-v1",
+      "aspect": 1.28,
+      "states": [
+        {
+          "id": "hub",
+          "anchors": [
+            {
+              "text": "FabHub",
+              "local": true
+            },
+            {
+              "text": "工作與離線工具",
+              "local": true
+            },
+            {
+              "text": "工具網頁",
+              "local": true
+            },
+            {
+              "text": "SOP 管理",
+              "local": true
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "openSOP",
+              "test": "present"
+            }
+          ]
+        },
+        {
+          "id": "sop-library",
+          "anchors": [
+            {
+              "text": "檔案庫",
+              "local": true
+            },
+            {
+              "text": "直接搜尋機型",
+              "local": true
+            },
+            {
+              "text": "瀏覽資料夾",
+              "local": true
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "libraryTitle",
+              "test": "present"
+            }
+          ]
+        }
+      ],
+      "visualProbes": [
+        {
+          "id": "openSOP",
+          "kind": "css-role",
+          "rgb": [
+            238,
+            244,
+            252
+          ],
+          "glyphs": [
+            {
+              "text": "打開",
+              "aspect": 2.1538461538461537,
+              "grid": "001100101111111000111110111111101111110000011000001111101111111011111100000110000010001011100010001100000001100000111110111111100011000000011000001000000000001000111100000110000010111011111010111110000001100000100010001000101111000000011000001011101111101000110000000110000010111011111010001100000001100000100110001000100011000000011000001001000010001001110000111100000010110000101110",
+              "box": {
+                "x": 22,
+                "y": 15,
+                "w": 28,
+                "h": 13
+              },
+              "sourceImageSHA": "881002d20994ec3c881096dbd2aa67f585bb8fed25081c736c8c3b4e7506ea24"
+            }
+          ],
+          "nearAnchor": {
+            "text": "SOP 管理"
+          },
+          "ocrRoleFallback": "打開",
+          "lightInk": false
+        },
+        {
+          "id": "libraryTitle",
+          "kind": "local-anchor",
+          "anchor": {
+            "text": "檔案庫",
+            "topmost": true
+          }
+        },
+        {
+          "id": "mobileInstall",
+          "kind": "local-anchor",
+          "anchor": {
+            "text": "手機安裝"
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "from": "hub",
+          "to": "sop-library",
+          "topic": "open-tool",
+          "title": "從 FabHub 開啟工具",
+          "action": "找到要使用的工具，按「打開」。本例選擇 SOP 管理。",
+          "result": "已開啟 SOP 檔案庫。手機安裝方式可參考入口頁上的 iOS／Android 提示。",
+          "beforeMarks": [
+            {
+              "rectFact": "openSOP",
+              "text": "打開 SOP 管理",
+              "kind": "control"
+            },
+            {
+              "rectFact": "mobileInstall",
+              "text": "手機安裝方式",
+              "kind": "status",
+              "optional": true
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "libraryTitle",
+              "text": "SOP 檔案庫已開啟",
+              "kind": "status"
+            }
+          ],
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "id": "translator-responsive-current-source",
+      "sourceCommit": "e568f9bd",
+      "sourceSHA": "5bc5670e876c769c7df3529eabb0d2b37bac87a2718d8e168111041fcfc33131",
+      "revision": "actual-public-source-current-preview-v1",
+      "aspect": [
+        0,
+        99
+      ],
+      "states": [
+        {
+          "id": "selection",
+          "anchors": [
+            {
+              "text": "選擇文件",
+              "local": true
+            },
+            {
+              "local": true,
+              "pattern": "可同時選多份.*powerpoint.*excel"
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "selectFile",
+              "test": "present"
+            },
+            {
+              "probe": "scope",
+              "test": "present"
+            }
+          ],
+          "excludes": [
+            {
+              "text": "部分內容仍待核對",
+              "local": true
+            }
+          ]
+        },
+        {
+          "id": "translated",
+          "anchors": [
+            {
+              "text": "部分內容仍待核對",
+              "local": true
+            },
+            {
+              "text": "核准文件",
+              "local": true
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "translationActive",
+              "test": "present"
+            },
+            {
+              "probe": "downloadDraft",
+              "test": "present"
+            },
+            {
+              "probe": "warning",
+              "test": "present"
+            }
+          ],
+          "excludes": []
+        },
+        {
+          "id": "original",
+          "anchors": [
+            {
+              "text": "部分內容仍待核對",
+              "local": true
+            },
+            {
+              "text": "核准文件",
+              "local": true
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "sourceActive",
+              "test": "present"
+            },
+            {
+              "probe": "downloadDraft",
+              "test": "present"
+            },
+            {
+              "probe": "warning",
+              "test": "present"
+            }
+          ],
+          "excludes": []
+        }
+      ],
+      "visualProbes": [
+        {
+          "id": "selectFile",
+          "kind": "local-anchor",
+          "anchor": {
+            "text": "選擇文件"
+          }
+        },
+        {
+          "id": "scope",
+          "kind": "local-anchor",
+          "anchor": {
+            "pattern": "可同時選多份.*powerpoint.*excel"
+          }
+        },
+        {
+          "id": "warning",
+          "kind": "local-anchor",
+          "anchor": {
+            "pattern": "部分內容仍待核對.*請對照原文"
+          }
+        },
+        {
+          "id": "viewPair",
+          "kind": "ordered-active-pair",
+          "rgb": [
+            7,
+            92,
+            80
+          ],
+          "inactiveRGB": [
+            255,
+            255,
+            255
+          ],
+          "above": {
+            "pattern": "部分內容仍待核對.*請對照原文"
+          },
+          "leftId": "translationActive",
+          "rightId": "sourceActive"
+        },
+        {
+          "id": "downloadDraft",
+          "kind": "css-role",
+          "rgb": [
+            7,
+            92,
+            80
+          ],
+          "lightInk": true,
+          "glyphs": [
+            {
+              "text": "下載譯稿",
+              "aspect": 2,
+              "grid": "100000000000000000000000000000110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100011110011110101100000000000001100111001101001011000000000000010001111001111010111000000000000100001111110100001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000011",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "w": 92,
+                "h": 46
+              },
+              "sourceImageSHA": "dcc2bd01ab77618bff72341b964765aadb3f22f71bbcdb5fb7b563e17810a5a6"
+            },
+            {
+              "text": "下載譯稿",
+              "aspect": 2,
+              "grid": "100000000000000000000000000000110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100011110011110101100000000000001100111001101001011000000000000010001111001111010111000000000000100001111110100001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000011",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "w": 92,
+                "h": 46
+              },
+              "sourceImageSHA": "228b79e1aa158a93d88b21c01806837c6068e6660f89b99dbdf0a300b8906477"
+            }
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "from": "selection",
+          "to": "translated",
+          "topic": "translator-review-export",
+          "title": "選擇文件、核對譯稿並下載",
+          "action": "選擇要翻譯的文件，等待譯文預覽；先看待核對提示。",
+          "result": "畫面顯示繁中譯稿預覽及待核對提示，不代表已完成所有核對。",
+          "beforeMarks": [
+            {
+              "rectFact": "selectFile",
+              "text": "選擇要翻譯的文件",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "translationActive",
+              "text": "查看繁中譯稿",
+              "kind": "control"
+            },
+            {
+              "rectFact": "warning",
+              "text": "注意仍待核對內容",
+              "kind": "status"
+            },
+            {
+              "rectFact": "downloadDraft",
+              "text": "下載譯稿",
+              "kind": "control"
+            }
+          ]
+        },
+        {
+          "from": "translated",
+          "to": "original",
+          "topic": "translator-review-export",
+          "title": "選擇文件、核對譯稿並下載",
+          "action": "切換原文，比對譯稿與原始內容。",
+          "result": "畫面切換至原文供核對。",
+          "beforeMarks": [],
+          "afterMarks": [
+            {
+              "rectFact": "sourceActive",
+              "text": "切換原文核對",
+              "kind": "control"
+            }
+          ]
+        },
+        {
+          "from": "original",
+          "to": "translated",
+          "topic": "translator-review-export",
+          "title": "選擇文件、核對譯稿並下載",
+          "action": "切回繁中，再依需要下載譯稿。",
+          "result": "畫面重新顯示繁中譯稿；下載控制可用，待核對仍保留。",
+          "beforeMarks": [],
+          "afterMarks": [
+            {
+              "rectFact": "translationActive",
+              "text": "切回繁中",
+              "kind": "control"
+            },
+            {
+              "rectFact": "downloadDraft",
+              "text": "下載譯稿",
+              "kind": "control"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
