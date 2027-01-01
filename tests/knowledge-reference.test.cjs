@@ -189,3 +189,13 @@ test('canonical rotated source scopes are clean source-only candidates, never ne
  assert.ok(lookup.browse({sourceId:'foamtec-04',query:'濕式清潔後',limit:100}).items.some(x=>x.page===2&&x.operationAuthority===false));
  assert.ok(I.manualDraftCompatibility.additionalSourceProofPackSHAs.includes('c39d2ab867fa4430bd083e0432ddcfc2443958e3f501bd5666ea9183c769c883'));
 });
+
+test('Fo24 exact visual source adds the full cleaning comparison and identified consumable without duplicate earlier concepts',()=>{
+ const p=I.rows.filter(r=>r.sourceId==='foamtec-24'&&r.page===1),scope=p.filter(r=>r.sourceOrigin?.proofCommit==='7199b1fa5c1b172828408979cbf9acb6cfe2569d');
+ assert.equal(scope.length,2);assert.deepEqual(scope.map(r=>[r.ordinal,r.sourceSHA256,r.translationSHA256,r.evidenceSHA]),[
+ [20,'11a2064fd790b4b79dfc51f785539dc62b7b90db1f90d80c0e691eeaac5c2da0','82977c6bd1364d99d6f146fb722539d5ccf0261ea75d90d2049a394af315b16e','6adef329defe176cb0482222dc9a4b5ee380ac8646ef67475fc67577ff508507'],
+ [30,'97e699355d85bf4e25273cc858e883c25519a17080066a1511ec4042b3711938','061328cec4830a0de4df3a05db7ae4f7739ab4dfb242ff2eb42ad7f97b56d59f','1e8ec6b21a161ed26e88745659f0589029058808a922efc7a2969aa4ca583f61']]);
+ assert.deepEqual(scope[0].memberOrdinals,[20,21]);assert.ok(!p.some(r=>r.ordinal===21));assert.equal(new Set(p.map(r=>r.ordinal)).size,p.length);
+ for(const r of scope){assert.equal(r.operationAuthority,false);assert.equal(r.step,null);assert.ok(r.roles.every(v=>v.kind!=='operation'));assert.equal(r.sourceOrigin.actualFrameSHA,'fcddb50e53374c45bac431c3c9576ed1bfc3841dcb2c5cfbc07e320bb8075d67');assert.equal(r.sourceOrigin.captureSHA,'5853392b44610ba717a4d911d1aac4923d23d88b9cf0482c43db6f51a3c4eb2c');assert.equal(r.sourceOrigin.sourceOnly,true);assert.equal(r.source,undefined);assert.equal(r.translation,undefined);}
+ const lookup=K.createLookup(I,L);assert.ok(lookup.browse({sourceId:'foamtec-24',query:'原廠示例耗時少於30分鐘',limit:100}).items.some(r=>r.ordinal===20&&r.operationAuthority===false));assert.ok(lookup.browse({sourceId:'foamtec-24',query:'HT4790-5',limit:100}).items.some(r=>r.ordinal===30&&r.operationAuthority===false));assert.ok(I.manualDraftCompatibility.additionalSourceProofPackSHAs.includes(scope[0].sourceOrigin.captureSHA));
+});
