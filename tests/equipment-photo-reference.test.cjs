@@ -148,13 +148,13 @@ test('seven Cornell source UI screenshots are exact source contexts, not physica
  assert.equal(I.cases.filter(x=>x.sourceId==='asml-cornell-job-programming').length,0);assert.match(rows.find(x=>x.page===13).summary,/深灰.*不建議/);assert.ok(q.browse({sourceId:'asml-cornell-job-programming'}).items.every(x=>x.evidenceKind==='public-lab-sop-ui-context'));
 });
 test('222 independently reviewed UI labels are visible-source metadata, searchable and never actions',()=>{
- const q=P.create(I,R.digestText),rows=I.observations.filter(x=>x.sourceKind==='public-lab-sop-ui'&&[1,2,5,9,12,13,14].includes(x.page));assert.equal(rows.reduce((n,r)=>n+r.uiLabels.length,0),222);
+ const q=P.create(I,R.digestText),rows=I.observations.filter(x=>x.sourceId==='asml-cornell-job-programming'&&x.sourceKind==='public-lab-sop-ui'&&[1,2,5,9,12,13,14].includes(x.page));assert.equal(rows.reduce((n,r)=>n+r.uiLabels.length,0),222);
  for(const r of rows)assert.ok(r.uiLabels.every(x=>x.kind==='visible-label-only'&&x.operationAuthority===false&&x.sourceBox.length===4));
  const p=q.browse({sourceId:'asml-cornell-job-programming',query:'Close Green Laser Shutter'});assert.equal(p.matched,1);assert.equal(p.items[0].page,12);assert.ok(p.items[0].uiLabels.some(x=>x.source==='Close Green Laser Shutter'&&!x.operationAuthority));
  const sample=q.browse({sourceId:'asml-cornell-job-programming',query:'Example job'});assert.equal(sample.matched,1);assert.equal(sample.items[0].page,2);
 });
 test('ten additional Cornell screenshots with 362 graphic labels and source-specific controls, not photo pairs',()=>{
- const q=P.create(I,R.digestText),rows=I.observations.filter(x=>x.sourceKind==='public-lab-sop-ui'&&[3,4,6,7,8,10,11,15].includes(x.page));assert.equal(rows.length,10);assert.equal(rows.reduce((n,r)=>n+r.uiLabels.length,0),362);
+ const q=P.create(I,R.digestText),rows=I.observations.filter(x=>x.sourceId==='asml-cornell-job-programming'&&x.sourceKind==='public-lab-sop-ui'&&[3,4,6,7,8,10,11,15].includes(x.page));assert.equal(rows.length,10);assert.equal(rows.reduce((n,r)=>n+r.uiLabels.length,0),362);
  for(const r of rows){assert.ok(r.uiLabels.every(x=>x.kind==='visible-label-only'&&!x.operationAuthority));assert.match(P.observationNote(q.observe({sha:r.assetSHA})),/介面截圖/);assert.equal(q.observeIdentified({assetSHA:r.assetSHA,kind:'visual-source-candidate'}).kind,'unknown');}
  assert.equal(rows.filter(x=>x.page===3).length,2);assert.equal(rows.filter(x=>x.page===15).length,2);const u=rows.find(x=>x.page===15&&x.uiLabels.some(v=>v.source==='Job Utilities'));assert.match(u.summary,/來源限定/);assert.equal(I.cases.filter(x=>x.sourceId==='asml-cornell-job-programming').length,0);
 });
@@ -165,4 +165,12 @@ test('cover photos distinguish original kit label from applicable source BOM and
  const pairs=I.cases.filter(x=>ids.includes(x.sourceId)&&x.page===1);assert.equal(pairs.length,3);assert.ok(pairs.every(x=>x.role==='before-after-states'&&!x.operationAuthority));
  for(const x of pairs){assert.equal(q.lookup(...x.assetSHAs.map(sha=>({sha}))).kind,'exact-source-reference');assert.equal(q.lookup(...x.assetSHAs.slice().reverse().map(sha=>({sha}))).kind,'reverse-source-only');}
  assert.equal(pairs.filter(x=>x.sourceId==='foamtec-35'||x.sourceId==='foamtec-01').length,0);
+});
+test('Arizona PECVD control photos and UIC icons are exact-only UI knowledge, not universal operating instructions',()=>{
+ const q=P.create(I,R.digestText),ui=I.observations.filter(x=>x.sourceKind==='public-lab-sop-ui'&&(x.sourceId==='amat-p5000-arizona-pecvd'||x.sourceId==='uic-kla-p7'&&x.page===6));
+ assert.equal(ui.length,10);assert.equal(ui.reduce((n,x)=>n+x.uiLabels.length,0),79);
+ for(const x of ui){assert.ok(x.uiLabels.every(v=>v.kind==='visible-label-only'&&v.operationAuthority===false));assert.equal(q.observeIdentified({kind:'visual-source-candidate',assetSHA:x.assetSHA}).kind,'unknown');assert.match(P.observationNote(q.observe({sha:x.assetSHA})),/介面截圖/);}
+ for(const s of ['CALC','STATS','File'])assert.ok(ui.find(x=>x.sourceId==='uic-kla-p7'&&x.uiLabels.some(v=>v.source===s)));
+ assert.equal(I.cases.filter(x=>x.sourceId==='amat-p5000-arizona-pecvd').length,0);
+ const lith=I.observations.filter(x=>x.sourceId==='tel-lithius-pm'&&x.page===17);assert.equal(lith.length,2);assert.ok(lith.every(x=>!x.uiLabels&&x.operationAuthority===false));assert.ok(lith.some(x=>x.summary.includes('裁切')));
 });
