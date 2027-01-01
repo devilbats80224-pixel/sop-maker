@@ -1,0 +1,737 @@
+[
+  {
+    "sha": "759f416e46b104409216900f126c1f1a7aaa901124b7f060cde3a05dbef1f00a",
+    "w": 390,
+    "h": 664,
+    "marks": [
+      {
+        "id": "4d7c4dab-b15e-424c-82b5-ad744b5b766a",
+        "rect": {
+          "x": 0.05128205128205128,
+          "y": 0.26656626506024095,
+          "w": 0.8974358974358975,
+          "h": 0.07680722891566265
+        },
+        "text": "編輯資料總覽",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.24230769230769234,
+          "y": 0.20349397590361443,
+          "w": 0.5153846153846153,
+          "h": 0.056777108433734944,
+          "safe": true,
+          "overlay": true
+        },
+        "observed": {
+          "source": "exact-reviewed-guide",
+          "label": "編輯資料總覽",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "guide:96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d:1:0",
+          "evidence": "state-change",
+          "confidence": null,
+          "topicRole": "control",
+          "sourceId": "gas-leak-response-app/mobile",
+          "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "batchPairKey": "[\"e740ddf5-bb30-4a52-9640-37e21af617bf\",\"0f0cafa79ce3c7adbc4a7d5f37b91dd8bef360f354fec00d1c2ebdd5ee55ec26\",\"bdd2bc8b-d279-4ea1-8870-353f1c61ccaa\",\"759f416e46b104409216900f126c1f1a7aaa901124b7f060cde3a05dbef1f00a\"]",
+          "batchOriginal": "{\"text\":\"編輯資料總覽\",\"rect\":{\"x\":0.05128205128205128,\"y\":0.26656626506024095,\"w\":0.8974358974358975,\"h\":0.07680722891566265},\"label\":{\"x\":0.24230769230769234,\"y\":0.20349397590361443,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+        }
+      },
+      {
+        "id": "d6901e78-3c52-42ec-aa44-74645aedd663",
+        "rect": {
+          "x": 0.05128205128205128,
+          "y": 0.34487951807228917,
+          "w": 0.8974358974358975,
+          "h": 0.07680722891566265
+        },
+        "text": "欄位管理",
+        "fontSize": 0.012999999999999998,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.9594358974358974,
+          "y": 0.3463350903614458,
+          "w": 0.04056410256410249,
+          "h": 0.07389608433734939,
+          "safe": true,
+          "overlay": true,
+          "localRoute": [
+            {
+              "x": 0.9487179487179488,
+              "y": 0.3832831325301205
+            },
+            {
+              "x": 0.9594358974358974,
+              "y": 0.3832831325301205
+            }
+          ]
+        },
+        "observed": {
+          "source": "exact-reviewed-guide",
+          "label": "欄位管理",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "guide:96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d:1:1",
+          "evidence": "state-change",
+          "confidence": null,
+          "topicRole": "control",
+          "sourceId": "gas-leak-response-app/mobile",
+          "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "batchPairKey": "[\"e740ddf5-bb30-4a52-9640-37e21af617bf\",\"0f0cafa79ce3c7adbc4a7d5f37b91dd8bef360f354fec00d1c2ebdd5ee55ec26\",\"bdd2bc8b-d279-4ea1-8870-353f1c61ccaa\",\"759f416e46b104409216900f126c1f1a7aaa901124b7f060cde3a05dbef1f00a\"]",
+          "batchOriginal": "{\"text\":\"欄位管理\",\"rect\":{\"x\":0.05128205128205128,\"y\":0.34487951807228917,\"w\":0.8974358974358975,\"h\":0.07680722891566265},\"label\":{\"x\":0.9594358974358974,\"y\":0.3463350903614458,\"w\":0.04056410256410249,\"h\":0.07389608433734939,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.9487179487179488,\"y\":0.3832831325301205},{\"x\":0.9594358974358974,\"y\":0.3832831325301205}]},\"fontSize\":0.012999999999999998}"
+        }
+      },
+      {
+        "id": "7f88a352-01ec-477c-83ef-3077addd789d",
+        "rect": {
+          "x": 0.05128205128205128,
+          "y": 0.42319277108433734,
+          "w": 0.8974358974358975,
+          "h": 0.07680722891566265
+        },
+        "text": "照片與檔案管理",
+        "fontSize": 0.012999999999999998,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.9594358974358974,
+          "y": 0.42319277108433734,
+          "w": 0.04056410256410249,
+          "h": 0.10482003012048192,
+          "safe": true,
+          "overlay": true,
+          "localRoute": [
+            {
+              "x": 0.9487179487179488,
+              "y": 0.46159638554216864
+            },
+            {
+              "x": 0.9594358974358974,
+              "y": 0.46159638554216864
+            }
+          ]
+        },
+        "observed": {
+          "source": "exact-reviewed-guide",
+          "label": "照片與檔案管理",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "guide:96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d:1:2",
+          "evidence": "state-change",
+          "confidence": null,
+          "topicRole": "control",
+          "sourceId": "gas-leak-response-app/mobile",
+          "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "batchPairKey": "[\"e740ddf5-bb30-4a52-9640-37e21af617bf\",\"0f0cafa79ce3c7adbc4a7d5f37b91dd8bef360f354fec00d1c2ebdd5ee55ec26\",\"bdd2bc8b-d279-4ea1-8870-353f1c61ccaa\",\"759f416e46b104409216900f126c1f1a7aaa901124b7f060cde3a05dbef1f00a\"]",
+          "batchOriginal": "{\"text\":\"照片與檔案管理\",\"rect\":{\"x\":0.05128205128205128,\"y\":0.42319277108433734,\"w\":0.8974358974358975,\"h\":0.07680722891566265},\"label\":{\"x\":0.9594358974358974,\"y\":0.42319277108433734,\"w\":0.04056410256410249,\"h\":0.10482003012048192,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.9487179487179488,\"y\":0.46159638554216864},{\"x\":0.9594358974358974,\"y\":0.46159638554216864}]},\"fontSize\":0.012999999999999998}"
+        }
+      },
+      {
+        "id": "65aa2787-9e6f-4e4d-99c8-733c8aebb2f6",
+        "rect": {
+          "x": 0.05128205128205128,
+          "y": 0.5015060240963856,
+          "w": 0.8974358974358975,
+          "h": 0.07680722891566265
+        },
+        "text": "匯出完整設定(JSON)",
+        "fontSize": 0.012999999999999998,
+        "autoFontSize": true,
+        "label": {
+          "x": 0,
+          "y": 0.46172966867469883,
+          "w": 0.04056410256410257,
+          "h": 0.15635993975903614,
+          "safe": true,
+          "overlay": true,
+          "localRoute": [
+            {
+              "x": 0.05128205128205128,
+              "y": 0.5399096385542168
+            },
+            {
+              "x": 0.04056410256410257,
+              "y": 0.5399096385542168
+            }
+          ]
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "匯出完整設定(JSON)",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "759f416e46b104409216900f126c1f1a7aaa901124b7f060cde3a05dbef1f00a:ui-function-v1:gas-leak-full-mobile-verified-visible-functions:gas-leak-mobile-09:3",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "gas-leak-full-mobile-verified-visible-functions/gas-leak-mobile-09",
+          "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+          "functionInstruction": "修改資料前，先將完整本機設定下載作為備份。",
+          "functionOriginal": "匯出完整設定(JSON)",
+          "functionImageSHA": "759f416e46b104409216900f126c1f1a7aaa901124b7f060cde3a05dbef1f00a",
+          "functionGeometry": "{\"text\":\"匯出完整設定(JSON)\",\"rect\":{\"x\":0.05128205128205128,\"y\":0.5015060240963856,\"w\":0.8974358974358975,\"h\":0.07680722891566265},\"label\":{\"x\":0,\"y\":0.46172966867469883,\"w\":0.04056410256410257,\"h\":0.15635993975903614,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.05128205128205128,\"y\":0.5399096385542168},{\"x\":0.04056410256410257,\"y\":0.5399096385542168}]},\"fontSize\":0.012999999999999998}"
+        }
+      },
+      {
+        "id": "7733d0ff-f2d9-4cf1-9aa7-b6d6e2329d19",
+        "rect": {
+          "x": 0.05128205128205128,
+          "y": 0.5798192771084337,
+          "w": 0.8974358974358975,
+          "h": 0.07680722891566265
+        },
+        "text": "匯入並覆蓋",
+        "fontSize": 0.012999999999999998,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.9517179487179488,
+          "y": 0.5798192771084337,
+          "w": 0.04056410256410257,
+          "h": 0.08420406626506023,
+          "safe": true,
+          "overlay": true,
+          "localRoute": [
+            {
+              "x": 0.9487179487179488,
+              "y": 0.6182228915662651
+            },
+            {
+              "x": 0.9517179487179488,
+              "y": 0.6182228915662651
+            }
+          ]
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "匯入並覆蓋",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "759f416e46b104409216900f126c1f1a7aaa901124b7f060cde3a05dbef1f00a:ui-function-v1:gas-leak-full-mobile-verified-visible-functions:gas-leak-mobile-09:4",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "gas-leak-full-mobile-verified-visible-functions/gas-leak-mobile-09",
+          "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+          "functionInstruction": "僅在確認備份及覆蓋範圍後，才選擇要還原的 JSON。",
+          "functionOriginal": "匯入並覆蓋",
+          "functionImageSHA": "759f416e46b104409216900f126c1f1a7aaa901124b7f060cde3a05dbef1f00a",
+          "functionGeometry": "{\"text\":\"匯入並覆蓋\",\"rect\":{\"x\":0.05128205128205128,\"y\":0.5798192771084337,\"w\":0.8974358974358975,\"h\":0.07680722891566265},\"label\":{\"x\":0.9517179487179488,\"y\":0.5798192771084337,\"w\":0.04056410256410257,\"h\":0.08420406626506023,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.9487179487179488,\"y\":0.6182228915662651},{\"x\":0.9517179487179488,\"y\":0.6182228915662651}]},\"fontSize\":0.012999999999999998}"
+        }
+      },
+      {
+        "id": "27694d69-574f-4b0d-84a0-74873f1ea431",
+        "rect": {
+          "x": 0.05128205128205128,
+          "y": 0.6581325301204819,
+          "w": 0.8974358974358975,
+          "h": 0.07680722891566265
+        },
+        "text": "還原預設",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.2987179487179487,
+          "y": 0.7412349397590361,
+          "w": 0.4025641025641026,
+          "h": 0.056777108433734944,
+          "safe": true,
+          "overlay": true
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "還原預設",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "759f416e46b104409216900f126c1f1a7aaa901124b7f060cde3a05dbef1f00a:ui-function-v1:gas-leak-full-mobile-verified-visible-functions:gas-leak-mobile-09:5",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "gas-leak-full-mobile-verified-visible-functions/gas-leak-mobile-09",
+          "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+          "functionInstruction": "會影響本機自訂資料；先備份並確認確實要還原。",
+          "functionOriginal": "還原預設",
+          "functionImageSHA": "759f416e46b104409216900f126c1f1a7aaa901124b7f060cde3a05dbef1f00a",
+          "functionGeometry": "{\"text\":\"還原預設\",\"rect\":{\"x\":0.05128205128205128,\"y\":0.6581325301204819,\"w\":0.8974358974358975,\"h\":0.07680722891566265},\"label\":{\"x\":0.2987179487179487,\"y\":0.7412349397590361,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "gas-leak-full-mobile-verified-visible-functions/gas-leak-mobile-09",
+      "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+      "title": "資料總覽及管理入口",
+      "imageSHA": "759f416e46b104409216900f126c1f1a7aaa901124b7f060cde3a05dbef1f00a",
+      "protectedRegions": [
+        {
+          "x": 0.05128205128205128,
+          "y": 0.26656626506024095,
+          "w": 0.8974358974358975,
+          "h": 0.07680722891566265
+        },
+        {
+          "x": 0.05128205128205128,
+          "y": 0.34487951807228917,
+          "w": 0.8974358974358975,
+          "h": 0.07680722891566265
+        },
+        {
+          "x": 0.05128205128205128,
+          "y": 0.42319277108433734,
+          "w": 0.8974358974358975,
+          "h": 0.07680722891566265
+        },
+        {
+          "x": 0.05128205128205128,
+          "y": 0.5015060240963856,
+          "w": 0.8974358974358975,
+          "h": 0.07680722891566265
+        },
+        {
+          "x": 0.05128205128205128,
+          "y": 0.5798192771084337,
+          "w": 0.8974358974358975,
+          "h": 0.07680722891566265
+        },
+        {
+          "x": 0.05128205128205128,
+          "y": 0.6581325301204819,
+          "w": 0.8974358974358975,
+          "h": 0.07680722891566265
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+        "essentialRegions": [
+          {
+            "x": 0.05128205128205128,
+            "y": 0.26656626506024095,
+            "w": 0.8974358974358975,
+            "h": 0.07680722891566265
+          },
+          {
+            "x": 0.05128205128205128,
+            "y": 0.34487951807228917,
+            "w": 0.8974358974358975,
+            "h": 0.07680722891566265
+          },
+          {
+            "x": 0.05128205128205128,
+            "y": 0.42319277108433734,
+            "w": 0.8974358974358975,
+            "h": 0.07680722891566265
+          },
+          {
+            "x": 0.05128205128205128,
+            "y": 0.5015060240963856,
+            "w": 0.8974358974358975,
+            "h": 0.07680722891566265
+          },
+          {
+            "x": 0.05128205128205128,
+            "y": 0.5798192771084337,
+            "w": 0.8974358974358975,
+            "h": 0.07680722891566265
+          },
+          {
+            "x": 0.05128205128205128,
+            "y": 0.6581325301204819,
+            "w": 0.8974358974358975,
+            "h": 0.07680722891566265
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "編輯資料總覽",
+          "rect": {
+            "x": 0.05128205128205128,
+            "y": 0.26656626506024095,
+            "w": 0.8974358974358975,
+            "h": 0.07680722891566265
+          },
+          "instruction": "先備份，再進入既有資料的編輯畫面。"
+        },
+        {
+          "text": "欄位管理",
+          "rect": {
+            "x": 0.05128205128205128,
+            "y": 0.34487951807228917,
+            "w": 0.8974358974358975,
+            "h": 0.07680722891566265
+          },
+          "instruction": "點開後可新增欄位、排序、改輸入類型與背景色。"
+        },
+        {
+          "text": "照片與檔案管理",
+          "rect": {
+            "x": 0.05128205128205128,
+            "y": 0.42319277108433734,
+            "w": 0.8974358974358975,
+            "h": 0.07680722891566265
+          },
+          "instruction": "按下並選擇要維護附件的欄位及對應項目。"
+        },
+        {
+          "text": "匯出完整設定(JSON)",
+          "rect": {
+            "x": 0.05128205128205128,
+            "y": 0.5015060240963856,
+            "w": 0.8974358974358975,
+            "h": 0.07680722891566265
+          },
+          "instruction": "修改資料前，先將完整本機設定下載作為備份。"
+        },
+        {
+          "text": "匯入並覆蓋",
+          "rect": {
+            "x": 0.05128205128205128,
+            "y": 0.5798192771084337,
+            "w": 0.8974358974358975,
+            "h": 0.07680722891566265
+          },
+          "instruction": "僅在確認備份及覆蓋範圍後，才選擇要還原的 JSON。"
+        },
+        {
+          "text": "還原預設",
+          "rect": {
+            "x": 0.05128205128205128,
+            "y": 0.6581325301204819,
+            "w": 0.8974358974358975,
+            "h": 0.07680722891566265
+          },
+          "instruction": "會影響本機自訂資料；先備份並確認確實要還原。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "gas-leak-mobile-topic-4"
+    }
+  },
+  {
+    "sha": "6fe19a8d684ae94ed575896a7bc66014bbef74689b75f64e645355d07fb1d6c2",
+    "w": 390,
+    "h": 664,
+    "marks": [
+      {
+        "id": "d6dbca0d-0c4b-4f78-9ba9-0cadf18a8049",
+        "rect": {
+          "x": 0.0641025641025641,
+          "y": 0.8268072289156626,
+          "w": 0.12051282051282051,
+          "h": 0.058734939759036146
+        },
+        "text": "圖片縮小",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 0,
+          "y": 0.7637349397590361,
+          "w": 0.4025641025641026,
+          "h": 0.056777108433734944,
+          "safe": true,
+          "overlay": true
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "圖片縮小",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "6fe19a8d684ae94ed575896a7bc66014bbef74689b75f64e645355d07fb1d6c2:ui-function-v1:gas-leak-full-mobile-verified-visible-functions:gas-leak-mobile-27:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "gas-leak-full-mobile-verified-visible-functions/gas-leak-mobile-27",
+          "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+          "functionInstruction": "按下縮小目前圖片，方便看整體。",
+          "functionOriginal": "圖片縮小",
+          "functionImageSHA": "6fe19a8d684ae94ed575896a7bc66014bbef74689b75f64e645355d07fb1d6c2",
+          "functionGeometry": "{\"text\":\"圖片縮小\",\"rect\":{\"x\":0.0641025641025641,\"y\":0.8268072289156626,\"w\":0.12051282051282051,\"h\":0.058734939759036146},\"label\":{\"x\":0,\"y\":0.7637349397590361,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+        }
+      },
+      {
+        "id": "1115c93b-7d3c-4742-bc44-dd57ac82cb9b",
+        "rect": {
+          "x": 0.2794871794871795,
+          "y": 0.8885542168674698,
+          "w": 0.12051282051282051,
+          "h": 0.058734939759036146
+        },
+        "text": "圖片放大",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 0,
+          "y": 0.8984939759036145,
+          "w": 0.26876923076923076,
+          "h": 0.10150602409638555,
+          "safe": true,
+          "overlay": true,
+          "localRoute": [
+            {
+              "x": 0.2794871794871795,
+              "y": 0.9228915662650602
+            },
+            {
+              "x": 0.26876923076923076,
+              "y": 0.9228915662650602
+            }
+          ]
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "圖片放大",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "6fe19a8d684ae94ed575896a7bc66014bbef74689b75f64e645355d07fb1d6c2:ui-function-v1:gas-leak-full-mobile-verified-visible-functions:gas-leak-mobile-27:1",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "gas-leak-full-mobile-verified-visible-functions/gas-leak-mobile-27",
+          "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+          "functionInstruction": "按下放大想看清楚的局部內容。",
+          "functionOriginal": "圖片放大",
+          "functionImageSHA": "6fe19a8d684ae94ed575896a7bc66014bbef74689b75f64e645355d07fb1d6c2",
+          "functionGeometry": "{\"text\":\"圖片放大\",\"rect\":{\"x\":0.2794871794871795,\"y\":0.8885542168674698,\"w\":0.12051282051282051,\"h\":0.058734939759036146},\"label\":{\"x\":0,\"y\":0.8984939759036145,\"w\":0.26876923076923076,\"h\":0.10150602409638555,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.2794871794871795,\"y\":0.9228915662650602},{\"x\":0.26876923076923076,\"y\":0.9228915662650602}]},\"fontSize\":0.05641025641025641}"
+        }
+      },
+      {
+        "id": "993a6229-e43e-490e-aec3-57fc5aa026ac",
+        "rect": {
+          "x": 0.19230769230769232,
+          "y": 0.838855421686747,
+          "w": 0.7384615384615385,
+          "h": 0.03463855421686747
+        },
+        "text": "圖片縮放滑桿",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.41071794871794876,
+          "y": 0.7757831325301204,
+          "w": 0.5153846153846153,
+          "h": 0.056777108433734944,
+          "safe": true,
+          "overlay": true
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "圖片縮放滑桿",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "6fe19a8d684ae94ed575896a7bc66014bbef74689b75f64e645355d07fb1d6c2:ui-function-v1:gas-leak-full-mobile-verified-visible-functions:gas-leak-mobile-27:2",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "gas-leak-full-mobile-verified-visible-functions/gas-leak-mobile-27",
+          "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+          "functionInstruction": "拖曳滑桿調整目前圖片的放大比例。",
+          "functionOriginal": "圖片縮放滑桿",
+          "functionImageSHA": "6fe19a8d684ae94ed575896a7bc66014bbef74689b75f64e645355d07fb1d6c2",
+          "functionGeometry": "{\"text\":\"圖片縮放滑桿\",\"rect\":{\"x\":0.19230769230769232,\"y\":0.838855421686747,\"w\":0.7384615384615385,\"h\":0.03463855421686747},\"label\":{\"x\":0.41071794871794876,\"y\":0.7757831325301204,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+        }
+      },
+      {
+        "id": "d449f23d-3dfe-4642-9fdd-4afbf13ccd77",
+        "rect": {
+          "x": 0.5666666666666667,
+          "y": 0.8885542168674698,
+          "w": 0.15128205128205127,
+          "h": 0.058734939759036146
+        },
+        "text": "圖片縮放重設",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.7286666666666667,
+          "y": 0.8984939759036145,
+          "w": 0.2713333333333333,
+          "h": 0.10150602409638555,
+          "safe": true,
+          "overlay": true
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "圖片縮放重設",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "6fe19a8d684ae94ed575896a7bc66014bbef74689b75f64e645355d07fb1d6c2:ui-function-v1:gas-leak-full-mobile-verified-visible-functions:gas-leak-mobile-27:3",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "gas-leak-full-mobile-verified-visible-functions/gas-leak-mobile-27",
+          "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+          "functionInstruction": "按下重設以回到原本顯示比例。",
+          "functionOriginal": "圖片縮放重設",
+          "functionImageSHA": "6fe19a8d684ae94ed575896a7bc66014bbef74689b75f64e645355d07fb1d6c2",
+          "functionGeometry": "{\"text\":\"圖片縮放重設\",\"rect\":{\"x\":0.5666666666666667,\"y\":0.8885542168674698,\"w\":0.15128205128205127,\"h\":0.058734939759036146},\"label\":{\"x\":0.7286666666666667,\"y\":0.8984939759036145,\"w\":0.2713333333333333,\"h\":0.10150602409638555,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+        }
+      },
+      {
+        "id": "b3aa21f4-3595-41c4-9cc3-2c7a8a9d9da1",
+        "rect": {
+          "x": 0.8615384615384616,
+          "y": 0.010542168674698794,
+          "w": 0.12051282051282051,
+          "h": 0.058734939759036146
+        },
+        "text": "關閉圖片檢視",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.3354358974358975,
+          "y": 0.011521084337349392,
+          "w": 0.5153846153846153,
+          "h": 0.056777108433734944,
+          "safe": true,
+          "overlay": true
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "關閉圖片檢視",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "6fe19a8d684ae94ed575896a7bc66014bbef74689b75f64e645355d07fb1d6c2:ui-function-v1:gas-leak-full-mobile-verified-visible-functions:gas-leak-mobile-27:4",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "gas-leak-full-mobile-verified-visible-functions/gas-leak-mobile-27",
+          "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+          "functionInstruction": "關閉放大檢視，回到原本查詢結果。",
+          "functionOriginal": "關閉圖片檢視",
+          "functionImageSHA": "6fe19a8d684ae94ed575896a7bc66014bbef74689b75f64e645355d07fb1d6c2",
+          "functionGeometry": "{\"text\":\"關閉圖片檢視\",\"rect\":{\"x\":0.8615384615384616,\"y\":0.010542168674698794,\"w\":0.12051282051282051,\"h\":0.058734939759036146},\"label\":{\"x\":0.3354358974358975,\"y\":0.011521084337349392,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "gas-leak-full-mobile-verified-visible-functions/gas-leak-mobile-27",
+      "sourceCommit": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+      "title": "檢視及縮放圖片",
+      "imageSHA": "6fe19a8d684ae94ed575896a7bc66014bbef74689b75f64e645355d07fb1d6c2",
+      "protectedRegions": [
+        {
+          "x": 0.0641025641025641,
+          "y": 0.8268072289156626,
+          "w": 0.12051282051282051,
+          "h": 0.058734939759036146
+        },
+        {
+          "x": 0.2794871794871795,
+          "y": 0.8885542168674698,
+          "w": 0.12051282051282051,
+          "h": 0.058734939759036146
+        },
+        {
+          "x": 0.19230769230769232,
+          "y": 0.838855421686747,
+          "w": 0.7384615384615385,
+          "h": 0.03463855421686747
+        },
+        {
+          "x": 0.5666666666666667,
+          "y": 0.8885542168674698,
+          "w": 0.15128205128205127,
+          "h": 0.058734939759036146
+        },
+        {
+          "x": 0.8615384615384616,
+          "y": 0.010542168674698794,
+          "w": 0.12051282051282051,
+          "h": 0.058734939759036146
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+        "essentialRegions": [
+          {
+            "x": 0.0641025641025641,
+            "y": 0.8268072289156626,
+            "w": 0.12051282051282051,
+            "h": 0.058734939759036146
+          },
+          {
+            "x": 0.2794871794871795,
+            "y": 0.8885542168674698,
+            "w": 0.12051282051282051,
+            "h": 0.058734939759036146
+          },
+          {
+            "x": 0.19230769230769232,
+            "y": 0.838855421686747,
+            "w": 0.7384615384615385,
+            "h": 0.03463855421686747
+          },
+          {
+            "x": 0.5666666666666667,
+            "y": 0.8885542168674698,
+            "w": 0.15128205128205127,
+            "h": 0.058734939759036146
+          },
+          {
+            "x": 0.8615384615384616,
+            "y": 0.010542168674698794,
+            "w": 0.12051282051282051,
+            "h": 0.058734939759036146
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "圖片縮小",
+          "rect": {
+            "x": 0.0641025641025641,
+            "y": 0.8268072289156626,
+            "w": 0.12051282051282051,
+            "h": 0.058734939759036146
+          },
+          "instruction": "按下縮小目前圖片，方便看整體。"
+        },
+        {
+          "text": "圖片放大",
+          "rect": {
+            "x": 0.2794871794871795,
+            "y": 0.8885542168674698,
+            "w": 0.12051282051282051,
+            "h": 0.058734939759036146
+          },
+          "instruction": "按下放大想看清楚的局部內容。"
+        },
+        {
+          "text": "圖片縮放滑桿",
+          "rect": {
+            "x": 0.19230769230769232,
+            "y": 0.838855421686747,
+            "w": 0.7384615384615385,
+            "h": 0.03463855421686747
+          },
+          "instruction": "拖曳滑桿調整目前圖片的放大比例。"
+        },
+        {
+          "text": "圖片縮放重設",
+          "rect": {
+            "x": 0.5666666666666667,
+            "y": 0.8885542168674698,
+            "w": 0.15128205128205127,
+            "h": 0.058734939759036146
+          },
+          "instruction": "按下重設以回到原本顯示比例。"
+        },
+        {
+          "text": "關閉圖片檢視",
+          "rect": {
+            "x": 0.8615384615384616,
+            "y": 0.010542168674698794,
+            "w": 0.12051282051282051,
+            "h": 0.058734939759036146
+          },
+          "instruction": "關閉放大檢視，回到原本查詢結果。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "gas-leak-mobile-topic-12"
+    }
+  }
+]

@@ -1,0 +1,544 @@
+{
+  "schema": "gas-leak-current-full-source-v1",
+  "sourceHead": "f18f9c04d00f7f072db3333f2880e477e3e58699",
+  "appSHA": "6bd1f8564f4d2c61dbe00da5461a84e28c477294fdd13d591c96197b3277ea78",
+  "actualMissingReceiptSHA": "e1153f41d9a82750fe7d27a475ecca83e0d19be091452fb9831baa8efc4502e1",
+  "devices": [
+    {
+      "profile": "gas-leak-full-desktop-verified-visible-functions",
+      "frames": [
+        {
+          "sha": "671579ef743e8583c1212b21fbb8ac7320c191d104d09973cbd4869608118482",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "4f9fcb4418d1e75981db70866e7db5d221f01689b8c3f58166755234bef8db67",
+          "marks": 2,
+          "marksSHA": "d3837aaac889ecbbf465c470a8bb3668e910a8b89a90e4b7a129576b763c121b",
+          "topicGroup": "gas-leak-desktop-topic-1"
+        },
+        {
+          "sha": "b8656e38ff9d9c5f43668fc5c5d58828a1c462f336346155b87edf077b1bead6",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "4f9fcb4418d1e75981db70866e7db5d221f01689b8c3f58166755234bef8db67",
+          "marks": 3,
+          "marksSHA": "a4c7d203c65bf4d21c58111fe3d7b52b1604da9a12afb06415ea65cc12728910",
+          "topicGroup": "gas-leak-desktop-topic-1"
+        },
+        {
+          "sha": "afd7663175ec5dee6f0e322e9e2155ff7455391309acfab2341801efffeafe8b",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "4f9fcb4418d1e75981db70866e7db5d221f01689b8c3f58166755234bef8db67",
+          "marks": 3,
+          "marksSHA": "25064e2135eb25ee38d398dab48b6736fc60df6516e0e47552fc043f5bc76978",
+          "topicGroup": "gas-leak-desktop-topic-1"
+        },
+        {
+          "sha": "f7dc66d8b2e3502de421b2d3118ff471a8a1d6d56323338a4724ca3af602417a",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "4f9fcb4418d1e75981db70866e7db5d221f01689b8c3f58166755234bef8db67",
+          "marks": 2,
+          "marksSHA": "f3dc9f1837c7e8769c31a96f37b71c647bd7e061a845a741d26600c237c1a97c",
+          "topicGroup": "gas-leak-desktop-topic-1"
+        },
+        {
+          "sha": "139d5c5ca267f9ae95c8c725b3375f136dd73c10e6cb4c4737aaaa686fb2345c",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 1,
+          "marksSHA": "bef3f29846c5fec601f22916314d7161482921219678305acbb327726a160bd2",
+          "topicGroup": "gas-leak-desktop-topic-2"
+        },
+        {
+          "sha": "bc4ffdc41472060e5953e90a2b0ed7fc550bbffdf2f6cc5c041c075e1a488e84",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 1,
+          "marksSHA": "6a5a48c2da1255282c288f76f6fb2957bee5b7b364d3525a1b1381e6fd94cad6",
+          "topicGroup": "gas-leak-desktop-topic-2"
+        },
+        {
+          "sha": "017d88155e5297654bdc142f88a784c3412cc4dc22427362f7376dad4296c0ec",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 1,
+          "marksSHA": "c9c288e7dd6d2f352b6be1befe4cc039b9414067a1a63223033803df915f2401",
+          "topicGroup": "gas-leak-desktop-topic-3"
+        },
+        {
+          "sha": "5236b91e955db5b32237ffc951cb2f1bb9f69b3c592a2aeecf5b24c6e2c9808f",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 6,
+          "marksSHA": "e6d58514259e4f2e2ff21dada3651481b3190699564e7bdec5e3902f307cf9a0",
+          "topicGroup": "gas-leak-desktop-topic-3"
+        },
+        {
+          "sha": "65637597cc34c0808b4d18b6918463bcaab603e21218c4d131fa9dba4ef24cfa",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 2,
+          "marksSHA": "a7c0e096030e0badad7a65211233209f212152b29d237068a8cd9f6c3dc081d2",
+          "topicGroup": "gas-leak-desktop-topic-4"
+        },
+        {
+          "sha": "dfc61edbfa6e339a20e37df3a23a5a3c001304f9de0ee1bed1b0fabd6969fd6d",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 3,
+          "marksSHA": "44679f060b033f62ad2e3dddf4e24c416152962994a41129b7eed64d9e0222d8",
+          "topicGroup": "gas-leak-desktop-topic-4"
+        },
+        {
+          "sha": "a77691646ff5108f919bd659bda243aae8327e26c504e8db9274e452b2343804",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 2,
+          "marksSHA": "eb9714848c7300ca497c6ccf5404cc97bd5fb1e2ecd56edbe737d6cc3cbde171",
+          "topicGroup": "gas-leak-desktop-topic-4"
+        },
+        {
+          "sha": "045831438802e2c3576c878b892f765c821ae53ff58d77c2dd1747541be974d5",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 3,
+          "marksSHA": "413698baffa0711003c9a50a21a9b678ce1c5a436b47956faa0d2f504ead5a0a",
+          "topicGroup": "gas-leak-desktop-topic-5"
+        },
+        {
+          "sha": "91a2342e465e0bb9f6aa1a2ae1ca06d7d6160102032f4ba472a3b5296ee3801c",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 1,
+          "marksSHA": "d25224c9fa5209f5735517289fa84073e7709c188d47a802bbf02132e49ebc91",
+          "topicGroup": "gas-leak-desktop-topic-5"
+        },
+        {
+          "sha": "12fe5b20cddd8a358f823a8c6be5971c4be7fb5bf0c2d87cdb6cf9ad7287679a",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 3,
+          "marksSHA": "20dc1f6c372d68266b8fee182a5f06299c3b1348c704134bebf6ccac35ebaec9",
+          "topicGroup": "gas-leak-desktop-topic-6"
+        },
+        {
+          "sha": "db369172bc44a1ba157b8a3239f7695ba47dd5a0702465774a4a9e7acd3f1b88",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 6,
+          "marksSHA": "bc8350f28084bfa5660775b5b141704cac78e7cd04133092ac79d22a6478ff8f",
+          "topicGroup": "gas-leak-desktop-topic-6"
+        },
+        {
+          "sha": "04643dc39918e97ae72f4b44357790d7dbe480c676a7601438ffde611f36d4af",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 2,
+          "marksSHA": "56e40b189b347ce08265b47da2fbcc0c5d2a28dd9ae1cf3d83b317f9dfcda16c",
+          "topicGroup": "gas-leak-desktop-topic-7"
+        },
+        {
+          "sha": "f4a314bf506f34bdfc37959c67104ebbcba699dc58cc5a45b34ba4e229364cfa",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 4,
+          "marksSHA": "a0e23333fc5af6779b0d0bdab77a9b70b01f9cd6689bd9017457cd32daa62f3c",
+          "topicGroup": "gas-leak-desktop-topic-8"
+        },
+        {
+          "sha": "0e76ad5b716eab55de579ee1054bc37adfcf4e5eb1f3824527e5e290ed3cfdfd",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 1,
+          "marksSHA": "c7e09be5456b217371458fe52b6a13a0fdf51c768030fa296b44c9f960a4a90e",
+          "topicGroup": "gas-leak-desktop-topic-8"
+        },
+        {
+          "sha": "8208b6788c7cd772193cdd3eb79750f662d270ac2a45eb5c503add79a6e97b68",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 3,
+          "marksSHA": "0286512a9909063e9dfa0cf5539586d94c9fc52c7a154cbf63809ac895700424",
+          "topicGroup": "gas-leak-desktop-topic-8"
+        },
+        {
+          "sha": "cf25b21ff092dea60595f67ed9117259f09909db6fd90274981c85c6f5dc9a37",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 1,
+          "marksSHA": "8ded1f48a80f69f0c683140210709b4a6daeb204904a004baef1e229deb98c3a",
+          "topicGroup": "gas-leak-desktop-topic-8"
+        },
+        {
+          "sha": "0c6739f76af35de10807eb1890462f136d2979abb1c1cfdff149b07957053093",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "23376a1bf103a84e9c7b7148c7dec55193456855af5aa19b46b6801e27da34b9",
+          "marks": 1,
+          "marksSHA": "d27fe6f6ec152f83b165d3c247564dd427a69c9f91b3b6b2c98db0fbfc611b16",
+          "topicGroup": "gas-leak-desktop-topic-9"
+        },
+        {
+          "sha": "1cabc600d235211f6ea1c64de4bb70f8701272c6ebe71c84036b89780db63ac7",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "23376a1bf103a84e9c7b7148c7dec55193456855af5aa19b46b6801e27da34b9",
+          "marks": 1,
+          "marksSHA": "ccc38f685fdc9e6ece26982bf027dc7edd404d9cd3e11a81d4289b65432a947c",
+          "topicGroup": "gas-leak-desktop-topic-9"
+        },
+        {
+          "sha": "ae964fa3562ac420dabe458aa2841ac21f33f6244b84ecbd191502726e331ae3",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "23376a1bf103a84e9c7b7148c7dec55193456855af5aa19b46b6801e27da34b9",
+          "marks": 2,
+          "marksSHA": "64826bfa7e05300a130d3e5deb041b217077f4a5579a18e11f345f83ffc4f779",
+          "topicGroup": "gas-leak-desktop-topic-9"
+        },
+        {
+          "sha": "414178e306505f066c6e58e1ad958eec23268576a4705381984c84cb3f36892c",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "23376a1bf103a84e9c7b7148c7dec55193456855af5aa19b46b6801e27da34b9",
+          "marks": 1,
+          "marksSHA": "6c2117955a07b99c0fba4331991a9a058538c26064b4b9003fbdb949d88153f9",
+          "topicGroup": "gas-leak-desktop-topic-9"
+        },
+        {
+          "sha": "ff4347f89613e7da82b4c951364da0a3609c61d06b4553254232ae27859f02b2",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "001aa862a02f18d7bba6e712553533b4f5762746d99b23f52a9705e016588070",
+          "marks": 5,
+          "marksSHA": "dbcbcf18d7b149df38d1074e23ab8886ad0ad3c48d6270d006bdced63f725a03",
+          "topicGroup": "gas-leak-desktop-topic-10"
+        },
+        {
+          "sha": "b5492910c6633917c4d584df5a25561a04501428fb8b440f7ae695c9b0c11385",
+          "w": 1440,
+          "h": 1000,
+          "sourceReceiptSHA": "71ee225c4fe3ae759bf1335cea1c1e911b0c54ef7934eb86421f1aac74c80af8",
+          "marks": 1,
+          "marksSHA": "6355301661705edd8923333516608bfd1d45b846ecbfa80e6ae8ce45f4b0cfdc",
+          "topicGroup": "gas-leak-desktop-topic-11"
+        },
+        {
+          "sha": "69d169965339ba2540242a2dea828f894f00851893c6d900a90684a189922942",
+          "w": 1440,
+          "h": 1000,
+          "sourceReceiptSHA": "71ee225c4fe3ae759bf1335cea1c1e911b0c54ef7934eb86421f1aac74c80af8",
+          "marks": 2,
+          "marksSHA": "27d3d3551ff8d448fd47e4366962e150c42a0ff69bbee190a1d9de2d397cfcc2",
+          "topicGroup": "gas-leak-desktop-topic-11"
+        },
+        {
+          "sha": "b221362ea2e6690058d054b6809f2701d05eb16e6ae1e2f738246f57ede4e905",
+          "w": 1440,
+          "h": 1000,
+          "sourceReceiptSHA": "71ee225c4fe3ae759bf1335cea1c1e911b0c54ef7934eb86421f1aac74c80af8",
+          "marks": 2,
+          "marksSHA": "495b1f694423ee0f6c81e626892b41b4f3ff297f7b31ab1e635950cfa0d4aa62",
+          "topicGroup": "gas-leak-desktop-topic-11"
+        },
+        {
+          "sha": "49bf9a61fe9a04aa8f4685def65ffbe813431f9fa28f2b1500f04f9d6b744c85",
+          "w": 1440,
+          "h": 1000,
+          "sourceReceiptSHA": "71ee225c4fe3ae759bf1335cea1c1e911b0c54ef7934eb86421f1aac74c80af8",
+          "marks": 1,
+          "marksSHA": "37972c6c3dd7573bc1a661e9f2d327fd717402a5e731ac4fd2456ab3d3a63949",
+          "topicGroup": "gas-leak-desktop-topic-11"
+        },
+        {
+          "sha": "95b1ab3dfb5c0f6e84c790bdf9bf07c9d2211938ca2d34d636a6dd1329e3c3ca",
+          "w": 1100,
+          "h": 900,
+          "sourceReceiptSHA": "01e48f84c81bb16ed59ff92c196d86416f874c3880d60d03e76eae53fffc8498",
+          "marks": 2,
+          "marksSHA": "4907b3f66cb1411f9fa5ea48ae13ea3e48ebfb0579906f2d64d7fe3395687c5f",
+          "topicGroup": "gas-leak-desktop-topic-12"
+        }
+      ],
+      "framesCount": 30,
+      "marksCount": 68
+    },
+    {
+      "profile": "gas-leak-full-mobile-verified-visible-functions",
+      "frames": [
+        {
+          "sha": "3e228ee965cae1b6c0a794a7430757b77178464209b06d3b83b11a0db83a0166",
+          "w": 390,
+          "h": 844,
+          "sourceReceiptSHA": "c3cf719a5ee9d0148d9ab6ac17be9bb9021da29a661d2ef8b85896d9ef7e9710",
+          "marks": 2,
+          "marksSHA": "2b91e9421ce1770d77950a0aea9a16e0cceb6eeb74e1e2b1649c30f85738a756",
+          "topicGroup": "gas-leak-mobile-topic-1"
+        },
+        {
+          "sha": "03cd3ebb8a82a0a83e2005e9ce86f367bb9f1a5bec84cca74d83bc6537b1169b",
+          "w": 390,
+          "h": 844,
+          "sourceReceiptSHA": "c3cf719a5ee9d0148d9ab6ac17be9bb9021da29a661d2ef8b85896d9ef7e9710",
+          "marks": 3,
+          "marksSHA": "01c4faa6aad768b5d9effb8db71705bd5f81c59af6970d82dedf5199cde25fe6",
+          "topicGroup": "gas-leak-mobile-topic-1"
+        },
+        {
+          "sha": "b59f287b0f0206137abf22c2a6a555e66d366f9f2745f310249c26cf3ca9d143",
+          "w": 390,
+          "h": 844,
+          "sourceReceiptSHA": "c3cf719a5ee9d0148d9ab6ac17be9bb9021da29a661d2ef8b85896d9ef7e9710",
+          "marks": 5,
+          "marksSHA": "ef13f758c265a2129c2e109e9bcfef02e61573e862e88b6a7194b4c67b95c724",
+          "topicGroup": "gas-leak-mobile-topic-1"
+        },
+        {
+          "sha": "33b82a3b68ae2d7fa9a9cb20697e5a83bcab2cab9c37049fd439c95e8839a5f4",
+          "w": 390,
+          "h": 844,
+          "sourceReceiptSHA": "c3cf719a5ee9d0148d9ab6ac17be9bb9021da29a661d2ef8b85896d9ef7e9710",
+          "marks": 2,
+          "marksSHA": "e7febfd68c919f37af78f7ec663bdad49b150f60e7f88261271329fd55dd5b28",
+          "topicGroup": "gas-leak-mobile-topic-1"
+        },
+        {
+          "sha": "bffe788b167c036bd6caa1ed2643db75f0d206b3dee188e9a4cafee532f32fed",
+          "w": 390,
+          "h": 844,
+          "sourceReceiptSHA": "c7861f272f6fbdc0913b0ff7757f2d9690c36d65bf690edc695714b79ab4a064",
+          "marks": 2,
+          "marksSHA": "72bdcee8f2266ff225e31f6b678570fbf537f15a9acca57afaba269fb232b548",
+          "topicGroup": "gas-leak-mobile-topic-2"
+        },
+        {
+          "sha": "c93b0d11399b11d272806e629f85b8a6029abdea91c95cd5b7337e62f6369fa5",
+          "w": 390,
+          "h": 844,
+          "sourceReceiptSHA": "c7861f272f6fbdc0913b0ff7757f2d9690c36d65bf690edc695714b79ab4a064",
+          "marks": 1,
+          "marksSHA": "575ef847f5f8d5286166237d84c53b6efc4ae47f45460b9ed1ee7b23d3be5b82",
+          "topicGroup": "gas-leak-mobile-topic-2"
+        },
+        {
+          "sha": "c80142c304a2f00448d9ca138404bb85aadada3db241750f52b0aa255bf4cde6",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 1,
+          "marksSHA": "0793d0b7963d283d723660cf46146bd77570e5af8e525b6df0333baee85fb2c2",
+          "topicGroup": "gas-leak-mobile-topic-3"
+        },
+        {
+          "sha": "0f0cafa79ce3c7adbc4a7d5f37b91dd8bef360f354fec00d1c2ebdd5ee55ec26",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 1,
+          "marksSHA": "7a00f3bd07d91f99f7938829a9382c8b671969e20f06fabf64b02f29526ab27a",
+          "topicGroup": "gas-leak-mobile-topic-4"
+        },
+        {
+          "sha": "759f416e46b104409216900f126c1f1a7aaa901124b7f060cde3a05dbef1f00a",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 6,
+          "marksSHA": "471dbe67eb4f7f43b161fed8a1c2eaad30840c4e0e52c61cbc9b28896cc5599b",
+          "topicGroup": "gas-leak-mobile-topic-4"
+        },
+        {
+          "sha": "79ae0267c63cfbea8d5d9dde10b42bbcb48154462e67a6444cad65b9f5123787",
+          "w": 390,
+          "h": 844,
+          "sourceReceiptSHA": "b967a138d34e3f9f69f9e0771522091569766a35a095787a4881252148197227",
+          "marks": 1,
+          "marksSHA": "610dcaa6f3c943f84fae41b66438685bc1d03f5a2dd13296de74331feb70cdb2",
+          "topicGroup": "gas-leak-mobile-topic-5"
+        },
+        {
+          "sha": "2a7574a814d96e19b62daf7a50e5d1ec4238d79cf07b60ecc0419ca3aab140ad",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 2,
+          "marksSHA": "9f69e0f221b3a6fba959c8d36cfe50cc55cff18fdc9881f5da6c2dfbe10cd7f3",
+          "topicGroup": "gas-leak-mobile-topic-6"
+        },
+        {
+          "sha": "abe032bcd3532e3ff1130c63de21a633c7665a4b5aec7cdafb8b250faffb9000",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 3,
+          "marksSHA": "7d3244dd9e78d8f7f7cb82f2009f153761ae5f95bf7aacf6196043edb2f734a5",
+          "topicGroup": "gas-leak-mobile-topic-6"
+        },
+        {
+          "sha": "e01c1993b989bdb3b3cf795d21ec2423b5f6f0d8644e6966a3df39c35201f538",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 2,
+          "marksSHA": "e421397c53928322e5a0c13482d607f17ab418c8e701f2b07f8ee9bab86d56ff",
+          "topicGroup": "gas-leak-mobile-topic-6"
+        },
+        {
+          "sha": "8c9a156eed2469de4bd2e047450e25d7b34bc3e4048053942361eddf4e7228c5",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 1,
+          "marksSHA": "740ce3a2fcbda303e727d40a15a387103d84bee8a568389d0e4a0aaf00aab0dc",
+          "topicGroup": "gas-leak-mobile-topic-7"
+        },
+        {
+          "sha": "34186d03e04e1fbd1bc1f3832a158d6bdce2d722dac7e588ac8d7d67bf19c875",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 2,
+          "marksSHA": "6d8a19cb8f0c422f7fabd01c4c6b0b331287d31e52e82256a2ed7daa4b2b3d6d",
+          "topicGroup": "gas-leak-mobile-topic-7"
+        },
+        {
+          "sha": "2a5c84c2118b93ba18ab9118ffc2714b32ade766663613bab8648b2b6d36c6d2",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 1,
+          "marksSHA": "4d503df37f9b04a203f2cee589163ec8eea1430038db180b729ca571ddf2051c",
+          "topicGroup": "gas-leak-mobile-topic-7"
+        },
+        {
+          "sha": "d3f65b1e9db3344891fdae0739584eb7a0227bc379b4265178e2b90764da5d9f",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 3,
+          "marksSHA": "3dd0761c4e2968a7b764ca42b42d10a1f8b8c86a88b610fe12de9db4903d67e4",
+          "topicGroup": "gas-leak-mobile-topic-8"
+        },
+        {
+          "sha": "f1ef4061b5356356798a9b613f8bf7109a4eb0763225a022f2ed3a70e1d9a494",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 5,
+          "marksSHA": "744a3258f710dc3a56f9a28b588931e82b46703753783b6f442bba7f14621bf0",
+          "topicGroup": "gas-leak-mobile-topic-8"
+        },
+        {
+          "sha": "1bbcc4acd44c0eab54328f02569afbf47da9dde172acff127f77ada876b0602e",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 3,
+          "marksSHA": "3e4d1393fadd5dfdae01c547d3c11c8b0d3deeb12aacbf0578f300af3ba2f6e4",
+          "topicGroup": "gas-leak-mobile-topic-9"
+        },
+        {
+          "sha": "f33aa44ee61cb8074b927aa5707939eac70cccee530f35073ad8d533340c258e",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 4,
+          "marksSHA": "baa97a17ce69eb2f9615f2bcf1d9f1f5bdf5b0df4bbcc11a6fe5b1ab7d7cf183",
+          "topicGroup": "gas-leak-mobile-topic-10"
+        },
+        {
+          "sha": "89c11489453872ac497176f193765d1e3e95f4802e8fcaf4d6d41cee91ba6419",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 1,
+          "marksSHA": "4cc73d5427dd98e187a7dc6802d4a9f52ceafdbadb3e5894adb853b7eb928279",
+          "topicGroup": "gas-leak-mobile-topic-10"
+        },
+        {
+          "sha": "f9d002edd2f8fc5674daae36ed64fb4370ce06dce6d465aee9335b4a99308f55",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 3,
+          "marksSHA": "39562eccb3d0ec812d49b6ca5df8b4e34db9a3cee9459d1fef31d87684633139",
+          "topicGroup": "gas-leak-mobile-topic-10"
+        },
+        {
+          "sha": "c773e35d77fc33405d949857669d0e9c9425fb7d925c9f606064991c0fc433e6",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 1,
+          "marksSHA": "f9f84fff3c2222e1066781e19729bb297d5043c1d6682fe77e64550417b3cf6d",
+          "topicGroup": "gas-leak-mobile-topic-10"
+        },
+        {
+          "sha": "e26417d6e7aad610bf781728838cbe7b1ac7eb42010936fe92a5cdee8760e107",
+          "w": 390,
+          "h": 844,
+          "sourceReceiptSHA": "8c7e1ed8ab52072ef02d5a6eb3d4f77fa0c8242c36f2975a290dac2a5095735d",
+          "marks": 1,
+          "marksSHA": "53a5b8270e77ea8f36b8966c7677bfba2315a743abca6271dfda9a5f070f8e3f",
+          "topicGroup": "gas-leak-mobile-topic-11"
+        },
+        {
+          "sha": "f91afb1383a67c967f82d30c9da07d1262dafee34db6f0a9300eea20f5304853",
+          "w": 390,
+          "h": 844,
+          "sourceReceiptSHA": "8c7e1ed8ab52072ef02d5a6eb3d4f77fa0c8242c36f2975a290dac2a5095735d",
+          "marks": 1,
+          "marksSHA": "ef2ad9331955988817cce00add03e9e5f775ca145033e2ad75066be922e4d844",
+          "topicGroup": "gas-leak-mobile-topic-11"
+        },
+        {
+          "sha": "191f21e3a29a5774656c71fed0c0eb16260f065bcd314d47aefe5e0a80a529e7",
+          "w": 390,
+          "h": 844,
+          "sourceReceiptSHA": "8c7e1ed8ab52072ef02d5a6eb3d4f77fa0c8242c36f2975a290dac2a5095735d",
+          "marks": 3,
+          "marksSHA": "30b7c6feefea873e721fafb4713ce5141e9c5c00e89421a05ac11947b0585a89",
+          "topicGroup": "gas-leak-mobile-topic-11"
+        },
+        {
+          "sha": "6fe19a8d684ae94ed575896a7bc66014bbef74689b75f64e645355d07fb1d6c2",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "96e191c5eda1e6073f68b285f0045e900e891b1cc24e511cdcb1c1cce87dae1d",
+          "marks": 5,
+          "marksSHA": "1d20e8d20b9dc2845bfe2c02b94a625300432ca6bce0ad4f46448afb8dbe93eb",
+          "topicGroup": "gas-leak-mobile-topic-12"
+        },
+        {
+          "sha": "730c5b5d7f9d8ea39480684eccad9c8f4a8a58e342c8e9788af99d3c8a38c431",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "689c83bcca44360de6d3209b254e4894e1f4fd3f2857075b28bf9d92b67ebe15",
+          "marks": 2,
+          "marksSHA": "0214fbd7aa65a73c9d68312c70338677b0783a8d7fbc53963aafd69dac5946ac",
+          "topicGroup": "gas-leak-mobile-topic-13"
+        }
+      ],
+      "framesCount": 28,
+      "marksCount": 67
+    }
+  ]
+}
