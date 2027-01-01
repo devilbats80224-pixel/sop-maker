@@ -26,3 +26,15 @@ test('actual retained gas source marks reflow without semantic or identity mutat
   if(f.pairRows.length){const stale=structuredClone(f.step);stale.sourceFunction=s.sourceFunction;assert.equal(C.reflowVerifiedSourceFunctionMarks(stale,()=>false,f.pairRows.map(r=>({...r,sourceCommit:'a'.repeat(40)}))),false);assert.deepEqual(stale.marks,f.step.marks);}
  }
 });
+
+test('three actual restored-source results are exact status owners, not evidence of real gas or workplace operations',()=>{
+ const crypto=require('node:crypto'),fs=require('node:fs'),path=require('node:path'),receiptPath=path.join(__dirname,'fixtures/gas-current-restore-source-metadata.json'),receiptBytes=fs.readFileSync(receiptPath),receipt=JSON.parse(receiptBytes),receiptSHA=crypto.createHash('sha256').update(receiptBytes).digest('hex');
+ assert.equal(receipt.syntheticOnly,true);assert.equal(receipt.physicalOperationAuthority,false);assert.equal(receipt.externalRequests,0);
+ for(const f of receipt.frames){
+  const p=profiles.find(p=>p.id===f.profile),s=p.states.find(s=>s.id===f.state);assert.ok(s);assert.equal(s.sourceReceiptSHA,receiptSHA);assert.equal(p.sourceSHA,f.sourceSHA);
+  const step={sha:f.rawFrameSHA,w:f.width,h:f.height},q=U.standalone(p,step,{knownBytes:new Set([step.sha])});assert.deepEqual(q.marks.map(x=>[x.text,x.rect,x.kind]),[[f.mark.text,f.mark.rect,'status']]);assert.deepEqual(q.placementContext.essentialRegions,f.essentialRegions);
+  assert.match(q.marks[0].instruction,/隔離/u);assert.equal(U.standalone(p,step,{knownBytes:new Set()}),null);
+  if(f.profile.includes('detector')){assert.equal(f.details.nativeChooserEvent,true);assert.equal(f.details.filenameBound,true);assert.equal(f.details.nativePickerScreenshotAvailable,false);assert.match(q.marks[0].instruction,/不是真實氣體偵測資料/u);}
+  else{assert.equal(f.details.sameSyntheticEmployeeCount,4);assert.equal(f.details.sameSyntheticOrderCount,1);assert.match(q.marks[0].instruction,/未覆蓋任何正式資料/u);}
+ }
+});
