@@ -1,0 +1,41 @@
+# Incremental verified source concepts
+
+Authority is the translation repository's source-qualified association proof
+from commit `177745cd40a3d22879e09c2be4002c14547d92f8`, not a newly
+rendered image alone. The exact public proof pack SHA-256 is
+`b98ebfa73e8418135fa0dccf4a2b82fddf50f2e7db6edf46dff27289d1b07630`
+and the independently approved association index SHA-256 is
+`5ae4dbde1c37df713a90454aac4bec4e1320eae58d2900b14e4b6d55496476d1`.
+The corresponding positive eligibility index SHA-256 is
+`05e285a0fe49f82a0eaff92a8cd3f195fc6ca1d1c58880648b6e3447e275d71b`.
+
+| Edition/page | Exact source admission | Treatment |
+| --- | --- | --- |
+| Foamtec 26/6 | `c31d813322d2f860e7757136add540db837fd99209c974a43e474617c19682f5` | Same verified Chinese target, corrected source trademark ownership; replace the old source fingerprint, retain related context. |
+| Foamtec 02/2 | `e82d79e289781fdaf691bfb37406a6c089813e68ed917a748dc16931ad10f5bd` | One previously missing exact source relationship, including its stated safety condition. |
+| Foamtec 20/6 | `c21ffeab79c7f59ce18e7700ac2ca3ee073142902de061de98d8269d2c976ed0` | Replace the partial source clause with the complete approved adjacent source members 6 and 7, with no separate fragment. |
+| Foamtec 07/4 | `61aa283c299f53a0f247e492a3030d116e8d5c46862be78a07248cef2e3de71f` | Replace only the explicitly superseded target for this exact edition/page. |
+
+The result is one new row and three source replacements, all source-only
+concepts with no operation authority. For changed source rosters, the
+individual relation retains its independently proven current roster and
+member ownership without rewriting other retained page/source metadata.
+The unaffected existing knowledge rows, original image relations, source
+indexes and all user-owned data are preserved.
+
+A replacement keeps its existing local preference key; an older backup
+that disabled that source relationship remains disabled, and re-enabling
+uses the same existing key. The knowledge browser distinguishes the new
+source-approved tier. No raw source/target text, photographs, private
+records or full manual is added. The eighteen other current frame
+proposals did not independently authorize new semantic origins and are
+not learned as new relationships by this increment.
+
+The separately retained manual PDF draft asset keeps its original creation
+fingerprint. The concept index explicitly binds compatibility to that exact
+unchanged reference asset, original knowledge and association fingerprints,
+source-index and ledger, and the four newly approved evidence hashes. The
+runtime original-reference pin and reference contents are not replaced. A
+same-source explicitly superseded target cannot occur in the retained
+reference; the Fo07 row remains held there. Current conceptual knowledge is
+not a claim to have regenerated all 384 reference pages or their geometry.
