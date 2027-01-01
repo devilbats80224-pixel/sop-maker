@@ -186,3 +186,9 @@ test('source-grounded named labels allow unrelated covered pixels, separate down
  assert.ok(!C.overlaps(b.label,c.label));assert.equal(JSON.stringify(manual),prior);
  C.setAnnotationVisible(b,false);assert.ok(!C.annotationHasText(b));assert.ok(!C.teachingCallouts(s)?.items.some(q=>q.mark===b));
 });
+
+test('an internally invalidated untouched source mark stays source-owned, genuine user edits never resealed',()=>{
+ const C=require('../core.js'),m={text:'選取資料',rect:{x:.1,y:.1,w:.2,h:.08},label:{x:.1,y:.2,w:.2,h:.08,safe:true},autoFontSize:true,observed:{source:'source-scoped-ui-state',draft:true}};
+ m.observed.batchOriginal=C.teachingSnapshot(m);const old=m.observed.batchOriginal;assert.ok(C.invalidateTeachingLabel(m));assert.notEqual(m.observed.batchOriginal,old);assert.equal(m.observed.batchOriginal,C.teachingSnapshot(m));assert.ok(C.teachingGeometry(m,[m],1000,800,1).automatic);
+ const edited={...m,text:'使用者修訂',label:{...m.label,safe:true},observed:{...m.observed}};const source=edited.observed.batchOriginal;assert.ok(C.invalidateTeachingLabel(edited));assert.equal(edited.observed.batchOriginal,source);assert.notEqual(source,C.teachingSnapshot(edited));assert.equal(C.teachingGeometry(edited,[edited],1000,800,1).automatic,false);
+});
