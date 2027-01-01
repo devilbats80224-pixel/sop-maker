@@ -6,7 +6,7 @@ test('exact 51 source identities, 384 ordered pages, target-only independently a
  assert.equal(I.operationAuthority,false);assert.equal(I.automaticStore,false);assert.equal(I.ledgerSHA,K.ledgerSHA);
  assert.equal(I.sourceIndexSHA,sha(fs.readFileSync(require.resolve('../builtin-manual-source-index.json'))));assert.equal(I.knowledgeSHA,sha(fs.readFileSync(require.resolve('../builtin-manual-knowledge-index.json'))));
  assert.equal(I.documents.length,51);assert.equal(I.documents.reduce((n,d)=>n+d.pages.length,0),384);
- assert.equal(I.documents.reduce((n,d)=>n+d.pages.reduce((m,p)=>m+p.rows.filter(r=>r.step!==undefined).length,0),0),768);
+ assert.equal(I.documents.reduce((n,d)=>n+d.pages.reduce((m,p)=>m+p.rows.filter(r=>r.step!==undefined).length,0),0),792);
  for(const d of I.documents){const source=P.sourceIndex.docs.find(q=>q.sourceId===d.id);assert.equal(source.sourceSHA,d.sourceSHA);assert.equal(source.sourceBytes,d.bytes);assert.equal(source.pageCount,d.pages.length);assert.ok(catalog.lookup(d.sourceSHA,d.bytes,d.pages.length));assert.equal(catalog.lookup(d.sourceSHA,d.bytes+1,d.pages.length),null);for(const p of d.pages){
   assert.equal(source.pages[p.page-1].nativeSourceSHA,p.nativeSourceSHA);const draft=M.pageDraft(p.page,catalog.page(d,p.page));
   assert.ok(draft.note.includes('非現場操作／完成證明'));assert.equal(draft.held,p.heldCount>0);for(const r of p.rows)assert.equal(sha(I.targets[r.targetSHA]),r.targetSHA);
@@ -28,7 +28,7 @@ test('real source numbered native operation groups are separate from the origina
  assert.ok(draft.procedures.some(g=>g.number===8&&g.mark?.text.includes('不得刷洗')));
  assert.equal(M.pageDraft(9,cat.page(I.documents.find(r=>r.id==='foamtec-07'),9)).procedures.some(g=>g.number===18),false);
  assert.ok(draft.procedures.some(g=>g.photos.length===2),'exact reviewed figures in this source page');
- assert.equal(I.documents.flatMap(d=>d.pages.flatMap(p=>p.procedures)).length,512);
+ assert.equal(I.documents.flatMap(d=>d.pages.flatMap(p=>p.procedures)).length,546);
  const fake={...draft,sha:'a'.repeat(64),data:'data:image/png;base64,AAAA',w:1224,h:1584,sourceManual:{sourceSHA:d.sourceSHA,page:3,pageCount:4,imageSHA:'a'.repeat(64),sourceOnly:true,operationAuthority:false,automaticStore:false},crops:{}};
  for(const [i,q] of M.cropPlans(draft).entries()){const b=M.cropPixels(q.rect,fake.w,fake.h);fake.crops[q.key]={sha:sha('crop'+i),data:fake.data,w:b.w,h:b.h,pixelRect:b};}
  const doc=C.fresh(),all=M.addToDocument(doc,{pages:[fake]},C);C.validate(doc);
@@ -45,7 +45,7 @@ test('default SOP presentation exports documented procedure and a source safety/
  for(const [i,q] of M.cropPlans(draft).entries()){const b=M.cropPixels(q.rect,fake.w,fake.h);fake.crops[q.key]={sha:sha('crop'+i),data:fake.data,w:b.w,h:b.h,pixelRect:b};}
  const doc=C.fresh();M.addToDocument(doc,{pages:[fake]},C);const output=M.exportProjection(doc);
  assert.ok(output.steps.some(s=>s.sourceManual.kind==='review'));assert.ok(output.steps.some(s=>s.sourceManual.kind==='procedure'));
- assert.equal(output.steps.some(s=>s.sourceManual.kind==='reference'),false);assert.match(output.steps[0].note,/待核對/);assert.match(output.steps[0].note,/原始頁面/);
+ assert.equal(output.steps.some(s=>s.sourceManual.kind==='reference'),false);if(draft.held)assert.match(output.steps[0].note,/待核對/);else assert.doesNotMatch(output.steps[0].note,/【待核對】/);assert.match(output.steps[0].note,/原始頁面/);
  assert.ok(doc.steps.some(s=>s.sourceManual.kind==='reference'));assert.equal(M.exportProjection(doc,{includeAppendix:true}),doc);
  const only=C.fresh(),unknown=M.pageDraft(1,null,'Reference only');
  M.addToDocument(only,{pages:[{...unknown,sha:'b'.repeat(64),data:fake.data,w:300,h:300,sourceManual:{sourceSHA:'b'.repeat(64),page:1,pageCount:1,sourceId:null,imageSHA:'b'.repeat(64),held:true,sourceOnly:true,operationAuthority:false,automaticStore:false}}]},C);
@@ -66,11 +66,19 @@ test('real distinct authored printed numbering keeps source commands, not sectio
 });
 test('actual unnumbered UI commands use uniquely current source owners, prior reviewed exact targets and no invented source step number',()=>{
  const cat=M.readCatalog(I,R.digestText),d=I.documents.find(r=>r.id==='asml-cornell-job-programming'),pins=require('../scripts/manual-pdf-prior-reviewed-ui.json');
- const groups=d.pages.flatMap(p=>p.procedures);assert.equal(groups.length,20);assert.ok(groups.every(g=>g.number===null&&g.sourceRole==='unnumbered-ui-imperative'&&g.rows.length===1&&g.photos.length===0));
- const rows=d.pages.flatMap(p=>p.rows.filter(r=>r.priorReviewedTarget));assert.equal(rows.length,14);
+ const groups=d.pages.flatMap(p=>p.procedures);assert.equal(groups.length,21);assert.ok(groups.every(g=>g.number===null&&g.sourceRole==='unnumbered-ui-imperative'&&g.rows.length===1&&g.photos.length===0));
+ const rows=d.pages.flatMap(p=>p.rows.filter(r=>r.priorReviewedTarget&&!r.priorReviewedTarget.role));assert.equal(rows.length,14);
  for(const pin of pins.rows){const row=d.pages[pin.page-1].rows.find(r=>r.sourceSHA===pin.sourceSHA);assert.equal(row.targetSHA,pin.targetSHA);assert.deepEqual(row.priorReviewedTarget,{currentTargetSHA:pin.currentTargetSHA,reviewSHA:pin.reviewSHA});assert.equal(row.evidenceSHA,pin.reviewSHA);}
  const p=M.pageDraft(10,cat.page(d,10)),g=p.procedures.find(g=>g.ownerSourceSHA==='ce4fea8768c96d711d57a8985218497365100582ecc7c18a569166d75d989a73');assert.equal(g.mark.text,'指定要曝光對準標記的圖層。');assert.ok(g.note.includes('不推定畫面內控件位置'));assert.equal(g.mark.step,null);assert.ok(g.rect[2]*g.rect[3]>.3);
  const bad=structuredClone(I),q=bad.documents.find(r=>r.id===d.id).pages[9];q.rows.find(r=>r.priorReviewedTarget).priorReviewedTarget.reviewSHA='a'.repeat(64);assert.throws(()=>M.readCatalog(bad,R.digestText),/舊核准來源證據/);
  const bad2=structuredClone(I);bad2.documents.find(r=>r.id===d.id).pages[9].procedures[0].number=1;assert.throws(()=>M.readCatalog(bad2,R.digestText),/手冊步驟來源關聯/);
  const cp=require('node:child_process'),result=cp.spawnSync('python3',[require('node:path').resolve(__dirname,'../scripts/manual_pdf_numbered_source.py')],{encoding:'utf8'});assert.equal(result.status,0,result.stderr);assert.match(result.stdout,/unnumbered UI source controls pass/);
+});
+test('exact prior approved priority source roles restore only explicitly reviewed current source rows; safety and headings are not operation grants',()=>{
+ const cat=M.readCatalog(I,R.digestText),pins=require('../scripts/manual-pdf-prior-reviewed-roles.json');assert.equal(pins.rows.length,75);
+ for(const pin of pins.rows){const d=I.documents.find(d=>d.sourceSHA===pin.edition),p=d.pages[pin.page-1],r=p.rows.find(r=>r.sourceSHA===pin.sourceSHA);assert.ok(r&&p.sourceGeometryBound);assert.equal(r.targetSHA,pin.targetSHA);assert.equal(r.evidenceSHA,pin.reviewSHA);assert.deepEqual(r.priorReviewedTarget,{currentTargetSHA:pin.currentTargetSHA,reviewSHA:pin.reviewSHA,role:pin.role});if(pin.role==='condition-reference'||pin.role==='heading-reference'){assert.equal(r.step,undefined);assert.ok(!p.procedures.some(g=>g.ownerSourceSHA===r.sourceSHA));}if(pin.role==='condition-reference')assert.equal(r.safetyReference,true);}
+ const c=I.documents.find(d=>d.id==='asml-cornell-stepper-training');assert.equal(c.pages.flatMap(p=>p.procedures).length,0);assert.ok(c.pages.flatMap(p=>p.rows).filter(r=>r.priorReviewedTarget?.role==='condition-reference').length>=9);
+ for(const [id,n,part] of [['foamtec-20',5,'a'],['yale-kla-p7',7,'a'],['amat-p5000-rit-teos',7,'a']])assert.ok(I.documents.find(d=>d.id===id).pages[n-1].heldCount>0);
+ const pin=pins.rows.find(x=>x.role==='condition-reference'),bad=structuredClone(I),r=bad.documents.find(d=>d.sourceSHA===pin.edition).pages[pin.page-1].rows.find(r=>r.sourceSHA===pin.sourceSHA);delete r.safetyReference;assert.throws(()=>M.readCatalog(bad,R.digestText),/舊核准來源證據/);
+ const p=cat.page(I.documents.find(d=>d.id==='uic-kla-p7'),1);assert.ok(p.procedures.some(g=>g.number==='3.'));assert.ok(p.procedures.some(g=>g.number==='4.'));
 });

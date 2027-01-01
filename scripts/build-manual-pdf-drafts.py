@@ -6,6 +6,7 @@ ap=argparse.ArgumentParser()
 for name in ['source-index','knowledge','baseline','pack','associations','literal-pins','output']:
  ap.add_argument('--'+name,type=Path,required=True)
 ap.add_argument('--prior-reviewed-ui',type=Path)
+ap.add_argument('--prior-reviewed-roles',type=Path)
 a=ap.parse_args()
 read=lambda p:json.loads(p.read_bytes())
 H=lambda s:hashlib.sha256(s.encode() if isinstance(s,str) else s).hexdigest()
@@ -25,7 +26,13 @@ literals=read(a.literal_pins);assert literals['schema']=='exact-existing-printed
 targets={};docs=[];counts=collections.Counter()
 safety=re.compile(r'\b(?:warning|caution|danger|safety|important|never|must|shall|do not|not allowed|only after|lockout|before proceeding|unless|until|required)\b',re.I)
 from manual_pdf_numbered_source import numbered_source,numbered_operation,unnumbered_ui_operation
-priorUI=read(a.prior_reviewed_ui) if a.prior_reviewed_ui else {}; priorPins={(q['edition'],q['page'],q['sourceSHA']):q for q in priorUI.get('rows',[])}
+priorUI=read(a.prior_reviewed_ui) if a.prior_reviewed_ui else {}; priorRoles=read(a.prior_reviewed_roles) if a.prior_reviewed_roles else {}
+if priorUI:assert priorUI['schema']=='exact-source-reviewed-ui-antecedents-v1'
+if priorRoles:assert priorRoles['schema']=='exact-source-reviewed-priority-antecedents-v1'
+allPrior=priorUI.get('rows',[])+priorRoles.get('rows',[]);priorPins={(q['edition'],q['page'],q['sourceSHA']):q for q in allPrior};assert len(priorPins)==len(allPrior)
+def prior_role_matches(pin,s):
+ role=pin.get('role','ui-imperative')
+ return ((role=='ui-imperative' and unnumbered_ui_operation(s)) or (role=='numbered-imperative' and numbered_operation(s)) or (role=='heading-reference' and numbered_source(s)) or (role=='condition-reference' and safety.search(s)))
 def rect(unit,view):
  # PDF.js native extraction coordinates are original PDF units. Normalize
  # using exact stored affine source page transform, not painted target pixels.
@@ -61,7 +68,7 @@ for d in index:
    for oi,u in enumerate(units):
     if numbered_source(u):boundaries.append(oi)
     n0=numbered_operation(u)
-    if n0 is not None and n0.rstrip('.') not in parent_labels and units.count(u)==1:alternate.append({'ordinal':oi,'number':n0,'sourceSHA':H(u),'role':'printed-numbered-imperative'})
+    if n0 is not None and n0.rstrip('.') not in parent_labels and units.count(u)==1 and priorPins.get((edition,n,H(u)),{}).get('role') not in ('condition-reference','heading-reference'):alternate.append({'ordinal':oi,'number':n0,'sourceSHA':H(u),'role':'printed-numbered-imperative'})
   if shape and not legacy_steps and not alternate:
    for oi,u in enumerate(units):
     if unnumbered_ui_operation(u) and units.count(u)==1:alternate.append({'ordinal':oi,'number':None,'sourceSHA':H(u),'role':'unnumbered-ui-imperative'})
@@ -72,7 +79,7 @@ for d in index:
    sh,zh=H(s),H(z);key=(edition,n,sh);concept=(id,n,sh,zh)
    old=baseline[(sh,zh)]>0; baseline[(sh,zh)]-=1; currentZH=zh; restored=False
    prior=priorPins.get(key)
-   if (not old and prior and shape and units.count(s)==1 and b['lines'].count(s)==1 and unnumbered_ui_operation(s) and prior['currentTargetSHA']==zh and pairs[key]=={prior['targetSHA']} and baseline[(sh,prior['targetSHA'])]==1 and proof[(*key,prior['targetSHA'])]==prior['reviewSHA']):
+   if (not old and prior and shape and units.count(s)==1 and b['lines'].count(s)==1 and prior_role_matches(prior,s) and prior['currentTargetSHA']==zh and pairs[key]=={prior['targetSHA']} and baseline[(sh,prior['targetSHA'])]==1 and proof[(*key,prior['targetSHA'])]==prior['reviewSHA']):
     zh=prior['targetSHA'];z=approvedTargets[zh];baseline[(sh,zh)]-=1;old=True;restored=True
    pe=eps.get(n,{})
    exactEvidence=pe.get('bodyTargetSHA'); route=None;evidence=None
@@ -92,8 +99,8 @@ for d in index:
     held+=1;heldSafety+=bool(safety.search(s));counts['baselineConflict' if not old else 'unapprovedLiteral' if s==z else 'ambiguousTarget']+=1;continue
    targets[zh]=z;counts[route]+=1
    row={'ordinal':i,'sourceSHA':sh,'targetSHA':zh,'evidenceSHA':evidence,'route':route}
-   if restored:row['priorReviewedTarget']={'currentTargetSHA':currentZH,'reviewSHA':evidence}
-   if safety.search(s):row['safetyReference']=True
+   if restored:row['priorReviewedTarget']={'currentTargetSHA':currentZH,'reviewSHA':evidence,**({'role':prior['role']} if 'role' in prior else {})}
+   if safety.search(s) or (restored and prior.get('role')=='condition-reference'):row['safetyReference']=True
    if (id,n,sh,zh) in concepts:
     row['conceptRoles']=list(dict.fromkeys(q['kind'] for q in concepts[(id,n,sh,zh)]['roles']));counts['concept']+=1
    if shape and units.count(s)==1:
@@ -104,7 +111,7 @@ for d in index:
     if own and own['sourceSHA'] in step_pins:row['stepOwner']=own['number'];row['stepOwnerSHA']=own['sourceSHA']
     if any(q['sourceSHA']==sh for q in p['captions']):row['caption']=True
 
-   if sh in step_pins and b['lines'].count(s)==1:
+   if sh in step_pins and b['lines'].count(s)==1 and not (restored and prior.get('role') in ('condition-reference','heading-reference')):
     st=step_pins[sh];r=rect(native['units'][st['ordinal']],native['view'])
     if r is not None:row['step']=st['number'];row['rect']=r;row['stepRole']=st['role'];counts['markedSteps']+=1
    rows.append(row)
