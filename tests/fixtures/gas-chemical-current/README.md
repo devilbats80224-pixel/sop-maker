@@ -1,0 +1,5 @@
+# Current synthetic software UI witness
+
+These five exact PNGs were captured from the local isolated public gas/chemical request web app source commit `ef23a5f9e71b45b2dfd37fcb8a6e10124e03625a` (app SHA-256 `fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa`). All identifiers, employee records and item values are fabricated local test data; no production records, user-private screenshots or real operations are included. The scope is software UI controls only. The source profile binds each screenshot digest to the observed exact selected control, approved explanatory wording, and current protected active-control geometry. No raw source dataset, personal data, or full generated deck is published.
+
+The desktop history frame and mobile query/result, backup and sync frames cover source identity, related action labels, and crowded-control placement with native editable presentation export. The browser regression invokes the actual Maker authoring path with no injected OCR or pre-authored marks.

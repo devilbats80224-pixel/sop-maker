@@ -194,7 +194,7 @@
       const r=m.rect,t=annotationLabelText(marks,marks.indexOf(m),nums),hard=[...shapes,...protectedRects],foreign=hard.filter(q=>!sameRect(q,r)),old=m.label,oldFont=markFontSize(m,w);
       const dense=rank(m),okLabel=q=>validRect(q)&&![...hard,...reserved,...routes].some(b=>overlaps(q,b,.002));
       const cleanPath=path=>routeSamples(path,w,h).every(p=>![...foreign,...reserved,...routes].some(q=>overlaps(p,q)));
-      const accept=(label,font,path)=>{if(!okLabel(label)||!cleanPath(path))return false;m.label={...label,safe:true,overlay:!blank(label),localRoute:path};m.fontSize=font/w;reserved.push(m.label);routes.push(...routeSamples(path,w,h));return true;};
+      const accept=(label,font,path)=>{if(!okLabel(label)||!cleanPath(path)||[...foreign,...reserved,...routes].some(q=>routeEntersRegion(path,q)))return false;m.label={...label,safe:true,overlay:!blank(label),localRoute:path};m.fontSize=font/w;reserved.push(m.label);routes.push(...routeSamples(path,w,h));return true;};
       let done=false;const bent=[];
       // A cluster of neighboring controls must point downward separately.
       // Start at distinct bottom-edge anchors; choose actual free rectangles
@@ -325,10 +325,14 @@
   // width and distinct target edge verified against other relevant marks.
   function presentationSideCallouts(s,group,availableLeft,availableRight){
     const out=new Map();if(!group)return out;const {w,h}=s,marks=s.marks,reserved=[],routes=[],sides=[{edge:0,width:availableLeft,dir:-1},{edge:1,width:availableRight,dir:1}];
-    for(const v of group.items.filter(v=>!v.connected).sort((a,b)=>a.mark.rect.y-b.mark.rect.y||a.mark.rect.x-b.mark.rect.x)){const r=v.mark.rect,others=marks.filter(m=>m!==v.mark&&shapeVisible(m)),blocked=others.flatMap(m=>[m.rect,...(m.label?.safe?[m.label]:[])]),font=Math.max(22,w*.028)/w,gap=Math.max(3,font*w*.35)/w;let found=false;
+    for(const v of group.items.filter(v=>!v.connected||v.a&&v.b&&v.c).sort((a,b)=>a.mark.rect.y-b.mark.rect.y||a.mark.rect.x-b.mark.rect.x)){const r=v.mark.rect,others=marks.filter(m=>m!==v.mark&&shapeVisible(m)),protectedRegions=s.sourceFunction&&s.sourceFunction.imageSHA===s.sha?(s.sourceFunction.protectedRegions||[]).filter(p=>validRect(p)&&!['x','y','w','h'].every(k=>p[k]===r[k])):[],blocked=[...others.flatMap(m=>[m.rect,...(m.label?.safe?[m.label]:[])]),...protectedRegions],font=Math.max(22,w*.028)/w,gap=Math.max(3,font*w*.35)/w;let found=false;
       for(const side of [...sides].sort((a,b)=>Math.abs(a.edge-r.x-r.w/2)-Math.abs(b.edge-r.x-r.w/2))){const room=side.width-gap;if(!(room>0))continue;const size=labelSize(v.text,w,h,{fontSize:font},room);if(!size.fits||size.w>room)continue;
-        const center=r.y+r.h/2,a={x:side.dir>0?r.x+r.w:r.x,y:center},b={x:side.edge,y:center};if(routeSamples([a,b],w,h).some(q=>blocked.some(x=>overlaps(q,x))))continue;
-        for(const cy of [center,center-size.h,center+size.h,center-2*size.h,center+2*size.h]){const ly=clamp(cy-size.h/2,0,1-size.h),label={x:side.dir>0?1+gap:-gap-size.w,y:ly,w:size.w,h:size.h},c={x:side.dir>0?label.x:label.x+label.w,y:ly+size.h/2},path=[a,b,c],exit={x:Math.min(b.x,c.x)-1/w,y:Math.min(b.y,c.y)-1/h,w:Math.abs(b.x-c.x)+2/w,h:Math.abs(b.y-c.y)+2/h};if(reserved.some(q=>overlaps(q,label)||overlaps(q,exit))||routes.some(q=>overlaps(q,label)||overlaps(q,exit)))continue;out.set(v.index,{...v,connected:true,side:true,label,font,path});reserved.push(label);routes.push(exit);found=true;break;}if(found)break;
+        const center=r.y+r.h/2,a={x:side.dir>0?r.x+r.w:r.x,y:center},b={x:side.edge,y:center};if(blocked.some(q=>routeEntersRegion([a,b],q))||routeSamples([a,b],w,h).some(q=>blocked.some(x=>overlaps(q,x))))continue;
+        for(const cy of [center,center-size.h,center+size.h,center-2*size.h,center+2*size.h]){const ly=clamp(cy-size.h/2,0,1-size.h),label={x:side.dir>0?1+gap:-gap-size.w,y:ly,w:size.w,h:size.h},c={x:side.dir>0?label.x:label.x+label.w,y:ly+size.h/2},path=[a,b,c],exit={x:Math.min(b.x,c.x)-1/w,y:Math.min(b.y,c.y)-1/h,w:Math.abs(b.x-c.x)+2/w,h:Math.abs(b.y-c.y)+2/h};const distance=p=>p.slice(1).reduce((n,x,i)=>n+Math.hypot((x.x-p[i].x)*w,(x.y-p[i].y)*h),0);
+        // A direct source-safe side can be closer than a connected footer
+        // when the actual presentation has room. Do not force either side.
+        if(v.connected&&distance(path)>=distance(v.path||[v.a,v.b,v.c]))continue;
+        if(reserved.some(q=>overlaps(q,label)||overlaps(q,exit))||routes.some(q=>overlaps(q,label)||overlaps(q,exit)))continue;out.set(v.index,{...v,connected:true,side:true,label,font,path});reserved.push(label);routes.push(exit);found=true;break;}if(found)break;
       }
     }return out;
   }
