@@ -30,6 +30,34 @@
  const decl='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
  const p=(t,{size=22,bold=false,color='172B40',heading=false}={})=>'<w:p><w:pPr>'+(heading?'<w:keepNext/><w:spacing w:before="180" w:after="100"/>':'<w:spacing w:after="100"/>')+'</w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Microsoft JhengHei"/><w:sz w:val="'+size+'"/><w:color w:val="'+color+'"/>'+(bold?'<w:b/>':'')+'</w:rPr>'+String(t).split('\n').map((ln,i)=>(i?'<w:br/>':'')+'<w:t xml:space="preserve">'+xml(ln)+'</w:t>').join('')+'</w:r></w:p>';
  function drawing(rel,i,w,h,title,name="Picture "+i){const cx=Math.round(w*914400),cy=Math.round(h*914400);return '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+i+'" name="'+xml(name)+'" descr="'+xml(title)+'"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="'+NS+'drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="Picture '+i+'"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="'+rel+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';}
+ // Older native mobile preview renderers can cache a slide-local shape ID
+ // across slides. Use deck-unique numeric IDs and descriptive names while
+ // retaining every original native object, geometry and round-trip identity.
+ // The source image bytes and all relationship targets remain unchanged.
+ async function uniqueSlideObjects(bytes,Zip){
+  const zip=await Zip.loadAsync(bytes),names=Object.keys(zip.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>Number(a.match(/(\d+)\.xml$/)[1])-Number(b.match(/(\d+)\.xml$/)[1]));
+  if(!names.length)return bytes;
+  const parts=Object.keys(zip.files).filter(n=>/^ppt\/(?:slides|slideLayouts|slideMasters|notesSlides|notesMasters)\/[^/]+\.xml$/.test(n)),texts=new Map();let maximum=0;
+  for(const n of parts){const t=await zip.file(n).async('string');texts.set(n,t);for(const hit of t.matchAll(/<p:cNvPr\b[^>]*\bid="(\d+)"/g))maximum=Math.max(maximum,Number(hit[1]));}
+  let next=maximum+1;const registryNames=new Set();
+  for(const [slide,n] of names.entries()){
+   const mapping=new Map();let count=0;
+   let t=texts.get(n).replace(/<p:cNvPr\b[^>]*>/g,tag=>{
+    const id=tag.match(/\bid="(\d+)"/),name=tag.match(/\bname="([^"]*)"/);
+    if(!id||!name||mapping.has(id[1])||!Number.isSafeInteger(next)||next>4294967295)throw Error('PowerPoint 物件識別不完整，無法安全匯出');
+    const value=next++;mapping.set(id[1],String(value));count++;
+    const registered=name[1].startsWith('SOPRT_');if(registered){if(registryNames.has(name[1]))throw Error('PowerPoint 回匯物件識別重複');registryNames.add(name[1]);}
+    const descriptive='SOP-S'+(slide+1)+'-O'+count+(name[1]?' '+name[1]:'');
+    return tag.replace(id[0],'id="'+value+'"').replace(name[0],'name="'+(registered?name[1]:descriptive)+'"');
+   });
+   t=t.replace(/<(?:a:stCxn|a:endCxn|p:spTgt|p:subSp|p:oleObj|p:control)\b[^>]*>/g,tag=>tag.replace(/\b(id|spid)="(\d+)"/g,(_,key,old)=>{const id=mapping.get(old);if(!id)throw Error('PowerPoint 物件連結遺失');return key+'="'+id+'"';}));
+   // A fully transparent white fill has the same appearance as explicit
+   // no-fill; the latter avoids retaining a cached transparent shape layer.
+   t=t.replace(/<p:sp(?:\s[^>]*)?>[\s\S]*?<\/p:sp>/g,shape=>shape.includes('val="D00019"')?shape.replace(/<a:solidFill><a:srgbClr val="FFFFFF"><a:alpha val="0"\/><\/a:srgbClr><\/a:solidFill>(?=<a:ln\b)/g,'<a:noFill/>'):shape);
+   zip.file(n,t);
+  }
+  return zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:3}});
+ }
  async function generate(format,doc,{C=g.SopCore,Zip=g.JSZip,Pptx=g.PptxGenJS,renderImage=render,roundtrip=false,registryId}={}){
   if(!formats[format]||!C||!Zip)throw Error('匯出功能尚未載入');
   if(roundtrip&&['pptx','docx'].includes(format)){
@@ -67,7 +95,7 @@
    const rows=lines.flatMap(t=>String(t).split('\n').flatMap(l=>{const a=Array.from(l);return a.length?Array.from({length:Math.ceil(a.length/52)},(_,i)=>a.slice(i*52,i*52+52).join('')):[''];}));
    for(let i=0;i<rows.length;i+=10){const slide=ppt.addSlide();addHeader(slide,e.title+(s.kind==='text'?'':'｜操作說明'));slide.addText(rows.slice(i,i+10).join('\n'),{x:.45,y:1.1,w:12.4,h:5.9,fontFace,fontSize:18,color:'172B40',breakLine:false,fit:'shrink',valign:'top',margin:0});}
   }
-  return new Uint8Array(await ppt.write({outputType:'arraybuffer'}));
+  return uniqueSlideObjects(new Uint8Array(await ppt.write({outputType:'arraybuffer'})),Zip);
  }
  function nativeMarks(ppt,slide,s,C,x,y,f,fontFace,registry=null,mediaRef){
     const numbers=effectiveNumbers(s,C);for(const [j,m] of s.marks.entries()){const r=m.rect,number=numbers[j],line=m.lineWidth===undefined?1.8:Math.max(.1,f.w*72*m.lineWidth),ref=(k,extra)=>registry?registry.ref(k,{stepId:s.id,markId:m.id,mediaRef,...extra}):undefined;
@@ -124,7 +152,7 @@
    else await addMedia(page.media,.45,12.4,addRows(page.steps,.45,12.4,specs.width));
   }
   if(!pages.length){const slide=ppt.addSlide();slide.addText(doc.title,{x:.6,y:2,w:12,h:2,fontFace,fontSize:24});}
-  return new Uint8Array(await ppt.write({outputType:'arraybuffer'}));
+  return uniqueSlideObjects(new Uint8Array(await ppt.write({outputType:'arraybuffer'})),Zip);
  }
- const api={formats,generate,entries,groups,render};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopOffice=api;
+ const api={formats,generate,entries,groups,render,uniqueSlideObjects};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopOffice=api;
 })(globalThis);
