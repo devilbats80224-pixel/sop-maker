@@ -137,3 +137,8 @@ test('eleven original photos distinguish common caption, before-after and covere
  assert.ok(I.cases.find(x=>x.sourceId==='foamtec-08'&&x.page===11&&x.figures.join(',')==='40,41').role==='shared-source-caption');
  assert.ok(I.cases.find(x=>x.sourceId==='foamtec-07'&&x.page===8&&x.figures.join(',')==='24,25').role==='shared-source-caption');
 });
+test('eleven original source photos separate shared figure and conflicting solvent from operating order',()=>{
+ for(const [id,p,n] of [['foamtec-22',2,2],['tel-lithius-pm',10,4],['tel-lithius-pm',4,5]])assert.equal(I.observations.filter(x=>x.sourceId===id&&x.page===p).length,n);
+ const warn=I.observations.find(x=>x.sourceId==='tel-lithius-pm'&&x.page===10&&x.figures.includes('32（下方）'));assert.match(warn.summary,/IPA.*DI.*不一致/);assert.ok(!I.cases.some(x=>x.sourceId==='tel-lithius-pm'&&x.page===10&&x.figures.includes('32（下方）')));
+ assert.ok(I.cases.find(x=>x.sourceId==='tel-lithius-pm'&&x.page===4&&x.figures.join(',')==='9（全景）,9（近景）').role==='shared-source-caption');
+});
