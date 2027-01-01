@@ -160,7 +160,7 @@
      }else held.push({name:name+'#label-layout',kind:'mark-label-layout',meta,reason:'圖旁文字移到原圖外側，未確認可套入原圖的位置；文字可另行確認'});
     }
    }else if(meta.kind==='mark-badge'){
-    if(text===baseline){unchanged++;continue;}const n=/^\d+$/u.test(text)?Number(text):null;if(n!==null&&Number.isSafeInteger(n)&&n>=1)add(name,meta,Number(baseline),n,'mark-number');else held.push({name,kind:meta.kind,meta,text,reason:'圖內編號格式不正確'});
+    if(text===baseline){unchanged++;continue;}const parsed=v=>/^\d+\.?$/u.test(v)?Number(v.replace(/\.$/u,'')):null,n=parsed(text),prior=parsed(baseline);if(n!==null&&Number.isSafeInteger(n)&&n>=1&&prior!==null){if(n===prior)unchanged++;else add(name,meta,prior,n,'mark-number');}else held.push({name,kind:meta.kind,meta,text,reason:'圖內編號格式不正確'});
    }else{
     if(text===baseline){unchanged++;continue;}
     if(meta.kind==='topic-row'){const parsed=splitRow(meta,text);if(!parsed){held.push({name,kind:meta.kind,meta,text,reason:'操作及結果分界變更；需確認兩欄，不自動猜測'});continue;}add(name,meta,{action:meta.action,result:meta.result},parsed);}
