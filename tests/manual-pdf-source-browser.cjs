@@ -25,7 +25,10 @@ function pdf(){
    const cv=document.createElement('canvas');cv.width=cv.height=100;cv.getContext('2d').drawImage(im,0,0,100,100,0,0,100,100);const crop=cv.toDataURL('image/png'),b=await (await fetch(crop)).arrayBuffer(),h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
    const second=C.addStep(doc,{data:crop,sha:h,w:100,h:100}).step;second.groupId=first.groupId;second.title='來源圖（測試）';second.note='原始圖片區域參考。';second.sourceManual={kind:'procedure-photo',sourceSHA:sha,number:7,operationAuthority:false,automaticStore:false};
    const output=await globalThis.SopOffice.generate('pptx',doc,{roundtrip:false}),zip=await globalThis.JSZip.loadAsync(output),names=Object.keys(zip.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)),xml=await zip.file('ppt/slides/slide2.xml').async('string');
-   return {slides:names.length,pictures:(xml.match(/<p:pic>/g)||[]).length,mark:xml.includes('測試完整原文說明'),condition:xml.includes('不得推定現場已執行'),photo:xml.includes('來源圖（測試）')};
+   // Each exact editable text shape can span several explicitly measured
+   // native lines. Rejoin that shape's own text runs, not arbitrary slides.
+   const shapes=Array.from(xml.matchAll(/<p:sp>([\s\S]*?)<\/p:sp>/g),m=>Array.from(m[1].matchAll(/<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>/g),v=>v[1]).join(''));
+   return {slides:names.length,pictures:(xml.match(/<p:pic>/g)||[]).length,mark:shapes.some(x=>x.includes('測試完整原文說明')),condition:shapes.some(x=>x.includes(first.note)),photo:shapes.some(x=>x.includes('來源圖（測試）'))};
   });
   assert.deepEqual(office,{slides:2,pictures:2,mark:true,condition:true,photo:true});
   await page.locator('#note').fill('可編輯的原始頁面');await page.locator('#manual-appendix').check();const downloaded=page.waitForEvent('download');await page.locator('#export-format').selectOption('html');await page.locator('#export').click();const d=await downloaded;const html=await fs.promises.readFile(await d.path(),'utf8');assert.match(html,/可編輯的原始頁面/);assert.match(html,/data:image\/png/);
