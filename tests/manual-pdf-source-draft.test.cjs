@@ -208,3 +208,15 @@ test('current qualified Fo06p4 and Arizona P15p8 extend only approved exact or i
  const z=p('kla-arizona-p15',8);assert.equal(z.heldCount,3);assert.equal(z.rows.find(r=>r.ordinal===9).translation,'探針施力');assert.equal(z.rows.find(r=>r.ordinal===10).translation,'接觸速度');assert.equal(z.rows.find(r=>r.ordinal===9).currentEquivalentTargetSHA,sha('探針力（Stylus Force）'));assert.equal(z.rows.find(r=>r.ordinal===10).currentEquivalentTargetSHA,sha('接觸速度（Contact Speed）'));assert.deepEqual([0,12,14].filter(n=>z.rows.some(r=>r.ordinal===n)),[],'unapproved metadata or original literal rows do not become new language associations');assert.deepEqual(z.procedures,[],'parameter labels are not invented operations');
  assert.equal(K.rows.length,3317);withdrawReferenceFollowups(I);
 });
+
+test('independent Cornell and UIC source reference completion preserves original UI meaning and all existing group/procedure ownership',()=>{
+ const inc=I.referenceProjectionFollowups[7],cat=M.readCatalog(I,R.digestText),p=(id,n)=>cat.page(I.documents.find(d=>d.id===id),n);
+ assert.deepEqual(inc.scopes.map(s=>[s.sourceId,s.page,s.addedOrdinals]),[['asml-cornell-job-programming',9,[0,1,2,3]],['asml-cornell-job-programming',1,[0,1]],['asml-cornell-job-programming',10,[2,4]],['uic-kla-p7',5,[9]]]);
+ for(const s of inc.scopes){const page=p(s.sourceId,s.page);assert.equal(page.heldCount,0);assert.equal(s.operationAuthority,false);assert.deepEqual(page.procedures,s.priorProcedures);assert.equal(s.addedStepCount,0);assert.equal(s.addedProcedureCount,0);for(const g of s.sourceGroups){const r=page.rows.find(r=>r.ordinal===g.ownerOrdinal);assert.equal(r.targetSHA,g.approvedTargetSHA);assert.equal(r.evidenceSHA,g.approvedOriginEvidenceSHA);assert.equal(g.approvedTargetSHA,g.currentObservedTargetSHA);}}
+ const c1=p('asml-cornell-job-programming',1),c9=p('asml-cornell-job-programming',9),c10=p('asml-cornell-job-programming',10),u5=p('uic-kla-p7',5);
+ assert.equal(c1.rows.find(r=>r.ordinal===0).translation,'ASML 作業速查表');assert.match(c1.rows.find(r=>r.ordinal===2).translation,/作業定義.*修改作業/);
+ assert.match(c9.rows.find(r=>r.ordinal===2).translation,/曝光.*<Enter>.*Apply.*Zero/);assert.match(c9.rows.find(r=>r.ordinal===4).translation,/Next.*Exit/);
+ assert.match(c10.rows.find(r=>r.ordinal===2).translation,/零圖層.*Mark Exposure.*Layer 0.*Add/);assert.match(c10.rows.find(r=>r.ordinal===4).translation,/合併曝光（不建議）.*Single Mark.*下一頁/);
+ assert.match(u5.rows.find(r=>r.ordinal===9).translation,/兩個量測游標.*整張曲線圖/);const prior=withdrawReferenceFollowups(I);assert.equal(K.rows.length,3317);
+ const old=prior.documents.find(d=>d.id==='uic-kla-p7').pages[4];assert.deepEqual(u5.rows.filter(r=>r.ordinal<9).map(r=>r.targetSHA),old.rows.map(r=>r.targetSHA),'existing group members remain exact, not fragment replacements');
+});
