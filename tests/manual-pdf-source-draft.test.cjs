@@ -23,3 +23,20 @@ test('source image documents never become inferred operation pairs; imported ref
  assert.equal(B.plan(doc.steps,{},{}).pairs.length,0);assert.equal(M.addToDocument(doc,{pages:[make(9,'a'.repeat(64))]},C).length,0);
  const s=added[0];s.note+=' edited';C.replaceImage(doc,s.id,{sha:'c'.repeat(64),data:s.data,w:s.w,h:s.h});assert.equal(s.sourceManual,undefined);assert.match(s.note,/重新核對/);assert.equal(s.marks.length,0);
 });
+test('real source numbered native operation groups are separate from the original-page appendix and use only independently tied photo crop plans',()=>{
+ const cat=M.readCatalog(I,R.digestText),d=I.documents.find(r=>r.id==='foamtec-17'),known=cat.page(d,3),draft=M.pageDraft(3,known);
+ assert.ok(draft.procedures.some(g=>g.number===8&&g.mark?.text.includes('不得刷洗')));
+ assert.equal(M.pageDraft(9,cat.page(I.documents.find(r=>r.id==='foamtec-07'),9)).procedures.some(g=>g.number===18),false);
+ assert.ok(draft.procedures.some(g=>g.photos.length===2),'exact reviewed figures in this source page');
+ assert.equal(I.documents.flatMap(d=>d.pages.flatMap(p=>p.procedures)).length,371);
+ const fake={...draft,sha:'a'.repeat(64),data:'data:image/png;base64,AAAA',w:1224,h:1584,sourceManual:{sourceSHA:d.sourceSHA,page:3,pageCount:4,imageSHA:'a'.repeat(64),sourceOnly:true,operationAuthority:false,automaticStore:false},crops:{}};
+ for(const [i,q] of M.cropPlans(draft).entries()){const b=M.cropPixels(q.rect,fake.w,fake.h);fake.crops[q.key]={sha:sha('crop'+i),data:fake.data,w:b.w,h:b.h,pixelRect:b};}
+ const doc=C.fresh(),all=M.addToDocument(doc,{pages:[fake]},C);C.validate(doc);
+ const source=all.at(-1);assert.equal(source.sourceManual.kind,'reference');assert.match(source.title,/來源附錄/);assert.equal(source.sha,fake.sha);
+ assert.ok(all.some(s=>s.sourceManual.kind==='procedure'&&s.marks.length>0));assert.ok(all.some(s=>s.sourceManual.kind==='procedure-photo'));assert.equal(B.plan(doc.steps,{},{}).pairs.length,0);
+ const step=all.find(s=>s.sourceManual.kind==='procedure'&&s.marks.length),mark=step.marks[0],band=C.teachingCallouts(step);
+ assert.ok(band.items[0].wrap&&band.items[0].font>0);assert.match(C.teachingBandHTML(step),/white-space:normal/);
+ assert.equal(C.teachingGeometry(mark,step.marks,step.w,step.h,mark.customNumber).badge,null,'original printed step remains readable');
+ const html=C.exportHTML(doc);assert.match(html,/<h2>來源附錄/);assert.doesNotMatch(html,/<h2>\d+．來源附錄/);
+ mark.text+=' edited';assert.equal(C.teachingGeometry(mark,step.marks,step.w,step.h,mark.customNumber).automatic,false);
+});

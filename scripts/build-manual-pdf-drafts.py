@@ -9,7 +9,7 @@ a=ap.parse_args()
 read=lambda p:json.loads(p.read_bytes())
 H=lambda s:hashlib.sha256(s.encode() if isinstance(s,str) else s).hexdigest()
 J=lambda s:json.dumps(s,ensure_ascii=False,separators=(',',':'))
-index=read(a.source_index)['sourceIndex']['docs']; knowledge=read(a.knowledge);plan=read(a.baseline);pack={d['id']:d for d in read(a.pack)};association=read(a.associations)
+sourceIndex=read(a.source_index);index=sourceIndex['sourceIndex']['docs']; knowledge=read(a.knowledge);plan=read(a.baseline);pack={d['id']:d for d in read(a.pack)};association=read(a.associations)
 assert association['ledgerSHA']==knowledge['ledgerSHA']
 assert len(index)==len(pack)==len(plan['documents'])==51
 plan_docs={d['id']:d for d in plan['documents']}
@@ -79,7 +79,37 @@ for d in index:
    rows.append(row)
   # Missing and changed source members remain explicit gaps; no invented
   # action, no previous picture/output, no operation/learning authority.
-  pages.append({'page':n,'nativeSourceSHA':p['nativeSourceSHA'],'sourceCount':len(b['lines']),'heldCount':held,'sourceGeometryBound':shape,'view':[native['view']['width'],native['view']['height'],native['view']['rotation']],'rows':rows})
+  procedures=[]
+  if shape:
+   for j,st in enumerate(p['steps']):
+    start=st['ordinal'];end=p['steps'][j+1]['ordinal'] if j+1<len(p['steps']) else len(units)
+    selected=[r for r in rows if r.get('stepOwner')==st['number']]
+    marker=next((r for r in selected if r.get('step')==st['number']),None)
+    if not marker or not any(not r.get('caption') and r['ordinal']!=marker['ordinal'] and 'operation' in r.get('conceptRoles',[]) for r in selected):continue
+    # The exact source-native heading and actual members bound this source
+    # procedure; no action is inferred from a photo sequence or caption.
+    unique=[units[k] for k in range(start,end) if units.count(units[k])==1]
+    rawCount=len(unique); observed={r['sourceSHA'] for r in selected}
+    missing=sum(H(x) not in observed for x in unique)+(end-start-rawCount)
+    regions=[rect(native['units'][k],native['view']) for k in range(start,end)]
+    regions=[r for r in regions if r]
+    if not regions:continue
+    x=max(0,min(r[0] for r in regions)-.01);y=max(0,min(r[1] for r in regions)-.01);right=min(1,max(r[0]+r[2] for r in regions)+.01);bottom=min(1,max(r[1]+r[3] for r in regions)+.01)
+    group={'number':st['number'],'ownerSourceSHA':marker['sourceSHA'],'rows':[r['ordinal'] for r in selected],'heldCount':missing,'rect':[x,y,right-x,bottom-y],'photos':[]}
+    for pair in sourceIndex['records']:
+     lineage=pair.get('sourceLineage',{})
+     if pair.get('sourceId')!=id or pair.get('sourceSHA')!=edition or pair.get('page')!=n or pair.get('step')!=st['number'] or pair.get('translationVerification')!='reviewed' or lineage.get('sourceOnly')!=True or lineage.get('operationAuthority')!=False:continue
+     if not any(r['sourceSHA']==lineage.get('actionSHA') and r['targetSHA']==lineage.get('actionTargetSHA') for r in selected):continue
+     photo=[]
+     for k in ['before','after']:
+      f=pair[k];l=f.get('sourceLineage',{});box=l.get('sourceBox');asset=next((a for a in p['assets'] if a['operatorIndex']==l.get('operatorIndex') and a['decodedRGBASHA']==l.get('decodedRGBASHA') and a['box']==box),None)
+      if not asset or not isinstance(box,list) or len(box)!=4:break
+      crop=rect({'boxes':[{'x':box[0],'y':box[1],'w':box[2]-box[0],'h':box[3]-box[1]}]},native['view'])
+      if not crop:break
+      photo.append({'figure':str(f['figure']),'rect':crop,'assetSHA':f['assetSHA'],'evidenceSHA':lineage['sourcePhotoReviewSHA']})
+     if len(photo)==2:group['photos'].extend(photo)
+    procedures.append(group);counts['procedureGroups']+=1;counts['exactPhotos']+=len(group['photos'])
+  pages.append({'page':n,'nativeSourceSHA':p['nativeSourceSHA'],'sourceCount':len(b['lines']),'heldCount':held,'sourceGeometryBound':shape,'view':[native['view']['width'],native['view']['height'],native['view']['rotation']],'rows':rows,'procedures':procedures})
   counts['pages']+=1;counts['rows']+=len(rows);counts['held']+=held;counts['pagesWithRows']+=bool(rows)
  docs.append({'id':id,'sourceSHA':edition,'bytes':d['sourceBytes'],'pages':pages})
 out={'schema':'manual-pdf-source-draft-v1','operationAuthority':False,'automaticStore':False,'ledgerSHA':knowledge['ledgerSHA'],'sourceIndexSHA':H(a.source_index.read_bytes()),'knowledgeSHA':H(a.knowledge.read_bytes()),'associationSHA':H(a.associations.read_bytes()),'baselineSHA':H(a.baseline.read_bytes()),'literalPinsSHA':H(a.literal_pins.read_bytes()),'targets':targets,'documents':docs}
