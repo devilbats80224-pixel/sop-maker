@@ -328,3 +328,8 @@ test('actual mobile mapping retains readable local word wrapping instead of a ne
  for(const [i,m] of step.marks.entries())assert.ok(c.labelWordsFit(c.annotationLabelText(step.marks,i),step.w,c.markFontSize(m,step.w)*step.w,m.label.w));
  assert.equal(c.presentationSideCallouts(step,c.teachingCallouts(step),2,2).size,0,'extra slide whitespace does not justify moving already-readable local text away');
 });
+
+test('actual scan row distinguishes current period from selected issue/return barcode column',()=>{
+ const profiles=require('../ui-form-reference-index.json').profiles.filter(p=>/radiation-armband-.*verified-visible/.test(p.id)),proofs=profiles.flatMap(p=>p.states.flatMap(s=>s.functionGuide.marks)).filter(m=>m.sourceResultProof?.kind==='latest-source-result-row');assert.equal(proofs.length,12);
+ for(const m of proofs){const q=m.sourceResultProof,expected=q.mode==='發放'?q.monthType:q.monthType==='單月份'?'雙月份':'單月份';assert.equal(q.sourceBarcodeType,expected);assert.equal(q.sourceBarcodePolicy.basis,'exact-current-period-and-action-source-column');assert.match(q.sourceBarcodePolicy.sourcePolicySHA,/^[a-f0-9]{64}$/);assert.ok(m.instruction.includes('本期'+q.monthType)&&m.instruction.includes('用'+expected+'條碼'));if(q.mode==='繳回'){assert.equal(q.barcode,'LAB-D-Z91');assert.equal(expected,'雙月份');assert.ok(m.instruction.includes('繳回上期'));}else{assert.ok(q.barcode.startsWith('LAB-S-'));assert.equal(expected,'單月份');}}
+});

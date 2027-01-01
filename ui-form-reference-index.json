@@ -4693,7 +4693,7 @@
                 "h": 0.031
               },
               "text": "最新紀錄：已記錄發放",
-              "instruction": "查看「4. 掃描紀錄」最上面一筆，本期種類為單月份，核對時間、模式、條碼及綠色「已記錄為發放」。",
+              "instruction": "查看「4. 掃描紀錄」最上方一筆：本期單月份，發放用單月份條碼（LAB-S-Z91），結果欄顯示綠色「已記錄為發放」。",
               "proof": {
                 "kind": "latest-source-result-row",
                 "sourceFrameSHA": "89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a",
@@ -4754,7 +4754,13 @@
                   "操作者/班別",
                   "結果",
                   "操作"
-                ]
+                ],
+                "sourceBarcodeType": "單月份",
+                "sourceBarcodePolicy": {
+                  "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                  "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                  "basis": "exact-current-period-and-action-source-column"
+                }
               }
             }
           ]
@@ -5267,7 +5273,7 @@
                 "h": 0.0285
               },
               "text": "最新紀錄：重複掃描",
-              "instruction": "查看「4. 掃描紀錄」最上面一筆，本期種類為單月份，核對時間、模式、條碼及橙色「重複掃描」。",
+              "instruction": "查看「4. 掃描紀錄」最上方一筆：本期單月份，發放用單月份條碼（LAB-S-Z91），結果欄顯示橙色「重複掃描」。",
               "proof": {
                 "kind": "latest-source-result-row",
                 "sourceFrameSHA": "0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed",
@@ -5328,7 +5334,13 @@
                   "操作者/班別",
                   "結果",
                   "操作"
-                ]
+                ],
+                "sourceBarcodeType": "單月份",
+                "sourceBarcodePolicy": {
+                  "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                  "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                  "basis": "exact-current-period-and-action-source-column"
+                }
               }
             }
           ]
@@ -5835,7 +5847,7 @@
                 "h": 0.031
               },
               "text": "最新紀錄：查無或未啟用",
-              "instruction": "查看「4. 掃描紀錄」最上面一筆，本期種類為單月份，核對時間、模式、條碼及紅色「名單中找不到或該列未啟用」。",
+              "instruction": "查看「4. 掃描紀錄」最上方一筆：本期單月份，發放用單月份條碼（LAB-S-Z99），結果欄顯示紅色「名單中找不到或該列未啟用」。",
               "proof": {
                 "kind": "latest-source-result-row",
                 "sourceFrameSHA": "7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419",
@@ -5896,7 +5908,13 @@
                   "操作者/班別",
                   "結果",
                   "操作"
-                ]
+                ],
+                "sourceBarcodeType": "單月份",
+                "sourceBarcodePolicy": {
+                  "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                  "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                  "basis": "exact-current-period-and-action-source-column"
+                }
               }
             }
           ]
@@ -6404,7 +6422,7 @@
                 "h": 0.03672985781990521
               },
               "text": "最新紀錄：已記錄發放",
-              "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示綠色「已記錄為發放」。",
+              "instruction": "「4. 掃描紀錄」右滑至結果欄；本期單月份，發放用單月份條碼，最上方一筆顯示綠色「已記錄為發放」。",
               "proof": {
                 "kind": "latest-source-result-row",
                 "sourceFrameSHA": "7b709137c2905532091964ac3c01a9cd7de410fa5da7d05b08ab47407413cb7a",
@@ -6448,7 +6466,13 @@
                   "操作者/班別",
                   "結果",
                   "操作"
-                ]
+                ],
+                "sourceBarcodeType": "單月份",
+                "sourceBarcodePolicy": {
+                  "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                  "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                  "basis": "exact-current-period-and-action-source-column"
+                }
               }
             },
             {
@@ -6799,7 +6823,7 @@
                 "h": 0.03376777251184834
               },
               "text": "最新紀錄：重複掃描",
-              "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示橙色「重複掃描」。",
+              "instruction": "「4. 掃描紀錄」右滑至結果欄；本期單月份，發放用單月份條碼，最上方一筆顯示橙色「重複掃描」。",
               "proof": {
                 "kind": "latest-source-result-row",
                 "sourceFrameSHA": "a5fdf479a2889593349366ed7db479193ce1abd039681d8a497c9fc47a4421bc",
@@ -6843,7 +6867,13 @@
                   "操作者/班別",
                   "結果",
                   "操作"
-                ]
+                ],
+                "sourceBarcodeType": "單月份",
+                "sourceBarcodePolicy": {
+                  "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                  "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                  "basis": "exact-current-period-and-action-source-column"
+                }
               }
             },
             {
@@ -7186,7 +7216,7 @@
                 "h": 0.03672985781990521
               },
               "text": "最新紀錄：查無或未啟用",
-              "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示紅色「名單中找不到或該列未啟用」。",
+              "instruction": "「4. 掃描紀錄」右滑至結果欄；本期單月份，發放用單月份條碼，最上方一筆顯示紅色「名單中找不到或該列未啟用」。",
               "proof": {
                 "kind": "latest-source-result-row",
                 "sourceFrameSHA": "938061117d4c9afd84ab2b89ec05958e8cbdf623db372f14610046d7610fe93e",
@@ -7228,7 +7258,13 @@
                   "操作者/班別",
                   "結果",
                   "操作"
-                ]
+                ],
+                "sourceBarcodeType": "單月份",
+                "sourceBarcodePolicy": {
+                  "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                  "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                  "basis": "exact-current-period-and-action-source-column"
+                }
               }
             },
             {
@@ -32218,7 +32254,7 @@
                   "h": 0.031
                 },
                 "text": "最新紀錄：已記錄發放",
-                "instruction": "查看「4. 掃描紀錄」最上面一筆，本期種類為單月份，核對時間、模式、條碼及綠色「已記錄為發放」。",
+                "instruction": "查看「4. 掃描紀錄」最上方一筆：本期單月份，發放用單月份條碼（LAB-S-Z91），結果欄顯示綠色「已記錄為發放」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceOwnerRelocation": {
@@ -32296,7 +32332,13 @@
                       "操作者/班別",
                       "結果",
                       "操作"
-                    ]
+                    ],
+                    "sourceBarcodeType": "單月份",
+                    "sourceBarcodePolicy": {
+                      "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                      "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                      "basis": "exact-current-period-and-action-source-column"
+                    }
                   },
                   "priorRects": [
                     {
@@ -32377,7 +32419,13 @@
                     "操作者/班別",
                     "結果",
                     "操作"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               },
               {
@@ -33043,7 +33091,7 @@
                   "h": 0.0285
                 },
                 "text": "最新紀錄：重複掃描",
-                "instruction": "查看「4. 掃描紀錄」最上面一筆，本期種類為單月份，核對時間、模式、條碼及橙色「重複掃描」。",
+                "instruction": "查看「4. 掃描紀錄」最上方一筆：本期單月份，發放用單月份條碼（LAB-S-Z91），結果欄顯示橙色「重複掃描」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceOwnerRelocation": {
@@ -33121,7 +33169,13 @@
                       "操作者/班別",
                       "結果",
                       "操作"
-                    ]
+                    ],
+                    "sourceBarcodeType": "單月份",
+                    "sourceBarcodePolicy": {
+                      "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                      "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                      "basis": "exact-current-period-and-action-source-column"
+                    }
                   },
                   "priorRects": [
                     {
@@ -33202,7 +33256,13 @@
                     "操作者/班別",
                     "結果",
                     "操作"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               },
               {
@@ -33856,7 +33916,7 @@
                   "h": 0.031
                 },
                 "text": "最新紀錄：查無或未啟用",
-                "instruction": "查看「4. 掃描紀錄」最上面一筆，本期種類為單月份，核對時間、模式、條碼及紅色「名單中找不到或該列未啟用」。",
+                "instruction": "查看「4. 掃描紀錄」最上方一筆：本期單月份，發放用單月份條碼（LAB-S-Z99），結果欄顯示紅色「名單中找不到或該列未啟用」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceOwnerRelocation": {
@@ -33934,7 +33994,13 @@
                       "操作者/班別",
                       "結果",
                       "操作"
-                    ]
+                    ],
+                    "sourceBarcodeType": "單月份",
+                    "sourceBarcodePolicy": {
+                      "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                      "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                      "basis": "exact-current-period-and-action-source-column"
+                    }
                   },
                   "priorRects": [
                     {
@@ -34015,7 +34081,13 @@
                     "操作者/班別",
                     "結果",
                     "操作"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               },
               {
@@ -35395,7 +35467,7 @@
                   "h": 0.031
                 },
                 "text": "最新紀錄：已記錄發放",
-                "instruction": "查看「4. 掃描紀錄」最上面一筆，本期種類為單月份，核對時間、模式、條碼及綠色「已記錄為發放」。",
+                "instruction": "查看「4. 掃描紀錄」最上方一筆：本期單月份，發放用單月份條碼（LAB-S-Z99），結果欄顯示綠色「已記錄為發放」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceOwnerRelocation": {
@@ -35473,7 +35545,13 @@
                       "操作者/班別",
                       "結果",
                       "操作"
-                    ]
+                    ],
+                    "sourceBarcodeType": "單月份",
+                    "sourceBarcodePolicy": {
+                      "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                      "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                      "basis": "exact-current-period-and-action-source-column"
+                    }
                   },
                   "priorRects": [
                     {
@@ -35554,7 +35632,13 @@
                     "操作者/班別",
                     "結果",
                     "操作"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               },
               {
@@ -36199,8 +36283,9 @@
                   "h": 0.016
                 },
                 "text": "切換繳回紀錄模式",
-                "instruction": "只示範此網頁的軟體紀錄選項。",
-                "kind": "control"
+                "instruction": "本期選單月份，切換「繳回（上期臂章）」，應使用雙月份條碼。",
+                "kind": "control",
+                "sourceInstructionOverride": true
               },
               {
                 "rect": {
@@ -36210,8 +36295,9 @@
                   "h": 0.0295
                 },
                 "text": "輸入測試條碼",
-                "instruction": "在畫面標示的空白條碼欄輸入要記錄的測試條碼；下一張為實際軟體結果。",
-                "kind": "input"
+                "instruction": "在條碼欄輸入上期臂章的雙月份條碼；本例為 LAB-D-Z91。",
+                "kind": "input",
+                "sourceInstructionOverride": true
               },
               {
                 "rect": {
@@ -36511,7 +36597,7 @@
                   "h": 0.031
                 },
                 "text": "最新紀錄：已記錄繳回",
-                "instruction": "查看「4. 掃描紀錄」最上面一筆，本期種類為單月份，核對時間、模式、條碼及綠色「已記錄為繳回」。",
+                "instruction": "查看「4. 掃描紀錄」最上方一筆：本期單月份，繳回上期用雙月份條碼（LAB-D-Z91），結果欄顯示綠色「已記錄為繳回」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceOwnerRelocation": {
@@ -36589,7 +36675,13 @@
                       "操作者/班別",
                       "結果",
                       "操作"
-                    ]
+                    ],
+                    "sourceBarcodeType": "雙月份",
+                    "sourceBarcodePolicy": {
+                      "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                      "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                      "basis": "exact-current-period-and-action-source-column"
+                    }
                   },
                   "priorRects": [
                     {
@@ -36670,7 +36762,13 @@
                     "操作者/班別",
                     "結果",
                     "操作"
-                  ]
+                  ],
+                  "sourceBarcodeType": "雙月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               },
               {
@@ -37778,7 +37876,7 @@
                   "h": 0.031
                 },
                 "text": "最新紀錄：已記錄繳回",
-                "instruction": "查看「4. 掃描紀錄」最上面一筆，本期種類為單月份，核對時間、模式、條碼及綠色「已記錄為繳回」。",
+                "instruction": "查看「4. 掃描紀錄」最上方一筆：本期單月份，繳回上期用雙月份條碼（LAB-D-Z91），結果欄顯示綠色「已記錄為繳回」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceOwnerRelocation": {
@@ -37856,7 +37954,13 @@
                       "操作者/班別",
                       "結果",
                       "操作"
-                    ]
+                    ],
+                    "sourceBarcodeType": "雙月份",
+                    "sourceBarcodePolicy": {
+                      "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                      "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                      "basis": "exact-current-period-and-action-source-column"
+                    }
                   },
                   "priorRects": [
                     {
@@ -37937,7 +38041,13 @@
                     "操作者/班別",
                     "結果",
                     "操作"
-                  ]
+                  ],
+                  "sourceBarcodeType": "雙月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               },
               {
@@ -44453,8 +44563,9 @@
                   "h": 0.018957345971563982
                 },
                 "text": "切換繳回紀錄模式",
-                "instruction": "只示範此網頁的軟體紀錄選項。",
-                "kind": "control"
+                "instruction": "本期選單月份，切換「繳回（上期臂章）」，應使用雙月份條碼。",
+                "kind": "control",
+                "sourceInstructionOverride": true
               },
               {
                 "rect": {
@@ -44464,8 +44575,9 @@
                   "h": 0.04028436018957346
                 },
                 "text": "輸入測試條碼",
-                "instruction": "在畫面標示的空白條碼欄輸入要記錄的測試條碼；下一張為實際軟體結果。",
-                "kind": "input"
+                "instruction": "在條碼欄輸入上期臂章的雙月份條碼；本例為 LAB-D-Z91。",
+                "kind": "input",
+                "sourceInstructionOverride": true
               },
               {
                 "rect": {
@@ -45771,7 +45883,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新紀錄：已記錄繳回",
-                "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示綠色「已記錄為繳回」。",
+                "instruction": "「4. 掃描紀錄」右滑至結果欄；本期單月份，繳回上期用雙月份條碼，最上方一筆顯示綠色「已記錄為繳回」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceOwnerRelocation": {
@@ -45831,7 +45943,13 @@
                       "操作者/班別",
                       "結果",
                       "操作"
-                    ]
+                    ],
+                    "sourceBarcodeType": "雙月份",
+                    "sourceBarcodePolicy": {
+                      "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                      "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                      "basis": "exact-current-period-and-action-source-column"
+                    }
                   },
                   "priorRects": [
                     {
@@ -45894,7 +46012,13 @@
                     "操作者/班別",
                     "結果",
                     "操作"
-                  ]
+                  ],
+                  "sourceBarcodeType": "雙月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               },
               {
@@ -48145,7 +48269,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新紀錄：已記錄發放",
-                "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示綠色「已記錄為發放」。",
+                "instruction": "「4. 掃描紀錄」右滑至結果欄；本期單月份，發放用單月份條碼，最上方一筆顯示綠色「已記錄為發放」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -48191,7 +48315,13 @@
                     "操作者/班別",
                     "結果",
                     "操作"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 },
                 "sourceOwnerRelocation": {
                   "kind": "exact-source-latest-result-row",
@@ -48251,7 +48381,13 @@
                       "操作者/班別",
                       "結果",
                       "操作"
-                    ]
+                    ],
+                    "sourceBarcodeType": "單月份",
+                    "sourceBarcodePolicy": {
+                      "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                      "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                      "basis": "exact-current-period-and-action-source-column"
+                    }
                   }
                 }
               },
@@ -48413,7 +48549,7 @@
                   "h": 0.03376777251184834
                 },
                 "text": "最新紀錄：重複掃描",
-                "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示橙色「重複掃描」。",
+                "instruction": "「4. 掃描紀錄」右滑至結果欄；本期單月份，發放用單月份條碼，最上方一筆顯示橙色「重複掃描」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -48459,7 +48595,13 @@
                     "操作者/班別",
                     "結果",
                     "操作"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 },
                 "sourceOwnerRelocation": {
                   "kind": "exact-source-latest-result-row",
@@ -48519,7 +48661,13 @@
                       "操作者/班別",
                       "結果",
                       "操作"
-                    ]
+                    ],
+                    "sourceBarcodeType": "單月份",
+                    "sourceBarcodePolicy": {
+                      "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                      "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                      "basis": "exact-current-period-and-action-source-column"
+                    }
                   }
                 }
               }
@@ -48651,7 +48799,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新紀錄：查無或未啟用",
-                "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示紅色「名單中找不到或該列未啟用」。",
+                "instruction": "「4. 掃描紀錄」右滑至結果欄；本期單月份，發放用單月份條碼，最上方一筆顯示紅色「名單中找不到或該列未啟用」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -48695,7 +48843,13 @@
                     "操作者/班別",
                     "結果",
                     "操作"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 },
                 "sourceOwnerRelocation": {
                   "kind": "exact-source-latest-result-row",
@@ -48753,7 +48907,13 @@
                       "操作者/班別",
                       "結果",
                       "操作"
-                    ]
+                    ],
+                    "sourceBarcodeType": "單月份",
+                    "sourceBarcodePolicy": {
+                      "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                      "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                      "basis": "exact-current-period-and-action-source-column"
+                    }
                   }
                 }
               }
@@ -48884,7 +49044,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新紀錄：已記錄發放",
-                "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示綠色「已記錄為發放」。",
+                "instruction": "「4. 掃描紀錄」右滑至結果欄；本期單月份，發放用單月份條碼，最上方一筆顯示綠色「已記錄為發放」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -48928,7 +49088,13 @@
                     "操作者/班別",
                     "結果",
                     "操作"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 },
                 "sourceOwnerRelocation": {
                   "kind": "exact-source-latest-result-row",
@@ -48986,7 +49152,13 @@
                       "操作者/班別",
                       "結果",
                       "操作"
-                    ]
+                    ],
+                    "sourceBarcodeType": "單月份",
+                    "sourceBarcodePolicy": {
+                      "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                      "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                      "basis": "exact-current-period-and-action-source-column"
+                    }
                   }
                 }
               }
@@ -49112,7 +49284,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新紀錄：已記錄繳回",
-                "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示綠色「已記錄為繳回」。",
+                "instruction": "「4. 掃描紀錄」右滑至結果欄；本期單月份，繳回上期用雙月份條碼，最上方一筆顯示綠色「已記錄為繳回」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -49156,7 +49328,13 @@
                     "操作者/班別",
                     "結果",
                     "操作"
-                  ]
+                  ],
+                  "sourceBarcodeType": "雙月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 },
                 "sourceOwnerRelocation": {
                   "kind": "exact-source-latest-result-row",
@@ -49214,7 +49392,13 @@
                       "操作者/班別",
                       "結果",
                       "操作"
-                    ]
+                    ],
+                    "sourceBarcodeType": "雙月份",
+                    "sourceBarcodePolicy": {
+                      "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                      "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                      "basis": "exact-current-period-and-action-source-column"
+                    }
                   }
                 }
               }
@@ -49340,7 +49524,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新一筆紀錄",
-                "instruction": "「4. 掃描紀錄」最上方一筆：核對時間、本期種類（單月份）、模式。",
+                "instruction": "「4. 掃描紀錄」最上方一筆：本期單月份，發放用單月份條碼。核對時間、模式。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -49384,7 +49568,13 @@
                     "本期種類",
                     "模式",
                     "條碼"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -49475,7 +49665,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑，核對模式、條碼、姓名、課別、單位。",
+                "instruction": "向右滑，核對單月份條碼（LAB-S-Z91）及當筆人員資料。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -49519,7 +49709,13 @@
                     "姓名",
                     "課別",
                     "單位"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -49610,7 +49806,7 @@
                   "h": 0.03376777251184834
                 },
                 "text": "最新一筆紀錄",
-                "instruction": "「4. 掃描紀錄」最上方一筆：核對時間、本期種類（單月份）、模式。",
+                "instruction": "「4. 掃描紀錄」最上方一筆：本期單月份，發放用單月份條碼。核對時間、模式。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -49652,7 +49848,13 @@
                     "時間",
                     "本期種類",
                     "模式"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -49742,7 +49944,7 @@
                   "h": 0.03376777251184834
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑，核對本期種類、模式、條碼、姓名。",
+                "instruction": "向右滑，核對單月份條碼（LAB-S-Z91）及當筆人員資料。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -49784,7 +49986,13 @@
                     "模式",
                     "條碼",
                     "姓名"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -49914,7 +50122,13 @@
                     "姓名",
                     "課別",
                     "單位"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -50003,7 +50217,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新一筆紀錄",
-                "instruction": "「4. 掃描紀錄」最上方一筆：核對時間、本期種類（單月份）、模式。",
+                "instruction": "「4. 掃描紀錄」最上方一筆：本期單月份，發放用單月份條碼。核對時間、模式。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -50045,7 +50259,13 @@
                     "時間",
                     "本期種類",
                     "模式"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -50135,7 +50355,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑，核對本期種類、模式、條碼、姓名。",
+                "instruction": "向右滑，核對單月份條碼（LAB-S-Z99）；本例查無資料，姓名欄為空。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -50177,7 +50397,13 @@
                     "模式",
                     "條碼",
                     "姓名"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -50307,7 +50533,13 @@
                     "姓名",
                     "課別",
                     "單位"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -50436,7 +50668,13 @@
                     "單位",
                     "備註 (點擊編輯)",
                     "操作者/班別"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -50525,7 +50763,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新一筆紀錄",
-                "instruction": "「4. 掃描紀錄」最上方一筆：核對時間、本期種類（單月份）、模式。",
+                "instruction": "「4. 掃描紀錄」最上方一筆：本期單月份，發放用單月份條碼。核對時間、模式。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -50567,7 +50805,13 @@
                     "時間",
                     "本期種類",
                     "模式"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -50657,7 +50901,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑，核對本期種類、模式、條碼、姓名。",
+                "instruction": "向右滑，核對單月份條碼（LAB-S-Z99）及當筆人員資料。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -50699,7 +50943,13 @@
                     "模式",
                     "條碼",
                     "姓名"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -50829,7 +51079,13 @@
                     "姓名",
                     "課別",
                     "單位"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -50958,7 +51214,13 @@
                     "單位",
                     "備註 (點擊編輯)",
                     "操作者/班別"
-                  ]
+                  ],
+                  "sourceBarcodeType": "單月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -51047,7 +51309,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新一筆紀錄",
-                "instruction": "「4. 掃描紀錄」最上方一筆：核對時間、本期種類（單月份）、模式。",
+                "instruction": "「4. 掃描紀錄」最上方一筆：本期單月份，繳回上期用雙月份條碼。核對時間、模式。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -51089,7 +51351,13 @@
                     "時間",
                     "本期種類",
                     "模式"
-                  ]
+                  ],
+                  "sourceBarcodeType": "雙月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -51179,7 +51447,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑，核對本期種類、模式、條碼、姓名。",
+                "instruction": "向右滑，核對雙月份條碼（LAB-D-Z91）及當筆人員資料。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -51221,7 +51489,13 @@
                     "模式",
                     "條碼",
                     "姓名"
-                  ]
+                  ],
+                  "sourceBarcodeType": "雙月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -51351,7 +51625,13 @@
                     "姓名",
                     "課別",
                     "單位"
-                  ]
+                  ],
+                  "sourceBarcodeType": "雙月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -51480,7 +51760,13 @@
                     "單位",
                     "備註 (點擊編輯)",
                     "操作者/班別"
-                  ]
+                  ],
+                  "sourceBarcodeType": "雙月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -51569,7 +51855,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新一筆紀錄",
-                "instruction": "「4. 掃描紀錄」最上方一筆：核對時間、本期種類（單月份）、模式。",
+                "instruction": "「4. 掃描紀錄」最上方一筆：本期單月份，繳回上期用雙月份條碼。核對時間、模式。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -51611,7 +51897,13 @@
                     "時間",
                     "本期種類",
                     "模式"
-                  ]
+                  ],
+                  "sourceBarcodeType": "雙月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -51701,7 +51993,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑，核對本期種類、模式、條碼、姓名。",
+                "instruction": "向右滑，核對雙月份條碼（LAB-D-Z91）及當筆人員資料。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -51743,7 +52035,13 @@
                     "模式",
                     "條碼",
                     "姓名"
-                  ]
+                  ],
+                  "sourceBarcodeType": "雙月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -51873,7 +52171,13 @@
                     "姓名",
                     "課別",
                     "單位"
-                  ]
+                  ],
+                  "sourceBarcodeType": "雙月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
@@ -52002,7 +52306,13 @@
                     "單位",
                     "備註 (點擊編輯)",
                     "操作者/班別"
-                  ]
+                  ],
+                  "sourceBarcodeType": "雙月份",
+                  "sourceBarcodePolicy": {
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "sourcePolicySHA": "e9cf23248c9f99cfcea63b0d23b73db601c5ffdf2684e9be86adaba5e01b3f87",
+                    "basis": "exact-current-period-and-action-source-column"
+                  }
                 }
               }
             ]
