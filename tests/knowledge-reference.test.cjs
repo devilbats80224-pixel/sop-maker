@@ -199,3 +199,22 @@ test('Fo24 exact visual source adds the full cleaning comparison and identified 
  for(const r of scope){assert.equal(r.operationAuthority,false);assert.equal(r.step,null);assert.ok(r.roles.every(v=>v.kind!=='operation'));assert.equal(r.sourceOrigin.actualFrameSHA,'fcddb50e53374c45bac431c3c9576ed1bfc3841dcb2c5cfbc07e320bb8075d67');assert.equal(r.sourceOrigin.captureSHA,'5853392b44610ba717a4d911d1aac4923d23d88b9cf0482c43db6f51a3c4eb2c');assert.equal(r.sourceOrigin.sourceOnly,true);assert.equal(r.source,undefined);assert.equal(r.translation,undefined);}
  const lookup=K.createLookup(I,L);assert.ok(lookup.browse({sourceId:'foamtec-24',query:'原廠示例耗時少於30分鐘',limit:100}).items.some(r=>r.ordinal===20&&r.operationAuthority===false));assert.ok(lookup.browse({sourceId:'foamtec-24',query:'HT4790-5',limit:100}).items.some(r=>r.ordinal===30&&r.operationAuthority===false));assert.ok(I.manualDraftCompatibility.additionalSourceProofPackSHAs.includes(scope[0].sourceOrigin.captureSHA));
 });
+
+test('independently qualified current four source revisions replace exact stale scoped targets and two new concepts without duplicate photo edges',()=>{
+ const current='566d5381441ee2fd478d3dd8879f4f46aa0e3011',rows=I.rows.filter(r=>r.sourceOrigin?.proofCommit===current),photo=require('../builtin-equipment-photo-knowledge-index.json');
+ const expected=[
+ ['foamtec-03',3,4,'c686ce496398b2199f5cf886d7a46d5d9abc9f479f92e44923684ebe8c30c68b','20d5ffe7b95e53772912e67d306b169c6c126806c5c9378d3009d9e94b38fb22','2c1a0935877a0ff43397ff6922f73083d4e0244724b09837479ce793491c6ed9'],
+ ['foamtec-12',4,6,'63f7c7225592db70eecf939f2c222435a1e5a69d272ecfe6e29ed43b65e1c0d4','010698db00edcfdf5d1873d80691d35196274a019f4a8d8335c4d35452fafad6','196f55cd3073a7e48abc1136033f3bbc5c6bb68e239c301f01d1ed1683c46f1b'],
+ ['foamtec-12',5,12,'19accd21cdd05dca68c7d96a15b05355f6254eec43d88ffcbc46f4b68e6c2bec','f4382bf42cfd390bf19727ce0c37a85ccb2d8bf798f83022b37eababfdb42994','fcd196aec30658553f56430faee5a4f3315bf6a7da0a1e92fce2ada325cc837d'],
+ ['foamtec-28',1,17,'702aee1cd850075ebad28c5724e58f96b094b846760c1c5afce7f89ac698432e','1942225de40b0f5291e53466db28bd24a6f4c142b64ee53d74828366c21b4845','e9a2e6fe9c8149b32c57719cc5f74e28288dde35809c50eda64852ba35c218e1'],
+ ['foamtec-12',4,10,undefined,'cfb42f23bffa5113c773db9dd844d38a0a50a21a2e21a90a6e4ef14d4f7e2952','0730d8ccd3abda090429c4152ed06589098d6e15d3979bf70d78a5e2b335700a'],
+ ['foamtec-28',1,20,undefined,'ea4fc50ab91c38306fc0bbd78c5dcf97c173cdb17bd7caa18cd8e9f7f10d5ce0','c641a57ce55c8e19bed0f7edd2e250beb40aa0daceaab213f7b93f6d992fe74c']];
+ assert.equal(rows.length,6);const lookup=K.createLookup(I,L);
+ for(const [id,page,ordinal,old,target,evidence] of expected){
+  const scope=I.rows.filter(r=>r.sourceId===id&&r.page===page&&r.ordinal===ordinal);assert.equal(scope.length,1);const r=scope[0],o=r.sourceOrigin;assert.equal(r.translationSHA256,target);assert.equal(r.evidenceSHA,evidence);assert.equal(o.supersededTranslationSHA256,old);assert.equal(o.reviewSHA,'d26fbccfb62129811eaa12f770058da8926dd982973ecd201559edd20ee14231');assert.equal(o.sourceOnly,true);assert.equal(r.operationAuthority,false);
+  const key=[r.sourceSHA,page,ordinal,r.sourceSHA256].join(':');assert.ok(lookup.browse({sourceId:id,disabledKeys:[key],limit:100}).items.some(x=>x.key===key&&x.disabled));
+  if(old){const changed=photo.cases.concat(photo.observations).filter(x=>x.sourceId===id&&x.page===page).flatMap(x=>x.actions).filter(a=>a.sourceSHA===r.sourceSHA256);assert.ok(changed.every(a=>a.targetSHA===target&&a.sourceAssociationEvidenceSHA===evidence&&a.supersededTargetSHA===old));assert.equal(changed.length,id==='foamtec-12'?1:0);}
+ }
+ assert.ok(lookup.browse({sourceId:'foamtec-12',query:'氟化鋁殘留物',limit:100}).items.some(x=>x.page===4&&x.ordinal===10&&x.operationAuthority===false));
+ assert.ok(lookup.browse({sourceId:'foamtec-28',query:'HT4790',limit:100}).items.some(x=>x.page===1&&x.ordinal===20&&x.operationAuthority===false));assert.ok(I.manualDraftCompatibility.additionalSourceProofPackSHAs.includes('45b717b0fa20cf7e8111dab19a8dd856fafa7df2bd2311f1b275ae66b6a60724'));
+});
