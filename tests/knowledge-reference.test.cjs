@@ -91,3 +91,8 @@ test('six reviewed pages do not learn names or TOC as operating steps and recogn
  const arizona=I.rows.filter(x=>x.sourceId==='kla-arizona-p15'&&x.page===1);assert.ok(arizona.every(x=>x.ordinal<=7&&x.roles.every(y=>y.kind==='purpose')));const plug=I.rows.find(x=>x.sourceId==='foamtec-06'&&x.page===1&&x.ordinal===22);assert.ok(plug.roles.some(x=>x.label.includes('管路塞')));
  assert.ok(I.rows.find(x=>x.sourceId==='asml-cornell-stepper-training'&&x.page===5&&x.ordinal===5).roles.some(x=>x.label==='對準'));assert.ok(!I.rows.some(x=>x.sourceId==='asml-cornell-stepper-training'&&x.page===5&&x.ordinal===6));
 });
+test('four new source pages retain multiline problem and BOM rows, not photo dates or lot fragments',()=>{
+ for(const [id,p] of [['foamtec-07',8],['foamtec-08',1],['foamtec-08',11],['foamtec-11',1]]){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===p);assert.ok(r.length,id);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[p-1].nativeMemberCount&&!x.operationAuthority));}
+ const fo=I.rows.filter(x=>x.sourceId==='foamtec-11'&&x.page===1);for(const [ord,members] of [[3,'3,4,5,6'],[14,'14,15,16'],[17,'17,18,19'],[20,'20,21,22'],[23,'23,24,27'],[28,'28,29,30']])assert.equal(fo.find(x=>x.ordinal===ord).memberOrdinals.join(','),members);assert.ok(fo.find(x=>x.ordinal===10).roles.some(x=>x.label.includes('65°C')));
+ assert.ok(!I.rows.some(x=>x.sourceId==='foamtec-08'&&x.page===1&&x.ordinal===23));
+});
