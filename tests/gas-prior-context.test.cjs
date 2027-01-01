@@ -50,7 +50,7 @@ test('exact retained synthetic gas controls recover natural typography in actual
    assert.deepEqual(m.rect,original.marks[i].rect);assert.equal(m.text,original.marks[i].text);assert.equal(m.id,original.marks[i].id);
    const text=C.annotationLabelText(s.marks,i,numbers),g=C.teachingGeometry(m,s.marks,s.w,s.h,numbers[i]),projected=side.get(i),actual=projected?C.labelSize(text,s.w,s.h,{fontSize:projected.font},projected.label.w):C.labelSize(text,s.w,s.h,m,g.label?.w),natural=C.labelSize(text,s.w,s.h,{fontSize:preferred/s.w});
    assert.ok(actual.font>=preferred-Number.EPSILON*preferred, f.surface+'/'+m.text+' retains actual preferred type');
-   assert.ok(actual.wrapped<=natural.wrapped,f.surface+'/'+m.text+' natural text capacity, not a one-glyph strip');
+   assert.ok(actual.wrapped<=natural.wrapped||C.labelWordsFit(text,s.w,actual.font,actual.w),f.surface+'/'+m.text+' readable natural words, not a one-glyph strip or forced one-line label');
    if(projected){assert.equal(projected.optionalLocal,true);assert.ok(projected.path[0].y>=m.rect.y&&projected.path[0].y<=m.rect.y+m.rect.h);assert.ok(projected.path[0].x===m.rect.x||projected.path[0].x===m.rect.x+m.rect.w);assert.equal(projected.path.at(-1).x,projected.label.x<0?projected.label.x+projected.label.w:projected.label.x);assert.ok(projected.label.x>=1||projected.label.x+projected.label.w<=0);}
    else{assert.ok(g.label&&!C.teachingLabelConflicts(s,m));assert.ok(!g.leader||g.leader.path.length===2);}
   });

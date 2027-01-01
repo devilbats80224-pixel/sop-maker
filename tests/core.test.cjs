@@ -322,3 +322,9 @@ test('exact source table headers and all visible record data are essential seman
  assert.ok(actualRows>12&&memberEdits>=6);
  const m=profiles.find(x=>x.id.includes('mobile')),base=m.states.flatMap(s=>s.functionGuide.marks).filter(x=>x.sourceResultProof?.kind==='latest-source-result-row');for(const p of base){const proof=p.sourceResultProof,segments=m.states.flatMap(s=>s.functionGuide.marks).filter(x=>x.sourceResultProof?.originalResultFrameSHA===proof.sourceFrameSHA),cols=new Set([...proof.sourceTableProof.visibleColumns,...segments.flatMap(x=>x.sourceResultProof.sourceTableProof.visibleColumns)]);assert.deepEqual([...cols].sort((a,b)=>a-b),Array.from({length:12},(_,i)=>i),'all actual mobile record columns present only across real source views');}
 });
+
+test('actual mobile mapping retains readable local word wrapping instead of a needless outside connector',()=>{
+ const step=structuredClone(require('./fixtures/radiation-readable-local-mapping.json'));c.improveProjectedSourceLabels(step);
+ for(const [i,m] of step.marks.entries())assert.ok(c.labelWordsFit(c.annotationLabelText(step.marks,i),step.w,c.markFontSize(m,step.w)*step.w,m.label.w));
+ assert.equal(c.presentationSideCallouts(step,c.teachingCallouts(step),2,2).size,0,'extra slide whitespace does not justify moving already-readable local text away');
+});

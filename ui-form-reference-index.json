@@ -6404,7 +6404,7 @@
                 "h": 0.03672985781990521
               },
               "text": "最新紀錄：已記錄發放",
-              "instruction": "在「4. 掃描紀錄」向右滑，單月份最上方一筆的結果欄顯示綠色「已記錄為發放」。",
+              "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示綠色「已記錄為發放」。",
               "proof": {
                 "kind": "latest-source-result-row",
                 "sourceFrameSHA": "7b709137c2905532091964ac3c01a9cd7de410fa5da7d05b08ab47407413cb7a",
@@ -6799,7 +6799,7 @@
                 "h": 0.03376777251184834
               },
               "text": "最新紀錄：重複掃描",
-              "instruction": "在「4. 掃描紀錄」向右滑，單月份最上方一筆的結果欄顯示橙色「重複掃描」。",
+              "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示橙色「重複掃描」。",
               "proof": {
                 "kind": "latest-source-result-row",
                 "sourceFrameSHA": "a5fdf479a2889593349366ed7db479193ce1abd039681d8a497c9fc47a4421bc",
@@ -7186,7 +7186,7 @@
                 "h": 0.03672985781990521
               },
               "text": "最新紀錄：查無或未啟用",
-              "instruction": "在「4. 掃描紀錄」向右滑，單月份最上方一筆的結果欄顯示紅色「名單中找不到或該列未啟用」。",
+              "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示紅色「名單中找不到或該列未啟用」。",
               "proof": {
                 "kind": "latest-source-result-row",
                 "sourceFrameSHA": "938061117d4c9afd84ab2b89ec05958e8cbdf623db372f14610046d7610fe93e",
@@ -45771,7 +45771,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新紀錄：已記錄繳回",
-                "instruction": "在「4. 掃描紀錄」向右滑，單月份最上方一筆的結果欄顯示綠色「已記錄為繳回」。",
+                "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示綠色「已記錄為繳回」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceOwnerRelocation": {
@@ -48145,7 +48145,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新紀錄：已記錄發放",
-                "instruction": "在「4. 掃描紀錄」向右滑，單月份最上方一筆的結果欄顯示綠色「已記錄為發放」。",
+                "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示綠色「已記錄為發放」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -48413,7 +48413,7 @@
                   "h": 0.03376777251184834
                 },
                 "text": "最新紀錄：重複掃描",
-                "instruction": "在「4. 掃描紀錄」向右滑，單月份最上方一筆的結果欄顯示橙色「重複掃描」。",
+                "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示橙色「重複掃描」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -48651,7 +48651,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新紀錄：查無或未啟用",
-                "instruction": "在「4. 掃描紀錄」向右滑，單月份最上方一筆的結果欄顯示紅色「名單中找不到或該列未啟用」。",
+                "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示紅色「名單中找不到或該列未啟用」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -48884,7 +48884,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新紀錄：已記錄發放",
-                "instruction": "在「4. 掃描紀錄」向右滑，單月份最上方一筆的結果欄顯示綠色「已記錄為發放」。",
+                "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示綠色「已記錄為發放」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -49112,7 +49112,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新紀錄：已記錄繳回",
-                "instruction": "在「4. 掃描紀錄」向右滑，單月份最上方一筆的結果欄顯示綠色「已記錄為繳回」。",
+                "instruction": "「4. 掃描紀錄」向右滑至結果欄，單月份最上方一筆顯示綠色「已記錄為繳回」。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -49340,7 +49340,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新一筆紀錄",
-                "instruction": "在「4. 掃描紀錄」最上方一筆，核對時間、本期種類（單月份）及模式。向右查看其他欄位。",
+                "instruction": "「4. 掃描紀錄」最上方一筆：核對時間、本期種類（單月份）、模式。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -49475,7 +49475,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑動「4. 掃描紀錄」，核對同一筆紀錄的模式、條碼、姓名、課別、單位。",
+                "instruction": "向右滑，核對模式、條碼、姓名、課別、單位。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -49610,7 +49610,7 @@
                   "h": 0.03376777251184834
                 },
                 "text": "最新一筆紀錄",
-                "instruction": "在「4. 掃描紀錄」最上方一筆，核對時間、本期種類（單月份）及模式。向右查看其他欄位。",
+                "instruction": "「4. 掃描紀錄」最上方一筆：核對時間、本期種類（單月份）、模式。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -49742,7 +49742,7 @@
                   "h": 0.03376777251184834
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑動「4. 掃描紀錄」，核對同一筆紀錄的本期種類、模式、條碼、姓名。",
+                "instruction": "向右滑，核對本期種類、模式、條碼、姓名。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -49874,7 +49874,7 @@
                   "h": 0.03376777251184834
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑動「4. 掃描紀錄」，核對同一筆紀錄的姓名、課別、單位。",
+                "instruction": "向右滑，核對姓名、課別、單位。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -50003,7 +50003,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新一筆紀錄",
-                "instruction": "在「4. 掃描紀錄」最上方一筆，核對時間、本期種類（單月份）及模式。向右查看其他欄位。",
+                "instruction": "「4. 掃描紀錄」最上方一筆：核對時間、本期種類（單月份）、模式。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -50135,7 +50135,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑動「4. 掃描紀錄」，核對同一筆紀錄的本期種類、模式、條碼、姓名。",
+                "instruction": "向右滑，核對本期種類、模式、條碼、姓名。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -50267,7 +50267,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑動「4. 掃描紀錄」，核對同一筆紀錄的姓名、課別、單位。",
+                "instruction": "向右滑，核對姓名、課別、單位。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -50396,7 +50396,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑動「4. 掃描紀錄」，核對同一筆紀錄的單位、備註、操作者/班別。",
+                "instruction": "向右滑，核對單位、備註、操作者/班別。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -50525,7 +50525,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新一筆紀錄",
-                "instruction": "在「4. 掃描紀錄」最上方一筆，核對時間、本期種類（單月份）及模式。向右查看其他欄位。",
+                "instruction": "「4. 掃描紀錄」最上方一筆：核對時間、本期種類（單月份）、模式。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -50657,7 +50657,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑動「4. 掃描紀錄」，核對同一筆紀錄的本期種類、模式、條碼、姓名。",
+                "instruction": "向右滑，核對本期種類、模式、條碼、姓名。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -50789,7 +50789,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑動「4. 掃描紀錄」，核對同一筆紀錄的姓名、課別、單位。",
+                "instruction": "向右滑，核對姓名、課別、單位。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -50918,7 +50918,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑動「4. 掃描紀錄」，核對同一筆紀錄的單位、備註、操作者/班別。",
+                "instruction": "向右滑，核對單位、備註、操作者/班別。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -51047,7 +51047,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新一筆紀錄",
-                "instruction": "在「4. 掃描紀錄」最上方一筆，核對時間、本期種類（單月份）及模式。向右查看其他欄位。",
+                "instruction": "「4. 掃描紀錄」最上方一筆：核對時間、本期種類（單月份）、模式。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -51179,7 +51179,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑動「4. 掃描紀錄」，核對同一筆紀錄的本期種類、模式、條碼、姓名。",
+                "instruction": "向右滑，核對本期種類、模式、條碼、姓名。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -51311,7 +51311,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑動「4. 掃描紀錄」，核對同一筆紀錄的姓名、課別、單位。",
+                "instruction": "向右滑，核對姓名、課別、單位。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -51440,7 +51440,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑動「4. 掃描紀錄」，核對同一筆紀錄的單位、備註、操作者/班別。",
+                "instruction": "向右滑，核對單位、備註、操作者/班別。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -51569,7 +51569,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "最新一筆紀錄",
-                "instruction": "在「4. 掃描紀錄」最上方一筆，核對時間、本期種類（單月份）及模式。向右查看其他欄位。",
+                "instruction": "「4. 掃描紀錄」最上方一筆：核對時間、本期種類（單月份）、模式。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -51701,7 +51701,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑動「4. 掃描紀錄」，核對同一筆紀錄的本期種類、模式、條碼、姓名。",
+                "instruction": "向右滑，核對本期種類、模式、條碼、姓名。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -51833,7 +51833,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑動「4. 掃描紀錄」，核對同一筆紀錄的姓名、課別、單位。",
+                "instruction": "向右滑，核對姓名、課別、單位。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
@@ -51962,7 +51962,7 @@
                   "h": 0.03672985781990521
                 },
                 "text": "核對最新紀錄欄位",
-                "instruction": "向右滑動「4. 掃描紀錄」，核對同一筆紀錄的單位、備註、操作者/班別。",
+                "instruction": "向右滑，核對單位、備註、操作者/班別。",
                 "kind": "status",
                 "sourceInstructionOverride": true,
                 "sourceResultProof": {
