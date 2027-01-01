@@ -30,8 +30,28 @@
    s.marks=s.marks.filter(m=>{const k=m.observed?.batchPairKey;if(!k||live.has(k))return true;if(m.observed.batchOriginal===content(m))return false;m.observed.contextStale=true;return true;});
   }return doc;
  }
+ // A manual drag may cover unrelated pixels, but never source-owned controls
+ // or results. Trust only live, current image identities and source-scoped
+ // evidence, not a stale recognition or a coincidentally similar screen.
+ function manualSourceProtection(doc,step,validRect){
+  if(!img(step)||typeof validRect!=='function')return {regions:[],keys:[]};
+  const at=doc.steps.findIndex(x=>x.id===step.id&&x.sha===step.sha),regions=[],keys=[];
+  if(at<0)return {regions,keys};
+  for(const row of doc.batchReview||[]){
+   if(row.beforeId!==step.id&&row.afterId!==step.id||row.status!=='evidence-draft'||!row.stateEvidence||typeof row.source!=='string'||!row.source||!/^[a-f0-9]{40,64}$/u.test(row.sourceCommit||''))continue;
+   const i=doc.steps.findIndex(s=>s.id===row.beforeId),a=doc.steps[i],b=doc.steps[i+1];
+   if(!adjacent(a,b)||b.id!==row.afterId||row.key!==key(a,b)||row.basis!=='generic-v2:'+((adjacent(b,doc.steps[i+2])&&doc.steps[i+2].sha)||'end'))continue;
+   const witness=row.stateEvidence.priorWitness;if(witness&&(doc.steps[i-1]?.id!==witness.id||doc.steps[i-1]?.sha!==witness.sha))continue;
+   const state=at===i?row.stateEvidence.before:at===i+1?row.stateEvidence.after:null;if(!state||!Array.isArray(state.protectedRegions)||!state.protectedRegions.length||state.protectedRegions.some(r=>!validRect(r)))continue;
+   const protectedImage=state.darkCanvas?state.facts?.viewerBounds?.rect:null;
+   regions.push(...state.protectedRegions,...(validRect(protectedImage)?[protectedImage]:[]));keys.push(row.key);
+  }
+  const f=step.sourceFunction;
+  if(f?.imageSHA===step.sha&&/^[a-f0-9]{40,64}$/u.test(f.sourceCommit||'')&&Array.isArray(f.protectedRegions)&&f.protectedRegions.length&&f.protectedRegions.every(validRect)){regions.push(...f.protectedRegions);keys.push('source-function:'+f.sourceCommit+':'+step.sha);}
+  return {regions:[...new Map(regions.map(r=>[JSON.stringify(r),r])).values()],keys};
+ }
  function width({cores=2,memory=undefined}={}){return Number.isFinite(memory)&&memory<=2?1:cores>=8&&(!Number.isFinite(memory)||memory>=4)?3:cores>=4?2:1;}
  async function pool(items,n,work){let next=0;const out=Array(items.length);await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{for(;;){const i=next++;if(i>=items.length)return;out[i]=await work(items[i],i);}}));return out;}
  function photoNote(r){return '已核對原圖的原廠方法參考（'+r.sourceId+' 第'+r.page+'頁步驟'+r.step+'，'+(r.translationVerification==='reviewed'?'已核對譯文':'建議中文，尚待核對')+'）：'+r.suggestedActionZh+'\n'+(r.publicSummary?'原廠圖說摘要：':'原廠圖說：')+r.before.sourceCaption+' → '+r.after.sourceCaption+'。'+(typeof module==='object'&&module.exports?require('./photo-reference.js'):root.SopPhotoReference).pairRoleExplanation(r.sourceLineage?.pairRole)+'不代表照片中已實際執行操作。';}
- const api={plan,key,adjacent,pairKeys,observationKey,observationNeedsUpdate,setObservationNote,rememberMark,rememberNote,prune,width,pool,photoNote};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopBatchEvidence=api;
+ const api={plan,key,adjacent,pairKeys,observationKey,observationNeedsUpdate,setObservationNote,rememberMark,rememberNote,prune,manualSourceProtection,width,pool,photoNote};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopBatchEvidence=api;
 })(globalThis);

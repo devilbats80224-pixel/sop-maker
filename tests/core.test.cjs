@@ -222,3 +222,13 @@ test('custom numbering preserves user-placed annotation position and font instea
  const C=require('../core.js'),m={rect:{x:.1,y:.1,w:.1,h:.1},label:{x:.3,y:.3,w:.07,h:.025,safe:true},text:'查詢',fontSize:.025,autoFontSize:false},s={w:1000,h:600,marks:[m]},old=C.copy(m.label);
  const result=C.setMarkNumberInStep(s,m,'custom',123456789);assert.equal(result.ok,true);assert.equal(result.reflow,false);assert.equal(result.needsReview,true);assert.deepEqual(m.label,old);assert.equal(m.fontSize,.025);assert.equal(C.annotationLabelText(s.marks,0),'123456789. 查詢');
 });
+
+test('actual desktop and mobile source overlays preserve deliberate readable labels on unrelated management controls, not protected query inputs',()=>{
+ const fixture=require('./fixtures/verified-manual-overlay-geometry.json'),B=require('../batch-evidence.js');
+ for(const r of fixture.records){const d=c.copy(r.doc),s=d.steps[0],m=s.marks.find(v=>v.id===r.markId),oldRect=c.copy(m.rect),oldFont=m.fontSize;assert.equal(s.sha,r.imageSHA);assert.ok(r.nonblankInkPixels>0);
+  const proof=B.manualSourceProtection(d,s,c.validRect);assert.ok(proof.keys.length&&proof.regions.length);assert.ok(!proof.regions.some(v=>c.overlaps(v,r.placement)));
+  const result=c.manualLabelPlacement(s,m,r.placement,{...proof,blank:()=>false});assert.equal(result.safe,true);assert.equal(result.known,true);assert.equal(m.label.overlay,true);assert.deepEqual(m.rect,oldRect);assert.equal(m.fontSize,oldFont);assert.equal(m.autoFontSize,undefined);const g=c.teachingGeometry(m,s.marks,s.w,s.h,1);assert.deepEqual(g.label,m.label);assert.equal(g.automatic,false);assert.ok(g.leader||g.badge,'manual source mark still unambiguously identifies its red box');
+  const bad=c.manualLabelPlacement(s,m,{...m.rect},{...proof,blank:()=>true});assert.equal(bad.safe,false,'essential marked control cannot be covered even if pixels are white');
+  d.steps[1].sha='a'.repeat(64);const stale=B.manualSourceProtection(d,s,c.validRect);assert.deepEqual(stale.keys,[]);const user=c.manualLabelPlacement(s,m,r.placement,{...stale,blank:()=>false});assert.equal(user.safe,true);assert.equal(user.known,false);assert.deepEqual(m.label.manualPlacement.sourceKeys,[]);assert.equal(m.label.localRoute,undefined,'unknown background never fabricates a source-proven line');
+ }
+});
