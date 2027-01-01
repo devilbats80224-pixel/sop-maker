@@ -96,12 +96,12 @@
    const limit=width*72,measure=t=>sourceMeasure?sourceMeasure.measureText(t).width*72/96:Array.from(t).reduce((n,c)=>n+(c.codePointAt(0)<128?sourceFont*.65:sourceFont),0);
    const out=[];for(const line of String(text).split('\n')){let cur='';for(const c of line){if(cur&&measure(cur+c)>limit){out.push({text:cur,breakAfter:false});cur='';}cur+=c;}out.push({text:cur,breakAfter:true});}return out;
   }
-  const sourceText=(slide,rows,box)=>slide.addText(rows.map(r=>r.text).join('\n'),{...box,fontFace,fontSize:sourceFont,color:'172B40',breakLine:false,valign:'top',margin:0});
+  const sourceText=(slide,rows,box,procedure=false)=>slide.addText(rows.map(r=>r.text).join('\n'),{...box,fontFace,fontSize:sourceFont,color:procedure?'C00013':'172B40',breakLine:false,valign:'top',margin:0});
   function sourceMediaPlan(frames,box){
-   const bands=frames.length>1?[[frames[0]],frames.slice(1)]:[frames],gap=.12,natural=bands.map(b=>Math.max(...b.map(({im})=>(box.w/b.length-gap)*im.h/im.w))),total=natural.reduce((n,v)=>n+v,0);let top=box.y;const placed=[];
+   const bands=frames.length>1?[[frames[0]],frames.slice(1)]:[frames],gap=.12,natural=bands.map(b=>Math.max(...b.map(({im})=>(box.w/b.length-gap)*im.h/im.w))),caps=bands.map(b=>b.some(({q})=>q.sourceManual?.kind==='procedure-photo')?.22:0),total=natural.reduce((n,v)=>n+v,0),capTotal=caps.reduce((n,v)=>n+v,0),scale=Math.min(1,Math.max(.01,(box.h-gap*(bands.length-1)-capTotal)/total));let top=box.y;const placed=[];
    for(const [i,band] of bands.entries()){
-    const bh=(box.h-gap*(bands.length-1))*natural[i]/total,slot=box.w/band.length;
-    for(const [j,{q,im}] of band.entries()){const cap=q.sourceManual?.kind==='procedure-photo'?.22:0,f=big(im.w,im.h,Math.max(.1,slot-gap),Math.max(.1,bh-cap)),x=box.x+j*slot+(slot-f.w)/2,y=top+(bh-cap-f.h)/2;placed.push({q,im,f,x,y,captionY:top+bh-cap});}top+=bh+gap;
+    const bh=natural[i]*scale,slot=box.w/band.length;
+    for(const [j,{q,im}] of band.entries()){const f=big(im.w,im.h,Math.max(.1,slot-gap),Math.max(.1,bh)),x=box.x+j*slot+(slot-f.w)/2,y=top;placed.push({q,im,f,x,y,captionY:top+bh});}top+=bh+caps[i]+gap;
    }return placed;
   }
   async function sourceSlides(e){
@@ -111,7 +111,10 @@
    const total={x:.45,y:1.05,w:12.4,h:6.15},gap=.25,em=sourceFont/72,capacity=h=>Math.max(1,Math.floor(h/(em*1.35))),text=texts.join('\n'),frames=[];
    for(const q of media){const im=/^data:image\/(png|jpeg);/.test(q.data)?{data:q.data,w:q.w,h:q.h}:await render(q,C,false);frames.push({q,im});}
    const candidates=[];
-   const candidate=(imageBox,textBox)=>{const placed=imageBox?sourceMediaPlan(frames,imageBox):[],rows=sourceLines(text,textBox.w),count=capacity(textBox.h),overflow=Math.max(0,rows.length-count),area=placed.reduce((n,p)=>n+p.f.w*p.f.h,0);candidates.push({placed,textBox,rows,count,overflow,area});};
+   const candidate=(imageBox,textBox)=>{
+    const placed=imageBox?sourceMediaPlan(frames,imageBox):[];
+    if(imageBox&&imageBox.x===textBox.x&&placed.length){const bottom=Math.max(...placed.map(p=>Math.max(p.y+p.f.h,p.q.sourceManual?.kind==='procedure-photo'?p.captionY+.22:0))),y=bottom+gap;textBox={...textBox,y,h:Math.max(.1,total.y+total.h-y)};}
+    const rows=sourceLines(text,textBox.w),count=capacity(textBox.h),overflow=Math.max(0,rows.length-count),area=placed.reduce((n,p)=>n+p.f.w*p.f.h,0);candidates.push({placed,textBox,rows,count,overflow,area});};
    if(!frames.length)candidate(null,total);
    else {
     // Explore physical panel sizes at a font-sized increment. No fixed
@@ -122,10 +125,10 @@
    }
    const chosen=candidates.sort((a,b)=>a.overflow-b.overflow||b.area-a.area)[0],slide=ppt.addSlide();addHeader(slide,e.title);
    for(const p of chosen.placed){slide.addImage({data:p.im.data,x:p.x,y:p.y,w:p.f.w,h:p.f.h});nativeMarks(ppt,slide,p.q,C,p.x,p.y,p.f,fontFace,null,undefined,undefined,true);if(p.q.sourceManual?.kind==='procedure-photo')slide.addText(p.q.title,{x:p.x,y:p.captionY,w:p.f.w,h:.2,fontFace,fontSize:12,color:'172B40',align:'center',margin:0});}
-   sourceText(slide,chosen.rows.slice(0,chosen.count),chosen.textBox);
+   sourceText(slide,chosen.rows.slice(0,chosen.count),chosen.textBox,s.sourceManual.kind==='procedure');
    // Reflow the remaining actual source paragraphs at the continuation's
    // full width; do not carry artificial narrow-panel line breaks forward.
-   const rest=chosen.rows.slice(chosen.count);if(rest.length){const more=sourceLines(rest.map(r=>r.text+(r.breakAfter?'\n':'')).join('').trimEnd(),total.w),n=capacity(total.h);for(let i=0;i<more.length;i+=n){const next=ppt.addSlide();addHeader(next,e.title+'（續）');sourceText(next,more.slice(i,i+n),total);}}
+   const rest=chosen.rows.slice(chosen.count);if(rest.length){const more=sourceLines(rest.map(r=>r.text+(r.breakAfter?'\n':'')).join('').trimEnd(),total.w),n=capacity(total.h);for(let i=0;i<more.length;i+=n){const next=ppt.addSlide();addHeader(next,e.title+'（續）');sourceText(next,more.slice(i,i+n),total,s.sourceManual.kind==='procedure');}}
   }
   for(const e of list){const s=e.step;if(s.sourceManual){if(!sourceSeen.has(s.id))await sourceSlides(e);continue;}if(s.kind!=='text'){const im=/^data:image\/(png|jpeg);/.test(s.data)?{data:s.data,w:s.w,h:s.h}:await render(s,C,false),slide=ppt.addSlide();addHeader(slide,e.title);const group=C.teachingCallouts(s,effectiveNumbers(s,C)),f=big(im.w,im.h,12.5,6.15/(1+(group?.height||0))),x=(13.333-f.w)/2,y=1+(6.15-f.h*(1+(group?.height||0)))/2;slide.addImage({data:im.data,x,y,w:f.w,h:f.h});
     nativeMarks(ppt,slide,s,C,x,y,f,fontFace);
