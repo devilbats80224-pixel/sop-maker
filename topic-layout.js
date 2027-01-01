@@ -107,7 +107,7 @@ function compactSOPTopic(topic,doc){
 const projectedSourceMarks=new WeakSet();
 function topicMedia(topic,doc){
  const C=core(),pairKeys=new Set((topic.steps||[]).map(s=>s.evidence).filter(Boolean)),firstImages=new Set(topic.firstImageIds??topic.imageIds??[]),emittedPreparation=new Set();
- const media=(topic.imageIds||[]).map(id=>doc.steps.find(s=>s.id===id)).filter(Boolean).map(s=>({...s,topicOwnsManual:firstImages.has(s.id),marks:s.marks.filter(m=>pairKeys.has(m.observed?.batchPairKey)||firstImages.has(s.id)&&(!m.observed?.batchPairKey||m.observed?.contextStale===true)).flatMap(m=>{const rule=topic.presentationRules?.get(m.observed?.batchPairKey),row=topic.steps.find(r=>r.evidence===m.observed?.batchPairKey);if(rule&&!row?.imageIds.includes(s.id))return [];const role=annotationRole(m);if(rule?.omitStatus&&role==='result')return [];const q={...m,topicMarkId:s.id+":"+m.id,topicRole:rule?.preparation?'action':role};if(rule?.preparation){const key=s.id+':'+m.observed.batchPairKey;if(emittedPreparation.has(key))return [];emittedPreparation.add(key);q.text=rule.text;if(q.label&&q.text.length>m.text.length){const size=C.labelSize(q.text,s.w,s.h,q,q.label.w);if(size.h>q.label.h)q.label=null;}projectedSourceMarks.add(q);}return [q];})}));
+ const media=(topic.imageIds||[]).map(id=>doc.steps.find(s=>s.id===id)).filter(Boolean).map(s=>({...s,topicOwnsManual:firstImages.has(s.id),marks:s.marks.filter(m=>pairKeys.has(m.observed?.batchPairKey)||firstImages.has(s.id)&&(!m.observed?.batchPairKey||m.observed?.contextStale===true)).flatMap(m=>{const rule=topic.presentationRules?.get(m.observed?.batchPairKey),row=topic.steps.find(r=>r.evidence===m.observed?.batchPairKey);if(rule&&!row?.imageIds.includes(s.id))return [];const role=annotationRole(m);if(rule?.omitStatus&&role==='result')return [];const q={...m,topicMarkId:s.id+":"+m.id,topicRole:rule?.preparation?'action':role};if(rule?.preparation){const key=s.id+':'+m.observed.batchPairKey+':'+JSON.stringify(m.rect)+':'+m.text;if(emittedPreparation.has(key))return [];emittedPreparation.add(key);const group=s.marks.filter(a=>a.observed?.batchPairKey===m.observed.batchPairKey),row=doc.batchReview?.find(a=>a.key===m.observed.batchPairKey),before=doc.steps.find(a=>a.id===row?.beforeId),input=before?.marks.filter(a=>a.observed?.batchPairKey===m.observed.batchPairKey&&a.observed?.topicRole==='input'&&JSON.stringify(a.rect)===JSON.stringify(m.rect));q.text=group.length>1?(input?.length===1?input[0].text:m.text):rule.text;if(q.label&&q.text.length>m.text.length){const size=C.labelSize(q.text,s.w,s.h,q,q.label.w);if(size.h>q.label.h)q.label=null;}if(originalSourceMark(m)&&m.autoFontSize===true)q.observed={...q.observed,batchOriginal:C.teachingSnapshot(q)};projectedSourceMarks.add(q);}return [q];})}));
  const all=media.flatMap(s=>s.marks),numbers=C.markNumbers(all);let at=0;
  return media.map(s=>({...s,marks:s.marks.map(m=>{const copy={...m,topicNumber:numbers[at++]};projectionNumbers.set(copy,copy.topicNumber);if(projectedSourceMarks.has(m))projectedSourceMarks.add(copy);return copy;})}));
 }
@@ -231,11 +231,26 @@ function exportPlan(topic,doc,{width=1120,height=800,measure,separateEvidence=fa
  const sourceRows=[...pairMap.values()].filter(x=>separateEvidence||!covered.has(x.evidence));for(const s of media){if(!s.topicOwnsManual)continue;let note=s.note||'';for(const n of s.batchSourceNotes||[])if(typeof n.segment==='string'&&note.includes(n.segment)){if(observationSegment(s,n))sourceRows.push({rowId:'observation:'+s.id,number:null,action:n.segment.trim(),result:'',role:'summary',imageIds:[s.id]});note=note.replace(n.segment,'');}if(note.trim())sourceRows.push({rowId:'manual-note:'+s.id,number:null,action:note.trim(),result:s.batchEditedStale?'保留使用者修改的說明；原圖片順序已變更，請核對適用性。':'',role:'summary',imageIds:[s.id]});}
  return jointImagePages(topic,media,[...sourceRows,...annotations],{width,height,measure});
 }
+// Mixed export keeps the real screenshot topic planner and the separate
+// authored-PDF source groups. Manual reference insertion is not an operation
+// transition and must not erase a previously edited screenshot topic.
+function mixedExportBlocks(doc){
+ const all=doc.steps||[],positions=new Map(all.map((s,i)=>[s.id,i])),ordinary={...doc,steps:all.filter(s=>!s.sourceManual)},blocks=[];
+ for(const topic of draftTopics(ordinary)){
+  const ids=topic.imageIds.length?topic.imageIds:topic.key.startsWith('text:')?[topic.key.slice(5)]:[];
+  const position=Math.min(...ids.map(id=>positions.get(id)??Infinity));
+  if(Number.isFinite(position))blocks.push({kind:'topic',topic,doc:ordinary,position});
+ }
+ for(const steps of core().stepGroups(all)){
+  const manual=steps.filter(s=>s.sourceManual);if(manual.length)blocks.push({kind:'manual',steps:manual,position:positions.get(manual[0].id)});
+ }
+ return blocks.sort((a,b)=>a.position-b.position);
+}
 function browserMeasure(text,width,px=19){
  if(typeof document==='undefined')throw Error('Actual browser text measurement required');
  const canvas=browserMeasure.canvas||(browserMeasure.canvas=document.createElement('canvas')),ctx=canvas.getContext('2d');ctx.font=px+'px system-ui, sans-serif';
  let lines=0;for(const line of String(text).split('\n')){let acc='';lines++;for(const c of Array.from(line)){if(acc&&ctx.measureText(acc+c).width>width-24){lines++;acc='';}acc+=c;}}
  return lines*px*1.45;
 }
-const api={draftTopics,compactSOPTopic,omitRepeatedTopicBoundary,planPages,topicMedia,annotationRole,exportPlan,browserMeasure,projectionNumber};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SopTopicLayout=api;
+const api={mixedExportBlocks,draftTopics,compactSOPTopic,omitRepeatedTopicBoundary,planPages,topicMedia,annotationRole,exportPlan,browserMeasure,projectionNumber};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SopTopicLayout=api;
 })(globalThis);

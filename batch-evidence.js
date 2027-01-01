@@ -1,7 +1,7 @@
 (function(root){
  'use strict';
  const G=typeof module==='object'&&module.exports?require('./guide-action-reference.js'):root.SopGuideActionReference,hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/u.test(x),img=s=>s?.kind!=='text'&&hex(s?.sha)&&typeof s.id==='string',key=(a,b)=>JSON.stringify([a.id,a.sha,b.id,b.sha]);
- const adjacent=(a,b)=>img(a)&&img(b)&&!(a.sourceTopicId&&b.sourceTopicId&&a.sourceTopicId!==b.sourceTopicId);
+ const adjacent=(a,b)=>img(a)&&img(b)&&!a.sourceManual&&!b.sourceManual&&!(a.sourceTopicId&&b.sourceTopicId&&a.sourceTopicId!==b.sourceTopicId);
  const observationKey=s=>JSON.stringify(['photo-observation',s.id,s.sha]);
  const pairKeys=steps=>new Set(steps.slice(1).flatMap((b,i)=>adjacent(steps[i],b)?[key(steps[i],b)]:[]));
  function plan(steps,guide,photo){

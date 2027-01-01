@@ -1,0 +1,117 @@
+{
+  "schema": "exact-source-reviewed-ui-antecedents-v1",
+  "rows": [
+    {
+      "edition": "4f74d88ed8030adbb936d67c044069529dcc050c03f96acb92bef320d00b4e5f",
+      "page": 1,
+      "sourceSHA": "ff5ac3129f116e3608036283f62986ec48dc2078734f512d29f0743024b213b9",
+      "currentTargetSHA": "f6103e842c979c5b2e3dbfdd05b72f8e7c0a9745a10139111e28891eb53e14ed",
+      "targetSHA": "155bc93ac1775443dd766376d9ddf519926779d87d657f70e89dedca844f8616",
+      "reviewSHA": "c61cdb3c50e9ad8a12c9a10be09fecbeef3eda6fe392810f8be2462fa499e37d"
+    },
+    {
+      "edition": "4f74d88ed8030adbb936d67c044069529dcc050c03f96acb92bef320d00b4e5f",
+      "page": 2,
+      "sourceSHA": "ddadd22d90f5c2cd8ff9958231c03731e5a8e2d8c049505aa6e35052c645a7cf",
+      "currentTargetSHA": "a0b564c3c4277d7923d3165d6c2d3e67cef6744301de71246713240940c28eca",
+      "targetSHA": "1d3753761be91433be9bcd396cc8bfb949677d495a5a726bd004cd1d8614ef15",
+      "reviewSHA": "7aee23d5ed758f5669f4cb81d0936eaa2f9cfa4f060b8b5340dd2781e5f640ab"
+    },
+    {
+      "edition": "4f74d88ed8030adbb936d67c044069529dcc050c03f96acb92bef320d00b4e5f",
+      "page": 3,
+      "sourceSHA": "75a1b58beeac1a3ce0d07f2fd0e20e14dddd7295fb2e672b0193e625c50dad10",
+      "currentTargetSHA": "a0b564c3c4277d7923d3165d6c2d3e67cef6744301de71246713240940c28eca",
+      "targetSHA": "2fb85c5f710c97ce446163db600c89ab90de060c2288dea3c7f02e6e7eceb516",
+      "reviewSHA": "8b2290f41af300b2eb6d5e6d435b857b13c13199adc7795982d6a88e1363be36"
+    },
+    {
+      "edition": "4f74d88ed8030adbb936d67c044069529dcc050c03f96acb92bef320d00b4e5f",
+      "page": 4,
+      "sourceSHA": "d596b430a7127d2698c6058427c44c4eeb136011ce78a3678404b0feb6cdca38",
+      "currentTargetSHA": "b9b058c2fc358c1deb4e29abab02ea56af6a72830073611c537a8622effdb35a",
+      "targetSHA": "0ba15560cfc51bb6fe2d5287da91b62dcf83a33bf9f1488f4ecdfffc6e7ae883",
+      "reviewSHA": "a61fdd86d1df676245c3b44b0c5b83a0cec2272d2232af1cf4ab63ba6ac5ddf1"
+    },
+    {
+      "edition": "4f74d88ed8030adbb936d67c044069529dcc050c03f96acb92bef320d00b4e5f",
+      "page": 5,
+      "sourceSHA": "332461c1e8c076552816ad545fa816101f0eb7a0ebc91397b7b5e73417328f60",
+      "currentTargetSHA": "d29d53376bbd4ca454b6dc2e9dc8ca56e6a6418d3018f278b4b37d063c3bb3fe",
+      "targetSHA": "3aa63d4bf895cdb6a0bf2f3e0f5ca8d9116c7be73cdab0dc7efb73129af45ef8",
+      "reviewSHA": "4012d3a84056256a2b44ad50154fec1bf9e4b2a2e82b2c3f2b18681dbd4edaaa"
+    },
+    {
+      "edition": "4f74d88ed8030adbb936d67c044069529dcc050c03f96acb92bef320d00b4e5f",
+      "page": 6,
+      "sourceSHA": "f3af961672335de605122a95c276569849974d61324a2747bd150d7b4849309f",
+      "currentTargetSHA": "cdd159d3c16e18e53b52e3a653036a7d4ae269f70036188c6fc966b194041a83",
+      "targetSHA": "0f6e1402bbf9be4553376d7b2481d2e174ab6b1bf9a1f2829215dd35f68f5514",
+      "reviewSHA": "b09ff19750561a9ff29e3ff22a82c3faa8d965ca84a771cc54dd74bda6336326"
+    },
+    {
+      "edition": "4f74d88ed8030adbb936d67c044069529dcc050c03f96acb92bef320d00b4e5f",
+      "page": 6,
+      "sourceSHA": "756f2dd5e8ce584a82d1c6ce3a89e90f36d6dac1d6acb0c5cfd231d72f1a95d9",
+      "currentTargetSHA": "aa12963eda4270a8acd14fa6466e550d67ade6a7b154e7445c90a2a60f3c5849",
+      "targetSHA": "80b1131551fb40ca44ee7a2e1f1c95bcd4f32e1e1a8d7478dfbd2a4beca65510",
+      "reviewSHA": "b09ff19750561a9ff29e3ff22a82c3faa8d965ca84a771cc54dd74bda6336326"
+    },
+    {
+      "edition": "4f74d88ed8030adbb936d67c044069529dcc050c03f96acb92bef320d00b4e5f",
+      "page": 8,
+      "sourceSHA": "343fdcc48b6c6812d9ac606521892c10b04f09566614834dcadd0e02f0607420",
+      "currentTargetSHA": "aa03039974712ca69df9f5f1ebb490f5f3872c79d6c73fa84d7cdc8db22de83d",
+      "targetSHA": "c6b8962b74f5f70e91063499e243d8e40b14af0039b8eae73da5fff063308d4d",
+      "reviewSHA": "1f86e8cc309ab02b7801f4a56095c6d1ba37c06b9859d5a1a1e1ed74197d47a5"
+    },
+    {
+      "edition": "4f74d88ed8030adbb936d67c044069529dcc050c03f96acb92bef320d00b4e5f",
+      "page": 9,
+      "sourceSHA": "de8b119aebae1acd1dd060e6a06004f6fa1fced70cb86a62f7b1dd20bc821a2e",
+      "currentTargetSHA": "a37c72abf6fb9d4eb4f907515c7346178673d96a12aeb953ba73610d55b8f883",
+      "targetSHA": "76aacce17250b61d877749b735fd862137de6b9ced14dde012a41f2680fbd4d9",
+      "reviewSHA": "34097ee5603d0bb6a74b4cdaf83523c8e5cd94500040f4fbf6b81dba7e078dfe"
+    },
+    {
+      "edition": "4f74d88ed8030adbb936d67c044069529dcc050c03f96acb92bef320d00b4e5f",
+      "page": 10,
+      "sourceSHA": "ce4fea8768c96d711d57a8985218497365100582ecc7c18a569166d75d989a73",
+      "currentTargetSHA": "f24f0ba529b401b9697bb7cc8858d47ede6cd886d1a4c3242479567074561a38",
+      "targetSHA": "d763e7ea57854bac8a14e9b202806b16c74757a64cad356442015fb772edf650",
+      "reviewSHA": "0137976015e9c7231a31b60bced3619434a40f87be89bdc52a2e6830ed953f0b"
+    },
+    {
+      "edition": "4f74d88ed8030adbb936d67c044069529dcc050c03f96acb92bef320d00b4e5f",
+      "page": 11,
+      "sourceSHA": "bf13bc44b34b421475188a9233cb87e872c713d06ae66b5ae5ed46cce4318fea",
+      "currentTargetSHA": "5c0567e55a6c6c4b6bba1294a400a9b7497e2e7b8e4f8854b4a16c9d203d0c01",
+      "targetSHA": "1c108ef04df3290fd6fa1db200336ef317a9f0084ec864a984fd3ca8cb00def2",
+      "reviewSHA": "f1b90aac080b8de83ebbcabb00b419fa4b6591ff5f8f7db8a66e7d05a0bf5a8c"
+    },
+    {
+      "edition": "4f74d88ed8030adbb936d67c044069529dcc050c03f96acb92bef320d00b4e5f",
+      "page": 13,
+      "sourceSHA": "19a9e3f70f94608cffa240d5f33f474056afc99561b7826e18709ba259104054",
+      "currentTargetSHA": "9d0981e65e5de1f4f011b37c08213b0fffca5e9aa7fe469fb64d5b4584794436",
+      "targetSHA": "40f922e9793696bbfa4be710502c57aace0425667652217da0fedf4b0f25a1a4",
+      "reviewSHA": "e3b35ffa06638de4220471efc529895e0f3563a9b490b736ae638b368ba54393"
+    },
+    {
+      "edition": "4f74d88ed8030adbb936d67c044069529dcc050c03f96acb92bef320d00b4e5f",
+      "page": 14,
+      "sourceSHA": "e56d4c8d5db95f0885f2c12a283163fbace36384708e8d5c83a8a01f23e79aa4",
+      "currentTargetSHA": "48c92c44ddedaea32f701166937ee511023093850e7eaef96ca24aebf300b124",
+      "targetSHA": "7369ec8739f38dd9d533024e7d189a8cd5f9c9b398f2ea20f940e3faee573ea4",
+      "reviewSHA": "d673aad20836c13edd5266ac7a981aeb5bcb805759f30b312bca243a8a354687"
+    },
+    {
+      "edition": "4f74d88ed8030adbb936d67c044069529dcc050c03f96acb92bef320d00b4e5f",
+      "page": 15,
+      "sourceSHA": "27a1fb4cd1e435d600741ee96a53a3583ab5b9d4cc6be4578816c7d62c2ecf2e",
+      "currentTargetSHA": "dee2989fd9b76891d8bcbdea4a8f140216439b9f73f6206fb0979cc64b8ddbb9",
+      "targetSHA": "4f56a64e3f6dfd28010648c9dfc71c6580ada4debf6d2d86a8e8817b1cf20acf",
+      "reviewSHA": "f8785961d5e6c4abef799238bffbc6ed948026c1e7c27d0c2472e88632ae2fdf"
+    }
+  ]
+}

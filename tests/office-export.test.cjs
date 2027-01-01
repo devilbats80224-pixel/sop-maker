@@ -20,3 +20,47 @@ test('native PowerPoint outlines have deck-unique identities and explicit no-fil
  assert.equal(new Set(ids).size,6);assert.ok(ids.every(id=>Number(id)>19));assert.equal(new Set(names).size,6);assert.ok(names.includes('SOPRT_test_a_1')&&names.includes('SOPRT_test_b_1'));for(const t of texts){assert.match(t,/<a:off x="111" y="222"\/><a:ext cx="333" cy="444"\/>/);assert.match(t,/<a:noFill\/><a:ln w="22860">/);const shape=t.match(/<p:cNvPr id="(\d+)" name="SOP-S\d+-O3 Shape 2"/)[1];assert.ok(t.includes('<a:stCxn id="'+shape+'" idx="0"/>'));}
  assert.deepEqual(await out.file('ppt/media/image1.png').async('uint8array'),new Uint8Array([1,2,3]));assert.equal(await out.file('ppt/slideMasters/slideMaster1.xml').async('string'),'<p:cNvPr id="19" name="Master"/>');
 });
+
+test('combined editable PowerPoint preserves narrow site connectors and separate manual source panel without duplicating annotations',async()=>{
+ const vm=require('node:vm'),crypto=require('node:crypto'),C=require('../core.js'),O=require('../office-export.js'),Zip=require('../vendor/jszip.min.js');
+ // Use a tiny invented image solely to exercise native Office output. Actual
+ // source screenshots and manuals are verified in separate source cohorts.
+ const png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/XdcAAAAASUVORK5CYII=';
+ const sha=crypto.createHash('sha256').update(Buffer.from(png.split(',')[1],'base64')).digest('hex'),id=crypto.randomUUID;
+ const side={id:id(),kind:'image',title:'Site navigation',w:390,h:844,data:png,sha,note:'',marks:[{text:'氣體及對應偵測器等資料',rect:{x:.08461538461538462,y:.7014218009478673,w:.8205128205128205,h:.17654028436018956},label:{x:.24,y:.65,w:.51,h:.031,safe:false}},{text:'清空查詢',rect:{x:.7974358974358975,y:.48104265402843605,w:.14358974358974358,h:.052132701421800945},label:{x:.944,y:.481,w:.049,h:.034,safe:false}},{text:'查詢管理',rect:{x:.06,y:.54,w:.88,h:.054},label:{x:.3,y:.6,w:.3,h:.03,safe:true}}].map(m=>({...m,id:id(),kind:'rect',autoFontSize:true,fontSize:.035,observed:{draft:true}}))};
+ const note='原文步驟：確認測試來源圖說',manual={id:id(),kind:'image',title:'Documented source exercise',w:800,h:350,data:png,sha,note:'來源待核對',sourceManual:{kind:'procedure'},marks:[{id:id(),kind:'rect',text:note,rect:{x:.05,y:.1,w:.88,h:.3},autoFontSize:true,observed:{source:'manual-pdf-source-reference',draft:true}}]};
+ const sandbox={JSZip:Zip,console,TextEncoder,TextDecoder,Buffer,setTimeout,clearTimeout,Promise,process};
+ vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require.resolve('../vendor/pptxgen.min.js'),'utf8'),sandbox,{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
+ const doc={title:'Synthetic mixed source fixture',steps:[side,manual],trash:[]},out=await O.generate('pptx',doc,{C,Zip,Pptx:sandbox.PptxGenJS}),z=await Zip.loadAsync(out);
+ const slides=await Promise.all(Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).map(n=>z.file(n).async('string'))),gas=slides.find(x=>x.includes('氣體及對應偵測器等資料')&&x.includes('清空查詢')),source=slides.find(x=>x.includes(note)&&x.includes('<p:pic>'));
+ assert.ok(gas);assert.ok((gas.match(/Teaching edge connector/g)||[]).length>=4);assert.ok(source);assert.equal((source.match(/Teaching edge connector/g)||[]).length,0);assert.ok(source.includes('C00013'));assert.equal((source.match(new RegExp(note,'gu'))||[]).length,1);
+ const media=await Promise.all(Object.keys(z.files).filter(n=>n.startsWith('ppt/media/')&&!n.endsWith('/')).map(n=>z.file(n).async('nodebuffer').then(b=>crypto.createHash('sha256').update(b).digest('hex'))));assert.ok(media.every(h=>h===sha));
+});
+
+test('dense native source safety paragraphs use explicit measured line pitch and no implicit second wrap',async()=>{
+ const O=require('../office-export.js'),C=require('../core.js'),Zip=require('../vendor/jszip.min.js'),vm=require('node:vm');
+ global.JSZip=Zip;vm.runInThisContext(fs.readFileSync('./vendor/pptxgen.min.js','utf8'),{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
+ const d=C.fresh(),s=C.addTextStep(d);s.title='來源安全與待核對事項';s.note=Array.from({length:45},(_,i)=>'安全條件 '+(i+1)+'：不得改變已核對的原廠限制。').join('\n');s.sourceManual={kind:'review',sourceOnly:true,operationAuthority:false,automaticStore:false};
+ const raw=await O.generate('pptx',d,{C,Zip,Pptx:PptxGenJS}),z=await Zip.loadAsync(raw),slides=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>+a.match(/slide(\d+)/)[1]-+b.match(/slide(\d+)/)[1]);let out='';
+ for(const n of slides.slice(1)){const xml=await z.file(n).async('string'),shape=Array.from(xml.matchAll(/<p:sp>([\s\S]*?)<\/p:sp>/g),m=>m[1]).find(v=>v.includes('安全條件 '));assert.ok(shape);assert.match(shape,/<a:bodyPr[^>]*wrap="none"/);const pitch=Array.from(shape.matchAll(/<a:lnSpc><a:spcPts val="(\d+)"\/><\/a:lnSpc>/g),m=>+m[1]/100),rows=Array.from(shape.matchAll(/<a:t>(.*?)<\/a:t>/g),m=>m[1]);assert.equal(pitch.length,rows.length);const extent=shape.match(/<a:ext cx="\d+" cy="(\d+)"\/>/);assert.ok(extent&&pitch.reduce((a,b)=>a+b,0)<=+extent[1]/12700+.01);out+=rows.join('\n')+'\n';}
+ assert.equal(out.trim(),s.note);
+});
+
+test('edited screenshot topic title, action and result survive imported manual sections in every ordinary export',async()=>{
+ const C=require('../core.js'),T=require('../topic-layout.js'),O=require('../office-export.js'),Zip=require('../vendor/jszip.min.js'),vm=require('node:vm'),crypto=require('node:crypto');
+ const originalLayout=global.SopTopicLayout,originalMeasure=T.browserMeasure;global.SopTopicLayout=T;T.browserMeasure=(t,w)=>Math.max(1,Math.ceil(String(t).length/(w/10)))*20;
+ try{
+  const png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/XdcAAAAASUVORK5CYII=',sha=crypto.createHash('sha256').update(Buffer.from(png.split(',')[1],'base64')).digest('hex');
+  const image=(id,title)=>({id,kind:'image',title,sha,data:png,w:640,h:400,marks:[],note:''}),a=image('screen-before','原始畫面A'),b=image('screen-after','原始畫面B'),manual={...image('manual','手冊來源'),sourceManual:{kind:'procedure',operationAuthority:false,automaticStore:false},note:'來源安全條件不得遺漏'};
+  const doc={title:'Mixed document',steps:[a,b],batchReview:[{key:'exact-source',beforeId:a.id,afterId:b.id,source:'synthetic-source',status:'evidence-draft',basis:'fixture',action:'原始動作',result:'原始結果'}],trash:[]};
+  const topic=T.draftTopics(doc)[0];topic.title='使用者修改的標題';topic.edited=true;topic.steps[0].action='使用者修改的操作';topic.steps[0].result='使用者修改的結果';doc.topicDrafts=[topic];doc.steps.push(manual);
+  const before=JSON.stringify(doc),expected=[topic.title,topic.steps[0].action,topic.steps[0].result,manual.title,manual.note],html=C.exportHTML(doc);
+  for(const text of expected)assert.ok(html.includes(text),'HTML: '+text);assert.match(html,/class="sop-topic"/u);assert.match(html,/手冊來源/);
+  const sandbox={JSZip:Zip,console,TextEncoder,TextDecoder,Buffer,setTimeout,clearTimeout,Promise,process};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require.resolve('../vendor/pptxgen.min.js'),'utf8'),sandbox,{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
+  for(const format of ['pptx','docx','md']){
+   const bytes=await O.generate(format,doc,{C,Zip,Pptx:sandbox.PptxGenJS,renderImage:async s=>({data:s.data,w:s.w,h:s.h})}),z=await Zip.loadAsync(bytes),names=Object.keys(z.files).filter(n=>format==='pptx'?/^ppt\/slides\/slide\d+\.xml$/.test(n):n===(format==='docx'?'word/document.xml':'SOP.md')),body=(await Promise.all(names.map(n=>z.file(n).async('string')))).join('').replace(/<[^>]+>/gu,'');
+   for(const text of expected)assert.ok(body.includes(text),format+': '+text);
+  }
+  assert.equal(JSON.stringify(doc),before,'export must not modify source steps or user edits');
+ }finally{T.browserMeasure=originalMeasure;global.SopTopicLayout=originalLayout;}
+});
