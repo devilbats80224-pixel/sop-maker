@@ -3,8 +3,10 @@
 // is never evidence that a field operation actually occurred.
 (function(root){
  'use strict';
- const pin='39eb316ccfc7e88a2baf872d5690a9e11e08b219aac18cee7653811cee86b8e9';
+ const pin='db49bae3a5cc7669e5b9d12f3552730da1b2d8725e8dbee292fe7d6abba078b0';
  const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+ const validNumber=n=>Number.isSafeInteger(n)&&n>=0||typeof n==='string'&&/^(?:\d+(?:\.\d+)+\.?|\d+[.)]|[A-Za-z][.)])$/u.test(n);
+ const stepRole=r=>['indexed-source-step','printed-numbered-imperative'].includes(r);
  const validRect=r=>Array.isArray(r)&&r.length===4&&r.every(Number.isFinite)&&r[0]>=0&&r[1]>=0&&r[2]>0&&r[3]>0&&r[0]+r[2]<=1.00000001&&r[1]+r[3]<=1.00000001;
  const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),enc=new TextEncoder();
  function readCatalog(data,digest){
@@ -15,11 +17,11 @@
    for(const [i,p] of d.pages.entries()){
     if(p.page!==i+1||!hex(p.nativeSourceSHA)||!Number.isSafeInteger(p.heldCount)||p.heldCount<0||!Number.isSafeInteger(p.heldSafetyCount)||p.heldSafetyCount<0||p.heldSafetyCount>p.heldCount||!Array.isArray(p.rows)||p.sourceCount!==p.rows.length+p.heldCount||typeof p.sourceGeometryBound!=='boolean'||!Array.isArray(p.view)||p.view.length!==3||!p.view.every(Number.isFinite)||p.view[0]<=0||p.view[1]<=0||![0,90,180,270].includes(p.view[2]))throw Error('手冊來源頁不符');
     let prev=-1;for(const r of p.rows){
-     if(!Number.isSafeInteger(r.ordinal)||r.ordinal<=prev||r.ordinal>=p.sourceCount||!hex(r.sourceSHA)||!target.has(r.targetSHA)||!hex(r.evidenceSHA)||!['accepted-page-association','accepted-printed-literal','accepted-page-source-target'].includes(r.route)||r.route==='accepted-printed-literal'&&r.sourceSHA!==r.targetSHA||r.conceptRoles!==undefined&&(!Array.isArray(r.conceptRoles)||r.conceptRoles.some(k=>!['operation','purpose','condition','result'].includes(k)))||r.stepOwner!==undefined&&!Number.isSafeInteger(r.stepOwner))throw Error('手冊來源關聯不符');prev=r.ordinal;
-     if(r.step!==undefined&&(!p.sourceGeometryBound||!Number.isSafeInteger(r.step)||r.step<0||!Array.isArray(r.rect)||r.rect.length!==4||!r.rect.every(Number.isFinite)||r.rect[0]<0||r.rect[1]<0||r.rect[2]<=0||r.rect[3]<=0||r.rect[0]+r.rect[2]>1||r.rect[1]+r.rect[3]>1))throw Error('手冊步驟原文位置不符');
+     if(!Number.isSafeInteger(r.ordinal)||r.ordinal<=prev||r.ordinal>=p.sourceCount||!hex(r.sourceSHA)||!target.has(r.targetSHA)||!hex(r.evidenceSHA)||!['accepted-page-association','accepted-printed-literal','accepted-page-source-target'].includes(r.route)||r.route==='accepted-printed-literal'&&r.sourceSHA!==r.targetSHA||r.conceptRoles!==undefined&&(!Array.isArray(r.conceptRoles)||r.conceptRoles.some(k=>!['operation','purpose','condition','result'].includes(k)))||r.stepOwner!==undefined&&(!validNumber(r.stepOwner)||!hex(r.stepOwnerSHA)))throw Error('手冊來源關聯不符');prev=r.ordinal;
+     if(r.step!==undefined&&(!p.sourceGeometryBound||!validNumber(r.step)||!stepRole(r.stepRole)||!Array.isArray(r.rect)||r.rect.length!==4||!r.rect.every(Number.isFinite)||r.rect[0]<0||r.rect[1]<0||r.rect[2]<=0||r.rect[3]<=0||r.rect[0]+r.rect[2]>1||r.rect[1]+r.rect[3]>1))throw Error('手冊步驟原文位置不符');
     }
-    if(!Array.isArray(p.sourceStepNumbers)||p.sourceStepNumbers.some(n=>!Number.isSafeInteger(n))||!Array.isArray(p.procedures))throw Error('手冊步驟範圍不符');
-    for(const g of p.procedures){if(!Number.isSafeInteger(g.number)||!hex(g.ownerSourceSHA)||!p.sourceGeometryBound||!validRect(g.rect)||!Number.isSafeInteger(g.heldCount)||g.heldCount<0||!Array.isArray(g.rows)||!g.rows.length||new Set(g.rows).size!==g.rows.length||!g.rows.every(o=>p.rows.some(r=>r.ordinal===o&&r.stepOwner===g.number))||!p.rows.some(r=>r.step===g.number&&r.sourceSHA===g.ownerSourceSHA)||!Array.isArray(g.photos)||g.photos.some(f=>!validRect(f.rect)||!hex(f.assetSHA)||!hex(f.evidenceSHA)||typeof f.figure!=='string'))throw Error('手冊步驟來源關聯不符');}
+    if(!Array.isArray(p.sourceStepNumbers)||p.sourceStepNumbers.some(n=>!validNumber(n))||!Array.isArray(p.sourceSteps)||p.sourceSteps.length!==p.sourceStepNumbers.length||p.sourceSteps.some((r,i)=>r.number!==p.sourceStepNumbers[i]||!hex(r.sourceSHA)||!stepRole(r.role))||!Array.isArray(p.procedures))throw Error('手冊步驟範圍不符');
+    for(const g of p.procedures){if(!validNumber(g.number)||!stepRole(g.sourceRole)||!hex(g.ownerSourceSHA)||!p.sourceGeometryBound||!validRect(g.rect)||!Number.isSafeInteger(g.heldCount)||g.heldCount<0||!Array.isArray(g.rows)||!g.rows.length||new Set(g.rows).size!==g.rows.length||!g.rows.every(o=>p.rows.some(r=>r.ordinal===o&&r.stepOwner===g.number&&r.stepOwnerSHA===g.ownerSourceSHA))||!p.rows.some(r=>r.step===g.number&&r.sourceSHA===g.ownerSourceSHA&&r.stepRole===g.sourceRole)||!Array.isArray(g.photos)||g.photos.some(f=>!validRect(f.rect)||!hex(f.assetSHA)||!hex(f.evidenceSHA)||typeof f.figure!=='string'))throw Error('手冊步驟來源關聯不符');}
    }
    docs.set(d.sourceSHA,d);
   }
@@ -39,11 +41,11 @@
    // this actual source heading. Never infer from a neighboring image.
    let detail=r;if(/^(?:步驟|Step)\s*\d+[a-z]?\s*[:：.]?$/iu.test(r.translation.trim())){
     for(let i=r.ordinal+1;i<known.sourceCount;i++){
-     const q=known.rows.find(x=>x.ordinal===i);if(!q||q.step!==undefined||q.stepOwner!==r.step)break;
+     const q=known.rows.find(x=>x.ordinal===i);if(!q||q.step!==undefined||q.stepOwner!==r.step||q.stepOwnerSHA!==r.sourceSHA)break;
      if(!q.caption&&q.conceptRoles?.includes('operation')){detail=q;break;}
     }
    }
-   return {rect:{x:r.rect[0],y:r.rect[1],w:r.rect[2],h:r.rect[3]},text:detail.translation,step:r.step,sourceSHA:r.sourceSHA,targetSHA:r.targetSHA,detailSourceSHA:detail.sourceSHA,detailTargetSHA:detail.targetSHA};
+   return {rect:{x:r.rect[0],y:r.rect[1],w:r.rect[2],h:r.rect[3]},text:detail.translation,step:r.step,stepRole:r.stepRole,sourceSHA:r.sourceSHA,targetSHA:r.targetSHA,detailSourceSHA:detail.sourceSHA,detailTargetSHA:detail.targetSHA};
   });
   const procedures=known.procedures.map((group,i)=>{
    const members=known.rows.filter(r=>group.rows.includes(r.ordinal)),baseMark=marks.find(r=>r.sourceSHA===group.ownerSourceSHA),detail=members.find(r=>r.sourceSHA===baseMark?.detailSourceSHA&&r.targetSHA===baseMark?.detailTargetSHA);
@@ -56,10 +58,10 @@
    if(mark&&incomplete){mark={...mark,text:'原文步驟 '+group.number};selected=[];}
    else if(mark&&selected.length>1)mark={...mark,text:selected.map(r=>r.translation).join('\n'),detailMembers:selected.map(r=>[r.sourceSHA,r.targetSHA])};
    const note='原廠手冊第 '+p+' 頁 · 原文步驟 '+group.number+'（非現場操作證明）\n'+members.filter(r=>!selected.includes(r)&&!(r.step!==undefined&&/^(?:步驟|Step)\s*\d+\s*[:：.]?$/iu.test(r.translation))).map(r=>r.translation).join('\n')+(group.heldCount||incomplete?'\n［'+(group.heldCount?group.heldCount+' 個同一步驟原文項目待核對；':'')+(incomplete?'原文段落未完整閉合；':'')+'須對照附錄原圖與安全條件］':'');
-   return {key:String(i),number:group.number,rect:group.rect,photos:group.photos,mark,note,held:group.heldCount>0||incomplete};
+   return {key:String(i),number:group.number,sourceRole:group.sourceRole,ownerSourceSHA:group.ownerSourceSHA,rect:group.rect,photos:group.photos,mark,note,held:group.heldCount>0||incomplete};
   });
   const covered=new Set(known.procedures.flatMap(g=>g.rows)),conditions=known.rows.filter(r=>!covered.has(r.ordinal)&&(r.safetyReference||r.conceptRoles?.includes('condition')||r.conceptRoles?.includes('purpose'))).map(r=>r.translation),context=known.rows.filter(r=>!covered.has(r.ordinal)&&r.conceptRoles?.length).map(r=>r.translation);
-  const summary={page:p,held:known.heldCount>0,heldCount:known.heldCount,heldSafetyCount:known.heldSafetyCount,conditions,context,omittedSteps:known.sourceStepNumbers.filter(n=>!known.procedures.some(g=>g.number===n))};
+  const summary={page:p,held:known.heldCount>0,heldCount:known.heldCount,heldSafetyCount:known.heldSafetyCount,conditions,context,omittedSteps:known.sourceSteps.filter(r=>!known.procedures.some(g=>g.ownerSourceSHA===r.sourceSHA)).map(r=>r.number)};
   const role=marks.length?'原文已編號步驟':known.rows.some(r=>r.conceptRoles?.includes('operation'))?'未編號操作相關原文':'背景、規格及原文參考';
   return {title:'原廠／公開手冊第 '+p+' 頁 · '+role+(known.heldCount?'（部分待核對）':''),note:'原始手冊內容參考（非現場操作／完成證明）\n'+lines.join('\n'),marks,procedures,summary,held:known.heldCount>0};
 
@@ -107,7 +109,7 @@
  }
  function addToDocument(doc,draft,C,index=doc.steps.length){
   const added=[];
-  const stamp=(step,row)=>{const m=C.addMark(step,row.rect,true);if(!m)return;m.text=row.text;if(row.step>0){m.numberMode='custom';m.customNumber=row.step;}else m.numberMode='none';m.observed={source:'manual-pdf-source-reference',imageSHA:step.sha,sourceSHA:row.sourceSHA,targetSHA:row.targetSHA,detailSourceSHA:row.detailSourceSHA,detailTargetSHA:row.detailTargetSHA,detailMembers:row.detailMembers,label:'原始手冊來源'};m.observed.manualGeometry=C.teachingSnapshot(m);};
+  const stamp=(step,row)=>{const m=C.addMark(step,row.rect,true);if(!m)return;m.text=row.text;if(Number.isSafeInteger(row.step)&&row.step>0){m.numberMode='custom';m.customNumber=row.step;}else m.numberMode='none';m.observed={source:'manual-pdf-source-reference',imageSHA:step.sha,sourceSHA:row.sourceSHA,targetSHA:row.targetSHA,detailSourceSHA:row.detailSourceSHA,detailTargetSHA:row.detailTargetSHA,detailMembers:row.detailMembers,printedStep:row.step,label:'原始手冊來源'};m.observed.manualGeometry=C.teachingSnapshot(m);};
   const add=(page,asset,title,note,{kind='reference',number=null,marks=[],groupId=null}={})=>{
    const existing=doc.steps.find(s=>!C.isText(s)&&s.sha===asset?.sha);
    const sourceManual={...page.sourceManual,kind,number,...(kind==='reference'?{summary:page.summary}:{}),originalPageSHA:page.sha,imageSHA:asset?.sha??null,originalNote:note,...(asset?.pixelRect?{pixelRect:asset.pixelRect}:{})};
@@ -120,7 +122,7 @@
   // source page is still retained exactly once; a crop is not a new photo or
   // evidence of execution. Background and parts pages are not numbered steps.
   for(const page of draft.pages)for(const g of page.procedures||[]){
-   const crop=page.crops?.[g.key+':body'],groupId=C.uid(),label=(page.sourceManual.sourceId||'原文')+' · 原文步驟 '+g.number+(g.held?'（待核對）':''),marks=[];
+   const crop=page.crops?.[g.key+':body'],groupId=C.uid(),label=(page.sourceManual.sourceId||'原文')+' · 原文步驟 '+g.number+(g.sourceRole==='printed-numbered-imperative'?' · 第 '+page.sourceManual.page+' 頁':'')+(g.held?'（待核對）':''),marks=[];
    if(crop&&g.mark){const b=crop.pixelRect,r=g.mark.rect,x=(r.x*page.w-b.x)/b.w,y=(r.y*page.h-b.y)/b.h,w=r.w*page.w/b.w,h=r.h*page.h/b.h;if(x>=0&&y>=0&&x+w<=1.00001&&y+h<=1.00001)marks.push({...g.mark,rect:{x,y,w,h}});}
    const note=(g.mark?.text?g.mark.text+'\n':'')+g.note;
    const step=add(page,crop,label,note,{kind:'procedure',number:g.number,marks,groupId:crop?groupId:null});

@@ -23,6 +23,7 @@ concepts={(r['sourceId'],r['page'],r['sourceSHA256'],r['translationSHA256']):r f
 literals=read(a.literal_pins);assert literals['schema']=='exact-existing-printed-literal-policy-v1' and literals['packSHA']==H(a.pack.read_bytes());literal={(r['edition'],r['page'],r['sourceSHA']):r['role'] for r in literals['pins']}
 targets={};docs=[];counts=collections.Counter()
 safety=re.compile(r'\b(?:warning|caution|danger|safety|important|never|must|shall|do not|not allowed|only after|lockout|before proceeding|unless|until|required)\b',re.I)
+from manual_pdf_numbered_source import numbered_source,numbered_operation
 def rect(unit,view):
  # PDF.js native extraction coordinates are original PDF units. Normalize
  # using exact stored affine source page transform, not painted target pixels.
@@ -40,11 +41,27 @@ for d in index:
  id=d['sourceId']; edition=d['sourceSHA']; arc=pack[id];planned=plan_docs[id]
  assert edition==arc['rawSHA']==planned['sha'] and d['sourceBytes']==arc['rawBytes'] and d['pageCount']==arc['pages']==planned['documentPages']
  eps={p['page']:p for p in planned['selectedEvidence']};pages=[]
+ # A numbered parent section is organizational context when actual
+ # authored descendants exist; don't mint it as an extra operation.
+ printed_labels={q[0].rstrip('.') for n in arc['nativeSkeleton'] for u in n['units'] if (q:=numbered_source(u['orig']))}
+ parent_labels={n for n in printed_labels if '.' in n and any(m.startswith(n+'.') for m in printed_labels if m!=n)}
  for p in d['pages']:
   n=p['page']; b=arc['body'][n-1];native=arc['nativeSkeleton'][n-1];units=[u['orig'] for u in native['units']]
   shape=H(J(units))==p['nativeSourceSHA']
   baseline=collections.Counter(tuple(r) for r in eps.get(n,{}).get('bodyMembers',[]))
-  step_pins={st['sourceSHA']:st for st in p['steps'] if shape and st['ordinal']<len(units) and H(units[st['ordinal']])==st['sourceSHA'] and units.count(units[st['ordinal']])==1}
+  legacy_steps=[dict(q,role='indexed-source-step') for q in p['steps']]
+  # Prefer the independently retained explicit Step roster. If the page has
+  # none, recover genuine alternative printed numbering directly from exact
+  # current source native members, not from translated prose, page numbers,
+  # or visual order.
+  alternate=[];boundaries=[]
+  if shape and not legacy_steps:
+   for oi,u in enumerate(units):
+    if numbered_source(u):boundaries.append(oi)
+    n0=numbered_operation(u)
+    if n0 is not None and n0.rstrip('.') not in parent_labels and units.count(u)==1:alternate.append({'ordinal':oi,'number':n0,'sourceSHA':H(u),'role':'printed-numbered-imperative'})
+  source_steps=legacy_steps or alternate
+  step_pins={st['sourceSHA']:st for st in source_steps if shape and st['ordinal']<len(units) and H(units[st['ordinal']])==st['sourceSHA'] and units.count(units[st['ordinal']])==1}
   rows=[];held=0;heldSafety=0
   for i,(s,z) in enumerate(zip(b['lines'],b['result'])):
    sh,zh=H(s),H(z);key=(edition,n,sh);concept=(id,n,sh,zh)
@@ -71,23 +88,26 @@ for d in index:
    if (id,n,sh,zh) in concepts:
     row['conceptRoles']=list(dict.fromkeys(q['kind'] for q in concepts[concept]['roles']));counts['concept']+=1
    if shape and units.count(s)==1:
-    own=next((q for q in reversed(p['steps']) if q['ordinal']<=units.index(s)),None)
-    if own and own['sourceSHA'] in step_pins:row['stepOwner']=own['number']
+    ordinal=units.index(s)
+    own=next((q for q in reversed(source_steps) if q['ordinal']<=ordinal),None)
+    if own and own['role']=='printed-numbered-imperative' and any(own['ordinal']<x<=ordinal for x in boundaries):own=None
+    if own and own['sourceSHA'] in step_pins:row['stepOwner']=own['number'];row['stepOwnerSHA']=own['sourceSHA']
     if any(q['sourceSHA']==sh for q in p['captions']):row['caption']=True
 
    if sh in step_pins and b['lines'].count(s)==1:
     st=step_pins[sh];r=rect(native['units'][st['ordinal']],native['view'])
-    if r is not None:row['step']=st['number'];row['rect']=r;counts['markedSteps']+=1
+    if r is not None:row['step']=st['number'];row['rect']=r;row['stepRole']=st['role'];counts['markedSteps']+=1
    rows.append(row)
   # Missing and changed source members remain explicit gaps; no invented
   # action, no previous picture/output, no operation/learning authority.
   procedures=[]
   if shape:
-   for j,st in enumerate(p['steps']):
-    start=st['ordinal'];end=p['steps'][j+1]['ordinal'] if j+1<len(p['steps']) else len(units)
-    selected=[r for r in rows if r.get('stepOwner')==st['number']]
-    marker=next((r for r in selected if r.get('step')==st['number']),None)
-    if not marker or not any(not r.get('caption') and r['ordinal']!=marker['ordinal'] and 'operation' in r.get('conceptRoles',[]) for r in selected):continue
+   for j,st in enumerate(source_steps):
+    start=st['ordinal'];end=source_steps[j+1]['ordinal'] if j+1<len(source_steps) else len(units)
+    if st['role']=='printed-numbered-imperative':end=min([end]+[x for x in boundaries if x>start])
+    selected=[r for r in rows if r.get('stepOwnerSHA')==st['sourceSHA']]
+    marker=next((r for r in selected if r.get('step')==st['number'] and r['sourceSHA']==st['sourceSHA']),None)
+    if not marker or (st['role']=='indexed-source-step' and not any(not r.get('caption') and r['ordinal']!=marker['ordinal'] and 'operation' in r.get('conceptRoles',[]) for r in selected)):continue
     # The exact source-native heading and actual members bound this source
     # procedure; no action is inferred from a photo sequence or caption.
     unique=[units[k] for k in range(start,end) if units.count(units[k])==1]
@@ -97,7 +117,7 @@ for d in index:
     regions=[r for r in regions if r]
     if not regions:continue
     x=max(0,min(r[0] for r in regions)-.01);y=max(0,min(r[1] for r in regions)-.01);right=min(1,max(r[0]+r[2] for r in regions)+.01);bottom=min(1,max(r[1]+r[3] for r in regions)+.01)
-    group={'number':st['number'],'ownerSourceSHA':marker['sourceSHA'],'rows':[r['ordinal'] for r in selected],'heldCount':missing,'rect':[x,y,right-x,bottom-y],'photos':[]}
+    group={'number':st['number'],'sourceRole':st['role'],'ownerSourceSHA':marker['sourceSHA'],'rows':[r['ordinal'] for r in selected],'heldCount':missing,'rect':[x,y,right-x,bottom-y],'photos':[]}
     for pair in sourceIndex['records']:
      lineage=pair.get('sourceLineage',{})
      if pair.get('sourceId')!=id or pair.get('sourceSHA')!=edition or pair.get('page')!=n or pair.get('step')!=st['number'] or pair.get('translationVerification')!='reviewed' or lineage.get('sourceOnly')!=True or lineage.get('operationAuthority')!=False:continue
@@ -110,8 +130,8 @@ for d in index:
       if not crop:break
       photo.append({'figure':str(f['figure']),'rect':crop,'assetSHA':f['assetSHA'],'evidenceSHA':lineage['sourcePhotoReviewSHA']})
      if len(photo)==2:group['photos'].extend(photo)
-    procedures.append(group);counts['procedureGroups']+=1;counts['exactPhotos']+=len(group['photos'])
-  pages.append({'page':n,'nativeSourceSHA':p['nativeSourceSHA'],'sourceCount':len(b['lines']),'heldCount':held,'heldSafetyCount':heldSafety,'sourceGeometryBound':shape,'view':[native['view']['width'],native['view']['height'],native['view']['rotation']],'rows':rows,'sourceStepNumbers':[q['number'] for q in p['steps']],'procedures':procedures})
+    procedures.append(group);counts['procedureGroups']+=1;counts[st['role']]+=1;counts['exactPhotos']+=len(group['photos'])
+  pages.append({'page':n,'nativeSourceSHA':p['nativeSourceSHA'],'sourceCount':len(b['lines']),'heldCount':held,'heldSafetyCount':heldSafety,'sourceGeometryBound':shape,'view':[native['view']['width'],native['view']['height'],native['view']['rotation']],'rows':rows,'sourceStepNumbers':[q['number'] for q in source_steps],'sourceSteps':[{'number':q['number'],'sourceSHA':q['sourceSHA'],'role':q['role']} for q in source_steps],'procedures':procedures})
   counts['pages']+=1;counts['rows']+=len(rows);counts['held']+=held;counts['pagesWithRows']+=bool(rows)
  docs.append({'id':id,'sourceSHA':edition,'bytes':d['sourceBytes'],'pages':pages})
 out={'schema':'manual-pdf-source-draft-v1','operationAuthority':False,'automaticStore':False,'ledgerSHA':knowledge['ledgerSHA'],'sourceIndexSHA':H(a.source_index.read_bytes()),'knowledgeSHA':H(a.knowledge.read_bytes()),'associationSHA':H(a.associations.read_bytes()),'baselineSHA':H(a.baseline.read_bytes()),'literalPinsSHA':H(a.literal_pins.read_bytes()),'targets':targets,'documents':docs}

@@ -214,7 +214,7 @@
     // protected geometry leaves no local lane, use a readable red band.
     // A real clear edge is connected; otherwise the attached number is
     // paired with the same full red text, never an isolated-number fallback.
-    const remaining=marks.map((m,i)=>({m,i,n:numbers[i],g:teachingGeometry(m,marks,w,h,numbers[i]),a:m.label?.edgeCallout})).filter(v=>v.g.automatic&&v.n!==null&&annotationHasText(v.m)&&!v.g.label&&!group.some(q=>q.i===v.i));
+    const remaining=marks.map((m,i)=>({m,i,n:numbers[i],g:teachingGeometry(m,marks,w,h,numbers[i]),a:m.label?.edgeCallout})).filter(v=>v.g.automatic&&(v.n!==null||v.m.observed?.source==='manual-pdf-source-reference')&&annotationHasText(v.m)&&!v.g.label&&!group.some(q=>q.i===v.i));
     const selected=[...group,...remaining].sort((a,b)=>(a.a?.x??a.m.rect.x+a.m.rect.w/2)-(b.a?.x??b.m.rect.x+b.m.rect.w/2));
     if(!selected.length)return null;
     // Source-manual callouts keep the source crop unaltered; a real original
@@ -222,7 +222,7 @@
     // in a readable adjacent band instead of shrinking to one line.
     if(selected.every(v=>v.m.observed?.source==='manual-pdf-source-reference')){
      const font=Math.max(22,w*.028),items=[];let y=1;
-     for(const v of selected.sort((a,b)=>a.i-b.i)){const text=numberLabel(v.n)+' '+v.m.text,dims=labelSize(text,w,h,{fontSize:font/w},.94),rowHeight=(dims.wrapped*font*1.35+Math.max(12,font*.5))/h;items.push({mark:v.m,index:v.i,number:v.n,text,connected:false,wrap:true,label:{x:.03,y,w:.94,h:rowHeight},font:font/w});y+=rowHeight;}
+     for(const v of selected.sort((a,b)=>a.i-b.i)){const text=annotationLabelText(marks,v.i,numbers),dims=labelSize(text,w,h,{fontSize:font/w},.94),rowHeight=(dims.wrapped*font*1.35+Math.max(12,font*.5))/h;items.push({mark:v.m,index:v.i,number:v.n,text,connected:false,wrap:true,label:{x:.03,y,w:.94,h:rowHeight},font:font/w});y+=rowHeight;}
      return {items,height:y-1};
     }
     const maxText=Math.max(...selected.map(v=>Array.from(numberLabel(v.n)+' '+v.m.text).length)),preferred=Math.max(22,w*.028),slots=Math.max(1,Math.floor(w/(preferred*maxText+14))),cols=Math.min(selected.length,slots),slot=1/cols,font=Math.min(preferred,slot*w*.9/maxText),rowHeight=(font*1.5+Math.max(12,font*.8))/h,rows=Math.ceil(selected.length/cols),height=rowHeight*rows;

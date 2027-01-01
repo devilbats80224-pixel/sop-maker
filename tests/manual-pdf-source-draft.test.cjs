@@ -6,7 +6,7 @@ test('exact 51 source identities, 384 ordered pages, target-only independently a
  assert.equal(I.operationAuthority,false);assert.equal(I.automaticStore,false);assert.equal(I.ledgerSHA,K.ledgerSHA);
  assert.equal(I.sourceIndexSHA,sha(fs.readFileSync(require.resolve('../builtin-manual-source-index.json'))));assert.equal(I.knowledgeSHA,sha(fs.readFileSync(require.resolve('../builtin-manual-knowledge-index.json'))));
  assert.equal(I.documents.length,51);assert.equal(I.documents.reduce((n,d)=>n+d.pages.length,0),384);
- assert.equal(I.documents.reduce((n,d)=>n+d.pages.reduce((m,p)=>m+p.rows.filter(r=>r.step!==undefined).length,0),0),627);
+ assert.equal(I.documents.reduce((n,d)=>n+d.pages.reduce((m,p)=>m+p.rows.filter(r=>r.step!==undefined).length,0),0),748);
  for(const d of I.documents){const source=P.sourceIndex.docs.find(q=>q.sourceId===d.id);assert.equal(source.sourceSHA,d.sourceSHA);assert.equal(source.sourceBytes,d.bytes);assert.equal(source.pageCount,d.pages.length);assert.ok(catalog.lookup(d.sourceSHA,d.bytes,d.pages.length));assert.equal(catalog.lookup(d.sourceSHA,d.bytes+1,d.pages.length),null);for(const p of d.pages){
   assert.equal(source.pages[p.page-1].nativeSourceSHA,p.nativeSourceSHA);const draft=M.pageDraft(p.page,catalog.page(d,p.page));
   assert.ok(draft.note.includes('非現場操作／完成證明'));assert.equal(draft.held,p.heldCount>0);for(const r of p.rows)assert.equal(sha(I.targets[r.targetSHA]),r.targetSHA);
@@ -28,7 +28,7 @@ test('real source numbered native operation groups are separate from the origina
  assert.ok(draft.procedures.some(g=>g.number===8&&g.mark?.text.includes('不得刷洗')));
  assert.equal(M.pageDraft(9,cat.page(I.documents.find(r=>r.id==='foamtec-07'),9)).procedures.some(g=>g.number===18),false);
  assert.ok(draft.procedures.some(g=>g.photos.length===2),'exact reviewed figures in this source page');
- assert.equal(I.documents.flatMap(d=>d.pages.flatMap(p=>p.procedures)).length,371);
+ assert.equal(I.documents.flatMap(d=>d.pages.flatMap(p=>p.procedures)).length,492);
  const fake={...draft,sha:'a'.repeat(64),data:'data:image/png;base64,AAAA',w:1224,h:1584,sourceManual:{sourceSHA:d.sourceSHA,page:3,pageCount:4,imageSHA:'a'.repeat(64),sourceOnly:true,operationAuthority:false,automaticStore:false},crops:{}};
  for(const [i,q] of M.cropPlans(draft).entries()){const b=M.cropPixels(q.rect,fake.w,fake.h);fake.crops[q.key]={sha:sha('crop'+i),data:fake.data,w:b.w,h:b.h,pixelRect:b};}
  const doc=C.fresh(),all=M.addToDocument(doc,{pages:[fake]},C);C.validate(doc);
@@ -50,4 +50,17 @@ test('default SOP presentation exports documented procedure and a source safety/
  const only=C.fresh(),unknown=M.pageDraft(1,null,'Reference only');
  M.addToDocument(only,{pages:[{...unknown,sha:'b'.repeat(64),data:fake.data,w:300,h:300,sourceManual:{sourceSHA:'b'.repeat(64),page:1,pageCount:1,sourceId:null,imageSHA:'b'.repeat(64),held:true,sourceOnly:true,operationAuthority:false,automaticStore:false}}]},C);
  const ref=M.exportProjection(only);assert.equal(ref.steps.length,1);assert.equal(ref.steps[0].kind,'text');assert.match(ref.steps[0].note,/不推定操作/);assert.match(ref.steps[0].note,/Reference only/);
+});
+test('real distinct authored printed numbering keeps source commands, not section titles, process descriptions or bounds',()=>{
+ const cp=require('node:child_process'),result=cp.spawnSync('python3',[require('node:path').resolve(__dirname,'../scripts/manual_pdf_numbered_source.py')],{encoding:'utf8'});
+ assert.equal(result.status,0,result.stderr);assert.match(result.stdout,/controls pass/);
+ const cat=M.readCatalog(I,R.digestText),get=id=>I.documents.find(d=>d.id===id);
+ const yale=M.pageDraft(2,cat.page(get('yale-kla-p7'),2));assert.ok(yale.procedures.some(g=>g.number==='1.'&&g.mark.text.includes('FOM')));
+ const rit=M.pageDraft(5,cat.page(get('rit-asml'),5));assert.ok(rit.procedures.some(g=>g.number==='6.2.5'&&g.sourceRole==='printed-numbered-imperative'));
+ const p15=cat.page(get('kla-arizona-p15'),4);assert.ok(p15.procedures.some(g=>g.number==='6.3.1'));assert.equal(p15.procedures.some(g=>g.number==='6.3'),false);
+ const mit=M.pageDraft(1,cat.page(get('mit-lam-rainbow'),1));assert.ok(mit.procedures.some(g=>g.number==='1.'));assert.equal(mit.procedures.some(g=>g.number==='a.'||g.number==='b.'),false);
+ const draft=M.pageDraft(5,cat.page(get('rit-asml'),5)),source='c'.repeat(64),p={...draft,sha:source,data:'data:image/png;base64,AAAA',w:1000,h:1200,sourceManual:{sourceSHA:get('rit-asml').sourceSHA,page:5,pageCount:11,sourceId:'rit-asml',imageSHA:source,sourceOnly:true,operationAuthority:false,automaticStore:false},crops:{}};
+ for(const [i,q] of M.cropPlans(draft).entries()){const b=M.cropPixels(q.rect,p.w,p.h);p.crops[q.key]={sha:sha('dotted-'+i),data:p.data,w:b.w,h:b.h,pixelRect:b};}
+ const doc=C.fresh();M.addToDocument(doc,{pages:[p]},C);C.validate(doc);const step=doc.steps.find(s=>s.sourceManual.number==='6.2.5'&&s.sourceManual.kind==='procedure');
+ assert.match(step.title,/6\.2\.5/);assert.equal(step.marks[0].numberMode,'none');assert.ok(C.teachingCallouts(step)?.items[0].wrap);assert.equal(B.plan(doc.steps,{},{}).pairs.length,0);
 });
