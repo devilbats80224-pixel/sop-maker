@@ -85,3 +85,9 @@ test('four approved pages use whole historic context and source-specific measure
  const hist=I.rows.find(x=>x.sourceId==='asml-cornell-stepper-training'&&x.page===1&&x.ordinal===4);assert.ok(hist&&hist.memberOrdinals.join(',')==='4,5'&&hist.roles.every(x=>x.kind==='purpose'));assert.ok(!I.rows.some(x=>x.sourceId==='asml-cornell-stepper-training'&&x.page===1&&[5,7].includes(x.ordinal)));
  const rps=I.rows.find(x=>x.sourceId==='foamtec-13'&&x.page===1&&x.ordinal===8);assert.ok(rps&&rps.memberOrdinals.join(',')==='8,9');const dim=I.rows.filter(x=>x.sourceId==='rit-asml'&&x.page===2&&[11,12,13].includes(x.ordinal));assert.ok(dim.length===3&&dim.every(x=>x.roles.some(y=>y.label.includes('來源限定'))));
 });
+test('six reviewed pages do not learn names or TOC as operating steps and recognize pipe plug in context',()=>{
+ for(const [id,p] of [['foamtec-30',1],['foamtec-18',1],['foamtec-06',1],['asml-cornell-stepper-training',5],['kla-arizona-p15',1],['yale-kla-p7',1]]){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===p);assert.ok(r.length,id);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[p-1].nativeMemberCount&&!x.operationAuthority));}
+ const yale=I.rows.filter(x=>x.sourceId==='yale-kla-p7'&&x.page===1);assert.ok(yale.every(x=>![7,18,19,20,21].includes(x.ordinal)));assert.ok(yale.find(x=>x.ordinal===12).roles.some(x=>x.label.includes('來源限定')));
+ const arizona=I.rows.filter(x=>x.sourceId==='kla-arizona-p15'&&x.page===1);assert.ok(arizona.every(x=>x.ordinal<=7&&x.roles.every(y=>y.kind==='purpose')));const plug=I.rows.find(x=>x.sourceId==='foamtec-06'&&x.page===1&&x.ordinal===22);assert.ok(plug.roles.some(x=>x.label.includes('管路塞')));
+ assert.ok(I.rows.find(x=>x.sourceId==='asml-cornell-stepper-training'&&x.page===5&&x.ordinal===5).roles.some(x=>x.label==='對準'));assert.ok(!I.rows.some(x=>x.sourceId==='asml-cornell-stepper-training'&&x.page===5&&x.ordinal===6));
+});
