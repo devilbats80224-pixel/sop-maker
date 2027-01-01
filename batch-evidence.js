@@ -35,7 +35,7 @@
  // evidence, not a stale recognition or a coincidentally similar screen.
  function manualSourceProtection(doc,step,validRect){
   if(!img(step)||typeof validRect!=='function')return {regions:[],keys:[]};
-  const at=doc.steps.findIndex(x=>x.id===step.id&&x.sha===step.sha),regions=[],keys=[];
+  const at=doc.steps.findIndex(x=>x.id===step.id&&x.sha===step.sha),regions=[],keys=[],f=step.sourceFunction,context=f?.placementContext,typed=f?.imageSHA===step.sha&&context?.kind==='current-operation'&&/^[a-f0-9]{64}$/u.test(context.sourceReceiptSHA||'')&&Array.isArray(context.essentialRegions)&&context.essentialRegions.every(validRect)?context:null;
   if(at<0)return {regions,keys};
   for(const row of doc.batchReview||[]){
    if(row.beforeId!==step.id&&row.afterId!==step.id||row.status!=='evidence-draft'||!row.stateEvidence||typeof row.source!=='string'||!row.source||!/^[a-f0-9]{40,64}$/u.test(row.sourceCommit||''))continue;
@@ -44,10 +44,9 @@
    const witness=row.stateEvidence.priorWitness;if(witness&&(doc.steps[i-1]?.id!==witness.id||doc.steps[i-1]?.sha!==witness.sha))continue;
    const state=at===i?row.stateEvidence.before:at===i+1?row.stateEvidence.after:null;if(!state||!Array.isArray(state.protectedRegions)||!state.protectedRegions.length||state.protectedRegions.some(r=>!validRect(r)))continue;
    const protectedImage=state.darkCanvas?state.facts?.viewerBounds?.rect:null;
-   regions.push(...state.protectedRegions,...(validRect(protectedImage)?[protectedImage]:[]));keys.push(row.key);
+   const exactCurrentPair=typed&&row.stateEvidence.before?.method==='verified-source-frame'&&row.stateEvidence.after?.method==='verified-source-frame'&&(row.sourceCommit===f.sourceCommit||row.sourceCommit===f.placementPriorCommit)&&step.marks.some(m=>m.observed?.source==='source-scoped-ui-state'&&m.observed.batchPairKey===row.key&&m.observed.sourceId===row.source&&m.observed.sourceCommit===row.sourceCommit);regions.push(...(exactCurrentPair?typed.essentialRegions:state.protectedRegions),...(validRect(protectedImage)?[protectedImage]:[]));keys.push(row.key);
   }
-  const f=step.sourceFunction;
-  if(f?.imageSHA===step.sha&&/^[a-f0-9]{40,64}$/u.test(f.sourceCommit||'')&&Array.isArray(f.protectedRegions)&&f.protectedRegions.length&&f.protectedRegions.every(validRect)){regions.push(...f.protectedRegions);keys.push('source-function:'+f.sourceCommit+':'+step.sha);}
+  if(f?.imageSHA===step.sha&&/^[a-f0-9]{40,64}$/u.test(f.sourceCommit||'')&&Array.isArray(f.protectedRegions)&&f.protectedRegions.length&&f.protectedRegions.every(validRect)){const context=f.placementContext,selected=context?.kind==='current-operation'&&/^[a-f0-9]{64}$/u.test(context.sourceReceiptSHA||'')&&Array.isArray(context.essentialRegions)&&context.essentialRegions.every(validRect)?context.essentialRegions:f.protectedRegions;regions.push(...selected);keys.push('source-function:'+f.sourceCommit+':'+step.sha);}
   return {regions:[...new Map(regions.map(r=>[JSON.stringify(r),r])).values()],keys};
  }
  function width({cores=2,memory=undefined}={}){return Number.isFinite(memory)&&memory<=2?1:cores>=8&&(!Number.isFinite(memory)||memory>=4)?3:cores>=4?2:1;}

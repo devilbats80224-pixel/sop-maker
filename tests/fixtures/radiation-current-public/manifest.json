@@ -40,5 +40,47 @@
     "sha": "3d8691b53bf66dfdbd9904fdbbb570e682da7cbb424223072a0143d7b6fbf9b7",
     "stateID": "mobile-restore-result-3d8691b53b",
     "group": "handoff"
+  },
+  {
+    "device": "desktop",
+    "file": "desktop-mapping.png",
+    "sha": "4f7a70960cb9cc9cd3b1ba04cdc0cf2d4783ef53c30d81646f4120e675a21ddf",
+    "stateID": "desktop-mapping-4f7a70960c",
+    "group": "import-mapping"
+  },
+  {
+    "device": "desktop",
+    "file": "desktop-type-mode.png",
+    "sha": "1bd041c80ffdbf9f14ae73953365a4423cfb583eb5254c6fe80cef7bd3b2f76e",
+    "stateID": "desktop-type-mode-1bd041c80f",
+    "group": "configuration"
+  },
+  {
+    "device": "mobile",
+    "file": "mobile-mapping.png",
+    "sha": "214282d1ecdb2e9c3e50fb9fe3eb23b270ba093f5146ac97a38123bf3d6b678b",
+    "stateID": "mobile-mapping-214282d1ec",
+    "group": "import-mapping"
+  },
+  {
+    "device": "mobile",
+    "file": "mobile-type-mode.png",
+    "sha": "b43cf8a5739a53896a0ecd8370a981bbf9163e7d3caa3ebcb8c5df934e98e042",
+    "stateID": "mobile-type-mode-b43cf8a573",
+    "group": "configuration"
+  },
+  {
+    "device": "desktop",
+    "file": "desktop-return-mode.png",
+    "sha": "6d6e198bb415eb99e9fd531b0e85d0b0575396e3e6c45364a2b10ef5fb7bed8f",
+    "stateID": "desktop-return-mode-6d6e198bb4",
+    "group": "return-status"
+  },
+  {
+    "device": "mobile",
+    "file": "mobile-return-mode.png",
+    "sha": "d68d91d5c9c4faed6b20792184100e62165eba671ff81dde61b13b6e53aa55fb",
+    "stateID": "mobile-return-mode-d68d91d5c9",
+    "group": "return-status"
   }
 ]

@@ -5691,7 +5691,8 @@
                 "h": 0.0295
               },
               "text": "輸入條碼",
-              "kind": "input"
+              "kind": "input",
+              "instruction": "在條碼欄輸入要查核的測試條碼。"
             },
             {
               "rect": {
@@ -5700,8 +5701,9 @@
                 "w": 0.0625,
                 "h": 0.0315
               },
-              "text": "掃描",
-              "kind": "control"
+              "text": "按「處理掃描」",
+              "kind": "control",
+              "instruction": "按「處理掃描」，再查看軟體結果。"
             }
           ],
           "afterMarks": [
@@ -5744,7 +5746,8 @@
                 "h": 0.0295
               },
               "text": "輸入條碼",
-              "kind": "input"
+              "kind": "input",
+              "instruction": "在條碼欄輸入要查核的測試條碼。"
             },
             {
               "rect": {
@@ -5753,8 +5756,9 @@
                 "w": 0.0625,
                 "h": 0.0315
               },
-              "text": "掃描",
-              "kind": "control"
+              "text": "按「處理掃描」",
+              "kind": "control",
+              "instruction": "按「處理掃描」，再查看軟體結果。"
             }
           ],
           "afterMarks": [
@@ -5797,7 +5801,8 @@
                 "h": 0.0295
               },
               "text": "輸入條碼",
-              "kind": "input"
+              "kind": "input",
+              "instruction": "在條碼欄輸入要查核的測試條碼。"
             },
             {
               "rect": {
@@ -5806,8 +5811,9 @@
                 "w": 0.0625,
                 "h": 0.0315
               },
-              "text": "掃描",
-              "kind": "control"
+              "text": "按「處理掃描」",
+              "kind": "control",
+              "instruction": "按「處理掃描」，再查看軟體結果。"
             }
           ],
           "afterMarks": [
@@ -7085,7 +7091,8 @@
                 "h": 0.04028436018957346
               },
               "text": "輸入條碼",
-              "kind": "input"
+              "kind": "input",
+              "instruction": "在條碼欄輸入要查核的測試條碼。"
             },
             {
               "rect": {
@@ -7094,8 +7101,9 @@
                 "w": 0.20512820512820512,
                 "h": 0.04265402843601896
               },
-              "text": "掃描",
-              "kind": "control"
+              "text": "按「處理掃描」",
+              "kind": "control",
+              "instruction": "按「處理掃描」，再查看軟體結果。"
             }
           ],
           "afterMarks": [
@@ -7138,7 +7146,8 @@
                 "h": 0.04028436018957346
               },
               "text": "輸入條碼",
-              "kind": "input"
+              "kind": "input",
+              "instruction": "在條碼欄輸入要查核的測試條碼。"
             },
             {
               "rect": {
@@ -7147,8 +7156,9 @@
                 "w": 0.20512820512820512,
                 "h": 0.04265402843601896
               },
-              "text": "掃描",
-              "kind": "control"
+              "text": "按「處理掃描」",
+              "kind": "control",
+              "instruction": "按「處理掃描」，再查看軟體結果。"
             }
           ],
           "afterMarks": [
@@ -7191,7 +7201,8 @@
                 "h": 0.04028436018957346
               },
               "text": "輸入條碼",
-              "kind": "input"
+              "kind": "input",
+              "instruction": "在條碼欄輸入要查核的測試條碼。"
             },
             {
               "rect": {
@@ -7200,8 +7211,9 @@
                 "w": 0.20512820512820512,
                 "h": 0.04265402843601896
               },
-              "text": "掃描",
-              "kind": "control"
+              "text": "按「處理掃描」",
+              "kind": "control",
+              "instruction": "按「處理掃描」，再查看軟體結果。"
             }
           ],
           "afterMarks": [
@@ -28227,7 +28239,25 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.0328125,
+                "y": 0.181,
+                "w": 0.23046875,
+                "h": 0.027
+              },
+              {
+                "x": 0.51015625,
+                "y": 0.161,
+                "w": 0.23046875,
+                "h": 0.027
+              }
+            ]
+          }
         },
         {
           "id": "desktop-mapping-4f7a70960c",
@@ -28531,7 +28561,43 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.1168701171875,
+                "y": 0.3135,
+                "w": 0.08046875,
+                "h": 0.02
+              },
+              {
+                "x": 0.2920166015625,
+                "y": 0.3135,
+                "w": 0.08046875,
+                "h": 0.02
+              },
+              {
+                "x": 0.1067138671875,
+                "y": 0.338,
+                "w": 0.08046875,
+                "h": 0.02
+              },
+              {
+                "x": 0.2717041015625,
+                "y": 0.338,
+                "w": 0.08046875,
+                "h": 0.02
+              },
+              {
+                "x": 0.3143310546875,
+                "y": 0.4505,
+                "w": 0.10601806640625,
+                "h": 0.0285
+              }
+            ]
+          }
         },
         {
           "id": "desktop-type-mode-1bd041c80f",
@@ -28789,7 +28855,31 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.181396484375,
+                "y": 0.655,
+                "w": 0.0434326171875,
+                "h": 0.016
+              },
+              {
+                "x": 0.12718505859375,
+                "y": 0.655,
+                "w": 0.0434326171875,
+                "h": 0.016
+              },
+              {
+                "x": 0.09281005859375,
+                "y": 0.6875,
+                "w": 0.0942138671875,
+                "h": 0.016
+              }
+            ]
+          }
         },
         {
           "id": "desktop-operator-655b01ff46",
@@ -29043,7 +29133,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.3076416015625,
+                "y": 0.6815,
+                "w": 0.3032958984375,
+                "h": 0.0295
+              }
+            ]
+          }
         },
         {
           "id": "desktop-retained-0-00503c5022",
@@ -29067,8 +29169,9 @@
                   "h": 0.0295
                 },
                 "text": "輸入條碼",
-                "instruction": "輸入條碼，按「處理掃描」。",
-                "kind": "input"
+                "instruction": "在條碼欄輸入要查核的測試條碼。",
+                "kind": "input",
+                "sourceInstructionOverride": true
               },
               {
                 "rect": {
@@ -29077,9 +29180,14 @@
                   "w": 0.0625,
                   "h": 0.0315
                 },
-                "text": "掃描",
-                "instruction": "輸入條碼，按「處理掃描」。",
-                "kind": "control"
+                "text": "按「處理掃描」",
+                "instruction": "按「處理掃描」，再查看軟體結果。",
+                "kind": "control",
+                "sourceTextMigration": {
+                  "priorText": "掃描",
+                  "sourceFrameSHA": "00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e"
+                },
+                "sourceInstructionOverride": true
               }
             ]
           },
@@ -29307,6 +29415,24 @@
             "priorSourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
             "priorSourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
             "currentDOMGeometryVerified": true
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.0328125,
+                "y": 0.284,
+                "w": 0.203125,
+                "h": 0.0295
+              },
+              {
+                "x": 0.23890380859375,
+                "y": 0.283,
+                "w": 0.0625,
+                "h": 0.0315
+              }
+            ]
           }
         },
         {
@@ -29589,6 +29715,24 @@
             "priorSourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
             "priorSourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
             "currentDOMGeometryVerified": true
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.0328125,
+                "y": 0.327,
+                "w": 0.578125,
+                "h": 0.018
+              },
+              {
+                "x": 0.70814208984375,
+                "y": 0.121,
+                "w": 0.12451171875,
+                "h": 0.0275
+              }
+            ]
           }
         },
         {
@@ -29613,8 +29757,9 @@
                   "h": 0.0295
                 },
                 "text": "輸入條碼",
-                "instruction": "再次輸入已處理的條碼，按「處理掃描」。",
-                "kind": "input"
+                "instruction": "在條碼欄輸入要查核的測試條碼。",
+                "kind": "input",
+                "sourceInstructionOverride": true
               },
               {
                 "rect": {
@@ -29623,9 +29768,14 @@
                   "w": 0.0625,
                   "h": 0.0315
                 },
-                "text": "掃描",
-                "instruction": "再次輸入已處理的條碼，按「處理掃描」。",
-                "kind": "control"
+                "text": "按「處理掃描」",
+                "instruction": "按「處理掃描」，再查看軟體結果。",
+                "kind": "control",
+                "sourceTextMigration": {
+                  "priorText": "掃描",
+                  "sourceFrameSHA": "38b98ae125e1364eda15b1ac202bcfb9b9268010e465b13f124dc96fad6a5980"
+                },
+                "sourceInstructionOverride": true
               }
             ]
           },
@@ -29871,6 +30021,24 @@
             "priorSourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
             "priorSourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
             "currentDOMGeometryVerified": true
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.0328125,
+                "y": 0.253,
+                "w": 0.203125,
+                "h": 0.0295
+              },
+              {
+                "x": 0.23890380859375,
+                "y": 0.252,
+                "w": 0.0625,
+                "h": 0.0315
+              }
+            ]
           }
         },
         {
@@ -30147,6 +30315,24 @@
             "priorSourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
             "priorSourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
             "currentDOMGeometryVerified": true
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.0328125,
+                "y": 0.299,
+                "w": 0.578125,
+                "h": 0.018
+              },
+              {
+                "x": 0.70814208984375,
+                "y": 0.093,
+                "w": 0.12451171875,
+                "h": 0.0275
+              }
+            ]
           }
         },
         {
@@ -30171,8 +30357,9 @@
                   "h": 0.0295
                 },
                 "text": "輸入條碼",
-                "instruction": "輸入待查條碼，按「處理掃描」。",
-                "kind": "input"
+                "instruction": "在條碼欄輸入要查核的測試條碼。",
+                "kind": "input",
+                "sourceInstructionOverride": true
               },
               {
                 "rect": {
@@ -30181,9 +30368,14 @@
                   "w": 0.0625,
                   "h": 0.0315
                 },
-                "text": "掃描",
-                "instruction": "輸入待查條碼，按「處理掃描」。",
-                "kind": "control"
+                "text": "按「處理掃描」",
+                "instruction": "按「處理掃描」，再查看軟體結果。",
+                "kind": "control",
+                "sourceTextMigration": {
+                  "priorText": "掃描",
+                  "sourceFrameSHA": "5ba787f615a049d4175bddb603c9e0c52cca817539c635fd394fc0df8f50526b"
+                },
+                "sourceInstructionOverride": true
               }
             ]
           },
@@ -30423,6 +30615,24 @@
             "priorSourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
             "priorSourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
             "currentDOMGeometryVerified": true
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.0328125,
+                "y": 0.225,
+                "w": 0.203125,
+                "h": 0.0295
+              },
+              {
+                "x": 0.23890380859375,
+                "y": 0.224,
+                "w": 0.0625,
+                "h": 0.0315
+              }
+            ]
           }
         },
         {
@@ -30699,6 +30909,24 @@
             "priorSourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
             "priorSourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
             "currentDOMGeometryVerified": true
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.0328125,
+                "y": 0.268,
+                "w": 0.578125,
+                "h": 0.018
+              },
+              {
+                "x": 0.70814208984375,
+                "y": 0.062,
+                "w": 0.12451171875,
+                "h": 0.0275
+              }
+            ]
           }
         },
         {
@@ -30971,7 +31199,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.71121826171875,
+                "y": 0.479,
+                "w": 0.12752685546875,
+                "h": 0.0285
+              }
+            ]
+          }
         },
         {
           "id": "desktop-edited-code-d29639bf5c",
@@ -31243,7 +31483,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.71121826171875,
+                "y": 0.479,
+                "w": 0.12752685546875,
+                "h": 0.0285
+              }
+            ]
+          }
         },
         {
           "id": "desktop-edited-note-1e9c13146e",
@@ -31515,7 +31767,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.40079345703125,
+                "y": 0.479,
+                "w": 0.117431640625,
+                "h": 0.0285
+              }
+            ]
+          }
         },
         {
           "id": "desktop-edited-code-result-a31bf37e18",
@@ -31798,7 +32062,25 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.0328125,
+                "y": 0.798,
+                "w": 0.578125,
+                "h": 0.018
+              },
+              {
+                "x": 0.25596923828125,
+                "y": 0.7625,
+                "w": 0.0609375,
+                "h": 0.0295
+              }
+            ]
+          }
         },
         {
           "id": "desktop-quick-note-result-b6ebc0af1b",
@@ -32070,7 +32352,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.0328125,
+                "y": 0.798,
+                "w": 0.578125,
+                "h": 0.018
+              }
+            ]
+          }
         },
         {
           "id": "desktop-return-mode-6d6e198bb4",
@@ -32105,7 +32399,7 @@
                   "h": 0.0295
                 },
                 "text": "輸入測試條碼",
-                "instruction": "輸入欲記錄的測試資料；畫面顯示輸入內容。",
+                "instruction": "在畫面標示的空白條碼欄輸入要記錄的測試條碼；下一張為實際軟體結果。",
                 "kind": "input"
               },
               {
@@ -32358,7 +32652,31 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.197802734375,
+                "y": 0.6875,
+                "w": 0.0942138671875,
+                "h": 0.016
+              },
+              {
+                "x": 0.0328125,
+                "y": 0.724,
+                "w": 0.203125,
+                "h": 0.0295
+              },
+              {
+                "x": 0.23890380859375,
+                "y": 0.723,
+                "w": 0.0625,
+                "h": 0.0315
+              }
+            ]
+          }
         },
         {
           "id": "desktop-return-result-e1463085e7",
@@ -32387,14 +32705,33 @@
               },
               {
                 "rect": {
-                  "x": 0.737890625,
-                  "y": 0.6275,
-                  "w": 0.00498046875,
-                  "h": 0.0195
+                  "x": 0.6203125,
+                  "y": 0.624,
+                  "w": 0.13046875,
+                  "h": 0.027
                 },
                 "text": "查看繳回紀錄總數",
                 "instruction": "核對目前測試資料的軟體紀錄數。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.737890625,
+                    "y": 0.6275,
+                    "w": 0.00498046875,
+                    "h": 0.0195
+                  },
+                  "ownerRect": {
+                    "x": 0.6203125,
+                    "y": 0.624,
+                    "w": 0.13046875,
+                    "h": 0.027
+                  },
+                  "sourceFrameSHA": "e1463085e72d9d779dab063bf3606b328fe269504ce712a74135e06a723fabd5",
+                  "cssOwner": "summary-pill pill-purple",
+                  "valueId": "sumReturn",
+                  "backgroundRGB": "ede9fe"
+                }
               },
               {
                 "rect": {
@@ -32639,10 +32976,10 @@
               "h": 0.018
             },
             {
-              "x": 0.737890625,
-              "y": 0.6275,
-              "w": 0.00498046875,
-              "h": 0.0195
+              "x": 0.6203125,
+              "y": 0.624,
+              "w": 0.13046875,
+              "h": 0.027
             },
             {
               "x": 0.565234375,
@@ -32652,7 +32989,31 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.0328125,
+                "y": 0.798,
+                "w": 0.578125,
+                "h": 0.018
+              },
+              {
+                "x": 0.6203125,
+                "y": 0.624,
+                "w": 0.13046875,
+                "h": 0.027
+              },
+              {
+                "x": 0.565234375,
+                "y": 0.969,
+                "w": 0.10111083984375,
+                "h": 0.031
+              }
+            ]
+          }
         },
         {
           "id": "desktop-log-note-result-f076b88a21",
@@ -32935,7 +33296,25 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.565234375,
+                "y": 0.969,
+                "w": 0.10111083984375,
+                "h": 0.031
+              },
+              {
+                "x": 0.921875,
+                "y": 0.9735,
+                "w": 0.0296875,
+                "h": 0.022
+              }
+            ]
+          }
         },
         {
           "id": "desktop-undo-result-d19c46c2ec",
@@ -33213,7 +33592,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.75400390625,
+                "y": 0.969,
+                "w": 0.16279296875,
+                "h": 0.0285
+              }
+            ]
+          }
         },
         {
           "id": "desktop-record-again-764cd32358",
@@ -33242,47 +33633,123 @@
               },
               {
                 "rect": {
-                  "x": 0.68203125,
-                  "y": 0.596,
-                  "w": 0.00634765625,
-                  "h": 0.0195
+                  "x": 0.6203125,
+                  "y": 0.592,
+                  "w": 0.075,
+                  "h": 0.028
                 },
                 "text": "有效名單人數",
                 "instruction": "查看已載入測試資料的有效人數。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.68203125,
+                    "y": 0.596,
+                    "w": 0.00634765625,
+                    "h": 0.0195
+                  },
+                  "ownerRect": {
+                    "x": 0.6203125,
+                    "y": 0.592,
+                    "w": 0.075,
+                    "h": 0.028
+                  },
+                  "sourceFrameSHA": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad",
+                  "cssOwner": "summary-pill pill-green",
+                  "valueId": "sumEnabled",
+                  "backgroundRGB": "dcfce7"
+                }
               },
               {
                 "rect": {
-                  "x": 0.82142333984375,
-                  "y": 0.596,
-                  "w": 0.00634765625,
-                  "h": 0.0195
+                  "x": 0.7046875,
+                  "y": 0.592,
+                  "w": 0.13046875,
+                  "h": 0.028
                 },
                 "text": "本期紀錄數",
                 "instruction": "查看測試資料中已做紀錄總數。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.82142333984375,
+                    "y": 0.596,
+                    "w": 0.00634765625,
+                    "h": 0.0195
+                  },
+                  "ownerRect": {
+                    "x": 0.7046875,
+                    "y": 0.592,
+                    "w": 0.13046875,
+                    "h": 0.028
+                  },
+                  "sourceFrameSHA": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad",
+                  "cssOwner": "summary-pill pill-blue",
+                  "valueId": "sumIssue",
+                  "backgroundRGB": "dbeafe"
+                }
               },
               {
                 "rect": {
-                  "x": 0.737890625,
-                  "y": 0.6275,
-                  "w": 0.00498046875,
-                  "h": 0.0195
+                  "x": 0.6203125,
+                  "y": 0.624,
+                  "w": 0.13046875,
+                  "h": 0.027
                 },
                 "text": "上期紀錄數",
                 "instruction": "核對另一類測試紀錄總數。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.737890625,
+                    "y": 0.6275,
+                    "w": 0.00498046875,
+                    "h": 0.0195
+                  },
+                  "ownerRect": {
+                    "x": 0.6203125,
+                    "y": 0.624,
+                    "w": 0.13046875,
+                    "h": 0.027
+                  },
+                  "sourceFrameSHA": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad",
+                  "cssOwner": "summary-pill pill-purple",
+                  "valueId": "sumReturn",
+                  "backgroundRGB": "ede9fe"
+                }
               },
               {
                 "rect": {
-                  "x": 0.90638427734375,
-                  "y": 0.6275,
-                  "w": 0.00498046875,
-                  "h": 0.0195
+                  "x": 0.759375,
+                  "y": 0.624,
+                  "w": 0.159375,
+                  "h": 0.027
                 },
                 "text": "完成狀態總數",
                 "instruction": "查看軟體中的完整記錄狀態。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.90638427734375,
+                    "y": 0.6275,
+                    "w": 0.00498046875,
+                    "h": 0.0195
+                  },
+                  "ownerRect": {
+                    "x": 0.759375,
+                    "y": 0.624,
+                    "w": 0.159375,
+                    "h": 0.027
+                  },
+                  "sourceFrameSHA": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad",
+                  "cssOwner": "summary-pill pill-amber",
+                  "valueId": "sumCompleted",
+                  "backgroundRGB": "fef3c7"
+                }
               }
             ]
           },
@@ -33504,32 +33971,68 @@
               "h": 0.018
             },
             {
-              "x": 0.68203125,
-              "y": 0.596,
-              "w": 0.00634765625,
-              "h": 0.0195
+              "x": 0.6203125,
+              "y": 0.592,
+              "w": 0.075,
+              "h": 0.028
             },
             {
-              "x": 0.82142333984375,
-              "y": 0.596,
-              "w": 0.00634765625,
-              "h": 0.0195
+              "x": 0.7046875,
+              "y": 0.592,
+              "w": 0.13046875,
+              "h": 0.028
             },
             {
-              "x": 0.737890625,
-              "y": 0.6275,
-              "w": 0.00498046875,
-              "h": 0.0195
+              "x": 0.6203125,
+              "y": 0.624,
+              "w": 0.13046875,
+              "h": 0.027
             },
             {
-              "x": 0.90638427734375,
-              "y": 0.6275,
-              "w": 0.00498046875,
-              "h": 0.0195
+              "x": 0.759375,
+              "y": 0.624,
+              "w": 0.159375,
+              "h": 0.027
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.0328125,
+                "y": 0.798,
+                "w": 0.578125,
+                "h": 0.018
+              },
+              {
+                "x": 0.6203125,
+                "y": 0.592,
+                "w": 0.075,
+                "h": 0.028
+              },
+              {
+                "x": 0.7046875,
+                "y": 0.592,
+                "w": 0.13046875,
+                "h": 0.028
+              },
+              {
+                "x": 0.6203125,
+                "y": 0.624,
+                "w": 0.13046875,
+                "h": 0.027
+              },
+              {
+                "x": 0.759375,
+                "y": 0.624,
+                "w": 0.159375,
+                "h": 0.027
+              }
+            ]
+          }
         },
         {
           "id": "desktop-dashboard-04d000c24a",
@@ -33831,7 +34334,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.04765625,
+                "y": 0.8655,
+                "w": 0.12769775390625,
+                "h": 0.0285
+              }
+            ]
+          }
         },
         {
           "id": "desktop-search-ebd25781e2",
@@ -34133,7 +34648,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.57469482421875,
+                "y": 0.6095,
+                "w": 0.1171875,
+                "h": 0.0295
+              }
+            ]
+          }
         },
         {
           "id": "desktop-filter-issue-todo-f5bff42097",
@@ -34429,7 +34956,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.7432861328125,
+                "y": 0.6395,
+                "w": 0.06796875,
+                "h": 0.0295
+              }
+            ]
+          }
         },
         {
           "id": "desktop-filter-return-todo-015736dace",
@@ -34731,7 +35270,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.81890869140625,
+                "y": 0.6395,
+                "w": 0.06796875,
+                "h": 0.0295
+              }
+            ]
+          }
         },
         {
           "id": "desktop-filter-all-todo-3147296862",
@@ -35033,7 +35584,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.89453125,
+                "y": 0.6395,
+                "w": 0.06796875,
+                "h": 0.0295
+              }
+            ]
+          }
         },
         {
           "id": "desktop-filter-all-b26254b4d0",
@@ -35341,7 +35904,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.69969482421875,
+                "y": 0.6405,
+                "w": 0.0359375,
+                "h": 0.0275
+              }
+            ]
+          }
         },
         {
           "id": "desktop-export-entry-34193a09f8",
@@ -35635,7 +36210,31 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.0328125,
+                "y": 0.222,
+                "w": 0.115966796875,
+                "h": 0.0335
+              },
+              {
+                "x": 0.16424560546875,
+                "y": 0.223,
+                "w": 0.12587890625,
+                "h": 0.0315
+              },
+              {
+                "x": 0.3090576171875,
+                "y": 0.723,
+                "w": 0.0625,
+                "h": 0.0315
+              }
+            ]
+          }
         },
         {
           "id": "desktop-reset-result-31c009ddbc",
@@ -35664,14 +36263,33 @@
               },
               {
                 "rect": {
-                  "x": 0.82142333984375,
-                  "y": 0.596,
-                  "w": 0.0067138671875,
-                  "h": 0.0195
+                  "x": 0.7046875,
+                  "y": 0.592,
+                  "w": 0.13046875,
+                  "h": 0.028
                 },
                 "text": "確認清除測試紀錄",
                 "instruction": "勾選狀態歸零，測試名單仍保留。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.82142333984375,
+                    "y": 0.596,
+                    "w": 0.0067138671875,
+                    "h": 0.0195
+                  },
+                  "ownerRect": {
+                    "x": 0.7046875,
+                    "y": 0.592,
+                    "w": 0.13046875,
+                    "h": 0.028
+                  },
+                  "sourceFrameSHA": "31c009ddbc5345f511ed686c74c8115833eda58929e49deb82595e4f3af7c288",
+                  "cssOwner": "summary-pill pill-blue",
+                  "valueId": "sumIssue",
+                  "backgroundRGB": "dbeafe"
+                }
               }
             ]
           },
@@ -35893,14 +36511,32 @@
               "h": 0.018
             },
             {
-              "x": 0.82142333984375,
-              "y": 0.596,
-              "w": 0.0067138671875,
-              "h": 0.0195
+              "x": 0.7046875,
+              "y": 0.592,
+              "w": 0.13046875,
+              "h": 0.028
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.0328125,
+                "y": 0.798,
+                "w": 0.578125,
+                "h": 0.018
+              },
+              {
+                "x": 0.7046875,
+                "y": 0.592,
+                "w": 0.13046875,
+                "h": 0.028
+              }
+            ]
+          }
         },
         {
           "id": "desktop-restore-result-01f7fe1a15",
@@ -35918,25 +36554,63 @@
             "marks": [
               {
                 "rect": {
-                  "x": 0.82142333984375,
-                  "y": 0.596,
-                  "w": 0.00634765625,
-                  "h": 0.0195
+                  "x": 0.7046875,
+                  "y": 0.592,
+                  "w": 0.13046875,
+                  "h": 0.028
                 },
                 "text": "核對恢復後紀錄數",
                 "instruction": "確認同一份虛構資料的軟體紀錄已恢復。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.82142333984375,
+                    "y": 0.596,
+                    "w": 0.00634765625,
+                    "h": 0.0195
+                  },
+                  "ownerRect": {
+                    "x": 0.7046875,
+                    "y": 0.592,
+                    "w": 0.13046875,
+                    "h": 0.028
+                  },
+                  "sourceFrameSHA": "01f7fe1a159b75daebebdce5210c31b0c3bd8b9fcab080f81173a3b8e39a9ffc",
+                  "cssOwner": "summary-pill pill-blue",
+                  "valueId": "sumIssue",
+                  "backgroundRGB": "dbeafe"
+                }
               },
               {
                 "rect": {
-                  "x": 0.737890625,
-                  "y": 0.6275,
-                  "w": 0.00498046875,
-                  "h": 0.0195
+                  "x": 0.6203125,
+                  "y": 0.624,
+                  "w": 0.13046875,
+                  "h": 0.027
                 },
                 "text": "核對另一類紀錄",
                 "instruction": "核對恢復後的軟體統計。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.737890625,
+                    "y": 0.6275,
+                    "w": 0.00498046875,
+                    "h": 0.0195
+                  },
+                  "ownerRect": {
+                    "x": 0.6203125,
+                    "y": 0.624,
+                    "w": 0.13046875,
+                    "h": 0.027
+                  },
+                  "sourceFrameSHA": "01f7fe1a159b75daebebdce5210c31b0c3bd8b9fcab080f81173a3b8e39a9ffc",
+                  "cssOwner": "summary-pill pill-purple",
+                  "valueId": "sumReturn",
+                  "backgroundRGB": "ede9fe"
+                }
               }
             ]
           },
@@ -36170,20 +36844,38 @@
               "h": 0.022
             },
             {
-              "x": 0.82142333984375,
-              "y": 0.596,
-              "w": 0.00634765625,
-              "h": 0.0195
+              "x": 0.7046875,
+              "y": 0.592,
+              "w": 0.13046875,
+              "h": 0.028
             },
             {
-              "x": 0.737890625,
-              "y": 0.6275,
-              "w": 0.00498046875,
-              "h": 0.0195
+              "x": 0.6203125,
+              "y": 0.624,
+              "w": 0.13046875,
+              "h": 0.027
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.7046875,
+                "y": 0.592,
+                "w": 0.13046875,
+                "h": 0.028
+              },
+              {
+                "x": 0.6203125,
+                "y": 0.624,
+                "w": 0.13046875,
+                "h": 0.027
+              }
+            ]
+          }
         }
       ],
       "transitions": []
@@ -36331,7 +37023,25 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.22630331753554503,
+                "w": 0.7564102564102564,
+                "h": 0.031990521327014215
+              },
+              {
+                "x": 0.05641025641025641,
+                "y": 0.3104265402843602,
+                "w": 0.7564102564102564,
+                "h": 0.031990521327014215
+              }
+            ]
+          }
         },
         {
           "id": "mobile-mapping-214282d1ec",
@@ -36473,7 +37183,43 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.33229166666666665,
+                "y": 0.5154028436018957,
+                "w": 0.2641025641025641,
+                "h": 0.023696682464454975
+              },
+              {
+                "x": 0.33229166666666665,
+                "y": 0.5468009478672986,
+                "w": 0.2641025641025641,
+                "h": 0.023696682464454975
+              },
+              {
+                "x": 0.2989583333333333,
+                "y": 0.5781990521327014,
+                "w": 0.2641025641025641,
+                "h": 0.023696682464454975
+              },
+              {
+                "x": 0.2989583333333333,
+                "y": 0.6095971563981043,
+                "w": 0.2641025641025641,
+                "h": 0.023696682464454975
+              },
+              {
+                "x": 0.5885817307692308,
+                "y": 0.7879146919431279,
+                "w": 0.2,
+                "h": 0.03376777251184834
+              }
+            ]
+          }
         },
         {
           "id": "mobile-type-mode-b43cf8a573",
@@ -36665,7 +37411,31 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.5440705128205128,
+                "y": 0.49229857819905215,
+                "w": 0.14254807692307692,
+                "h": 0.018957345971563982
+              },
+              {
+                "x": 0.36614583333333334,
+                "y": 0.49229857819905215,
+                "w": 0.14254807692307692,
+                "h": 0.018957345971563982
+              },
+              {
+                "x": 0.25332532051282053,
+                "y": 0.5272511848341233,
+                "w": 0.3092147435897436,
+                "h": 0.018957345971563982
+              }
+            ]
+          }
         },
         {
           "id": "mobile-operator-f6563aa5c3",
@@ -36853,7 +37623,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.5633886255924171,
+                "w": 0.8871794871794871,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
         },
         {
           "id": "mobile-retained-0-00d1f10416",
@@ -36877,8 +37659,9 @@
                   "h": 0.04028436018957346
                 },
                 "text": "輸入條碼",
-                "instruction": "輸入條碼，按「處理掃描」。",
-                "kind": "input"
+                "instruction": "在條碼欄輸入要查核的測試條碼。",
+                "kind": "input",
+                "sourceInstructionOverride": true
               },
               {
                 "rect": {
@@ -36887,9 +37670,14 @@
                   "w": 0.20512820512820512,
                   "h": 0.04265402843601896
                 },
-                "text": "掃描",
-                "instruction": "輸入條碼，按「處理掃描」。",
-                "kind": "control"
+                "text": "按「處理掃描」",
+                "instruction": "按「處理掃描」，再查看軟體結果。",
+                "kind": "control",
+                "sourceTextMigration": {
+                  "priorText": "掃描",
+                  "sourceFrameSHA": "00d1f10416382df898f2480e4fac57a92d027e1b9cc02c648747e83d5398ede8"
+                },
+                "sourceInstructionOverride": true
               }
             ]
           },
@@ -37039,6 +37827,24 @@
             "priorSourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
             "priorSourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
             "currentDOMGeometryVerified": true
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.2908767772511848,
+                "w": 0.8871794871794871,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.05641025641025641,
+                "y": 0.3359004739336493,
+                "w": 0.20512820512820512,
+                "h": 0.04265402843601896
+              }
+            ]
           }
         },
         {
@@ -37225,6 +38031,24 @@
             "priorSourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
             "priorSourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
             "currentDOMGeometryVerified": true
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.5063869964454977,
+                "w": 0.8871794871794871,
+                "h": 0.04265402843601896
+              },
+              {
+                "x": 0.3446714743589744,
+                "y": 0.6047282286729858,
+                "w": 0.40865384615384615,
+                "h": 0.032582938388625596
+              }
+            ]
           }
         },
         {
@@ -37249,8 +38073,9 @@
                   "h": 0.04028436018957346
                 },
                 "text": "輸入條碼",
-                "instruction": "再次輸入已處理的條碼，按「處理掃描」。",
-                "kind": "input"
+                "instruction": "在條碼欄輸入要查核的測試條碼。",
+                "kind": "input",
+                "sourceInstructionOverride": true
               },
               {
                 "rect": {
@@ -37259,9 +38084,14 @@
                   "w": 0.20512820512820512,
                   "h": 0.04265402843601896
                 },
-                "text": "掃描",
-                "instruction": "再次輸入已處理的條碼，按「處理掃描」。",
-                "kind": "control"
+                "text": "按「處理掃描」",
+                "instruction": "按「處理掃描」，再查看軟體結果。",
+                "kind": "control",
+                "sourceTextMigration": {
+                  "priorText": "掃描",
+                  "sourceFrameSHA": "ed218de4c119be83c8f68ee55a255dd653084d5f2b77caaf7c93e6f1684184dd"
+                },
+                "sourceInstructionOverride": true
               }
             ]
           },
@@ -37411,6 +38241,24 @@
             "priorSourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
             "priorSourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
             "currentDOMGeometryVerified": true
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.2908767772511848,
+                "w": 0.8871794871794871,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.05641025641025641,
+                "y": 0.3359004739336493,
+                "w": 0.20512820512820512,
+                "h": 0.04265402843601896
+              }
+            ]
           }
         },
         {
@@ -37597,6 +38445,24 @@
             "priorSourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
             "priorSourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
             "currentDOMGeometryVerified": true
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.5063869964454977,
+                "w": 0.8871794871794871,
+                "h": 0.04265402843601896
+              },
+              {
+                "x": 0.3446714743589744,
+                "y": 0.6047282286729858,
+                "w": 0.40865384615384615,
+                "h": 0.032582938388625596
+              }
+            ]
           }
         },
         {
@@ -37621,8 +38487,9 @@
                   "h": 0.04028436018957346
                 },
                 "text": "輸入條碼",
-                "instruction": "輸入待查條碼，按「處理掃描」。",
-                "kind": "input"
+                "instruction": "在條碼欄輸入要查核的測試條碼。",
+                "kind": "input",
+                "sourceInstructionOverride": true
               },
               {
                 "rect": {
@@ -37631,9 +38498,14 @@
                   "w": 0.20512820512820512,
                   "h": 0.04265402843601896
                 },
-                "text": "掃描",
-                "instruction": "輸入待查條碼，按「處理掃描」。",
-                "kind": "control"
+                "text": "按「處理掃描」",
+                "instruction": "按「處理掃描」，再查看軟體結果。",
+                "kind": "control",
+                "sourceTextMigration": {
+                  "priorText": "掃描",
+                  "sourceFrameSHA": "830143ba91386bd53146faa46982522c46f60ddb8fe033d2d03d39488e8f76e4"
+                },
+                "sourceInstructionOverride": true
               }
             ]
           },
@@ -37783,6 +38655,24 @@
             "priorSourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
             "priorSourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
             "currentDOMGeometryVerified": true
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.2908767772511848,
+                "w": 0.8871794871794871,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.05641025641025641,
+                "y": 0.3359004739336493,
+                "w": 0.20512820512820512,
+                "h": 0.04265402843601896
+              }
+            ]
           }
         },
         {
@@ -37969,6 +38859,24 @@
             "priorSourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
             "priorSourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
             "currentDOMGeometryVerified": true
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.5063869964454977,
+                "w": 0.8871794871794871,
+                "h": 0.04265402843601896
+              },
+              {
+                "x": 0.3446714743589744,
+                "y": 0.6047282286729858,
+                "w": 0.40865384615384615,
+                "h": 0.032582938388625596
+              }
+            ]
           }
         },
         {
@@ -38157,7 +39065,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.46037660256410257,
+                "y": 0.4828199052132701,
+                "w": 0.2405849358974359,
+                "h": 0.03376777251184834
+              }
+            ]
+          }
         },
         {
           "id": "mobile-edited-code-863d58e351",
@@ -38345,7 +39265,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.46037660256410257,
+                "y": 0.4828199052132701,
+                "w": 0.2405849358974359,
+                "h": 0.03376777251184834
+              }
+            ]
+          }
         },
         {
           "id": "mobile-edited-note-e21b88699f",
@@ -38521,7 +39453,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.4296073717948718,
+                "y": 0.4828199052132701,
+                "w": 0.23333333333333334,
+                "h": 0.03376777251184834
+              }
+            ]
+          }
         },
         {
           "id": "mobile-edited-code-result-c9da644b98",
@@ -38702,7 +39646,25 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.4791358116113744,
+                "w": 0.8871794871794871,
+                "h": 0.04265402843601896
+              },
+              {
+                "x": 0.05641025641025641,
+                "y": 0.3926429206161137,
+                "w": 0.2,
+                "h": 0.03495260663507109
+              }
+            ]
+          }
         },
         {
           "id": "mobile-quick-note-result-74ba83b946",
@@ -38872,7 +39834,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.4791358116113744,
+                "w": 0.8871794871794871,
+                "h": 0.02132701421800948
+              }
+            ]
+          }
         },
         {
           "id": "mobile-return-mode-d68d91d5c9",
@@ -38907,7 +39881,7 @@
                   "h": 0.04028436018957346
                 },
                 "text": "輸入測試條碼",
-                "instruction": "輸入欲記錄的測試資料；畫面顯示輸入內容。",
+                "instruction": "在畫面標示的空白條碼欄輸入要記錄的測試條碼；下一張為實際軟體結果。",
                 "kind": "input"
               },
               {
@@ -39058,7 +40032,31 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.5979166666666667,
+                "y": 0.17772511848341233,
+                "w": 0.3092147435897436,
+                "h": 0.018957345971563982
+              },
+              {
+                "x": 0.05641025641025641,
+                "y": 0.2636255924170616,
+                "w": 0.8871794871794871,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.05641025641025641,
+                "y": 0.30864928909952605,
+                "w": 0.20512820512820512,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
         },
         {
           "id": "mobile-return-result-5336d308d5",
@@ -39087,14 +40085,33 @@
               },
               {
                 "rect": {
-                  "x": 0.4423076923076923,
-                  "y": 0.6195386552132701,
-                  "w": 0.016346153846153847,
-                  "h": 0.0231042654028436
+                  "x": 0.05641025641025641,
+                  "y": 0.6149289099526066,
+                  "w": 0.4282051282051282,
+                  "h": 0.031990521327014215
                 },
                 "text": "查看繳回紀錄總數",
                 "instruction": "核對目前測試資料的軟體紀錄數。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.4423076923076923,
+                    "y": 0.6195386552132701,
+                    "w": 0.016346153846153847,
+                    "h": 0.0231042654028436
+                  },
+                  "ownerRect": {
+                    "x": 0.05641025641025641,
+                    "y": 0.6149289099526066,
+                    "w": 0.4282051282051282,
+                    "h": 0.031990521327014215
+                  },
+                  "sourceFrameSHA": "5336d308d554601c38ce7771d1ada78e38b3e1664c1d14cc8a1f509d31c526af",
+                  "cssOwner": "summary-pill pill-purple",
+                  "valueId": "sumReturn",
+                  "backgroundRGB": "ede9fe"
+                }
               }
             ]
           },
@@ -39232,14 +40249,32 @@
               "h": 0.04265402843601896
             },
             {
-              "x": 0.4423076923076923,
-              "y": 0.6195386552132701,
-              "w": 0.016346153846153847,
-              "h": 0.0231042654028436
+              "x": 0.05641025641025641,
+              "y": 0.6149289099526066,
+              "w": 0.4282051282051282,
+              "h": 0.031990521327014215
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.4791358116113744,
+                "w": 0.8871794871794871,
+                "h": 0.04265402843601896
+              },
+              {
+                "x": 0.05641025641025641,
+                "y": 0.6149289099526066,
+                "w": 0.4282051282051282,
+                "h": 0.031990521327014215
+              }
+            ]
+          }
         },
         {
           "id": "mobile-log-note-entry-0e16e3be71",
@@ -39391,7 +40426,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.3651041666666667,
+                "y": 0.4820978969194313,
+                "w": 0.269150641025641,
+                "h": 0.03672985781990521
+              }
+            ]
+          }
         },
         {
           "id": "mobile-log-note-result-579fe46c44",
@@ -39537,7 +40584,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.3651041666666667,
+                "y": 0.4607708827014218,
+                "w": 0.269150641025641,
+                "h": 0.03672985781990521
+              }
+            ]
+          }
         },
         {
           "id": "mobile-undo-entry-350555be8f",
@@ -39707,7 +40766,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.8252804487179487,
+                "y": 0.4661026362559242,
+                "w": 0.09743589743589744,
+                "h": 0.026066350710900472
+              }
+            ]
+          }
         },
         {
           "id": "mobile-undo-result-21c63b1080",
@@ -39877,7 +40948,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.37528044871794874,
+                "y": 0.4607708827014218,
+                "w": 0.43333333333333335,
+                "h": 0.03376777251184834
+              }
+            ]
+          }
         },
         {
           "id": "mobile-record-again-08378912b4",
@@ -39906,47 +40989,123 @@
               },
               {
                 "rect": {
-                  "x": 0.258974358974359,
-                  "y": 0.3179983708530806,
-                  "w": 0.020833333333333332,
-                  "h": 0.0231042654028436
+                  "x": 0.05641025641025641,
+                  "y": 0.3127962085308057,
+                  "w": 0.24615384615384617,
+                  "h": 0.03317535545023697
                 },
                 "text": "有效名單人數",
                 "instruction": "查看已載入測試資料的有效人數。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.258974358974359,
+                    "y": 0.3179983708530806,
+                    "w": 0.020833333333333332,
+                    "h": 0.0231042654028436
+                  },
+                  "ownerRect": {
+                    "x": 0.05641025641025641,
+                    "y": 0.3127962085308057,
+                    "w": 0.24615384615384617,
+                    "h": 0.03317535545023697
+                  },
+                  "sourceFrameSHA": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783",
+                  "cssOwner": "summary-pill pill-green",
+                  "valueId": "sumEnabled",
+                  "backgroundRGB": "dcfce7"
+                }
               },
               {
                 "rect": {
-                  "x": 0.7164663461538462,
-                  "y": 0.3179983708530806,
-                  "w": 0.020833333333333332,
-                  "h": 0.0231042654028436
+                  "x": 0.3333333333333333,
+                  "y": 0.3127962085308057,
+                  "w": 0.4282051282051282,
+                  "h": 0.03317535545023697
                 },
                 "text": "本期紀錄數",
                 "instruction": "查看測試資料中已做紀錄總數。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.7164663461538462,
+                    "y": 0.3179983708530806,
+                    "w": 0.020833333333333332,
+                    "h": 0.0231042654028436
+                  },
+                  "ownerRect": {
+                    "x": 0.3333333333333333,
+                    "y": 0.3127962085308057,
+                    "w": 0.4282051282051282,
+                    "h": 0.03317535545023697
+                  },
+                  "sourceFrameSHA": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783",
+                  "cssOwner": "summary-pill pill-blue",
+                  "valueId": "sumIssue",
+                  "backgroundRGB": "dbeafe"
+                }
               },
               {
                 "rect": {
-                  "x": 0.4423076923076923,
-                  "y": 0.35532064573459715,
-                  "w": 0.016346153846153847,
-                  "h": 0.0231042654028436
+                  "x": 0.05641025641025641,
+                  "y": 0.35071090047393366,
+                  "w": 0.4282051282051282,
+                  "h": 0.031990521327014215
                 },
                 "text": "上期紀錄數",
                 "instruction": "核對另一類測試紀錄總數。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.4423076923076923,
+                    "y": 0.35532064573459715,
+                    "w": 0.016346153846153847,
+                    "h": 0.0231042654028436
+                  },
+                  "ownerRect": {
+                    "x": 0.05641025641025641,
+                    "y": 0.35071090047393366,
+                    "w": 0.4282051282051282,
+                    "h": 0.031990521327014215
+                  },
+                  "sourceFrameSHA": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783",
+                  "cssOwner": "summary-pill pill-purple",
+                  "valueId": "sumReturn",
+                  "backgroundRGB": "ede9fe"
+                }
               },
               {
                 "rect": {
-                  "x": 0.5423076923076923,
-                  "y": 0.3926429206161137,
-                  "w": 0.016346153846153847,
-                  "h": 0.0231042654028436
+                  "x": 0.05897435897435897,
+                  "y": 0.38744075829383884,
+                  "w": 0.5230769230769231,
+                  "h": 0.03317535545023697
                 },
                 "text": "完成狀態總數",
                 "instruction": "查看軟體中的完整記錄狀態。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.5423076923076923,
+                    "y": 0.3926429206161137,
+                    "w": 0.016346153846153847,
+                    "h": 0.0231042654028436
+                  },
+                  "ownerRect": {
+                    "x": 0.05897435897435897,
+                    "y": 0.38744075829383884,
+                    "w": 0.5230769230769231,
+                    "h": 0.03317535545023697
+                  },
+                  "sourceFrameSHA": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783",
+                  "cssOwner": "summary-pill pill-amber",
+                  "valueId": "sumCompleted",
+                  "backgroundRGB": "fef3c7"
+                }
               }
             ]
           },
@@ -40090,32 +41249,68 @@
               "h": 0.04265402843601896
             },
             {
-              "x": 0.258974358974359,
-              "y": 0.3179983708530806,
-              "w": 0.020833333333333332,
-              "h": 0.0231042654028436
+              "x": 0.05641025641025641,
+              "y": 0.3127962085308057,
+              "w": 0.24615384615384617,
+              "h": 0.03317535545023697
             },
             {
-              "x": 0.7164663461538462,
-              "y": 0.3179983708530806,
-              "w": 0.020833333333333332,
-              "h": 0.0231042654028436
+              "x": 0.3333333333333333,
+              "y": 0.3127962085308057,
+              "w": 0.4282051282051282,
+              "h": 0.03317535545023697
             },
             {
-              "x": 0.4423076923076923,
-              "y": 0.35532064573459715,
-              "w": 0.016346153846153847,
-              "h": 0.0231042654028436
+              "x": 0.05641025641025641,
+              "y": 0.35071090047393366,
+              "w": 0.4282051282051282,
+              "h": 0.031990521327014215
             },
             {
-              "x": 0.5423076923076923,
-              "y": 0.3926429206161137,
-              "w": 0.016346153846153847,
-              "h": 0.0231042654028436
+              "x": 0.05897435897435897,
+              "y": 0.38744075829383884,
+              "w": 0.5230769230769231,
+              "h": 0.03317535545023697
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.21491780213270142,
+                "w": 0.8871794871794871,
+                "h": 0.04265402843601896
+              },
+              {
+                "x": 0.05641025641025641,
+                "y": 0.3127962085308057,
+                "w": 0.24615384615384617,
+                "h": 0.03317535545023697
+              },
+              {
+                "x": 0.3333333333333333,
+                "y": 0.3127962085308057,
+                "w": 0.4282051282051282,
+                "h": 0.03317535545023697
+              },
+              {
+                "x": 0.05641025641025641,
+                "y": 0.35071090047393366,
+                "w": 0.4282051282051282,
+                "h": 0.031990521327014215
+              },
+              {
+                "x": 0.05897435897435897,
+                "y": 0.38744075829383884,
+                "w": 0.5230769230769231,
+                "h": 0.03317535545023697
+              }
+            ]
+          }
         },
         {
           "id": "mobile-dashboard-9996379a2d",
@@ -40291,7 +41486,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.08974358974358974,
+                "y": 0.8748704087677726,
+                "w": 0.289463141025641,
+                "h": 0.03376777251184834
+              }
+            ]
+          }
         },
         {
           "id": "mobile-search-e484f13d6e",
@@ -40455,7 +41662,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.4542542950236967,
+                "w": 0.38461538461538464,
+                "h": 0.03495260663507109
+              }
+            ]
+          }
         },
         {
           "id": "mobile-filter-issue-todo-6ff14ee409",
@@ -40613,7 +41832,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.18974358974358974,
+                "y": 0.5401547689573459,
+                "w": 0.2230769230769231,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
         },
         {
           "id": "mobile-filter-return-todo-11fb000bb8",
@@ -40777,7 +42008,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.4282051282051282,
+                "y": 0.5401547689573459,
+                "w": 0.2230769230769231,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
         },
         {
           "id": "mobile-filter-all-todo-9ecd37c610",
@@ -40941,7 +42184,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.6666666666666666,
+                "y": 0.5401547689573459,
+                "w": 0.2230769230769231,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
         },
         {
           "id": "mobile-filter-all-b011ecea39",
@@ -41111,7 +42366,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.5401547689573459,
+                "w": 0.11794871794871795,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
         },
         {
           "id": "mobile-export-entry-2d76344f1f",
@@ -41214,7 +42481,25 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.38270142180094785,
+                "w": 0.38060897435897434,
+                "h": 0.04265402843601896
+              },
+              {
+                "x": 0.48778044871794873,
+                "y": 0.38270142180094785,
+                "w": 0.4131410256410256,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
         },
         {
           "id": "mobile-reset-entry-10660b5f65",
@@ -41396,7 +42681,19 @@
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.28665865384615385,
+                "y": 0.47808056872037913,
+                "w": 0.20512820512820512,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
         },
         {
           "id": "mobile-reset-result-68304523b2",
@@ -41425,14 +42722,33 @@
               },
               {
                 "rect": {
-                  "x": 0.7164663461538462,
-                  "y": 0.7303206457345972,
-                  "w": 0.022035256410256412,
-                  "h": 0.0231042654028436
+                  "x": 0.3333333333333333,
+                  "y": 0.7251184834123223,
+                  "w": 0.4282051282051282,
+                  "h": 0.03317535545023697
                 },
                 "text": "確認清除測試紀錄",
                 "instruction": "勾選狀態歸零，測試名單仍保留。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.7164663461538462,
+                    "y": 0.7303206457345972,
+                    "w": 0.022035256410256412,
+                    "h": 0.0231042654028436
+                  },
+                  "ownerRect": {
+                    "x": 0.3333333333333333,
+                    "y": 0.7251184834123223,
+                    "w": 0.4282051282051282,
+                    "h": 0.03317535545023697
+                  },
+                  "sourceFrameSHA": "68304523b28ec6c68b96a238ea87ca4a4dfe4842abeb3dada186a72dfb8f0a8b",
+                  "cssOwner": "summary-pill pill-blue",
+                  "valueId": "sumIssue",
+                  "backgroundRGB": "dbeafe"
+                }
               }
             ]
           },
@@ -41582,14 +42898,32 @@
               "h": 0.02132701421800948
             },
             {
-              "x": 0.7164663461538462,
-              "y": 0.7303206457345972,
-              "w": 0.022035256410256412,
-              "h": 0.0231042654028436
+              "x": 0.3333333333333333,
+              "y": 0.7251184834123223,
+              "w": 0.4282051282051282,
+              "h": 0.03317535545023697
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.6485670912322274,
+                "w": 0.8871794871794871,
+                "h": 0.02132701421800948
+              },
+              {
+                "x": 0.3333333333333333,
+                "y": 0.7251184834123223,
+                "w": 0.4282051282051282,
+                "h": 0.03317535545023697
+              }
+            ]
+          }
         },
         {
           "id": "mobile-restore-result-3d8691b53b",
@@ -41607,25 +42941,63 @@
             "marks": [
               {
                 "rect": {
-                  "x": 0.7164663461538462,
-                  "y": 0.4886144845971564,
-                  "w": 0.020833333333333332,
-                  "h": 0.0231042654028436
+                  "x": 0.3333333333333333,
+                  "y": 0.4834123222748815,
+                  "w": 0.4282051282051282,
+                  "h": 0.03317535545023697
                 },
                 "text": "核對恢復後紀錄數",
                 "instruction": "確認同一份虛構資料的軟體紀錄已恢復。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.7164663461538462,
+                    "y": 0.4886144845971564,
+                    "w": 0.020833333333333332,
+                    "h": 0.0231042654028436
+                  },
+                  "ownerRect": {
+                    "x": 0.3333333333333333,
+                    "y": 0.4834123222748815,
+                    "w": 0.4282051282051282,
+                    "h": 0.03317535545023697
+                  },
+                  "sourceFrameSHA": "3d8691b53bf66dfdbd9904fdbbb570e682da7cbb424223072a0143d7b6fbf9b7",
+                  "cssOwner": "summary-pill pill-blue",
+                  "valueId": "sumIssue",
+                  "backgroundRGB": "dbeafe"
+                }
               },
               {
                 "rect": {
-                  "x": 0.4423076923076923,
-                  "y": 0.525936759478673,
-                  "w": 0.016346153846153847,
-                  "h": 0.0231042654028436
+                  "x": 0.05641025641025641,
+                  "y": 0.5213270142180095,
+                  "w": 0.4282051282051282,
+                  "h": 0.031990521327014215
                 },
                 "text": "核對另一類紀錄",
                 "instruction": "核對恢復後的軟體統計。",
-                "kind": "status"
+                "kind": "status",
+                "sourceOwnerExpansion": {
+                  "kind": "exact-source-metric-capsule",
+                  "priorRect": {
+                    "x": 0.4423076923076923,
+                    "y": 0.525936759478673,
+                    "w": 0.016346153846153847,
+                    "h": 0.0231042654028436
+                  },
+                  "ownerRect": {
+                    "x": 0.05641025641025641,
+                    "y": 0.5213270142180095,
+                    "w": 0.4282051282051282,
+                    "h": 0.031990521327014215
+                  },
+                  "sourceFrameSHA": "3d8691b53bf66dfdbd9904fdbbb570e682da7cbb424223072a0143d7b6fbf9b7",
+                  "cssOwner": "summary-pill pill-purple",
+                  "valueId": "sumReturn",
+                  "backgroundRGB": "ede9fe"
+                }
               }
             ]
           },
@@ -41757,20 +43129,38 @@
               "h": 0.02014218009478673
             },
             {
-              "x": 0.7164663461538462,
-              "y": 0.4886144845971564,
-              "w": 0.020833333333333332,
-              "h": 0.0231042654028436
+              "x": 0.3333333333333333,
+              "y": 0.4834123222748815,
+              "w": 0.4282051282051282,
+              "h": 0.03317535545023697
             },
             {
-              "x": 0.4423076923076923,
-              "y": 0.525936759478673,
-              "w": 0.016346153846153847,
-              "h": 0.0231042654028436
+              "x": 0.05641025641025641,
+              "y": 0.5213270142180095,
+              "w": 0.4282051282051282,
+              "h": 0.031990521327014215
             }
           ],
           "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
-          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a"
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+            "essentialRegions": [
+              {
+                "x": 0.3333333333333333,
+                "y": 0.4834123222748815,
+                "w": 0.4282051282051282,
+                "h": 0.03317535545023697
+              },
+              {
+                "x": 0.05641025641025641,
+                "y": 0.5213270142180095,
+                "w": 0.4282051282051282,
+                "h": 0.031990521327014215
+              }
+            ]
+          }
         }
       ],
       "transitions": []

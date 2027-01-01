@@ -1,0 +1,4428 @@
+[
+  {
+    "device": "desktop",
+    "profile": "radiation-armband-desktop-verified-visible-functions",
+    "state": "desktop-retained-0-00503c5022",
+    "step": {
+      "id": "38a090e3-431b-4357-83b3-cce2d8a9c201",
+      "sha": "00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e",
+      "w": 1280,
+      "h": 1000,
+      "marks": [
+        {
+          "id": "f41a9fb2-d0e6-4c0e-a652-2b5245b8d53a",
+          "rect": {
+            "x": 0.0328125,
+            "y": 0.284,
+            "w": 0.203125,
+            "h": 0.0295
+          },
+          "text": "輸入條碼",
+          "fontSize": 0.02,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.0004843749999999952,
+            "y": 0.166512,
+            "w": 0.1409375,
+            "h": 0.04256,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.08711718749999998,
+                "y": 0.284
+              },
+              {
+                "x": 0.08711718749999998,
+                "y": 0.20907199999999998
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "輸入條碼",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e:ui-state-v2:issue-ready:issue-recorded:input:0.0328125:0.284",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "input",
+            "sourceId": "radiation-armband-desktop/record-issue",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"38a090e3-431b-4357-83b3-cce2d8a9c201\",\"00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e\",\"e81d902f-6d0c-4d2d-b0e6-89769a22b2a5\",\"89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a\"]",
+            "batchOriginal": "{\"text\":\"輸入條碼\",\"rect\":{\"x\":0.0328125,\"y\":0.284,\"w\":0.203125,\"h\":0.0295},\"label\":{\"x\":0.0004843749999999952,\"y\":0.166512,\"w\":0.1409375,\"h\":0.04256,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.08711718749999998,\"y\":0.284},{\"x\":0.08711718749999998,\"y\":0.20907199999999998}]},\"fontSize\":0.02}"
+          }
+        },
+        {
+          "id": "120dd0e8-99b0-4ca5-8aa2-6031e5474af6",
+          "rect": {
+            "x": 0.23890380859375,
+            "y": 0.283,
+            "w": 0.0625,
+            "h": 0.0315
+          },
+          "text": "掃描",
+          "fontSize": 0.02,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.31052880859375,
+            "y": 0.165512,
+            "w": 0.10093749999999999,
+            "h": 0.04256,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.30140380859375,
+                "y": 0.283
+              },
+              {
+                "x": 0.31052880859375,
+                "y": 0.20807199999999998
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "掃描",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e:ui-state-v2:issue-ready:issue-recorded:control:0.23890380859375:0.283",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "control",
+            "sourceId": "radiation-armband-desktop/record-issue",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"38a090e3-431b-4357-83b3-cce2d8a9c201\",\"00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e\",\"e81d902f-6d0c-4d2d-b0e6-89769a22b2a5\",\"89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a\"]",
+            "batchOriginal": "{\"text\":\"掃描\",\"rect\":{\"x\":0.23890380859375,\"y\":0.283,\"w\":0.0625,\"h\":0.0315},\"label\":{\"x\":0.31052880859375,\"y\":0.165512,\"w\":0.10093749999999999,\"h\":0.04256,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.30140380859375,\"y\":0.283},{\"x\":0.31052880859375,\"y\":0.20807199999999998}]},\"fontSize\":0.02}"
+          }
+        }
+      ]
+    },
+    "pairRows": [
+      {
+        "key": "[\"38a090e3-431b-4357-83b3-cce2d8a9c201\",\"00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e\",\"e81d902f-6d0c-4d2d-b0e6-89769a22b2a5\",\"89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a\"]",
+        "beforeId": "38a090e3-431b-4357-83b3-cce2d8a9c201",
+        "afterId": "e81d902f-6d0c-4d2d-b0e6-89769a22b2a5",
+        "source": "radiation-armband-desktop/record-issue",
+        "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+        "status": "evidence-draft",
+        "stateEvidence": {
+          "before": {
+            "method": "verified-source-frame"
+          },
+          "after": {
+            "method": "verified-source-frame"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "profile": "radiation-armband-desktop-verified-visible-functions",
+    "state": "desktop-retained-1-89fa859c56",
+    "step": {
+      "id": "e81d902f-6d0c-4d2d-b0e6-89769a22b2a5",
+      "sha": "89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a",
+      "w": 1280,
+      "h": 1000,
+      "marks": [
+        {
+          "id": "a01f1ef4-1816-4479-a587-23b6a9a57796",
+          "rect": {
+            "x": 0.0328125,
+            "y": 0.327,
+            "w": 0.578125,
+            "h": 0.018
+          },
+          "text": "已記錄發放",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.18515624999999997,
+            "y": 0.34800000000000003,
+            "w": 0.27343750000000006,
+            "h": 0.06848000000000001,
+            "delta": 0.003,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.321875,
+                "y": 0.34500000000000003
+              },
+              {
+                "x": 0.321875,
+                "y": 0.34800000000000003
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "已記錄發放",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a:ui-state-v2:issue-ready:issue-recorded:status:0.0328125:0.327",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop/record-issue",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"38a090e3-431b-4357-83b3-cce2d8a9c201\",\"00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e\",\"e81d902f-6d0c-4d2d-b0e6-89769a22b2a5\",\"89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a\"]",
+            "batchOriginal": "{\"text\":\"已記錄發放\",\"rect\":{\"x\":0.0328125,\"y\":0.327,\"w\":0.578125,\"h\":0.018},\"label\":{\"x\":0.18515624999999997,\"y\":0.34800000000000003,\"w\":0.27343750000000006,\"h\":0.06848000000000001,\"delta\":0.003,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.321875,\"y\":0.34500000000000003},{\"x\":0.321875,\"y\":0.34800000000000003}]},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "cf13d0a3-cb42-4b43-bb91-867b4453e6d1",
+          "rect": {
+            "x": 0.70814208984375,
+            "y": 0.121,
+            "w": 0.12451171875,
+            "h": 0.0275
+          },
+          "text": "總數增加1",
+          "fontSize": 0.028000000000000004,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.7212045898437502,
+            "y": 0.061615999999999976,
+            "w": 0.2209375,
+            "h": 0.05638400000000001,
+            "delta": 0.003,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.7769291992187501,
+                "y": 0.121
+              },
+              {
+                "x": 0.7769291992187501,
+                "y": 0.118
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "總數增加1",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a:ui-state-v2:issue-ready:issue-recorded:status:0.70814208984375:0.121",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop/record-issue",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"38a090e3-431b-4357-83b3-cce2d8a9c201\",\"00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e\",\"e81d902f-6d0c-4d2d-b0e6-89769a22b2a5\",\"89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a\"]",
+            "batchOriginal": "{\"text\":\"總數增加1\",\"rect\":{\"x\":0.70814208984375,\"y\":0.121,\"w\":0.12451171875,\"h\":0.0275},\"label\":{\"x\":0.7212045898437502,\"y\":0.061615999999999976,\"w\":0.2209375,\"h\":0.05638400000000001,\"delta\":0.003,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.7769291992187501,\"y\":0.121},{\"x\":0.7769291992187501,\"y\":0.118}]},\"fontSize\":0.028000000000000004}"
+          }
+        }
+      ]
+    },
+    "pairRows": [
+      {
+        "key": "[\"38a090e3-431b-4357-83b3-cce2d8a9c201\",\"00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e\",\"e81d902f-6d0c-4d2d-b0e6-89769a22b2a5\",\"89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a\"]",
+        "beforeId": "38a090e3-431b-4357-83b3-cce2d8a9c201",
+        "afterId": "e81d902f-6d0c-4d2d-b0e6-89769a22b2a5",
+        "source": "radiation-armband-desktop/record-issue",
+        "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+        "status": "evidence-draft",
+        "stateEvidence": {
+          "before": {
+            "method": "verified-source-frame"
+          },
+          "after": {
+            "method": "verified-source-frame"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "profile": "radiation-armband-desktop-verified-visible-functions",
+    "state": "desktop-retained-2-38b98ae125",
+    "step": {
+      "id": "a5bffdb7-e02e-4428-8e88-ad07e2983816",
+      "sha": "38b98ae125e1364eda15b1ac202bcfb9b9268010e465b13f124dc96fad6a5980",
+      "w": 1280,
+      "h": 1000,
+      "marks": [
+        {
+          "id": "8ec5ecb6-7838-4605-82b8-3ababd250110",
+          "rect": {
+            "x": 0.0328125,
+            "y": 0.253,
+            "w": 0.203125,
+            "h": 0.0295
+          },
+          "text": "輸入條碼",
+          "fontSize": 0.02,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.0004843749999999952,
+            "y": 0.13551200000000002,
+            "w": 0.1409375,
+            "h": 0.04256,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.08711718749999998,
+                "y": 0.253
+              },
+              {
+                "x": 0.08711718749999998,
+                "y": 0.178072
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "輸入條碼",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "38b98ae125e1364eda15b1ac202bcfb9b9268010e465b13f124dc96fad6a5980:ui-state-v2:duplicate-ready:duplicate-recorded:input:0.0328125:0.253",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "input",
+            "sourceId": "radiation-armband-desktop/duplicate-scan",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"a5bffdb7-e02e-4428-8e88-ad07e2983816\",\"38b98ae125e1364eda15b1ac202bcfb9b9268010e465b13f124dc96fad6a5980\",\"440dcf76-ebb1-4695-bdd5-64cb347afca5\",\"0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed\"]",
+            "batchOriginal": "{\"text\":\"輸入條碼\",\"rect\":{\"x\":0.0328125,\"y\":0.253,\"w\":0.203125,\"h\":0.0295},\"label\":{\"x\":0.0004843749999999952,\"y\":0.13551200000000002,\"w\":0.1409375,\"h\":0.04256,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.08711718749999998,\"y\":0.253},{\"x\":0.08711718749999998,\"y\":0.178072}]},\"fontSize\":0.02}"
+          }
+        },
+        {
+          "id": "57ed399a-c28b-4557-90c7-b4d201ee1bb6",
+          "rect": {
+            "x": 0.23890380859375,
+            "y": 0.252,
+            "w": 0.0625,
+            "h": 0.0315
+          },
+          "text": "掃描",
+          "fontSize": 0.02,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.31052880859375,
+            "y": 0.13451200000000002,
+            "w": 0.10093749999999999,
+            "h": 0.04256,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.30140380859375,
+                "y": 0.252
+              },
+              {
+                "x": 0.31052880859375,
+                "y": 0.177072
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "掃描",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "38b98ae125e1364eda15b1ac202bcfb9b9268010e465b13f124dc96fad6a5980:ui-state-v2:duplicate-ready:duplicate-recorded:control:0.23890380859375:0.252",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "control",
+            "sourceId": "radiation-armband-desktop/duplicate-scan",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"a5bffdb7-e02e-4428-8e88-ad07e2983816\",\"38b98ae125e1364eda15b1ac202bcfb9b9268010e465b13f124dc96fad6a5980\",\"440dcf76-ebb1-4695-bdd5-64cb347afca5\",\"0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed\"]",
+            "batchOriginal": "{\"text\":\"掃描\",\"rect\":{\"x\":0.23890380859375,\"y\":0.252,\"w\":0.0625,\"h\":0.0315},\"label\":{\"x\":0.31052880859375,\"y\":0.13451200000000002,\"w\":0.10093749999999999,\"h\":0.04256,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.30140380859375,\"y\":0.252},{\"x\":0.31052880859375,\"y\":0.177072}]},\"fontSize\":0.02}"
+          }
+        }
+      ]
+    },
+    "pairRows": [
+      {
+        "key": "[\"a5bffdb7-e02e-4428-8e88-ad07e2983816\",\"38b98ae125e1364eda15b1ac202bcfb9b9268010e465b13f124dc96fad6a5980\",\"440dcf76-ebb1-4695-bdd5-64cb347afca5\",\"0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed\"]",
+        "beforeId": "a5bffdb7-e02e-4428-8e88-ad07e2983816",
+        "afterId": "440dcf76-ebb1-4695-bdd5-64cb347afca5",
+        "source": "radiation-armband-desktop/duplicate-scan",
+        "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+        "status": "evidence-draft",
+        "stateEvidence": {
+          "before": {
+            "method": "verified-source-frame"
+          },
+          "after": {
+            "method": "verified-source-frame"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "profile": "radiation-armband-desktop-verified-visible-functions",
+    "state": "desktop-retained-3-0906ac080e",
+    "step": {
+      "id": "440dcf76-ebb1-4695-bdd5-64cb347afca5",
+      "sha": "0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed",
+      "w": 1280,
+      "h": 1000,
+      "marks": [
+        {
+          "id": "b73cca70-b2c7-44ed-9ead-4e8adefc6bca",
+          "rect": {
+            "x": 0.0328125,
+            "y": 0.299,
+            "w": 0.578125,
+            "h": 0.018
+          },
+          "text": "重複掃描",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.20265624999999998,
+            "y": 0.32,
+            "w": 0.23843750000000002,
+            "h": 0.06848000000000001,
+            "delta": 0.003,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.321875,
+                "y": 0.317
+              },
+              {
+                "x": 0.321875,
+                "y": 0.32
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "重複掃描",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed:ui-state-v2:duplicate-ready:duplicate-recorded:status:0.0328125:0.299",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop/duplicate-scan",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"a5bffdb7-e02e-4428-8e88-ad07e2983816\",\"38b98ae125e1364eda15b1ac202bcfb9b9268010e465b13f124dc96fad6a5980\",\"440dcf76-ebb1-4695-bdd5-64cb347afca5\",\"0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed\"]",
+            "batchOriginal": "{\"text\":\"重複掃描\",\"rect\":{\"x\":0.0328125,\"y\":0.299,\"w\":0.578125,\"h\":0.018},\"label\":{\"x\":0.20265624999999998,\"y\":0.32,\"w\":0.23843750000000002,\"h\":0.06848000000000001,\"delta\":0.003,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.321875,\"y\":0.317},{\"x\":0.321875,\"y\":0.32}]},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "de0add7e-5519-4c1f-a3eb-d5ec06618a7c",
+          "rect": {
+            "x": 0.70814208984375,
+            "y": 0.093,
+            "w": 0.12451171875,
+            "h": 0.0275
+          },
+          "text": "總數未增加",
+          "fontSize": 0.028000000000000004,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.7212045898437502,
+            "y": 0.033615999999999986,
+            "w": 0.2209375,
+            "h": 0.05638400000000001,
+            "delta": 0.003,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.7769291992187501,
+                "y": 0.093
+              },
+              {
+                "x": 0.7769291992187501,
+                "y": 0.09
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "總數未增加",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed:ui-state-v2:duplicate-ready:duplicate-recorded:status:0.70814208984375:0.093",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop/duplicate-scan",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"a5bffdb7-e02e-4428-8e88-ad07e2983816\",\"38b98ae125e1364eda15b1ac202bcfb9b9268010e465b13f124dc96fad6a5980\",\"440dcf76-ebb1-4695-bdd5-64cb347afca5\",\"0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed\"]",
+            "batchOriginal": "{\"text\":\"總數未增加\",\"rect\":{\"x\":0.70814208984375,\"y\":0.093,\"w\":0.12451171875,\"h\":0.0275},\"label\":{\"x\":0.7212045898437502,\"y\":0.033615999999999986,\"w\":0.2209375,\"h\":0.05638400000000001,\"delta\":0.003,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.7769291992187501,\"y\":0.093},{\"x\":0.7769291992187501,\"y\":0.09}]},\"fontSize\":0.028000000000000004}"
+          }
+        }
+      ]
+    },
+    "pairRows": [
+      {
+        "key": "[\"a5bffdb7-e02e-4428-8e88-ad07e2983816\",\"38b98ae125e1364eda15b1ac202bcfb9b9268010e465b13f124dc96fad6a5980\",\"440dcf76-ebb1-4695-bdd5-64cb347afca5\",\"0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed\"]",
+        "beforeId": "a5bffdb7-e02e-4428-8e88-ad07e2983816",
+        "afterId": "440dcf76-ebb1-4695-bdd5-64cb347afca5",
+        "source": "radiation-armband-desktop/duplicate-scan",
+        "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+        "status": "evidence-draft",
+        "stateEvidence": {
+          "before": {
+            "method": "verified-source-frame"
+          },
+          "after": {
+            "method": "verified-source-frame"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "profile": "radiation-armband-desktop-verified-visible-functions",
+    "state": "desktop-retained-4-5ba787f615",
+    "step": {
+      "id": "d1d310d8-3bc3-420f-ae41-56ea191620c4",
+      "sha": "5ba787f615a049d4175bddb603c9e0c52cca817539c635fd394fc0df8f50526b",
+      "w": 1280,
+      "h": 1000,
+      "marks": [
+        {
+          "id": "56e1dd44-cfc0-4e2d-9b0e-36e4dc421205",
+          "rect": {
+            "x": 0.0328125,
+            "y": 0.225,
+            "w": 0.203125,
+            "h": 0.0295
+          },
+          "text": "輸入條碼",
+          "fontSize": 0.02,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.0004843749999999952,
+            "y": 0.107512,
+            "w": 0.1409375,
+            "h": 0.04256,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.08711718749999998,
+                "y": 0.225
+              },
+              {
+                "x": 0.08711718749999998,
+                "y": 0.15007199999999998
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "輸入條碼",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "5ba787f615a049d4175bddb603c9e0c52cca817539c635fd394fc0df8f50526b:ui-state-v2:unknown-ready:unknown-result:input:0.0328125:0.225",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "input",
+            "sourceId": "radiation-armband-desktop/unmatched-barcode",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"d1d310d8-3bc3-420f-ae41-56ea191620c4\",\"5ba787f615a049d4175bddb603c9e0c52cca817539c635fd394fc0df8f50526b\",\"9893b94f-d744-4e26-9065-dcf760c31a14\",\"7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419\"]",
+            "batchOriginal": "{\"text\":\"輸入條碼\",\"rect\":{\"x\":0.0328125,\"y\":0.225,\"w\":0.203125,\"h\":0.0295},\"label\":{\"x\":0.0004843749999999952,\"y\":0.107512,\"w\":0.1409375,\"h\":0.04256,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.08711718749999998,\"y\":0.225},{\"x\":0.08711718749999998,\"y\":0.15007199999999998}]},\"fontSize\":0.02}"
+          }
+        },
+        {
+          "id": "c4e3ad51-7fc8-49f1-a9a9-30617100bd14",
+          "rect": {
+            "x": 0.23890380859375,
+            "y": 0.224,
+            "w": 0.0625,
+            "h": 0.0315
+          },
+          "text": "掃描",
+          "fontSize": 0.02,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.31052880859375,
+            "y": 0.106512,
+            "w": 0.10093749999999999,
+            "h": 0.04256,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.30140380859375,
+                "y": 0.224
+              },
+              {
+                "x": 0.31052880859375,
+                "y": 0.14907199999999998
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "掃描",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "5ba787f615a049d4175bddb603c9e0c52cca817539c635fd394fc0df8f50526b:ui-state-v2:unknown-ready:unknown-result:control:0.23890380859375:0.224",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "control",
+            "sourceId": "radiation-armband-desktop/unmatched-barcode",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"d1d310d8-3bc3-420f-ae41-56ea191620c4\",\"5ba787f615a049d4175bddb603c9e0c52cca817539c635fd394fc0df8f50526b\",\"9893b94f-d744-4e26-9065-dcf760c31a14\",\"7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419\"]",
+            "batchOriginal": "{\"text\":\"掃描\",\"rect\":{\"x\":0.23890380859375,\"y\":0.224,\"w\":0.0625,\"h\":0.0315},\"label\":{\"x\":0.31052880859375,\"y\":0.106512,\"w\":0.10093749999999999,\"h\":0.04256,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.30140380859375,\"y\":0.224},{\"x\":0.31052880859375,\"y\":0.14907199999999998}]},\"fontSize\":0.02}"
+          }
+        }
+      ]
+    },
+    "pairRows": [
+      {
+        "key": "[\"d1d310d8-3bc3-420f-ae41-56ea191620c4\",\"5ba787f615a049d4175bddb603c9e0c52cca817539c635fd394fc0df8f50526b\",\"9893b94f-d744-4e26-9065-dcf760c31a14\",\"7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419\"]",
+        "beforeId": "d1d310d8-3bc3-420f-ae41-56ea191620c4",
+        "afterId": "9893b94f-d744-4e26-9065-dcf760c31a14",
+        "source": "radiation-armband-desktop/unmatched-barcode",
+        "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+        "status": "evidence-draft",
+        "stateEvidence": {
+          "before": {
+            "method": "verified-source-frame"
+          },
+          "after": {
+            "method": "verified-source-frame"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "profile": "radiation-armband-desktop-verified-visible-functions",
+    "state": "desktop-retained-5-7c91ce4266",
+    "step": {
+      "id": "9893b94f-d744-4e26-9065-dcf760c31a14",
+      "sha": "7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419",
+      "w": 1280,
+      "h": 1000,
+      "marks": [
+        {
+          "id": "9c12c2e4-1ee1-44f5-9cff-b100443e570d",
+          "rect": {
+            "x": 0.0328125,
+            "y": 0.268,
+            "w": 0.578125,
+            "h": 0.018
+          },
+          "text": "查無或未啟用",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.16765624999999998,
+            "y": 0.28900000000000003,
+            "w": 0.30843750000000003,
+            "h": 0.06848000000000001,
+            "delta": 0.003,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.32187499999999997,
+                "y": 0.28600000000000003
+              },
+              {
+                "x": 0.32187499999999997,
+                "y": 0.28900000000000003
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "查無或未啟用",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419:ui-state-v2:unknown-ready:unknown-result:status:0.0328125:0.268",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop/unmatched-barcode",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"d1d310d8-3bc3-420f-ae41-56ea191620c4\",\"5ba787f615a049d4175bddb603c9e0c52cca817539c635fd394fc0df8f50526b\",\"9893b94f-d744-4e26-9065-dcf760c31a14\",\"7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419\"]",
+            "batchOriginal": "{\"text\":\"查無或未啟用\",\"rect\":{\"x\":0.0328125,\"y\":0.268,\"w\":0.578125,\"h\":0.018},\"label\":{\"x\":0.16765624999999998,\"y\":0.28900000000000003,\"w\":0.30843750000000003,\"h\":0.06848000000000001,\"delta\":0.003,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.32187499999999997,\"y\":0.28600000000000003},{\"x\":0.32187499999999997,\"y\":0.28900000000000003}]},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "4ad6c874-2db2-4f16-897a-14cfb1340472",
+          "rect": {
+            "x": 0.70814208984375,
+            "y": 0.062,
+            "w": 0.12451171875,
+            "h": 0.0275
+          },
+          "text": "總數未增加",
+          "fontSize": 0.028000000000000004,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.7212045898437502,
+            "y": 0.002615999999999989,
+            "w": 0.2209375,
+            "h": 0.05638400000000001,
+            "delta": 0.003,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.7769291992187501,
+                "y": 0.062
+              },
+              {
+                "x": 0.7769291992187501,
+                "y": 0.059
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "總數未增加",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419:ui-state-v2:unknown-ready:unknown-result:status:0.70814208984375:0.062",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop/unmatched-barcode",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"d1d310d8-3bc3-420f-ae41-56ea191620c4\",\"5ba787f615a049d4175bddb603c9e0c52cca817539c635fd394fc0df8f50526b\",\"9893b94f-d744-4e26-9065-dcf760c31a14\",\"7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419\"]",
+            "batchOriginal": "{\"text\":\"總數未增加\",\"rect\":{\"x\":0.70814208984375,\"y\":0.062,\"w\":0.12451171875,\"h\":0.0275},\"label\":{\"x\":0.7212045898437502,\"y\":0.002615999999999989,\"w\":0.2209375,\"h\":0.05638400000000001,\"delta\":0.003,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.7769291992187501,\"y\":0.062},{\"x\":0.7769291992187501,\"y\":0.059}]},\"fontSize\":0.028000000000000004}"
+          }
+        }
+      ]
+    },
+    "pairRows": [
+      {
+        "key": "[\"d1d310d8-3bc3-420f-ae41-56ea191620c4\",\"5ba787f615a049d4175bddb603c9e0c52cca817539c635fd394fc0df8f50526b\",\"9893b94f-d744-4e26-9065-dcf760c31a14\",\"7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419\"]",
+        "beforeId": "d1d310d8-3bc3-420f-ae41-56ea191620c4",
+        "afterId": "9893b94f-d744-4e26-9065-dcf760c31a14",
+        "source": "radiation-armband-desktop/unmatched-barcode",
+        "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+        "status": "evidence-draft",
+        "stateEvidence": {
+          "before": {
+            "method": "verified-source-frame"
+          },
+          "after": {
+            "method": "verified-source-frame"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "profile": "radiation-armband-desktop-verified-visible-functions",
+    "state": "desktop-return-result-e1463085e7",
+    "step": {
+      "id": "af1477b2-e2dc-493f-9eb6-d8f7c07c128d",
+      "sha": "e1463085e72d9d779dab063bf3606b328fe269504ce712a74135e06a723fabd5",
+      "w": 1280,
+      "h": 1000,
+      "marks": [
+        {
+          "id": "98a73fc7-e8d3-4423-bebe-c268ea9deb47",
+          "rect": {
+            "x": 0.0328125,
+            "y": 0.798,
+            "w": 0.578125,
+            "h": 0.018
+          },
+          "text": "確認系統結果",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.16765624999999998,
+            "y": 0.8190000000000001,
+            "w": 0.30843750000000003,
+            "h": 0.06848000000000001,
+            "delta": 0.003,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.32187499999999997,
+                "y": 0.8160000000000001
+              },
+              {
+                "x": 0.32187499999999997,
+                "y": 0.8190000000000001
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認系統結果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "e1463085e72d9d779dab063bf3606b328fe269504ce712a74135e06a723fabd5:ui-function-v1:radiation-armband-desktop-verified-visible-functions:desktop-return-result-e1463085e7:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop-verified-visible-functions/desktop-return-result-e1463085e7",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "查看本筆軟體結果；不可據此推定實物狀態。",
+            "functionOriginal": "確認系統結果",
+            "functionImageSHA": "e1463085e72d9d779dab063bf3606b328fe269504ce712a74135e06a723fabd5",
+            "functionGeometry": "{\"text\":\"確認系統結果\",\"rect\":{\"x\":0.0328125,\"y\":0.798,\"w\":0.578125,\"h\":0.018},\"label\":{\"x\":0.16765624999999998,\"y\":0.8190000000000001,\"w\":0.30843750000000003,\"h\":0.06848000000000001,\"delta\":0.003,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.32187499999999997,\"y\":0.8160000000000001},{\"x\":0.32187499999999997,\"y\":0.8190000000000001}]},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "dd9b55d8-51a9-45ad-b9a1-ab53e691e25b",
+          "rect": {
+            "x": 0.737890625,
+            "y": 0.6275,
+            "w": 0.00498046875,
+            "h": 0.0195
+          },
+          "text": "查看繳回紀錄總數",
+          "fontSize": 0.023,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.737890625,
+            "y": 0.5447559999999999,
+            "w": 0.2524375,
+            "h": 0.047744,
+            "delta": 0.035,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.7403808593750001,
+                "y": 0.6275
+              },
+              {
+                "x": 0.7403808593750001,
+                "y": 0.5924999999999999
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "查看繳回紀錄總數",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "e1463085e72d9d779dab063bf3606b328fe269504ce712a74135e06a723fabd5:ui-function-v1:radiation-armband-desktop-verified-visible-functions:desktop-return-result-e1463085e7:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop-verified-visible-functions/desktop-return-result-e1463085e7",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "核對目前測試資料的軟體紀錄數。",
+            "functionOriginal": "查看繳回紀錄總數",
+            "functionImageSHA": "e1463085e72d9d779dab063bf3606b328fe269504ce712a74135e06a723fabd5",
+            "functionGeometry": "{\"text\":\"查看繳回紀錄總數\",\"rect\":{\"x\":0.737890625,\"y\":0.6275,\"w\":0.00498046875,\"h\":0.0195},\"label\":{\"x\":0.737890625,\"y\":0.5447559999999999,\"w\":0.2524375,\"h\":0.047744,\"delta\":0.035,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.7403808593750001,\"y\":0.6275},{\"x\":0.7403808593750001,\"y\":0.5924999999999999}]},\"fontSize\":0.023}"
+          }
+        },
+        {
+          "id": "a289e581-42f4-4ab9-bdb1-cbe103607e07",
+          "rect": {
+            "x": 0.565234375,
+            "y": 0.969,
+            "w": 0.10111083984375,
+            "h": 0.031
+          },
+          "text": "選擇紀錄備註",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.565234375,
+            "y": 0.86552,
+            "w": 0.30843750000000003,
+            "h": 0.06848000000000001,
+            "delta": 0.035,
+            "safe": true,
+            "edgeCallout": {
+              "x": 0.6157897949218749,
+              "y": 1
+            },
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.6157897949218749,
+                "y": 0.969
+              },
+              {
+                "x": 0.6157897949218749,
+                "y": 0.9339999999999999
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "選擇紀錄備註",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "e1463085e72d9d779dab063bf3606b328fe269504ce712a74135e06a723fabd5:ui-function-v1:radiation-armband-desktop-verified-visible-functions:desktop-return-result-e1463085e7:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "radiation-armband-desktop-verified-visible-functions/desktop-return-result-e1463085e7",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "點擊該筆已知測試紀錄的備註欄。",
+            "functionOriginal": "選擇紀錄備註",
+            "functionImageSHA": "e1463085e72d9d779dab063bf3606b328fe269504ce712a74135e06a723fabd5",
+            "functionGeometry": "{\"text\":\"選擇紀錄備註\",\"rect\":{\"x\":0.565234375,\"y\":0.969,\"w\":0.10111083984375,\"h\":0.031},\"label\":{\"x\":0.565234375,\"y\":0.86552,\"w\":0.30843750000000003,\"h\":0.06848000000000001,\"delta\":0.035,\"safe\":true,\"edgeCallout\":{\"x\":0.6157897949218749,\"y\":1},\"overlay\":false,\"localRoute\":[{\"x\":0.6157897949218749,\"y\":0.969},{\"x\":0.6157897949218749,\"y\":0.9339999999999999}]},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "radiation-armband-desktop-verified-visible-functions/desktop-return-result-e1463085e7",
+        "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+        "title": "繳回模式與軟體紀錄結果",
+        "imageSHA": "e1463085e72d9d779dab063bf3606b328fe269504ce712a74135e06a723fabd5",
+        "protectedRegions": [
+          {
+            "x": 0.0328125,
+            "y": 0.181,
+            "w": 0.23046875,
+            "h": 0.027
+          },
+          {
+            "x": 0.51015625,
+            "y": 0.161,
+            "w": 0.23046875,
+            "h": 0.027
+          },
+          {
+            "x": 0.0328125,
+            "y": 0.222,
+            "w": 0.115966796875,
+            "h": 0.0335
+          },
+          {
+            "x": 0.16424560546875,
+            "y": 0.223,
+            "w": 0.12587890625,
+            "h": 0.0315
+          },
+          {
+            "x": 0.1168701171875,
+            "y": 0.3135,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.2920166015625,
+            "y": 0.3135,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.1067138671875,
+            "y": 0.338,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.2717041015625,
+            "y": 0.338,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.40079345703125,
+            "y": 0.4505,
+            "w": 0.117431640625,
+            "h": 0.0285
+          },
+          {
+            "x": 0.7240966796875,
+            "y": 0.4505,
+            "w": 0.12108154296875,
+            "h": 0.0285
+          },
+          {
+            "x": 0.84517822265625,
+            "y": 0.4505,
+            "w": 0.12083740234375,
+            "h": 0.0285
+          },
+          {
+            "x": 0.40079345703125,
+            "y": 0.479,
+            "w": 0.117431640625,
+            "h": 0.0285
+          },
+          {
+            "x": 0.7240966796875,
+            "y": 0.479,
+            "w": 0.12108154296875,
+            "h": 0.0285
+          },
+          {
+            "x": 0.84517822265625,
+            "y": 0.479,
+            "w": 0.12083740234375,
+            "h": 0.0285
+          },
+          {
+            "x": 0.12718505859375,
+            "y": 0.655,
+            "w": 0.0434326171875,
+            "h": 0.016
+          },
+          {
+            "x": 0.12718505859375,
+            "y": 0.655,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.181396484375,
+            "y": 0.655,
+            "w": 0.0434326171875,
+            "h": 0.016
+          },
+          {
+            "x": 0.181396484375,
+            "y": 0.655,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.09281005859375,
+            "y": 0.6875,
+            "w": 0.0942138671875,
+            "h": 0.016
+          },
+          {
+            "x": 0.09281005859375,
+            "y": 0.6875,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.197802734375,
+            "y": 0.6875,
+            "w": 0.0942138671875,
+            "h": 0.016
+          },
+          {
+            "x": 0.197802734375,
+            "y": 0.6875,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.3076416015625,
+            "y": 0.6815,
+            "w": 0.3032958984375,
+            "h": 0.0295
+          },
+          {
+            "x": 0.0328125,
+            "y": 0.724,
+            "w": 0.203125,
+            "h": 0.0295
+          },
+          {
+            "x": 0.23890380859375,
+            "y": 0.723,
+            "w": 0.0625,
+            "h": 0.0315
+          },
+          {
+            "x": 0.3090576171875,
+            "y": 0.723,
+            "w": 0.0625,
+            "h": 0.0315
+          },
+          {
+            "x": 0.25596923828125,
+            "y": 0.7625,
+            "w": 0.0609375,
+            "h": 0.0295
+          },
+          {
+            "x": 0.32315673828125,
+            "y": 0.7625,
+            "w": 0.06397705078125,
+            "h": 0.0295
+          },
+          {
+            "x": 0.3933837890625,
+            "y": 0.7625,
+            "w": 0.0609375,
+            "h": 0.0295
+          },
+          {
+            "x": 0.4605712890625,
+            "y": 0.7625,
+            "w": 0.08125,
+            "h": 0.0295
+          },
+          {
+            "x": 0.68203125,
+            "y": 0.596,
+            "w": 0.00634765625,
+            "h": 0.0195
+          },
+          {
+            "x": 0.82142333984375,
+            "y": 0.596,
+            "w": 0.00634765625,
+            "h": 0.0195
+          },
+          {
+            "x": 0.90638427734375,
+            "y": 0.6275,
+            "w": 0.00498046875,
+            "h": 0.0195
+          },
+          {
+            "x": 0.6859375,
+            "y": 0.734,
+            "w": 0.00692138671875,
+            "h": 0.017
+          },
+          {
+            "x": 0.96026611328125,
+            "y": 0.734,
+            "w": 0.00692138671875,
+            "h": 0.017
+          },
+          {
+            "x": 0.75400390625,
+            "y": 0.969,
+            "w": 0.16279296875,
+            "h": 0.031
+          },
+          {
+            "x": 0.921875,
+            "y": 0.9735,
+            "w": 0.0296875,
+            "h": 0.022
+          },
+          {
+            "x": 0.0328125,
+            "y": 0.798,
+            "w": 0.578125,
+            "h": 0.018
+          },
+          {
+            "x": 0.737890625,
+            "y": 0.6275,
+            "w": 0.00498046875,
+            "h": 0.0195
+          },
+          {
+            "x": 0.565234375,
+            "y": 0.969,
+            "w": 0.10111083984375,
+            "h": 0.031
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+          "essentialRegions": [
+            {
+              "x": 0.0328125,
+              "y": 0.798,
+              "w": 0.578125,
+              "h": 0.018
+            },
+            {
+              "x": 0.737890625,
+              "y": 0.6275,
+              "w": 0.00498046875,
+              "h": 0.0195
+            },
+            {
+              "x": 0.565234375,
+              "y": 0.969,
+              "w": 0.10111083984375,
+              "h": 0.031
+            }
+          ]
+        },
+        "topicGroup": "return-status"
+      }
+    },
+    "pairRows": []
+  },
+  {
+    "device": "desktop",
+    "profile": "radiation-armband-desktop-verified-visible-functions",
+    "state": "desktop-record-again-764cd32358",
+    "step": {
+      "id": "d0a0e8cf-01d8-4871-9b0d-1053fb83717e",
+      "sha": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad",
+      "w": 1280,
+      "h": 1000,
+      "marks": [
+        {
+          "id": "c9c14e76-02c5-4375-a5c3-3304bdc1f7db",
+          "rect": {
+            "x": 0.0328125,
+            "y": 0.798,
+            "w": 0.578125,
+            "h": 0.018
+          },
+          "text": "確認重新記錄結果",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.13265624999999998,
+            "y": 0.8190000000000001,
+            "w": 0.37843750000000004,
+            "h": 0.06848000000000001,
+            "delta": 0.003,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.321875,
+                "y": 0.8160000000000001
+              },
+              {
+                "x": 0.321875,
+                "y": 0.8190000000000001
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認重新記錄結果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad:ui-function-v1:radiation-armband-desktop-verified-visible-functions:desktop-record-again-764cd32358:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop-verified-visible-functions/desktop-record-again-764cd32358",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "查看本筆軟體結果；不可據此推定實物狀態。",
+            "functionOriginal": "確認重新記錄結果",
+            "functionImageSHA": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad",
+            "functionGeometry": "{\"text\":\"確認重新記錄結果\",\"rect\":{\"x\":0.0328125,\"y\":0.798,\"w\":0.578125,\"h\":0.018},\"label\":{\"x\":0.13265624999999998,\"y\":0.8190000000000001,\"w\":0.37843750000000004,\"h\":0.06848000000000001,\"delta\":0.003,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.321875,\"y\":0.8160000000000001},{\"x\":0.321875,\"y\":0.8190000000000001}]},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "1b38b682-1c04-4e32-b541-648d1d121737",
+          "rect": {
+            "x": 0.68203125,
+            "y": 0.596,
+            "w": 0.00634765625,
+            "h": 0.0195
+          },
+          "text": "有效名單人數",
+          "fontSize": 0.023,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.68203125,
+            "y": 0.5132559999999999,
+            "w": 0.2064375,
+            "h": 0.047744,
+            "delta": 0.035,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.685205078125,
+                "y": 0.596
+              },
+              {
+                "x": 0.685205078125,
+                "y": 0.5609999999999999
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "有效名單人數",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad:ui-function-v1:radiation-armband-desktop-verified-visible-functions:desktop-record-again-764cd32358:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop-verified-visible-functions/desktop-record-again-764cd32358",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "查看已載入測試資料的有效人數。",
+            "functionOriginal": "有效名單人數",
+            "functionImageSHA": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad",
+            "functionGeometry": "{\"text\":\"有效名單人數\",\"rect\":{\"x\":0.68203125,\"y\":0.596,\"w\":0.00634765625,\"h\":0.0195},\"label\":{\"x\":0.68203125,\"y\":0.5132559999999999,\"w\":0.2064375,\"h\":0.047744,\"delta\":0.035,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.685205078125,\"y\":0.596},{\"x\":0.685205078125,\"y\":0.5609999999999999}]},\"fontSize\":0.023}"
+          }
+        },
+        {
+          "id": "3541c8b4-038e-441e-ba99-99de887b2d3a",
+          "rect": {
+            "x": 0.82142333984375,
+            "y": 0.596,
+            "w": 0.00634765625,
+            "h": 0.0195
+          },
+          "text": "本期紀錄數",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.72162841796875,
+            "y": 0.6615511999999999,
+            "w": 0.20593750000000002,
+            "h": 0.052928,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.82459716796875,
+                "y": 0.6154999999999999
+              },
+              {
+                "x": 0.82459716796875,
+                "y": 0.6615511999999999
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "本期紀錄數",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad:ui-function-v1:radiation-armband-desktop-verified-visible-functions:desktop-record-again-764cd32358:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop-verified-visible-functions/desktop-record-again-764cd32358",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "查看測試資料中已做紀錄總數。",
+            "functionOriginal": "本期紀錄數",
+            "functionImageSHA": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad",
+            "functionGeometry": "{\"text\":\"本期紀錄數\",\"rect\":{\"x\":0.82142333984375,\"y\":0.596,\"w\":0.00634765625,\"h\":0.0195},\"label\":{\"x\":0.72162841796875,\"y\":0.6615511999999999,\"w\":0.20593750000000002,\"h\":0.052928,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.82459716796875,\"y\":0.6154999999999999},{\"x\":0.82459716796875,\"y\":0.6615511999999999}]},\"fontSize\":0.026000000000000002}"
+          }
+        },
+        {
+          "id": "ccd24142-914e-4549-b2a5-3b67502b6ab5",
+          "rect": {
+            "x": 0.737890625,
+            "y": 0.6275,
+            "w": 0.00498046875,
+            "h": 0.0195
+          },
+          "text": "上期紀錄數",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.45206835937499995,
+            "y": 0.562924,
+            "w": 0.20593750000000002,
+            "h": 0.052928,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.737890625,
+                "y": 0.6275
+              },
+              {
+                "x": 0.658005859375,
+                "y": 0.615852
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "上期紀錄數",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad:ui-function-v1:radiation-armband-desktop-verified-visible-functions:desktop-record-again-764cd32358:3",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop-verified-visible-functions/desktop-record-again-764cd32358",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "核對另一類測試紀錄總數。",
+            "functionOriginal": "上期紀錄數",
+            "functionImageSHA": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad",
+            "functionGeometry": "{\"text\":\"上期紀錄數\",\"rect\":{\"x\":0.737890625,\"y\":0.6275,\"w\":0.00498046875,\"h\":0.0195},\"label\":{\"x\":0.45206835937499995,\"y\":0.562924,\"w\":0.20593750000000002,\"h\":0.052928,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.737890625,\"y\":0.6275},{\"x\":0.658005859375,\"y\":0.615852}]},\"fontSize\":0.026000000000000002}"
+          }
+        },
+        {
+          "id": "17177161-e699-40e2-ad17-6812c8e7fd23",
+          "rect": {
+            "x": 0.90638427734375,
+            "y": 0.6275,
+            "w": 0.00498046875,
+            "h": 0.0195
+          },
+          "text": "完成狀態總數",
+          "fontSize": 0.016,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.83540576171875,
+            "y": 0.584684,
+            "w": 0.1469375,
+            "h": 0.035648000000000006,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.90887451171875,
+                "y": 0.6275
+              },
+              {
+                "x": 0.90887451171875,
+                "y": 0.620332
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "完成狀態總數",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad:ui-function-v1:radiation-armband-desktop-verified-visible-functions:desktop-record-again-764cd32358:4",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop-verified-visible-functions/desktop-record-again-764cd32358",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "查看軟體中的完整記錄狀態。",
+            "functionOriginal": "完成狀態總數",
+            "functionImageSHA": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad",
+            "functionGeometry": "{\"text\":\"完成狀態總數\",\"rect\":{\"x\":0.90638427734375,\"y\":0.6275,\"w\":0.00498046875,\"h\":0.0195},\"label\":{\"x\":0.83540576171875,\"y\":0.584684,\"w\":0.1469375,\"h\":0.035648000000000006,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.90887451171875,\"y\":0.6275},{\"x\":0.90887451171875,\"y\":0.620332}]},\"fontSize\":0.016}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "radiation-armband-desktop-verified-visible-functions/desktop-record-again-764cd32358",
+        "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+        "title": "紀錄備註、撤銷與重新記錄",
+        "imageSHA": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad",
+        "protectedRegions": [
+          {
+            "x": 0.0328125,
+            "y": 0.181,
+            "w": 0.23046875,
+            "h": 0.027
+          },
+          {
+            "x": 0.51015625,
+            "y": 0.161,
+            "w": 0.23046875,
+            "h": 0.027
+          },
+          {
+            "x": 0.0328125,
+            "y": 0.222,
+            "w": 0.115966796875,
+            "h": 0.0335
+          },
+          {
+            "x": 0.16424560546875,
+            "y": 0.223,
+            "w": 0.12587890625,
+            "h": 0.0315
+          },
+          {
+            "x": 0.1168701171875,
+            "y": 0.3135,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.2920166015625,
+            "y": 0.3135,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.1067138671875,
+            "y": 0.338,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.2717041015625,
+            "y": 0.338,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.40079345703125,
+            "y": 0.4505,
+            "w": 0.117431640625,
+            "h": 0.0285
+          },
+          {
+            "x": 0.7240966796875,
+            "y": 0.4505,
+            "w": 0.12108154296875,
+            "h": 0.0285
+          },
+          {
+            "x": 0.84517822265625,
+            "y": 0.4505,
+            "w": 0.12083740234375,
+            "h": 0.0285
+          },
+          {
+            "x": 0.40079345703125,
+            "y": 0.479,
+            "w": 0.117431640625,
+            "h": 0.0285
+          },
+          {
+            "x": 0.7240966796875,
+            "y": 0.479,
+            "w": 0.12108154296875,
+            "h": 0.0285
+          },
+          {
+            "x": 0.84517822265625,
+            "y": 0.479,
+            "w": 0.12083740234375,
+            "h": 0.0285
+          },
+          {
+            "x": 0.12718505859375,
+            "y": 0.655,
+            "w": 0.0434326171875,
+            "h": 0.016
+          },
+          {
+            "x": 0.12718505859375,
+            "y": 0.655,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.181396484375,
+            "y": 0.655,
+            "w": 0.0434326171875,
+            "h": 0.016
+          },
+          {
+            "x": 0.181396484375,
+            "y": 0.655,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.09281005859375,
+            "y": 0.6875,
+            "w": 0.0942138671875,
+            "h": 0.016
+          },
+          {
+            "x": 0.09281005859375,
+            "y": 0.6875,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.197802734375,
+            "y": 0.6875,
+            "w": 0.0942138671875,
+            "h": 0.016
+          },
+          {
+            "x": 0.197802734375,
+            "y": 0.6875,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.3076416015625,
+            "y": 0.6815,
+            "w": 0.3032958984375,
+            "h": 0.0295
+          },
+          {
+            "x": 0.0328125,
+            "y": 0.724,
+            "w": 0.203125,
+            "h": 0.0295
+          },
+          {
+            "x": 0.23890380859375,
+            "y": 0.723,
+            "w": 0.0625,
+            "h": 0.0315
+          },
+          {
+            "x": 0.3090576171875,
+            "y": 0.723,
+            "w": 0.0625,
+            "h": 0.0315
+          },
+          {
+            "x": 0.25596923828125,
+            "y": 0.7625,
+            "w": 0.0609375,
+            "h": 0.0295
+          },
+          {
+            "x": 0.32315673828125,
+            "y": 0.7625,
+            "w": 0.06397705078125,
+            "h": 0.0295
+          },
+          {
+            "x": 0.3933837890625,
+            "y": 0.7625,
+            "w": 0.0609375,
+            "h": 0.0295
+          },
+          {
+            "x": 0.4605712890625,
+            "y": 0.7625,
+            "w": 0.08125,
+            "h": 0.0295
+          },
+          {
+            "x": 0.6859375,
+            "y": 0.734,
+            "w": 0.00692138671875,
+            "h": 0.017
+          },
+          {
+            "x": 0.96026611328125,
+            "y": 0.734,
+            "w": 0.00692138671875,
+            "h": 0.017
+          },
+          {
+            "x": 0.56536865234375,
+            "y": 0.969,
+            "w": 0.10107421875,
+            "h": 0.031
+          },
+          {
+            "x": 0.75406494140625,
+            "y": 0.969,
+            "w": 0.162744140625,
+            "h": 0.031
+          },
+          {
+            "x": 0.92188720703125,
+            "y": 0.9735,
+            "w": 0.0296875,
+            "h": 0.022
+          },
+          {
+            "x": 0.0328125,
+            "y": 0.798,
+            "w": 0.578125,
+            "h": 0.018
+          },
+          {
+            "x": 0.68203125,
+            "y": 0.596,
+            "w": 0.00634765625,
+            "h": 0.0195
+          },
+          {
+            "x": 0.82142333984375,
+            "y": 0.596,
+            "w": 0.00634765625,
+            "h": 0.0195
+          },
+          {
+            "x": 0.737890625,
+            "y": 0.6275,
+            "w": 0.00498046875,
+            "h": 0.0195
+          },
+          {
+            "x": 0.90638427734375,
+            "y": 0.6275,
+            "w": 0.00498046875,
+            "h": 0.0195
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+          "essentialRegions": [
+            {
+              "x": 0.0328125,
+              "y": 0.798,
+              "w": 0.578125,
+              "h": 0.018
+            },
+            {
+              "x": 0.68203125,
+              "y": 0.596,
+              "w": 0.00634765625,
+              "h": 0.0195
+            },
+            {
+              "x": 0.82142333984375,
+              "y": 0.596,
+              "w": 0.00634765625,
+              "h": 0.0195
+            },
+            {
+              "x": 0.737890625,
+              "y": 0.6275,
+              "w": 0.00498046875,
+              "h": 0.0195
+            },
+            {
+              "x": 0.90638427734375,
+              "y": 0.6275,
+              "w": 0.00498046875,
+              "h": 0.0195
+            }
+          ]
+        },
+        "topicGroup": "log-correction"
+      }
+    },
+    "pairRows": []
+  },
+  {
+    "device": "desktop",
+    "profile": "radiation-armband-desktop-verified-visible-functions",
+    "state": "desktop-reset-result-31c009ddbc",
+    "step": {
+      "id": "30274b45-507b-410d-9dd8-ea9a5b690d6a",
+      "sha": "31c009ddbc5345f511ed686c74c8115833eda58929e49deb82595e4f3af7c288",
+      "w": 1280,
+      "h": 1000,
+      "marks": [
+        {
+          "id": "0b88dc6f-1334-4a3f-abb2-f65b94b82455",
+          "rect": {
+            "x": 0.0328125,
+            "y": 0.798,
+            "w": 0.578125,
+            "h": 0.018
+          },
+          "text": "確認重置結果",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.16765624999999998,
+            "y": 0.8190000000000001,
+            "w": 0.30843750000000003,
+            "h": 0.06848000000000001,
+            "delta": 0.003,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.32187499999999997,
+                "y": 0.8160000000000001
+              },
+              {
+                "x": 0.32187499999999997,
+                "y": 0.8190000000000001
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認重置結果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "31c009ddbc5345f511ed686c74c8115833eda58929e49deb82595e4f3af7c288:ui-function-v1:radiation-armband-desktop-verified-visible-functions:desktop-reset-result-31c009ddbc:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop-verified-visible-functions/desktop-reset-result-31c009ddbc",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "查看本筆軟體結果；不可據此推定實物狀態。",
+            "functionOriginal": "確認重置結果",
+            "functionImageSHA": "31c009ddbc5345f511ed686c74c8115833eda58929e49deb82595e4f3af7c288",
+            "functionGeometry": "{\"text\":\"確認重置結果\",\"rect\":{\"x\":0.0328125,\"y\":0.798,\"w\":0.578125,\"h\":0.018},\"label\":{\"x\":0.16765624999999998,\"y\":0.8190000000000001,\"w\":0.30843750000000003,\"h\":0.06848000000000001,\"delta\":0.003,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.32187499999999997,\"y\":0.8160000000000001},{\"x\":0.32187499999999997,\"y\":0.8190000000000001}]},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "aaf80d0e-06ad-44cb-a286-6d46fe8e764e",
+          "rect": {
+            "x": 0.82142333984375,
+            "y": 0.596,
+            "w": 0.0067138671875,
+            "h": 0.0195
+          },
+          "text": "確認清除測試紀錄",
+          "fontSize": 0.023,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.7475625,
+            "y": 0.545256,
+            "w": 0.2524375,
+            "h": 0.047744,
+            "delta": 0.003,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.8247802734375,
+                "y": 0.596
+              },
+              {
+                "x": 0.8247802734375,
+                "y": 0.593
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認清除測試紀錄",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "31c009ddbc5345f511ed686c74c8115833eda58929e49deb82595e4f3af7c288:ui-function-v1:radiation-armband-desktop-verified-visible-functions:desktop-reset-result-31c009ddbc:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop-verified-visible-functions/desktop-reset-result-31c009ddbc",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "勾選狀態歸零，測試名單仍保留。",
+            "functionOriginal": "確認清除測試紀錄",
+            "functionImageSHA": "31c009ddbc5345f511ed686c74c8115833eda58929e49deb82595e4f3af7c288",
+            "functionGeometry": "{\"text\":\"確認清除測試紀錄\",\"rect\":{\"x\":0.82142333984375,\"y\":0.596,\"w\":0.0067138671875,\"h\":0.0195},\"label\":{\"x\":0.7475625,\"y\":0.545256,\"w\":0.2524375,\"h\":0.047744,\"delta\":0.003,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.8247802734375,\"y\":0.596},{\"x\":0.8247802734375,\"y\":0.593}]},\"fontSize\":0.023}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "radiation-armband-desktop-verified-visible-functions/desktop-reset-result-31c009ddbc",
+        "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+        "title": "重置測試資料的軟體紀錄",
+        "imageSHA": "31c009ddbc5345f511ed686c74c8115833eda58929e49deb82595e4f3af7c288",
+        "protectedRegions": [
+          {
+            "x": 0.0328125,
+            "y": 0.181,
+            "w": 0.23046875,
+            "h": 0.027
+          },
+          {
+            "x": 0.51015625,
+            "y": 0.161,
+            "w": 0.23046875,
+            "h": 0.027
+          },
+          {
+            "x": 0.0328125,
+            "y": 0.222,
+            "w": 0.115966796875,
+            "h": 0.0335
+          },
+          {
+            "x": 0.16424560546875,
+            "y": 0.223,
+            "w": 0.12587890625,
+            "h": 0.0315
+          },
+          {
+            "x": 0.1168701171875,
+            "y": 0.3135,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.2920166015625,
+            "y": 0.3135,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.1067138671875,
+            "y": 0.338,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.2717041015625,
+            "y": 0.338,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.40079345703125,
+            "y": 0.4505,
+            "w": 0.117431640625,
+            "h": 0.0285
+          },
+          {
+            "x": 0.7240966796875,
+            "y": 0.4505,
+            "w": 0.12108154296875,
+            "h": 0.0285
+          },
+          {
+            "x": 0.84517822265625,
+            "y": 0.4505,
+            "w": 0.12083740234375,
+            "h": 0.0285
+          },
+          {
+            "x": 0.40079345703125,
+            "y": 0.479,
+            "w": 0.117431640625,
+            "h": 0.0285
+          },
+          {
+            "x": 0.7240966796875,
+            "y": 0.479,
+            "w": 0.12108154296875,
+            "h": 0.0285
+          },
+          {
+            "x": 0.84517822265625,
+            "y": 0.479,
+            "w": 0.12083740234375,
+            "h": 0.0285
+          },
+          {
+            "x": 0.12718505859375,
+            "y": 0.655,
+            "w": 0.0434326171875,
+            "h": 0.016
+          },
+          {
+            "x": 0.12718505859375,
+            "y": 0.655,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.181396484375,
+            "y": 0.655,
+            "w": 0.0434326171875,
+            "h": 0.016
+          },
+          {
+            "x": 0.181396484375,
+            "y": 0.655,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.09281005859375,
+            "y": 0.6875,
+            "w": 0.0942138671875,
+            "h": 0.016
+          },
+          {
+            "x": 0.09281005859375,
+            "y": 0.6875,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.197802734375,
+            "y": 0.6875,
+            "w": 0.0942138671875,
+            "h": 0.016
+          },
+          {
+            "x": 0.197802734375,
+            "y": 0.6875,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.3076416015625,
+            "y": 0.6815,
+            "w": 0.3032958984375,
+            "h": 0.0295
+          },
+          {
+            "x": 0.0328125,
+            "y": 0.724,
+            "w": 0.203125,
+            "h": 0.0295
+          },
+          {
+            "x": 0.23890380859375,
+            "y": 0.723,
+            "w": 0.0625,
+            "h": 0.0315
+          },
+          {
+            "x": 0.3090576171875,
+            "y": 0.723,
+            "w": 0.0625,
+            "h": 0.0315
+          },
+          {
+            "x": 0.25596923828125,
+            "y": 0.7625,
+            "w": 0.0609375,
+            "h": 0.0295
+          },
+          {
+            "x": 0.32315673828125,
+            "y": 0.7625,
+            "w": 0.06397705078125,
+            "h": 0.0295
+          },
+          {
+            "x": 0.3933837890625,
+            "y": 0.7625,
+            "w": 0.0609375,
+            "h": 0.0295
+          },
+          {
+            "x": 0.4605712890625,
+            "y": 0.7625,
+            "w": 0.08125,
+            "h": 0.0295
+          },
+          {
+            "x": 0.68203125,
+            "y": 0.596,
+            "w": 0.00634765625,
+            "h": 0.0195
+          },
+          {
+            "x": 0.737890625,
+            "y": 0.6275,
+            "w": 0.0067138671875,
+            "h": 0.0195
+          },
+          {
+            "x": 0.90811767578125,
+            "y": 0.6275,
+            "w": 0.0067138671875,
+            "h": 0.0195
+          },
+          {
+            "x": 0.6859375,
+            "y": 0.734,
+            "w": 0.00692138671875,
+            "h": 0.017
+          },
+          {
+            "x": 0.96026611328125,
+            "y": 0.734,
+            "w": 0.00692138671875,
+            "h": 0.017
+          },
+          {
+            "x": 0.0328125,
+            "y": 0.798,
+            "w": 0.578125,
+            "h": 0.018
+          },
+          {
+            "x": 0.82142333984375,
+            "y": 0.596,
+            "w": 0.0067138671875,
+            "h": 0.0195
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+          "essentialRegions": [
+            {
+              "x": 0.0328125,
+              "y": 0.798,
+              "w": 0.578125,
+              "h": 0.018
+            },
+            {
+              "x": 0.82142333984375,
+              "y": 0.596,
+              "w": 0.0067138671875,
+              "h": 0.0195
+            }
+          ]
+        },
+        "topicGroup": "reset"
+      }
+    },
+    "pairRows": []
+  },
+  {
+    "device": "desktop",
+    "profile": "radiation-armband-desktop-verified-visible-functions",
+    "state": "desktop-restore-result-01f7fe1a15",
+    "step": {
+      "id": "ed7b8a59-961b-4b2f-a47c-ccaf73009d0b",
+      "sha": "01f7fe1a159b75daebebdce5210c31b0c3bd8b9fcab080f81173a3b8e39a9ffc",
+      "w": 1280,
+      "h": 1000,
+      "marks": [
+        {
+          "id": "2cc23faa-2a19-4f72-be40-11336f74f390",
+          "rect": {
+            "x": 0.82142333984375,
+            "y": 0.596,
+            "w": 0.00634765625,
+            "h": 0.0195
+          },
+          "text": "核對恢復後紀錄數",
+          "fontSize": 0.023,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.7475625,
+            "y": 0.545256,
+            "w": 0.2524375,
+            "h": 0.047744,
+            "delta": 0.003,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.82459716796875,
+                "y": 0.596
+              },
+              {
+                "x": 0.82459716796875,
+                "y": 0.593
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "核對恢復後紀錄數",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "01f7fe1a159b75daebebdce5210c31b0c3bd8b9fcab080f81173a3b8e39a9ffc:ui-function-v1:radiation-armband-desktop-verified-visible-functions:desktop-restore-result-01f7fe1a15:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop-verified-visible-functions/desktop-restore-result-01f7fe1a15",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "確認同一份虛構資料的軟體紀錄已恢復。",
+            "functionOriginal": "核對恢復後紀錄數",
+            "functionImageSHA": "01f7fe1a159b75daebebdce5210c31b0c3bd8b9fcab080f81173a3b8e39a9ffc",
+            "functionGeometry": "{\"text\":\"核對恢復後紀錄數\",\"rect\":{\"x\":0.82142333984375,\"y\":0.596,\"w\":0.00634765625,\"h\":0.0195},\"label\":{\"x\":0.7475625,\"y\":0.545256,\"w\":0.2524375,\"h\":0.047744,\"delta\":0.003,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.82459716796875,\"y\":0.596},{\"x\":0.82459716796875,\"y\":0.593}]},\"fontSize\":0.023}"
+          }
+        },
+        {
+          "id": "6ab5dafd-c283-4d41-b946-98cd47eb2afc",
+          "rect": {
+            "x": 0.737890625,
+            "y": 0.6275,
+            "w": 0.00498046875,
+            "h": 0.0195
+          },
+          "text": "核對另一類紀錄",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.7274839843750001,
+            "y": 0.6586479999999999,
+            "w": 0.25793750000000004,
+            "h": 0.052928,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.7403808593750001,
+                "y": 0.6469999999999999
+              },
+              {
+                "x": 0.7403808593750001,
+                "y": 0.6586479999999999
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "核對另一類紀錄",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "01f7fe1a159b75daebebdce5210c31b0c3bd8b9fcab080f81173a3b8e39a9ffc:ui-function-v1:radiation-armband-desktop-verified-visible-functions:desktop-restore-result-01f7fe1a15:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-desktop-verified-visible-functions/desktop-restore-result-01f7fe1a15",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "核對恢復後的軟體統計。",
+            "functionOriginal": "核對另一類紀錄",
+            "functionImageSHA": "01f7fe1a159b75daebebdce5210c31b0c3bd8b9fcab080f81173a3b8e39a9ffc",
+            "functionGeometry": "{\"text\":\"核對另一類紀錄\",\"rect\":{\"x\":0.737890625,\"y\":0.6275,\"w\":0.00498046875,\"h\":0.0195},\"label\":{\"x\":0.7274839843750001,\"y\":0.6586479999999999,\"w\":0.25793750000000004,\"h\":0.052928,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.7403808593750001,\"y\":0.6469999999999999},{\"x\":0.7403808593750001,\"y\":0.6586479999999999}]},\"fontSize\":0.026000000000000002}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "radiation-armband-desktop-verified-visible-functions/desktop-restore-result-01f7fe1a15",
+        "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+        "title": "交接：匯入及核對恢復狀態",
+        "imageSHA": "01f7fe1a159b75daebebdce5210c31b0c3bd8b9fcab080f81173a3b8e39a9ffc",
+        "protectedRegions": [
+          {
+            "x": 0.0328125,
+            "y": 0.181,
+            "w": 0.23046875,
+            "h": 0.027
+          },
+          {
+            "x": 0.51015625,
+            "y": 0.161,
+            "w": 0.23046875,
+            "h": 0.027
+          },
+          {
+            "x": 0.0328125,
+            "y": 0.222,
+            "w": 0.115966796875,
+            "h": 0.0335
+          },
+          {
+            "x": 0.16424560546875,
+            "y": 0.223,
+            "w": 0.12587890625,
+            "h": 0.0315
+          },
+          {
+            "x": 0.1168701171875,
+            "y": 0.3135,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.2920166015625,
+            "y": 0.3135,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.1067138671875,
+            "y": 0.338,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.2717041015625,
+            "y": 0.338,
+            "w": 0.08046875,
+            "h": 0.02
+          },
+          {
+            "x": 0.40079345703125,
+            "y": 0.4505,
+            "w": 0.117431640625,
+            "h": 0.0285
+          },
+          {
+            "x": 0.7240966796875,
+            "y": 0.4505,
+            "w": 0.12108154296875,
+            "h": 0.0285
+          },
+          {
+            "x": 0.84517822265625,
+            "y": 0.4505,
+            "w": 0.12083740234375,
+            "h": 0.0285
+          },
+          {
+            "x": 0.40079345703125,
+            "y": 0.479,
+            "w": 0.117431640625,
+            "h": 0.0285
+          },
+          {
+            "x": 0.7240966796875,
+            "y": 0.479,
+            "w": 0.12108154296875,
+            "h": 0.0285
+          },
+          {
+            "x": 0.84517822265625,
+            "y": 0.479,
+            "w": 0.12083740234375,
+            "h": 0.0285
+          },
+          {
+            "x": 0.12718505859375,
+            "y": 0.655,
+            "w": 0.0434326171875,
+            "h": 0.016
+          },
+          {
+            "x": 0.12718505859375,
+            "y": 0.655,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.181396484375,
+            "y": 0.655,
+            "w": 0.0434326171875,
+            "h": 0.016
+          },
+          {
+            "x": 0.181396484375,
+            "y": 0.655,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.09281005859375,
+            "y": 0.6875,
+            "w": 0.0942138671875,
+            "h": 0.016
+          },
+          {
+            "x": 0.09281005859375,
+            "y": 0.6875,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.197802734375,
+            "y": 0.6875,
+            "w": 0.0942138671875,
+            "h": 0.016
+          },
+          {
+            "x": 0.197802734375,
+            "y": 0.6875,
+            "w": 0.01015625,
+            "h": 0.013
+          },
+          {
+            "x": 0.3076416015625,
+            "y": 0.6815,
+            "w": 0.3032958984375,
+            "h": 0.0295
+          },
+          {
+            "x": 0.0328125,
+            "y": 0.724,
+            "w": 0.203125,
+            "h": 0.0295
+          },
+          {
+            "x": 0.23890380859375,
+            "y": 0.723,
+            "w": 0.0625,
+            "h": 0.0315
+          },
+          {
+            "x": 0.3090576171875,
+            "y": 0.723,
+            "w": 0.0625,
+            "h": 0.0315
+          },
+          {
+            "x": 0.25596923828125,
+            "y": 0.7625,
+            "w": 0.0609375,
+            "h": 0.0295
+          },
+          {
+            "x": 0.32315673828125,
+            "y": 0.7625,
+            "w": 0.06397705078125,
+            "h": 0.0295
+          },
+          {
+            "x": 0.3933837890625,
+            "y": 0.7625,
+            "w": 0.0609375,
+            "h": 0.0295
+          },
+          {
+            "x": 0.4605712890625,
+            "y": 0.7625,
+            "w": 0.08125,
+            "h": 0.0295
+          },
+          {
+            "x": 0.0328125,
+            "y": 0.798,
+            "w": 0.578125,
+            "h": 0.018
+          },
+          {
+            "x": 0.68203125,
+            "y": 0.596,
+            "w": 0.00634765625,
+            "h": 0.0195
+          },
+          {
+            "x": 0.90638427734375,
+            "y": 0.6275,
+            "w": 0.00498046875,
+            "h": 0.0195
+          },
+          {
+            "x": 0.6859375,
+            "y": 0.734,
+            "w": 0.00692138671875,
+            "h": 0.017
+          },
+          {
+            "x": 0.96026611328125,
+            "y": 0.734,
+            "w": 0.00692138671875,
+            "h": 0.017
+          },
+          {
+            "x": 0.56536865234375,
+            "y": 0.969,
+            "w": 0.10107421875,
+            "h": 0.031
+          },
+          {
+            "x": 0.75406494140625,
+            "y": 0.969,
+            "w": 0.162744140625,
+            "h": 0.031
+          },
+          {
+            "x": 0.92188720703125,
+            "y": 0.9735,
+            "w": 0.0296875,
+            "h": 0.022
+          },
+          {
+            "x": 0.82142333984375,
+            "y": 0.596,
+            "w": 0.00634765625,
+            "h": 0.0195
+          },
+          {
+            "x": 0.737890625,
+            "y": 0.6275,
+            "w": 0.00498046875,
+            "h": 0.0195
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+          "essentialRegions": [
+            {
+              "x": 0.82142333984375,
+              "y": 0.596,
+              "w": 0.00634765625,
+              "h": 0.0195
+            },
+            {
+              "x": 0.737890625,
+              "y": 0.6275,
+              "w": 0.00498046875,
+              "h": 0.0195
+            }
+          ]
+        },
+        "topicGroup": "handoff"
+      }
+    },
+    "pairRows": []
+  },
+  {
+    "device": "mobile",
+    "profile": "radiation-armband-mobile-verified-visible-functions",
+    "state": "mobile-retained-0-00d1f10416",
+    "step": {
+      "id": "3f922ecc-1cc6-4eb9-b761-e200db1a4927",
+      "sha": "00d1f10416382df898f2480e4fac57a92d027e1b9cc02c648747e83d5398ede8",
+      "w": 390,
+      "h": 844,
+      "marks": [
+        {
+          "id": "d97c6be6-63a8-4060-a702-cac6ba8f551f",
+          "rect": {
+            "x": 0.05641025641025641,
+            "y": 0.2908767772511848,
+            "w": 0.8871794871794871,
+            "h": 0.04028436018957346
+          },
+          "text": "輸入條碼",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.5974358974358974,
+            "y": 0.3402843601895734,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.7705128205128204,
+                "y": 0.33116113744075826
+              },
+              {
+                "x": 0.7705128205128204,
+                "y": 0.3402843601895734
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "輸入條碼",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "00d1f10416382df898f2480e4fac57a92d027e1b9cc02c648747e83d5398ede8:ui-state-v2:issue-ready:issue-recorded:input:0.05641025641025641:0.2908767772511848",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "input",
+            "sourceId": "radiation-armband-mobile/record-issue",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"3f922ecc-1cc6-4eb9-b761-e200db1a4927\",\"00d1f10416382df898f2480e4fac57a92d027e1b9cc02c648747e83d5398ede8\",\"79a3904b-5c26-4776-902d-087f6ff9078e\",\"5bd8a77b22f8b4177fc2f1b1d6bb9bd1ff1758d7c2bea6e8050df9cbd2605f28\"]",
+            "batchOriginal": "{\"text\":\"輸入條碼\",\"rect\":{\"x\":0.05641025641025641,\"y\":0.2908767772511848,\"w\":0.8871794871794871,\"h\":0.04028436018957346},\"label\":{\"x\":0.5974358974358974,\"y\":0.3402843601895734,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.7705128205128204,\"y\":0.33116113744075826},{\"x\":0.7705128205128204,\"y\":0.3402843601895734}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "87369d3f-2cba-4ce4-9253-95029a1b501d",
+          "rect": {
+            "x": 0.05641025641025641,
+            "y": 0.3359004739336493,
+            "w": 0.20512820512820512,
+            "h": 0.04265402843601896
+          },
+          "text": "掃描",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.40525641025641035,
+            "y": 0.45691350710900475,
+            "w": 0.28974358974358977,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.26153846153846155,
+                "y": 0.3572274881516588
+              },
+              {
+                "x": 0.2653846153846154,
+                "y": 0.3572274881516588
+              },
+              {
+                "x": 0.2653846153846154,
+                "y": 0.45691350710900475
+              },
+              {
+                "x": 0.40525641025641035,
+                "y": 0.45691350710900475
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "掃描",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "00d1f10416382df898f2480e4fac57a92d027e1b9cc02c648747e83d5398ede8:ui-state-v2:issue-ready:issue-recorded:control:0.05641025641025641:0.3359004739336493",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "control",
+            "sourceId": "radiation-armband-mobile/record-issue",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"3f922ecc-1cc6-4eb9-b761-e200db1a4927\",\"00d1f10416382df898f2480e4fac57a92d027e1b9cc02c648747e83d5398ede8\",\"79a3904b-5c26-4776-902d-087f6ff9078e\",\"5bd8a77b22f8b4177fc2f1b1d6bb9bd1ff1758d7c2bea6e8050df9cbd2605f28\"]",
+            "batchOriginal": "{\"text\":\"掃描\",\"rect\":{\"x\":0.05641025641025641,\"y\":0.3359004739336493,\"w\":0.20512820512820512,\"h\":0.04265402843601896},\"label\":{\"x\":0.40525641025641035,\"y\":0.45691350710900475,\"w\":0.28974358974358977,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.26153846153846155,\"y\":0.3572274881516588},{\"x\":0.2653846153846154,\"y\":0.3572274881516588},{\"x\":0.2653846153846154,\"y\":0.45691350710900475},{\"x\":0.40525641025641035,\"y\":0.45691350710900475}]},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ]
+    },
+    "pairRows": [
+      {
+        "key": "[\"3f922ecc-1cc6-4eb9-b761-e200db1a4927\",\"00d1f10416382df898f2480e4fac57a92d027e1b9cc02c648747e83d5398ede8\",\"79a3904b-5c26-4776-902d-087f6ff9078e\",\"5bd8a77b22f8b4177fc2f1b1d6bb9bd1ff1758d7c2bea6e8050df9cbd2605f28\"]",
+        "beforeId": "3f922ecc-1cc6-4eb9-b761-e200db1a4927",
+        "afterId": "79a3904b-5c26-4776-902d-087f6ff9078e",
+        "source": "radiation-armband-mobile/record-issue",
+        "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+        "status": "evidence-draft",
+        "stateEvidence": {
+          "before": {
+            "method": "verified-source-frame"
+          },
+          "after": {
+            "method": "verified-source-frame"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "profile": "radiation-armband-mobile-verified-visible-functions",
+    "state": "mobile-retained-1-5bd8a77b22",
+    "step": {
+      "id": "79a3904b-5c26-4776-902d-087f6ff9078e",
+      "sha": "5bd8a77b22f8b4177fc2f1b1d6bb9bd1ff1758d7c2bea6e8050df9cbd2605f28",
+      "w": 390,
+      "h": 844,
+      "marks": [
+        {
+          "id": "f27f0f9d-bf24-404f-8554-49f138096f3c",
+          "rect": {
+            "x": 0.05641025641025641,
+            "y": 0.5063869964454977,
+            "w": 0.8871794871794871,
+            "h": 0.04265402843601896
+          },
+          "text": "已記錄發放",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.5410256410256411,
+            "y": 0.356558797393365,
+            "w": 0.45897435897435895,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.7423076923076923,
+                "y": 0.5063869964454977
+              },
+              {
+                "x": 0.7423076923076923,
+                "y": 0.40122704383886265
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "已記錄發放",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "5bd8a77b22f8b4177fc2f1b1d6bb9bd1ff1758d7c2bea6e8050df9cbd2605f28:ui-state-v2:issue-ready:issue-recorded:status:0.05641025641025641:0.5063869964454977",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile/record-issue",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"3f922ecc-1cc6-4eb9-b761-e200db1a4927\",\"00d1f10416382df898f2480e4fac57a92d027e1b9cc02c648747e83d5398ede8\",\"79a3904b-5c26-4776-902d-087f6ff9078e\",\"5bd8a77b22f8b4177fc2f1b1d6bb9bd1ff1758d7c2bea6e8050df9cbd2605f28\"]",
+            "batchOriginal": "{\"text\":\"已記錄發放\",\"rect\":{\"x\":0.05641025641025641,\"y\":0.5063869964454977,\"w\":0.8871794871794871,\"h\":0.04265402843601896},\"label\":{\"x\":0.5410256410256411,\"y\":0.356558797393365,\"w\":0.45897435897435895,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.7423076923076923,\"y\":0.5063869964454977},{\"x\":0.7423076923076923,\"y\":0.40122704383886265}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "b29f13dd-78ab-4d0a-8588-d81e1a2de14b",
+          "rect": {
+            "x": 0.3446714743589744,
+            "y": 0.6047282286729858,
+            "w": 0.40865384615384615,
+            "h": 0.032582938388625596
+          },
+          "text": "總數增加1",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.6754687500000001,
+            "w": 0.45897435897435895,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.4018229166666667,
+                "y": 0.6373111670616114
+              },
+              {
+                "x": 0.4018229166666667,
+                "y": 0.6754687500000001
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "總數增加1",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "5bd8a77b22f8b4177fc2f1b1d6bb9bd1ff1758d7c2bea6e8050df9cbd2605f28:ui-state-v2:issue-ready:issue-recorded:status:0.3446714743589744:0.6047282286729858",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile/record-issue",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"3f922ecc-1cc6-4eb9-b761-e200db1a4927\",\"00d1f10416382df898f2480e4fac57a92d027e1b9cc02c648747e83d5398ede8\",\"79a3904b-5c26-4776-902d-087f6ff9078e\",\"5bd8a77b22f8b4177fc2f1b1d6bb9bd1ff1758d7c2bea6e8050df9cbd2605f28\"]",
+            "batchOriginal": "{\"text\":\"總數增加1\",\"rect\":{\"x\":0.3446714743589744,\"y\":0.6047282286729858,\"w\":0.40865384615384615,\"h\":0.032582938388625596},\"label\":{\"x\":0,\"y\":0.6754687500000001,\"w\":0.45897435897435895,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.4018229166666667,\"y\":0.6373111670616114},{\"x\":0.4018229166666667,\"y\":0.6754687500000001}]},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ]
+    },
+    "pairRows": [
+      {
+        "key": "[\"3f922ecc-1cc6-4eb9-b761-e200db1a4927\",\"00d1f10416382df898f2480e4fac57a92d027e1b9cc02c648747e83d5398ede8\",\"79a3904b-5c26-4776-902d-087f6ff9078e\",\"5bd8a77b22f8b4177fc2f1b1d6bb9bd1ff1758d7c2bea6e8050df9cbd2605f28\"]",
+        "beforeId": "3f922ecc-1cc6-4eb9-b761-e200db1a4927",
+        "afterId": "79a3904b-5c26-4776-902d-087f6ff9078e",
+        "source": "radiation-armband-mobile/record-issue",
+        "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+        "status": "evidence-draft",
+        "stateEvidence": {
+          "before": {
+            "method": "verified-source-frame"
+          },
+          "after": {
+            "method": "verified-source-frame"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "profile": "radiation-armband-mobile-verified-visible-functions",
+    "state": "mobile-retained-2-ed218de4c1",
+    "step": {
+      "id": "aeadae1a-5d82-4580-b585-3ac22d4ada7a",
+      "sha": "ed218de4c119be83c8f68ee55a255dd653084d5f2b77caaf7c93e6f1684184dd",
+      "w": 390,
+      "h": 844,
+      "marks": [
+        {
+          "id": "34288b74-37d7-4a52-ac8d-c8215989ca16",
+          "rect": {
+            "x": 0.05641025641025641,
+            "y": 0.2908767772511848,
+            "w": 0.8871794871794871,
+            "h": 0.04028436018957346
+          },
+          "text": "輸入條碼",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.5974358974358974,
+            "y": 0.3402843601895734,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.7705128205128204,
+                "y": 0.33116113744075826
+              },
+              {
+                "x": 0.7705128205128204,
+                "y": 0.3402843601895734
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "輸入條碼",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "ed218de4c119be83c8f68ee55a255dd653084d5f2b77caaf7c93e6f1684184dd:ui-state-v2:duplicate-ready:duplicate-recorded:input:0.05641025641025641:0.2908767772511848",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "input",
+            "sourceId": "radiation-armband-mobile/duplicate-scan",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"aeadae1a-5d82-4580-b585-3ac22d4ada7a\",\"ed218de4c119be83c8f68ee55a255dd653084d5f2b77caaf7c93e6f1684184dd\",\"5ad65ab9-400f-40a6-9f3d-fa7254b8e6f6\",\"da0d0fc0cef98c128a7cafc32e1f66baee851e6ecce2f94cf39a74dcb03b4055\"]",
+            "batchOriginal": "{\"text\":\"輸入條碼\",\"rect\":{\"x\":0.05641025641025641,\"y\":0.2908767772511848,\"w\":0.8871794871794871,\"h\":0.04028436018957346},\"label\":{\"x\":0.5974358974358974,\"y\":0.3402843601895734,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.7705128205128204,\"y\":0.33116113744075826},{\"x\":0.7705128205128204,\"y\":0.3402843601895734}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "92c67ba7-20de-4935-832e-c01ff4affc56",
+          "rect": {
+            "x": 0.05641025641025641,
+            "y": 0.3359004739336493,
+            "w": 0.20512820512820512,
+            "h": 0.04265402843601896
+          },
+          "text": "掃描",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.40525641025641035,
+            "y": 0.45691350710900475,
+            "w": 0.28974358974358977,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.26153846153846155,
+                "y": 0.3572274881516588
+              },
+              {
+                "x": 0.2653846153846154,
+                "y": 0.3572274881516588
+              },
+              {
+                "x": 0.2653846153846154,
+                "y": 0.45691350710900475
+              },
+              {
+                "x": 0.40525641025641035,
+                "y": 0.45691350710900475
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "掃描",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "ed218de4c119be83c8f68ee55a255dd653084d5f2b77caaf7c93e6f1684184dd:ui-state-v2:duplicate-ready:duplicate-recorded:control:0.05641025641025641:0.3359004739336493",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "control",
+            "sourceId": "radiation-armband-mobile/duplicate-scan",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"aeadae1a-5d82-4580-b585-3ac22d4ada7a\",\"ed218de4c119be83c8f68ee55a255dd653084d5f2b77caaf7c93e6f1684184dd\",\"5ad65ab9-400f-40a6-9f3d-fa7254b8e6f6\",\"da0d0fc0cef98c128a7cafc32e1f66baee851e6ecce2f94cf39a74dcb03b4055\"]",
+            "batchOriginal": "{\"text\":\"掃描\",\"rect\":{\"x\":0.05641025641025641,\"y\":0.3359004739336493,\"w\":0.20512820512820512,\"h\":0.04265402843601896},\"label\":{\"x\":0.40525641025641035,\"y\":0.45691350710900475,\"w\":0.28974358974358977,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.26153846153846155,\"y\":0.3572274881516588},{\"x\":0.2653846153846154,\"y\":0.3572274881516588},{\"x\":0.2653846153846154,\"y\":0.45691350710900475},{\"x\":0.40525641025641035,\"y\":0.45691350710900475}]},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ]
+    },
+    "pairRows": [
+      {
+        "key": "[\"aeadae1a-5d82-4580-b585-3ac22d4ada7a\",\"ed218de4c119be83c8f68ee55a255dd653084d5f2b77caaf7c93e6f1684184dd\",\"5ad65ab9-400f-40a6-9f3d-fa7254b8e6f6\",\"da0d0fc0cef98c128a7cafc32e1f66baee851e6ecce2f94cf39a74dcb03b4055\"]",
+        "beforeId": "aeadae1a-5d82-4580-b585-3ac22d4ada7a",
+        "afterId": "5ad65ab9-400f-40a6-9f3d-fa7254b8e6f6",
+        "source": "radiation-armband-mobile/duplicate-scan",
+        "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+        "status": "evidence-draft",
+        "stateEvidence": {
+          "before": {
+            "method": "verified-source-frame"
+          },
+          "after": {
+            "method": "verified-source-frame"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "profile": "radiation-armband-mobile-verified-visible-functions",
+    "state": "mobile-retained-3-da0d0fc0ce",
+    "step": {
+      "id": "5ad65ab9-400f-40a6-9f3d-fa7254b8e6f6",
+      "sha": "da0d0fc0cef98c128a7cafc32e1f66baee851e6ecce2f94cf39a74dcb03b4055",
+      "w": 390,
+      "h": 844,
+      "marks": [
+        {
+          "id": "266db5c0-d4d0-4e48-90cf-35d28ac27510",
+          "rect": {
+            "x": 0.05641025641025641,
+            "y": 0.5063869964454977,
+            "w": 0.8871794871794871,
+            "h": 0.04265402843601896
+          },
+          "text": "重複掃描",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.5974358974358974,
+            "y": 0.6542009774881516,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.7705128205128204,
+                "y": 0.5490410248815166
+              },
+              {
+                "x": 0.7705128205128204,
+                "y": 0.6542009774881516
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "重複掃描",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "da0d0fc0cef98c128a7cafc32e1f66baee851e6ecce2f94cf39a74dcb03b4055:ui-state-v2:duplicate-ready:duplicate-recorded:status:0.05641025641025641:0.5063869964454977",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile/duplicate-scan",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"aeadae1a-5d82-4580-b585-3ac22d4ada7a\",\"ed218de4c119be83c8f68ee55a255dd653084d5f2b77caaf7c93e6f1684184dd\",\"5ad65ab9-400f-40a6-9f3d-fa7254b8e6f6\",\"da0d0fc0cef98c128a7cafc32e1f66baee851e6ecce2f94cf39a74dcb03b4055\"]",
+            "batchOriginal": "{\"text\":\"重複掃描\",\"rect\":{\"x\":0.05641025641025641,\"y\":0.5063869964454977,\"w\":0.8871794871794871,\"h\":0.04265402843601896},\"label\":{\"x\":0.5974358974358974,\"y\":0.6542009774881516,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.7705128205128204,\"y\":0.5490410248815166},{\"x\":0.7705128205128204,\"y\":0.6542009774881516}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "088aecff-9589-48b1-9070-9e842c8f0524",
+          "rect": {
+            "x": 0.3446714743589744,
+            "y": 0.6047282286729858,
+            "w": 0.40865384615384615,
+            "h": 0.032582938388625596
+          },
+          "text": "總數未增加",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.6754687500000001,
+            "w": 0.45897435897435895,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.4018229166666667,
+                "y": 0.6373111670616114
+              },
+              {
+                "x": 0.4018229166666667,
+                "y": 0.6754687500000001
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "總數未增加",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "da0d0fc0cef98c128a7cafc32e1f66baee851e6ecce2f94cf39a74dcb03b4055:ui-state-v2:duplicate-ready:duplicate-recorded:status:0.3446714743589744:0.6047282286729858",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile/duplicate-scan",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"aeadae1a-5d82-4580-b585-3ac22d4ada7a\",\"ed218de4c119be83c8f68ee55a255dd653084d5f2b77caaf7c93e6f1684184dd\",\"5ad65ab9-400f-40a6-9f3d-fa7254b8e6f6\",\"da0d0fc0cef98c128a7cafc32e1f66baee851e6ecce2f94cf39a74dcb03b4055\"]",
+            "batchOriginal": "{\"text\":\"總數未增加\",\"rect\":{\"x\":0.3446714743589744,\"y\":0.6047282286729858,\"w\":0.40865384615384615,\"h\":0.032582938388625596},\"label\":{\"x\":0,\"y\":0.6754687500000001,\"w\":0.45897435897435895,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.4018229166666667,\"y\":0.6373111670616114},{\"x\":0.4018229166666667,\"y\":0.6754687500000001}]},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ]
+    },
+    "pairRows": [
+      {
+        "key": "[\"aeadae1a-5d82-4580-b585-3ac22d4ada7a\",\"ed218de4c119be83c8f68ee55a255dd653084d5f2b77caaf7c93e6f1684184dd\",\"5ad65ab9-400f-40a6-9f3d-fa7254b8e6f6\",\"da0d0fc0cef98c128a7cafc32e1f66baee851e6ecce2f94cf39a74dcb03b4055\"]",
+        "beforeId": "aeadae1a-5d82-4580-b585-3ac22d4ada7a",
+        "afterId": "5ad65ab9-400f-40a6-9f3d-fa7254b8e6f6",
+        "source": "radiation-armband-mobile/duplicate-scan",
+        "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+        "status": "evidence-draft",
+        "stateEvidence": {
+          "before": {
+            "method": "verified-source-frame"
+          },
+          "after": {
+            "method": "verified-source-frame"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "profile": "radiation-armband-mobile-verified-visible-functions",
+    "state": "mobile-retained-4-830143ba91",
+    "step": {
+      "id": "0723cb2d-1dc1-415b-88df-7f470d50b76a",
+      "sha": "830143ba91386bd53146faa46982522c46f60ddb8fe033d2d03d39488e8f76e4",
+      "w": 390,
+      "h": 844,
+      "marks": [
+        {
+          "id": "4db10804-baeb-474a-939d-de5add8b380b",
+          "rect": {
+            "x": 0.05641025641025641,
+            "y": 0.2908767772511848,
+            "w": 0.8871794871794871,
+            "h": 0.04028436018957346
+          },
+          "text": "輸入條碼",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.5974358974358974,
+            "y": 0.3402843601895734,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.7705128205128204,
+                "y": 0.33116113744075826
+              },
+              {
+                "x": 0.7705128205128204,
+                "y": 0.3402843601895734
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "輸入條碼",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "830143ba91386bd53146faa46982522c46f60ddb8fe033d2d03d39488e8f76e4:ui-state-v2:unknown-ready:unknown-result:input:0.05641025641025641:0.2908767772511848",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "input",
+            "sourceId": "radiation-armband-mobile/unmatched-barcode",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"0723cb2d-1dc1-415b-88df-7f470d50b76a\",\"830143ba91386bd53146faa46982522c46f60ddb8fe033d2d03d39488e8f76e4\",\"70c21f65-9e26-467d-95e8-bf47218b769e\",\"7d684b84b3bfcad861df3f508cf4bb72b55c3b8b8216e4fd3cf51fe4df6bffae\"]",
+            "batchOriginal": "{\"text\":\"輸入條碼\",\"rect\":{\"x\":0.05641025641025641,\"y\":0.2908767772511848,\"w\":0.8871794871794871,\"h\":0.04028436018957346},\"label\":{\"x\":0.5974358974358974,\"y\":0.3402843601895734,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.7705128205128204,\"y\":0.33116113744075826},{\"x\":0.7705128205128204,\"y\":0.3402843601895734}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "96ab4e4d-0e3b-4c73-a18d-0198ddd74a5e",
+          "rect": {
+            "x": 0.05641025641025641,
+            "y": 0.3359004739336493,
+            "w": 0.20512820512820512,
+            "h": 0.04265402843601896
+          },
+          "text": "掃描",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.40525641025641035,
+            "y": 0.45691350710900475,
+            "w": 0.28974358974358977,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.26153846153846155,
+                "y": 0.3572274881516588
+              },
+              {
+                "x": 0.2653846153846154,
+                "y": 0.3572274881516588
+              },
+              {
+                "x": 0.2653846153846154,
+                "y": 0.45691350710900475
+              },
+              {
+                "x": 0.40525641025641035,
+                "y": 0.45691350710900475
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "掃描",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "830143ba91386bd53146faa46982522c46f60ddb8fe033d2d03d39488e8f76e4:ui-state-v2:unknown-ready:unknown-result:control:0.05641025641025641:0.3359004739336493",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "control",
+            "sourceId": "radiation-armband-mobile/unmatched-barcode",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"0723cb2d-1dc1-415b-88df-7f470d50b76a\",\"830143ba91386bd53146faa46982522c46f60ddb8fe033d2d03d39488e8f76e4\",\"70c21f65-9e26-467d-95e8-bf47218b769e\",\"7d684b84b3bfcad861df3f508cf4bb72b55c3b8b8216e4fd3cf51fe4df6bffae\"]",
+            "batchOriginal": "{\"text\":\"掃描\",\"rect\":{\"x\":0.05641025641025641,\"y\":0.3359004739336493,\"w\":0.20512820512820512,\"h\":0.04265402843601896},\"label\":{\"x\":0.40525641025641035,\"y\":0.45691350710900475,\"w\":0.28974358974358977,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.26153846153846155,\"y\":0.3572274881516588},{\"x\":0.2653846153846154,\"y\":0.3572274881516588},{\"x\":0.2653846153846154,\"y\":0.45691350710900475},{\"x\":0.40525641025641035,\"y\":0.45691350710900475}]},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ]
+    },
+    "pairRows": [
+      {
+        "key": "[\"0723cb2d-1dc1-415b-88df-7f470d50b76a\",\"830143ba91386bd53146faa46982522c46f60ddb8fe033d2d03d39488e8f76e4\",\"70c21f65-9e26-467d-95e8-bf47218b769e\",\"7d684b84b3bfcad861df3f508cf4bb72b55c3b8b8216e4fd3cf51fe4df6bffae\"]",
+        "beforeId": "0723cb2d-1dc1-415b-88df-7f470d50b76a",
+        "afterId": "70c21f65-9e26-467d-95e8-bf47218b769e",
+        "source": "radiation-armband-mobile/unmatched-barcode",
+        "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+        "status": "evidence-draft",
+        "stateEvidence": {
+          "before": {
+            "method": "verified-source-frame"
+          },
+          "after": {
+            "method": "verified-source-frame"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "profile": "radiation-armband-mobile-verified-visible-functions",
+    "state": "mobile-retained-5-7d684b84b3",
+    "step": {
+      "id": "70c21f65-9e26-467d-95e8-bf47218b769e",
+      "sha": "7d684b84b3bfcad861df3f508cf4bb72b55c3b8b8216e4fd3cf51fe4df6bffae",
+      "w": 390,
+      "h": 844,
+      "marks": [
+        {
+          "id": "593e70ac-3bb3-4478-8cb7-6415841813bd",
+          "rect": {
+            "x": 0.05641025641025641,
+            "y": 0.5063869964454977,
+            "w": 0.8871794871794871,
+            "h": 0.04265402843601896
+          },
+          "text": "查無或未啟用",
+          "fontSize": 0.046153846153846156,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2858974358974359,
+            "y": 0.55650547985782,
+            "w": 0.4282051282051282,
+            "h": 0.038270142180094786,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.49999999999999994,
+                "y": 0.5490410248815166
+              },
+              {
+                "x": 0.49999999999999994,
+                "y": 0.55650547985782
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "查無或未啟用",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "7d684b84b3bfcad861df3f508cf4bb72b55c3b8b8216e4fd3cf51fe4df6bffae:ui-state-v2:unknown-ready:unknown-result:status:0.05641025641025641:0.5063869964454977",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile/unmatched-barcode",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"0723cb2d-1dc1-415b-88df-7f470d50b76a\",\"830143ba91386bd53146faa46982522c46f60ddb8fe033d2d03d39488e8f76e4\",\"70c21f65-9e26-467d-95e8-bf47218b769e\",\"7d684b84b3bfcad861df3f508cf4bb72b55c3b8b8216e4fd3cf51fe4df6bffae\"]",
+            "batchOriginal": "{\"text\":\"查無或未啟用\",\"rect\":{\"x\":0.05641025641025641,\"y\":0.5063869964454977,\"w\":0.8871794871794871,\"h\":0.04265402843601896},\"label\":{\"x\":0.2858974358974359,\"y\":0.55650547985782,\"w\":0.4282051282051282,\"h\":0.038270142180094786,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.49999999999999994,\"y\":0.5490410248815166},{\"x\":0.49999999999999994,\"y\":0.55650547985782}]},\"fontSize\":0.046153846153846156}"
+          }
+        },
+        {
+          "id": "27c96c39-646e-4b10-93ee-a48e83f81dd4",
+          "rect": {
+            "x": 0.3446714743589744,
+            "y": 0.6047282286729858,
+            "w": 0.40865384615384615,
+            "h": 0.032582938388625596
+          },
+          "text": "總數未增加",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.6754687500000001,
+            "w": 0.45897435897435895,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.4018229166666667,
+                "y": 0.6373111670616114
+              },
+              {
+                "x": 0.4018229166666667,
+                "y": 0.6754687500000001
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "總數未增加",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "7d684b84b3bfcad861df3f508cf4bb72b55c3b8b8216e4fd3cf51fe4df6bffae:ui-state-v2:unknown-ready:unknown-result:status:0.3446714743589744:0.6047282286729858",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile/unmatched-barcode",
+            "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "batchPairKey": "[\"0723cb2d-1dc1-415b-88df-7f470d50b76a\",\"830143ba91386bd53146faa46982522c46f60ddb8fe033d2d03d39488e8f76e4\",\"70c21f65-9e26-467d-95e8-bf47218b769e\",\"7d684b84b3bfcad861df3f508cf4bb72b55c3b8b8216e4fd3cf51fe4df6bffae\"]",
+            "batchOriginal": "{\"text\":\"總數未增加\",\"rect\":{\"x\":0.3446714743589744,\"y\":0.6047282286729858,\"w\":0.40865384615384615,\"h\":0.032582938388625596},\"label\":{\"x\":0,\"y\":0.6754687500000001,\"w\":0.45897435897435895,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.4018229166666667,\"y\":0.6373111670616114},{\"x\":0.4018229166666667,\"y\":0.6754687500000001}]},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ]
+    },
+    "pairRows": [
+      {
+        "key": "[\"0723cb2d-1dc1-415b-88df-7f470d50b76a\",\"830143ba91386bd53146faa46982522c46f60ddb8fe033d2d03d39488e8f76e4\",\"70c21f65-9e26-467d-95e8-bf47218b769e\",\"7d684b84b3bfcad861df3f508cf4bb72b55c3b8b8216e4fd3cf51fe4df6bffae\"]",
+        "beforeId": "0723cb2d-1dc1-415b-88df-7f470d50b76a",
+        "afterId": "70c21f65-9e26-467d-95e8-bf47218b769e",
+        "source": "radiation-armband-mobile/unmatched-barcode",
+        "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+        "status": "evidence-draft",
+        "stateEvidence": {
+          "before": {
+            "method": "verified-source-frame"
+          },
+          "after": {
+            "method": "verified-source-frame"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "profile": "radiation-armband-mobile-verified-visible-functions",
+    "state": "mobile-return-result-5336d308d5",
+    "step": {
+      "id": "aac0ee09-0335-4d6e-8691-e747c0fd277f",
+      "sha": "5336d308d554601c38ce7771d1ada78e38b3e1664c1d14cc8a1f509d31c526af",
+      "w": 390,
+      "h": 844,
+      "marks": [
+        {
+          "id": "7bd4278a-d381-46d2-b791-ca9f75a1fb04",
+          "rect": {
+            "x": 0.05641025641025641,
+            "y": 0.4791358116113744,
+            "w": 0.8871794871794871,
+            "h": 0.04265402843601896
+          },
+          "text": "確認系統結果",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24230769230769234,
+            "y": 0.5309130627962085,
+            "w": 0.5153846153846153,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.5,
+                "y": 0.5217898400473934
+              },
+              {
+                "x": 0.5,
+                "y": 0.5309130627962085
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認系統結果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "5336d308d554601c38ce7771d1ada78e38b3e1664c1d14cc8a1f509d31c526af:ui-function-v1:radiation-armband-mobile-verified-visible-functions:mobile-return-result-5336d308d5:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile-verified-visible-functions/mobile-return-result-5336d308d5",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "查看本筆軟體結果；不可據此推定實物狀態。",
+            "functionOriginal": "確認系統結果",
+            "functionImageSHA": "5336d308d554601c38ce7771d1ada78e38b3e1664c1d14cc8a1f509d31c526af",
+            "functionGeometry": "{\"text\":\"確認系統結果\",\"rect\":{\"x\":0.05641025641025641,\"y\":0.4791358116113744,\"w\":0.8871794871794871,\"h\":0.04265402843601896},\"label\":{\"x\":0.24230769230769234,\"y\":0.5309130627962085,\"w\":0.5153846153846153,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.5,\"y\":0.5217898400473934},{\"x\":0.5,\"y\":0.5309130627962085}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "55309bdd-c720-4e14-b953-654c576f1abb",
+          "rect": {
+            "x": 0.4423076923076923,
+            "y": 0.6195386552132701,
+            "w": 0.016346153846153847,
+            "h": 0.0231042654028436
+          },
+          "text": "查看繳回紀錄總數",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.13637820512820514,
+            "y": 0.6964343898104265,
+            "w": 0.6282051282051282,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.4504807692307692,
+                "y": 0.6426429206161137
+              },
+              {
+                "x": 0.4504807692307692,
+                "y": 0.6964343898104265
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "查看繳回紀錄總數",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "5336d308d554601c38ce7771d1ada78e38b3e1664c1d14cc8a1f509d31c526af:ui-function-v1:radiation-armband-mobile-verified-visible-functions:mobile-return-result-5336d308d5:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile-verified-visible-functions/mobile-return-result-5336d308d5",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "核對目前測試資料的軟體紀錄數。",
+            "functionOriginal": "查看繳回紀錄總數",
+            "functionImageSHA": "5336d308d554601c38ce7771d1ada78e38b3e1664c1d14cc8a1f509d31c526af",
+            "functionGeometry": "{\"text\":\"查看繳回紀錄總數\",\"rect\":{\"x\":0.4423076923076923,\"y\":0.6195386552132701,\"w\":0.016346153846153847,\"h\":0.0231042654028436},\"label\":{\"x\":0.13637820512820514,\"y\":0.6964343898104265,\"w\":0.6282051282051282,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.4504807692307692,\"y\":0.6426429206161137},{\"x\":0.4504807692307692,\"y\":0.6964343898104265}]},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "radiation-armband-mobile-verified-visible-functions/mobile-return-result-5336d308d5",
+        "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+        "title": "繳回模式與軟體紀錄結果",
+        "imageSHA": "5336d308d554601c38ce7771d1ada78e38b3e1664c1d14cc8a1f509d31c526af",
+        "protectedRegions": [
+          {
+            "x": 0.36614583333333334,
+            "y": 0.14277251184834122,
+            "w": 0.14254807692307692,
+            "h": 0.018957345971563982
+          },
+          {
+            "x": 0.36614583333333334,
+            "y": 0.14277251184834122,
+            "w": 0.03333333333333333,
+            "h": 0.015402843601895734
+          },
+          {
+            "x": 0.5440705128205128,
+            "y": 0.14277251184834122,
+            "w": 0.14254807692307692,
+            "h": 0.018957345971563982
+          },
+          {
+            "x": 0.5440705128205128,
+            "y": 0.14277251184834122,
+            "w": 0.03333333333333333,
+            "h": 0.015402843601895734
+          },
+          {
+            "x": 0.25332532051282053,
+            "y": 0.17772511848341233,
+            "w": 0.3092147435897436,
+            "h": 0.018957345971563982
+          },
+          {
+            "x": 0.25332532051282053,
+            "y": 0.17772511848341233,
+            "w": 0.03333333333333333,
+            "h": 0.015402843601895734
+          },
+          {
+            "x": 0.5979166666666667,
+            "y": 0.17772511848341233,
+            "w": 0.3092147435897436,
+            "h": 0.018957345971563982
+          },
+          {
+            "x": 0.5979166666666667,
+            "y": 0.17772511848341233,
+            "w": 0.03333333333333333,
+            "h": 0.015402843601895734
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.21386255924170616,
+            "w": 0.8871794871794871,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.2636255924170616,
+            "w": 0.8871794871794871,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.30864928909952605,
+            "w": 0.20512820512820512,
+            "h": 0.04265402843601896
+          },
+          {
+            "x": 0.28665865384615385,
+            "y": 0.30864928909952605,
+            "w": 0.20512820512820512,
+            "h": 0.04265402843601896
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.3926429206161137,
+            "w": 0.2,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.27692307692307694,
+            "y": 0.3926429206161137,
+            "w": 0.20997596153846154,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.5074118589743589,
+            "y": 0.3926429206161137,
+            "w": 0.2,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.4370742002369668,
+            "w": 0.26666666666666666,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.258974358974359,
+            "y": 0.5822163803317536,
+            "w": 0.020833333333333332,
+            "h": 0.0231042654028436
+          },
+          {
+            "x": 0.7164663461538462,
+            "y": 0.5822163803317536,
+            "w": 0.020833333333333332,
+            "h": 0.0231042654028436
+          },
+          {
+            "x": 0.5423076923076923,
+            "y": 0.6568609300947867,
+            "w": 0.016346153846153847,
+            "h": 0.0231042654028436
+          },
+          {
+            "x": 0.2717948717948718,
+            "y": 0.804372778436019,
+            "w": 0.022716346153846153,
+            "h": 0.02014218009478673
+          },
+          {
+            "x": 0.9208733974358975,
+            "y": 0.804372778436019,
+            "w": 0.022716346153846153,
+            "h": 0.02014218009478673
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.4791358116113744,
+            "w": 0.8871794871794871,
+            "h": 0.04265402843601896
+          },
+          {
+            "x": 0.4423076923076923,
+            "y": 0.6195386552132701,
+            "w": 0.016346153846153847,
+            "h": 0.0231042654028436
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+          "essentialRegions": [
+            {
+              "x": 0.05641025641025641,
+              "y": 0.4791358116113744,
+              "w": 0.8871794871794871,
+              "h": 0.04265402843601896
+            },
+            {
+              "x": 0.4423076923076923,
+              "y": 0.6195386552132701,
+              "w": 0.016346153846153847,
+              "h": 0.0231042654028436
+            }
+          ]
+        },
+        "topicGroup": "return-status"
+      }
+    },
+    "pairRows": []
+  },
+  {
+    "device": "mobile",
+    "profile": "radiation-armband-mobile-verified-visible-functions",
+    "state": "mobile-record-again-08378912b4",
+    "step": {
+      "id": "2666a8b9-09df-436f-99d2-7f9b20366554",
+      "sha": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783",
+      "w": 390,
+      "h": 844,
+      "marks": [
+        {
+          "id": "f473785f-366a-4ab4-808b-43bc372f748c",
+          "rect": {
+            "x": 0.05641025641025641,
+            "y": 0.21491780213270142,
+            "w": 0.8871794871794871,
+            "h": 0.04265402843601896
+          },
+          "text": "確認重新記錄結果",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.1858974358974359,
+            "y": 0.26669505331753557,
+            "w": 0.6282051282051282,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.5,
+                "y": 0.2575718305687204
+              },
+              {
+                "x": 0.5,
+                "y": 0.26669505331753557
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認重新記錄結果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783:ui-function-v1:radiation-armband-mobile-verified-visible-functions:mobile-record-again-08378912b4:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile-verified-visible-functions/mobile-record-again-08378912b4",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "查看本筆軟體結果；不可據此推定實物狀態。",
+            "functionOriginal": "確認重新記錄結果",
+            "functionImageSHA": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783",
+            "functionGeometry": "{\"text\":\"確認重新記錄結果\",\"rect\":{\"x\":0.05641025641025641,\"y\":0.21491780213270142,\"w\":0.8871794871794871,\"h\":0.04265402843601896},\"label\":{\"x\":0.1858974358974359,\"y\":0.26669505331753557,\"w\":0.6282051282051282,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.5,\"y\":0.2575718305687204},{\"x\":0.5,\"y\":0.26669505331753557}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "8aba8326-cf47-46c6-9a12-58c84d8b5471",
+          "rect": {
+            "x": 0.258974358974359,
+            "y": 0.3179983708530806,
+            "w": 0.020833333333333332,
+            "h": 0.0231042654028436
+          },
+          "text": "有效名單人數",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.011698717948718018,
+            "y": 0.39489410545023695,
+            "w": 0.5153846153846153,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.2693910256410257,
+                "y": 0.3411026362559242
+              },
+              {
+                "x": 0.2693910256410257,
+                "y": 0.39489410545023695
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "有效名單人數",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783:ui-function-v1:radiation-armband-mobile-verified-visible-functions:mobile-record-again-08378912b4:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile-verified-visible-functions/mobile-record-again-08378912b4",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "查看已載入測試資料的有效人數。",
+            "functionOriginal": "有效名單人數",
+            "functionImageSHA": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783",
+            "functionGeometry": "{\"text\":\"有效名單人數\",\"rect\":{\"x\":0.258974358974359,\"y\":0.3179983708530806,\"w\":0.020833333333333332,\"h\":0.0231042654028436},\"label\":{\"x\":0.011698717948718018,\"y\":0.39489410545023695,\"w\":0.5153846153846153,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.2693910256410257,\"y\":0.3411026362559242},{\"x\":0.2693910256410257,\"y\":0.39489410545023695}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "41f0ae40-8db8-46e4-b215-60a0a60d6475",
+          "rect": {
+            "x": 0.7164663461538462,
+            "y": 0.3179983708530806,
+            "w": 0.020833333333333332,
+            "h": 0.0231042654028436
+          },
+          "text": "本期紀錄數",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.5410256410256411,
+            "y": 0.4194616409952607,
+            "w": 0.45897435897435895,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.7268830128205128,
+                "y": 0.3411026362559242
+              },
+              {
+                "x": 0.7268830128205128,
+                "y": 0.4194616409952607
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "本期紀錄數",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783:ui-function-v1:radiation-armband-mobile-verified-visible-functions:mobile-record-again-08378912b4:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile-verified-visible-functions/mobile-record-again-08378912b4",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "查看測試資料中已做紀錄總數。",
+            "functionOriginal": "本期紀錄數",
+            "functionImageSHA": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783",
+            "functionGeometry": "{\"text\":\"本期紀錄數\",\"rect\":{\"x\":0.7164663461538462,\"y\":0.3179983708530806,\"w\":0.020833333333333332,\"h\":0.0231042654028436},\"label\":{\"x\":0.5410256410256411,\"y\":0.4194616409952607,\"w\":0.45897435897435895,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.7268830128205128,\"y\":0.3411026362559242},{\"x\":0.7268830128205128,\"y\":0.4194616409952607}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "60400419-07bf-4ad7-b050-7398bb9d0621",
+          "rect": {
+            "x": 0.4423076923076923,
+            "y": 0.35532064573459715,
+            "w": 0.016346153846153847,
+            "h": 0.0231042654028436
+          },
+          "text": "上期紀錄數",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.46165384615384614,
+            "y": 0.35532064573459715,
+            "w": 0.29839743589743595,
+            "h": 0.0313122037914692,
+            "delta": 0.003,
+            "safe": false
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "上期紀錄數",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783:ui-function-v1:radiation-armband-mobile-verified-visible-functions:mobile-record-again-08378912b4:3",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile-verified-visible-functions/mobile-record-again-08378912b4",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "核對另一類測試紀錄總數。",
+            "functionOriginal": "上期紀錄數",
+            "functionImageSHA": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783",
+            "functionGeometry": "{\"text\":\"上期紀錄數\",\"rect\":{\"x\":0.4423076923076923,\"y\":0.35532064573459715,\"w\":0.016346153846153847,\"h\":0.0231042654028436},\"label\":{\"x\":0.46165384615384614,\"y\":0.35532064573459715,\"w\":0.29839743589743595,\"h\":0.0313122037914692,\"delta\":0.003,\"safe\":false},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "c08c9ed8-ee07-442b-882b-7c0d699625b4",
+          "rect": {
+            "x": 0.5423076923076923,
+            "y": 0.3926429206161137,
+            "w": 0.016346153846153847,
+            "h": 0.0231042654028436
+          },
+          "text": "完成狀態總數",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.45390476895734594,
+            "w": 0.5153846153846153,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.5423076923076923,
+                "y": 0.4041950533175355
+              },
+              {
+                "x": 0.5384615384615384,
+                "y": 0.4041950533175355
+              },
+              {
+                "x": 0.5384615384615384,
+                "y": 0.45390476895734594
+              },
+              {
+                "x": 0.5153846153846153,
+                "y": 0.45390476895734594
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "完成狀態總數",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783:ui-function-v1:radiation-armband-mobile-verified-visible-functions:mobile-record-again-08378912b4:4",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile-verified-visible-functions/mobile-record-again-08378912b4",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "查看軟體中的完整記錄狀態。",
+            "functionOriginal": "完成狀態總數",
+            "functionImageSHA": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783",
+            "functionGeometry": "{\"text\":\"完成狀態總數\",\"rect\":{\"x\":0.5423076923076923,\"y\":0.3926429206161137,\"w\":0.016346153846153847,\"h\":0.0231042654028436},\"label\":{\"x\":0,\"y\":0.45390476895734594,\"w\":0.5153846153846153,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.5423076923076923,\"y\":0.4041950533175355},{\"x\":0.5384615384615384,\"y\":0.4041950533175355},{\"x\":0.5384615384615384,\"y\":0.45390476895734594},{\"x\":0.5153846153846153,\"y\":0.45390476895734594}]},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "radiation-armband-mobile-verified-visible-functions/mobile-record-again-08378912b4",
+        "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+        "title": "紀錄備註、撤銷與重新記錄",
+        "imageSHA": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783",
+        "protectedRegions": [
+          {
+            "x": 0.05641025641025641,
+            "y": 0,
+            "w": 0.8871794871794871,
+            "h": 0.039691943127962086
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.04443127962085308,
+            "w": 0.20512820512820512,
+            "h": 0.04265402843601896
+          },
+          {
+            "x": 0.28665865384615385,
+            "y": 0.04443127962085308,
+            "w": 0.20512820512820512,
+            "h": 0.04265402843601896
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.12842491113744076,
+            "w": 0.2,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.27692307692307694,
+            "y": 0.12842491113744076,
+            "w": 0.20997596153846154,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.5074118589743589,
+            "y": 0.12842491113744076,
+            "w": 0.2,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.17285619075829384,
+            "w": 0.26666666666666666,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.2717948717948718,
+            "y": 0.5401547689573459,
+            "w": 0.022716346153846153,
+            "h": 0.02014218009478673
+          },
+          {
+            "x": 0.9208733974358975,
+            "y": 0.5401547689573459,
+            "w": 0.022716346153846153,
+            "h": 0.02014218009478673
+          },
+          {
+            "x": 0.05897435897435897,
+            "y": 0.8493964751184834,
+            "w": 0.0829727564102564,
+            "h": 0.03672985781990521
+          },
+          {
+            "x": 0.37528044871794874,
+            "y": 0.8493964751184834,
+            "w": 0.43333333333333335,
+            "h": 0.03672985781990521
+          },
+          {
+            "x": 0.8252804487179487,
+            "y": 0.8547282286729858,
+            "w": 0.09743589743589744,
+            "h": 0.026066350710900472
+          },
+          {
+            "x": 0.05897435897435897,
+            "y": 0.8861263329383886,
+            "w": 0.0829727564102564,
+            "h": 0.03376777251184834
+          },
+          {
+            "x": 0.37528044871794874,
+            "y": 0.8861263329383886,
+            "w": 0.43333333333333335,
+            "h": 0.03376777251184834
+          },
+          {
+            "x": 0.05897435897435897,
+            "y": 0.919894105450237,
+            "w": 0.0829727564102564,
+            "h": 0.03672985781990521
+          },
+          {
+            "x": 0.37528044871794874,
+            "y": 0.919894105450237,
+            "w": 0.43333333333333335,
+            "h": 0.03672985781990521
+          },
+          {
+            "x": 0.8252804487179487,
+            "y": 0.9252258590047393,
+            "w": 0.09743589743589744,
+            "h": 0.026066350710900472
+          },
+          {
+            "x": 0.05897435897435897,
+            "y": 0.9566239632701422,
+            "w": 0.0829727564102564,
+            "h": 0.03672985781990521
+          },
+          {
+            "x": 0.37528044871794874,
+            "y": 0.9566239632701422,
+            "w": 0.43333333333333335,
+            "h": 0.03672985781990521
+          },
+          {
+            "x": 0.8252804487179487,
+            "y": 0.9619557168246445,
+            "w": 0.09743589743589744,
+            "h": 0.026066350710900472
+          },
+          {
+            "x": 0.05897435897435897,
+            "y": 0.9933538210900474,
+            "w": 0.0829727564102564,
+            "h": 0.006646178909952606
+          },
+          {
+            "x": 0.37528044871794874,
+            "y": 0.9933538210900474,
+            "w": 0.43333333333333335,
+            "h": 0.006646178909952606
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.21491780213270142,
+            "w": 0.8871794871794871,
+            "h": 0.04265402843601896
+          },
+          {
+            "x": 0.258974358974359,
+            "y": 0.3179983708530806,
+            "w": 0.020833333333333332,
+            "h": 0.0231042654028436
+          },
+          {
+            "x": 0.7164663461538462,
+            "y": 0.3179983708530806,
+            "w": 0.020833333333333332,
+            "h": 0.0231042654028436
+          },
+          {
+            "x": 0.4423076923076923,
+            "y": 0.35532064573459715,
+            "w": 0.016346153846153847,
+            "h": 0.0231042654028436
+          },
+          {
+            "x": 0.5423076923076923,
+            "y": 0.3926429206161137,
+            "w": 0.016346153846153847,
+            "h": 0.0231042654028436
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+          "essentialRegions": [
+            {
+              "x": 0.05641025641025641,
+              "y": 0.21491780213270142,
+              "w": 0.8871794871794871,
+              "h": 0.04265402843601896
+            },
+            {
+              "x": 0.258974358974359,
+              "y": 0.3179983708530806,
+              "w": 0.020833333333333332,
+              "h": 0.0231042654028436
+            },
+            {
+              "x": 0.7164663461538462,
+              "y": 0.3179983708530806,
+              "w": 0.020833333333333332,
+              "h": 0.0231042654028436
+            },
+            {
+              "x": 0.4423076923076923,
+              "y": 0.35532064573459715,
+              "w": 0.016346153846153847,
+              "h": 0.0231042654028436
+            },
+            {
+              "x": 0.5423076923076923,
+              "y": 0.3926429206161137,
+              "w": 0.016346153846153847,
+              "h": 0.0231042654028436
+            }
+          ]
+        },
+        "topicGroup": "log-correction"
+      }
+    },
+    "pairRows": []
+  },
+  {
+    "device": "mobile",
+    "profile": "radiation-armband-mobile-verified-visible-functions",
+    "state": "mobile-reset-result-68304523b2",
+    "step": {
+      "id": "9106d63c-a89e-49dd-81b2-0b6edc9280ff",
+      "sha": "68304523b28ec6c68b96a238ea87ca4a4dfe4842abeb3dada186a72dfb8f0a8b",
+      "w": 390,
+      "h": 844,
+      "marks": [
+        {
+          "id": "2be0003a-edf5-4289-8f08-7762efdffb5f",
+          "rect": {
+            "x": 0.05641025641025641,
+            "y": 0.6485670912322274,
+            "w": 0.8871794871794871,
+            "h": 0.02132701421800948
+          },
+          "text": "確認重置結果",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24230769230769234,
+            "y": 0.6790173281990521,
+            "w": 0.5153846153846153,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.5,
+                "y": 0.669894105450237
+              },
+              {
+                "x": 0.5,
+                "y": 0.6790173281990521
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認重置結果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "68304523b28ec6c68b96a238ea87ca4a4dfe4842abeb3dada186a72dfb8f0a8b:ui-function-v1:radiation-armband-mobile-verified-visible-functions:mobile-reset-result-68304523b2:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile-verified-visible-functions/mobile-reset-result-68304523b2",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "查看本筆軟體結果；不可據此推定實物狀態。",
+            "functionOriginal": "確認重置結果",
+            "functionImageSHA": "68304523b28ec6c68b96a238ea87ca4a4dfe4842abeb3dada186a72dfb8f0a8b",
+            "functionGeometry": "{\"text\":\"確認重置結果\",\"rect\":{\"x\":0.05641025641025641,\"y\":0.6485670912322274,\"w\":0.8871794871794871,\"h\":0.02132701421800948},\"label\":{\"x\":0.24230769230769234,\"y\":0.6790173281990521,\"w\":0.5153846153846153,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.5,\"y\":0.669894105450237},{\"x\":0.5,\"y\":0.6790173281990521}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "7eafbd72-d779-4fc0-81b5-0cd900b93a1e",
+          "rect": {
+            "x": 0.7164663461538462,
+            "y": 0.7303206457345972,
+            "w": 0.022035256410256412,
+            "h": 0.0231042654028436
+          },
+          "text": "確認清除測試紀錄",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.3717948717948718,
+            "y": 0.8317839158767772,
+            "w": 0.6282051282051282,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.7274839743589744,
+                "y": 0.7534249111374408
+              },
+              {
+                "x": 0.7274839743589744,
+                "y": 0.8317839158767772
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認清除測試紀錄",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "68304523b28ec6c68b96a238ea87ca4a4dfe4842abeb3dada186a72dfb8f0a8b:ui-function-v1:radiation-armband-mobile-verified-visible-functions:mobile-reset-result-68304523b2:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile-verified-visible-functions/mobile-reset-result-68304523b2",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "勾選狀態歸零，測試名單仍保留。",
+            "functionOriginal": "確認清除測試紀錄",
+            "functionImageSHA": "68304523b28ec6c68b96a238ea87ca4a4dfe4842abeb3dada186a72dfb8f0a8b",
+            "functionGeometry": "{\"text\":\"確認清除測試紀錄\",\"rect\":{\"x\":0.7164663461538462,\"y\":0.7303206457345972,\"w\":0.022035256410256412,\"h\":0.0231042654028436},\"label\":{\"x\":0.3717948717948718,\"y\":0.8317839158767772,\"w\":0.6282051282051282,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.7274839743589744,\"y\":0.7534249111374408},{\"x\":0.7274839743589744,\"y\":0.8317839158767772}]},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "radiation-armband-mobile-verified-visible-functions/mobile-reset-result-68304523b2",
+        "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+        "title": "重置測試資料的軟體紀錄",
+        "imageSHA": "68304523b28ec6c68b96a238ea87ca4a4dfe4842abeb3dada186a72dfb8f0a8b",
+        "protectedRegions": [
+          {
+            "x": 0.4296073717948718,
+            "y": 0.03909952606635071,
+            "w": 0.23333333333333334,
+            "h": 0.03376777251184834
+          },
+          {
+            "x": 0.4296073717948718,
+            "y": 0.07286729857819906,
+            "w": 0.23333333333333334,
+            "h": 0.03376777251184834
+          },
+          {
+            "x": 0.36614583333333334,
+            "y": 0.3122037914691943,
+            "w": 0.14254807692307692,
+            "h": 0.018957345971563982
+          },
+          {
+            "x": 0.36614583333333334,
+            "y": 0.3122037914691943,
+            "w": 0.03333333333333333,
+            "h": 0.015402843601895734
+          },
+          {
+            "x": 0.5440705128205128,
+            "y": 0.3122037914691943,
+            "w": 0.14254807692307692,
+            "h": 0.018957345971563982
+          },
+          {
+            "x": 0.5440705128205128,
+            "y": 0.3122037914691943,
+            "w": 0.03333333333333333,
+            "h": 0.015402843601895734
+          },
+          {
+            "x": 0.25332532051282053,
+            "y": 0.3471563981042654,
+            "w": 0.3092147435897436,
+            "h": 0.018957345971563982
+          },
+          {
+            "x": 0.25332532051282053,
+            "y": 0.3471563981042654,
+            "w": 0.03333333333333333,
+            "h": 0.015402843601895734
+          },
+          {
+            "x": 0.5979166666666667,
+            "y": 0.3471563981042654,
+            "w": 0.3092147435897436,
+            "h": 0.018957345971563982
+          },
+          {
+            "x": 0.5979166666666667,
+            "y": 0.3471563981042654,
+            "w": 0.03333333333333333,
+            "h": 0.015402843601895734
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.38329383886255924,
+            "w": 0.8871794871794871,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.4330568720379147,
+            "w": 0.8871794871794871,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.47808056872037913,
+            "w": 0.20512820512820512,
+            "h": 0.04265402843601896
+          },
+          {
+            "x": 0.28665865384615385,
+            "y": 0.47808056872037913,
+            "w": 0.20512820512820512,
+            "h": 0.04265402843601896
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.5620742002369669,
+            "w": 0.2,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.27692307692307694,
+            "y": 0.5620742002369669,
+            "w": 0.20997596153846154,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.5074118589743589,
+            "y": 0.5620742002369669,
+            "w": 0.2,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.6065054798578199,
+            "w": 0.26666666666666666,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.258974358974359,
+            "y": 0.7303206457345972,
+            "w": 0.020833333333333332,
+            "h": 0.0231042654028436
+          },
+          {
+            "x": 0.4423076923076923,
+            "y": 0.7676429206161137,
+            "w": 0.022035256410256412,
+            "h": 0.0231042654028436
+          },
+          {
+            "x": 0.5423076923076923,
+            "y": 0.8049651954976303,
+            "w": 0.022035256410256412,
+            "h": 0.0231042654028436
+          },
+          {
+            "x": 0.2717948717948718,
+            "y": 0.9524770438388626,
+            "w": 0.022716346153846153,
+            "h": 0.02014218009478673
+          },
+          {
+            "x": 0.9208733974358975,
+            "y": 0.9524770438388626,
+            "w": 0.022716346153846153,
+            "h": 0.02014218009478673
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.6485670912322274,
+            "w": 0.8871794871794871,
+            "h": 0.02132701421800948
+          },
+          {
+            "x": 0.7164663461538462,
+            "y": 0.7303206457345972,
+            "w": 0.022035256410256412,
+            "h": 0.0231042654028436
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+          "essentialRegions": [
+            {
+              "x": 0.05641025641025641,
+              "y": 0.6485670912322274,
+              "w": 0.8871794871794871,
+              "h": 0.02132701421800948
+            },
+            {
+              "x": 0.7164663461538462,
+              "y": 0.7303206457345972,
+              "w": 0.022035256410256412,
+              "h": 0.0231042654028436
+            }
+          ]
+        },
+        "topicGroup": "reset"
+      }
+    },
+    "pairRows": []
+  },
+  {
+    "device": "mobile",
+    "profile": "radiation-armband-mobile-verified-visible-functions",
+    "state": "mobile-restore-result-3d8691b53b",
+    "step": {
+      "id": "d905ed36-4cc8-4584-a169-1595d02d33c1",
+      "sha": "3d8691b53bf66dfdbd9904fdbbb570e682da7cbb424223072a0143d7b6fbf9b7",
+      "w": 390,
+      "h": 844,
+      "marks": [
+        {
+          "id": "28d76af5-79e0-4bb0-8214-43af52dd771f",
+          "rect": {
+            "x": 0.7164663461538462,
+            "y": 0.4886144845971564,
+            "w": 0.020833333333333332,
+            "h": 0.0231042654028436
+          },
+          "text": "核對恢復後紀錄數",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.3717948717948718,
+            "y": 0.4348230154028436,
+            "w": 0.6282051282051282,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.7268830128205128,
+                "y": 0.4886144845971564
+              },
+              {
+                "x": 0.7268830128205128,
+                "y": 0.47949126184834123
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "核對恢復後紀錄數",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "3d8691b53bf66dfdbd9904fdbbb570e682da7cbb424223072a0143d7b6fbf9b7:ui-function-v1:radiation-armband-mobile-verified-visible-functions:mobile-restore-result-3d8691b53b:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile-verified-visible-functions/mobile-restore-result-3d8691b53b",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "確認同一份虛構資料的軟體紀錄已恢復。",
+            "functionOriginal": "核對恢復後紀錄數",
+            "functionImageSHA": "3d8691b53bf66dfdbd9904fdbbb570e682da7cbb424223072a0143d7b6fbf9b7",
+            "functionGeometry": "{\"text\":\"核對恢復後紀錄數\",\"rect\":{\"x\":0.7164663461538462,\"y\":0.4886144845971564,\"w\":0.020833333333333332,\"h\":0.0231042654028436},\"label\":{\"x\":0.3717948717948718,\"y\":0.4348230154028436,\"w\":0.6282051282051282,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.7268830128205128,\"y\":0.4886144845971564},{\"x\":0.7268830128205128,\"y\":0.47949126184834123}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "fca74931-c004-4210-89cf-4dd1918a1767",
+          "rect": {
+            "x": 0.4423076923076923,
+            "y": 0.525936759478673,
+            "w": 0.016346153846153847,
+            "h": 0.0231042654028436
+          },
+          "text": "核對另一類紀錄",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.16458333333333336,
+            "y": 0.6028324940758294,
+            "w": 0.5717948717948718,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.4504807692307692,
+                "y": 0.5490410248815166
+              },
+              {
+                "x": 0.4504807692307692,
+                "y": 0.6028324940758294
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "核對另一類紀錄",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "3d8691b53bf66dfdbd9904fdbbb570e682da7cbb424223072a0143d7b6fbf9b7:ui-function-v1:radiation-armband-mobile-verified-visible-functions:mobile-restore-result-3d8691b53b:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "radiation-armband-mobile-verified-visible-functions/mobile-restore-result-3d8691b53b",
+            "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+            "functionInstruction": "核對恢復後的軟體統計。",
+            "functionOriginal": "核對另一類紀錄",
+            "functionImageSHA": "3d8691b53bf66dfdbd9904fdbbb570e682da7cbb424223072a0143d7b6fbf9b7",
+            "functionGeometry": "{\"text\":\"核對另一類紀錄\",\"rect\":{\"x\":0.4423076923076923,\"y\":0.525936759478673,\"w\":0.016346153846153847,\"h\":0.0231042654028436},\"label\":{\"x\":0.16458333333333336,\"y\":0.6028324940758294,\"w\":0.5717948717948718,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.4504807692307692,\"y\":0.5490410248815166},{\"x\":0.4504807692307692,\"y\":0.6028324940758294}]},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "radiation-armband-mobile-verified-visible-functions/mobile-restore-result-3d8691b53b",
+        "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+        "title": "交接：匯入及核對恢復狀態",
+        "imageSHA": "3d8691b53bf66dfdbd9904fdbbb570e682da7cbb424223072a0143d7b6fbf9b7",
+        "protectedRegions": [
+          {
+            "x": 0.36614583333333334,
+            "y": 0.07049763033175356,
+            "w": 0.14254807692307692,
+            "h": 0.018957345971563982
+          },
+          {
+            "x": 0.36614583333333334,
+            "y": 0.07049763033175356,
+            "w": 0.03333333333333333,
+            "h": 0.015402843601895734
+          },
+          {
+            "x": 0.5440705128205128,
+            "y": 0.07049763033175356,
+            "w": 0.14254807692307692,
+            "h": 0.018957345971563982
+          },
+          {
+            "x": 0.5440705128205128,
+            "y": 0.07049763033175356,
+            "w": 0.03333333333333333,
+            "h": 0.015402843601895734
+          },
+          {
+            "x": 0.25332532051282053,
+            "y": 0.10545023696682465,
+            "w": 0.3092147435897436,
+            "h": 0.018957345971563982
+          },
+          {
+            "x": 0.25332532051282053,
+            "y": 0.10545023696682465,
+            "w": 0.03333333333333333,
+            "h": 0.015402843601895734
+          },
+          {
+            "x": 0.5979166666666667,
+            "y": 0.10545023696682465,
+            "w": 0.3092147435897436,
+            "h": 0.018957345971563982
+          },
+          {
+            "x": 0.5979166666666667,
+            "y": 0.10545023696682465,
+            "w": 0.03333333333333333,
+            "h": 0.015402843601895734
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.1415876777251185,
+            "w": 0.8871794871794871,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.19135071090047392,
+            "w": 0.8871794871794871,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.2363744075829384,
+            "w": 0.20512820512820512,
+            "h": 0.04265402843601896
+          },
+          {
+            "x": 0.28665865384615385,
+            "y": 0.2363744075829384,
+            "w": 0.20512820512820512,
+            "h": 0.04265402843601896
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.32036803909952605,
+            "w": 0.2,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.27692307692307694,
+            "y": 0.32036803909952605,
+            "w": 0.20997596153846154,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.5074118589743589,
+            "y": 0.32036803909952605,
+            "w": 0.2,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.36479931872037913,
+            "w": 0.26666666666666666,
+            "h": 0.03495260663507109
+          },
+          {
+            "x": 0.05641025641025641,
+            "y": 0.40686093009478674,
+            "w": 0.8871794871794871,
+            "h": 0.02132701421800948
+          },
+          {
+            "x": 0.258974358974359,
+            "y": 0.4886144845971564,
+            "w": 0.020833333333333332,
+            "h": 0.0231042654028436
+          },
+          {
+            "x": 0.5423076923076923,
+            "y": 0.5632590343601895,
+            "w": 0.016346153846153847,
+            "h": 0.0231042654028436
+          },
+          {
+            "x": 0.2717948717948718,
+            "y": 0.7107708827014217,
+            "w": 0.022716346153846153,
+            "h": 0.02014218009478673
+          },
+          {
+            "x": 0.9208733974358975,
+            "y": 0.7107708827014217,
+            "w": 0.022716346153846153,
+            "h": 0.02014218009478673
+          },
+          {
+            "x": 0.7164663461538462,
+            "y": 0.4886144845971564,
+            "w": 0.020833333333333332,
+            "h": 0.0231042654028436
+          },
+          {
+            "x": 0.4423076923076923,
+            "y": 0.525936759478673,
+            "w": 0.016346153846153847,
+            "h": 0.0231042654028436
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
+          "essentialRegions": [
+            {
+              "x": 0.7164663461538462,
+              "y": 0.4886144845971564,
+              "w": 0.020833333333333332,
+              "h": 0.0231042654028436
+            },
+            {
+              "x": 0.4423076923076923,
+              "y": 0.525936759478673,
+              "w": 0.016346153846153847,
+              "h": 0.0231042654028436
+            }
+          ]
+        },
+        "topicGroup": "handoff"
+      }
+    },
+    "pairRows": []
+  }
+]
