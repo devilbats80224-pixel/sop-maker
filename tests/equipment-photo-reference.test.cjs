@@ -158,3 +158,11 @@ test('ten additional Cornell screenshots with 362 graphic labels and source-spec
  for(const r of rows){assert.ok(r.uiLabels.every(x=>x.kind==='visible-label-only'&&!x.operationAuthority));assert.match(P.observationNote(q.observe({sha:r.assetSHA})),/介面截圖/);assert.equal(q.observeIdentified({assetSHA:r.assetSHA,kind:'visual-source-candidate'}).kind,'unknown');}
  assert.equal(rows.filter(x=>x.page===3).length,2);assert.equal(rows.filter(x=>x.page===15).length,2);const u=rows.find(x=>x.page===15&&x.uiLabels.some(v=>v.source==='Job Utilities'));assert.match(u.summary,/來源限定/);assert.equal(I.cases.filter(x=>x.sourceId==='asml-cornell-job-programming').length,0);
 });
+test('cover photos distinguish original kit label from applicable source BOM and preserve explicit comparison only',()=>{
+ const q=P.create(I,R.digestText),ids=['foamtec-26','foamtec-27','foamtec-01','foamtec-07','foamtec-35'],r=I.observations.filter(x=>ids.includes(x.sourceId)&&x.page===1);
+ assert.equal(r.length,15);assert.ok(r.every(x=>!x.operationAuthority));
+ const d=r.find(x=>x.sourceId==='foamtec-01'&&x.figures.includes('物件 566'));assert.equal(d.role,'constraint-only');assert.match(d.summary,/HT4500-DGAS1/);assert.match(d.summary,/HT4500.*AMTDPS2/);assert.match(d.summary,/不/);
+ const pairs=I.cases.filter(x=>ids.includes(x.sourceId)&&x.page===1);assert.equal(pairs.length,3);assert.ok(pairs.every(x=>x.role==='before-after-states'&&!x.operationAuthority));
+ for(const x of pairs){assert.equal(q.lookup(...x.assetSHAs.map(sha=>({sha}))).kind,'exact-source-reference');assert.equal(q.lookup(...x.assetSHAs.slice().reverse().map(sha=>({sha}))).kind,'reverse-source-only');}
+ assert.equal(pairs.filter(x=>x.sourceId==='foamtec-35'||x.sourceId==='foamtec-01').length,0);
+});

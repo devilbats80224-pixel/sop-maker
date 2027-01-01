@@ -118,3 +118,10 @@ test('three native-only approved pages retain full safety conditions and source-
  const w=I.rows.filter(x=>x.sourceId==='amat-wxp-wxz-correct'&&x.page===7);assert.ok(w.find(x=>x.ordinal===4).roles.every(x=>x.kind==='condition'));assert.ok(w.find(x=>x.ordinal===4).roles.some(x=>x.label.includes('接續第6頁')));assert.ok(!w.some(x=>x.ordinal===0));
  const k=K.createLookup(I,L);assert.ok(k.browse({sourceId:'rit-asml',query:'切勿手動'}).items.some(x=>x.page===3));assert.ok(k.browse({sourceId:'amat-wxp-wxz-correct',query:'接續第6頁'}).items.some(x=>x.page===7));assert.equal(k.browse({sourceId:'rit-asml',query:'接續第6頁'}).matched,0);
 });
+test('five cover pages distinguish equipment, original claims, kit labels and whole cleaning component context',()=>{
+ for(const id of ['foamtec-26','foamtec-27','foamtec-01','foamtec-07','foamtec-35']){const r=I.rows.filter(x=>x.sourceId===id&&x.page===1);assert.ok(r.length,id);assert.ok(r.every(x=>!x.operationAuthority));}
+ const at=(id,o)=>I.rows.find(x=>x.sourceId===id&&x.page===1&&x.ordinal===o);
+ assert.ok(at('foamtec-01',25).roles.some(x=>x.label.includes('HT4500')&&x.label.includes('AMTDPS2')));
+ assert.ok(at('foamtec-07',19).roles.every(x=>x.kind==='result'));
+ assert.equal(at('foamtec-35',24).memberOrdinals.join(','),'24,25');assert.ok(at('foamtec-35',17).roles.every(x=>x.kind==='condition'));assert.equal(at('foamtec-35',25),undefined);
+});
