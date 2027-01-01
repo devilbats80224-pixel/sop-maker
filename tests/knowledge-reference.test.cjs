@@ -30,7 +30,7 @@ test('new accepted source pages and corrected native outline variants retain dis
 test('TEOS repaired retained controls replace older concept fingerprints rather than retaining competing source meanings',()=>{
  const expected=[[5,13,'f4a185f0cc146fee1017f092b4001805bca4e802dfe792c0d7fc6b85e1ee0496','6236fe097b3b931e221af1c73db09f49ea37c9609ed3a434eefd460406c56140'],[5,22,'288dea39502a41fe2067c7f47946bbe9fcbce0e571447ebdcfc5ff747d570d3c','0d90671947251b9545b3412b493d244a5169d6a65ea7febf2e012ed29913cad5'],[6,13,'d627490c3bbbef79a4cb9a89b5d4f5171eb2f420d679242cd57c69da3ff07a89','6d0a41b578fac23b5f4aaa47e75f870297ff5abbde5688d1acf9075a8bebf2fa']];
  for(const [page,ordinal,sourceSHA256,translationSHA256] of expected){const found=I.rows.filter(r=>r.sourceId==='amat-p5000-rit-teos'&&r.page===page&&r.ordinal===ordinal);assert.equal(found.length,1);assert.equal(found[0].sourceSHA256,sourceSHA256);assert.equal(found[0].translationSHA256,translationSHA256);assert.equal(found[0].operationAuthority,false);}
- assert.equal(I.rows.some(r=>r.sourceId==='amat-p5000-rit-teos'&&r.page===4),false,'unapproved new draft must not become accepted knowledge');
+ assert.ok(I.rows.some(r=>r.sourceId==='amat-p5000-rit-teos'&&r.page===4&&r.ordinal===11&&r.memberOrdinals?.join(',')==='11,12'&&!r.operationAuthority),'independently approved final source now carries complete source-qualified safety condition');
 });
 
 test('Foamtec Endura Degas newly accepted pages bind actual source concepts without automatic operation authority',()=>{
@@ -136,4 +136,16 @@ test('Yale and UIC eleven reviewed source pages retain condition groups, never l
  for(const [id,ps] of [['yale-kla-p7',[2,3,4,5,6,8]],['uic-kla-p7',[1,2,3,4,5]]])for(const p of ps){const r=I.rows.filter(x=>x.sourceId===id&&x.page===p);assert.ok(r.length);assert.ok(r.every(x=>!x.operationAuthority));if(id==='yale-kla-p7')assert.ok(r.every(x=>x.ordinal>=10));}
  const a=(id,p,o)=>I.rows.find(x=>x.sourceId===id&&x.page===p&&x.ordinal===o),y='yale-kla-p7',u='uic-kla-p7';assert.ok(a(y,2,13).roles.every(x=>x.kind==='condition'));assert.ok(a(y,3,20).roles.some(x=>x.label.includes('由左至右')));assert.ok(a(y,4,20).roles.some(x=>x.label.includes('五個真空孔')));assert.equal(a(y,5,12).memberOrdinals.join(','),'12,13,14');assert.ok(a(y,5,12).roles.every(x=>x.kind==='condition'));assert.ok(a(y,6,11).roles.some(x=>x.label.includes('440 μm')));assert.equal(a(u,4,0).memberOrdinals.join(','),'0,1');assert.equal(a(u,5,3).memberOrdinals.join(','),'3,4,5');assert.equal(a(u,5,6).memberOrdinals.join(','),'6,7,8');
  const k=K.createLookup(I,L);assert.ok(k.browse({sourceId:y,query:'440 μm'}).items.some(x=>x.page===6));assert.equal(k.browse({sourceId:u,query:'440 μm'}).matched,0);
+});
+
+test('full final accepted cohort has exact source-scoped coverage and retains compound safety conditions',()=>{
+ const cohort={'amat-p5000-rit-teos':[2,3,4],'asml-cornell-stepper-training':[6,7,9],'foamtec-10':[1],'foamtec-12':[1],'foamtec-25':[5],'kla-arizona-p15':[4,6,7,8],'kla-tencor-utah':[1,2,3,5,6,7]};
+ assert.equal(I.acceptedPageCount,384);assert.equal(new Set(I.rows.map(r=>r.sourceId+':'+r.page)).size,384);assert.equal(new Set(I.rows.map(r=>r.sourceId)).size,51);
+ for(const [id,pages] of Object.entries(cohort))for(const page of pages){const s=P.sourceIndex.docs.find(x=>x.sourceId===id),rows=I.rows.filter(x=>x.sourceId===id&&x.page===page);assert.ok(rows.length,id+':'+page);assert.ok(rows.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[page-1].nativeMemberCount&&!x.operationAuthority));}
+ for(const [id,page,ordinal,members] of [['amat-p5000-rit-teos',2,7,[7,8,9]],['amat-p5000-rit-teos',2,16,[16,17]],['amat-p5000-rit-teos',3,12,[12,13]],['amat-p5000-rit-teos',4,8,[8,9,10]],['amat-p5000-rit-teos',4,11,[11,12]],['asml-cornell-stepper-training',6,5,[5,6]],['asml-cornell-stepper-training',9,1,[1,2]],['kla-arizona-p15',4,29,[29,30]],['kla-tencor-utah',3,30,[30,31]]]){
+  const r=I.rows.find(x=>x.sourceId===id&&x.page===page&&x.ordinal===ordinal);assert.ok(r,id+':'+page+':'+ordinal);assert.deepEqual(r.memberOrdinals,members);assert.ok(r.roles.every(x=>x.kind==='condition'));assert.ok(!r.operationAuthority);
+ }
+ const cover=P.sourceIndex.docs.find(x=>x.sourceId==='foamtec-10').pages[0];assert.equal(cover.nativeMemberCount,28);assert.equal(cover.nativeSourceSHA,'9dc0b80572bb671d15ac9cecc8e4a111c359b59dc8c9bd28270ff5be1197e5e0');
+ for(const [id,page,ords] of [['kla-arizona-p15',6,[7,13,14,20]],['kla-arizona-p15',7,[3,4,5]],['kla-tencor-utah',5,[12,14,15,22]],['kla-tencor-utah',6,[5,6,7]]])for(const n of ords){const r=I.rows.find(x=>x.sourceId===id&&x.page===page&&x.ordinal===n);assert.ok(r);assert.ok(r.roles.every(x=>x.kind==='purpose'));}
+ assert.ok(!I.rows.some(x=>x.sourceId==='kla-tencor-utah'&&x.page===7&&x.ordinal===20),'revision author is not equipment knowledge');
 });
