@@ -1,0 +1,141 @@
+{
+  "sha": "5c39fbc85f848022962a3cae08f259dd97a1e7201a2096cc66e3265b91f8f0f1",
+  "w": 1440,
+  "h": 920,
+  "marks": [
+    {
+      "id": "a4bda560-0692-4e08-ade9-30d68b118016",
+      "rect": {
+        "x": 0.2263888888888889,
+        "y": 0.6484884510869565,
+        "w": 0.14166666666666666,
+        "h": 0.04476902173913044
+      },
+      "text": "還原料件",
+      "fontSize": 0.035,
+      "autoFontSize": true,
+      "label": {
+        "x": 0.13083333333333333,
+        "y": 0.5554275815217391,
+        "w": 0.23722222222222225,
+        "h": 0.08265217391304348,
+        "safe": true,
+        "overlay": true
+      },
+      "observed": {
+        "source": "source-scoped-ui-function",
+        "label": "還原料件",
+        "role": "other",
+        "draft": true,
+        "autoDraftKey": "5c39fbc85f848022962a3cae08f259dd97a1e7201a2096cc66e3265b91f8f0f1:ui-function-v1:parts-full-desktop-verified-visible-functions:parts-desktop-055:0",
+        "evidence": "visible-control",
+        "confidence": 1,
+        "topicRole": "control",
+        "sourceId": "parts-full-desktop-verified-visible-functions/parts-desktop-055",
+        "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+        "functionInstruction": "核對原料號與品名，還原料號主檔。",
+        "functionOriginal": "還原料件",
+        "functionImageSHA": "5c39fbc85f848022962a3cae08f259dd97a1e7201a2096cc66e3265b91f8f0f1",
+        "functionGeometry": "{\"text\":\"還原料件\",\"rect\":{\"x\":0.2263888888888889,\"y\":0.6484884510869565,\"w\":0.14166666666666666,\"h\":0.04476902173913044},\"label\":{\"x\":0.13083333333333333,\"y\":0.5554275815217391,\"w\":0.23722222222222225,\"h\":0.08265217391304348,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+      }
+    },
+    {
+      "id": "e5d05975-dd2d-4435-9231-817ec84f5bee",
+      "rect": {
+        "x": 0.3736111111111111,
+        "y": 0.6484884510869565,
+        "w": 0.06388888888888888,
+        "h": 0.04476902173913044
+      },
+      "text": "永久刪除料件",
+      "fontSize": 0.035,
+      "autoFontSize": true,
+      "label": {
+        "x": 0.3736111111111111,
+        "y": 0.5554275815217391,
+        "w": 0.30722222222222223,
+        "h": 0.08265217391304348,
+        "safe": true,
+        "overlay": true
+      },
+      "observed": {
+        "source": "source-scoped-ui-function",
+        "label": "永久刪除料件",
+        "role": "other",
+        "draft": true,
+        "autoDraftKey": "5c39fbc85f848022962a3cae08f259dd97a1e7201a2096cc66e3265b91f8f0f1:ui-function-v1:parts-full-desktop-verified-visible-functions:parts-desktop-055:1",
+        "evidence": "visible-control",
+        "confidence": 1,
+        "topicRole": "control",
+        "sourceId": "parts-full-desktop-verified-visible-functions/parts-desktop-055",
+        "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+        "functionInstruction": "只在不再需要主檔時永久刪除；歷史訂單保留。",
+        "functionOriginal": "永久刪除料件",
+        "functionImageSHA": "5c39fbc85f848022962a3cae08f259dd97a1e7201a2096cc66e3265b91f8f0f1",
+        "functionGeometry": "{\"text\":\"永久刪除料件\",\"rect\":{\"x\":0.3736111111111111,\"y\":0.6484884510869565,\"w\":0.06388888888888888,\"h\":0.04476902173913044},\"label\":{\"x\":0.3736111111111111,\"y\":0.5554275815217391,\"w\":0.30722222222222223,\"h\":0.08265217391304348,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+      }
+    }
+  ],
+  "sourceFunction": {
+    "source": "parts-full-desktop-verified-visible-functions/parts-desktop-055",
+    "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+    "title": "已刪除料件及主檔永久刪除",
+    "imageSHA": "5c39fbc85f848022962a3cae08f259dd97a1e7201a2096cc66e3265b91f8f0f1",
+    "protectedRegions": [
+      {
+        "x": 0.2263888888888889,
+        "y": 0.6484884510869565,
+        "w": 0.14166666666666666,
+        "h": 0.04476902173913044
+      },
+      {
+        "x": 0.3736111111111111,
+        "y": 0.6484884510869565,
+        "w": 0.06388888888888888,
+        "h": 0.04476902173913044
+      }
+    ],
+    "placementContext": {
+      "kind": "current-operation",
+      "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+      "essentialRegions": [
+        {
+          "x": 0.2263888888888889,
+          "y": 0.6484884510869565,
+          "w": 0.14166666666666666,
+          "h": 0.04476902173913044
+        },
+        {
+          "x": 0.3736111111111111,
+          "y": 0.6484884510869565,
+          "w": 0.06388888888888888,
+          "h": 0.04476902173913044
+        }
+      ]
+    },
+    "placementTargets": [
+      {
+        "text": "還原料件",
+        "rect": {
+          "x": 0.2263888888888889,
+          "y": 0.6484884510869565,
+          "w": 0.14166666666666666,
+          "h": 0.04476902173913044
+        },
+        "instruction": "核對原料號與品名，還原料號主檔。"
+      },
+      {
+        "text": "永久刪除料件",
+        "rect": {
+          "x": 0.3736111111111111,
+          "y": 0.6484884510869565,
+          "w": 0.06388888888888888,
+          "h": 0.04476902173913044
+        },
+        "instruction": "只在不再需要主檔時永久刪除；歷史訂單保留。"
+      }
+    ],
+    "placementRevision": "current-operation-local-v4",
+    "topicGroup": "parts-desktop-13-catalog-trash"
+  }
+}
