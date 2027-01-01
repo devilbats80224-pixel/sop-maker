@@ -48,3 +48,6 @@
 #marks .teaching-leader{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3} .teaching-badge-editor{position:absolute;background:#d00019;color:white;font-weight:700;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:4}
 
 #teaching-band-editor{max-width:100%;margin:auto}.teaching-band{position:relative;max-width:100%;margin:auto;container-type:inline-size;background:white}.teaching-band-label{position:absolute;color:#c00013;font-weight:800;line-height:1.1;white-space:nowrap;text-align:center}#teaching-band-editor .arrow-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* A named, unnumbered callout without a proven route remains visible and explicitly unbound. */
+.teaching-position-held{outline:1px dashed #d00019;outline-offset:2px}#teaching-band-editor [data-teaching-index]{cursor:pointer}
