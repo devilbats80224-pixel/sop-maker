@@ -3,7 +3,7 @@
 // is never evidence that a field operation actually occurred.
 (function(root){
  'use strict';
- const pin='8470489eb11577a48b19ffba0d79b27e5c8380caea68ab9893e8c4084de16c4f';
+ const pin='708b2c2888c647417db703a53d0248c8ab956b4fce7ef1094430948192704418';
  const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
  const validNumber=n=>Number.isSafeInteger(n)&&n>=0||typeof n==='string'&&/^(?:\d+(?:\.\d+)+\.?|\d+[.)]|[A-Za-z][.)])$/u.test(n);
  const stepRole=r=>['indexed-source-step','printed-numbered-imperative','unnumbered-ui-imperative'].includes(r);
@@ -63,10 +63,10 @@
    const members=known.rows.filter(r=>group.rows.includes(r.ordinal)&&r.route!=='accepted-linked-source-member'),baseMark=marks.find(r=>r.sourceSHA===group.ownerSourceSHA),detail=members.find(r=>r.sourceSHA===baseMark?.detailSourceSHA&&r.targetSHA===baseMark?.detailTargetSHA);
    let mark=baseMark,selected=detail?[detail]:[];
    const terminal=s=>/[。！？.!?](?:[）)\]"”’])?\s*$/u.test(s);
-   if(detail&&!terminal(detail.translation)){
+   if(detail&&!detail.sourceGroup&&!terminal(detail.translation)){
     for(let k=detail.ordinal+1;k<known.sourceCount;k++){const r=members.find(x=>x.ordinal===k);if(!r||r.caption||r.step!==undefined)break;selected.push(r);if(terminal(r.translation))break;}
    }
-   const incomplete=!!detail&&!terminal(selected.at(-1).translation);
+   const incomplete=!!detail&&!detail.sourceGroup&&!terminal(selected.at(-1).translation);
    if(mark&&incomplete){mark={...mark,text:sourceLabel(group.number,group.sourceRole)};selected=[];}
    else if(mark&&selected.length>1)mark={...mark,text:selected.map(r=>r.translation).join('\n'),detailMembers:selected.map(r=>[r.sourceSHA,r.targetSHA])};
    const note='原廠手冊第 '+p+' 頁 · '+sourceLabel(group.number,group.sourceRole)+'（非現場操作證明）\n'+(group.sourceRole==='unnumbered-ui-imperative'?'原頁畫面為來源操作情境；紅框僅標原文指令，不推定畫面內控件位置。\n':'')+members.filter(r=>!selected.includes(r)&&!(r.step!==undefined&&/^(?:步驟|Step)\s*\d+\s*[:：.]?$/iu.test(r.translation))).map(r=>r.translation).join('\n')+((group.sourceRole==='unnumbered-ui-imperative'&&known.heldCount)?'\n［本頁另有 '+known.heldCount+' 個來源項目待核對；執行前確認完整原頁與前置條件］':'')+(group.heldCount||incomplete?'\n［'+(group.heldCount?group.heldCount+' 個同一步驟原文項目待核對；':'')+(incomplete?'原文段落未完整閉合；':'')+'須對照附錄原圖與安全條件］':'');
