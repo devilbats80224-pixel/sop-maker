@@ -263,8 +263,12 @@ function sourcePaintTable(data,w,h,q,s,control){
  const start=Math.ceil((control.rect.y+control.rect.h)*h),span=()=>{let n=0,l=w,r=-1;return {add(x){n++;l=Math.min(l,x);r=Math.max(r,x);},get n(){return n;},get l(){return l;},get r(){return r;}};};
  const scan=rgb=>{const hits=[];for(let y=start;y<h;y++){const b=span();for(let x=0;x<w;x++){const k=(y*w+x)*4;if(data[k]===rgb[0]&&data[k+1]===rgb[1]&&data[k+2]===rgb[2]&&data[k+3]===255)b.add(x);}
  if(b.n>w/2)hits.push({y,l:b.l,r:b.r});}return hits;};
- const head=scan(q.headerRGB),tail=scan(q.emptyRGB);if(!head.length||!tail.length)return null;const end=head.at(-1),first=tail.find(t=>t.y>end.y);if(!first||first.y<=end.y+1)return null;
- const left=Math.max(end.l,first.l),right=Math.min(end.r,first.r),top=end.y+1,bottom=first.y;if(right<=left||bottom<=top)return null;
+ const head=scan(q.headerRGB),tail=scan(q.emptyRGB);if(!head.length)return null;const end=head.at(-1),first=tail.find(t=>t.y>end.y),top=end.y+1;let left=end.l,right=end.r,bottom=first?.y;
+ // On a scrolled phone the genuine last-table background may be below
+ // the viewport. Source CSS-owned data-cell paint plus an independently
+ // recognized body token proves visible content, not total row count.
+ if(!first&&q.visibleBodyRGB?.length){let last=-1;for(let y=top;y<h;y++){for(let x=end.l;x<=end.r;x++){const k=(y*w+x)*4;if(data[k+3]===255&&q.visibleBodyRGB.some(rgb=>rgb.every((v,i)=>data[k+i]===v))){last=y;break;}}}if(last>=top)bottom=last+1;}
+ if(first){left=Math.max(left,first.l);right=Math.min(right,first.r);}if(right<=left||!(bottom>top))return null;
  const rect={x:left/w,y:top/h,w:(right-left+1)/w,h:(bottom-top)/h};
  const witness=rows(s).filter(z=>inRect(z.rect,rect)&&/\p{L}|\p{N}/u.test(z.text));
  return witness.length?{rect,present:true,header:{x:head[0].l/w,y:head[0].y/h,w:(head[0].r-head[0].l+1)/w,h:(end.y-head[0].y+1)/h}}:null;
