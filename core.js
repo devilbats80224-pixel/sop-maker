@@ -267,12 +267,28 @@
   // Consecutive same-layout screenshot text can prove a newly visible
   // result, but cannot prove which control was used. Never copy OCR numbers
   // into an instruction or claim the action was executed.
+  // Generic OCR comparison uses independently unchanged unique text
+  // landmarks. A different screenshot width is not a refusal in itself.
+  // If actual geometry is not registerable, leave generic result inference
+  // held; source-scoped local roles can still resolve reflowed regions.
+  function alignObservedRows(a,b,one,two){
+    const pixel=(r,s)=>({x:r.rect.x*s.w,y:r.rect.y*s.h,w:r.rect.w*s.w,h:r.rect.h}),norm=t=>termKey(t).replace(/\s+/gu,''),groups=list=>{const map=new Map();for(const r of list){const k=norm(r.text);if(k.length<3||r.confidence<.75)continue;if(!map.has(k))map.set(k,[]);map.get(k).push(r);}return map;},x=groups(one),y=groups(two),links=[];
+    for(const [k,v]of x){const z=y.get(k);if(v.length===1&&z?.length===1)links.push([pixel(v[0],a),pixel(z[0],b)]);}
+    const mid=r=>[r.x+r.w/2,r.y+r.h/2],agree=(r,q)=>{const p=mid(r),z=mid(q),tol=Math.max(2,Math.min(r.h,q.h)/2);return Math.abs(p[0]-z[0])<=tol&&Math.abs(p[1]-z[1])<=tol&&Math.abs(r.w-q.w)<=tol*2&&Math.abs(r.h-q.h)<=tol;};
+    const fit=(sx,sy,tx,ty)=>{if(!(sx>0&&sy>0))return null;const project=r=>({x:r.x*sx+tx,y:r.y*sy+ty,w:r.w*sx,h:r.h*sy}),n=links.filter(([p,q])=>agree(project(p),q)).length;return n>=3?{sx,sy,tx,ty,n,project}:null;};
+    const identity=fit(1,1,0,0);if(identity)return identity;
+    // Every landmark is read for proof; candidate geometry comes from
+    // spatial extrema, not a cubic all-pairs scan or a line-count cap.
+    const extrema=new Set();for(const score of [r=>mid(r)[0],r=>-mid(r)[0],r=>mid(r)[1],r=>-mid(r)[1],r=>mid(r)[0]+mid(r)[1],r=>-mid(r)[0]-mid(r)[1],r=>mid(r)[0]-mid(r)[1],r=>-mid(r)[0]+mid(r)[1]]){let at=-1,best=-Infinity;for(const [i,[r]]of links.entries()){const v=score(r);if(v>best){best=v;at=i;}}if(at>=0)extrema.add(at);}
+    const indices=[...extrema],candidates=[];for(let i=0;i<indices.length;i++)for(let j=i+1;j<indices.length;j++){const [u,v]=links[indices[i]],[p,q]=links[indices[j]],U=mid(u),V=mid(v),P=mid(p),Q=mid(q),dx=P[0]-U[0],dy=P[1]-U[1];if(Math.abs(dx)<=Math.max(u.h,p.h)||Math.abs(dy)<=Math.max(u.h,p.h))continue;const sx=(Q[0]-V[0])/dx,sy=(Q[1]-V[1])/dy,t=fit(sx,sy,V[0]-sx*U[0],V[1]-sy*U[1]);if(t)candidates.push(t);}
+    candidates.sort((p,q)=>q.n-p.n);if(!candidates.length)return null;const c=candidates[0],rivals=candidates.filter(v=>v.n===c.n&&links.some(([r])=>!agree(c.project(r),v.project(r))));return rivals.length?null:c;
+  }
   function suggestStatusCandidates({step,previous,refinements=[]}={}){
     const ready=s=>s&&/^[a-f0-9]{64}$/u.test(s.sha??'')&&Number.isFinite(s.w)&&Number.isFinite(s.h)&&s.w>0&&s.h>0&&s.ocrReading?.imageSHA===s.sha&&Array.isArray(s.ocrReading.candidates);
-    if(!ready(step)||!ready(previous)||step.sha===previous.sha||Math.abs(step.w/previous.w-1)>.02)return {imageSHA:step?.sha,candidates:[]};
+    if(!ready(step)||!ready(previous)||step.sha===previous.sha)return {imageSHA:step?.sha,candidates:[]};
     const rows=s=>s.ocrReading.candidates.filter(r=>short(r?.text)&&validRect(r.rect)&&r.confidence>=.5);
-    const a=rows(previous),b=rows(step),norm=t=>termKey(t).replace(/\s+/gu,''),at=(r,s)=>({x:r.rect.x*s.w,y:r.rect.y*s.h,w:r.rect.w*s.w,h:r.rect.h*s.h});
-    const near=(p,q)=>Math.abs(p.x-q.x)<=6&&Math.abs(p.y-q.y)<=6;
+    const a=rows(previous),b=rows(step),norm=t=>termKey(t).replace(/\s+/gu,''),registration=alignObservedRows(previous,step,a,b),at=(r,s)=>{const p={x:r.rect.x*s.w,y:r.rect.y*s.h,w:r.rect.w*s.w,h:r.rect.h*s.h};return s===previous&&registration?registration.project(p):p;};
+    if((step.w!==previous.w||step.h!==previous.h)&&!registration)return {imageSHA:step.sha,candidates:[]};const near=(p,q)=>Math.abs(p.x-q.x)<=Math.max(6,Math.min(p.h,q.h)/2)&&Math.abs(p.y-q.y)<=Math.max(6,Math.min(p.h,q.h)/2);
     // Require independent unchanged anchors, not just two screenshots with
     // the same dimensions or a coincidentally identical identifier.
     const stable=new Set();for(const r of b){const k=norm(r.text);if(k.length<3)continue;if(a.some(z=>norm(z.text)===k&&near(at(z,previous),at(r,step))))stable.add(k);}
@@ -304,8 +320,8 @@
   // presumed domain dictionary.
   function suggestInputCandidates({step,next,after}={}){
     const ready=s=>s&&/^[a-f0-9]{64}$/u.test(s.sha??'')&&s.w>0&&s.h>0&&s.ocrReading?.imageSHA===s.sha&&Array.isArray(s.ocrReading.candidates);
-    if(!ready(step)||!ready(next)||!ready(after)||new Set([step.sha,next.sha,after.sha]).size!==3||Math.abs(step.w/next.w-1)>.02||Math.abs(step.w/after.w-1)>.02)return {imageSHA:step?.sha,candidates:[]};
-    const rows=s=>s.ocrReading.candidates.filter(r=>short(r?.text)&&validRect(r.rect)&&r.confidence>=.5),a=rows(step),b=rows(next),c=rows(after),norm=t=>termKey(t).replace(/\s+/gu,''),at=(r,s)=>({x:r.rect.x*s.w,y:r.rect.y*s.h,w:r.rect.w*s.w,h:r.rect.h*s.h});
+    if(!ready(step)||!ready(next)||!ready(after)||new Set([step.sha,next.sha,after.sha]).size!==3)return {imageSHA:step?.sha,candidates:[]};
+    const rows=s=>s.ocrReading.candidates.filter(r=>short(r?.text)&&validRect(r.rect)&&r.confidence>=.5),a=rows(step),b=rows(next),c=rows(after),norm=t=>termKey(t).replace(/\s+/gu,''),br=alignObservedRows(next,step,b,a),cr=alignObservedRows(after,step,c,a),at=(r,s)=>{const p={x:r.rect.x*s.w,y:r.rect.y*s.h,w:r.rect.w*s.w,h:r.rect.h*s.h};return s===next&&br?br.project(p):s===after&&cr?cr.project(p):p;};if((step.w!==next.w||step.h!==next.h)&&!br||(step.w!==after.w||step.h!==after.h)&&!cr)return {imageSHA:step.sha,candidates:[]};
     const near=(p,q)=>Math.abs(p.x-q.x)<=18&&Math.abs(p.y-q.y)<=14;
     const stable=new Set();for(const r of b){const k=norm(r.text);if(k.length>=3&&a.some(z=>norm(z.text)===k&&near(at(z,step),at(r,next))))stable.add(k);}if(stable.size<3)return {imageSHA:step.sha,candidates:[]};
     const literals=t=>[...t.matchAll(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/gu)].map(m=>({raw:m[0],key:m[0].replace(/-/gu,'').toUpperCase()})).filter(z=>z.key.length>=4&&/\d/u.test(z.key)&&(/[A-Z]/u.test(z.key)||z.key.length>=6));
@@ -401,6 +417,6 @@
     }
     return {imageSHA:step?.sha,candidates:items};
   }
-  const api={visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,markFontSize,setMarkFontSize,annotationVisible,annotationHasText,setAnnotationVisible,shapeVisible,setShapeVisible,clearMarkAnnotation,setAnnotationText,markNumberMode,setMarkNumber,markNumbers,annotationLabelText,annotationActionText,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,reorderMark,labelSize,placeLabel,placeAnnotationLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,lexiconPage,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,reflowCurrentAutomaticMarks,applyAutomaticDrafts,addOCRMark};
+  const api={alignObservedRows,visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,markFontSize,setMarkFontSize,annotationVisible,annotationHasText,setAnnotationVisible,shapeVisible,setShapeVisible,clearMarkAnnotation,setAnnotationText,markNumberMode,setMarkNumber,markNumbers,annotationLabelText,annotationActionText,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,reorderMark,labelSize,placeLabel,placeAnnotationLabel,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,lexiconPage,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,reflowCurrentAutomaticMarks,applyAutomaticDrafts,addOCRMark};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopCore=api;
 })(globalThis);
