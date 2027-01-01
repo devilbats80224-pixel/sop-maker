@@ -9227,7 +9227,9 @@
             {
               "before": "viewerBounds",
               "after": "viewerBounds",
-              "test": "sizeFit"
+              "test": "sizeFit",
+              "referenceBefore": "fit",
+              "referenceAfter": "fit"
             }
           ]
         }
