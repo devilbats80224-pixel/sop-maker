@@ -1,0 +1,134 @@
+{
+  "schema": "retained-public-source-control-geometry-v1",
+  "sourceOnly": true,
+  "operationAuthority": false,
+  "sourceImageSHA": "c8e83787b105312ab8cf12881f9fba7202e472490d49cf42be21ebfb9247c017",
+  "w": 2200,
+  "h": 1648,
+  "marks": [
+    {
+      "id": "89746838-583f-472b-afce-9f016be0bc68",
+      "rect": {
+        "x": 0.029545454545454545,
+        "y": 0.2518203883495146,
+        "w": 0.4590909090909091,
+        "h": 0.05218446601941747
+      },
+      "text": "輸入部分名稱",
+      "fontSize": 0.035,
+      "autoFontSize": true,
+      "label": {
+        "x": 0.37200000000000016,
+        "y": 0.1808895631067961,
+        "w": 0.3038636363636364,
+        "h": 0.06793082524271847,
+        "delta": 0.003,
+        "safe": true,
+        "overlay": false,
+        "localRoute": [
+          {
+            "x": 0.43031818181818193,
+            "y": 0.2518203883495146
+          },
+          {
+            "x": 0.43031818181818193,
+            "y": 0.2488203883495146
+          }
+        ]
+      },
+      "observed": {
+        "source": "source-scoped-ui-state",
+        "label": "輸入部分名稱",
+        "role": "other",
+        "draft": true,
+        "autoDraftKey": "c8e83787b105312ab8cf12881f9fba7202e472490d49cf42be21ebfb9247c017:ui-state-v2:keyword-options:successful-query:input:0.029545454545454545:0.2518203883495146",
+        "evidence": "state-change",
+        "confidence": 0.8,
+        "topicRole": "input",
+        "sourceId": "gas-detector-desktop-keyword-dropdown/keyword-search",
+        "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+        "batchPairKey": "[\"9793de4d-33ff-4001-aea7-eb5a198f1beb\",\"c8e83787b105312ab8cf12881f9fba7202e472490d49cf42be21ebfb9247c017\",\"95cdb6eb-8923-4c21-81a1-306e6ee5e654\",\"6ab324839234a1a1bf4720c4b9bf481a8d20ebe22c5feba02c1adf1babeb180f\"]",
+        "batchOriginal": "{\"text\":\"輸入部分名稱\",\"rect\":{\"x\":0.029545454545454545,\"y\":0.2518203883495146,\"w\":0.4590909090909091,\"h\":0.05218446601941747},\"label\":{\"x\":0.37200000000000016,\"y\":0.1808895631067961,\"w\":0.3038636363636364,\"h\":0.06793082524271847,\"delta\":0.003,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.43031818181818193,\"y\":0.2518203883495146},{\"x\":0.43031818181818193,\"y\":0.2488203883495146}]},\"fontSize\":0.035}"
+      }
+    },
+    {
+      "id": "2d459135-b957-4370-9539-9d1cf75ebb19",
+      "rect": {
+        "x": 0.12,
+        "y": 0.3137135922330097,
+        "w": 0.14181818181818182,
+        "h": 0.054004854368932036
+      },
+      "text": "選取 CH4",
+      "fontSize": 0.019,
+      "autoFontSize": true,
+      "label": {
+        "x": 0.26481818181818184,
+        "y": 0.32116808252427187,
+        "w": 0.15836363636363635,
+        "h": 0.03909587378640777,
+        "delta": 0.003,
+        "safe": true,
+        "overlay": false,
+        "localRoute": [
+          {
+            "x": 0.26181818181818184,
+            "y": 0.34071601941747576
+          },
+          {
+            "x": 0.26481818181818184,
+            "y": 0.34071601941747576
+          }
+        ]
+      },
+      "observed": {
+        "source": "source-scoped-ui-state",
+        "label": "選取 CH4",
+        "role": "other",
+        "draft": true,
+        "autoDraftKey": "c8e83787b105312ab8cf12881f9fba7202e472490d49cf42be21ebfb9247c017:ui-state-v2:keyword-options:successful-query:control:0.12:0.3137135922330097",
+        "evidence": "state-change",
+        "confidence": 0.8,
+        "topicRole": "control",
+        "sourceId": "gas-detector-desktop-keyword-dropdown/keyword-search",
+        "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+        "batchPairKey": "[\"9793de4d-33ff-4001-aea7-eb5a198f1beb\",\"c8e83787b105312ab8cf12881f9fba7202e472490d49cf42be21ebfb9247c017\",\"95cdb6eb-8923-4c21-81a1-306e6ee5e654\",\"6ab324839234a1a1bf4720c4b9bf481a8d20ebe22c5feba02c1adf1babeb180f\"]",
+        "batchOriginal": "{\"text\":\"選取 CH4\",\"rect\":{\"x\":0.12,\"y\":0.3137135922330097,\"w\":0.14181818181818182,\"h\":0.054004854368932036},\"label\":{\"x\":0.26481818181818184,\"y\":0.32116808252427187,\"w\":0.15836363636363635,\"h\":0.03909587378640777,\"delta\":0.003,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.26181818181818184,\"y\":0.34071601941747576},{\"x\":0.26481818181818184,\"y\":0.34071601941747576}]},\"fontSize\":0.019}"
+      }
+    },
+    {
+      "id": "a3c732da-1ad5-49ff-841b-26ea1a641630",
+      "rect": {
+        "x": 0.029545454545454545,
+        "y": 0.5722087378640777,
+        "w": 0.05045454545454545,
+        "h": 0.04308252427184466
+      },
+      "text": "按「查詢」",
+      "fontSize": 0.028,
+      "autoFontSize": true,
+      "label": {
+        "x": 0.029545454545454545,
+        "y": 0.6502912621359224,
+        "w": 0.21636363636363637,
+        "h": 0.05531553398058253,
+        "delta": 0.035,
+        "safe": false
+      },
+      "observed": {
+        "source": "source-scoped-ui-state",
+        "label": "按「查詢」",
+        "role": "other",
+        "draft": true,
+        "autoDraftKey": "c8e83787b105312ab8cf12881f9fba7202e472490d49cf42be21ebfb9247c017:ui-state-v2:keyword-options:successful-query:control:0.029545454545454545:0.5722087378640777",
+        "evidence": "state-change",
+        "confidence": 0.8,
+        "topicRole": "control",
+        "sourceId": "gas-detector-desktop-keyword-dropdown/keyword-search",
+        "sourceCommit": "e0181c8ea86843e2b9351c87d8a6dad49c056cfa",
+        "batchPairKey": "[\"9793de4d-33ff-4001-aea7-eb5a198f1beb\",\"c8e83787b105312ab8cf12881f9fba7202e472490d49cf42be21ebfb9247c017\",\"95cdb6eb-8923-4c21-81a1-306e6ee5e654\",\"6ab324839234a1a1bf4720c4b9bf481a8d20ebe22c5feba02c1adf1babeb180f\"]",
+        "batchOriginal": "{\"text\":\"按「查詢」\",\"rect\":{\"x\":0.029545454545454545,\"y\":0.5722087378640777,\"w\":0.05045454545454545,\"h\":0.04308252427184466},\"label\":{\"x\":0.029545454545454545,\"y\":0.6502912621359224,\"w\":0.21636363636363637,\"h\":0.05531553398058253,\"delta\":0.035,\"safe\":false},\"fontSize\":0.028}"
+      }
+    }
+  ]
+}

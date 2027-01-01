@@ -232,3 +232,16 @@ test('actual desktop and mobile source overlays preserve deliberate readable lab
   d.steps[1].sha='a'.repeat(64);const stale=B.manualSourceProtection(d,s,c.validRect);assert.deepEqual(stale.keys,[]);const user=c.manualLabelPlacement(s,m,r.placement,{...stale,blank:()=>false});assert.equal(user.safe,true);assert.equal(user.known,false);assert.deepEqual(m.label.manualPlacement.sourceKeys,[]);assert.equal(m.label.localRoute,undefined,'unknown background never fabricates a source-proven line');
  }
 });
+
+test('actual gas desktop submit routes locally around enclosing protected control strip without covering it',()=>{
+ const f=require('./fixtures/verified-gas-query-adjacent-leader.json'),profile=require('../ui-form-reference-index.json').profiles.find(p=>p.id==='gas-detector-desktop-keyword-dropdown'),state=profile.states.find(s=>s.rawFrames.some(v=>v.sha===f.sourceImageSHA)),s={sha:f.sourceImageSHA,w:f.w,h:f.h,marks:structuredClone(f.marks)};
+ assert.ok(state);const m=s.marks.find(v=>v.text==='按「查詢」');assert.equal(m.label.safe,false);
+ assert.equal(c.reflowCurrentAutomaticMarks(s,s.marks,()=>false,state.protectedRegions),true);
+ for(const v of s.marks)v.observed.batchOriginal=c.teachingSnapshot(v);
+ const g=c.teachingGeometry(m,s.marks,s.w,s.h,3);
+ assert.ok(g.label&&g.leader?.path&&!g.badge,'full note must remain associated with actual submit, not a remote badge');
+ assert.ok(state.protectedRegions.every(r=>!c.overlaps(r,g.label)));
+ assert.equal(g.leader.a.x,m.rect.x,'clear side exit from actual button');
+ const blocked=structuredClone(f.marks),held={...s,marks:blocked};c.reflowCurrentAutomaticMarks(held,blocked,()=>false,[...state.protectedRegions,{x:0,y:0,w:m.rect.x,h:1}]);
+ const h=blocked.find(v=>v.text===m.text);assert.equal(h.label.safe,false,'actual side exit covered by foreign source cannot be routed');
+});

@@ -143,6 +143,40 @@
       }
     }return false;
   }
+  // A whole neighboring control strip may enclose the selected control.
+  // Do not cross that strip or erase a neighboring control: leave the real
+  // selected edge through nearby exterior space, then turn toward a label.
+  // The clearance follows the rendered leader stroke, not a source size cap.
+  // A continuous interior check prevents a short first elbow segment from
+  // hiding inside a foreign region between the existing stroke samples.
+  function routeEntersRegion(path,r){
+    return path.slice(1).some((b,i)=>{
+      const a=path[i];let lo=0,hi=1;
+      for(const [k,extent] of [['x','w'],['y','h']]){
+        const d=b[k]-a[k],min=r[k],max=min+r[extent];
+        if(d===0){if(a[k]<=min||a[k]>=max)return false;continue;}
+        const p=(min-a[k])/d,q=(max-a[k])/d;
+        lo=Math.max(lo,Math.min(p,q));hi=Math.min(hi,Math.max(p,q));if(hi<=lo)return false;
+      }
+      return hi>lo;
+    });
+  }
+  function bentTeachingPaths(r,l,w,h){
+    const stroke=Math.max(1,w*.0018),dx=(stroke/2+1)/w,dy=(stroke/2+1)/h,cx=r.x+r.w/2,cy=r.y+r.h/2;
+    const exits=[{a:{x:r.x,y:cy},b:{x:r.x-dx,y:cy},vertical:true},{a:{x:r.x+r.w,y:cy},b:{x:r.x+r.w+dx,y:cy},vertical:true},{a:{x:cx,y:r.y},b:{x:cx,y:r.y-dy},vertical:false},{a:{x:cx,y:r.y+r.h},b:{x:cx,y:r.y+r.h+dy},vertical:false}];
+    const paths=[];
+    for(const {a,b,vertical} of exits){
+      if(!validPoint(b))continue;
+      const ends=[{x:l.x,y:clamp(b.y,l.y,l.y+l.h)},{x:l.x+l.w,y:clamp(b.y,l.y,l.y+l.h)},{x:clamp(b.x,l.x,l.x+l.w),y:l.y},{x:clamp(b.x,l.x,l.x+l.w),y:l.y+l.h}];
+      for(const c of ends){
+        const turn=vertical?{x:b.x,y:c.y}:{x:c.x,y:b.y},path=[a,b,turn,c].filter((p,i,v)=>i===0||p.x!==v[i-1].x||p.y!==v[i-1].y);
+        if(path.length<2||!path.every(validPoint)||!onEdge(c,l,w,h))continue;
+        const distance=path.slice(1).reduce((sum,p,i)=>sum+Math.hypot((p.x-path[i].x)*w,(p.y-path[i].y)*h),0);
+        paths.push({path,distance});
+      }
+    }
+    return paths.sort((a,b)=>a.distance-b.distance).map(p=>p.path);
+  }
   // For generated annotations the evidence protects the controls/results and
   // any explicit source-owned photo, not every visible pixel in the image.
   // Place the label on irrelevant content if necessary, using a white backing
@@ -161,7 +195,7 @@
       const dense=rank(m),okLabel=q=>validRect(q)&&![...hard,...reserved,...routes].some(b=>overlaps(q,b,.002));
       const cleanPath=path=>routeSamples(path,w,h).every(p=>![...foreign,...reserved,...routes].some(q=>overlaps(p,q)));
       const accept=(label,font,path)=>{if(!okLabel(label)||!cleanPath(path))return false;m.label={...label,safe:true,overlay:!blank(label),localRoute:path};m.fontSize=font/w;reserved.push(m.label);routes.push(...routeSamples(path,w,h));return true;};
-      let done=false;
+      let done=false;const bent=[];
       // A cluster of neighboring controls must point downward separately.
       // Start at distinct bottom-edge anchors; choose actual free rectangles
       // and do not permit one leader to cross another or another annotation.
@@ -177,7 +211,15 @@
        const candidates=[];
        for(const dy of offsets)for(const cx of centers){const x=clamp(cx-dims.w/2,0,1-dims.w);candidates.push({x,y:ay+dy,w:dims.w,h:dims.h},{x,y:r.y-dims.h-dy,w:dims.w,h:dims.h});}
        for(const dy of offsets)for(const y of [r.y,r.y+r.h/2-dims.h/2,r.y+r.h-dims.h]){const dx=dy*h/w;candidates.push({x:r.x+r.w+dx,y:clamp(y,0,1-dims.h),w:dims.w,h:dims.h},{x:r.x-dims.w-dx,y:clamp(y,0,1-dims.h),w:dims.w,h:dims.h});}
-       for(const label of candidates){const q=labelConnection(r,label,w,h);if(q.distance>0&&accept(label,font,[q.a,q.b])){done=true;break;}}
+       for(const label of candidates){const q=labelConnection(r,label,w,h);if(q.distance>0&&accept(label,font,[q.a,q.b])){done=true;break;}if(okLabel(label))bent.push({label,font,distance:q.distance});}
+      }
+      if(!done){
+        // Prefer an existing direct source-safe layout. Only then attempt a
+        // nearby bent path, retaining all protected source rectangles.
+        for(const {label,font} of bent.sort((a,b)=>b.font-a.font||a.distance-b.distance)){
+          for(const path of bentTeachingPaths(r,label,w,h))if(![...hard,...reserved,...routes,label].some(b=>routeEntersRegion(path,b))&&accept(label,font,path)){done=true;break;}
+          if(done)break;
+        }
       }
       if(!done){m.label=old?{...old,safe:false}:null;m.fontSize=oldFont;}
     }
@@ -223,7 +265,7 @@
     }
     const r=m.rect,q=safe?labelConnection(r,label,w,h):null,font=markFontSize(m,w)*w,other=marks.filter(v=>v!==m&&shapeVisible(v)),span=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*w,vertical=(a,b)=>Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y))*h,aligned=q&&(span(r,label)>=Math.min(font*.55,r.w*w,label.w*w)||vertical(r,label)>=Math.min(font*.55,r.h*h,label.h*h)),near=q&&aligned&&q.distance<=font*.7&&!other.some(v=>labelConnection(v.rect,label,w,h).distance<q.distance+font*.3&&(span(v.rect,label)>0||vertical(v.rect,label)>0));
     const stored=label?.connection,exact=q&&stored&&['a','b'].every(k=>validPoint(stored[k])&&Math.abs(stored[k].x-q[k].x)<1e-8&&Math.abs(stored[k].y-q[k].y)<1e-8);
-    const path=label?.localRoute,local=safe&&Array.isArray(path)&&path.length>=2&&path.length<=3&&path.every(validPoint)&&onEdge(path[0],r,w,h)&&onEdge(path.at(-1),label,w,h)&&routeSamples(path,w,h).every(s=>!other.some(v=>overlaps(s,v.rect)||v.label?.safe&&overlaps(s,v.label)))?{a:path[0],b:path.at(-1),path}:null,leader=local||(!near&&exact&&q.distance>font*.7&&connectionSamples(q,w,h).every(s=>!other.some(v=>overlaps(s,v.rect)||v.label?.safe&&overlaps(s,v.label)))?stored:null);
+    const path=label?.localRoute,local=safe&&Array.isArray(path)&&path.length>=2&&path.every(validPoint)&&onEdge(path[0],r,w,h)&&onEdge(path.at(-1),label,w,h)&&routeSamples(path,w,h).every(s=>!other.some(v=>overlaps(s,v.rect)||v.label?.safe&&overlaps(s,v.label)))?{a:path[0],b:path.at(-1),path}:null,leader=local||(!near&&exact&&q.distance>font*.7&&connectionSamples(q,w,h).every(s=>!other.some(v=>overlaps(s,v.rect)||v.label?.safe&&overlaps(s,v.label)))?stored:null);
     const visible=safe&&(near||leader)?label:null;
     let badge=null;if(number!==null&&m.observed?.source!=='manual-pdf-source-reference'&&(!visible||leader&&!leader.path)){
       const saved=label?.badge;
