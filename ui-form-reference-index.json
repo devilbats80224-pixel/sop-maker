@@ -11288,6 +11288,10 @@
             {
               "probe": "manageModal",
               "test": "absent"
+            },
+            {
+              "probe": "additiveSaved",
+              "test": "absent"
             }
           ]
         },
@@ -11500,6 +11504,53 @@
             },
             {
               "probe": "manageMaterial",
+              "test": "present"
+            }
+          ]
+        },
+        {
+          "id": "additive-saved",
+          "anchors": [
+            {
+              "text": "匯出與備份",
+              "local": true,
+              "minConfidence": 0.7,
+              "relations": []
+            },
+            {
+              "text": "全部機台管理",
+              "local": true,
+              "minConfidence": 0.7,
+              "relations": []
+            }
+          ],
+          "visualConditions": [
+            {
+              "probe": "newMachine",
+              "test": "present"
+            },
+            {
+              "probe": "machineSaved",
+              "test": "absent"
+            },
+            {
+              "probe": "machineModal",
+              "test": "absent"
+            },
+            {
+              "probe": "addModal",
+              "test": "absent"
+            },
+            {
+              "probe": "manageModal",
+              "test": "absent"
+            },
+            {
+              "probe": "additiveSaved",
+              "test": "present"
+            },
+            {
+              "probe": "ownerNames",
               "test": "present"
             }
           ]
@@ -11786,6 +11837,30 @@
               }
             ]
           }
+        },
+        {
+          "id": "additiveSaved",
+          "kind": "css-role",
+          "rgb": [
+            235,
+            255,
+            242
+          ],
+          "lightInk": false,
+          "glyphs": [
+            {
+              "text": "添加劑設定已儲存",
+              "aspect": 8.285714285714286,
+              "grid": "111000001110101011101110011011110000001101101111111100011111111101111111111001111001100110100100111001111110110111111001111101111110011111100000010011111011000101100111111011110000111111111011110111111110101100101000111111110110011110101110100010011111001011111111110011101100100111110010101111110000111111001001111100101111111110111101011111111111001000000000000000000000000000000010",
+              "box": {
+                "x": 13,
+                "y": 12,
+                "w": 116,
+                "h": 14
+              },
+              "sourceImageSHA": "4b89dadbfbdefc4dac4bb9e85c6469f383667d03aaf7703a0369f9c456da5fd0"
+            }
+          ]
         }
       ],
       "transitions": [
@@ -11953,6 +12028,76 @@
         },
         {
           "from": "dashboard",
+          "to": "management",
+          "topic": "material",
+          "title": "建立適用機台的添加劑",
+          "action": "使用機台／添加劑管理確認主檔。",
+          "result": "畫面開啟指定機台的管理清單，可核對添加劑名稱。",
+          "beforeMarks": [],
+          "afterMarks": [
+            {
+              "rectFact": "manageModal",
+              "text": "機台／添加劑管理",
+              "kind": "status"
+            },
+            {
+              "rectFact": "manageMaterial",
+              "text": "確認管理清單顯示的添加劑",
+              "kind": "status"
+            }
+          ],
+          "conditions": [
+            {
+              "before": "ownerNames",
+              "after": "manageMachine",
+              "test": "valueIn"
+            }
+          ],
+          "presentation": {
+            "schema": "source-presentation-v1",
+            "kind": "support",
+            "group": "material",
+            "keep": "after"
+          }
+        },
+        {
+          "from": "additive-entry",
+          "to": "additive-saved",
+          "topic": "material",
+          "title": "建立適用機台的添加劑",
+          "action": "確認添加劑及適用機台後，按「新增／更新添加劑」。",
+          "result": "畫面顯示添加劑設定已儲存，並返回可辨識的機台巡檢列表。",
+          "beforeMarks": [
+            {
+              "rectFact": "addSubmit",
+              "text": "新增／更新添加劑",
+              "instruction": "確認添加劑及適用機台後，按「新增／更新添加劑」。",
+              "kind": "control"
+            }
+          ],
+          "afterMarks": [
+            {
+              "rectFact": "additiveSaved",
+              "text": "確認添加劑設定已儲存",
+              "kind": "status"
+            }
+          ],
+          "conditions": [
+            {
+              "before": "mapped",
+              "after": "ownerNames",
+              "test": "valueInReverse"
+            }
+          ],
+          "presentation": {
+            "schema": "source-presentation-v1",
+            "kind": "support",
+            "group": "material",
+            "keep": "both"
+          }
+        },
+        {
+          "from": "additive-saved",
           "to": "management",
           "topic": "material",
           "title": "建立適用機台的添加劑",
@@ -16038,7 +16183,7 @@
           "id": "loaded-role",
           "anchors": [
             {
-              "pattern": "步驟標題.*操作畫面",
+              "pattern": "(?:步驟標題.*)?操作畫面.*(?:復原|放大圖)",
               "local": true,
               "minConfidence": 0.65
             },
@@ -16334,11 +16479,16 @@
         },
         {
           "id": "stepTitle",
-          "kind": "local-anchor",
+          "kind": "row-border-control",
           "anchor": {
-            "pattern": "步驟標題.*操作畫面",
+            "pattern": "(?:步驟標題.*)?操作畫面.*(?:復原|放大圖)",
             "minConfidence": 0.65
-          }
+          },
+          "rgb": [
+            195,
+            210,
+            223
+          ]
         },
         {
           "id": "editorToolbar",
@@ -16368,12 +16518,17 @@
         },
         {
           "id": "manualTitle",
-          "kind": "local-anchor",
+          "kind": "row-border-control",
           "anchor": {
             "pattern": "手冊名稱",
             "minConfidence": 0.7,
             "topmost": true
-          }
+          },
+          "rgb": [
+            195,
+            210,
+            223
+          ]
         },
         {
           "id": "exportSaved",
