@@ -227,7 +227,7 @@ function omitRepeatedTopicBoundary(topic,media){
 }
 function exportPlan(topic,doc,{width=1120,height=800,measure,separateEvidence=false}={}){
  if(!separateEvidence)topic=compactSOPTopic(topic,doc);
- const C=core(),rawMedia=topicMedia(topic,doc),media=separateEvidence?rawMedia:omitRepeatedTopicBoundary(topic,rawMedia),pairMap=new Map((topic.steps||[]).map((x,i)=>[x.evidence,{...x,rowId:'source:'+x.evidence,number:-(i+1),role:'summary'}])),covered=new Set(),annotations=[],resultMarks=new Map();
+ const C=core(),rawMedia=topicMedia(topic,doc),media=separateEvidence?rawMedia:omitRepeatedTopicBoundary(topic,rawMedia).map(s=>{const p=s.sourceRowPanel;if(!p||p.sourceSHA!==s.sha||!p.data||p.panel.marks.length!==s.marks.length)return s;const marks=p.panel.marks.map(m=>{const old=s.marks.find(x=>x.id===m.id);if(!old)return null;const v={...old,...m,topicNumber:old.topicNumber,topicMarkId:old.topicMarkId,topicRole:old.topicRole};projectionNumbers.set(v,old.topicNumber);return v;});if(marks.some(m=>!m))return s;return {...s,...p.panel,data:p.data,marks,topicOwnsManual:s.topicOwnsManual,sourceRowPanel:undefined};}),pairMap=new Map((topic.steps||[]).map((x,i)=>[x.evidence,{...x,rowId:'source:'+x.evidence,number:-(i+1),role:'summary'}])),covered=new Set(),annotations=[],resultMarks=new Map();
  // Put the actual observed outcome on the associated after screenshot,
  // rather than repeating it on the operation image. Edited marks remain
  // user-owned and cannot be reassigned as a source explanation.
