@@ -142,3 +142,14 @@ test('eleven original source photos separate shared figure and conflicting solve
  const warn=I.observations.find(x=>x.sourceId==='tel-lithius-pm'&&x.page===10&&x.figures.includes('32（下方）'));assert.match(warn.summary,/IPA.*DI.*不一致/);assert.ok(!I.cases.some(x=>x.sourceId==='tel-lithius-pm'&&x.page===10&&x.figures.includes('32（下方）')));
  assert.ok(I.cases.find(x=>x.sourceId==='tel-lithius-pm'&&x.page===4&&x.figures.join(',')==='9（全景）,9（近景）').role==='shared-source-caption');
 });
+test('seven Cornell source UI screenshots are exact source contexts, not physical photo or similar settings authority',()=>{
+ const q=P.create(I,R.digestText),rows=I.observations.filter(x=>x.sourceId==='asml-cornell-job-programming'&&[1,2,5,9,12,13,14].includes(x.page));assert.equal(rows.length,7);
+ for(const row of rows){assert.equal(row.sourceKind,'public-lab-sop-ui');const exact=q.observe({sha:row.assetSHA});assert.equal(exact.operationAuthority,false);assert.match(P.observationNote(exact),/介面截圖/);assert.equal(q.observeIdentified({assetSHA:row.assetSHA,kind:'visual-source-candidate'}).kind,'unknown');}
+ assert.equal(I.cases.filter(x=>x.sourceId==='asml-cornell-job-programming').length,0);assert.match(rows.find(x=>x.page===13).summary,/深灰.*不建議/);assert.ok(q.browse({sourceId:'asml-cornell-job-programming'}).items.every(x=>x.evidenceKind==='public-lab-sop-ui-context'));
+});
+test('222 independently reviewed UI labels are visible-source metadata, searchable and never actions',()=>{
+ const q=P.create(I,R.digestText),rows=I.observations.filter(x=>x.sourceKind==='public-lab-sop-ui');assert.equal(rows.reduce((n,r)=>n+r.uiLabels.length,0),222);
+ for(const r of rows)assert.ok(r.uiLabels.every(x=>x.kind==='visible-label-only'&&x.operationAuthority===false&&x.sourceBox.length===4));
+ const p=q.browse({sourceId:'asml-cornell-job-programming',query:'Close Green Laser Shutter'});assert.equal(p.matched,1);assert.equal(p.items[0].page,12);assert.ok(p.items[0].uiLabels.some(x=>x.source==='Close Green Laser Shutter'&&!x.operationAuthority));
+ const sample=q.browse({sourceId:'asml-cornell-job-programming',query:'Example job'});assert.equal(sample.matched,1);assert.equal(sample.items[0].page,2);
+});

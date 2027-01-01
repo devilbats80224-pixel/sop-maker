@@ -101,3 +101,7 @@ test('three verified pages group split captions and preserve caption-body solven
  for(const [id,p,ord,m] of [['foamtec-22',2,12,'12,13'],['tel-lithius-pm',10,12,'12,13']])assert.equal(I.rows.find(x=>x.sourceId===id&&x.page===p&&x.ordinal===ord).memberOrdinals.join(','),m);
  const warn=I.rows.find(x=>x.sourceId==='tel-lithius-pm'&&x.page===10&&x.ordinal===15);assert.ok(warn.roles.every(x=>x.kind==='condition')&&warn.roles.some(x=>x.label.includes('IPA 與正文 DI')));
 });
+test('Cornell UI seven source pages retain explicit conditional operation, not sample settings',()=>{
+ const id='asml-cornell-job-programming';for(const p of [1,2,5,9,12,13,14]){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===p);assert.ok(r.length,p);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[p-1].nativeMemberCount&&!x.operationAuthority));}
+ const c=I.rows.find(x=>x.sourceId===id&&x.page===13&&x.ordinal===1);assert.ok(c.roles.some(x=>x.kind==='condition'&&x.label.includes('深灰')));const d=I.rows.find(x=>x.sourceId===id&&x.page===13&&x.ordinal===2);assert.ok(d.roles.every(x=>x.kind==='condition')&&d.roles.some(x=>x.label.includes('不建議')));const v=I.rows.find(x=>x.sourceId===id&&x.page===2&&x.ordinal===2);assert.ok(v.roles.every(x=>x.kind==='condition'));assert.ok(I.rows.find(x=>x.sourceId===id&&x.page===14&&x.ordinal===5).roles.some(x=>x.label.includes('Apply')));
+});
