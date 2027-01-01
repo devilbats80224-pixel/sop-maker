@@ -152,3 +152,17 @@ test('Fo20 and TEOS current qualified reference projections preserve complete ac
  for(const n of [8,10,12,14,18,31]){const row=t5.rows.find(r=>r.ordinal===n);assert.ok(row.sourceGroup);assert.equal(d5.note.split(row.translation).length-1,1);}
  const previous=withdrawReferenceFollowups(I);assert.equal(previous.documents.find(r=>r.id==='foamtec-20').pages[4].heldCount,5);assert.equal(K.rows.length,3317);
 });
+
+test('qualified Fo35 and OXS1 source notes add only missing accepted origins; OXS2 already exact and no damaged source or action is learned',()=>{
+ const inc=I.referenceProjectionFollowups[2];assert.equal(inc.previousReferencePackSHA,'708b2c2888c647417db703a53d0248c8ab956b4fce7ef1094430948192704418');
+ assert.deepEqual(inc.scopes.map(s=>[s.sourceId,s.page,s.addedOrdinals]),[['foamtec-35',1,[2,15,19,24,25,28]],['tel-oxs-appnote',1,[5,8,12,13]]]);assert.equal(inc.addedTargetSHAs.length,7);
+ assert.equal(inc.verifiedNoChange[0].reviewSHA,'7da5d2b754fd692d03d78c20fc8b2e389f9238f08791b11ca78d7a334d44ec23');assert.equal(inc.verifiedNoChange[0].exactExistingMembers,11);
+ const cat=M.readCatalog(I,R.digestText),doc=id=>I.documents.find(d=>d.id===id),page=(id,n)=>cat.page(doc(id),n);
+ for(const s of inc.scopes){
+  const p=page(s.sourceId,s.page),draft=M.pageDraft(s.page,p);assert.equal(p.heldCount,0);assert.equal(p.heldSafetyCount,0);assert.equal(draft.held,false);assert.deepEqual(p.procedures,[]);assert.deepEqual(draft.marks,[]);assert.equal(s.sourceOnly,true);assert.equal(s.operationAuthority,false);
+  for(const group of s.sourceGroups){const owner=p.rows.find(r=>r.ordinal===group.ownerOrdinal);assert.equal(owner.targetSHA,group.approvedTargetSHA);assert.equal(group.currentObservedTargetSHA,group.approvedTargetSHA);assert.equal(owner.evidenceSHA,group.approvedOriginEvidenceSHA);}
+ }
+ const fo=page('foamtec-35',1),fd=M.pageDraft(1,fo),owner=fo.rows.find(r=>r.ordinal===24),link=fo.rows.find(r=>r.ordinal===25);assert.deepEqual(owner.sourceGroup.memberOrdinals,[24,25]);assert.equal(link.linkedOwnerOrdinal,24);assert.equal(link.targetSHA,owner.targetSHA);assert.equal(fd.note.split(owner.translation).length-1,1);assert.match(owner.translation,/HT179028D.*角落及溝槽中的硬化沉積物/u);assert.equal(fo.rows.find(r=>r.ordinal===2).translation,'metal-etch-chamber-pm.doc');
+ const ox=page('tel-oxs-appnote',1),od=M.pageDraft(1,ox);assert.equal(inc.scopes[1].reviewSHA,'633cc19341061e0897ff4ac8e17c5ad8ad58dc788fb099bb54cfccee38b11ee1');assert.equal(ox.rows.find(r=>r.ordinal===12).sectionHeading,true);assert.equal(ox.rows.find(r=>r.ordinal===8).translation,'清潔前');assert.match(od.note,/FoamTec.*預防保養套件零組件/u);assert.equal(page('tel-oxs-appnote',2).heldCount,0);
+ assert.equal(K.rows.length,3317,'no new concept or operation data');withdrawReferenceFollowups(I);
+});
