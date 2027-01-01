@@ -339,7 +339,8 @@ function standalone(profile,s,options){
  const state=exactState(profile,s),g=state?.functionGuide;
  if(!g||typeof g.title!=='string'||!Array.isArray(g.marks)||!g.marks.length)return null;
  const marks=g.marks.map((m,i)=>({imageSHA:s.sha,key:[s.sha,'ui-function-v1',profile.id,state.id,i].join(':'),rect:m.rect,text:m.text,instruction:m.instruction,kind:m.kind,evidence:'visible-control',requiresReview:true,confidence:1,physicalControl:true}));
- return {source:profile.id+'/'+state.id,sourceCommit:profile.sourceCommit,title:g.title,...(typeof g.topicGroup==='string'&&/^[a-z0-9-]{1,64}$/.test(g.topicGroup)?{topicGroup:g.topicGroup}:{}),marks,protectedRegions:state.protectedRegions||[]};
+ const c=state.placementContext,placementContext=c?.kind==='current-operation'&&/^[a-f0-9]{64}$/u.test(c.sourceReceiptSHA||'')&&c.sourceReceiptSHA===state.sourceReceiptSHA&&Array.isArray(c.essentialRegions)?c:null;
+ return {source:profile.id+'/'+state.id,sourceCommit:profile.sourceCommit,title:g.title,...(placementContext?{placementContext}:{}),...(typeof g.topicGroup==='string'&&/^[a-z0-9-]{1,64}$/.test(g.topicGroup)?{topicGroup:g.topicGroup}:{}),marks,protectedRegions:state.protectedRegions||[]};
 }
 const api={standalone,canvasColorWitness,maskChangeWitness,photoStatusRole,sourceGradientRoleInk,sourceGradientRoles,sourceBorderRoles,sourceColorRoles,sourcePaintTable,registeredProfile,formVisualFacts,match,mayMatch,needsVisual,readVisualFacts,pair,probes,holdsKnownRoute,exactState,stateMatch,signature,identifyLabel,readSourceLabel};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopUIFormReference=api;
 })(globalThis);

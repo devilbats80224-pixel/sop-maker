@@ -47,7 +47,7 @@
    regions.push(...state.protectedRegions,...(validRect(protectedImage)?[protectedImage]:[]));keys.push(row.key);
   }
   const f=step.sourceFunction;
-  if(f?.imageSHA===step.sha&&/^[a-f0-9]{40,64}$/u.test(f.sourceCommit||'')&&Array.isArray(f.protectedRegions)&&f.protectedRegions.length&&f.protectedRegions.every(validRect)){regions.push(...f.protectedRegions);keys.push('source-function:'+f.sourceCommit+':'+step.sha);}
+  if(f?.imageSHA===step.sha&&/^[a-f0-9]{40,64}$/u.test(f.sourceCommit||'')&&Array.isArray(f.protectedRegions)&&f.protectedRegions.length&&f.protectedRegions.every(validRect)){const context=f.placementContext,selected=context?.kind==='current-operation'&&/^[a-f0-9]{64}$/u.test(context.sourceReceiptSHA||'')&&Array.isArray(context.essentialRegions)&&context.essentialRegions.every(validRect)?context.essentialRegions:f.protectedRegions;regions.push(...selected);keys.push('source-function:'+f.sourceCommit+':'+step.sha);}
   return {regions:[...new Map(regions.map(r=>[JSON.stringify(r),r])).values()],keys};
  }
  function width({cores=2,memory=undefined}={}){return Number.isFinite(memory)&&memory<=2?1:cores>=8&&(!Number.isFinite(memory)||memory>=4)?3:cores>=4?2:1;}
