@@ -15557,7 +15557,36 @@
               "w": 0.882051282051282,
               "h": 0.052132701421800945
             }
-          ]
+          ],
+          "functionGuide": {
+            "title": "輸入關鍵字並選取氣體",
+            "marks": [
+              {
+                "rect": {
+                  "x": 0.05897435897435897,
+                  "y": 0.14928909952606634,
+                  "w": 0.882051282051282,
+                  "h": 0.11611374407582939
+                },
+                "text": "輸入部分名稱，選取符合的氣體",
+                "kind": "input",
+                "instruction": "輸入部分名稱，選取符合的氣體"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "d0673d11b76628e595536521617930001795ddc73c7be309c107c620b4357c15",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "d0673d11b76628e595536521617930001795ddc73c7be309c107c620b4357c15",
+            "essentialRegions": [
+              {
+                "x": 0.05897435897435897,
+                "y": 0.14928909952606634,
+                "w": 0.882051282051282,
+                "h": 0.11611374407582939
+              }
+            ]
+          }
         },
         {
           "id": "successful-query",
@@ -15594,7 +15623,70 @@
               "w": 0.882051282051282,
               "h": 0.31516587677725116
             }
-          ]
+          ],
+          "functionGuide": {
+            "title": "成功查詢結果",
+            "marks": [
+              {
+                "rect": {
+                  "x": 0.08461538461538462,
+                  "y": 0.7014218009478673,
+                  "w": 0.8205128205128205,
+                  "h": 0.17654028436018956
+                },
+                "text": "氣體及對應偵測器等資料",
+                "kind": "status",
+                "instruction": "氣體及對應偵測器等資料"
+              },
+              {
+                "rect": {
+                  "x": 0.7974358974358975,
+                  "y": 0.48104265402843605,
+                  "w": 0.14358974358974358,
+                  "h": 0.052132701421800945
+                },
+                "text": "清空查詢",
+                "kind": "control",
+                "instruction": "需要重新查詢時，按 ↻ 可清空目前輸入及查詢結果。"
+              },
+              {
+                "rect": {
+                  "x": 0.05897435897435897,
+                  "y": 0.542654028436019,
+                  "w": 0.882051282051282,
+                  "h": 0.052132701421800945
+                },
+                "text": "開啟查詢管理",
+                "kind": "control",
+                "instruction": "若要調整顯示欄位或字體大小，開啟「查詢管理」。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "d0673d11b76628e595536521617930001795ddc73c7be309c107c620b4357c15",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "d0673d11b76628e595536521617930001795ddc73c7be309c107c620b4357c15",
+            "essentialRegions": [
+              {
+                "x": 0.08461538461538462,
+                "y": 0.7014218009478673,
+                "w": 0.8205128205128205,
+                "h": 0.17654028436018956
+              },
+              {
+                "x": 0.7974358974358975,
+                "y": 0.48104265402843605,
+                "w": 0.14358974358974358,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.05897435897435897,
+                "y": 0.542654028436019,
+                "w": 0.882051282051282,
+                "h": 0.052132701421800945
+              }
+            ]
+          }
         }
       ],
       "transitions": [
@@ -15810,7 +15902,70 @@
               "w": 0.14272727272727273,
               "h": 0.06492718446601942
             }
-          ]
+          ],
+          "functionGuide": {
+            "title": "輸入關鍵字並選取氣體",
+            "marks": [
+              {
+                "rect": {
+                  "x": 0.029545454545454545,
+                  "y": 0.2518203883495146,
+                  "w": 0.4590909090909091,
+                  "h": 0.05218446601941747
+                },
+                "text": "輸入部分名稱",
+                "kind": "input",
+                "instruction": "輸入部分名稱"
+              },
+              {
+                "rect": {
+                  "x": 0.12,
+                  "y": 0.3137135922330097,
+                  "w": 0.14181818181818182,
+                  "h": 0.054004854368932036
+                },
+                "text": "選取 CH4",
+                "kind": "control",
+                "instruction": "選取 CH4"
+              },
+              {
+                "rect": {
+                  "x": 0.029545454545454545,
+                  "y": 0.5722087378640777,
+                  "w": 0.05045454545454545,
+                  "h": 0.04308252427184466
+                },
+                "text": "按「查詢」",
+                "kind": "control",
+                "instruction": "按「查詢」"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "99b209bd8fbaa1be5bffc7baa694622554b7e349cca5d8f1e776304a5bf3f108",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "99b209bd8fbaa1be5bffc7baa694622554b7e349cca5d8f1e776304a5bf3f108",
+            "essentialRegions": [
+              {
+                "x": 0.029545454545454545,
+                "y": 0.2518203883495146,
+                "w": 0.4590909090909091,
+                "h": 0.05218446601941747
+              },
+              {
+                "x": 0.12,
+                "y": 0.3137135922330097,
+                "w": 0.14181818181818182,
+                "h": 0.054004854368932036
+              },
+              {
+                "x": 0.029545454545454545,
+                "y": 0.5722087378640777,
+                "w": 0.05045454545454545,
+                "h": 0.04308252427184466
+              }
+            ]
+          }
         },
         {
           "id": "successful-query",
@@ -15973,7 +16128,70 @@
               "w": 0.17727272727272728,
               "h": 0.05764563106796117
             }
-          ]
+          ],
+          "functionGuide": {
+            "title": "成功查詢結果",
+            "marks": [
+              {
+                "rect": {
+                  "x": 0.041363636363636366,
+                  "y": 0.6492718446601942,
+                  "w": 0.8204545454545454,
+                  "h": 0.06067961165048544
+                },
+                "text": "查詢結果",
+                "kind": "status",
+                "instruction": "查詢結果"
+              },
+              {
+                "rect": {
+                  "x": 0.08863636363636364,
+                  "y": 0.5703883495145631,
+                  "w": 0.038181818181818185,
+                  "h": 0.046723300970873786
+                },
+                "text": "清空查詢",
+                "kind": "control",
+                "instruction": "需要重新查詢時，按 ↻ 可清空目前輸入及查詢結果。"
+              },
+              {
+                "rect": {
+                  "x": 0.1359090909090909,
+                  "y": 0.5703883495145631,
+                  "w": 0.07636363636363637,
+                  "h": 0.046723300970873786
+                },
+                "text": "開啟查詢管理",
+                "kind": "control",
+                "instruction": "若要調整顯示欄位或字體大小，開啟「查詢管理」。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "99b209bd8fbaa1be5bffc7baa694622554b7e349cca5d8f1e776304a5bf3f108",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "99b209bd8fbaa1be5bffc7baa694622554b7e349cca5d8f1e776304a5bf3f108",
+            "essentialRegions": [
+              {
+                "x": 0.041363636363636366,
+                "y": 0.6492718446601942,
+                "w": 0.8204545454545454,
+                "h": 0.06067961165048544
+              },
+              {
+                "x": 0.08863636363636364,
+                "y": 0.5703883495145631,
+                "w": 0.038181818181818185,
+                "h": 0.046723300970873786
+              },
+              {
+                "x": 0.1359090909090909,
+                "y": 0.5703883495145631,
+                "w": 0.07636363636363637,
+                "h": 0.046723300970873786
+              }
+            ]
+          }
         }
       ],
       "transitions": [
@@ -16234,7 +16452,19 @@
             ]
           },
           "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+            "essentialRegions": [
+              {
+                "x": 0.03909090909090909,
+                "y": 0.5577777777777778,
+                "w": 0.18181818181818182,
+                "h": 0.06222222222222222
+              }
+            ]
+          }
         },
         {
           "id": "context-desktop-main-reverse-04",
@@ -16305,7 +16535,31 @@
             ]
           },
           "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+            "essentialRegions": [
+              {
+                "x": 0.02727272727272727,
+                "y": 0.7555555555555555,
+                "w": 0.9454545454545454,
+                "h": 0.05444444444444444
+              },
+              {
+                "x": 0.02727272727272727,
+                "y": 0.8133333333333334,
+                "w": 0.056363636363636366,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.03909090909090909,
+                "y": 0.8844444444444445,
+                "w": 0.30272727272727273,
+                "h": 0.042222222222222223
+              }
+            ]
+          }
         },
         {
           "id": "context-desktop-main-overview-05",
@@ -16342,7 +16596,19 @@
             ]
           },
           "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+            "essentialRegions": [
+              {
+                "x": 0.02727272727272727,
+                "y": 0.9355555555555556,
+                "w": 0.10363636363636364,
+                "h": 0.04888888888888889
+              }
+            ]
+          }
         },
         {
           "id": "context-desktop-main-management-06",
@@ -16464,7 +16730,49 @@
             ]
           },
           "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+            "essentialRegions": [
+              {
+                "x": 0.37363636363636366,
+                "y": 0.9355555555555556,
+                "w": 0.10454545454545454,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.4809090909090909,
+                "y": 0.9355555555555556,
+                "w": 0.0809090909090909,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.5645454545454546,
+                "y": 0.9355555555555556,
+                "w": 0.0809090909090909,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.6481818181818182,
+                "y": 0.9355555555555556,
+                "w": 0.14545454545454545,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.7972727272727272,
+                "y": 0.9355555555555556,
+                "w": 0.09181818181818181,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.8927272727272727,
+                "y": 0.9355555555555556,
+                "w": 0.08,
+                "h": 0.04888888888888889
+              }
+            ]
+          }
         },
         {
           "id": "context-desktop-query-display-08",
@@ -16541,7 +16849,37 @@
             ]
           },
           "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+            "essentialRegions": [
+              {
+                "x": 0.1809090909090909,
+                "y": 0.42333333333333334,
+                "w": 0.6381818181818182,
+                "h": 0.04777777777777778
+              },
+              {
+                "x": 0.1809090909090909,
+                "y": 0.6788888888888889,
+                "w": 0.20545454545454545,
+                "h": 0.025555555555555557
+              },
+              {
+                "x": 0.45181818181818184,
+                "y": 0.6677777777777778,
+                "w": 0.056363636363636366,
+                "h": 0.04777777777777778
+              },
+              {
+                "x": 0.7763636363636364,
+                "y": 0.2588888888888889,
+                "w": 0.056363636363636366,
+                "h": 0.04777777777777778
+              }
+            ]
+          }
         },
         {
           "id": "context-desktop-overview-actions-09",
@@ -16612,7 +16950,31 @@
             ]
           },
           "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+            "essentialRegions": [
+              {
+                "x": 0.03909090909090909,
+                "y": 0.9111111111111111,
+                "w": 0.09181818181818181,
+                "h": 0.04777777777777778
+              },
+              {
+                "x": 0.4809090909090909,
+                "y": 0.11333333333333333,
+                "w": 0.0809090909090909,
+                "h": 0.04777777777777778
+              },
+              {
+                "x": 0.37545454545454543,
+                "y": 0.11444444444444445,
+                "w": 0.10272727272727272,
+                "h": 0.04555555555555556
+              }
+            ]
+          }
         },
         {
           "id": "context-desktop-overview-row-10",
@@ -16649,7 +17011,19 @@
             ]
           },
           "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+            "essentialRegions": [
+              {
+                "x": 0.8463636363636363,
+                "y": 0.5211111111111111,
+                "w": 0.05,
+                "h": 0.043333333333333335
+              }
+            ]
+          }
         },
         {
           "id": "context-desktop-field-create-01",
@@ -16720,7 +17094,31 @@
             ]
           },
           "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+            "essentialRegions": [
+              {
+                "x": 0.10636363636363637,
+                "y": 0.35777777777777775,
+                "w": 0.7872727272727272,
+                "h": 0.05333333333333334
+              },
+              {
+                "x": 0.10636363636363637,
+                "y": 0.41555555555555557,
+                "w": 0.08,
+                "h": 0.04777777777777778
+              },
+              {
+                "x": 0.19,
+                "y": 0.4166666666666667,
+                "w": 0.10181818181818182,
+                "h": 0.04555555555555556
+              }
+            ]
+          }
         },
         {
           "id": "context-desktop-field-order-02",
@@ -16814,7 +17212,43 @@
             ]
           },
           "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+            "essentialRegions": [
+              {
+                "x": 0.10636363636363637,
+                "y": 0.2111111111111111,
+                "w": 0.04181818181818182,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.7009090909090909,
+                "y": 0.21222222222222223,
+                "w": 0.10727272727272727,
+                "h": 0.044444444444444446
+              },
+              {
+                "x": 0.81,
+                "y": 0.2111111111111111,
+                "w": 0.04,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.8518181818181818,
+                "y": 0.2111111111111111,
+                "w": 0.04181818181818182,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.8490909090909091,
+                "y": 0.06555555555555556,
+                "w": 0.056363636363636366,
+                "h": 0.04777777777777778
+              }
+            ]
+          }
         },
         {
           "id": "context-desktop-field-color-03",
@@ -16868,7 +17302,25 @@
             ]
           },
           "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+            "essentialRegions": [
+              {
+                "x": 0.7236363636363636,
+                "y": 0.26555555555555554,
+                "w": 0.04363636363636364,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.769090909090909,
+                "y": 0.26555555555555554,
+                "w": 0.04,
+                "h": 0.04666666666666667
+              }
+            ]
+          }
         },
         {
           "id": "context-desktop-field-values-04",
@@ -16922,7 +17374,25 @@
             ]
           },
           "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+            "essentialRegions": [
+              {
+                "x": 0.09454545454545454,
+                "y": 0.4722222222222222,
+                "w": 0.7290909090909091,
+                "h": 0.05444444444444444
+              },
+              {
+                "x": 0.8254545454545454,
+                "y": 0.47333333333333333,
+                "w": 0.08,
+                "h": 0.05333333333333334
+              }
+            ]
+          }
         },
         {
           "id": "context-desktop-photo-selection-15",
@@ -17050,7 +17520,55 @@
             ]
           },
           "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+            "essentialRegions": [
+              {
+                "x": 0.03272727272727273,
+                "y": 0.17555555555555555,
+                "w": 0.4627272727272727,
+                "h": 0.05555555555555555
+              },
+              {
+                "x": 0.5045454545454545,
+                "y": 0.17555555555555555,
+                "w": 0.4627272727272727,
+                "h": 0.05555555555555555
+              },
+              {
+                "x": 0.8227272727272728,
+                "y": 0.7166666666666667,
+                "w": 0.13272727272727272,
+                "h": 0.05555555555555555
+              },
+              {
+                "x": 0.03272727272727273,
+                "y": 0.27555555555555555,
+                "w": 0.23545454545454544,
+                "h": 0.03111111111111111
+              },
+              {
+                "x": 0.05272727272727273,
+                "y": 0.6111111111111112,
+                "w": 0.18,
+                "h": 0.044444444444444446
+              },
+              {
+                "x": 0.03272727272727273,
+                "y": 0.30777777777777776,
+                "w": 0.1509090909090909,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.9109090909090909,
+                "y": 0.08888888888888889,
+                "w": 0.056363636363636366,
+                "h": 0.04888888888888889
+              }
+            ]
+          }
         },
         {
           "id": "context-desktop-image-viewer-17",
@@ -17170,6 +17688,48 @@
               "h": 0.4444444444444444
             },
             "sourceCropRGBASHA": "a2649f29f26461326e84387f468409d9647a9692441437920fe6e82c7e404f01"
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+            "essentialRegions": [
+              {
+                "x": 0.24727272727272728,
+                "y": 0.9044444444444445,
+                "w": 0.04090909090909091,
+                "h": 0.043333333333333335
+              },
+              {
+                "x": 0.5954545454545455,
+                "y": 0.9044444444444445,
+                "w": 0.04090909090909091,
+                "h": 0.043333333333333335
+              },
+              {
+                "x": 0.29363636363636364,
+                "y": 0.9133333333333333,
+                "w": 0.2963636363636364,
+                "h": 0.025555555555555557
+              },
+              {
+                "x": 0.7,
+                "y": 0.9044444444444445,
+                "w": 0.05272727272727273,
+                "h": 0.043333333333333335
+              },
+              {
+                "x": 0.9418181818181818,
+                "y": 0.01888888888888889,
+                "w": 0.042727272727272725,
+                "h": 0.043333333333333335
+              },
+              {
+                "x": 0.3181818181818182,
+                "y": 0.2611111111111111,
+                "w": 0.36363636363636365,
+                "h": 0.4444444444444444
+              }
+            ]
           }
         },
         {
@@ -17224,7 +17784,25 @@
             ]
           },
           "sourceReceiptSHA": "a7c005b01b9aeaf7d5c532b63c21bd7490c06f91920fcb268d473cc2330c1440",
-          "captureAppHash": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b"
+          "captureAppHash": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "a7c005b01b9aeaf7d5c532b63c21bd7490c06f91920fcb268d473cc2330c1440",
+            "essentialRegions": [
+              {
+                "x": 0.22916666666666666,
+                "y": 0.103,
+                "w": 0.6583333333333333,
+                "h": 0.035
+              },
+              {
+                "x": 0.825,
+                "y": 0.878,
+                "w": 0.0625,
+                "h": 0.037
+              }
+            ]
+          }
         },
         {
           "id": "context-desktop-backup-restore-result-05",
@@ -17261,7 +17839,19 @@
             ]
           },
           "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "527677aa43c8ccfda66f507c7f70ecca2924f867e85976e356eec4fae852e087",
+            "essentialRegions": [
+              {
+                "x": 0.6209090909090909,
+                "y": 0.34444444444444444,
+                "w": 0.14545454545454545,
+                "h": 0.06111111111111111
+              }
+            ]
+          }
         },
         {
           "id": "recycle",
@@ -17315,7 +17905,25 @@
             ]
           },
           "sourceReceiptSHA": "608fd88ddf8aa0dde7bbed1a865ee2b8d65dfa185fc386fe5280bb1d33a9e4e3",
-          "captureAppHash": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b"
+          "captureAppHash": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "608fd88ddf8aa0dde7bbed1a865ee2b8d65dfa185fc386fe5280bb1d33a9e4e3",
+            "essentialRegions": [
+              {
+                "x": 0.10909090909090909,
+                "y": 0.8766666666666667,
+                "w": 0.05090909090909091,
+                "h": 0.04111111111111111
+              },
+              {
+                "x": 0.1690909090909091,
+                "y": 0.8766666666666667,
+                "w": 0.07454545454545454,
+                "h": 0.04111111111111111
+              }
+            ]
+          }
         }
       ],
       "transitions": []
@@ -17361,7 +17969,19 @@
             ]
           },
           "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+            "essentialRegions": [
+              {
+                "x": 0.07948717948717948,
+                "y": 0.6024096385542169,
+                "w": 0.38461538461538464,
+                "h": 0.06626506024096386
+              }
+            ]
+          }
         },
         {
           "id": "context-mobile-main-reverse-04",
@@ -17449,7 +18069,37 @@
             ]
           },
           "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+            "essentialRegions": [
+              {
+                "x": 0.05128205128205128,
+                "y": 0.37801204819277107,
+                "w": 0.8974358974358975,
+                "h": 0.0783132530120482
+              },
+              {
+                "x": 0.05128205128205128,
+                "y": 0.4623493975903614,
+                "w": 0.16153846153846155,
+                "h": 0.07530120481927711
+              },
+              {
+                "x": 0.07948717948717948,
+                "y": 0.5662650602409639,
+                "w": 0.6435897435897436,
+                "h": 0.11144578313253012
+              },
+              {
+                "x": 0.05128205128205128,
+                "y": 0.7545180722891566,
+                "w": 0.32051282051282054,
+                "h": 0.07530120481927711
+              }
+            ]
+          }
         },
         {
           "id": "context-mobile-main-management-06",
@@ -17571,7 +18221,49 @@
             ]
           },
           "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+            "essentialRegions": [
+              {
+                "x": 0.05128205128205128,
+                "y": 0.26656626506024095,
+                "w": 0.8974358974358975,
+                "h": 0.07530120481927711
+              },
+              {
+                "x": 0.05128205128205128,
+                "y": 0.34487951807228917,
+                "w": 0.8974358974358975,
+                "h": 0.07530120481927711
+              },
+              {
+                "x": 0.05128205128205128,
+                "y": 0.42319277108433734,
+                "w": 0.8974358974358975,
+                "h": 0.07530120481927711
+              },
+              {
+                "x": 0.05128205128205128,
+                "y": 0.5015060240963856,
+                "w": 0.8974358974358975,
+                "h": 0.07530120481927711
+              },
+              {
+                "x": 0.05128205128205128,
+                "y": 0.5798192771084337,
+                "w": 0.8974358974358975,
+                "h": 0.07530120481927711
+              },
+              {
+                "x": 0.05128205128205128,
+                "y": 0.6581325301204819,
+                "w": 0.8974358974358975,
+                "h": 0.07530120481927711
+              }
+            ]
+          }
         },
         {
           "id": "context-mobile-query-display-08",
@@ -17648,7 +18340,37 @@
             ]
           },
           "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.30873493975903615,
+                "w": 0.8871794871794871,
+                "h": 0.10090361445783133
+              },
+              {
+                "x": 0.05641025641025641,
+                "y": 0.7469879518072289,
+                "w": 0.8871794871794871,
+                "h": 0.03463855421686747
+              },
+              {
+                "x": 0.2205128205128205,
+                "y": 0.7906626506024096,
+                "w": 0.16153846153846155,
+                "h": 0.07530120481927711
+              },
+              {
+                "x": 0.8153846153846154,
+                "y": 0.01355421686746988,
+                "w": 0.16153846153846155,
+                "h": 0.07530120481927711
+              }
+            ]
+          }
         },
         {
           "id": "context-mobile-overview-actions-09",
@@ -17686,7 +18408,19 @@
             "topicGroup": "overview-edit"
           },
           "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+            "essentialRegions": [
+              {
+                "x": 0.07435897435897436,
+                "y": 0.8524096385542169,
+                "w": 0.2794871794871795,
+                "h": 0.07680722891566265
+              }
+            ]
+          }
         },
         {
           "id": "context-mobile-overview-actions-10",
@@ -17741,7 +18475,25 @@
             "topicGroup": "overview-edit"
           },
           "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+            "essentialRegions": [
+              {
+                "x": 0.05128205128205128,
+                "y": 0.4623493975903614,
+                "w": 0.8974358974358975,
+                "h": 0.07530120481927711
+              },
+              {
+                "x": 0.05128205128205128,
+                "y": 0.38403614457831325,
+                "w": 0.8974358974358975,
+                "h": 0.07530120481927711
+              }
+            ]
+          }
         },
         {
           "id": "context-mobile-overview-row-11",
@@ -17778,7 +18530,19 @@
             ]
           },
           "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+            "essentialRegions": [
+              {
+                "x": 0.6820512820512821,
+                "y": 0.5256024096385542,
+                "w": 0.1282051282051282,
+                "h": 0.05120481927710843
+              }
+            ]
+          }
         },
         {
           "id": "context-mobile-field-create-01",
@@ -17917,7 +18681,55 @@
             ]
           },
           "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+            "essentialRegions": [
+              {
+                "x": 0.05128205128205128,
+                "y": 0.25903614457831325,
+                "w": 0.1076923076923077,
+                "h": 0.06325301204819277
+              },
+              {
+                "x": 0.5051282051282051,
+                "y": 0.26957831325301207,
+                "w": 0.24358974358974358,
+                "h": 0.04216867469879518
+              },
+              {
+                "x": 0.7435897435897436,
+                "y": 0.25903614457831325,
+                "w": 0.10256410256410256,
+                "h": 0.06325301204819277
+              },
+              {
+                "x": 0.841025641025641,
+                "y": 0.25903614457831325,
+                "w": 0.1076923076923077,
+                "h": 0.06325301204819277
+              },
+              {
+                "x": 0.05128205128205128,
+                "y": 0.4578313253012048,
+                "w": 0.8974358974358975,
+                "h": 0.0783132530120482
+              },
+              {
+                "x": 0.05128205128205128,
+                "y": 0.5421686746987951,
+                "w": 0.24102564102564103,
+                "h": 0.07530120481927711
+              },
+              {
+                "x": 0.3,
+                "y": 0.5421686746987951,
+                "w": 0.3153846153846154,
+                "h": 0.07530120481927711
+              }
+            ]
+          }
         },
         {
           "id": "context-mobile-field-color-03",
@@ -17971,7 +18783,25 @@
             ]
           },
           "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+            "essentialRegions": [
+              {
+                "x": 0.4897435897435897,
+                "y": 0.3328313253012048,
+                "w": 0.12307692307692308,
+                "h": 0.06325301204819277
+              },
+              {
+                "x": 0.617948717948718,
+                "y": 0.3328313253012048,
+                "w": 0.12564102564102564,
+                "h": 0.06325301204819277
+              }
+            ]
+          }
         },
         {
           "id": "context-mobile-field-values-04",
@@ -18031,7 +18861,31 @@
             ]
           },
           "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+            "essentialRegions": [
+              {
+                "x": 0.023076923076923078,
+                "y": 0.4759036144578313,
+                "w": 0.9538461538461539,
+                "h": 0.046686746987951805
+              },
+              {
+                "x": 0.023076923076923078,
+                "y": 0.5256024096385542,
+                "w": 0.9538461538461539,
+                "h": 0.07530120481927711
+              },
+              {
+                "x": 0.8153846153846154,
+                "y": 0.01355421686746988,
+                "w": 0.16153846153846155,
+                "h": 0.07530120481927711
+              }
+            ]
+          }
         },
         {
           "id": "context-mobile-photo-selection-15",
@@ -18109,7 +18963,37 @@
             "topicGroup": "photo-selection"
           },
           "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+            "essentialRegions": [
+              {
+                "x": 0.023076923076923078,
+                "y": 0.15060240963855423,
+                "w": 0.9538461538461539,
+                "h": 0.046686746987951805
+              },
+              {
+                "x": 0.023076923076923078,
+                "y": 0.2560240963855422,
+                "w": 0.9538461538461539,
+                "h": 0.046686746987951805
+              },
+              {
+                "x": 0.023076923076923078,
+                "y": 0.3644578313253012,
+                "w": 0.6256410256410256,
+                "h": 0.03614457831325301
+              },
+              {
+                "x": 0.8153846153846154,
+                "y": 0.01355421686746988,
+                "w": 0.16153846153846155,
+                "h": 0.07530120481927711
+              }
+            ]
+          }
         },
         {
           "id": "context-mobile-photo-selection-16",
@@ -18147,7 +19031,19 @@
             "topicGroup": "photo-selection"
           },
           "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+            "essentialRegions": [
+              {
+                "x": 0.05128205128205128,
+                "y": 0.7304216867469879,
+                "w": 0.8974358974358975,
+                "h": 0.046686746987951805
+              }
+            ]
+          }
         },
         {
           "id": "context-mobile-photo-actions-17",
@@ -18201,7 +19097,25 @@
             ]
           },
           "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
-          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb"
+          "captureAppHash": "a8363f7cb9fb2e2ac236d6915c6d234b5d77ba57d774e8de104c3b6f7934fedb",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+            "essentialRegions": [
+              {
+                "x": 0.07435897435897436,
+                "y": 0.5617469879518072,
+                "w": 0.8512820512820513,
+                "h": 0.04969879518072289
+              },
+              {
+                "x": 0.023076923076923078,
+                "y": 0.15210843373493976,
+                "w": 0.47692307692307695,
+                "h": 0.07530120481927711
+              }
+            ]
+          }
         },
         {
           "id": "context-mobile-image-viewer-18",
@@ -18321,6 +19235,48 @@
               "h": 0.5587349397590361
             },
             "sourceCropRGBASHA": "99d2744c087a01070789ac1281f95792161a39696fd8064cf9d2da3fa26ba087"
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "47164ea379d316ede8b831be13d5faf6b90d575ff1aa0218de004dee86980c00",
+            "essentialRegions": [
+              {
+                "x": 0.06923076923076923,
+                "y": 0.8493975903614458,
+                "w": 0.11025641025641025,
+                "h": 0.04969879518072289
+              },
+              {
+                "x": 0.2923076923076923,
+                "y": 0.9021084337349398,
+                "w": 0.11025641025641025,
+                "h": 0.04969879518072289
+              },
+              {
+                "x": 0.18717948717948718,
+                "y": 0.8569277108433735,
+                "w": 0.7384615384615385,
+                "h": 0.03463855421686747
+              },
+              {
+                "x": 0.5692307692307692,
+                "y": 0.9021084337349398,
+                "w": 0.13846153846153847,
+                "h": 0.04969879518072289
+              },
+              {
+                "x": 0.8717948717948718,
+                "y": 0.010542168674698794,
+                "w": 0.11025641025641025,
+                "h": 0.0572289156626506
+              },
+              {
+                "x": 0.02564102564102564,
+                "y": 0.17921686746987953,
+                "w": 0.9487179487179487,
+                "h": 0.5587349397590361
+              }
+            ]
           }
         },
         {
@@ -18375,7 +19331,25 @@
             ]
           },
           "sourceReceiptSHA": "5ce5bb698465707090d484d91dfc80ba60a4c8d417510a6faf288fe6fac8a409",
-          "captureAppHash": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b"
+          "captureAppHash": "1e65ec9c7381cd4c6123bc8d1da80d36a8ed856990251dd6da6ddd6faf727b5b",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "5ce5bb698465707090d484d91dfc80ba60a4c8d417510a6faf288fe6fac8a409",
+            "essentialRegions": [
+              {
+                "x": 0.05897435897435897,
+                "y": 0.9337349397590361,
+                "w": 0.1453525641025641,
+                "h": 0.06626506024096386
+              },
+              {
+                "x": 0.2299679487179487,
+                "y": 0.9337349397590361,
+                "w": 0.22399839743589745,
+                "h": 0.06626506024096386
+              }
+            ]
+          }
         }
       ],
       "transitions": []
@@ -19684,7 +20658,37 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.72896728515625,
+                "y": 0.12671875,
+                "w": 0.24837646484375,
+                "h": 0.03888888888888889
+              },
+              {
+                "x": 0.02265625,
+                "y": 0.7655381944444445,
+                "w": 0.634375,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.66328125,
+                "y": 0.7666493055555555,
+                "w": 0.3140625,
+                "h": 0.04555555555555556
+              },
+              {
+                "x": 0.7328369140625,
+                "y": 0.12671875,
+                "w": 0.2445068359375,
+                "h": 0.03888888888888889
+              }
+            ]
+          }
         },
         {
           "id": "desktop-12-bfde39a55f",
@@ -19889,7 +20893,25 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.02265625,
+                "y": 0.47664930555555557,
+                "w": 0.233984375,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.262890625,
+                "y": 0.4777604166666667,
+                "w": 0.233984375,
+                "h": 0.04555555555555556
+              }
+            ]
+          }
         },
         {
           "id": "desktop-37-54edbb1e1f",
@@ -20116,7 +21138,37 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.503125,
+                "y": 0.47664930555555557,
+                "w": 0.233984375,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.743359375,
+                "y": 0.47664930555555557,
+                "w": 0.233984375,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.02265625,
+                "y": 0.5622048611111111,
+                "w": 0.233984375,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.262890625,
+                "y": 0.5622048611111111,
+                "w": 0.233984375,
+                "h": 0.04666666666666667
+              }
+            ]
+          }
         },
         {
           "id": "desktop-23-5b4e87b8d0",
@@ -20351,7 +21403,25 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.03125,
+                "y": 0.47664930555555557,
+                "w": 0.2296875,
+                "h": 0.04777777777777778
+              },
+              {
+                "x": 0.03125,
+                "y": 0.5633159722222222,
+                "w": 0.2296875,
+                "h": 0.04666666666666667
+              }
+            ]
+          }
         },
         {
           "id": "desktop-31-453e05f94d",
@@ -20581,7 +21651,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.31353759765625,
+                "y": 0.6012152777777777,
+                "w": 0.20113525390625,
+                "h": 0.04
+              }
+            ]
+          }
         },
         {
           "id": "desktop-13-c6fabeb962",
@@ -20811,7 +21893,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.02265625,
+                "y": 0.9089930555555555,
+                "w": 0.0765625,
+                "h": 0.04555555555555556
+              }
+            ]
+          }
         },
         {
           "id": "desktop-11-56888b7002",
@@ -20981,7 +22075,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.02265625,
+                "y": 0.4722048611111111,
+                "w": 0.18468017578125,
+                "h": 0.10333333333333333
+              }
+            ]
+          }
         },
         {
           "id": "desktop-14-d74eac6de0",
@@ -21194,7 +22300,49 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.02265625,
+                "y": 0.5488715277777778,
+                "w": 0.3140625,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.34296875,
+                "y": 0.5477604166666666,
+                "w": 0.15390625,
+                "h": 0.04777777777777778
+              },
+              {
+                "x": 0.503125,
+                "y": 0.5466493055555556,
+                "w": 0.15390625,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.89354248046875,
+                "y": 0.8010590277777778,
+                "w": 0.071875,
+                "h": 0.03699652777777778
+              },
+              {
+                "x": 0.81697998046875,
+                "y": 0.8447222222222223,
+                "w": 0.071875,
+                "h": 0.03699652777777778
+              },
+              {
+                "x": 0.89354248046875,
+                "y": 0.8447222222222223,
+                "w": 0.071875,
+                "h": 0.03699652777777778
+              }
+            ]
+          }
         },
         {
           "id": "desktop-24-46e7e98426",
@@ -21388,7 +22536,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.08203125,
+                "y": 0.17555555555555555,
+                "w": 0.204296875,
+                "h": 0.04666666666666667
+              }
+            ]
+          }
         },
         {
           "id": "desktop-25-9bb0a79030",
@@ -21582,7 +22742,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.090625,
+                "y": 0.4536631944444444,
+                "w": 0.2,
+                "h": 0.04666666666666667
+              }
+            ]
+          }
         },
         {
           "id": "desktop-26-ed22a90b49",
@@ -21782,7 +22954,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.37291259765625,
+                "y": 0.7096701388888889,
+                "w": 0.20113525390625,
+                "h": 0.04
+              }
+            ]
+          }
         },
         {
           "id": "desktop-16-6ab866d665",
@@ -21982,7 +23166,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.08203125,
+                "y": 0.8974479166666667,
+                "w": 0.103125,
+                "h": 0.04555555555555556
+              }
+            ]
+          }
         },
         {
           "id": "desktop-27-2c9aa0e00a",
@@ -22212,7 +23408,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.08203125,
+                "y": 0.04111111111111111,
+                "w": 0.204296875,
+                "h": 0.04666666666666667
+              }
+            ]
+          }
         },
         {
           "id": "desktop-28-3e54a81590",
@@ -22442,7 +23650,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.503125,
+                "y": 0.31921875,
+                "w": 0.2,
+                "h": 0.04666666666666667
+              }
+            ]
+          }
         },
         {
           "id": "desktop-30-fd5ed2ce50",
@@ -22653,7 +23873,25 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.37291259765625,
+                "y": 0.7096701388888889,
+                "w": 0.20113525390625,
+                "h": 0.04
+              },
+              {
+                "x": 0.08203125,
+                "y": 0.8974479166666667,
+                "w": 0.103125,
+                "h": 0.04555555555555556
+              }
+            ]
+          }
         },
         {
           "id": "desktop-38-af598057b5",
@@ -22691,7 +23929,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.82109375,
+                "y": 0.056666666666666664,
+                "w": 0.05,
+                "h": 0.04555555555555556
+              }
+            ]
+          }
         },
         {
           "id": "desktop-19-0a6bc754a0",
@@ -22849,7 +24099,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.10546875,
+                "y": 0.6044270833333333,
+                "w": 0.16806640625,
+                "h": 0.04555555555555556
+              }
+            ]
+          }
         },
         {
           "id": "desktop-20-e0ee3b07fe",
@@ -23012,7 +24274,25 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.02265625,
+                "y": 0.7633159722222222,
+                "w": 0.233984375,
+                "h": 0.04777777777777778
+              },
+              {
+                "x": 0.84765625,
+                "y": 0.9066493055555556,
+                "w": 0.1296875,
+                "h": 0.04555555555555556
+              }
+            ]
+          }
         },
         {
           "id": "desktop-44-a8759b6115",
@@ -23218,7 +24498,55 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.262890625,
+                "y": 0.22442708333333333,
+                "w": 0.233984375,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.02265625,
+                "y": 0.3333159722222222,
+                "w": 0.233984375,
+                "h": 0.024444444444444446
+              },
+              {
+                "x": 0.02265625,
+                "y": 0.4777604166666667,
+                "w": 0.14296875,
+                "h": 0.04555555555555556
+              },
+              {
+                "x": 0.171875,
+                "y": 0.4777604166666667,
+                "w": 0.103125,
+                "h": 0.04555555555555556
+              },
+              {
+                "x": 0.28125,
+                "y": 0.4777604166666667,
+                "w": 0.103125,
+                "h": 0.04555555555555556
+              },
+              {
+                "x": 0.390625,
+                "y": 0.4777604166666667,
+                "w": 0.11640625,
+                "h": 0.04555555555555556
+              },
+              {
+                "x": 0.51328125,
+                "y": 0.4777604166666667,
+                "w": 0.11640625,
+                "h": 0.04555555555555556
+              }
+            ]
+          }
         },
         {
           "id": "desktop-49-fa39880deb",
@@ -23415,7 +24743,37 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.02265625,
+                "y": 0.9532465277777777,
+                "w": 0.233984375,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.262890625,
+                "y": 0.9532465277777777,
+                "w": 0.233984375,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.503125,
+                "y": 0.9532465277777777,
+                "w": 0.233984375,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.743359375,
+                "y": 0.9532465277777777,
+                "w": 0.233984375,
+                "h": 0.04666666666666667
+              }
+            ]
+          }
         },
         {
           "id": "desktop-50-e8a610b719",
@@ -23549,7 +24907,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.02265625,
+                "y": 0.47769097222222223,
+                "w": 0.0765625,
+                "h": 0.04555555555555556
+              }
+            ]
+          }
         },
         {
           "id": "desktop-51-7eefe8bd05",
@@ -23717,7 +25087,49 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.02265625,
+                "y": 0.7743576388888889,
+                "w": 0.634375,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.0234375,
+                "y": 0.8984895833333333,
+                "w": 0.953125,
+                "h": 0.10121527777777778
+              },
+              {
+                "x": 0.66328125,
+                "y": 0.77546875,
+                "w": 0.3140625,
+                "h": 0.04555555555555556
+              },
+              {
+                "x": 0.78253173828125,
+                "y": 0.9090451388888889,
+                "w": 0.04110107421875,
+                "h": 0.03699652777777778
+              },
+              {
+                "x": 0.8283203125,
+                "y": 0.9090451388888889,
+                "w": 0.06500244140625,
+                "h": 0.03699652777777778
+              },
+              {
+                "x": 0.78253173828125,
+                "y": 0.9527083333333334,
+                "w": 0.08492431640625,
+                "h": 0.03699652777777778
+              }
+            ]
+          }
         },
         {
           "id": "desktop-52-39518948ea",
@@ -23868,7 +25280,25 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.02265625,
+                "y": 0.6543576388888889,
+                "w": 0.19765625,
+                "h": 0.023333333333333334
+              },
+              {
+                "x": 0.2265625,
+                "y": 0.6432465277777778,
+                "w": 0.103125,
+                "h": 0.04555555555555556
+              }
+            ]
+          }
         },
         {
           "id": "desktop-53-2a8a22b050",
@@ -24008,7 +25438,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.02265625,
+                "y": 0.6976909722222222,
+                "w": 0.9546875,
+                "h": 0.06888888888888889
+              }
+            ]
+          }
         },
         {
           "id": "desktop-54-cb50cec324",
@@ -24172,7 +25614,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.02265625,
+                "y": 0.47723958333333333,
+                "w": 0.16585693359375,
+                "h": 0.04555555555555556
+              }
+            ]
+          }
         },
         {
           "id": "desktop-55-d4c102965d",
@@ -24347,7 +25801,25 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.19476318359375,
+                "y": 0.48789930555555555,
+                "w": 0.19765625,
+                "h": 0.023333333333333334
+              },
+              {
+                "x": 0.39866943359375,
+                "y": 0.4767881944444444,
+                "w": 0.16585693359375,
+                "h": 0.04555555555555556
+              }
+            ]
+          }
         },
         {
           "id": "desktop-56-5c104d7cc9",
@@ -24493,7 +25965,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.5707763671875,
+                "y": 0.3750173611111111,
+                "w": 0.1909423828125,
+                "h": 0.04555555555555556
+              }
+            ]
+          }
         },
         {
           "id": "desktop-46-3690a16f33",
@@ -24657,7 +26141,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.89354248046875,
+                "y": 0.9180555555555555,
+                "w": 0.071875,
+                "h": 0.03699652777777778
+              }
+            ]
+          }
         },
         {
           "id": "desktop-47-990c1c9764",
@@ -24797,7 +26293,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.034375,
+                "y": 0.5861284722222222,
+                "w": 0.04110107421875,
+                "h": 0.03699652777777778
+              }
+            ]
+          }
         },
         {
           "id": "desktop-48-6c1a40e7a0",
@@ -24919,7 +26427,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.07547607421875,
+                "y": 0.4816840277777778,
+                "w": 0.06500244140625,
+                "h": 0.03699652777777778
+              }
+            ]
+          }
         }
       ],
       "transitions": []
@@ -25026,7 +26546,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.41187405873493976,
+                "w": 0.7964743589743589,
+                "h": 0.05271084337349398
+              }
+            ]
+          }
         },
         {
           "id": "mobile-36-7c58660dac",
@@ -25117,7 +26649,25 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.5536050451807228,
+                "w": 0.8717948717948718,
+                "h": 0.06325301204819277
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.62890625,
+                "w": 0.8717948717948718,
+                "h": 0.061746987951807226
+              }
+            ]
+          }
         },
         {
           "id": "mobile-12-6738fdad13",
@@ -25208,7 +26758,25 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.467761671686747,
+                "w": 0.8717948717948718,
+                "h": 0.06325301204819277
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.5430628765060241,
+                "w": 0.8717948717948718,
+                "h": 0.061746987951807226
+              }
+            ]
+          }
         },
         {
           "id": "mobile-37-9c644342dd",
@@ -25327,7 +26895,37 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.2358339608433735,
+                "w": 0.8717948717948718,
+                "h": 0.06325301204819277
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.35179781626506024,
+                "w": 0.8717948717948718,
+                "h": 0.06325301204819277
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.467761671686747,
+                "w": 0.8717948717948718,
+                "h": 0.06325301204819277
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.5837255271084337,
+                "w": 0.8717948717948718,
+                "h": 0.06325301204819277
+              }
+            ]
+          }
         },
         {
           "id": "mobile-23-c3ec10c7a3",
@@ -25418,7 +27016,25 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.09230769230769231,
+                "y": 0.467761671686747,
+                "w": 0.8153846153846154,
+                "h": 0.06475903614457831
+              },
+              {
+                "x": 0.09230769230769231,
+                "y": 0.8909544427710844,
+                "w": 0.8153846153846154,
+                "h": 0.06325301204819277
+              }
+            ]
+          }
         },
         {
           "id": "mobile-31-4f97ce5945",
@@ -25516,7 +27132,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.09571314102564103,
+                "y": 0.4724444653614458,
+                "w": 0.6601362179487179,
+                "h": 0.05421686746987952
+              }
+            ]
+          }
         },
         {
           "id": "mobile-13-a7d3d57ac3",
@@ -25614,7 +27242,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.8820830195783133,
+                "w": 0.2512820512820513,
+                "h": 0.061746987951807226
+              }
+            ]
+          }
         },
         {
           "id": "mobile-11-64346ac546",
@@ -25694,7 +27334,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.8578219126506024,
+                "w": 0.4230769230769231,
+                "h": 0.14006024096385541
+              }
+            ]
+          }
         },
         {
           "id": "mobile-14-ce5d963954",
@@ -25762,7 +27414,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.9361351656626506,
+                "w": 0.8717948717948718,
+                "h": 0.06325301204819277
+              }
+            ]
+          }
         },
         {
           "id": "mobile-32-e0f21476f0",
@@ -25853,7 +27517,25 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.34878576807228917,
+                "w": 0.8717948717948718,
+                "h": 0.06475903614457831
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.4662556475903614,
+                "w": 0.8717948717948718,
+                "h": 0.06626506024096386
+              }
+            ]
+          }
         },
         {
           "id": "mobile-15-7d383c6d0d",
@@ -25973,7 +27655,31 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.5372195512820512,
+                "y": 0.6839702560240963,
+                "w": 0.2358974358974359,
+                "h": 0.05014589608433735
+              },
+              {
+                "x": 0.5372195512820512,
+                "y": 0.743152296686747,
+                "w": 0.2358974358974359,
+                "h": 0.05014589608433735
+              },
+              {
+                "x": 0.5372195512820512,
+                "y": 0.8023343373493976,
+                "w": 0.2358974358974359,
+                "h": 0.05014589608433735
+              }
+            ]
+          }
         },
         {
           "id": "mobile-24-9f960c0997",
@@ -26053,7 +27759,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.06923076923076923,
+                "y": 0.27193147590361444,
+                "w": 0.8615384615384616,
+                "h": 0.06325301204819277
+              }
+            ]
+          }
         },
         {
           "id": "mobile-25-50a1f68af4",
@@ -26139,7 +27857,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.09743589743589744,
+                "y": 0.4681617093373494,
+                "w": 0.8051282051282052,
+                "h": 0.06325301204819277
+              }
+            ]
+          }
         },
         {
           "id": "mobile-26-a8f8d37b31",
@@ -26249,7 +27979,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.1700721153846154,
+                "y": 0.6273531626506024,
+                "w": 0.6601362179487179,
+                "h": 0.05421686746987952
+              }
+            ]
+          }
         },
         {
           "id": "mobile-16-d5d5ae9c5b",
@@ -26359,7 +28101,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.06923076923076923,
+                "y": 0.881871234939759,
+                "w": 0.3384615384615385,
+                "h": 0.061746987951807226
+              }
+            ]
+          }
         },
         {
           "id": "mobile-27-9a90fc628f",
@@ -26445,7 +28199,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.06923076923076923,
+                "y": 0.04150978915662651,
+                "w": 0.8615384615384616,
+                "h": 0.06325301204819277
+              }
+            ]
+          }
         },
         {
           "id": "mobile-28-15bf455694",
@@ -26531,7 +28297,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.09743589743589744,
+                "y": 0.46860881024096385,
+                "w": 0.8051282051282052,
+                "h": 0.06325301204819277
+              }
+            ]
+          }
         },
         {
           "id": "mobile-30-3c30a9bbe0",
@@ -26635,7 +28413,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.1700721153846154,
+                "y": 0.5942206325301205,
+                "w": 0.6601362179487179,
+                "h": 0.05421686746987952
+              }
+            ]
+          }
         },
         {
           "id": "mobile-29-a7b364209f",
@@ -26739,7 +28529,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.06923076923076923,
+                "y": 0.881871234939759,
+                "w": 0.3384615384615385,
+                "h": 0.061746987951807226
+              }
+            ]
+          }
         },
         {
           "id": "mobile-38-a04a265d61",
@@ -26777,7 +28579,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.7666666666666667,
+                "y": 0.05657003012048193,
+                "w": 0.1641025641025641,
+                "h": 0.061746987951807226
+              }
+            ]
+          }
         },
         {
           "id": "mobile-19-83513ebe24",
@@ -26875,7 +28689,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.33589743589743587,
+                "y": 0.29908697289156627,
+                "w": 0.5516025641025641,
+                "h": 0.061746987951807226
+              }
+            ]
+          }
         },
         {
           "id": "mobile-20-4138b6ce5b",
@@ -26971,7 +28797,31 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.467761671686747,
+                "w": 0.8717948717948718,
+                "h": 0.06475903614457831
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.5852315512048193,
+                "w": 0.8717948717948718,
+                "h": 0.06325301204819277
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.8502917921686747,
+                "w": 0.8717948717948718,
+                "h": 0.03313253012048193
+              }
+            ]
+          }
         },
         {
           "id": "mobile-21-cccba150d5",
@@ -27075,7 +28925,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.5102564102564102,
+                "y": 0.46926769578313254,
+                "w": 0.4256410256410256,
+                "h": 0.061746987951807226
+              }
+            ]
+          }
         },
         {
           "id": "mobile-39-9011d505be",
@@ -27170,7 +29032,37 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.46764401355421686,
+                "w": 0.8717948717948718,
+                "h": 0.06325301204819277
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.5836078689759037,
+                "w": 0.8717948717948718,
+                "h": 0.06325301204819277
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.6995717243975904,
+                "w": 0.8717948717948718,
+                "h": 0.06325301204819277
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.8155355798192772,
+                "w": 0.8717948717948718,
+                "h": 0.06325301204819277
+              }
+            ]
+          }
         },
         {
           "id": "mobile-44-0eb7d4e863",
@@ -27306,7 +29198,43 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.46926769578313254,
+                "w": 0.46923076923076923,
+                "h": 0.061746987951807226
+              },
+              {
+                "x": 0.5538461538461539,
+                "y": 0.46926769578313254,
+                "w": 0.3384615384615385,
+                "h": 0.061746987951807226
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.5430628765060241,
+                "w": 0.3384615384615385,
+                "h": 0.061746987951807226
+              },
+              {
+                "x": 0.4230769230769231,
+                "y": 0.5430628765060241,
+                "w": 0.382051282051282,
+                "h": 0.061746987951807226
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.6168580572289156,
+                "w": 0.382051282051282,
+                "h": 0.061746987951807226
+              }
+            ]
+          }
         },
         {
           "id": "mobile-50-a42dac7f3d",
@@ -27380,7 +29308,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.4691500376506024,
+                "w": 0.2512820512820513,
+                "h": 0.061746987951807226
+              }
+            ]
+          }
         },
         {
           "id": "mobile-51-2c02eec6d1",
@@ -27488,7 +29428,31 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.11674039909638555,
+                "w": 0.8717948717948718,
+                "h": 0.06325301204819277
+              },
+              {
+                "x": 0.06666666666666667,
+                "y": 0.4223691641566265,
+                "w": 0.1953926282051282,
+                "h": 0.15502635542168675
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.19204160391566266,
+                "w": 0.8717948717948718,
+                "h": 0.061746987951807226
+              }
+            ]
+          }
         },
         {
           "id": "mobile-52-4a43f9055f",
@@ -27573,7 +29537,25 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.4842102786144578,
+                "w": 0.6487179487179487,
+                "h": 0.03162650602409638
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.5278849774096386,
+                "w": 0.3384615384615385,
+                "h": 0.061746987951807226
+              }
+            ]
+          }
         },
         {
           "id": "mobile-53-640308d9a1",
@@ -27653,7 +29635,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.6016801581325302,
+                "w": 0.8717948717948718,
+                "h": 0.12650602409638553
+              }
+            ]
+          }
         },
         {
           "id": "mobile-54-6ac83d40f8",
@@ -27727,7 +29721,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.46882059487951805,
+                "w": 0.5443509615384615,
+                "h": 0.061746987951807226
+              }
+            ]
+          }
         },
         {
           "id": "mobile-55-8a9fcb7955",
@@ -27818,7 +29824,25 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.4837161144578313,
+                "w": 0.6487179487179487,
+                "h": 0.03162650602409638
+              },
+              {
+                "x": 0.0641025641025641,
+                "y": 0.5273908132530121,
+                "w": 0.5443509615384615,
+                "h": 0.061746987951807226
+              }
+            ]
+          }
         },
         {
           "id": "mobile-56-07dedaf694",
@@ -27910,7 +29934,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.0641025641025641,
+                "y": 0.40406155873493976,
+                "w": 0.6266826923076924,
+                "h": 0.061746987951807226
+              }
+            ]
+          }
         },
         {
           "id": "mobile-46-d8470901c9",
@@ -28014,7 +30050,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.5372195512820512,
+                "y": 0.8023343373493976,
+                "w": 0.2358974358974359,
+                "h": 0.05014589608433735
+              }
+            ]
+          }
         },
         {
           "id": "mobile-47-5297ebe028",
@@ -28118,7 +30166,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.10256410256410256,
+                "y": 0.7173145707831325,
+                "w": 0.13489583333333333,
+                "h": 0.05014589608433735
+              }
+            ]
+          }
         },
         {
           "id": "mobile-48-4e6a2f53e6",
@@ -28198,7 +30258,19 @@
             ]
           },
           "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
-          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa"
+          "captureAppHash": "fdccda64b62b33a7792c8cd510c8432e727399b02003c67f3752a658a842c9aa",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "88761c4e218f5d331d63ce532c134c59f3c0d2f2180526f9d474c5bf13b4c7b0",
+            "essentialRegions": [
+              {
+                "x": 0.2374599358974359,
+                "y": 0.47484469126506024,
+                "w": 0.21334134615384615,
+                "h": 0.05014589608433735
+              }
+            ]
+          }
         }
       ],
       "transitions": []

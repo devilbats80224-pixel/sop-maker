@@ -197,7 +197,7 @@
       for(const room of rooms){const fitted=preferred*(room-14)/Math.max(1,natural.w*w-14);if(fitted>0&&fitted<preferred&&validFontSize(fitted/w))fonts.add(fitted);}
       const out=[],seen=new Set();
       for(const font of (fullType?[preferred]:[...fonts].sort((a,b)=>b-a))){
-        const base=labelSize(t,w,h,{fontSize:font/w}),widths=[base.w,...rooms.map(x=>x/w).filter(x=>x>0&&x<base.w)];
+        const base=labelSize(t,w,h,{fontSize:font/w}),center=r.x+r.w/2,rowPeers=auto.filter(v=>v!==m&&sameRow(r,v.rect)).map(v=>v.rect.x+v.rect.w/2),laneLeft=Math.max(0,...rowPeers.filter(x=>x<center).map(x=>(x+center)/2)),laneRight=Math.min(1,...rowPeers.filter(x=>x>center).map(x=>(x+center)/2)),laneWidth=laneRight-laneLeft-gap/w,widths=[base.w,...rooms.map(x=>x/w).filter(x=>x>0&&x<base.w),...[r.w,laneWidth].filter(x=>x>0&&x<base.w)];
         for(const ww of [...new Set(widths)]){
           const z=labelSize(t,w,h,{fontSize:font/w},ww);if(!z.fits||z.w>=1||z.h>=1)continue;
           const dx=gap/w,dy=gap/h,cx=r.x+r.w/2,cy=r.y+r.h/2,xs=new Set([r.x,cx-z.w/2,r.x+r.w-z.w]),ys=new Set([r.y,cy-z.h/2,r.y+r.h-z.h]);
