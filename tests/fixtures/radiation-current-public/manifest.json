@@ -139,6 +139,13 @@
   },
   {
     "device": "mobile",
+    "file": "mobile-record-again.png",
+    "sha": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783",
+    "stateID": "mobile-record-again-08378912b4",
+    "group": "log-correction"
+  },
+  {
+    "device": "mobile",
     "file": "mobile-success-row-segment-1.png",
     "sha": "f67e2d6e1f7d82df08216da050eb2487a8c403d130a74715206928c6dcda9a55",
     "stateID": "mobile-success-row-visible-f67e2d6e1f",
