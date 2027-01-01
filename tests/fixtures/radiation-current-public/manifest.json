@@ -77,6 +77,20 @@
     "group": "return-status"
   },
   {
+    "device": "desktop",
+    "file": "desktop-return-result.png",
+    "sha": "e1463085e72d9d779dab063bf3606b328fe269504ce712a74135e06a723fabd5",
+    "stateID": "desktop-return-result-e1463085e7",
+    "group": "return-status"
+  },
+  {
+    "device": "desktop",
+    "file": "desktop-record-again.png",
+    "sha": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad",
+    "stateID": "desktop-record-again-764cd32358",
+    "group": "log-correction"
+  },
+  {
     "device": "mobile",
     "file": "mobile-return-mode.png",
     "sha": "d68d91d5c9c4faed6b20792184100e62165eba671ff81dde61b13b6e53aa55fb",
