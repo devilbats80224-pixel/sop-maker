@@ -147,7 +147,11 @@
    const note=(g.procedure?'原廠原始程序及安全條件參考，不代表現場已執行。':'此文件未建立已核對編號操作；以下為原文參考綱要，不推定操作。')+'\n'+(safety.length?'【來源安全／條件／用途】\n'+safety.join('\n')+'\n':'')+(!g.procedure&&context.length?'【已核對原文相關知識】\n'+context.join('\n')+'\n':'')+(issues.length?'【待核對】\n'+issues.join('\n')+'\n':'')+'完整原始頁面（'+pages+'）保留於編輯器來源附錄；需核對實際原圖、規格及其他原文時可勾選一併匯出。';
    return {id:'source-review-'+key,kind:'text',title:name+' · '+(g.procedure?'來源安全與待核對事項':'來源參考綱要'),note,marks:[],sourceManual:{sourceSHA:key,kind:'review',operationAuthority:false,automaticStore:false}};
   };
-  const seen=new Set(),steps=[];for(const s of doc.steps){const key=sourceKey(s),g=groups.get(key);if(g&&!seen.has(key)){seen.add(key);steps.push(summary(key,g));}if(s.sourceManual?.kind!=='reference')steps.push(s);}
+  const seen=new Set(),steps=[];for(const s of doc.steps){const key=sourceKey(s),g=groups.get(key);if(g&&!seen.has(key)){seen.add(key);steps.push(summary(key,g));}if(s.sourceManual?.kind!=='reference'){
+    let note=s.note;const mark=s.sourceManual?.kind==='procedure'&&s.marks?.find(m=>m.observed?.source==='manual-pdf-source-reference'&&m.observed.manualGeometry);
+    if(mark&&typeof note==='string'&&note.startsWith(mark.text+'\n'))note=note.slice(mark.text.length+1);
+    steps.push(note===s.note?s:{...s,note});
+   }}
   return {...doc,steps};
  }
  const api={readCatalog,pageDraft,open,renderPage,cropPlans,cropPixels,addToDocument,exportProjection,sha};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopManualPdfDraft=api;
