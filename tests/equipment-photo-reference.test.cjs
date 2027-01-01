@@ -174,3 +174,9 @@ test('Arizona PECVD control photos and UIC icons are exact-only UI knowledge, no
  assert.equal(I.cases.filter(x=>x.sourceId==='amat-p5000-arizona-pecvd').length,0);
  const lith=I.observations.filter(x=>x.sourceId==='tel-lithius-pm'&&x.page===17);assert.equal(lith.length,2);assert.ok(lith.every(x=>!x.uiLabels&&x.operationAuthority===false));assert.ok(lith.some(x=>x.summary.includes('裁切')));
 });
+test('source-bound Yale/UIC graphics and small icons retain exact-only identity without inventing microtext or operation',()=>{
+ const q=P.create(I,R.digestText),r=I.observations.filter(x=>x.sourceId==='yale-kla-p7'&&[2,3,4,5,6,8].includes(x.page)||x.sourceId==='uic-kla-p7'&&[1,2,3,4,5].includes(x.page));
+ assert.equal(r.length,41);assert.ok(r.every(x=>!x.operationAuthority));const exact=r.filter(x=>['public-lab-sop-ui','public-lab-sop-graphic'].includes(x.sourceKind));assert.ok(exact.length>20);assert.ok(exact.some(x=>x.visualRole==='control-icon'&&x.uiLabels.length===0));
+ for(const x of exact){assert.equal(q.observeIdentified({assetSHA:x.assetSHA,kind:'visual-source-candidate'}).kind,'unknown');assert.ok(q.observe({sha:x.assetSHA}).sources.some(v=>v.sourceId===x.sourceId&&v.page===x.page));assert.ok(x.uiLabels.every(v=>!v.operationAuthority&&!/NGC_NICK/.test(v.source)));}
+ const schema=r.find(x=>x.sourceKind==='public-lab-sop-graphic'&&x.visualRole==='schematic'&&x.uiLabels.some(v=>v.source.includes('Bevel Height')));assert.ok(schema);assert.match(P.observationNote(q.observe({sha:schema.assetSHA})),/示意圖/);assert.ok(!I.cases.some(x=>x.sourceId==='yale-kla-p7'&&[2,3,4,5,6,8].includes(x.page)||x.sourceId==='uic-kla-p7'&&x.page<6));
+});
