@@ -121,3 +121,8 @@ test('seven new original photos and two exact sequence cases exclude diagrams, d
  assert.ok(I.cases.find(x=>x.sourceId==='foamtec-25'&&x.page===2&&x.figures.join(',')==='1,2'));
  assert.match(I.observations.find(x=>x.sourceId==='foamtec-25'&&x.page===2&&x.figures.includes('1')).summary,/平坦.*工作區/);
 });
+test('five original photo observations separate source equipment illustrations, real steps, and artwork',()=>{
+ for(const [id,p,n] of [['foamtec-10',5,3],['foamtec-13',1,2],['asml-cornell-stepper-training',1,0],['rit-asml',2,0]])assert.equal(I.observations.filter(x=>x.sourceId===id&&x.page===p).length,n);
+ assert.equal(I.cases.filter(x=>x.sourceId==='foamtec-13'&&x.page===1).length,0);
+ const pack=I.observations.find(x=>x.sourceId==='foamtec-10'&&x.page===5&&x.figures.includes('13'));assert.match(pack.summary,/截斷.*不猜/);assert.ok(I.cases.find(x=>x.sourceId==='foamtec-10'&&x.page===5&&x.figures.join(',')==='11,12'));
+});
