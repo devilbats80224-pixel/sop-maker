@@ -106,14 +106,44 @@
     const candidates=[[r.x,r.y-bh],[r.x+r.w-bw,r.y-bh],[r.x,r.y+r.h],[r.x+r.w-bw,r.y+r.h],[r.x-bw,r.y],[r.x+r.w,r.y]];
     for(const [x,y]of candidates){const b={x,y,w:bw,h:bh};if(validRect(b)&&!blocked.some(a=>overlaps(a,b))&&!overlaps(l,b)&&blank(b)){l.badge=b;break;}}
   }
+  function routeSamples(points,w,h){return points.slice(1).flatMap((b,i)=>{const a=points[i];return connectionSamples({a,b,distance:Math.hypot((a.x-b.x)*w,(a.y-b.y)*h)},w,h);});}
+  function onEdge(p,r,w,h){return validPoint(p)&&p.x>=r.x-1/w&&p.x<=r.x+r.w+1/w&&p.y>=r.y-1/h&&p.y<=r.y+r.h+1/h&&(Math.min(Math.abs(p.x-r.x),Math.abs(p.x-r.x-r.w))*w<=1||Math.min(Math.abs(p.y-r.y),Math.abs(p.y-r.y-r.h))*h<=1);}
+  // Source-safe local routing for two neighboring controls below a broader
+  // control. The broader label moves only if it is a newly generated draft.
+  // Two independent lanes end at the corresponding red label, never at
+  // another control. No filename, source title or control word is required.
+  function planLocalTeachingLanes(step,added,blank,lineBlank=blank){
+    const w=step.w,h=step.h,marks=step.marks,nums=markNumbers(marks),auto=added.filter(m=>m.autoFontSize===true&&m.observed?.draft&&shapeVisible(m)&&annotationHasText(m)&&!isArrow(m)&&markNumberMode(m)!=='none');
+    for(const left of auto)for(const right of auto){
+      const l=left.rect,r=right.rect;if(l.x>=r.x||Math.abs(r.x-l.x-l.w)*w>Math.max(l.h,r.h)*h*.35||Math.min(l.y+l.h,r.y+r.h)-Math.max(l.y,r.y)<Math.min(l.h,r.h)*.7)continue;
+      if(teachingGeometry(left,marks,w,h,nums[marks.indexOf(left)]).label&&teachingGeometry(right,marks,w,h,nums[marks.indexOf(right)]).label)continue;
+      const above=auto.find(m=>m!==left&&m!==right&&m.rect.x<=l.x+1/w&&m.rect.x+m.rect.w>r.x+r.w&&m.rect.y+m.rect.h<=Math.min(l.y,r.y)+1/h&&Math.min(l.y,r.y)-m.rect.y-m.rect.h<=Math.max(l.h,r.h));
+      if(!above)continue;const a=above.rect,rows=[left,right,above],fixed=marks.filter(m=>!rows.includes(m)&&annotationHasText(m)&&m.label?.safe).map(m=>m.label),shapes=marks.filter(shapeVisible).map(m=>m.rect);
+      const x0=r.x+r.w+Math.max(8,w*.009)/w,x1=a.x+a.w-3/w,slot=(x1-x0)/3,top=Math.min(l.y,r.y),bottom=Math.max(l.y+l.h,r.y+r.h),minFont=Math.max(14,w*.013);
+      if(slot<=0)continue;
+      const texts=rows.map(m=>annotationLabelText(marks,marks.indexOf(m),nums)),upper=Math.min(w*.032,(bottom-top)*h*.62,...texts.map(t=>slot*w*.90/Math.max(1,Array.from(t).length)));
+      for(let font=Math.floor(upper);font>=minFont;font--){
+       const sizes=texts.map(t=>labelSize(t,w,h,{fontSize:font/w},slot*.96));if(sizes.some(v=>!v.fits||v.w>slot||v.wrapped>1))continue;
+       for(const pad of [10,7,5,3]){
+        const laneY=bottom+pad/h,upperY=top+Math.max(2,(bottom-top)*h*.14)/h,xs=rows.map((_,i)=>x0+i*slot),labels=[{x:xs[0],y:bottom+3/h-sizes[0].h*.84,w:sizes[0].w,h:sizes[0].h,safe:true},{x:xs[1],y:top+2/h,w:sizes[1].w,h:sizes[1].h,safe:true},{x:xs[2],y:a.y+a.h+3/h,w:sizes[2].w,h:sizes[2].h,safe:true}];
+        if(labels.some((q,i)=>!validRect(q)||!blank(q)||[...shapes,...fixed,...labels.filter((_,j)=>j!==i)].some(b=>overlaps(q,b))))continue;
+        if(laneY>=labels[0].y+labels[0].h||upperY>=labels[0].y-2/h||upperY<=labels[1].y||upperY>=labels[1].y+labels[1].h)continue;
+        const leftStart={x:l.x+l.w/2,y:l.y+l.h},rightStart={x:r.x+r.w,y:upperY},paths=[[leftStart,{x:leftStart.x,y:laneY},{x:labels[0].x,y:laneY}],[rightStart,{x:labels[1].x,y:upperY}]];
+        const clean=paths.every((path,i)=>routeSamples(path,w,h).every(q=>lineBlank(q,rows[i].rect)&&![...shapes.filter(b=>b!==rows[i].rect),...fixed,...labels.filter((_,j)=>j!==i)].some(b=>overlaps(q,b))));
+        if(!clean)continue;
+        labels[0].localRoute=paths[0];labels[1].localRoute=paths[1];for(const [i,m]of rows.entries()){m.label=labels[i];m.fontSize=font/w;}return true;
+       }
+      }
+    }return false;
+  }
   function teachingGeometry(m,marks,w,h,number){
     const label=m.label,original=m.observed?.batchOriginal||m.observed?.functionGeometry,current=JSON.stringify({text:m.text,rect:m.rect,label:m.label,lineWidth:m.lineWidth,fontSize:m.fontSize,annotationVisible:m.annotationVisible,kind:m.kind,start:m.start,end:m.end}),sourceBound=original&&original===current&&['source-scoped-ui-state','source-scoped-ui-function'].includes(m.observed?.source),automatic=!!((m.observed?.draft||sourceBound)&&m.autoFontSize===true&&shapeVisible(m)&&(!original||original===current)),text=annotationHasText(m),safe=!!(text&&label&&label.safe!==false);
     if(!automatic)return {label:safe?label:null,badge:null,number,leader:null,automatic:false};
     const r=m.rect,q=safe?labelConnection(r,label,w,h):null,font=markFontSize(m,w)*w,other=marks.filter(v=>v!==m&&shapeVisible(v)),span=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*w,vertical=(a,b)=>Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y))*h,aligned=q&&(span(r,label)>=Math.min(font*.55,r.w*w,label.w*w)||vertical(r,label)>=Math.min(font*.55,r.h*h,label.h*h)),near=q&&aligned&&q.distance<=font*.7&&!other.some(v=>labelConnection(v.rect,label,w,h).distance<q.distance+font*.3&&(span(v.rect,label)>0||vertical(v.rect,label)>0));
     const stored=label?.connection,exact=q&&stored&&['a','b'].every(k=>validPoint(stored[k])&&Math.abs(stored[k].x-q[k].x)<1e-8&&Math.abs(stored[k].y-q[k].y)<1e-8);
-    const leader=!near&&exact&&q.distance>font*.7&&connectionSamples(q,w,h).every(s=>!other.some(v=>overlaps(s,v.rect)||v.label?.safe&&overlaps(s,v.label)))?stored:null;
+    const path=label?.localRoute,local=safe&&Array.isArray(path)&&path.length>=2&&path.length<=3&&path.every(validPoint)&&onEdge(path[0],r,w,h)&&onEdge(path.at(-1),label,w,h)&&routeSamples(path,w,h).every(s=>!other.some(v=>overlaps(s,v.rect)||v.label?.safe&&overlaps(s,v.label)))?{a:path[0],b:path.at(-1),path}:null,leader=local||(!near&&exact&&q.distance>font*.7&&connectionSamples(q,w,h).every(s=>!other.some(v=>overlaps(s,v.rect)||v.label?.safe&&overlaps(s,v.label)))?stored:null);
     const visible=safe&&(near||leader)?label:null;
-    let badge=null;if(number!==null&&(!visible||leader)){
+    let badge=null;if(number!==null&&(!visible||leader&&!leader.path)){
       const saved=label?.badge;
       if(validRect(saved)&&!marks.some(v=>shapeVisible(v)&&overlaps(v.rect,saved)||v.label?.safe&&overlaps(v.label,saved)))badge=saved;
       else {const bh=Math.min(r.h,Math.max(16,w*.020)/h),bw=Math.min(r.w,Math.max(22,w*.028,numberLabel(number).length*w*.014)/w);badge={x:r.x+r.w-bw,y:r.y,w:bw,h:bh};}
@@ -136,7 +166,7 @@
     const lines=group.items.map(v=>'<line x1="'+v.b.x*w+'" y1="0" x2="'+v.c.x*w+'" y2="'+(v.c.y-1)*h+'" stroke="#d00019" stroke-width="'+Math.max(1,w*.0018)+'"/>').join('');
     return '<div class="teaching-band" style="width:'+w+'px;aspect-ratio:'+w+'/'+H+'"><svg viewBox="0 0 '+w+' '+H+'" class="arrow-art">'+lines+'</svg>'+group.items.map(v=>'<div class="teaching-band-label" style="'+styleRect({...v.label,y:(v.label.y-1)/group.height,h:v.label.h/group.height})+';font-size:'+v.font*100+'cqw">'+html(v.text)+'</div>').join('')+'</div>';
   }
-  function teachingLeaderSVG(q,w,h){return q?'<svg class="arrow-art teaching-leader" viewBox="0 0 '+w+' '+h+'" aria-label="註解連線"><line x1="'+q.a.x*w+'" y1="'+q.a.y*h+'" x2="'+q.b.x*w+'" y2="'+q.b.y*h+'" stroke="#d00019" stroke-width="'+Math.max(1,w*.0018)+'" stroke-linecap="round"/></svg>':'';}
+  function teachingLeaderSVG(q,w,h){return q?'<svg class="arrow-art teaching-leader" viewBox="0 0 '+w+' '+h+'" aria-label="註解連線"><polyline points="'+(q.path||[q.a,q.b]).map(p=>p.x*w+','+p.y*h).join(' ')+'" stroke="#d00019" stroke-width="'+Math.max(1,w*.0018)+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>':'';}
   const imageURL=/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
   function validate(input){if(!input||input.version!==1||typeof input.title!=='string'||!Array.isArray(input.steps)||!Array.isArray(input.trash))throw Error('不是有效的 SOP 備份');
     const ids=new Set(),hash=new Set();
@@ -277,7 +307,7 @@
   function dismissAutoDraft(step,mark){const k=mark?.observed?.autoDraftKey;if(!short(k))return;step.dismissedAutoDraftKeys=[...new Set([...(step.dismissedAutoDraftKeys||[]),k])];}
   // Only source-bound control proposals from the local evidence resolver enter this path.
   // A proposal is an editable draft, not evidence of an action having been performed.
-  function applyAutomaticDrafts(step,proposals,blank){const added=[];if(!step||isText(step)||!Array.isArray(proposals))return added;for(const p of proposals){if(!p||p.imageSHA!==step.sha||!short(p.key)||!short(p.text)||!validRect(p.rect)||!['visible-control','state-change','visible-photo-label','local-ocr-text'].includes(p.evidence)||!['control','photo','status','input'].includes(p.kind))continue;if(step.dismissedAutoDraftKeys?.includes(p.key)||step.marks.some(m=>m.observed?.autoDraftKey===p.key||overlaps(m.rect,p.rect)&&Math.min(m.rect.w*m.rect.h,p.rect.w*p.rect.h)/Math.max(m.rect.w*m.rect.h,p.rect.w*p.rect.h)>.75&&Math.abs(m.rect.x-p.rect.x)<.015&&Math.abs(m.rect.y-p.rect.y)<.015))continue;
+  function applyAutomaticDrafts(step,proposals,blank,{lineBlank=blank}={}){const added=[];if(!step||isText(step)||!Array.isArray(proposals))return added;for(const p of proposals){if(!p||p.imageSHA!==step.sha||!short(p.key)||!short(p.text)||!validRect(p.rect)||!['visible-control','state-change','visible-photo-label','local-ocr-text'].includes(p.evidence)||!['control','photo','status','input'].includes(p.kind))continue;if(step.dismissedAutoDraftKeys?.includes(p.key)||step.marks.some(m=>m.observed?.autoDraftKey===p.key||overlaps(m.rect,p.rect)&&Math.min(m.rect.w*m.rect.h,p.rect.w*p.rect.h)/Math.max(m.rect.w*m.rect.h,p.rect.w*p.rect.h)>.75&&Math.abs(m.rect.x-p.rect.x)<.015&&Math.abs(m.rect.y-p.rect.y)<.015))continue;
     const m=addMark(step,p.rect,true);if(!m)continue;m.text=p.text.trim();m.observed={source:'ocr-candidate',label:typeof p.label==='string'?p.label:p.text,role:'other',draft:true,autoDraftKey:p.key,evidence:p.evidence,confidence:Number.isFinite(p.confidence)?p.confidence:null,topicRole:p.kind};const n=step.marks.indexOf(m)+1,blocks=[...step.marks.filter(shapeVisible).map(x=>x.rect),...step.marks.filter(x=>x.id!==m.id&&annotationHasText(x)&&x.label).map(x=>x.label)];m.label=placeAnnotationLabel(m,annotationLabelText(step.marks,n-1),step.w,step.h,blocks,blank);for(const old of step.marks)if(old!==m&&annotationVisible(old)&&old.label&&(overlaps(old.label,m.rect,.002)||(m.label&&overlaps(old.label,m.label,.002))))old.label.safe=false;added.push(m);} // A later new shape may invalidate an otherwise safe earlier label. Reflow only newly generated unsafe annotations once, against the completed shape set; never move a user-authored prior label.
     for(const m of added.filter(q=>q.label?.safe===false)){const blockers=[...step.marks.filter(shapeVisible).map(q=>q.rect),...step.marks.filter(q=>q.id!==m.id&&annotationHasText(q)&&q.label).map(q=>q.label)],oldSize=m.fontSize,planned=placeAnnotationLabel(m,annotationLabelText(step.marks,step.marks.indexOf(m)),step.w,step.h,blockers,blank);if(planned?.safe)m.label=planned;else m.fontSize=oldSize;}
     // A cramped later control can have only one safe blank region that an
@@ -292,6 +322,7 @@
       }
       if([...placed.values()].filter(x=>x.label?.safe).length>added.filter(m=>m.label?.safe).length)for(const m of added){const q=placed.get(m);m.label=q.label;m.fontSize=q.fontSize;}
     }
+    planLocalTeachingLanes(step,added,blank,lineBlank);
     if(added.length&&step.title==='操作畫面'&&step.marks.length===added.length){const first=proposals.find(p=>p.key===added[0].observed.autoDraftKey),text=added[0].text.replace(/（例如[^）]*）|（請核對）/gu,'').trim();if(text)step.title=(first?.kind==='status'?'查看結果':text).slice(0,70);}return added;}
   function addOCRMark(step,row,rows=[],selectedAction=false){
     if(!row||!short(row.text)||!validRect(row.rect))return null;
@@ -473,6 +504,6 @@
     }
     return {imageSHA:step?.sha,candidates:items};
   }
-  const api={alignObservedRows,visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,markFontSize,setMarkFontSize,annotationVisible,annotationHasText,setAnnotationVisible,shapeVisible,setShapeVisible,clearMarkAnnotation,setAnnotationText,markNumberMode,setMarkNumber,markNumbers,numberLabel,annotationLabelText,annotationActionText,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,reorderMark,labelSize,placeLabel,placeAnnotationLabel,teachingGeometry,teachingCallouts,teachingBandHTML,labelConnection,teachingLeaderSVG,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,lexiconPage,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,reflowCurrentAutomaticMarks,applyAutomaticDrafts,addOCRMark};
+  const api={alignObservedRows,visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,markFontSize,setMarkFontSize,annotationVisible,annotationHasText,setAnnotationVisible,shapeVisible,setShapeVisible,clearMarkAnnotation,setAnnotationText,markNumberMode,setMarkNumber,markNumbers,numberLabel,annotationLabelText,annotationActionText,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,reorderMark,labelSize,placeLabel,placeAnnotationLabel,teachingGeometry,planLocalTeachingLanes,teachingCallouts,teachingBandHTML,labelConnection,teachingLeaderSVG,validate,html,styleRect,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,lexiconPage,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,reflowCurrentAutomaticMarks,applyAutomaticDrafts,addOCRMark};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopCore=api;
 })(globalThis);

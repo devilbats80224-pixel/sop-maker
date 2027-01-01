@@ -166,3 +166,13 @@ test('adjacent source controls with proved bottom exits get separated, numbered 
  const g=C.teachingCallouts(s,[1,2,3]);assert.equal(g.items.length,3);assert.deepEqual(g.items.map(v=>v.text),['1. 編輯資料','2. 欄位管理','3. 照片管理']);assert.ok(g.items.every(v=>v.a.y===.99&&v.b.y===1&&v.label.y>1));assert.ok(g.items.every((v,i)=>i===0||v.c.x>g.items[i-1].c.x));assert.match(C.teachingBandHTML(s,g),/1\. 編輯資料/);
  delete s.marks[1].label.edgeCallout;assert.equal(C.teachingCallouts(s,[1,2,3]),null,'unproven middle exit does not create a new cross-control line');s.marks[1].label.edgeCallout={x:.5475,y:.99};assert.equal(C.teachingCallouts(s,[1,null,3]),null,'number cancellation preserves user choice');
 });
+
+test('neighboring controls below a wide input use separate source-blank local lanes without moving controls or touching an existing manual label',()=>{
+ const C=require('../core.js'),w=1100,h=900,R=(x,y,w0,h0)=>({x:x/w,y:y/h,w:w0/w,h:h0/h}),mk=(rect,text,label)=>({rect,text,label,fontSize:.019,autoFontSize:true,observed:{draft:true}});
+ const mark1=mk(R(117,322,866,48),'輸入欄位名稱',{...R(379,373,341,60),safe:true}),mark2=mk(R(117,374,88,43),'新增欄位',{...R(29,420,264,60),safe:false}),mark3=mk(R(209,375,112,41),'套用欄位設定',{...R(265,240,135,27),safe:true}),s={w,h,marks:[mark1,mark2,mark3]};
+ const blank=r=>{const a=r.x*w,b=r.y*h,c=(r.x+r.w)*w,d=(r.y+r.h)*h;return (a>=320&&c<=980&&b>=371&&d<=427)||(a>=117&&c<=350&&b>=416&&d<=427);};
+ assert.deepEqual(s.marks.map((m,i)=>!!C.teachingGeometry(m,s.marks,w,h,i+1).label),[true,false,false]);
+ const before=C.copy(s.marks);assert.equal(C.planLocalTeachingLanes(s,s.marks,()=>false),false);assert.deepEqual(s.marks,before);assert.equal(C.planLocalTeachingLanes(s,s.marks,blank,()=>false),false,'a protected or unproved connector corridor holds even when label rectangles are blank');assert.deepEqual(s.marks,before);
+ assert.ok(C.planLocalTeachingLanes(s,s.marks,blank));const after=s.marks.map((m,i)=>C.teachingGeometry(m,s.marks,w,h,i+1));assert.ok(after.every(g=>g.label));assert.equal(after[1].leader.path.length,3);assert.equal(after[2].leader.path.length,2);assert.equal(after[1].badge,null);assert.equal(after[2].badge,null);assert.deepEqual(s.marks.map(m=>m.rect),before.map(m=>m.rect));assert.ok(C.teachingLeaderSVG(after[1].leader,w,h).includes('polyline'));
+ const manual={...C.copy(before[0]),autoFontSize:false};s.marks=[manual,...C.copy(before.slice(1))];assert.equal(C.planLocalTeachingLanes(s,s.marks.slice(1),blank),false);assert.deepEqual(s.marks[0],manual);
+});
