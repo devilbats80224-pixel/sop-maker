@@ -96,3 +96,8 @@ test('four new source pages retain multiline problem and BOM rows, not photo dat
  const fo=I.rows.filter(x=>x.sourceId==='foamtec-11'&&x.page===1);for(const [ord,members] of [[3,'3,4,5,6'],[14,'14,15,16'],[17,'17,18,19'],[20,'20,21,22'],[23,'23,24,27'],[28,'28,29,30']])assert.equal(fo.find(x=>x.ordinal===ord).memberOrdinals.join(','),members);assert.ok(fo.find(x=>x.ordinal===10).roles.some(x=>x.label.includes('65°C')));
  assert.ok(!I.rows.some(x=>x.sourceId==='foamtec-08'&&x.page===1&&x.ordinal===23));
 });
+test('three verified pages group split captions and preserve caption-body solvent discrepancy',()=>{
+ for(const [id,p] of [['foamtec-22',2],['tel-lithius-pm',10],['tel-lithius-pm',4]]){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===p);assert.ok(r.length,id);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[p-1].nativeMemberCount&&!x.operationAuthority));}
+ for(const [id,p,ord,m] of [['foamtec-22',2,12,'12,13'],['tel-lithius-pm',10,12,'12,13']])assert.equal(I.rows.find(x=>x.sourceId===id&&x.page===p&&x.ordinal===ord).memberOrdinals.join(','),m);
+ const warn=I.rows.find(x=>x.sourceId==='tel-lithius-pm'&&x.page===10&&x.ordinal===15);assert.ok(warn.roles.every(x=>x.kind==='condition')&&warn.roles.some(x=>x.label.includes('IPA 與正文 DI')));
+});
