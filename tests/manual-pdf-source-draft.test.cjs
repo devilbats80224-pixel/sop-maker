@@ -1,5 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
 const M=require('../manual-pdf-draft.js'),R=require('../photo-reference.js'),C=require('../core.js'),B=require('../batch-evidence.js'),I=require('../builtin-manual-pdf-source-drafts.json'),P=require('../builtin-manual-source-index.json'),K=require('../builtin-manual-knowledge-index.json');
+const priorConceptRows=K.rows.filter(r=>!(r.sourceId==='foamtec-14'&&r.page===2&&r.ordinal===18&&r.sourceSHA256==='b853f57aec9a9d54eaf6ab23e779e30996329f04f61747389a8963c5c8ac8263'));
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 function withdrawReferenceFollowups(data){
  const prior=structuredClone(data),followups=prior.referenceProjectionFollowups||[];delete prior.referenceProjectionFollowups;
@@ -118,7 +119,7 @@ test('current exact Fo19 linked Save and Fo33 footer literal promote only their 
   const draft=M.pageDraft(x.page,cat.page(d,x.page));assert.equal(draft.held,false);assert.ok(draft.note.includes('非現場操作／完成證明'));before.rows=before.rows.filter(r=>!x.addedRows.some(z=>z.ordinal===r.ordinal));before.heldCount=x.priorHeldCount;if(x.procedure){assert.deepEqual(x.procedure.rows,[4,5,6,7]);assert.deepEqual(x.procedure.photos,[]);assert.deepEqual(p.procedures,[x.procedure]);assert.ok(draft.note.includes('HT5790S MiraWIPES'));assert.ok(draft.marks.some(m=>m.text?.includes('HT5790S')||m.label?.includes('HT5790S'))||draft.procedures.length===1);before.procedures=before.procedures.filter(g=>g.ownerSourceSHA!==x.procedure.ownerSourceSHA);}else assert.ok(draft.note.includes('LAM 9600 Metal Etch VAT Valve PM 102210.Docx'));
  }
  for(const key of inc.addedTargetSHAs)delete prior.targets[key];assert.equal(sha(JSON.stringify(prior)),inc.previousCanonicalSHA,'all prior pages, source rows and targets remain byte-equivalent after withdrawing only approved projection');
- assert.equal(K.rows.length,3317);
+ assert.equal(priorConceptRows.length,3317);
 });
 
 test('RIT exact effective authored outline restores held source reference owners and complete decimal commands, not headings or hazards',()=>{
@@ -137,7 +138,7 @@ test('RIT exact effective authored outline restores held source reference owners
  assert.match(draft9.procedures.find(r=>r.number==='8.2.8').mark.text,/每個晶粒都是完整的焦點／曝光矩陣/);assert.match(draft10.procedures.find(r=>r.number==='8.4.6').mark.text,/1200Å/);
  assert.equal(pages.flatMap(x=>x.sourceGroups).filter(x=>x.equivalentPriorWording).length,2,'current equivalent variants do not create new target aliases');
  const forged=structuredClone(I),q=forged.documents.find(d=>d.id==='rit-asml').pages[2].rows.find(r=>r.ordinal===11);q.linkedOwnerOrdinal=19;assert.throws(()=>M.readCatalog(forged,R.digestText),/續行關聯/);q.linkedOwnerOrdinal=10;q.targetSHA=forged.documents.find(d=>d.id==='rit-asml').pages[2].rows.find(r=>r.ordinal===19).targetSHA;assert.throws(()=>M.readCatalog(forged,R.digestText),/續行關聯/);
- const prior=withdrawReferenceFollowups(I);assert.equal(prior.documents.find(d=>d.id==='rit-asml').pages[2].heldCount,8);assert.equal(K.rows.length,3317);
+ const prior=withdrawReferenceFollowups(I);assert.equal(prior.documents.find(d=>d.id==='rit-asml').pages[2].heldCount,8);assert.equal(priorConceptRows.length,3317);
 });
 
 test('Fo20 and TEOS current qualified reference projections preserve complete action groups, exact labels and no invented source numbers',()=>{
@@ -150,7 +151,7 @@ test('Fo20 and TEOS current qualified reference projections preserve complete ac
  const [t5,d5]=get('amat-p5000-rit-teos',5);assert.deepEqual(t5.sourceStepNumbers,['6.5.1','6.5.2','6.5.3','6.5.4','6.5.5','6.6.1','6.6.2','6.6.3','6.6.4','6.6.5','6.7.2','6.7.3']);assert.match(d5.procedures.find(r=>r.number==='6.5.3').mark.text,/HX1.*Low/);assert.equal(d5.procedures.find(r=>r.number==='6.5.3').held,false,'complete source group does not demand arbitrary terminal punctuation');assert.match(d5.procedures.find(r=>r.number==='6.5.4').mark.text,/38°C.*100%/);assert.match(d5.procedures.find(r=>r.number==='6.5.5').mark.text,/Manual（手動）/);assert.match(d5.procedures.find(r=>r.number==='6.6.5').mark.text,/保持距離/);
  assert.match(d5.procedures.find(r=>r.number==='6.7.3').mark.text,/Start Load Chamber Pump Down/);
  for(const n of [8,10,12,14,18,31]){const row=t5.rows.find(r=>r.ordinal===n);assert.ok(row.sourceGroup);assert.equal(d5.note.split(row.translation).length-1,1);}
- const previous=withdrawReferenceFollowups(I);assert.equal(previous.documents.find(r=>r.id==='foamtec-20').pages[4].heldCount,5);assert.equal(K.rows.length,3317);
+ const previous=withdrawReferenceFollowups(I);assert.equal(previous.documents.find(r=>r.id==='foamtec-20').pages[4].heldCount,5);assert.equal(priorConceptRows.length,3317);
 });
 
 test('qualified Fo35 and OXS1 source notes add only missing accepted origins; OXS2 already exact and no damaged source or action is learned',()=>{
@@ -164,7 +165,7 @@ test('qualified Fo35 and OXS1 source notes add only missing accepted origins; OX
  }
  const fo=page('foamtec-35',1),fd=M.pageDraft(1,fo),owner=fo.rows.find(r=>r.ordinal===24),link=fo.rows.find(r=>r.ordinal===25);assert.deepEqual(owner.sourceGroup.memberOrdinals,[24,25]);assert.equal(link.linkedOwnerOrdinal,24);assert.equal(link.targetSHA,owner.targetSHA);assert.equal(fd.note.split(owner.translation).length-1,1);assert.match(owner.translation,/HT179028D.*角落及溝槽中的硬化沉積物/u);assert.equal(fo.rows.find(r=>r.ordinal===2).translation,'metal-etch-chamber-pm.doc');
  const ox=page('tel-oxs-appnote',1),od=M.pageDraft(1,ox);assert.equal(inc.scopes[1].reviewSHA,'633cc19341061e0897ff4ac8e17c5ad8ad58dc788fb099bb54cfccee38b11ee1');assert.equal(ox.rows.find(r=>r.ordinal===12).sectionHeading,true);assert.equal(ox.rows.find(r=>r.ordinal===8).translation,'清潔前');assert.match(od.note,/FoamTec.*預防保養套件零組件/u);assert.equal(page('tel-oxs-appnote',2).heldCount,0);
- assert.equal(K.rows.length,3317,'no new concept or operation data');withdrawReferenceFollowups(I);
+ assert.equal(priorConceptRows.length,3317,'no new concept or operation data');withdrawReferenceFollowups(I);
 });
 
 test('current qualified Cornell, RIT and two mounted Foamtec source notes close only exact missing owners, keeping Stepper6 held',()=>{
@@ -176,7 +177,7 @@ test('current qualified Cornell, RIT and two mounted Foamtec source notes close 
  const j=p('asml-cornell-job-programming',11);assert.equal(j.rows.find(r=>r.ordinal===1).sectionHeading,true);assert.match(M.pageDraft(11,j).note,/標記／影像合併曝光說明/);assert.match(M.pageDraft(11,j).note,/逐一取消勾選 Layer 0/);
  const r=p('rit-asml',4).rows.find(r=>r.ordinal===8);assert.equal(r.sectionHeading,true);assert.equal(r.step,undefined);
  const f=p('foamtec-18',5),owner=f.rows.find(r=>r.ordinal===14),link=f.rows.find(r=>r.ordinal===16);assert.deepEqual(owner.sourceGroup.memberOrdinals,[14,15,16]);assert.equal(link.linkedOwnerOrdinal,14);assert.equal(link.targetSHA,owner.targetSHA);assert.equal(M.pageDraft(5,f).note.split(owner.translation).length-1,1);
- assert.equal(K.rows.length,3317);withdrawReferenceFollowups(I);
+ assert.equal(priorConceptRows.length,3317);withdrawReferenceFollowups(I);
 });
 
 test('corrected cross-page timing, source-bound Stepper group and exact selected RIT Save complete only their reference members',()=>{
@@ -188,7 +189,7 @@ test('corrected cross-page timing, source-bound Stepper group and exact selected
  const p9=p('asml-cornell-stepper-training',9),g=p9.rows.find(r=>r.ordinal===1),last=p9.rows.find(r=>r.ordinal===2);assert.equal(last.linkedOwnerOrdinal,1);assert.equal(g.targetSHA,last.targetSHA);assert.match(g.translation,/120nm.*120 的奇數倍/);assert.match(g.translation,/透明圖層標記可能產生問題/);assert.equal(M.pageDraft(9,p9).note.split(g.translation).length-1,1);
  const r=p('rit-asml',2);for(const o of [15,16]){const literal=r.rows.find(x=>x.ordinal===o);assert.equal(literal.translation,'RIT');assert.equal(literal.route,'accepted-printed-literal');}assert.equal(r.procedures.length,0);assert.match(M.pageDraft(2,r).note,/1200A \+\/- 10%/);
  const bad=structuredClone(I);bad.documents.find(d=>d.id==='asml-cornell-stepper-training').pages[5].rows.find(r=>r.ordinal===0).crossPageSourceGroup.targetSHA='f'.repeat(64);assert.throws(()=>M.readCatalog(bad,R.digestText),/跨頁完整譯文指紋/);
- assert.equal(K.rows.length,3317);withdrawReferenceFollowups(I);
+ assert.equal(priorConceptRows.length,3317);withdrawReferenceFollowups(I);
 });
 
 test('Fo19 p5 selected Save and corrected UIC6 include only six missing approved source members, not new terms or guessed controls',()=>{
@@ -197,7 +198,7 @@ test('Fo19 p5 selected Save and corrected UIC6 include only six missing approved
  for(const s of inc.scopes){const page=p(s.sourceId,s.page);assert.equal(page.heldCount,0);assert.equal(page.heldSafetyCount,0);assert.deepEqual(page.procedures,s.priorProcedures);assert.equal(s.operationAuthority,false);for(const g of s.sourceGroups){const r=page.rows.find(r=>r.ordinal===g.ownerOrdinal);assert.equal(r.targetSHA,g.approvedTargetSHA);assert.equal(r.evidenceSHA,g.approvedOriginEvidenceSHA);}}
  const fo=p('foamtec-19',5);assert.equal(inc.scopes[0].reviewSHA,'e0f082f7f4dadd77ed54ac5bc4acd40bad9bca5ba5204c60a182f1deb6e3a1fa');assert.match(fo.rows.find(r=>r.ordinal===19).translation,/HT5790S.*總成.*石英視窗.*槽口.*真空密封面/);
  const u=p('uic-kla-p7',6),g=u.rows.find(r=>r.ordinal===0),link=u.rows.find(r=>r.ordinal===1);assert.deepEqual(g.sourceGroup.memberOrdinals,[0,1]);assert.equal(g.sourceGroup.sourceSHA,'c9b1422f987650ab47b69de0d3be95ee3500312e51214671298397d519ea65c2');assert.equal(g.targetSHA,'df04c1d48a86af9163a4bd270eaf5fc242e373b73429c65674e744223f8e7704');assert.equal(link.linkedOwnerOrdinal,0);assert.equal(g.step,undefined);assert.match(g.translation,/Calc.*重新計算先前選取的參數/);assert.equal(M.pageDraft(6,u).note.split(g.translation).length-1,1);assert.match(u.rows.find(r=>r.ordinal===4).translation,/參閱附錄/);
- assert.equal(K.rows.length,3317);withdrawReferenceFollowups(I);
+ assert.equal(priorConceptRows.length,3317);withdrawReferenceFollowups(I);
 });
 
 test('current qualified Fo06p4 and Arizona P15p8 extend only approved exact or independently equivalent source-reference rows',()=>{
@@ -206,7 +207,7 @@ test('current qualified Fo06p4 and Arizona P15p8 extend only approved exact or i
  for(const s of inc.scopes){const page=p(s.sourceId,s.page);assert.equal(page.heldCount,s.priorHeldCount-s.addedOrdinals.length);assert.equal(s.operationAuthority,false);assert.deepEqual(page.procedures,s.priorProcedures);assert.equal(s.addedStepCount,0);assert.equal(s.addedProcedureCount,0);for(const g of s.sourceGroups){const r=page.rows.find(r=>r.ordinal===g.ownerOrdinal);assert.equal(r.targetSHA,g.approvedTargetSHA);assert.equal(r.evidenceSHA,g.approvedOriginEvidenceSHA);if(g.equivalentPriorWording)assert.equal(r.currentEquivalentTargetSHA,g.currentObservedTargetSHA);else assert.equal(g.approvedTargetSHA,g.currentObservedTargetSHA);}}
  const f=p('foamtec-06',4);assert.equal(f.heldCount,0);assert.match(f.rows.find(r=>r.ordinal===5).translation,/HT4536D-10 360 Grit/);assert.match(f.rows.find(r=>r.ordinal===7).translation,/O 型環溝槽和孔洞/);assert.match(f.rows.find(r=>r.ordinal===9).translation,/HT4580DC3-1 800 Grit.*HT4513PDC3-1 1350 Grit.*FT901/);
  const z=p('kla-arizona-p15',8);assert.equal(z.heldCount,3);assert.equal(z.rows.find(r=>r.ordinal===9).translation,'探針施力');assert.equal(z.rows.find(r=>r.ordinal===10).translation,'接觸速度');assert.equal(z.rows.find(r=>r.ordinal===9).currentEquivalentTargetSHA,sha('探針力（Stylus Force）'));assert.equal(z.rows.find(r=>r.ordinal===10).currentEquivalentTargetSHA,sha('接觸速度（Contact Speed）'));assert.deepEqual([0,12,14].filter(n=>z.rows.some(r=>r.ordinal===n)),[],'unapproved metadata or original literal rows do not become new language associations');assert.deepEqual(z.procedures,[],'parameter labels are not invented operations');
- assert.equal(K.rows.length,3317);withdrawReferenceFollowups(I);
+ assert.equal(priorConceptRows.length,3317);withdrawReferenceFollowups(I);
 });
 
 test('independent Cornell and UIC source reference completion preserves original UI meaning and all existing group/procedure ownership',()=>{
@@ -217,6 +218,6 @@ test('independent Cornell and UIC source reference completion preserves original
  assert.equal(c1.rows.find(r=>r.ordinal===0).translation,'ASML 作業速查表');assert.match(c1.rows.find(r=>r.ordinal===2).translation,/作業定義.*修改作業/);
  assert.match(c9.rows.find(r=>r.ordinal===2).translation,/曝光.*<Enter>.*Apply.*Zero/);assert.match(c9.rows.find(r=>r.ordinal===4).translation,/Next.*Exit/);
  assert.match(c10.rows.find(r=>r.ordinal===2).translation,/零圖層.*Mark Exposure.*Layer 0.*Add/);assert.match(c10.rows.find(r=>r.ordinal===4).translation,/合併曝光（不建議）.*Single Mark.*下一頁/);
- assert.match(u5.rows.find(r=>r.ordinal===9).translation,/兩個量測游標.*整張曲線圖/);const prior=withdrawReferenceFollowups(I);assert.equal(K.rows.length,3317);
+ assert.match(u5.rows.find(r=>r.ordinal===9).translation,/兩個量測游標.*整張曲線圖/);const prior=withdrawReferenceFollowups(I);assert.equal(priorConceptRows.length,3317);
  const old=prior.documents.find(d=>d.id==='uic-kla-p7').pages[4];assert.deepEqual(u5.rows.filter(r=>r.ordinal<9).map(r=>r.targetSHA),old.rows.map(r=>r.targetSHA),'existing group members remain exact, not fragment replacements');
 });

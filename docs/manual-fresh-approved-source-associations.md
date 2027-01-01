@@ -86,3 +86,14 @@ The corrected Cornell Stepper p6 and verified p9 source references plus the sele
 
 ### Current Fo19 selected Save and corrected UIC6
 Six previously missing source-reference members are now independently qualified: Fo19 p5 ordinals 14, 15 and 19 match the existing positive source targets and archived exact selected Save; UIC6 ordinals 0 and 1 are one approved Calc instruction with retained equivalent current wording, and ordinal 4 is the existing Appendix reference. No new term, concept, claimed action, photo or inferred control relationship is introduced. Existing verified procedures remain unchanged; neither the fragment “locations” nor newly captured graphic journals are promoted to independent knowledge.
+
+### Fo14 page 2 bucket-lid contextual note
+
+The existing PDF source draft already contains the exact source/target pair,
+so it is not inserted again or re-rendered. Current independent normal Save
+and exact reopened selected page evidence confirms the complete native source
+member 18 (raw indices 64, 66, 67). Add only this missing source-scoped concept:
+the original note describes the lid as a more stable base or a secure top
+that prevents spills. Both are contextual conditions/results, not new field
+operations or evidence that an operation happened. No new raw source text,
+photo, whole-document approval, or unrelated held source is imported.

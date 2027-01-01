@@ -218,3 +218,16 @@ test('independently qualified current four source revisions replace exact stale 
  assert.ok(lookup.browse({sourceId:'foamtec-12',query:'氟化鋁殘留物',limit:100}).items.some(x=>x.page===4&&x.ordinal===10&&x.operationAuthority===false));
  assert.ok(lookup.browse({sourceId:'foamtec-28',query:'HT4790',limit:100}).items.some(x=>x.page===1&&x.ordinal===20&&x.operationAuthority===false));assert.ok(I.manualDraftCompatibility.additionalSourceProofPackSHAs.includes('45b717b0fa20cf7e8111dab19a8dd856fafa7df2bd2311f1b275ae66b6a60724'));
 });
+
+test('Fo14 p2 bucket-lid note adds one exact current source concept, never an operation or whole-page approval',()=>{
+ const rows=I.rows.filter(r=>r.sourceId==='foamtec-14'&&r.page===2&&r.ordinal===18);assert.equal(rows.length,1);const r=rows[0];
+ assert.equal(r.sourceSHA256,'b853f57aec9a9d54eaf6ab23e779e30996329f04f61747389a8963c5c8ac8263');
+ assert.equal(r.translationSHA256,'4e991d96d01429558f89affbcfc765fc26dbf37b869b523aef97ad604be15f44');
+ assert.equal(r.evidenceSHA,'2b2d86b97cdcf6ed2fd7d84fd627772fa8a3f260974f5f3186dcd0b0d1f14428');
+ assert.deepEqual(r.sourceOrigin.members[0].rawNativeIndices,[64,66,67]);assert.equal(r.sourceOrigin.sourceOnly,true);
+ assert.equal(r.operationAuthority,false);assert.equal(r.step,null);assert.ok(r.roles.every(x=>x.kind==='condition'||x.kind==='result'));
+ const lookup=K.createLookup(I,L);assert.ok(lookup.browse({sourceId:'foamtec-14',query:'防止液體溢漏'}).items.some(x=>x.page===2&&x.ordinal===18&&!x.operationAuthority));
+ const draft=require('../builtin-manual-pdf-source-drafts.json').documents.find(d=>d.id==='foamtec-14').pages[1];
+ assert.equal(draft.rows.find(x=>x.ordinal===18).targetSHA,r.translationSHA256);assert.equal(draft.heldCount,1,'other incomplete source remains held');
+ assert.equal(r.source,undefined);assert.equal(r.translation,undefined);
+});
