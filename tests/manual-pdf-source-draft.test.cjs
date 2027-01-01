@@ -40,3 +40,14 @@ test('real source numbered native operation groups are separate from the origina
  const html=C.exportHTML(doc);assert.match(html,/<h2>來源附錄/);assert.doesNotMatch(html,/<h2>\d+．來源附錄/);
  mark.text+=' edited';assert.equal(C.teachingGeometry(mark,step.marks,step.w,step.h,mark.customNumber).automatic,false);
 });
+test('default SOP presentation exports documented procedure and a source safety/review outline, not the complete manual attachment',()=>{
+ const cat=M.readCatalog(I,R.digestText),d=I.documents.find(r=>r.id==='foamtec-17'),known=cat.page(d,3),draft=M.pageDraft(3,known),fake={...draft,sha:'a'.repeat(64),data:'data:image/png;base64,AAAA',w:1224,h:1584,sourceManual:{sourceSHA:d.sourceSHA,page:3,pageCount:4,sourceId:d.id,imageSHA:'a'.repeat(64),sourceOnly:true,operationAuthority:false,automaticStore:false},crops:{}};
+ for(const [i,q] of M.cropPlans(draft).entries()){const b=M.cropPixels(q.rect,fake.w,fake.h);fake.crops[q.key]={sha:sha('crop'+i),data:fake.data,w:b.w,h:b.h,pixelRect:b};}
+ const doc=C.fresh();M.addToDocument(doc,{pages:[fake]},C);const output=M.exportProjection(doc);
+ assert.ok(output.steps.some(s=>s.sourceManual.kind==='review'));assert.ok(output.steps.some(s=>s.sourceManual.kind==='procedure'));
+ assert.equal(output.steps.some(s=>s.sourceManual.kind==='reference'),false);assert.match(output.steps[0].note,/待核對/);assert.match(output.steps[0].note,/原始頁面/);
+ assert.ok(doc.steps.some(s=>s.sourceManual.kind==='reference'));assert.equal(M.exportProjection(doc,{includeAppendix:true}),doc);
+ const only=C.fresh(),unknown=M.pageDraft(1,null,'Reference only');
+ M.addToDocument(only,{pages:[{...unknown,sha:'b'.repeat(64),data:fake.data,w:300,h:300,sourceManual:{sourceSHA:'b'.repeat(64),page:1,pageCount:1,sourceId:null,imageSHA:'b'.repeat(64),held:true,sourceOnly:true,operationAuthority:false,automaticStore:false}}]},C);
+ const ref=M.exportProjection(only);assert.equal(ref.steps.length,1);assert.equal(ref.steps[0].kind,'text');assert.match(ref.steps[0].note,/不推定操作/);assert.match(ref.steps[0].note,/Reference only/);
+});

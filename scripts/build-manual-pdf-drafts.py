@@ -1,6 +1,6 @@
 """Build target-only current source references from independently accepted public relations.
 No PDF reading, no OCR, no raw source prose or image output."""
-import argparse,collections,hashlib,json,math
+import argparse,collections,hashlib,json,math,re
 from pathlib import Path
 ap=argparse.ArgumentParser()
 for name in ['source-index','knowledge','baseline','pack','associations','literal-pins','output']:
@@ -22,6 +22,7 @@ for r in association['pairs']:
 concepts={(r['sourceId'],r['page'],r['sourceSHA256'],r['translationSHA256']):r for r in knowledge['rows']}
 literals=read(a.literal_pins);assert literals['schema']=='exact-existing-printed-literal-policy-v1' and literals['packSHA']==H(a.pack.read_bytes());literal={(r['edition'],r['page'],r['sourceSHA']):r['role'] for r in literals['pins']}
 targets={};docs=[];counts=collections.Counter()
+safety=re.compile(r'\b(?:warning|caution|danger|safety|important|never|must|shall|do not|not allowed|only after|lockout|before proceeding|unless|until|required)\b',re.I)
 def rect(unit,view):
  # PDF.js native extraction coordinates are original PDF units. Normalize
  # using exact stored affine source page transform, not painted target pixels.
@@ -44,7 +45,7 @@ for d in index:
   shape=H(J(units))==p['nativeSourceSHA']
   baseline=collections.Counter(tuple(r) for r in eps.get(n,{}).get('bodyMembers',[]))
   step_pins={st['sourceSHA']:st for st in p['steps'] if shape and st['ordinal']<len(units) and H(units[st['ordinal']])==st['sourceSHA'] and units.count(units[st['ordinal']])==1}
-  rows=[];held=0
+  rows=[];held=0;heldSafety=0
   for i,(s,z) in enumerate(zip(b['lines'],b['result'])):
    sh,zh=H(s),H(z);key=(edition,n,sh);concept=(id,n,sh,zh)
    old=baseline[(sh,zh)]>0;baseline[(sh,zh)]-=1
@@ -63,9 +64,10 @@ for d in index:
    # Same exact concept/source occurrence remains mandatory where the source
    # had an explicit verified concept, not a generic glossary extrapolation.
    if not ok:
-    held+=1;counts['baselineConflict' if not old else 'unapprovedLiteral' if s==z else 'ambiguousTarget']+=1;continue
+    held+=1;heldSafety+=bool(safety.search(s));counts['baselineConflict' if not old else 'unapprovedLiteral' if s==z else 'ambiguousTarget']+=1;continue
    targets[zh]=z;counts[route]+=1
    row={'ordinal':i,'sourceSHA':sh,'targetSHA':zh,'evidenceSHA':evidence,'route':route}
+   if safety.search(s):row['safetyReference']=True
    if (id,n,sh,zh) in concepts:
     row['conceptRoles']=list(dict.fromkeys(q['kind'] for q in concepts[concept]['roles']));counts['concept']+=1
    if shape and units.count(s)==1:
@@ -109,7 +111,7 @@ for d in index:
       photo.append({'figure':str(f['figure']),'rect':crop,'assetSHA':f['assetSHA'],'evidenceSHA':lineage['sourcePhotoReviewSHA']})
      if len(photo)==2:group['photos'].extend(photo)
     procedures.append(group);counts['procedureGroups']+=1;counts['exactPhotos']+=len(group['photos'])
-  pages.append({'page':n,'nativeSourceSHA':p['nativeSourceSHA'],'sourceCount':len(b['lines']),'heldCount':held,'sourceGeometryBound':shape,'view':[native['view']['width'],native['view']['height'],native['view']['rotation']],'rows':rows,'procedures':procedures})
+  pages.append({'page':n,'nativeSourceSHA':p['nativeSourceSHA'],'sourceCount':len(b['lines']),'heldCount':held,'heldSafetyCount':heldSafety,'sourceGeometryBound':shape,'view':[native['view']['width'],native['view']['height'],native['view']['rotation']],'rows':rows,'procedures':procedures})
   counts['pages']+=1;counts['rows']+=len(rows);counts['held']+=held;counts['pagesWithRows']+=bool(rows)
  docs.append({'id':id,'sourceSHA':edition,'bytes':d['sourceBytes'],'pages':pages})
 out={'schema':'manual-pdf-source-draft-v1','operationAuthority':False,'automaticStore':False,'ledgerSHA':knowledge['ledgerSHA'],'sourceIndexSHA':H(a.source_index.read_bytes()),'knowledgeSHA':H(a.knowledge.read_bytes()),'associationSHA':H(a.associations.read_bytes()),'baselineSHA':H(a.baseline.read_bytes()),'literalPinsSHA':H(a.literal_pins.read_bytes()),'targets':targets,'documents':docs}

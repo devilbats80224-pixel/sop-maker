@@ -16,7 +16,7 @@ function pdf(){
   assert.match(await page.locator('#note').inputValue(),/未核對的 PDF 原文參考/);
   assert.equal(await page.locator('#shot').evaluate(x=>x.naturalWidth),400);assert.equal(await page.locator('#mark-list .mark-row').count(),0);
   assert.equal(await page.locator('#ocr-all').isVisible(),false);assert.deepEqual(outside,[]);assert.ok(requests.some(u=>u.includes('pdf.worker.min.mjs')));
-  await page.locator('#note').fill('可編輯的原始頁面');const downloaded=page.waitForEvent('download');await page.locator('#export-format').selectOption('html');await page.locator('#export').click();const d=await downloaded;const html=await fs.promises.readFile(await d.path(),'utf8');assert.match(html,/可編輯的原始頁面/);assert.match(html,/data:image\/png/);
+  await page.locator('#note').fill('可編輯的原始頁面');await page.locator('#manual-appendix').check();const downloaded=page.waitForEvent('download');await page.locator('#export-format').selectOption('html');await page.locator('#export').click();const d=await downloaded;const html=await fs.promises.readFile(await d.path(),'utf8');assert.match(html,/可編輯的原始頁面/);assert.match(html,/data:image\/png/);
  }finally{await browser.close();}}}finally{server.close();}
  console.log('actual Chromium + WebKit local PDF import, original page, editable note, lazy reader, export and zero outside requests passed');
 })().catch(e=>{console.error(e);process.exitCode=1;});
