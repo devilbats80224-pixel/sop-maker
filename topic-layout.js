@@ -188,7 +188,21 @@ function jointImagePages(topic,media,rows,{width,height,measure,heading=48,gap=1
  for(const r of rows){const id=(r.imageIds||[]).find(x=>ids.has(x))||media[0]?.id;if(id)owned.get(id).push(r);}
  // Intentionally text-only authored topics are the only pages without media.
  if(!media.length)return planTextPages(topic,{width,height,measure,heading}).map(p=>({...p,media:[]}));
- for(const s of media){
+ const rowPanelGroup=s=>s.sourceFunction?.essentialPanelSource&&s.sourceFunction?.placementTargets?.find(q=>q.sourceResultProof?.kind==='source-result-row-visible-segment')?.sourceResultProof.originalResultFrameSHA;
+ // All genuine supplemental views of one record belong on a single
+ // readable panel page when the measured source/text fits. Evaluate the
+ // actual possible column arrangements and one common scale: no fixed
+ // count, no per-strip stretch and no repeated source viewport background.
+ function sourceRowPanelPage(group){
+  const local=group.map(s=>owned.get(s.id)),n=group.length;if(n<2||local.some(r=>!r?.length))return null;let best=null;
+  for(let k=1;k<=n;k++){const colWidth=(width-gap*(k-1))/k;if(!(colWidth>0))break;const groups=[];for(let i=0;i<k;i++){const start=Math.floor(i*n/k),end=Math.floor((i+1)*n/k),ss=group.slice(start,end),rr=local.slice(start,end).flat();const noteHeight=rr.reduce((v,r)=>v+measure(rowText(r),colWidth)+8,0),h=ss.reduce((v,s)=>v+s.h,0),available=height-heading-noteHeight-gap*ss.length;if(!(available>0)){groups.length=0;break;}groups.push({ss,rr,noteHeight,scale:Math.min(...ss.map(s=>colWidth/s.w),available/h)});}
+   if(groups.length!==k)continue;const scale=Math.min(...groups.map(v=>v.scale));if(!(scale>0))continue;if(!best||scale>best.scale)best={groups,scale,colWidth};}
+  if(!best)return null;
+  const p=page(),columns=[];let x=0;
+  for(const g of best.groups){const ms=g.ss.map(s=>({id:s.id,scale:best.scale,width:s.w*best.scale,height:s.h*best.scale,numbers:(owned.get(s.id)||[]).filter(r=>r.number>0).map(r=>r.number),step:s}));columns.push({x,width:best.colWidth,steps:g.rr,media:ms});p.steps.push(...g.rr);p.media.push(...ms);p.images.push(...ms.map(v=>({...v,step:undefined})));p.heightUsed=Math.max(p.heightUsed,heading+g.noteHeight+ms.reduce((v,m)=>v+m.height+gap,0));x+=best.colWidth+gap;}
+  if(columns.length>1)p.columns=columns;return p;
+ }
+ for(let mi=0;mi<media.length;mi++){const s=media[mi],key=rowPanelGroup(s);if(key){let end=mi+1;while(end<media.length&&rowPanelGroup(media[end])===key)end++;const panelPage=sourceRowPanelPage(media.slice(mi,end));if(panelPage){flush();pages.push(panelPage);mi=end-1;continue;}}
   let local=owned.get(s.id);
   if(!local.length){const context=rows.find(r=>r.imageIds?.includes(s.id));local=[{rowId:'context:'+s.id,number:context?.number??null,action:context?.result||context?.action||'核對本頁原始畫面；未確認的操作不作指令。',result:'',role:'summary',imageIds:[s.id],displayOnly:true}];}
   const originals=new Map(local.map(r=>[r.rowId,r])),atoms=atomsFor(local),cap=Math.min(1,width/s.w,maxBody/s.h),preferred=cap*s.h,n=atoms.length,best=Array(n+1).fill(Infinity),next=Array(n).fill(-1);best[n]=0;
