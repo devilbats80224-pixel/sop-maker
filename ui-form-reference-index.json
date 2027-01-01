@@ -4681,7 +4681,32 @@
             "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
             "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
             "priorFrameSHA": "89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a"
-          }
+          },
+          "exactResultPresentation": [
+            {
+              "sourceFrameSHA": "89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a",
+              "priorText": "已記錄發放",
+              "ownerRect": {
+                "x": 0.81649169921875,
+                "y": 0.498,
+                "w": 0.0957763671875,
+                "h": 0.031
+              },
+              "text": "最新紀錄：已記錄發放",
+              "instruction": "查看「4. 掃描紀錄」最上面一筆，結果欄顯示綠色「已記錄為發放」。",
+              "proof": {
+                "kind": "latest-source-result-cell",
+                "sourceFrameSHA": "89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a",
+                "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                "resultText": "已記錄為發放",
+                "colorRGB": "15803d",
+                "coloredGlyphPixels": 55,
+                "latestRowOrdinal": 1,
+                "logCount": 1,
+                "priorInlineResult": "已記錄為發放"
+              }
+            }
+          ]
         },
         {
           "id": "duplicate-ready",
@@ -5179,7 +5204,32 @@
             "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
             "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
             "priorFrameSHA": "0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed"
-          }
+          },
+          "exactResultPresentation": [
+            {
+              "sourceFrameSHA": "0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed",
+              "priorText": "重複掃描",
+              "ownerRect": {
+                "x": 0.81649169921875,
+                "y": 0.47,
+                "w": 0.0957763671875,
+                "h": 0.0285
+              },
+              "text": "最新紀錄：重複掃描",
+              "instruction": "查看「4. 掃描紀錄」最上面一筆，結果欄顯示橙色「重複掃描」。",
+              "proof": {
+                "kind": "latest-source-result-cell",
+                "sourceFrameSHA": "0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed",
+                "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                "resultText": "重複掃描",
+                "colorRGB": "a16207",
+                "coloredGlyphPixels": 43,
+                "latestRowOrdinal": 1,
+                "logCount": 2,
+                "priorInlineResult": "重複掃描"
+              }
+            }
+          ]
         },
         {
           "id": "unknown-ready",
@@ -5671,7 +5721,32 @@
             "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
             "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
             "priorFrameSHA": "7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419"
-          }
+          },
+          "exactResultPresentation": [
+            {
+              "sourceFrameSHA": "7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419",
+              "priorText": "查無或未啟用",
+              "ownerRect": {
+                "x": 0.7536376953125,
+                "y": 0.439,
+                "w": 0.16309814453125,
+                "h": 0.031
+              },
+              "text": "最新紀錄：查無或未啟用",
+              "instruction": "查看「4. 掃描紀錄」最上面一筆，結果欄顯示紅色「名單中找不到或該列未啟用」。",
+              "proof": {
+                "kind": "latest-source-result-cell",
+                "sourceFrameSHA": "7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419",
+                "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                "resultText": "名單中找不到或該列未啟用",
+                "colorRGB": "b91c1c",
+                "coloredGlyphPixels": 169,
+                "latestRowOrdinal": 1,
+                "logCount": 3,
+                "priorInlineResult": "名單中找不到或該列未啟用"
+              }
+            }
+          ]
         }
       ],
       "transitions": [
@@ -6013,6 +6088,11 @@
               "sha": "5bd8a77b22f8b4177fc2f1b1d6bb9bd1ff1758d7c2bea6e8050df9cbd2605f28",
               "width": 390,
               "height": 844
+            },
+            {
+              "sha": "7b709137c2905532091964ac3c01a9cd7de410fa5da7d05b08ab47407413cb7a",
+              "width": 390,
+              "height": 844
             }
           ],
           "protectedRegions": [
@@ -6159,7 +6239,50 @@
             "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
             "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
             "priorFrameSHA": "5bd8a77b22f8b4177fc2f1b1d6bb9bd1ff1758d7c2bea6e8050df9cbd2605f28"
-          }
+          },
+          "exactResultPresentation": [
+            {
+              "sourceFrameSHA": "7b709137c2905532091964ac3c01a9cd7de410fa5da7d05b08ab47407413cb7a",
+              "priorText": "已記錄發放",
+              "ownerRect": {
+                "x": 0.576161858974359,
+                "y": 0.5460789395734598,
+                "w": 0.23333333333333334,
+                "h": 0.03672985781990521
+              },
+              "text": "最新紀錄：已記錄發放",
+              "instruction": "往下找到「4. 掃描紀錄」，表格向右滑至「結果」欄，查看最上方最新一筆：綠色「已記錄為發放」。",
+              "proof": {
+                "kind": "latest-source-result-cell",
+                "sourceFrameSHA": "7b709137c2905532091964ac3c01a9cd7de410fa5da7d05b08ab47407413cb7a",
+                "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                "resultText": "已記錄為發放",
+                "colorRGB": "rgb(21, 128, 61)",
+                "latestRowOrdinal": 1,
+                "logCount": 1,
+                "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590"
+              }
+            },
+            {
+              "sourceFrameSHA": "7b709137c2905532091964ac3c01a9cd7de410fa5da7d05b08ab47407413cb7a",
+              "priorText": "總數增加1",
+              "ownerRect": {
+                "x": 0.3305689102564103,
+                "y": 0.009941498815165878,
+                "w": 0.42788461538461536,
+                "h": 0.032582938388625596
+              },
+              "text": "總數增加1",
+              "instruction": "再核對上方發放總數。",
+              "proof": {
+                "kind": "source-summary-secondary",
+                "sourceFrameSHA": "7b709137c2905532091964ac3c01a9cd7de410fa5da7d05b08ab47407413cb7a",
+                "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590",
+                "ownerText": "發放總數（本月臂章）：\n        1"
+              }
+            }
+          ]
         },
         {
           "id": "duplicate-ready",
@@ -6325,6 +6448,11 @@
               "sha": "da0d0fc0cef98c128a7cafc32e1f66baee851e6ecce2f94cf39a74dcb03b4055",
               "width": 390,
               "height": 844
+            },
+            {
+              "sha": "a5fdf479a2889593349366ed7db479193ce1abd039681d8a497c9fc47a4421bc",
+              "width": 390,
+              "height": 844
             }
           ],
           "protectedRegions": [
@@ -6471,7 +6599,42 @@
             "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
             "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
             "priorFrameSHA": "da0d0fc0cef98c128a7cafc32e1f66baee851e6ecce2f94cf39a74dcb03b4055"
-          }
+          },
+          "exactResultPresentation": [
+            {
+              "sourceFrameSHA": "a5fdf479a2889593349366ed7db479193ce1abd039681d8a497c9fc47a4421bc",
+              "priorText": "重複掃描",
+              "ownerRect": {
+                "x": 0.576161858974359,
+                "y": 0.5294912618483413,
+                "w": 0.23333333333333334,
+                "h": 0.03376777251184834
+              },
+              "text": "最新紀錄：重複掃描",
+              "instruction": "往下找到「4. 掃描紀錄」，表格向右滑至「結果」欄，查看最上方最新一筆：橙色「重複掃描」。發放總數維持1。",
+              "proof": {
+                "kind": "latest-source-result-cell",
+                "sourceFrameSHA": "a5fdf479a2889593349366ed7db479193ce1abd039681d8a497c9fc47a4421bc",
+                "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                "resultText": "重複掃描",
+                "colorRGB": "rgb(161, 98, 7)",
+                "latestRowOrdinal": 1,
+                "logCount": 2,
+                "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590"
+              }
+            },
+            {
+              "sourceFrameSHA": "a5fdf479a2889593349366ed7db479193ce1abd039681d8a497c9fc47a4421bc",
+              "priorText": "總數未增加",
+              "visible": false,
+              "proof": {
+                "kind": "source-summary-secondary",
+                "sourceFrameSHA": "a5fdf479a2889593349366ed7db479193ce1abd039681d8a497c9fc47a4421bc",
+                "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590",
+                "actualCount": "1"
+              }
+            }
+          ]
         },
         {
           "id": "unknown-ready",
@@ -6637,6 +6800,11 @@
               "sha": "7d684b84b3bfcad861df3f508cf4bb72b55c3b8b8216e4fd3cf51fe4df6bffae",
               "width": 390,
               "height": 844
+            },
+            {
+              "sha": "938061117d4c9afd84ab2b89ec05958e8cbdf623db372f14610046d7610fe93e",
+              "width": 390,
+              "height": 844
             }
           ],
           "protectedRegions": [
@@ -6783,7 +6951,42 @@
             "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
             "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
             "priorFrameSHA": "7d684b84b3bfcad861df3f508cf4bb72b55c3b8b8216e4fd3cf51fe4df6bffae"
-          }
+          },
+          "exactResultPresentation": [
+            {
+              "sourceFrameSHA": "938061117d4c9afd84ab2b89ec05958e8cbdf623db372f14610046d7610fe93e",
+              "priorText": "查無或未啟用",
+              "ownerRect": {
+                "x": 0.37680288461538464,
+                "y": 0.5105339158767772,
+                "w": 0.43333333333333335,
+                "h": 0.03672985781990521
+              },
+              "text": "最新紀錄：查無或未啟用",
+              "instruction": "往下找到「4. 掃描紀錄」，表格向右滑至「結果」欄，查看最上方最新一筆：紅色「名單中找不到或該列未啟用」。發放總數維持1。",
+              "proof": {
+                "kind": "latest-source-result-cell",
+                "sourceFrameSHA": "938061117d4c9afd84ab2b89ec05958e8cbdf623db372f14610046d7610fe93e",
+                "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                "resultText": "名單中找不到或該列未啟用",
+                "colorRGB": "rgb(185, 28, 28)",
+                "latestRowOrdinal": 1,
+                "logCount": 3,
+                "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590"
+              }
+            },
+            {
+              "sourceFrameSHA": "938061117d4c9afd84ab2b89ec05958e8cbdf623db372f14610046d7610fe93e",
+              "priorText": "總數未增加",
+              "visible": false,
+              "proof": {
+                "kind": "source-summary-secondary",
+                "sourceFrameSHA": "938061117d4c9afd84ab2b89ec05958e8cbdf623db372f14610046d7610fe93e",
+                "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590",
+                "actualCount": "1"
+              }
+            }
+          ]
         },
         {
           "id": "mobile-ready-0",
@@ -29451,14 +29654,46 @@
             "marks": [
               {
                 "rect": {
-                  "x": 0.0328125,
-                  "y": 0.327,
-                  "w": 0.578125,
-                  "h": 0.018
+                  "x": 0.81649169921875,
+                  "y": 0.498,
+                  "w": 0.0957763671875,
+                  "h": 0.031
                 },
-                "text": "已記錄發放",
-                "instruction": "結果顯示已記錄為發放，發放總數增加1；這是網頁紀錄，不代表實物已交付。",
-                "kind": "status"
+                "text": "最新紀錄：已記錄發放",
+                "instruction": "查看「4. 掃描紀錄」最上面一筆，結果欄顯示綠色「已記錄為發放」。",
+                "kind": "status",
+                "sourceInstructionOverride": true,
+                "sourceOwnerRelocation": {
+                  "kind": "exact-source-latest-result",
+                  "priorRect": {
+                    "x": 0.0328125,
+                    "y": 0.327,
+                    "w": 0.578125,
+                    "h": 0.018
+                  },
+                  "ownerRect": {
+                    "x": 0.81649169921875,
+                    "y": 0.498,
+                    "w": 0.0957763671875,
+                    "h": 0.031
+                  },
+                  "sourceFrameSHA": "89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a",
+                  "proof": {
+                    "kind": "latest-source-result-cell",
+                    "sourceFrameSHA": "89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a",
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "resultText": "已記錄為發放",
+                    "colorRGB": "15803d",
+                    "coloredGlyphPixels": 55,
+                    "latestRowOrdinal": 1,
+                    "logCount": 1,
+                    "priorInlineResult": "已記錄為發放"
+                  }
+                },
+                "sourceTextMigration": {
+                  "priorText": "已記錄發放",
+                  "sourceFrameSHA": "89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a"
+                }
               },
               {
                 "rect": {
@@ -29697,10 +29932,10 @@
               "h": 0.0285
             },
             {
-              "x": 0.0328125,
-              "y": 0.327,
-              "w": 0.578125,
-              "h": 0.018
+              "x": 0.81649169921875,
+              "y": 0.498,
+              "w": 0.0957763671875,
+              "h": 0.031
             },
             {
               "x": 0.70814208984375,
@@ -29721,10 +29956,10 @@
             "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
             "essentialRegions": [
               {
-                "x": 0.0328125,
-                "y": 0.327,
-                "w": 0.578125,
-                "h": 0.018
+                "x": 0.81649169921875,
+                "y": 0.498,
+                "w": 0.0957763671875,
+                "h": 0.031
               },
               {
                 "x": 0.70814208984375,
@@ -30057,14 +30292,46 @@
             "marks": [
               {
                 "rect": {
-                  "x": 0.0328125,
-                  "y": 0.299,
-                  "w": 0.578125,
-                  "h": 0.018
+                  "x": 0.81649169921875,
+                  "y": 0.47,
+                  "w": 0.0957763671875,
+                  "h": 0.0285
                 },
-                "text": "重複掃描",
-                "instruction": "結果顯示重複掃描，發放總數未增加。",
-                "kind": "status"
+                "text": "最新紀錄：重複掃描",
+                "instruction": "查看「4. 掃描紀錄」最上面一筆，結果欄顯示橙色「重複掃描」。",
+                "kind": "status",
+                "sourceInstructionOverride": true,
+                "sourceOwnerRelocation": {
+                  "kind": "exact-source-latest-result",
+                  "priorRect": {
+                    "x": 0.0328125,
+                    "y": 0.299,
+                    "w": 0.578125,
+                    "h": 0.018
+                  },
+                  "ownerRect": {
+                    "x": 0.81649169921875,
+                    "y": 0.47,
+                    "w": 0.0957763671875,
+                    "h": 0.0285
+                  },
+                  "sourceFrameSHA": "0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed",
+                  "proof": {
+                    "kind": "latest-source-result-cell",
+                    "sourceFrameSHA": "0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed",
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "resultText": "重複掃描",
+                    "colorRGB": "a16207",
+                    "coloredGlyphPixels": 43,
+                    "latestRowOrdinal": 1,
+                    "logCount": 2,
+                    "priorInlineResult": "重複掃描"
+                  }
+                },
+                "sourceTextMigration": {
+                  "priorText": "重複掃描",
+                  "sourceFrameSHA": "0906ac080ef38a916b04eee17330cf0879fe000edf57bc6d5bdc8661b7c8e7ed"
+                }
               },
               {
                 "rect": {
@@ -30297,10 +30564,10 @@
               "h": 0.0285
             },
             {
-              "x": 0.0328125,
-              "y": 0.299,
-              "w": 0.578125,
-              "h": 0.018
+              "x": 0.81649169921875,
+              "y": 0.47,
+              "w": 0.0957763671875,
+              "h": 0.0285
             },
             {
               "x": 0.70814208984375,
@@ -30321,10 +30588,10 @@
             "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
             "essentialRegions": [
               {
-                "x": 0.0328125,
-                "y": 0.299,
-                "w": 0.578125,
-                "h": 0.018
+                "x": 0.81649169921875,
+                "y": 0.47,
+                "w": 0.0957763671875,
+                "h": 0.0285
               },
               {
                 "x": 0.70814208984375,
@@ -30651,14 +30918,46 @@
             "marks": [
               {
                 "rect": {
-                  "x": 0.0328125,
-                  "y": 0.268,
-                  "w": 0.578125,
-                  "h": 0.018
+                  "x": 0.7536376953125,
+                  "y": 0.439,
+                  "w": 0.16309814453125,
+                  "h": 0.031
                 },
-                "text": "查無或未啟用",
-                "instruction": "結果顯示名單中找不到或該列未啟用，發放總數未增加；不能據此斷定是哪種原因。",
-                "kind": "status"
+                "text": "最新紀錄：查無或未啟用",
+                "instruction": "查看「4. 掃描紀錄」最上面一筆，結果欄顯示紅色「名單中找不到或該列未啟用」。",
+                "kind": "status",
+                "sourceInstructionOverride": true,
+                "sourceOwnerRelocation": {
+                  "kind": "exact-source-latest-result",
+                  "priorRect": {
+                    "x": 0.0328125,
+                    "y": 0.268,
+                    "w": 0.578125,
+                    "h": 0.018
+                  },
+                  "ownerRect": {
+                    "x": 0.7536376953125,
+                    "y": 0.439,
+                    "w": 0.16309814453125,
+                    "h": 0.031
+                  },
+                  "sourceFrameSHA": "7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419",
+                  "proof": {
+                    "kind": "latest-source-result-cell",
+                    "sourceFrameSHA": "7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419",
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "resultText": "名單中找不到或該列未啟用",
+                    "colorRGB": "b91c1c",
+                    "coloredGlyphPixels": 169,
+                    "latestRowOrdinal": 1,
+                    "logCount": 3,
+                    "priorInlineResult": "名單中找不到或該列未啟用"
+                  }
+                },
+                "sourceTextMigration": {
+                  "priorText": "查無或未啟用",
+                  "sourceFrameSHA": "7c91ce42664335d17433d5741e0729a246eca4f870c1e29cf70de1c222a4e419"
+                }
               },
               {
                 "rect": {
@@ -30891,10 +31190,10 @@
               "h": 0.0285
             },
             {
-              "x": 0.0328125,
-              "y": 0.268,
-              "w": 0.578125,
-              "h": 0.018
+              "x": 0.7536376953125,
+              "y": 0.439,
+              "w": 0.16309814453125,
+              "h": 0.031
             },
             {
               "x": 0.70814208984375,
@@ -30915,10 +31214,10 @@
             "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
             "essentialRegions": [
               {
-                "x": 0.0328125,
-                "y": 0.268,
-                "w": 0.578125,
-                "h": 0.018
+                "x": 0.7536376953125,
+                "y": 0.439,
+                "w": 0.16309814453125,
+                "h": 0.031
               },
               {
                 "x": 0.70814208984375,
@@ -31797,14 +32096,46 @@
             "marks": [
               {
                 "rect": {
-                  "x": 0.0328125,
-                  "y": 0.798,
-                  "w": 0.578125,
-                  "h": 0.018
+                  "x": 0.7536376953125,
+                  "y": 0.969,
+                  "w": 0.16309814453125,
+                  "h": 0.031
                 },
-                "text": "確認修正後紀錄結果",
-                "instruction": "查看本筆軟體結果；不可據此推定實物狀態。",
-                "kind": "status"
+                "text": "最新紀錄：已記錄發放",
+                "instruction": "查看「4. 掃描紀錄」最上面一筆，結果欄顯示綠色「已記錄為發放」。",
+                "kind": "status",
+                "sourceInstructionOverride": true,
+                "sourceOwnerRelocation": {
+                  "kind": "exact-source-latest-result",
+                  "priorRect": {
+                    "x": 0.0328125,
+                    "y": 0.798,
+                    "w": 0.578125,
+                    "h": 0.018
+                  },
+                  "ownerRect": {
+                    "x": 0.7536376953125,
+                    "y": 0.969,
+                    "w": 0.16309814453125,
+                    "h": 0.031
+                  },
+                  "sourceFrameSHA": "a31bf37e18f97c9bcbb78409d3dfe7df3fa2f00c23fc192b9018784eb8852e2b",
+                  "proof": {
+                    "kind": "latest-source-result-cell",
+                    "sourceFrameSHA": "a31bf37e18f97c9bcbb78409d3dfe7df3fa2f00c23fc192b9018784eb8852e2b",
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "resultText": "已記錄為發放",
+                    "colorRGB": "15803d",
+                    "coloredGlyphPixels": 56,
+                    "latestRowOrdinal": 1,
+                    "logCount": 4,
+                    "priorInlineResult": "已記錄為發放"
+                  }
+                },
+                "sourceTextMigration": {
+                  "priorText": "確認修正後紀錄結果",
+                  "sourceFrameSHA": "a31bf37e18f97c9bcbb78409d3dfe7df3fa2f00c23fc192b9018784eb8852e2b"
+                }
               },
               {
                 "rect": {
@@ -32049,10 +32380,10 @@
               "h": 0.022
             },
             {
-              "x": 0.0328125,
-              "y": 0.798,
-              "w": 0.578125,
-              "h": 0.018
+              "x": 0.7536376953125,
+              "y": 0.969,
+              "w": 0.16309814453125,
+              "h": 0.031
             },
             {
               "x": 0.25596923828125,
@@ -32068,10 +32399,10 @@
             "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
             "essentialRegions": [
               {
-                "x": 0.0328125,
-                "y": 0.798,
-                "w": 0.578125,
-                "h": 0.018
+                "x": 0.7536376953125,
+                "y": 0.969,
+                "w": 0.16309814453125,
+                "h": 0.031
               },
               {
                 "x": 0.25596923828125,
@@ -32694,14 +33025,46 @@
             "marks": [
               {
                 "rect": {
-                  "x": 0.0328125,
-                  "y": 0.798,
-                  "w": 0.578125,
-                  "h": 0.018
+                  "x": 0.75400390625,
+                  "y": 0.969,
+                  "w": 0.16279296875,
+                  "h": 0.031
                 },
-                "text": "確認系統結果",
-                "instruction": "查看本筆軟體結果；不可據此推定實物狀態。",
-                "kind": "status"
+                "text": "最新紀錄：已記錄繳回",
+                "instruction": "查看「4. 掃描紀錄」最上面一筆，結果欄顯示綠色「已記錄為繳回」。",
+                "kind": "status",
+                "sourceInstructionOverride": true,
+                "sourceOwnerRelocation": {
+                  "kind": "exact-source-latest-result",
+                  "priorRect": {
+                    "x": 0.0328125,
+                    "y": 0.798,
+                    "w": 0.578125,
+                    "h": 0.018
+                  },
+                  "ownerRect": {
+                    "x": 0.75400390625,
+                    "y": 0.969,
+                    "w": 0.16279296875,
+                    "h": 0.031
+                  },
+                  "sourceFrameSHA": "e1463085e72d9d779dab063bf3606b328fe269504ce712a74135e06a723fabd5",
+                  "proof": {
+                    "kind": "latest-source-result-cell",
+                    "sourceFrameSHA": "e1463085e72d9d779dab063bf3606b328fe269504ce712a74135e06a723fabd5",
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "resultText": "已記錄為繳回",
+                    "colorRGB": "15803d",
+                    "coloredGlyphPixels": 68,
+                    "latestRowOrdinal": 1,
+                    "logCount": 5,
+                    "priorInlineResult": "已記錄為繳回"
+                  }
+                },
+                "sourceTextMigration": {
+                  "priorText": "確認系統結果",
+                  "sourceFrameSHA": "e1463085e72d9d779dab063bf3606b328fe269504ce712a74135e06a723fabd5"
+                }
               },
               {
                 "rect": {
@@ -32970,10 +33333,10 @@
               "h": 0.022
             },
             {
-              "x": 0.0328125,
-              "y": 0.798,
-              "w": 0.578125,
-              "h": 0.018
+              "x": 0.75400390625,
+              "y": 0.969,
+              "w": 0.16279296875,
+              "h": 0.031
             },
             {
               "x": 0.6203125,
@@ -32995,10 +33358,10 @@
             "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
             "essentialRegions": [
               {
-                "x": 0.0328125,
-                "y": 0.798,
-                "w": 0.578125,
-                "h": 0.018
+                "x": 0.75400390625,
+                "y": 0.969,
+                "w": 0.16279296875,
+                "h": 0.031
               },
               {
                 "x": 0.6203125,
@@ -33622,14 +33985,46 @@
             "marks": [
               {
                 "rect": {
-                  "x": 0.0328125,
-                  "y": 0.798,
-                  "w": 0.578125,
-                  "h": 0.018
+                  "x": 0.75406494140625,
+                  "y": 0.969,
+                  "w": 0.162744140625,
+                  "h": 0.031
                 },
-                "text": "確認重新記錄結果",
-                "instruction": "查看本筆軟體結果；不可據此推定實物狀態。",
-                "kind": "status"
+                "text": "最新紀錄：已記錄繳回",
+                "instruction": "查看「4. 掃描紀錄」最上面一筆，結果欄顯示綠色「已記錄為繳回」。",
+                "kind": "status",
+                "sourceInstructionOverride": true,
+                "sourceOwnerRelocation": {
+                  "kind": "exact-source-latest-result",
+                  "priorRect": {
+                    "x": 0.0328125,
+                    "y": 0.798,
+                    "w": 0.578125,
+                    "h": 0.018
+                  },
+                  "ownerRect": {
+                    "x": 0.75406494140625,
+                    "y": 0.969,
+                    "w": 0.162744140625,
+                    "h": 0.031
+                  },
+                  "sourceFrameSHA": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad",
+                  "proof": {
+                    "kind": "latest-source-result-cell",
+                    "sourceFrameSHA": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad",
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "resultText": "已記錄為繳回",
+                    "colorRGB": "15803d",
+                    "coloredGlyphPixels": 68,
+                    "latestRowOrdinal": 1,
+                    "logCount": 6,
+                    "priorInlineResult": "已記錄為繳回"
+                  }
+                },
+                "sourceTextMigration": {
+                  "priorText": "確認重新記錄結果",
+                  "sourceFrameSHA": "764cd32358df45f127035d71792afbf728305be821db93cdac1954970c9a40ad"
+                }
               },
               {
                 "rect": {
@@ -33965,10 +34360,10 @@
               "h": 0.022
             },
             {
-              "x": 0.0328125,
-              "y": 0.798,
-              "w": 0.578125,
-              "h": 0.018
+              "x": 0.75406494140625,
+              "y": 0.969,
+              "w": 0.162744140625,
+              "h": 0.031
             },
             {
               "x": 0.6203125,
@@ -34002,10 +34397,10 @@
             "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
             "essentialRegions": [
               {
-                "x": 0.0328125,
-                "y": 0.798,
-                "w": 0.578125,
-                "h": 0.018
+                "x": 0.75406494140625,
+                "y": 0.969,
+                "w": 0.162744140625,
+                "h": 0.031
               },
               {
                 "x": 0.6203125,
@@ -39490,7 +39885,12 @@
                 },
                 "text": "確認修正後紀錄結果",
                 "instruction": "查看本筆軟體結果；不可據此推定實物狀態。",
-                "kind": "status"
+                "kind": "status",
+                "sourceResultSupersededBy": {
+                  "sourceFrameSHA": "f9d749809d032d91e483b7285507e556bbf360c478ca8e1c014397b7ea7800f1",
+                  "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590",
+                  "rule": "same-current-operation-more-direct-latest-row"
+                }
               },
               {
                 "rect": {
@@ -40978,14 +41378,46 @@
             "marks": [
               {
                 "rect": {
-                  "x": 0.05641025641025641,
-                  "y": 0.21491780213270142,
-                  "w": 0.8871794871794871,
-                  "h": 0.04265402843601896
+                  "x": 0.37528044871794874,
+                  "y": 0.8493964751184834,
+                  "w": 0.43333333333333335,
+                  "h": 0.03672985781990521
                 },
-                "text": "確認重新記錄結果",
-                "instruction": "查看本筆軟體結果；不可據此推定實物狀態。",
-                "kind": "status"
+                "text": "最新紀錄：已記錄繳回",
+                "instruction": "查看「4. 掃描紀錄」最上面一筆，結果欄顯示綠色「已記錄為繳回」。",
+                "kind": "status",
+                "sourceInstructionOverride": true,
+                "sourceOwnerRelocation": {
+                  "kind": "exact-source-latest-result",
+                  "priorRect": {
+                    "x": 0.05641025641025641,
+                    "y": 0.21491780213270142,
+                    "w": 0.8871794871794871,
+                    "h": 0.04265402843601896
+                  },
+                  "ownerRect": {
+                    "x": 0.37528044871794874,
+                    "y": 0.8493964751184834,
+                    "w": 0.43333333333333335,
+                    "h": 0.03672985781990521
+                  },
+                  "sourceFrameSHA": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783",
+                  "proof": {
+                    "kind": "latest-source-result-cell",
+                    "sourceFrameSHA": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783",
+                    "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                    "resultText": "已記錄為繳回",
+                    "colorRGB": "15803d",
+                    "coloredGlyphPixels": 68,
+                    "latestRowOrdinal": 1,
+                    "logCount": 6,
+                    "priorInlineResult": "已記錄為繳回"
+                  }
+                },
+                "sourceTextMigration": {
+                  "priorText": "確認重新記錄結果",
+                  "sourceFrameSHA": "08378912b4df78843d50c763e96e8cc461a57400a34e73c1193d04ded0f77783"
+                }
               },
               {
                 "rect": {
@@ -41243,10 +41675,10 @@
               "h": 0.006646178909952606
             },
             {
-              "x": 0.05641025641025641,
-              "y": 0.21491780213270142,
-              "w": 0.8871794871794871,
-              "h": 0.04265402843601896
+              "x": 0.37528044871794874,
+              "y": 0.8493964751184834,
+              "w": 0.43333333333333335,
+              "h": 0.03672985781990521
             },
             {
               "x": 0.05641025641025641,
@@ -41280,10 +41712,10 @@
             "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99",
             "essentialRegions": [
               {
-                "x": 0.05641025641025641,
-                "y": 0.21491780213270142,
-                "w": 0.8871794871794871,
-                "h": 0.04265402843601896
+                "x": 0.37528044871794874,
+                "y": 0.8493964751184834,
+                "w": 0.43333333333333335,
+                "h": 0.03672985781990521
               },
               {
                 "x": 0.05641025641025641,
@@ -43158,6 +43590,476 @@
                 "y": 0.5213270142180095,
                 "w": 0.4282051282051282,
                 "h": 0.031990521327014215
+              }
+            ]
+          }
+        },
+        {
+          "id": "mobile-success-latest-result-7b709137c2",
+          "rawFrames": [
+            {
+              "sha": "7b709137c2905532091964ac3c01a9cd7de410fa5da7d05b08ab47407413cb7a",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "functionGuide": {
+            "title": "測試紀錄：成功、重複與查無狀態",
+            "topicGroup": "issue-duplicate-unknown",
+            "marks": [
+              {
+                "rect": {
+                  "x": 0.576161858974359,
+                  "y": 0.5460789395734598,
+                  "w": 0.23333333333333334,
+                  "h": 0.03672985781990521
+                },
+                "text": "最新紀錄：已記錄發放",
+                "instruction": "往下找到「4. 掃描紀錄」，表格向右滑至「結果」欄，查看最上方最新一筆：綠色「已記錄為發放」。",
+                "kind": "status",
+                "sourceInstructionOverride": true,
+                "sourceResultProof": {
+                  "kind": "latest-source-result-cell",
+                  "sourceFrameSHA": "7b709137c2905532091964ac3c01a9cd7de410fa5da7d05b08ab47407413cb7a",
+                  "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                  "resultText": "已記錄為發放",
+                  "colorRGB": "rgb(21, 128, 61)",
+                  "latestRowOrdinal": 1,
+                  "logCount": 1,
+                  "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590"
+                }
+              },
+              {
+                "rect": {
+                  "x": 0.3305689102564103,
+                  "y": 0.009941498815165878,
+                  "w": 0.42788461538461536,
+                  "h": 0.032582938388625596
+                },
+                "text": "總數增加1",
+                "instruction": "再核對上方發放總數。",
+                "kind": "status",
+                "sourceResultProof": {
+                  "kind": "source-summary-secondary",
+                  "sourceFrameSHA": "7b709137c2905532091964ac3c01a9cd7de410fa5da7d05b08ab47407413cb7a",
+                  "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                  "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590",
+                  "ownerText": "發放總數（本月臂章）：\n        1"
+                }
+              }
+            ]
+          },
+          "protectedRegions": [
+            {
+              "x": 0.05641025641025641,
+              "y": 0.4157471860189573,
+              "w": 0.23958333333333334,
+              "h": 0.031990521327014215
+            },
+            {
+              "x": 0.576161858974359,
+              "y": 0.5129035841232228,
+              "w": 0.23333333333333334,
+              "h": 0.03317535545023697
+            },
+            {
+              "x": 0.576161858974359,
+              "y": 0.5460789395734598,
+              "w": 0.23333333333333334,
+              "h": 0.03672985781990521
+            },
+            {
+              "x": 0.3305689102564103,
+              "y": 0.009941498815165878,
+              "w": 0.42788461538461536,
+              "h": 0.032582938388625596
+            }
+          ],
+          "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590",
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "retainedSourceLineage": {
+            "priorSourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
+            "priorSourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "currentDOMGeometryVerified": true
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.4157471860189573,
+                "w": 0.23958333333333334,
+                "h": 0.031990521327014215
+              },
+              {
+                "x": 0.576161858974359,
+                "y": 0.5129035841232228,
+                "w": 0.23333333333333334,
+                "h": 0.03317535545023697
+              },
+              {
+                "x": 0.576161858974359,
+                "y": 0.5460789395734598,
+                "w": 0.23333333333333334,
+                "h": 0.03672985781990521
+              },
+              {
+                "x": 0.3305689102564103,
+                "y": 0.009941498815165878,
+                "w": 0.42788461538461536,
+                "h": 0.032582938388625596
+              }
+            ]
+          }
+        },
+        {
+          "id": "mobile-duplicate-latest-result-a5fdf479a2",
+          "rawFrames": [
+            {
+              "sha": "a5fdf479a2889593349366ed7db479193ce1abd039681d8a497c9fc47a4421bc",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "functionGuide": {
+            "title": "測試紀錄：成功、重複與查無狀態",
+            "topicGroup": "issue-duplicate-unknown",
+            "marks": [
+              {
+                "rect": {
+                  "x": 0.576161858974359,
+                  "y": 0.5294912618483413,
+                  "w": 0.23333333333333334,
+                  "h": 0.03376777251184834
+                },
+                "text": "最新紀錄：重複掃描",
+                "instruction": "往下找到「4. 掃描紀錄」，表格向右滑至「結果」欄，查看最上方最新一筆：橙色「重複掃描」。發放總數維持1。",
+                "kind": "status",
+                "sourceInstructionOverride": true,
+                "sourceResultProof": {
+                  "kind": "latest-source-result-cell",
+                  "sourceFrameSHA": "a5fdf479a2889593349366ed7db479193ce1abd039681d8a497c9fc47a4421bc",
+                  "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                  "resultText": "重複掃描",
+                  "colorRGB": "rgb(161, 98, 7)",
+                  "latestRowOrdinal": 1,
+                  "logCount": 2,
+                  "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590"
+                }
+              }
+            ]
+          },
+          "protectedRegions": [
+            {
+              "x": 0.05641025641025641,
+              "y": 0.39915950829383884,
+              "w": 0.23958333333333334,
+              "h": 0.031990521327014215
+            },
+            {
+              "x": 0.576161858974359,
+              "y": 0.49631590639810425,
+              "w": 0.23333333333333334,
+              "h": 0.03317535545023697
+            },
+            {
+              "x": 0.576161858974359,
+              "y": 0.5294912618483413,
+              "w": 0.23333333333333334,
+              "h": 0.03376777251184834
+            }
+          ],
+          "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590",
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "retainedSourceLineage": {
+            "priorSourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
+            "priorSourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "currentDOMGeometryVerified": true
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.39915950829383884,
+                "w": 0.23958333333333334,
+                "h": 0.031990521327014215
+              },
+              {
+                "x": 0.576161858974359,
+                "y": 0.49631590639810425,
+                "w": 0.23333333333333334,
+                "h": 0.03317535545023697
+              },
+              {
+                "x": 0.576161858974359,
+                "y": 0.5294912618483413,
+                "w": 0.23333333333333334,
+                "h": 0.03376777251184834
+              }
+            ]
+          }
+        },
+        {
+          "id": "mobile-unmatched-latest-result-938061117d",
+          "rawFrames": [
+            {
+              "sha": "938061117d4c9afd84ab2b89ec05958e8cbdf623db372f14610046d7610fe93e",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "functionGuide": {
+            "title": "測試紀錄：成功、重複與查無狀態",
+            "topicGroup": "issue-duplicate-unknown",
+            "marks": [
+              {
+                "rect": {
+                  "x": 0.37680288461538464,
+                  "y": 0.5105339158767772,
+                  "w": 0.43333333333333335,
+                  "h": 0.03672985781990521
+                },
+                "text": "最新紀錄：查無或未啟用",
+                "instruction": "往下找到「4. 掃描紀錄」，表格向右滑至「結果」欄，查看最上方最新一筆：紅色「名單中找不到或該列未啟用」。發放總數維持1。",
+                "kind": "status",
+                "sourceInstructionOverride": true,
+                "sourceResultProof": {
+                  "kind": "latest-source-result-cell",
+                  "sourceFrameSHA": "938061117d4c9afd84ab2b89ec05958e8cbdf623db372f14610046d7610fe93e",
+                  "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                  "resultText": "名單中找不到或該列未啟用",
+                  "colorRGB": "rgb(185, 28, 28)",
+                  "latestRowOrdinal": 1,
+                  "logCount": 3,
+                  "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590"
+                }
+              }
+            ]
+          },
+          "protectedRegions": [
+            {
+              "x": 0.05641025641025641,
+              "y": 0.3802021623222749,
+              "w": 0.23958333333333334,
+              "h": 0.031990521327014215
+            },
+            {
+              "x": 0.37680288461538464,
+              "y": 0.4773585604265403,
+              "w": 0.43333333333333335,
+              "h": 0.03317535545023697
+            },
+            {
+              "x": 0.37680288461538464,
+              "y": 0.5105339158767772,
+              "w": 0.43333333333333335,
+              "h": 0.03672985781990521
+            }
+          ],
+          "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590",
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "retainedSourceLineage": {
+            "priorSourceSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
+            "priorSourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+            "currentDOMGeometryVerified": true
+          },
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.3802021623222749,
+                "w": 0.23958333333333334,
+                "h": 0.031990521327014215
+              },
+              {
+                "x": 0.37680288461538464,
+                "y": 0.4773585604265403,
+                "w": 0.43333333333333335,
+                "h": 0.03317535545023697
+              },
+              {
+                "x": 0.37680288461538464,
+                "y": 0.5105339158767772,
+                "w": 0.43333333333333335,
+                "h": 0.03672985781990521
+              }
+            ]
+          }
+        },
+        {
+          "id": "mobile-edited-code-rescan-latest-result-f9d749809d",
+          "rawFrames": [
+            {
+              "sha": "f9d749809d032d91e483b7285507e556bbf360c478ca8e1c014397b7ea7800f1",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "functionGuide": {
+            "title": "名單資料修正與重新核對",
+            "topicGroup": "record-edit",
+            "marks": [
+              {
+                "rect": {
+                  "x": 0.37680288461538464,
+                  "y": 0.49276140402843605,
+                  "w": 0.43333333333333335,
+                  "h": 0.03672985781990521
+                },
+                "text": "最新紀錄：已記錄發放",
+                "instruction": "往下找到「4. 掃描紀錄」，表格向右滑至「結果」欄，查看最上方最新一筆：綠色「已記錄為發放」。本期發放總數為2。",
+                "kind": "status",
+                "sourceInstructionOverride": true,
+                "sourceResultProof": {
+                  "kind": "latest-source-result-cell",
+                  "sourceFrameSHA": "f9d749809d032d91e483b7285507e556bbf360c478ca8e1c014397b7ea7800f1",
+                  "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                  "resultText": "已記錄為發放",
+                  "colorRGB": "rgb(21, 128, 61)",
+                  "latestRowOrdinal": 1,
+                  "logCount": 4,
+                  "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590"
+                }
+              }
+            ]
+          },
+          "protectedRegions": [
+            {
+              "x": 0.05641025641025641,
+              "y": 0.36242965047393366,
+              "w": 0.23958333333333334,
+              "h": 0.031990521327014215
+            },
+            {
+              "x": 0.37680288461538464,
+              "y": 0.45958604857819907,
+              "w": 0.43333333333333335,
+              "h": 0.03317535545023697
+            },
+            {
+              "x": 0.37680288461538464,
+              "y": 0.49276140402843605,
+              "w": 0.43333333333333335,
+              "h": 0.03672985781990521
+            }
+          ],
+          "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590",
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.36242965047393366,
+                "w": 0.23958333333333334,
+                "h": 0.031990521327014215
+              },
+              {
+                "x": 0.37680288461538464,
+                "y": 0.45958604857819907,
+                "w": 0.43333333333333335,
+                "h": 0.03317535545023697
+              },
+              {
+                "x": 0.37680288461538464,
+                "y": 0.49276140402843605,
+                "w": 0.43333333333333335,
+                "h": 0.03672985781990521
+              }
+            ]
+          }
+        },
+        {
+          "id": "mobile-return-latest-result-742a7c1db2",
+          "rawFrames": [
+            {
+              "sha": "742a7c1db2a270094d70436e27af8a016ec5ae1d50f25619ff1c49c5881dadfe",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "functionGuide": {
+            "title": "繳回模式與軟體紀錄結果",
+            "topicGroup": "return-status",
+            "marks": [
+              {
+                "rect": {
+                  "x": 0.37479967948717946,
+                  "y": 0.47380405805687204,
+                  "w": 0.43333333333333335,
+                  "h": 0.03672985781990521
+                },
+                "text": "最新紀錄：已記錄繳回",
+                "instruction": "往下找到「4. 掃描紀錄」，表格向右滑至「結果」欄，查看最上方最新一筆：綠色「已記錄為繳回」。繳回總數為1。",
+                "kind": "status",
+                "sourceInstructionOverride": true,
+                "sourceResultProof": {
+                  "kind": "latest-source-result-cell",
+                  "sourceFrameSHA": "742a7c1db2a270094d70436e27af8a016ec5ae1d50f25619ff1c49c5881dadfe",
+                  "sourceAppSHA": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+                  "resultText": "已記錄為繳回",
+                  "colorRGB": "rgb(21, 128, 61)",
+                  "latestRowOrdinal": 1,
+                  "logCount": 5,
+                  "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590"
+                }
+              }
+            ]
+          },
+          "protectedRegions": [
+            {
+              "x": 0.05641025641025641,
+              "y": 0.34347230450236965,
+              "w": 0.23958333333333334,
+              "h": 0.031990521327014215
+            },
+            {
+              "x": 0.37479967948717946,
+              "y": 0.44062870260663506,
+              "w": 0.43333333333333335,
+              "h": 0.03317535545023697
+            },
+            {
+              "x": 0.37479967948717946,
+              "y": 0.47380405805687204,
+              "w": 0.43333333333333335,
+              "h": 0.03672985781990521
+            }
+          ],
+          "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590",
+          "captureAppHash": "73d68f73809ae40414b36512a5395463838fa03ce8ed8ae93888987b1aaa7d6a",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "1e0ddbbd1b9734cb0cb7815c069dcc658d1cea74ea6a2588a6e91aae67d41590",
+            "essentialRegions": [
+              {
+                "x": 0.05641025641025641,
+                "y": 0.34347230450236965,
+                "w": 0.23958333333333334,
+                "h": 0.031990521327014215
+              },
+              {
+                "x": 0.37479967948717946,
+                "y": 0.44062870260663506,
+                "w": 0.43333333333333335,
+                "h": 0.03317535545023697
+              },
+              {
+                "x": 0.37479967948717946,
+                "y": 0.47380405805687204,
+                "w": 0.43333333333333335,
+                "h": 0.03672985781990521
               }
             ]
           }

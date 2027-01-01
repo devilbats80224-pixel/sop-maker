@@ -275,13 +275,30 @@ test('actual retained pair and metric source geometry automatically repairs stal
   s.sourceFunction={source:q.source,sourceCommit:q.sourceCommit,imageSHA:s.sha,placementContext:q.placementContext,placementTargets:q.placementTargets,placementPriorCommit:q.placementPriorCommit,protectedRegions:q.protectedRegions};
   oldBent ||= old.some(m=>m.label?.localRoute?.length>2);
   assert.ok(c.reflowVerifiedSourceFunctionMarks(s,()=>false,f.pairRows));
-  for(const [i,m] of s.marks.entries()){const original=old[i],g=c.teachingGeometry(m,s.marks,s.w,s.h,i+1);assert.equal(m.id,original.id);if(m.text!==original.text){const migration=q.placementTargets.find(t=>t.text===m.text).sourceTextMigration;assert.equal(migration.priorText,original.text);assert.equal(migration.sourceFrameSHA,s.sha);assert.equal(m.text,'按「處理掃描」');}assert.ok(g.label&&!c.teachingLabelConflicts(s,m));assert.ok(!g.leader||g.leader.path?.length===2);assert.ok(!m.label.edgeCallout);
+  for(const [i,m] of s.marks.entries()){const original=old[i],g=c.teachingGeometry(m,s.marks,s.w,s.h,i+1);assert.equal(m.id,original.id);if(m.text!==original.text){const migration=q.placementTargets.find(t=>t.text===m.text).sourceTextMigration;assert.equal(migration.priorText,original.text);assert.equal(migration.sourceFrameSHA,s.sha);assert.ok(m.text==='按「處理掃描」'||q.placementTargets.find(t=>t.text===m.text).sourceOwnerRelocation?.proof?.kind==='latest-source-result-cell');}assert.ok(g.label&&!c.teachingLabelConflicts(s,m));assert.ok(!g.leader||g.leader.path?.length===2);assert.ok(!m.label.edgeCallout);
    if(m.observed.source==='source-scoped-ui-state'){pairMarks++;assert.equal(m.observed.batchPairKey,original.observed.batchPairKey);assert.equal(m.observed.sourceId,original.observed.sourceId);}
-   if(JSON.stringify(m.rect)!==JSON.stringify(original.rect)){const owner=q.placementTargets.find(v=>v.text===m.text).sourceOwnerExpansion;assert.deepEqual(owner.priorRect,original.rect);assert.deepEqual(owner.ownerRect,m.rect);expanded++;}
+   if(JSON.stringify(m.rect)!==JSON.stringify(original.rect)){const t=q.placementTargets.find(v=>v.text===m.text),owner=t.sourceOwnerExpansion||t.sourceOwnerRelocation;assert.deepEqual(owner.priorRect,original.rect);assert.deepEqual(owner.ownerRect,m.rect);expanded++;}
   }
   assert.equal(c.verifiedContextLayoutNeedsRepair(s,f.pairRows),false);
   const edited=structuredClone(f.step);edited.sourceFunction=s.sourceFunction;edited.marks[0].text='自行修改';const keep=structuredClone(edited.marks[0]);c.reflowVerifiedSourceFunctionMarks(edited,()=>false,f.pairRows);assert.deepEqual(edited.marks[0],keep);
   if(f.pairRows.length){const stale=structuredClone(f.step);stale.sourceFunction=s.sourceFunction;const prior=structuredClone(stale.marks);assert.equal(c.reflowVerifiedSourceFunctionMarks(stale,()=>false,f.pairRows.map(r=>({...r,sourceCommit:'a'.repeat(40)}))),false);assert.deepEqual(stale.marks,prior);}
  }
  assert.ok(oldBent,'actual old scan routes were bent and stale');assert.ok(pairMarks&&expanded,'both genuine paired action/result owners and source metric capsules were repaired');
+});
+
+test('exact actual newest result owner outranks inline prompt; invisible secondary totals create no red boxes',()=>{
+ const U=require('../ui-form-reference.js'),profiles=require('../ui-form-reference-index.json').profiles;
+ for(const device of ['desktop','mobile']){
+  const relation=profiles.find(p=>p.id==='radiation-armband-'+device),visible=profiles.find(p=>p.id==='radiation-armband-'+device+'-verified-visible-functions');
+  for(const t of relation.transitions.slice(0,3)){
+   const a=relation.states.find(s=>s.id===t.from).rawFrames[0],state=relation.states.find(s=>s.id===t.to),b=state.rawFrames.at(-1),step=x=>({sha:x.sha,w:x.width,h:x.height}),options={knownBytes:new Set([a.sha,b.sha])},q=U.pair(relation,step(a),step(b),options),g=U.standalone(visible,step(b),options),owner=state.exactResultPresentation.find(x=>x.sourceFrameSHA===b.sha&&x.proof?.kind==='latest-source-result-cell'),marks=q.marks.filter(m=>m.imageSHA===b.sha);
+   assert.ok(owner&&owner.proof.latestRowOrdinal===1&&owner.proof.sourceFrameSHA===b.sha);assert.deepEqual(marks[0].rect,owner.ownerRect);assert.equal(marks[0].text,owner.text);assert.match(marks[0].instruction,/4\. 掃描紀錄/);assert.match(marks[0].instruction,/最上/);assert.notDeepEqual(marks[0].rect,t.afterMarks[0].rect,'old prompt geometry is not the current latest table result');
+   assert.deepEqual(marks.map(m=>[m.text,m.rect]),g.placementTargets.map(m=>[m.text,m.rect]),'current actual result role and editor placement share same source owner');
+   assert.equal(marks.length,state.exactResultPresentation.some(x=>x.sourceFrameSHA===b.sha&&x.visible===false)?1:2,'clipped actual secondary total never creates an artificial target');
+   assert.equal(U.pair(relation,step(a),step(b),{knownBytes:new Set([a.sha])}),null,'unverified result frame cannot claim actual newest row');
+  }
+ }
+ const p=profiles.find(p=>p.id==='radiation-armband-mobile-verified-visible-functions'),old=p.states.find(s=>s.rawFrames[0].sha.startsWith('c9da644b')),fresh=p.states.find(s=>s.id.startsWith('mobile-edited-code-rescan-latest-result-')),f=old.rawFrames[0],s={sha:f.sha,w:f.width,h:f.height};
+ assert.equal(U.standalone(p,s,{knownBytes:new Set([f.sha])}).marks.length,2,'old original source remains independently usable without a new result view');
+ const q=U.standalone(p,s,{knownBytes:new Set([f.sha,fresh.rawFrames[0].sha])});assert.deepEqual(q.marks.map(m=>m.text),['快速備註入口']);assert.equal(q.supersededKeys.length,1,'only redundant exact prompt result is superseded by current actual result');
 });
