@@ -1,0 +1,1376 @@
+{
+  "schema": "parts-full-current-source-v1",
+  "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+  "sourceAppSHA": "ebb454d4b687bf7d6abd0171844d834eeabeef5852d79ab32f92b54b3f3d42c3",
+  "currentAssetSHAs": {
+    "index.html": "ebb454d4b687bf7d6abd0171844d834eeabeef5852d79ab32f92b54b3f3d42c3",
+    "app.mjs": "c91f2796a1e9c3282a49006722c6146ff568989a40079dd1c1a64f51a0ac999c",
+    "model.mjs": "748b3669c4069a47967051fa3b5fb1ca23a8f00164cfd239c5c9f0e617261d6f",
+    "style.css": "dbbb22c5da775e217b285311a70c9fc9d84b1bab55cd334fb9c5f676f5eec976",
+    "_release.json": "8eccf59475f0d6c50a41670ce00c901e430ddac7a6c4a217adfd17179c68663b"
+  },
+  "rosterSHA": "e813f5d7c89af209149ac0c4870d71649b9e2a7e49c320a12d645b97545c1a01",
+  "devices": [
+    {
+      "profile": "parts-full-desktop-verified-visible-functions",
+      "frames": [
+        {
+          "sha": "ab0697623b7c09d3fd9deee2f6c7ec77d51a7f4813bf91aadb0a9db36362648a",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 3,
+          "marksSHA": "f112eff0f86e0f28058a86866177206e588de374888c0d2e6b9a93f821d717d4",
+          "essentialSHA": "51199f2b39bec881a615cb15b8764507b5d568f1ace328602e01bb52a6c07d70",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-01-catalog"
+        },
+        {
+          "sha": "8da20c795460c1bf6d4e0678947a372de6e472e28b430389716e967aef185137",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "f9b4ceb8286721674aaec72ec07a34223bce2276ca77673ad0a25942df1a0d28",
+          "essentialSHA": "de9cb5f5ca5b7243f5947abf7c6498dd59e5269e8dc173145559cb26ce09781d",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-01-catalog"
+        },
+        {
+          "sha": "66cdfa2bb0dfa20c3a7e7a12b2fb4e916e95112adbe1dab72682165ae0f31668",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 4,
+          "marksSHA": "f3509e743f1f84078c6a5fb02b934073f82774641b8b1b76d6a93318e906b6e4",
+          "essentialSHA": "abaf228e8176e3f1365709e29d39809c63d4eecaa0cbbc1fdab695ad3e5ba5d6",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-01-catalog"
+        },
+        {
+          "sha": "8d1def155ca9e4c27963bc3543f09e131c19bf6c22c74a3f77f99334ef265683",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "89d3310179e72bbbfedd65e52b99e972f3f6fa6bde1031b63b80d9e6f73567c4",
+          "essentialSHA": "32d332f658c595e7d18e2fdcb150444215e25ba4f345c08a7cf2d16d52e57522",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-01-catalog"
+        },
+        {
+          "sha": "0b91642f15594ebc48671e8feacbec583e03f3f7e092139836322561af3bd96e",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "991917290579c626e2307c625ebc24d04f4be7a6fb5f7eb2335ad8f338ec2238",
+          "marks": 1,
+          "marksSHA": "493c8b6c3ada40c3afdeb5a0175eaa95c73edbceb198f1fd49b1b86449c80fda",
+          "essentialSHA": "c8246bcbcdd2ae133c6794545995c1e8439a76135d954fe3d0928fa1821b5960",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-02-classification"
+        },
+        {
+          "sha": "dcd0af24d517eb8addc0512fa3c7cd46ff8e739890902dbd7d32c8f120ac0d35",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "991917290579c626e2307c625ebc24d04f4be7a6fb5f7eb2335ad8f338ec2238",
+          "marks": 2,
+          "marksSHA": "3443df626b4f57c9fc8e61eebdb15c53782b31f70d8b35eadce7c0b3f3433e1d",
+          "essentialSHA": "0b0a3e8ca8e2e0d6a6a8e69b8f219196e1301dc81cac26ddf01c8f13a8483b7e",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-02-classification"
+        },
+        {
+          "sha": "2d456d0a37fd70cbe42c16d4bffe97e07f0a2198b7169cc190a2701d969a117d",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "991917290579c626e2307c625ebc24d04f4be7a6fb5f7eb2335ad8f338ec2238",
+          "marks": 2,
+          "marksSHA": "480baaaf38a753e2de9f02fcc79817046046febca054a3a53326987019a403ae",
+          "essentialSHA": "dc5798135393efddfa9fa99fd3c5dc8f217b94e1a422bad0d02d30036fca4aae",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-02-classification"
+        },
+        {
+          "sha": "56cb6c5b3d790a7a7110961711e94f47d30c6a6d714cd3643fe5b22ccd8f16c1",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "991917290579c626e2307c625ebc24d04f4be7a6fb5f7eb2335ad8f338ec2238",
+          "marks": 2,
+          "marksSHA": "3789027ad2e89bc5daa9d1a7b474416754aea11af80b5c0fffbb9028629fea14",
+          "essentialSHA": "84544ff32140f1775854d12df8a1c9753ad6197a950644f05fee7cd147588b2f",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-02-classification"
+        },
+        {
+          "sha": "6607fc2e98e13d96ab17c3aac371fd4876a0e91d27726f35f806f07219208c23",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "991917290579c626e2307c625ebc24d04f4be7a6fb5f7eb2335ad8f338ec2238",
+          "marks": 1,
+          "marksSHA": "f982d2bf2df5738409783f04882788d7ef3d1a805054d36ad1c36512986246b1",
+          "essentialSHA": "734b23a7713a9f3d05dddae5cd2ba8165133ab044faee68b276e9923a4315c8b",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-02-classification"
+        },
+        {
+          "sha": "5248229f56adddaa830230201926ef1f6cc42d09df3685be826b119cd161ec90",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 3,
+          "marksSHA": "08ec771d636709e706eee37592bf1d065a767d744e708fdf094d619587b3db1b",
+          "essentialSHA": "bf7ec87df17b56126a3977db68df3696327fbce27446e42092c735df5ca3194b",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-02-classification"
+        },
+        {
+          "sha": "2ec130b398b9a32572fa7be320ac661edfdd1ebd37ae6e47e072d268b0db0e8e",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "2ef69dea75ca548eb1fd6a127c28ad9228e8cb2a04b4a369ccbd6379a9505396",
+          "essentialSHA": "0cb2375c520add6bb61f319ab1fb193ef664056f60ab586fd4ca0642a4dbc7d5",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-02-classification"
+        },
+        {
+          "sha": "2d8de71bf23b2b788c43f046d9678c9f8818b9edbb2e76cbf68f21ee43dad05d",
+          "w": 1280,
+          "h": 900,
+          "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b",
+          "marks": 1,
+          "marksSHA": "4211c192ad26c2952bc283be8bcb353c8ce608c5a3b80343d62c284e101cccf9",
+          "essentialSHA": "7429c05cf3efa858d3d776815b8c8e7fe56b7199bb68515b217f19babda9b9b6",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-03-order"
+        },
+        {
+          "sha": "c12d0984410b0322d45b86a5213c2211e936b9c921048c12d9e2207fb165521a",
+          "w": 1280,
+          "h": 900,
+          "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b",
+          "marks": 2,
+          "marksSHA": "305dd8dbbc118d32c8b497f1847472a36eba51759cbc7db59f9ec43466b71e24",
+          "essentialSHA": "8445a39b2654fcec1f7c07c17df1d9bd8596de7eac10e07eec2a8fde856cf6bf",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-03-order"
+        },
+        {
+          "sha": "6f6271722b5e22589675ce61bb73374453d60e4871da46b450c28b23dc19d03f",
+          "w": 1280,
+          "h": 900,
+          "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b",
+          "marks": 3,
+          "marksSHA": "b266e2fff5b2439a089b6f2ba2153154a106d8ef2a9bd358dd755d4df9c20ff4",
+          "essentialSHA": "56c2e690ee6a7d7819442739530cf6bfeed7608e605aee6747d4048cbc7ebaf9",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-03-order"
+        },
+        {
+          "sha": "04e7a1f6c5270829d4552a0476858214df16731451381d8ac4c7917666a5073e",
+          "w": 1280,
+          "h": 900,
+          "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b",
+          "marks": 2,
+          "marksSHA": "739492f8f2a698b0a0cf351966a33e73195300339c0d0bbc235246cd7ee18311",
+          "essentialSHA": "55135c113b63660b12c50b7970caab087691f29d68b4114c5540f6ced82d73ba",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-03-order"
+        },
+        {
+          "sha": "03c028508d17b333c590bd9ccc918ee63627ff53efc65247cff435f6b3416197",
+          "w": 1280,
+          "h": 900,
+          "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b",
+          "marks": 2,
+          "marksSHA": "3ec69113961d05abc3b1a7468d22cdccd0a5c6ba1a6f74fdb008a9c4a3d4c0da",
+          "essentialSHA": "091b28488d89355f080ec4eb03e6baedf148579c3399e8135a5c9d6c79e49fe7",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-03-order"
+        },
+        {
+          "sha": "1400aa069230ff6c6dce363113dc4c34ea25168bd89cfee4d725296ee5a93331",
+          "w": 1280,
+          "h": 900,
+          "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b",
+          "marks": 2,
+          "marksSHA": "f85281d3c3c6d0f53d0244044f9bbb68a1ccb2e37f3894bf7db9d91f9d3c01c4",
+          "essentialSHA": "64e160bd301d624900fb14b3bf19e4e531de88ee7cacca2fc32825489c155c8c",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-03-order"
+        },
+        {
+          "sha": "23b1341b0d08f66171cef2e162c8deb94017c6b868186354306d2ea00523e36d",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 4,
+          "marksSHA": "46b0777f7fe27da30c3a4df91a118a589e9efeb75a5609390754c5b606d9ced6",
+          "essentialSHA": "4bd36d5cf501ab4f3bab8b3bec0998a4015c10bdea11aee5957ccfb26af8689d",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-04-tracking"
+        },
+        {
+          "sha": "29e56a9b69acb19de091eca0d28853dcd28fb0f20a0f838f5486acc0e500c6e3",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "63a2c6c4d69b4999e09c625053c38b883586a9342a3cda6a8b125131b9e164f7",
+          "marks": 1,
+          "marksSHA": "3ea6fe28470a2207e3412f1f4b2a8a1a5bdfdfb608ddbcc8ee7eab15210af72a",
+          "essentialSHA": "49e6408938dbff3fa4a8c8862302097aac84a062e9e22709d1b76d4ce427a9d7",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-04-tracking"
+        },
+        {
+          "sha": "11210d4c9088fc864c51baad8cb543d1474b43173c57a587db2a0e5cb76cbdcb",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "63a2c6c4d69b4999e09c625053c38b883586a9342a3cda6a8b125131b9e164f7",
+          "marks": 1,
+          "marksSHA": "b41a1364b46cad2090388c1cf65e23294638094f4a7bc2ebfbfa5f7c243770c4",
+          "essentialSHA": "9fe0adf24579b73a92fb9e1b7b2710eb74f68f16a14dada48ef31c7780cb503c",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-04-tracking"
+        },
+        {
+          "sha": "3f264d35b92c8b90e31b5336d1a2b6a4e5fd144fceea5c9feb41e03cb6acb719",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f62043c68b4dc158f7b76b5ab84e1cd105be89f7e9604a73a2e0937be568b6eb",
+          "marks": 2,
+          "marksSHA": "f276e3c6ca38bae5a1321f72cac583ee1c56910057af05cd039c5a0a32557ae6",
+          "essentialSHA": "e4a72177c6ac04cb1d4ee1f9cdd9f82c60c2056562d2bc117bc6ced0b60b2aff",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-04-tracking"
+        },
+        {
+          "sha": "8a80be25beb455264c9ac4d46defbc20d94a7792150d23881a97cd9fcad162c3",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f62043c68b4dc158f7b76b5ab84e1cd105be89f7e9604a73a2e0937be568b6eb",
+          "marks": 3,
+          "marksSHA": "b7bf19f9701c763767a8c84d14de5a3899e8b9924ad3d88499d7304c88a4f524",
+          "essentialSHA": "2dda4a97168704e50654089aa07919c2dadf4d6a9ddb4a26b7f01121a9da01be",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-04-tracking"
+        },
+        {
+          "sha": "9aa6ad071d22b77a18ae9072eee154b52ade9c23ade75eeffb6de715c48b31de",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "2bbec2d30bf1b9130cd588d533444787240441f043fa6282718f11b00f72a18c",
+          "marks": 1,
+          "marksSHA": "99a722cc706cc96757c9e53336c07f8313a5cf7d88341596a9800246318ba5dd",
+          "essentialSHA": "48b7eeb43f0d94ee696121b93b46c651832fc7a0c0ced645822864f2029f5597",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-05-edit-note"
+        },
+        {
+          "sha": "8cf4235bb66270e07cae96a9c88eca4af2f977f49a0260f7614a03e9164bdaac",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "2bbec2d30bf1b9130cd588d533444787240441f043fa6282718f11b00f72a18c",
+          "marks": 2,
+          "marksSHA": "2ba3ce10b0148587f83ad679c7d9b8e4c0f873bdff34ce07407d2be20cf2b81f",
+          "essentialSHA": "ee9f6d1b6b4f3e679fc5cf21038e579462cae3a7c8a05342e528306a61c2a1d2",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-05-edit-note"
+        },
+        {
+          "sha": "d4d2de20c87380bd9b3371b3426f8df46629d49794e29a39c3e349e1a4fb65dc",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "2bbec2d30bf1b9130cd588d533444787240441f043fa6282718f11b00f72a18c",
+          "marks": 1,
+          "marksSHA": "73fae8a26afc119949b5ab0be7e15ed49d21a87332e6376dc3975dc9a35a8c5c",
+          "essentialSHA": "da55fc41d85aa9d27ad99fb116ea08ec1040a5c1edeee6854247c663de92e3f9",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-05-edit-note"
+        },
+        {
+          "sha": "951df5058bc42575de1b89076c260118e00a82fb91d57c82b57de39e3696e9c3",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "2bbec2d30bf1b9130cd588d533444787240441f043fa6282718f11b00f72a18c",
+          "marks": 1,
+          "marksSHA": "5481b2eb6ebb7f54f1625e44671ae7b68e146b6befb58b7b2f53b34430b7e006",
+          "essentialSHA": "4235b5d8085bc7cc22c8c3657a46f9e0b950f3926e264c693433798aaeb85324",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-05-edit-note"
+        },
+        {
+          "sha": "71c493e94a29756cb13e41ac11b487b34f6075a81bfc006a3819d755ca336377",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "2bbec2d30bf1b9130cd588d533444787240441f043fa6282718f11b00f72a18c",
+          "marks": 2,
+          "marksSHA": "18562fb05f24674a470fad942838d837a7bf7b5f556e7d6d4fc58522dfbc226c",
+          "essentialSHA": "dd55902f01946e9075415d365f8004fa68ca1ca4e9058a54b3abaac3d9915f41",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-05-edit-note"
+        },
+        {
+          "sha": "75f32b529979eae0d6c42ebfde9a81e9242e8891844acea8c36f5ad4b0759e30",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "2bbec2d30bf1b9130cd588d533444787240441f043fa6282718f11b00f72a18c",
+          "marks": 1,
+          "marksSHA": "921b7efb37de7d54b0c291ccd7adba5e9102ea9a9932f1606ba243365da8aa0e",
+          "essentialSHA": "9cf67cde420f0f47b8f0c15fb6dd833fd938c1fc7e3e4648919d861f03edef02",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-05-edit-note"
+        },
+        {
+          "sha": "842f2a67bedb4e806cb5fc29b4caa09280f3540a4dfd5df5783d10cd7a943af2",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "4961023d31dd2a1723e54ff2cbb439fc90c8dbe2ac1262278cd1bcb78eaa17ce",
+          "essentialSHA": "3cbf2b1d7860dfafa87549b923bc5c1a23f0beac9b6085ba2f5ae49d85976184",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-06-columns"
+        },
+        {
+          "sha": "361e1d6d2a4bc7e2a4a55bfefe6592b04399e40e14cf4eda4a336e07145089ea",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "26277bb6b550c7572a6c17c1a8ab7e2c57ac5ccddb5280f2090bfb55e00dc156",
+          "essentialSHA": "2a9a6bd34253ccbc64b1a3e6784dc1f0752c250eebc73043ef19c7866ebf4fdb",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-06-columns"
+        },
+        {
+          "sha": "5a57b497a35b19bd959a7d51c82983cc40696ca1073c457d2c50d1580b15ae60",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "46720434ad3f18310c485c8bbe5cc627b9898c7f133e2df03c4a5f893cc722e5",
+          "essentialSHA": "c6f8cb3d3d2965b51adc58382207a00c8bb53552fd061e51a363371f9765c255",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-06-columns"
+        },
+        {
+          "sha": "0be8a411b30318153f0912f9fd460ecbe6447222812a1ab8a763f54ac35ff6ae",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "f0211ff93e9ce32762a3cb5851e171cf771e1ae7b7ee762533f7b1b7747b437f",
+          "essentialSHA": "47f0b29a1fbbb711a20f67a105cea8eec4e7fa55d6f21807969f58b2dd3f63ee",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-06-columns"
+        },
+        {
+          "sha": "5e6780dc97d0e7e73954e44cb34eed5491dc2793291109d71e3446a71b7d2027",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 5,
+          "marksSHA": "90266d8c9d76990d2a8459bcc42390a335d4450ab61b488f660e25a5191a8360",
+          "essentialSHA": "8a1829c470d34834b7a6169bfb25877d9829ebb946e5894bcf7535f0abbad239",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-07-material"
+        },
+        {
+          "sha": "37ab19cbf2dd86dcd971702606f21dffcf72293aa44452eecffe525fa0ed26e4",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "24280458c8cfe72dcbc8bc100c11be7dd3473158f720c20d19ccbec715ac1eae",
+          "essentialSHA": "998ff81524adc5d09e11794bea123112e2bd7456172e6d649bc82880629138ba",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-07-material"
+        },
+        {
+          "sha": "6f37e30f03c299303daf67af60b5e1b9327815c8a19705a50f2e3331ed73483b",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "44a3cd77efc62f2b4fc38aa99c09279554c771ea9cf1cb9d643ace0d5ab0b42e",
+          "essentialSHA": "d3a7b3f0fb594a09e0356e2a60249d5edd0771dc6a57e9aafb040c46a6e4f119",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-07-material"
+        },
+        {
+          "sha": "07e1d26b696d3e0016a51a106472f57d969931e459ffc5f265dac0c6b0db7f44",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "e547b69e002533350e50eae4b1671e764718f29bbf81409f6656c2a3d9e206a3",
+          "essentialSHA": "d2a57e1f34394274047e4f492067cc4c04ad9aadbe1a200dfa7d00ad72ba0ca8",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-07-material"
+        },
+        {
+          "sha": "c0e3478644ab62cb23da1bca3e0b58a9ef0a69d3916079f99f5fc243b37977ab",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "476dbc642dc44c575b5fa8795de5135e80cec4958f19024904b87140cd73c59a",
+          "essentialSHA": "2af8b08713682ce532d2f32630c33ae2ffd259fff5ebf4f211ab94903a6e06b7",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-08-export"
+        },
+        {
+          "sha": "685b83fae30ef3b4f055d870c8c2d396a23c6f55be14db219f8ed44e1742c9ac",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "936dbdfbf74a4cf885f3d480fdf044c555d4000c87e24174a749e5424abcd8cf",
+          "essentialSHA": "e2da1c00ab36299f1e6223c31be6d1f8f75c3f21801fcb3da888df6a4d0f618d",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-08-export"
+        },
+        {
+          "sha": "e53b8228a9db29b9aff07d9046e565660e8ae16f53af34fea7397ce6e78099e4",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 3,
+          "marksSHA": "1be35006efc38f40838ad9f5ab1295d76f0e2d628a6d83f22d4b5b37f40ffa09",
+          "essentialSHA": "7e4cd96f6c1ca15e72a9e47502952982920d2d76120b48121894fb35e42099e5",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-09-catalog-excel"
+        },
+        {
+          "sha": "0c5898144bcd8a193ccd0fb8e2a2ec04ed39f5301b8f8426f2922b0c7334fca3",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "34a951e3d7e3bd708f4e8942a9c6eda6baf7eed9dbc98b85aa9e6f7163d85d52",
+          "essentialSHA": "13f16dab87ae3523907c601a8532a09cbe89bbdd9a15dc566b6dfb619f659b25",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-09-catalog-excel"
+        },
+        {
+          "sha": "f65549987300fc48b63d322fc64ddc6a4d64598efabce289752ee01c3a0e5a04",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "6efc58e018dee06a2e83eb42af069a192cba8c354de06b7953c272f7b2b2c1aa",
+          "essentialSHA": "32776fa39c064a5f971b29f0ab5e0734ba0aa4e105b4f3090006854c955dad93",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-09-catalog-excel"
+        },
+        {
+          "sha": "fb7b60988e8a39695744708e7ff85f4ff069dbf40f2b40ce942e0e8299c82a39",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "88a850035abfcebff6b7efc798458c8440f59e27cc3bf73220979d64bb854bff",
+          "marks": 1,
+          "marksSHA": "0ce095e2e2ddf46d7a0ae6d97f2e1cad79c5871181802bbe5c66e08df6cbc31e",
+          "essentialSHA": "7a65a40d990f02c015969db57960193894d87cc54840ced67e0629bb205c425c",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-10-photo"
+        },
+        {
+          "sha": "2f920802db186647897fb51acece871adc03ca711b7485e1a0aea02b404d02f6",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "88a850035abfcebff6b7efc798458c8440f59e27cc3bf73220979d64bb854bff",
+          "marks": 2,
+          "marksSHA": "092e4101e47e45ae7b69a7c7618f44bd9764227250a59a0b63de167df1374395",
+          "essentialSHA": "ae0328f24d5f826f03168664827127f314a62a67c72ed9c3ba6652ce1c44812f",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-10-photo"
+        },
+        {
+          "sha": "2d0c58f3479b39bf456a7029b6bcbc83cee9d8e9e2b6c917d16adf62b72b2380",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "88a850035abfcebff6b7efc798458c8440f59e27cc3bf73220979d64bb854bff",
+          "marks": 1,
+          "marksSHA": "c0214d7e024f5a1f02f7d4ecc2055afa2fdf9d52d7f089a8886402863ad2749a",
+          "essentialSHA": "8c57e7b904129998cd56eaa4dd83e1c5279eea5723157eabe2b4e612d7bfcd93",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-10-photo"
+        },
+        {
+          "sha": "cd8751ebb8be7469b400c7cf59afa7d4ea3b209c47cc4272c86e3acc00df3b1f",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "88a850035abfcebff6b7efc798458c8440f59e27cc3bf73220979d64bb854bff",
+          "marks": 1,
+          "marksSHA": "5e370d196e9f6ace9b1d721764aa6e6a243bb60613b662ce5f8d15d0071e3580",
+          "essentialSHA": "f81925cec2db8e3fb9cab80720ceda30afa03d13560fe07d9f97c827a754be78",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-10-photo"
+        },
+        {
+          "sha": "9bb35347aa4f009329e988fe55d83988dc1760d63dea920036940ce6665ba0ef",
+          "w": 1280,
+          "h": 900,
+          "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b",
+          "marks": 1,
+          "marksSHA": "4d60eb17a98e84c4ca3c4097966c5acb20d6fdff2c72b7e017220ee41c915853",
+          "essentialSHA": "a0a39333389786669c2e603b1e9d52427cae5e51c9597aabadac160cb9b8ba86",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-11-order-trash"
+        },
+        {
+          "sha": "b726febe744a7ba1b72f895b64bbf89162b28169ea51f0787b69723442193e09",
+          "w": 1280,
+          "h": 900,
+          "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b",
+          "marks": 1,
+          "marksSHA": "25e7e58f59d32a93899039ae7d23a851ae0e2084009cc2c56f75fbe6080b1c92",
+          "essentialSHA": "1d671f0a71ff948c5a9ba5928de3e9527901ca443bf6a8a61ef323c3e7257876",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-11-order-trash"
+        },
+        {
+          "sha": "962e3c028e8278f0c590e355d10ec86fb1386688ed7436a025f3b64d8c5a9d25",
+          "w": 1280,
+          "h": 900,
+          "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b",
+          "marks": 2,
+          "marksSHA": "93b28eb38245c376627a03c6af6457c4a9cf51d8a34b797005798ad8f66ec044",
+          "essentialSHA": "1d5a6056115ea598b99b13994a77e91f7fdc0df1466b6474cdcb26d31c0e9c75",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-11-order-trash"
+        },
+        {
+          "sha": "cca99b0f7ffaa0b75e7566dcb409e399a89b77c8975ff2ffc8d6eee1836418d6",
+          "w": 1280,
+          "h": 900,
+          "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b",
+          "marks": 1,
+          "marksSHA": "ab6d6ec2aaadc4233f70815d4d9ebaa6155b54c57d83de41d76f58b066f79090",
+          "essentialSHA": "320148cbf23560cf3a0e643fc8f17dc11ba1aacd446fc7d7c1c5085baac0bac4",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-11-order-trash"
+        },
+        {
+          "sha": "33518b0e3379aea1485c1f7e6c328b56fc74d2bc3c3108f7b62182ee3f1ab9e5",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "30a638e42adeebbce8f5934b746500429d09d58a6a9126f779d89fe43dd8c5f2",
+          "essentialSHA": "1c3136afab847174a52bd0138fe3250fcb6f4499c58d6af0f32e9c0c6428bb87",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-12-order-row-purge"
+        },
+        {
+          "sha": "e6ba4deb479210d6401a55ef7d615c7156de765b18276c901d97250227cf9ae3",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "38d03cb59b5291fe81b0e7ed2df2fb163016a5c231fbb8beed4289f14a57770c",
+          "essentialSHA": "944b03d98d7a945c6c217182104f975235fb7feeeb9aaab53e18a8dc10795ce6",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-12-order-row-purge"
+        },
+        {
+          "sha": "09dc3d4b62cac9ef6f68ce94592c517c48c312bd9a99773a7678f53cdd05fbd7",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "7a88a2e917229d86f1df24cd315aa3577d7d3aa9b4469814e5ce121aae18d818",
+          "essentialSHA": "796acc24d9652bcd14ddc60ddc5bc11bb2bec8f270281f2ee1cd9963d005c53f",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-12-order-row-purge"
+        },
+        {
+          "sha": "bff11172dcdf01a88378a7d43f5ef14b7163c45826585b843b48ca0f171bf8d7",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "98ec9c81935519479afdbb75b072728590d515cc99bd9cd7a6a36bcdfbdde8a2",
+          "essentialSHA": "27412e3b4ac0051ba9356077d41959ab57d279fa380970c157fcefb9985d8fcd",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-12-order-row-purge"
+        },
+        {
+          "sha": "9cf9d8abf266969e7f251882a784cfb9bc3478cf1fbf6a5655165ec945af9fcf",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "26a351487e4d74eaeca1aae78ef4c6555786308a0e1cc11f3c46e73ce10559e2",
+          "essentialSHA": "09361c3fd5cfc2981a0b798d39702fe5fc20c71f93859bf0f50af474fc903ce7",
+          "headerCount": 1,
+          "topicGroup": "parts-desktop-13-catalog-trash"
+        },
+        {
+          "sha": "5c39fbc85f848022962a3cae08f259dd97a1e7201a2096cc66e3265b91f8f0f1",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "9ed421f65b726394271ce25655ce18b9d1bb7a919e8c5d5aa4a89e60441221de",
+          "essentialSHA": "4fc97ed6fe287ff109cbc73da3e6573e9a576f9b926bc8aca0ed7319dd3e3453",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-13-catalog-trash"
+        },
+        {
+          "sha": "6c0324139fcac901ed56a87e79125145c323b819ca75059debb77886cd15dc88",
+          "w": 1440,
+          "h": 920,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "b40e200e48b9bdd22901f23fd50d8fe9fb1046c133c23f4afbf6eb44b7df23fb",
+          "essentialSHA": "89d88207a1e30e4ff4465675aead35d3c49eb95528237051cd91ed445c833fa7",
+          "headerCount": 0,
+          "topicGroup": "parts-desktop-13-catalog-trash"
+        }
+      ],
+      "framesCount": 56,
+      "marksCount": 97,
+      "topics": [
+        [
+          "01-catalog",
+          4
+        ],
+        [
+          "02-classification",
+          7
+        ],
+        [
+          "03-order",
+          6
+        ],
+        [
+          "04-tracking",
+          5
+        ],
+        [
+          "05-edit-note",
+          6
+        ],
+        [
+          "06-columns",
+          4
+        ],
+        [
+          "07-material",
+          4
+        ],
+        [
+          "08-export",
+          2
+        ],
+        [
+          "09-catalog-excel",
+          3
+        ],
+        [
+          "10-photo",
+          4
+        ],
+        [
+          "11-order-trash",
+          4
+        ],
+        [
+          "12-order-row-purge",
+          4
+        ],
+        [
+          "13-catalog-trash",
+          3
+        ]
+      ]
+    },
+    {
+      "profile": "parts-full-mobile-verified-visible-functions",
+      "frames": [
+        {
+          "sha": "e1853be66e98ed4cc13b7cd30ecd43d590287fef85e40a71c88feee6c3212871",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "8d0084e48dfe2712df9a0bdd6c798c752396708f83481145554ccda2c1df0f9e",
+          "essentialSHA": "9dec9108541febc750266ba6e5acb3e13b0162b71b1d782e6db17008c8b1d073",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-01-catalog"
+        },
+        {
+          "sha": "1b67af50b2d8f7a283be0683cce740a6031d33ca8457e90f66a99c9b2881dd5e",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "ba6a5e034ff947cf05f4cc25b3854f5efec525a5bc1c5f356cf93b74fbbb34e6",
+          "essentialSHA": "da2395a499c2b6d48b200b8b2cf22abb68194446939c48fba37dae438842199c",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-01-catalog"
+        },
+        {
+          "sha": "eca36aed6d95dce80a6c9a44eb440d3268a2c3779b32ca3325dc88cdff7d992c",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "63a2c6c4d69b4999e09c625053c38b883586a9342a3cda6a8b125131b9e164f7",
+          "marks": 1,
+          "marksSHA": "9b9cc71aa7ba9bed590591f783a2f1df5df25efa3483b5377d2db3aebbbcb597",
+          "essentialSHA": "ae62e4dc488234f1369d8b80b2d0c7a3680c086ecd32a7e77f12b22e4c038c44",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-01-catalog"
+        },
+        {
+          "sha": "66ac560bdfc1fa19395bc6267cb81c0f2db95fb1a743f98903510945ff80799a",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "b9fe9781040a26d9d530a6126fc08ad72210135d09bd489efeff252072dc58bd",
+          "essentialSHA": "ae62e4dc488234f1369d8b80b2d0c7a3680c086ecd32a7e77f12b22e4c038c44",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-01-catalog"
+        },
+        {
+          "sha": "68714d3adc275d5e02069817d3bcb76a444e917d12a6b9dc454e72dcfb6c8952",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "8a9020bfbfb0fec0c46f6a813148dba9d817cb0eaa325cb5f4f16eb4d81d2b9e",
+          "essentialSHA": "7dda9feede72b73f5b433f5078528d82a38a5f90707bb9f97773ec44b41ae929",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-01-catalog"
+        },
+        {
+          "sha": "80b79b358d2da486fc3a4d7ba6ca5f664f441dde4bd4c64d15c8b816df3dfccf",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "ed69975e58fb102391614dbe32eb856619863319c995aa1bc11d1e9ec8dd3064",
+          "essentialSHA": "398a8b041791326409e8e96e45e89a55deb14a7a4fe13545ec9a74d984237a64",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-01-catalog"
+        },
+        {
+          "sha": "73f372be2d59da2a106beb7fc37402715e3302c1c9400479cef7873026092ad3",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "7bf662fde9be8f7ac47f7d995b12a4b34629fa183dc4a6b86656dcaf4ae31ace",
+          "essentialSHA": "17f4ba7591a364150334bf1a5f8155accec8790dd236723190a4e1c290491c05",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-01-catalog"
+        },
+        {
+          "sha": "bca4f7d6bddf9e91efa4b5a405266b6c9a1ecab76c101d54dbf2de54f8ee2153",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "ae211a2fa17fcf8182b6ff1af491f81c5fff8e83009bfc066856419ab7e606a7",
+          "essentialSHA": "9cea7090b53b616e6711dcad67c2877216a9bd48698e8955d48093eec01a4d1a",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-01-catalog"
+        },
+        {
+          "sha": "3fa883dacf9c7174479a35f4dd14dbaa8aa86d51fbd36af464856db43098f184",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "540e9fa0c89cffcc2fb87a8f7a942753d45f9761cdfb341940eeb43912e49c83",
+          "essentialSHA": "b2a48e8117ca0e464d4566a751e56ebd04f52bd29a9efb3e9c142ce92ea1c97a",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-02-classification"
+        },
+        {
+          "sha": "ac687672f5efaa8b39727542c726a684e8415eae631bbea62f7a03623158e95c",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "1540106a14b0ffbe81b036876f943f36984731f300481a5cbcdf5d9e710bead3",
+          "essentialSHA": "6fa1d932740ed23663ac177f6211af14ad2984c42d87f0d169d0f02a15683201",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-02-classification"
+        },
+        {
+          "sha": "ef1a9f668f64da9240649571b073de04cc492781140d173b1a0316c4550ed3fe",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "306313b00ed32320cb6769427ba45b6984071eaff730026e45463b7b95c8f564",
+          "essentialSHA": "4d6eccc8bf27df148f13aa1ae243da45dee5e5a42c4cd078e1a8f899e2e77d37",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-02-classification"
+        },
+        {
+          "sha": "ea6ff9bad06a8566b1d9dba6124b6d29bca5a3edb6d227937ee4287a87376eb3",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "1c1a463cfc14a879cb1741acd21ca9b25f0a1ec8c13f2a41def2b464a36969fa",
+          "essentialSHA": "c6675b5da1ae50de9d7c956fe5ab715a1db3d958852e1a041c3f1899afc9d854",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-02-classification"
+        },
+        {
+          "sha": "7b09d666ec98251bbfeaaae28ac9c367c1a90f9d18b53f24a6955fbfca441948",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "7ae813b278131834ec3bc4eb8a71d6dac48d9c5bd912d188b09a805b151bb9f4",
+          "essentialSHA": "d1c84d23936c8ddba84111dc24116974dfe2796f210ea612bf993663d31fb418",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-02-classification"
+        },
+        {
+          "sha": "431e2b7543b5c0d30b884ca23535924867994e43a51d8a52caa29d17039933d5",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "b615902d67b5cf642dafa4fed343cf5fd915af798d3508906dc04e0ae7f2464e",
+          "essentialSHA": "cdcbbbf690cec589e10ecca3487f3001d299f3d50c23fbf578e271c1c8658590",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-02-classification"
+        },
+        {
+          "sha": "a7b397ded04cefdbde28c8730caf9896928caf2cbd24a0550ffe31d590b1c08d",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "a294fa105e3cd4495b11db24539dddfb0e4251a6909a6fed560c013e5de060d0",
+          "essentialSHA": "dc37cdb1036a8867a19fa08faab89fe101b965671356d9af74456ac0581519d9",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-02-classification"
+        },
+        {
+          "sha": "8f9abefc42a3a3d43257e70b305cdff14d3117e85d28e8a7b2037af5c608146a",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "21c565d368f29ade0c7fe59ea6b2be5f10b739baecbd64b398faa119f5f58e4c",
+          "essentialSHA": "1da67668ae41f37a6d77044283a2750c7b3e465096a2683431a2c68688adf289",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-02-classification"
+        },
+        {
+          "sha": "a010e0daefb96763dd5ffa353fdd3d3e4193ddbfa2141e254c2c980a33066136",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4",
+          "marks": 1,
+          "marksSHA": "5558630c619e93d7f7dbbbb4bc805262597603b4128f0b071fdedc963c00799e",
+          "essentialSHA": "bcc055c5456a6abc3eb84295fc9ea63549e050d07db64334a468b055697fc4bc",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-03-order"
+        },
+        {
+          "sha": "24f9c84e8e8b69978b9d1e6511792d111c910ad0470e1878ef216413248930da",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4",
+          "marks": 2,
+          "marksSHA": "13c19787e816da1f358f3915ad5f43408b05ca04c7d97bac8540a47b117f2c13",
+          "essentialSHA": "a23a9184855026801b4678663fffb9fe072dfb189930c1f9eabaabcd02e7b945",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-03-order"
+        },
+        {
+          "sha": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4",
+          "marks": 2,
+          "marksSHA": "330dde60bde378805ccd0f59971848bf0c995714d66b22d7bbe3be794e30fd59",
+          "essentialSHA": "159782393786d8ed51f3c1be28585b5a7d5d8bf672c65f563ef94b23bb112949",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-03-order"
+        },
+        {
+          "sha": "cef690863804c88b8d0ef530bfe1d6c24bc0468ca03024971167a34915ab3668",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 4,
+          "marksSHA": "fee187be43c6c7af43e655ad9316f1ce197c11be785266cea3281266aeac862f",
+          "essentialSHA": "2fdf83741186c5673de3cf93d076ed99e02a0fecbd4780410186674824e865e5",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-04-tracking"
+        },
+        {
+          "sha": "c76d03d60a934198b4e9e6d713cdc6da015c756a698f5e16f97d7b8604b309d2",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "63a2c6c4d69b4999e09c625053c38b883586a9342a3cda6a8b125131b9e164f7",
+          "marks": 1,
+          "marksSHA": "cc400032b82c03ca7fa8b4dba7a53b5938318dac725fde48c6d0741e483ab4f3",
+          "essentialSHA": "2a79120c52d6b38950e7265a5066da3c261927c9a2cc2a26d575758a65664ae1",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-04-tracking"
+        },
+        {
+          "sha": "10662ea0a59d3739f806f99ab4146bc316feaf9dc975dfcbbdde0b601f469804",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "63a2c6c4d69b4999e09c625053c38b883586a9342a3cda6a8b125131b9e164f7",
+          "marks": 1,
+          "marksSHA": "224d620f8d7cae7a0c6d5575d15b465c8750bfa30d655b0304e0c192db43a2b3",
+          "essentialSHA": "5dab8d1bf0dc3f4e735b9ea470783b7c6514c394e7f178cfe79e675a98896d82",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-04-tracking"
+        },
+        {
+          "sha": "d4b0c5dcca76be4930292538f9483f480bcf737336774f1464dc9ced5ca052b9",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f62043c68b4dc158f7b76b5ab84e1cd105be89f7e9604a73a2e0937be568b6eb",
+          "marks": 2,
+          "marksSHA": "4e78817956a840db56cd957fb87a8878356a3b529047cde08a2e028e2849c330",
+          "essentialSHA": "6a674da2e35d1b1d8d3ab62e67148de9fe04ab533048d5143ca3ef22c5e12e55",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-04-tracking"
+        },
+        {
+          "sha": "9bab6d4e7d5eed49ffc13cf754329384e331ddf0ea20e1294173443526030c51",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f62043c68b4dc158f7b76b5ab84e1cd105be89f7e9604a73a2e0937be568b6eb",
+          "marks": 1,
+          "marksSHA": "f8f39bf60202e51dcdc1f77bb88d1c2cad120d28474cbefd9d59873b0a5b7b31",
+          "essentialSHA": "6b3e02cc00e801c0759686cc65937f19c1bfb32a04a3dbae3286ddf66ae14412",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-04-tracking"
+        },
+        {
+          "sha": "8860ddf3a746b8595c6c6943e5f2c16b4b0bd99aa0b37e482247f9a3aeda1ad4",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f62043c68b4dc158f7b76b5ab84e1cd105be89f7e9604a73a2e0937be568b6eb",
+          "marks": 2,
+          "marksSHA": "6c56621cae708ae65abcca3af9a066592434002867c23329640417e98ea528b2",
+          "essentialSHA": "1ce4ec79ef2d7ce72729548c86c8cd69d75a64308e1bac768f48bb31503d676a",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-04-tracking"
+        },
+        {
+          "sha": "82482fbf81d3124b505e80800780113ba12f633ff471ac4768ad3febd8107fac",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "0d359182b69b9c780ca1308a3cdda84faa19029ea9feb41fda2c47535651bf79",
+          "essentialSHA": "14045a3f998320501711fd8220b86c733a628a9ce3984431a792038aeee7d7de",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-05-edit-note"
+        },
+        {
+          "sha": "7ae189be268632ec660d6ca0310b92ca9e7a84a82b003dbb6000cc43d7c0a261",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "c48904a56ce79742c066e039eb24af4d16395b7ff3efdc03448cba4de4e56170",
+          "essentialSHA": "e884ed31c66bb3c45356952349190a97ca7fa403cb08ec479a334a87a3d0a86b",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-05-edit-note"
+        },
+        {
+          "sha": "d744805e6abff8049e00cc2bc0a35f08600855b79697a1839de4e5d0df96577a",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "1f896ee8c42335deec9707562ce7d07598cb54330863df865953e6408f75fdd2",
+          "essentialSHA": "41cd374c044395ec3cfa7745b6699ed1477044ba9a4940299f62efe1ce387018",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-05-edit-note"
+        },
+        {
+          "sha": "4b4445cba0e59fc139e40c1fb9400094f37e44e6b1d1907d610b59e315f606fe",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "ae7991cbffd5eb9a2752bf6a236cfef3ffbae4c1c68b0d2fbaad9e29f8b145cb",
+          "essentialSHA": "f2f4dd903e84ea1765b048b1af6d4382ee5fb58b53b6367314fffc541cf8e92b",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-05-edit-note"
+        },
+        {
+          "sha": "934f38532ee4b7f9116ff95fa7446bc156a4e6975cfd08c32f59a2f9f0e446eb",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "cde85974250d5d2a09390dc135efc23981db5e238a4b3719144b6a836fcb70fe",
+          "essentialSHA": "2a4fe6d711d4cce77f409fa04bffab8d8bff767deb5de563a6f06511a8e43f27",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-05-edit-note"
+        },
+        {
+          "sha": "652d926913a5a5de3060cbde2e392fa3efaae37a6e75415bc9210a4b8025cef5",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "c187260d9ad593581f7144fbb077431386f37fa9d6874b61ee36a86b4c16bad9",
+          "essentialSHA": "99eab688d09980899b37d62947eebfef50f0381775ade40bf7c658d6f62cee39",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-05-edit-note"
+        },
+        {
+          "sha": "6af953e832707a1c988766634424d3d04ddc66416eaa660d30d8fa95a41a74b8",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "bb50d4f348ed279a8fbdf0be4e1ee5f09f1c2279ddad17bae426322e3d9964bd",
+          "essentialSHA": "e279375cdf5ee566722f86352cfee0f8ad906e24501dee5c0b20ac297d43b988",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-06-columns"
+        },
+        {
+          "sha": "26a5474733a953ee29aadbbcc90a2461fad7b393dd4d08e896f18acd3c6cf017",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "815691f55dbdacab5e0ed8a3caab707c788b52d647c36b0dd33cba834a4603b5",
+          "essentialSHA": "382e5aefef3bb00e5beaadee836f6c5f7ec78ee885de7af4b5098a2a2d2b1ab1",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-06-columns"
+        },
+        {
+          "sha": "2a7d91816737764a0c391e7cb8c91f619c1c72f4da83e80a93a1dc151765334c",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "1d9d7396cf81347a8abd1fcb022e86879f03b2564e8b7098661d74c69049fa16",
+          "essentialSHA": "8e58a1b44baccfae88ab6fab2dddbd3ac55ba6afa3296be49439f05f277ec8a6",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-06-columns"
+        },
+        {
+          "sha": "f11a47a91ef923d1af2951df3bc8fc528f8ab77530e9a868a52d4a1df0daa147",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "cbb2260d68a8ca5f5f293f8b41db163dbb6057ac68673204a37d99167e3d9078",
+          "essentialSHA": "703b73b4eb42115c30524cf273774e030d94652c413c4446ce2d3424c38c05a3",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-06-columns"
+        },
+        {
+          "sha": "303079c21a0e873cefc65cfd5d8eb954164fcdba1ce9ec58b6cc29271f4eafc2",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 3,
+          "marksSHA": "c869204eb8fc0de25104b5cde4399da37a7a61f8252930848034577d86e1597f",
+          "essentialSHA": "122f78eba1adb33054be586b6274184b2a4dc6de130daa0cf81aa9ff7e1f4adf",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-07-material"
+        },
+        {
+          "sha": "3de2379e16d446c48a62ec7fd8868c6c67de8aeec684cc3755bf7a06c3259156",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "6ff9b30d49746d2e6ff7099546b5e1b69936d607501757344dca3f4fae36f8a8",
+          "essentialSHA": "c4f979d8ef887ea3b1d51d75598daf8535d1f812bf4a92215c157d02b226277a",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-07-material"
+        },
+        {
+          "sha": "34b628b0292b7c44e50f6b3f9ddef6444d1ed6fc1b2dc8387d5d88771d4ce81e",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "46900d7685c48081b869e992e86a6b580ecfd296119621fb0a2d1f69d0946a25",
+          "essentialSHA": "b9e6d5eef96cfaaaec64770a6eb7da2b992d5cf9ccb14b17def71a41bfd40004",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-07-material"
+        },
+        {
+          "sha": "c0ffdb1eb721211a6f5845d38d3dce34e99e8f73364894ecdbcd5e74ff55d7db",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "d87a6b4489301d179730d9947f2d2f4a29d37186a4e045ed14a501e609e9df62",
+          "essentialSHA": "296c66fae2ccd10009c34d2fcb8a0e330dbfde00c8932b4a8d38c1a3f8d52e97",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-07-material"
+        },
+        {
+          "sha": "a364b840dc395f71f5268aab9761bc11a221d3ef0035ac2f8908694cb7905cc9",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "cd8464e311e3da2c7a5b72b87e880080b3ed1a8b1378391ac4f5131c4b64e8e2",
+          "essentialSHA": "6a650b4a7714f92b94648fa5b8702f7756f8533692513c053c9f61d9b86ed6f4",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-07-material"
+        },
+        {
+          "sha": "f1efbce29e4eba83c886fa085f76842149e5c07c2111cd630b6c196cb9fc8a97",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "35d1998546e3f6d331283bdae3de6c67d3e933a3d101065a7833786cdb5806e6",
+          "essentialSHA": "2c94b38ac76ef2756fd3589afd02f5fb0f216aa41087b1fc264bdebb02c67b22",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-08-export"
+        },
+        {
+          "sha": "2cbc53bc01b35b6d43e8584d1d964ff63c48e0782ea3c8455f230913a5adc95d",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "738861328bc0a6c09dae837c3611395f5b5f2e916e951b89bca3f40b6219f0f5",
+          "essentialSHA": "9437aab58af1a4dcfdcedd49ff4953e8fb4c85ae86e631d7230e31ab8fd83886",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-08-export"
+        },
+        {
+          "sha": "8a2235534722b53ef110f9469fb78919a59bef6b9fd6317192d5f1945a8912ed",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 3,
+          "marksSHA": "721c2bdad3ece7c89a34e9f475b9b7d58d89169433321df05a406272909c5e30",
+          "essentialSHA": "e6f29090cc8d0a28b7e8d1e9fc6a1ea3fe9457fa93635e3d3f9aac4d0fb032c1",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-09-catalog-excel"
+        },
+        {
+          "sha": "d9eacd5649c0aa2d14bb3bcb26e9076cc7df6c8d1b94cebc8b981ca88988039d",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "161c39ba19c70998b797f6247bc6b0a5142c357eef3ccbc57b7129b773082b9e",
+          "essentialSHA": "80c58624a09b932cb8115839230665410ef682a12a87493386275f66c3c22b77",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-09-catalog-excel"
+        },
+        {
+          "sha": "8fc4ca5cfa6821baeeb544a4ccb371e95f8c4f75851ee7ab41d2451a09f950a2",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "86acf7b3ff0dd58731c916069a59e2014edfb33aa7ea37253f3060af289b572d",
+          "essentialSHA": "3de2dd727a013536f2c2d77f87ab163815588dbb71cab581cbea66ebe7f9191d",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-09-catalog-excel"
+        },
+        {
+          "sha": "df559aa58346a487576532559e3cceccd1f726b9a420ac45d857ffc58999a91e",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "d554a7a4b6a5bd04c34b6faa25a5728b420af6d51a05a9ed11c9fe59365076d7",
+          "essentialSHA": "a7eabbd4efd894d7fc3285ac8b7cacaedaf56d683580ce911b7bf643a6ec9c17",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-09-catalog-excel"
+        },
+        {
+          "sha": "3c0bac1c55947f78b66fe0967fdbd1335532176647708d22d1a8cc2f2ebf4e93",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4",
+          "marks": 1,
+          "marksSHA": "f7458971efc2ffccda7b626078e423e6cc141c444e900435193c0cf60fc92e98",
+          "essentialSHA": "c1b4a7c6d41d621c5b43bb1cec14ce849fb7a6e5755b51f7923107261ea28029",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-11-order-trash"
+        },
+        {
+          "sha": "89357bbff63c23126962bf24e5f5f9f74791012ce3996b33ff3383bcd0f17e03",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4",
+          "marks": 2,
+          "marksSHA": "0fe8b8eb0b3ace2cb150e8efb947108860839be781a2a3412cdcc960abdb3671",
+          "essentialSHA": "9cd6b33176fa3df0c9fd116cb8b3b7ab77e2d9dd91990bda74dfd2a77b84e2dd",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-11-order-trash"
+        },
+        {
+          "sha": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4",
+          "marks": 2,
+          "marksSHA": "c1ad185e20451e46a649bc344457337049b5aff4a71cbf38bfb8c36d3f6252a6",
+          "essentialSHA": "f06569b2b395eb90fe0f15b53b9210dc193f5e64d8ef133f031c17b7bd8e5404",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-11-order-trash"
+        },
+        {
+          "sha": "475411cc4f3fc13acbde876d7bfdf55205ef312cfb26eab1f9a3b8bb55357bd0",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "327e9f71dd6c10d7915f4e8d9ca9e359ef78603bcdc95855f571743a8cfb8335",
+          "essentialSHA": "239b5b594822c5e58a0abe7d8fcf7fa8b4a5b22efedbd07fbdd115646affda7a",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-12-order-row-purge"
+        },
+        {
+          "sha": "9e2c6defc301598a58b156f2387aff6bb573dc47869b4511fab8356b804ecc40",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "0a728dd48a7e987adb7e5316cdac79f41a6f277b5272fb125a1795c2158a5c92",
+          "essentialSHA": "fe49b107a3511d8abb74f236f13d83936d0d8cdf88d8e856fd90961324646694",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-12-order-row-purge"
+        },
+        {
+          "sha": "dd3ab4b16ce578f1655279ba8e96493afdb8a222c58a9bb361d9f8e532cf3e20",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "9df9a308c17680ffc36d6ed1c76f7e219b1f21f45dea3793db1cfeae0af25aee",
+          "essentialSHA": "2f626357b2c33f98b75695a7ca59563f2fc3610bf924a874b9164c07c9564b68",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-12-order-row-purge"
+        },
+        {
+          "sha": "855d20c2887d03d2842d5a388a659a3888e26067518bf2749be1b55cbaac2cdc",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "374d7182c7da04d38b31236e1ff39be4f461870fe7a1015bbb638e590bc27c74",
+          "essentialSHA": "df3b29b15d7a059a79adf2c6b2cdc6557e72f5ef0b1e335547e6913f12aef9cf",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-12-order-row-purge"
+        },
+        {
+          "sha": "58051a913dcbbfd54ac6765cc339d5b20f6b4ac0c341f2a516b129434b315dc2",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "c6cca55595b0f9b0cd55a49511d34b38b7be727f9119e90c4631fc48a2981262",
+          "essentialSHA": "d862e0ae51025331565af97e172c4a485512cc2740acebc8bf7e0b608216e362",
+          "headerCount": 1,
+          "topicGroup": "parts-mobile-13-catalog-trash"
+        },
+        {
+          "sha": "c969f76fe4b341bdd1c1c3ba12770b85ff4da26bcd7bc9068a0420e1417497fc",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 2,
+          "marksSHA": "a44aa53d44c0cc3a9e03b48ebfecbb74b79cae338e03c29fcaf7728d2ccebbd1",
+          "essentialSHA": "9695829732ea0f028f7a66f8f8fdeb3fd6312cded3f2fa4b5df9f217b3798070",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-13-catalog-trash"
+        },
+        {
+          "sha": "c727d649a3ec62ae6d4f4de3585881a896864cbb843aeaa0bd7216cf83248f6b",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+          "marks": 1,
+          "marksSHA": "8dfd8b3b44d481e2935cde062613db36f71a9434b79a1acd92da04c7913043e4",
+          "essentialSHA": "35a18a0f51c60cc1868fb632e6c416c010ac8eb293db918ed3ede1eff54d1e6c",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-13-catalog-trash"
+        },
+        {
+          "sha": "7f0e917a78dd76d1cd8cef76a1a0acc1351b6a9255ecdb1463b9f24f6b7c9216",
+          "w": 390,
+          "h": 664,
+          "sourceReceiptSHA": "9068bded3bbf50bf63bee0de93df655aba1618f5087b0ef34bff421284fa7cf4",
+          "marks": 1,
+          "marksSHA": "9322468bdf2c05d6230761763ca7ac9bae670dfd84abd8a40cc4507349dd74e3",
+          "essentialSHA": "ead7b1ce8f4628a866864209587227fa1ad68125c0df8f6f93f16d7db0b34823",
+          "headerCount": 0,
+          "topicGroup": "parts-mobile-03-order"
+        }
+      ],
+      "framesCount": 57,
+      "marksCount": 85,
+      "topics": [
+        [
+          "01-catalog",
+          8
+        ],
+        [
+          "02-classification",
+          8
+        ],
+        [
+          "03-order",
+          4
+        ],
+        [
+          "04-tracking",
+          6
+        ],
+        [
+          "05-edit-note",
+          6
+        ],
+        [
+          "06-columns",
+          4
+        ],
+        [
+          "07-material",
+          5
+        ],
+        [
+          "08-export",
+          2
+        ],
+        [
+          "09-catalog-excel",
+          4
+        ],
+        [
+          "11-order-trash",
+          3
+        ],
+        [
+          "12-order-row-purge",
+          4
+        ],
+        [
+          "13-catalog-trash",
+          3
+        ]
+      ]
+    }
+  ]
+}

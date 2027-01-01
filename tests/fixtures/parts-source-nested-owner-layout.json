@@ -1,0 +1,1037 @@
+[
+  {
+    "sha": "2d456d0a37fd70cbe42c16d4bffe97e07f0a2198b7169cc190a2701d969a117d",
+    "w": 1440,
+    "h": 920,
+    "marks": [
+      {
+        "id": "a1029399-d564-44b2-9af9-1dd0f9893af0",
+        "rect": {
+          "x": 0.15138888888888888,
+          "y": 0.5752547554347827,
+          "w": 0.6972222222222222,
+          "h": 0.10978260869565218
+        },
+        "text": "已連結的同一料件",
+        "fontSize": 0.026,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.3586388888888889,
+          "y": 0.6992808423913044,
+          "w": 0.2827222222222222,
+          "h": 0.06363478260869565,
+          "safe": true,
+          "overlay": false,
+          "localRoute": [
+            {
+              "x": 0.5,
+              "y": 0.6850373641304348
+            },
+            {
+              "x": 0.5,
+              "y": 0.6992808423913044
+            }
+          ]
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "已連結的同一料件",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "2d456d0a37fd70cbe42c16d4bffe97e07f0a2198b7169cc190a2701d969a117d:ui-function-v1:parts-full-desktop-verified-visible-functions:parts-desktop-007:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-desktop-verified-visible-functions/parts-desktop-007",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "核對原料件已連結此分類。",
+          "functionOriginal": "已連結的同一料件",
+          "functionImageSHA": "2d456d0a37fd70cbe42c16d4bffe97e07f0a2198b7169cc190a2701d969a117d",
+          "functionGeometry": "{\"text\":\"已連結的同一料件\",\"rect\":{\"x\":0.15138888888888888,\"y\":0.5752547554347827,\"w\":0.6972222222222222,\"h\":0.10978260869565218},\"label\":{\"x\":0.3586388888888889,\"y\":0.6992808423913044,\"w\":0.2827222222222222,\"h\":0.06363478260869565,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.5,\"y\":0.6850373641304348},{\"x\":0.5,\"y\":0.6992808423913044}]},\"fontSize\":0.026}"
+        }
+      },
+      {
+        "id": "1884436d-8fa8-4da9-b9be-00cd625e2719",
+        "rect": {
+          "x": 0.7631184895833333,
+          "y": 0.5817764945652174,
+          "w": 0.07766927083333333,
+          "h": 0.0391304347826087
+        },
+        "text": "開啟適用機台關聯",
+        "fontSize": 0.013,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.8527877604166666,
+          "y": 0.5817764945652174,
+          "w": 0.14622222222222223,
+          "h": 0.03616521739130435,
+          "delta": 0.012,
+          "safe": false
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "開啟適用機台關聯",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "2d456d0a37fd70cbe42c16d4bffe97e07f0a2198b7169cc190a2701d969a117d:ui-function-v1:parts-full-desktop-verified-visible-functions:parts-desktop-007:1",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-desktop-verified-visible-functions/parts-desktop-007",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "開啟這筆料件的適用機台／模組。",
+          "functionOriginal": "開啟適用機台關聯",
+          "functionImageSHA": "2d456d0a37fd70cbe42c16d4bffe97e07f0a2198b7169cc190a2701d969a117d",
+          "functionGeometry": "{\"text\":\"開啟適用機台關聯\",\"rect\":{\"x\":0.7631184895833333,\"y\":0.5817764945652174,\"w\":0.07766927083333333,\"h\":0.0391304347826087},\"label\":{\"x\":0.8527877604166666,\"y\":0.5817764945652174,\"w\":0.14622222222222223,\"h\":0.03616521739130435,\"delta\":0.012,\"safe\":false},\"fontSize\":0.013}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-desktop-verified-visible-functions/parts-desktop-007",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "title": "建立分類與連結適用機台",
+      "imageSHA": "2d456d0a37fd70cbe42c16d4bffe97e07f0a2198b7169cc190a2701d969a117d",
+      "protectedRegions": [
+        {
+          "x": 0.15138888888888888,
+          "y": 0.5752547554347827,
+          "w": 0.6972222222222222,
+          "h": 0.10978260869565218
+        },
+        {
+          "x": 0.7631184895833333,
+          "y": 0.5817764945652174,
+          "w": 0.07766927083333333,
+          "h": 0.0391304347826087
+        },
+        {
+          "x": 0.15138888888888888,
+          "y": 0.5282608695652173,
+          "w": 0.6972222222222222,
+          "h": 0.04565217391304348
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "991917290579c626e2307c625ebc24d04f4be7a6fb5f7eb2335ad8f338ec2238",
+        "essentialRegions": [
+          {
+            "x": 0.15138888888888888,
+            "y": 0.5752547554347827,
+            "w": 0.6972222222222222,
+            "h": 0.10978260869565218
+          },
+          {
+            "x": 0.7631184895833333,
+            "y": 0.5817764945652174,
+            "w": 0.07766927083333333,
+            "h": 0.0391304347826087
+          },
+          {
+            "x": 0.15138888888888888,
+            "y": 0.5282608695652173,
+            "w": 0.6972222222222222,
+            "h": 0.04565217391304348
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "已連結的同一料件",
+          "rect": {
+            "x": 0.15138888888888888,
+            "y": 0.5752547554347827,
+            "w": 0.6972222222222222,
+            "h": 0.10978260869565218
+          },
+          "instruction": "核對原料件已連結此分類。"
+        },
+        {
+          "text": "開啟適用機台關聯",
+          "rect": {
+            "x": 0.7631184895833333,
+            "y": 0.5817764945652174,
+            "w": 0.07766927083333333,
+            "h": 0.0391304347826087
+          },
+          "instruction": "開啟這筆料件的適用機台／模組。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "parts-desktop-02-classification"
+    }
+  },
+  {
+    "sha": "361e1d6d2a4bc7e2a4a55bfefe6592b04399e40e14cf4eda4a336e07145089ea",
+    "w": 1440,
+    "h": 920,
+    "marks": [
+      {
+        "id": "6135b07b-fe24-40b5-bb52-6604aa919899",
+        "rect": {
+          "x": 0.6011067708333333,
+          "y": 0.7328464673913043,
+          "w": 0.049055989583333334,
+          "h": 0.01847826086956522
+        },
+        "text": "新欄位表頭",
+        "fontSize": 0.035,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.48952365451388885,
+          "y": 0.6301942934782608,
+          "w": 0.27222222222222225,
+          "h": 0.08265217391304348,
+          "delta": 0.02,
+          "safe": false
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "新欄位表頭",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "361e1d6d2a4bc7e2a4a55bfefe6592b04399e40e14cf4eda4a336e07145089ea:ui-function-v1:parts-full-desktop-verified-visible-functions:parts-desktop-030:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-desktop-verified-visible-functions/parts-desktop-030",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "確認新欄位已出現在訂單表頭。",
+          "functionOriginal": "新欄位表頭",
+          "functionImageSHA": "361e1d6d2a4bc7e2a4a55bfefe6592b04399e40e14cf4eda4a336e07145089ea",
+          "functionGeometry": "{\"text\":\"新欄位表頭\",\"rect\":{\"x\":0.6011067708333333,\"y\":0.7328464673913043,\"w\":0.049055989583333334,\"h\":0.01847826086956522},\"label\":{\"x\":0.48952365451388885,\"y\":0.6301942934782608,\"w\":0.27222222222222225,\"h\":0.08265217391304348,\"delta\":0.02,\"safe\":false},\"fontSize\":0.035}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-desktop-verified-visible-functions/parts-desktop-030",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "title": "自訂欄位及調整順序",
+      "imageSHA": "361e1d6d2a4bc7e2a4a55bfefe6592b04399e40e14cf4eda4a336e07145089ea",
+      "protectedRegions": [
+        {
+          "x": 0.6011067708333333,
+          "y": 0.7328464673913043,
+          "w": 0.049055989583333334,
+          "h": 0.01847826086956522
+        },
+        {
+          "x": 0.16111111111111112,
+          "y": 0.7195652173913043,
+          "w": 0.6875,
+          "h": 0.04565217391304348
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+        "essentialRegions": [
+          {
+            "x": 0.6011067708333333,
+            "y": 0.7328464673913043,
+            "w": 0.049055989583333334,
+            "h": 0.01847826086956522
+          },
+          {
+            "x": 0.16111111111111112,
+            "y": 0.7195652173913043,
+            "w": 0.6875,
+            "h": 0.04565217391304348
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "新欄位表頭",
+          "rect": {
+            "x": 0.6011067708333333,
+            "y": 0.7328464673913043,
+            "w": 0.049055989583333334,
+            "h": 0.01847826086956522
+          },
+          "instruction": "確認新欄位已出現在訂單表頭。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "parts-desktop-06-columns"
+    }
+  },
+  {
+    "sha": "5a57b497a35b19bd959a7d51c82983cc40696ca1073c457d2c50d1580b15ae60",
+    "w": 1440,
+    "h": 920,
+    "marks": [
+      {
+        "id": "951c75da-e2b0-4875-9e77-0bd156683c8a",
+        "rect": {
+          "x": 0.6529405381944444,
+          "y": 0.7265455163043478,
+          "w": 0.01875,
+          "h": 0.03260869565217391
+        },
+        "text": "欄位拖曳手把",
+        "fontSize": 0.035,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.36446831597222223,
+          "y": 0.6318933423913043,
+          "w": 0.30722222222222223,
+          "h": 0.08265217391304348,
+          "delta": 0.012,
+          "safe": false
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "欄位拖曳手把",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "5a57b497a35b19bd959a7d51c82983cc40696ca1073c457d2c50d1580b15ae60:ui-function-v1:parts-full-desktop-verified-visible-functions:parts-desktop-031:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "parts-full-desktop-verified-visible-functions/parts-desktop-031",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "按住手把拖曳，也可用左右鍵調整；本次實際驗證左右鍵。",
+          "functionOriginal": "欄位拖曳手把",
+          "functionImageSHA": "5a57b497a35b19bd959a7d51c82983cc40696ca1073c457d2c50d1580b15ae60",
+          "functionGeometry": "{\"text\":\"欄位拖曳手把\",\"rect\":{\"x\":0.6529405381944444,\"y\":0.7265455163043478,\"w\":0.01875,\"h\":0.03260869565217391},\"label\":{\"x\":0.36446831597222223,\"y\":0.6318933423913043,\"w\":0.30722222222222223,\"h\":0.08265217391304348,\"delta\":0.012,\"safe\":false},\"fontSize\":0.035}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-desktop-verified-visible-functions/parts-desktop-031",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "title": "自訂欄位及調整順序",
+      "imageSHA": "5a57b497a35b19bd959a7d51c82983cc40696ca1073c457d2c50d1580b15ae60",
+      "protectedRegions": [
+        {
+          "x": 0.6529405381944444,
+          "y": 0.7265455163043478,
+          "w": 0.01875,
+          "h": 0.03260869565217391
+        },
+        {
+          "x": 0.16111111111111112,
+          "y": 0.7195652173913043,
+          "w": 0.6875,
+          "h": 0.04565217391304348
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+        "essentialRegions": [
+          {
+            "x": 0.6529405381944444,
+            "y": 0.7265455163043478,
+            "w": 0.01875,
+            "h": 0.03260869565217391
+          },
+          {
+            "x": 0.16111111111111112,
+            "y": 0.7195652173913043,
+            "w": 0.6875,
+            "h": 0.04565217391304348
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "欄位拖曳手把",
+          "rect": {
+            "x": 0.6529405381944444,
+            "y": 0.7265455163043478,
+            "w": 0.01875,
+            "h": 0.03260869565217391
+          },
+          "instruction": "按住手把拖曳，也可用左右鍵調整；本次實際驗證左右鍵。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "parts-desktop-06-columns"
+    }
+  },
+  {
+    "sha": "0be8a411b30318153f0912f9fd460ecbe6447222812a1ab8a763f54ac35ff6ae",
+    "w": 1440,
+    "h": 920,
+    "marks": [
+      {
+        "id": "63927de2-d89c-48ee-9282-73afb062571b",
+        "rect": {
+          "x": 0.5148220486111111,
+          "y": 0.7328464673913043,
+          "w": 0.049055989583333334,
+          "h": 0.01847826086956522
+        },
+        "text": "已移動欄位",
+        "fontSize": 0.035,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.5148220486111111,
+          "y": 0.6301942934782608,
+          "w": 0.27222222222222225,
+          "h": 0.08265217391304348,
+          "delta": 0.02,
+          "safe": false
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "已移動欄位",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "0be8a411b30318153f0912f9fd460ecbe6447222812a1ab8a763f54ac35ff6ae:ui-function-v1:parts-full-desktop-verified-visible-functions:parts-desktop-032:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-desktop-verified-visible-functions/parts-desktop-032",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "核對欄位已移到新位置，原欄位資料仍保留。",
+          "functionOriginal": "已移動欄位",
+          "functionImageSHA": "0be8a411b30318153f0912f9fd460ecbe6447222812a1ab8a763f54ac35ff6ae",
+          "functionGeometry": "{\"text\":\"已移動欄位\",\"rect\":{\"x\":0.5148220486111111,\"y\":0.7328464673913043,\"w\":0.049055989583333334,\"h\":0.01847826086956522},\"label\":{\"x\":0.5148220486111111,\"y\":0.6301942934782608,\"w\":0.27222222222222225,\"h\":0.08265217391304348,\"delta\":0.02,\"safe\":false},\"fontSize\":0.035}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-desktop-verified-visible-functions/parts-desktop-032",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "title": "自訂欄位及調整順序",
+      "imageSHA": "0be8a411b30318153f0912f9fd460ecbe6447222812a1ab8a763f54ac35ff6ae",
+      "protectedRegions": [
+        {
+          "x": 0.5148220486111111,
+          "y": 0.7328464673913043,
+          "w": 0.049055989583333334,
+          "h": 0.01847826086956522
+        },
+        {
+          "x": 0.16111111111111112,
+          "y": 0.7195652173913043,
+          "w": 0.6875,
+          "h": 0.04565217391304348
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+        "essentialRegions": [
+          {
+            "x": 0.5148220486111111,
+            "y": 0.7328464673913043,
+            "w": 0.049055989583333334,
+            "h": 0.01847826086956522
+          },
+          {
+            "x": 0.16111111111111112,
+            "y": 0.7195652173913043,
+            "w": 0.6875,
+            "h": 0.04565217391304348
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "已移動欄位",
+          "rect": {
+            "x": 0.5148220486111111,
+            "y": 0.7328464673913043,
+            "w": 0.049055989583333334,
+            "h": 0.01847826086956522
+          },
+          "instruction": "核對欄位已移到新位置，原欄位資料仍保留。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "parts-desktop-06-columns"
+    }
+  },
+  {
+    "sha": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92",
+    "w": 390,
+    "h": 664,
+    "marks": [
+      {
+        "id": "88136ba0-0841-4972-91d4-2699f00e63dd",
+        "rect": {
+          "x": 0.7738381410256411,
+          "y": 0.44253576807228917,
+          "w": 0.17231570512820513,
+          "h": 0.04819277108433735
+        },
+        "text": "刪除整張訂單",
+        "fontSize": 0.035,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.666602564102564,
+          "y": 0.39073531626506025,
+          "w": 0.333397435897436,
+          "h": 0.03980045180722892,
+          "delta": 0.012,
+          "safe": false
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "刪除整張訂單",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-019:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-019",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "先核對原單號及筆數；移至回收區，可還原。",
+          "functionOriginal": "刪除整張訂單",
+          "functionImageSHA": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92",
+          "functionGeometry": "{\"text\":\"刪除整張訂單\",\"rect\":{\"x\":0.7738381410256411,\"y\":0.44253576807228917,\"w\":0.17231570512820513,\"h\":0.04819277108433735},\"label\":{\"x\":0.666602564102564,\"y\":0.39073531626506025,\"w\":0.333397435897436,\"h\":0.03980045180722892,\"delta\":0.012,\"safe\":false},\"fontSize\":0.035}"
+        }
+      },
+      {
+        "id": "110d4a56-5bd9-4a97-ae93-5cb056b0e24d",
+        "rect": {
+          "x": 0.06666666666666667,
+          "y": 0.43801769578313254,
+          "w": 0.9025641025641026,
+          "h": 0.37198795180722893
+        },
+        "text": "訂單資料",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.3166666666666667,
+          "y": 0.8216020331325301,
+          "w": 0.4025641025641026,
+          "h": 0.056777108433734944,
+          "safe": true,
+          "overlay": true,
+          "localRoute": [
+            {
+              "x": 0.517948717948718,
+              "y": 0.8100056475903614
+            },
+            {
+              "x": 0.517948717948718,
+              "y": 0.8216020331325301
+            }
+          ]
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "訂單資料",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-019:1",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-019",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "確認同一原單保存的訂單資料。",
+          "functionOriginal": "訂單資料",
+          "functionImageSHA": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92",
+          "functionGeometry": "{\"text\":\"訂單資料\",\"rect\":{\"x\":0.06666666666666667,\"y\":0.43801769578313254,\"w\":0.9025641025641026,\"h\":0.37198795180722893},\"label\":{\"x\":0.3166666666666667,\"y\":0.8216020331325301,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.517948717948718,\"y\":0.8100056475903614},{\"x\":0.517948717948718,\"y\":0.8216020331325301}]},\"fontSize\":0.05641025641025641}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-mobile-verified-visible-functions/parts-mobile-019",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "title": "新增及儲存訂單",
+      "imageSHA": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92",
+      "protectedRegions": [
+        {
+          "x": 0.7738381410256411,
+          "y": 0.44253576807228917,
+          "w": 0.17231570512820513,
+          "h": 0.04819277108433735
+        },
+        {
+          "x": 0.06666666666666667,
+          "y": 0.43801769578313254,
+          "w": 0.9025641025641026,
+          "h": 0.37198795180722893
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4",
+        "essentialRegions": [
+          {
+            "x": 0.7738381410256411,
+            "y": 0.44253576807228917,
+            "w": 0.17231570512820513,
+            "h": 0.04819277108433735
+          },
+          {
+            "x": 0.06666666666666667,
+            "y": 0.43801769578313254,
+            "w": 0.9025641025641026,
+            "h": 0.37198795180722893
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "刪除整張訂單",
+          "rect": {
+            "x": 0.7738381410256411,
+            "y": 0.44253576807228917,
+            "w": 0.17231570512820513,
+            "h": 0.04819277108433735
+          },
+          "instruction": "先核對原單號及筆數；移至回收區，可還原。"
+        },
+        {
+          "text": "訂單資料",
+          "rect": {
+            "x": 0.06666666666666667,
+            "y": 0.43801769578313254,
+            "w": 0.9025641025641026,
+            "h": 0.37198795180722893
+          },
+          "instruction": "確認同一原單保存的訂單資料。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "parts-mobile-03-order"
+    }
+  },
+  {
+    "sha": "26a5474733a953ee29aadbbcc90a2461fad7b393dd4d08e896f18acd3c6cf017",
+    "w": 390,
+    "h": 664,
+    "marks": [
+      {
+        "id": "70695d9e-9248-4acd-9999-4c1fd8136b4f",
+        "rect": {
+          "x": 0.4271634615384615,
+          "y": 0.7464467243975904,
+          "w": 0.1811298076923077,
+          "h": 0.025602409638554216
+        },
+        "text": "新欄位表頭",
+        "fontSize": 0.035,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.4271634615384615,
+          "y": 0.6866462725903615,
+          "w": 0.29839743589743595,
+          "h": 0.03980045180722892,
+          "delta": 0.02,
+          "safe": false
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "新欄位表頭",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "26a5474733a953ee29aadbbcc90a2461fad7b393dd4d08e896f18acd3c6cf017:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-033:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-033",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "確認新欄位已出現在訂單表頭。",
+          "functionOriginal": "新欄位表頭",
+          "functionImageSHA": "26a5474733a953ee29aadbbcc90a2461fad7b393dd4d08e896f18acd3c6cf017",
+          "functionGeometry": "{\"text\":\"新欄位表頭\",\"rect\":{\"x\":0.4271634615384615,\"y\":0.7464467243975904,\"w\":0.1811298076923077,\"h\":0.025602409638554216},\"label\":{\"x\":0.4271634615384615,\"y\":0.6866462725903615,\"w\":0.29839743589743595,\"h\":0.03980045180722892,\"delta\":0.02,\"safe\":false},\"fontSize\":0.035}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-mobile-verified-visible-functions/parts-mobile-033",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "title": "自訂欄位及調整順序",
+      "imageSHA": "26a5474733a953ee29aadbbcc90a2461fad7b393dd4d08e896f18acd3c6cf017",
+      "protectedRegions": [
+        {
+          "x": 0.4271634615384615,
+          "y": 0.7464467243975904,
+          "w": 0.1811298076923077,
+          "h": 0.025602409638554216
+        },
+        {
+          "x": 0.06923076923076923,
+          "y": 0.7289156626506024,
+          "w": 0.8974358974358975,
+          "h": 0.06325301204819277
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+        "essentialRegions": [
+          {
+            "x": 0.4271634615384615,
+            "y": 0.7464467243975904,
+            "w": 0.1811298076923077,
+            "h": 0.025602409638554216
+          },
+          {
+            "x": 0.06923076923076923,
+            "y": 0.7289156626506024,
+            "w": 0.8974358974358975,
+            "h": 0.06325301204819277
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "新欄位表頭",
+          "rect": {
+            "x": 0.4271634615384615,
+            "y": 0.7464467243975904,
+            "w": 0.1811298076923077,
+            "h": 0.025602409638554216
+          },
+          "instruction": "確認新欄位已出現在訂單表頭。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "parts-mobile-06-columns"
+    }
+  },
+  {
+    "sha": "2a7d91816737764a0c391e7cb8c91f619c1c72f4da83e80a93a1dc151765334c",
+    "w": 390,
+    "h": 664,
+    "marks": [
+      {
+        "id": "e7344c18-7193-431e-a4f2-f1daf73983d3",
+        "rect": {
+          "x": 0.48265224358974357,
+          "y": 0.7377164909638554,
+          "w": 0.06923076923076923,
+          "h": 0.045180722891566265
+        },
+        "text": "欄位拖曳手把",
+        "fontSize": 0.035,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.48265224358974357,
+          "y": 0.6859160391566265,
+          "w": 0.333397435897436,
+          "h": 0.03980045180722892,
+          "delta": 0.012,
+          "safe": false
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "欄位拖曳手把",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "2a7d91816737764a0c391e7cb8c91f619c1c72f4da83e80a93a1dc151765334c:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-034:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-034",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "按住手把拖曳，也可用左右鍵調整；本次實際驗證左右鍵。",
+          "functionOriginal": "欄位拖曳手把",
+          "functionImageSHA": "2a7d91816737764a0c391e7cb8c91f619c1c72f4da83e80a93a1dc151765334c",
+          "functionGeometry": "{\"text\":\"欄位拖曳手把\",\"rect\":{\"x\":0.48265224358974357,\"y\":0.7377164909638554,\"w\":0.06923076923076923,\"h\":0.045180722891566265},\"label\":{\"x\":0.48265224358974357,\"y\":0.6859160391566265,\"w\":0.333397435897436,\"h\":0.03980045180722892,\"delta\":0.012,\"safe\":false},\"fontSize\":0.035}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-mobile-verified-visible-functions/parts-mobile-034",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "title": "自訂欄位及調整順序",
+      "imageSHA": "2a7d91816737764a0c391e7cb8c91f619c1c72f4da83e80a93a1dc151765334c",
+      "protectedRegions": [
+        {
+          "x": 0.48265224358974357,
+          "y": 0.7377164909638554,
+          "w": 0.06923076923076923,
+          "h": 0.045180722891566265
+        },
+        {
+          "x": 0.06923076923076923,
+          "y": 0.7289156626506024,
+          "w": 0.8974358974358975,
+          "h": 0.06325301204819277
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+        "essentialRegions": [
+          {
+            "x": 0.48265224358974357,
+            "y": 0.7377164909638554,
+            "w": 0.06923076923076923,
+            "h": 0.045180722891566265
+          },
+          {
+            "x": 0.06923076923076923,
+            "y": 0.7289156626506024,
+            "w": 0.8974358974358975,
+            "h": 0.06325301204819277
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "欄位拖曳手把",
+          "rect": {
+            "x": 0.48265224358974357,
+            "y": 0.7377164909638554,
+            "w": 0.06923076923076923,
+            "h": 0.045180722891566265
+          },
+          "instruction": "按住手把拖曳，也可用左右鍵調整；本次實際驗證左右鍵。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "parts-mobile-06-columns"
+    }
+  },
+  {
+    "sha": "f11a47a91ef923d1af2951df3bc8fc528f8ab77530e9a868a52d4a1df0daa147",
+    "w": 390,
+    "h": 664,
+    "marks": [
+      {
+        "id": "99d834fc-d5d4-44e2-9b13-115d03e705d6",
+        "rect": {
+          "x": 0.4265224358974359,
+          "y": 0.7464467243975904,
+          "w": 0.1811298076923077,
+          "h": 0.025602409638554216
+        },
+        "text": "已移動欄位",
+        "fontSize": 0.035,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.4265224358974359,
+          "y": 0.6866462725903615,
+          "w": 0.29839743589743595,
+          "h": 0.03980045180722892,
+          "delta": 0.02,
+          "safe": false
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "已移動欄位",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "f11a47a91ef923d1af2951df3bc8fc528f8ab77530e9a868a52d4a1df0daa147:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-035:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-035",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "核對欄位已移到新位置，原欄位資料仍保留。",
+          "functionOriginal": "已移動欄位",
+          "functionImageSHA": "f11a47a91ef923d1af2951df3bc8fc528f8ab77530e9a868a52d4a1df0daa147",
+          "functionGeometry": "{\"text\":\"已移動欄位\",\"rect\":{\"x\":0.4265224358974359,\"y\":0.7464467243975904,\"w\":0.1811298076923077,\"h\":0.025602409638554216},\"label\":{\"x\":0.4265224358974359,\"y\":0.6866462725903615,\"w\":0.29839743589743595,\"h\":0.03980045180722892,\"delta\":0.02,\"safe\":false},\"fontSize\":0.035}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-mobile-verified-visible-functions/parts-mobile-035",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "title": "自訂欄位及調整順序",
+      "imageSHA": "f11a47a91ef923d1af2951df3bc8fc528f8ab77530e9a868a52d4a1df0daa147",
+      "protectedRegions": [
+        {
+          "x": 0.4265224358974359,
+          "y": 0.7464467243975904,
+          "w": 0.1811298076923077,
+          "h": 0.025602409638554216
+        },
+        {
+          "x": 0.06923076923076923,
+          "y": 0.7289156626506024,
+          "w": 0.8974358974358975,
+          "h": 0.06325301204819277
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+        "essentialRegions": [
+          {
+            "x": 0.4265224358974359,
+            "y": 0.7464467243975904,
+            "w": 0.1811298076923077,
+            "h": 0.025602409638554216
+          },
+          {
+            "x": 0.06923076923076923,
+            "y": 0.7289156626506024,
+            "w": 0.8974358974358975,
+            "h": 0.06325301204819277
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "已移動欄位",
+          "rect": {
+            "x": 0.4265224358974359,
+            "y": 0.7464467243975904,
+            "w": 0.1811298076923077,
+            "h": 0.025602409638554216
+          },
+          "instruction": "核對欄位已移到新位置，原欄位資料仍保留。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "parts-mobile-06-columns"
+    }
+  },
+  {
+    "sha": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419",
+    "w": 390,
+    "h": 664,
+    "marks": [
+      {
+        "id": "901e719e-eade-4147-9256-8a0ad2bc134f",
+        "rect": {
+          "x": 0.06666666666666667,
+          "y": 0.6232586596385542,
+          "w": 0.9025641025641026,
+          "h": 0.37198795180722893
+        },
+        "text": "還原的訂單",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.28846153846153855,
+          "y": 0.5548851656626506,
+          "w": 0.45897435897435895,
+          "h": 0.056777108433734944,
+          "safe": true,
+          "overlay": false,
+          "localRoute": [
+            {
+              "x": 0.517948717948718,
+              "y": 0.6232586596385542
+            },
+            {
+              "x": 0.517948717948718,
+              "y": 0.6116622740963855
+            }
+          ]
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "還原的訂單",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-049:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-049",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "確認原單號及原資料均恢復。",
+          "functionOriginal": "還原的訂單",
+          "functionImageSHA": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419",
+          "functionGeometry": "{\"text\":\"還原的訂單\",\"rect\":{\"x\":0.06666666666666667,\"y\":0.6232586596385542,\"w\":0.9025641025641026,\"h\":0.37198795180722893},\"label\":{\"x\":0.28846153846153855,\"y\":0.5548851656626506,\"w\":0.45897435897435895,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.517948717948718,\"y\":0.6232586596385542},{\"x\":0.517948717948718,\"y\":0.6116622740963855}]},\"fontSize\":0.05641025641025641}"
+        }
+      },
+      {
+        "id": "020df2bd-44b3-4880-9161-f93fa119c703",
+        "rect": {
+          "x": 0.7738381410256411,
+          "y": 0.6277767319277109,
+          "w": 0.17231570512820513,
+          "h": 0.04819277108433735
+        },
+        "text": "刪除整張訂單",
+        "fontSize": 0.028,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.7261025641025641,
+          "y": 0.5815267319277109,
+          "w": 0.27389743589743587,
+          "h": 0.03425,
+          "delta": 0.012,
+          "safe": false
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "刪除整張訂單",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-049:1",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-049",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "先核對原單號及筆數；移至回收區，可還原。",
+          "functionOriginal": "刪除整張訂單",
+          "functionImageSHA": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419",
+          "functionGeometry": "{\"text\":\"刪除整張訂單\",\"rect\":{\"x\":0.7738381410256411,\"y\":0.6277767319277109,\"w\":0.17231570512820513,\"h\":0.04819277108433735},\"label\":{\"x\":0.7261025641025641,\"y\":0.5815267319277109,\"w\":0.27389743589743587,\"h\":0.03425,\"delta\":0.012,\"safe\":false},\"fontSize\":0.028}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-mobile-verified-visible-functions/parts-mobile-049",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "title": "整張訂單刪除與還原",
+      "imageSHA": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419",
+      "protectedRegions": [
+        {
+          "x": 0.06666666666666667,
+          "y": 0.6232586596385542,
+          "w": 0.9025641025641026,
+          "h": 0.37198795180722893
+        },
+        {
+          "x": 0.7738381410256411,
+          "y": 0.6277767319277109,
+          "w": 0.17231570512820513,
+          "h": 0.04819277108433735
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4",
+        "essentialRegions": [
+          {
+            "x": 0.06666666666666667,
+            "y": 0.6232586596385542,
+            "w": 0.9025641025641026,
+            "h": 0.37198795180722893
+          },
+          {
+            "x": 0.7738381410256411,
+            "y": 0.6277767319277109,
+            "w": 0.17231570512820513,
+            "h": 0.04819277108433735
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "還原的訂單",
+          "rect": {
+            "x": 0.06666666666666667,
+            "y": 0.6232586596385542,
+            "w": 0.9025641025641026,
+            "h": 0.37198795180722893
+          },
+          "instruction": "確認原單號及原資料均恢復。"
+        },
+        {
+          "text": "刪除整張訂單",
+          "rect": {
+            "x": 0.7738381410256411,
+            "y": 0.6277767319277109,
+            "w": 0.17231570512820513,
+            "h": 0.04819277108433735
+          },
+          "instruction": "先核對原單號及筆數；移至回收區，可還原。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "parts-mobile-11-order-trash"
+    }
+  }
+]

@@ -79,6 +79,15 @@
     for(const line of String(text).split('\n')){const parts=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('zh-Hant',{granularity:'word'}).segment(line)]:[...line.matchAll(/[\p{L}\p{N}]+/gu)].map(x=>({index:x.index,segment:x[0],isWordLike:true})),words=parts.filter(x=>x.isWordLike);let row=0,offset=0;
       for(const c of line){const advance=(/\s/u.test(c)?.5:c.codePointAt(0)>0xffff?1.2:1)*font;if(advance>allowed)return false;if(row+advance>allowed&&row>0){if(words.some(x=>x.index<offset&&offset<x.index+x.segment.length))return false;row=0;}row+=advance;offset+=c.length;}
     }return true;}
+  function readingWrapWidths(text,w,font){
+    const unit=c=>/\s/u.test(c)?.5:c.codePointAt(0)>0xffff?1.2:1,width=v=>Array.from(v).reduce((n,c)=>n+unit(c)*font,0),out=[];
+    for(const line of String(text).split('\n')){const words=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('zh-Hant',{granularity:'word'}).segment(line)]:[];for(const part of words){if(part.index<=0||!part.isWordLike)continue;const left=line.slice(0,part.index).trimEnd(),right=line.slice(part.index).trimStart();if(left&&right)out.push((Math.max(width(left),width(right))+14)/w);}}
+    return [...new Set(out)];
+  }
+  function readingWrapQuality(text,w,font,width){
+    const allowed=width*w-6,rows=[];for(const line of String(text).split('\n')){let row=0;for(const c of Array.from(line)){const advance=(/\s/u.test(c)?.5:c.codePointAt(0)>0xffff?1.2:1)*font;if(row+advance>allowed&&row>0){rows.push(row);row=0;}row+=advance;}rows.push(row);}
+    return (labelWordsFit(text,w,font,width)?0:font)+Math.max(...rows)-Math.min(...rows);
+  }
   // Bounded candidate search, outside every marked rectangle + existing labels.
   // Blank predicate is provided by sampling the ORIGINAL image, not a painted view.
   function placeLabel(r,size,blocked,blank){if(size.fits===false||size.h>=1||size.w>=1)return null;const c=[];const {w,h}=size;for(const delta of [.003,.006,.012,.02,.035,.055,.08,.12]){const along=(start,end,extent)=>{const out=[start,start+(end-start-extent)/2,end-extent];for(let i=Math.max(0,start-extent+.006);i<=Math.min(1-extent,end-.006);i+=.012)out.push(i);return out;};const xs=along(r.x,r.x+r.w,w),ys=along(r.y,r.y+r.h,h);
@@ -168,6 +177,39 @@
       return hi>lo;
     });
   }
+  // A reviewed owner may sit inside its visible row/header. Keep the entire
+  // container unavailable to label fill; only a source-bound clear stroke
+  // corridor may leave that exact owner. Never exempt a different container.
+  const identicalRect=(a,b)=>validRect(a)&&validRect(b)&&['x','y','w','h'].every(k=>a[k]===b[k]);
+  function ownerExitProof(p,m,sha,receipt){
+    if(p?.kind!=='source-owner-clear-exit'||p.sourceFrameSHA!==sha||receipt&&p.sourceReceiptSHA!==receipt||!/^([a-f0-9]{64})$/u.test(p.sourceReceiptSHA||'')||!/^([a-f0-9]{64})$/u.test(p.sourceCropSHA||'')||p.ownerText!==m.text||!identicalRect(p.ownerRect,m.rect)||!validRect(p.containerRect)||!validRect(p.corridor)||!['top','bottom','left','right'].includes(p.edge))return false;
+    const r=m.rect,c=p.containerRect,q=p.corridor;
+    return r.x>=c.x&&r.y>=c.y&&r.x+r.w<=c.x+c.w+Number.EPSILON&&r.y+r.h<=c.y+c.h+Number.EPSILON&&!identicalRect(r,c)&&overlaps(r,q)&&overlaps(c,q);
+  }
+  function exitProofs(step,m){
+    const c=sourcePlacementContext(step),f=step.sourceFunction;if(!c||!f.placementTargets?.some(t=>t.text===m.text&&identicalRect(t.rect,m.rect)))return [];
+    return (Array.isArray(c.ownerExitCorridors)?c.ownerExitCorridors:[]).filter(p=>ownerExitProof(p,m,step.sha,c.sourceReceiptSHA)&&c.essentialRegions.some(r=>identicalRect(r,p.containerRect)));
+  }
+  function protectedRoutePieces(r,proofs){
+    let pieces=[r];for(const p of proofs.filter(p=>identicalRect(p.containerRect,r))){const q=p.corridor;pieces=pieces.flatMap(b=>{const x=Math.max(b.x,q.x),y=Math.max(b.y,q.y),X=Math.min(b.x+b.w,q.x+q.w),Y=Math.min(b.y+b.h,q.y+q.h);if(X<=x||Y<=y)return[b];return [{x:b.x,y:b.y,w:b.w,h:y-b.y},{x:b.x,y:Y,w:b.w,h:b.y+b.h-Y},{x:b.x,y,w:x-b.x,h:Y-y},{x:X,y,w:b.x+b.w-X,h:Y-y}].filter(v=>v.w>0&&v.h>0);});}return pieces;
+  }
+  function blockedTeachingRoute(path,regions,w,h,proofs=[]){
+    const blocked=regions.flatMap(r=>protectedRoutePieces(r,proofs));return blocked.some(r=>routeEntersRegion(path,r))||routeSamples(path,w,h).some(r=>blocked.some(q=>overlaps(r,q)));
+  }
+  function liveStoredExitProofs(m){
+    return m.observed?.source==='source-scoped-ui-function'&&m.observed.functionGeometry===teachingSnapshot(m)&&!m.observed.contextStale?(m.label?.sourceExitProofs||[]).filter(p=>ownerExitProof(p,m,m.observed.functionImageSHA)): [];
+  }
+  // A line leaving a nested owner must turn only after the reviewed
+  // clear corridor has exited its actual parent, not while still inside
+  // the parent's protected row. This opens adjacent nonessential space.
+  function ownerExitTeachingPaths(r,l,w,h,proofs){
+    const paths=[],cx=r.x+r.w/2,cy=r.y+r.h/2,dx=(Math.max(1,w*.0018)/2+1)/w,dy=(Math.max(1,w*.0018)/2+1)/h;
+    for(const p of proofs){const c=p.containerRect,vertical=['left','right'].includes(p.edge),a=vertical?{x:p.edge==='left'?r.x:r.x+r.w,y:cy}:{x:cx,y:p.edge==='top'?r.y:r.y+r.h},b=vertical?{x:p.edge==='left'?c.x-dx:c.x+c.w+dx,y:cy}:{x:cx,y:p.edge==='top'?c.y-dy:c.y+c.h+dy};if(!validPoint(b))continue;
+      for(const end of [{x:l.x,y:clamp(b.y,l.y,l.y+l.h)},{x:l.x+l.w,y:clamp(b.y,l.y,l.y+l.h)},{x:clamp(b.x,l.x,l.x+l.w),y:l.y},{x:clamp(b.x,l.x,l.x+l.w),y:l.y+l.h}]){
+        const turn=vertical?{x:b.x,y:end.y}:{x:end.x,y:b.y},path=[a,b,turn,end].filter((q,i,v)=>i===0||q.x!==v[i-1].x||q.y!==v[i-1].y);if(path.length>=2&&path.every(validPoint)&&onEdge(end,l,w,h))paths.push(path);
+      }
+    }return paths;
+  }
   function bentTeachingPaths(r,l,w,h){
     const stroke=Math.max(1,w*.0018),dx=(stroke/2+1)/w,dy=(stroke/2+1)/h,cx=r.x+r.w/2,cy=r.y+r.h/2;
     const exits=[{a:{x:r.x,y:cy},b:{x:r.x-dx,y:cy},vertical:true},{a:{x:r.x+r.w,y:cy},b:{x:r.x+r.w+dx,y:cy},vertical:true},{a:{x:cx,y:r.y},b:{x:cx,y:r.y-dy},vertical:false},{a:{x:cx,y:r.y+r.h},b:{x:cx,y:r.y+r.h+dy},vertical:false}];
@@ -198,15 +240,15 @@
     const horizontalOverlap=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*w,verticalOverlap=(a,b)=>Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y))*h;
     const obvious=(m,l,q,font)=>{const r=m.rect,aligned=horizontalOverlap(r,l)>=Math.min(font*.55,r.w*w,l.w*w)||verticalOverlap(r,l)>=Math.min(font*.55,r.h*h,l.h*h);return aligned&&q.distance<=font*.7&&!marks.some(v=>v!==m&&shapeVisible(v)&&labelConnection(v.rect,l,w,h).distance<q.distance+font*.3&&(horizontalOverlap(v.rect,l)>0||verticalOverlap(v.rect,l)>0));};
     function candidates(m,placed,fullType=false){
-      const r=m.rect,t=annotationLabelText(marks,marks.indexOf(m),nums),reserved=[...fixed,...placed.map(p=>p.label)],foreign=hard.filter(q=>!same(q,r)),natural=labelSize(t,w,h,{fontSize:preferred/w}),gap=Math.max(2,preferred*.19),rooms=[r.x*w-gap,(1-r.x-r.w)*w-gap].filter(x=>x>0),fonts=new Set([preferred,...auto.map(v=>markFontSize(v,w)*w)]);
+      const r=m.rect,t=annotationLabelText(marks,marks.indexOf(m),nums),reserved=[...fixed,...placed.map(p=>p.label)],foreign=hard.filter(q=>!same(q,r)),exits=exitProofs(step,m),natural=labelSize(t,w,h,{fontSize:preferred/w}),gap=Math.max(2,preferred*.19),rooms=[r.x*w-gap,(1-r.x-r.w)*w-gap].filter(x=>x>0),fonts=new Set([preferred,...auto.map(v=>markFontSize(v,w)*w)]);
       // Exact side vacancy can derive a one-line font; wrapped readable text
       // remains a candidate, and shrinking is charged against readability.
       for(const room of rooms){const fitted=preferred*(room-14)/Math.max(1,natural.w*w-14);if(fitted>0&&fitted<preferred&&validFontSize(fitted/w))fonts.add(fitted);}
       const out=[],seen=new Set();
       for(const font of (fullType?[preferred]:[...fonts].sort((a,b)=>b-a))){
-        const base=labelSize(t,w,h,{fontSize:font/w}),center=r.x+r.w/2,rowPeers=auto.filter(v=>v!==m&&sameRow(r,v.rect)).map(v=>v.rect.x+v.rect.w/2),laneLeft=Math.max(0,...rowPeers.filter(x=>x<center).map(x=>(x+center)/2)),laneRight=Math.min(1,...rowPeers.filter(x=>x>center).map(x=>(x+center)/2)),laneWidth=laneRight-laneLeft-gap/w,widths=[base.w,...rooms.map(x=>x/w).filter(x=>x>0&&x<base.w),...[r.w,laneWidth].filter(x=>x>0&&x<base.w)];
+        const base=labelSize(t,w,h,{fontSize:font/w}),center=r.x+r.w/2,rowPeers=auto.filter(v=>v!==m&&sameRow(r,v.rect)).map(v=>v.rect.x+v.rect.w/2),laneLeft=Math.max(0,...rowPeers.filter(x=>x<center).map(x=>(x+center)/2)),laneRight=Math.min(1,...rowPeers.filter(x=>x>center).map(x=>(x+center)/2)),laneWidth=laneRight-laneLeft-gap/w,widths=[base.w,...rooms.map(x=>x/w).filter(x=>x>0&&x<base.w),...[r.w,laneWidth,...readingWrapWidths(t,w,font)].filter(x=>x>0&&x<base.w)];
         for(const ww of [...new Set(widths)]){
-          const z=labelSize(t,w,h,{fontSize:font/w},ww);if(!z.fits||z.w>=1||z.h>=1)continue;
+          const z=labelSize(t,w,h,{fontSize:font/w},ww);if(!z.fits||z.w>=1||z.h>=1)continue;const wrapQuality=readingWrapQuality(t,w,font,z.w);
           const dx=gap/w,dy=gap/h,cx=r.x+r.w/2,cy=r.y+r.h/2,xs=new Set([r.x,cx-z.w/2,r.x+r.w-z.w]),ys=new Set([r.y,cy-z.h/2,r.y+r.h-z.h]);
           for(const b of [...hard,...reserved]){xs.add(b.x-z.w-dx);xs.add(b.x+b.w+dx);ys.add(b.y-z.h-dy);ys.add(b.y+b.h+dy);}
           const top=new Set([r.y-z.h-dy]),bottom=new Set([r.y+r.h+dy]),left=new Set([r.x-z.w-dx]),right=new Set([r.x+r.w+dx]);
@@ -220,16 +262,16 @@
             // the header/data. This is a source-proven association, not a
             // general permission to omit a necessary connector.
             if(overHeader){const q=labelConnection(header,l,w,h),path=[q.a,q.b];if(![...foreign.filter(v=>!same(v,header)),...reserved].some(v=>routeEntersRegion(path,v))&&!placed.some(v=>v.path&&routeEntersRegion(v.path,l))){out.push({mark:m,label:{...l,safe:true,overlay:true,sourceTableHeader:{sourceFrameSHA:table.sourceFrameSHA,headerRect:header,rowRect:table.rowRect,ownerRect:r}},font,path:null,axis,cost:q.distance+(preferred-font)*2+font*(z.wrapped-1)*.55+Math.abs(l.x+l.w/2-cx)*w*.12,distance:q.distance,extraWrap:Math.max(0,z.wrapped-natural.wrapped)});}}
-            const q=labelConnection(r,l,w,h),path=[q.a,q.b];if(!q.distance||[...foreign,...reserved].some(b=>routeEntersRegion(path,b))||routeSamples(path,w,h).some(p=>[...foreign,...reserved].some(b=>overlaps(p,b))))continue;if(placed.some(a=>a.path&&routeCross(q.a,q.b,a.path[0],a.path.at(-1))))continue;if(placed.some(a=>a.path&&(routeEntersRegion(a.path,l)||routeSamples(a.path,w,h).some(p=>overlaps(p,l)))))continue;
+            const q=labelConnection(r,l,w,h),path=([ [q.a,q.b],...(exits.length?[...ownerExitTeachingPaths(r,l,w,h,exits),...bentTeachingPaths(r,l,w,h)]:[]) ]).find(p=>!blockedTeachingRoute(p,foreign,w,h,exits)&&!blockedTeachingRoute(p,reserved,w,h));if(!q.distance||!path)continue;if(placed.some(a=>a.path&&path.slice(1).some((b,i)=>a.path.slice(1).some((d,j)=>routeCross(path[i],b,a.path[j],d)))))continue;if(placed.some(a=>a.path&&(routeEntersRegion(a.path,l)||routeSamples(a.path,w,h).some(p=>overlaps(p,l)))))continue;
             const competing=auto.filter(v=>v!==m&&(axis==='vertical'&&sameRow(r,v.rect)&&v.rect.x+v.rect.w/2>=l.x&&v.rect.x+v.rect.w/2<=l.x+l.w||axis==='horizontal'&&sameCol(r,v.rect)&&v.rect.y+v.rect.h/2>=l.y&&v.rect.y+v.rect.h/2<=l.y+l.h)).length;
-            const near=obvious(m,l,q,font)&&!competing,align=axis==='vertical'?horizontalOverlap(r,l):verticalOverlap(r,l),shift=axis==='vertical'?Math.abs(l.x+l.w/2-cx)*w:Math.abs(l.y+l.h/2-cy)*h;
+            const near=!exits.length&&obvious(m,l,q,font)&&!competing,align=axis==='vertical'?horizontalOverlap(r,l):verticalOverlap(r,l),shift=axis==='vertical'?Math.abs(l.x+l.w/2-cx)*w:Math.abs(l.y+l.h/2-cy)*h;
             const rowAlignment=placed.reduce((n,p)=>n+(sameRow(r,p.mark.rect)&&axis==='vertical'&&p.axis==='vertical'?Math.abs(l.y-p.label.y)*h/(1+Math.abs(r.x-p.mark.rect.x)*w/font):sameCol(r,p.mark.rect)&&axis==='horizontal'&&p.axis==='horizontal'?Math.abs(l.x-p.label.x)*w/(1+Math.abs(r.y-p.mark.rect.y)*h/font):0),0);
             // No empty-pixel reward. Route length, distinct alignment and
             // readable type govern the placement; a direct obvious neighbor
             // needs no distracting line at all.
             const relatedRow=auto.some(v=>v!==m&&sameRow(r,v.rect)),rowLaneCost=relatedRow&&axis!=='vertical'?font*.85:0;
-            const cost=q.distance+(preferred-font)*2+font*(z.wrapped-1)*.55+shift*.12+(align?0:font*.25)+rowAlignment*.75+rowLaneCost+(near?0:font*.12)+competing*font;
-            out.push({mark:m,label:{...l,safe:true,overlay:true},font,path:near?null:path,axis,cost,distance:q.distance,extraWrap:Math.max(0,z.wrapped-natural.wrapped)});
+            const routeDistance=path.slice(1).reduce((sum,p,i)=>sum+px(path[i],p),0),cost=routeDistance+(preferred-font)*2+font*(z.wrapped-1)*.55+shift*.12+(align?0:font*.25)+rowAlignment*.75+rowLaneCost+(near?0:font*.12)+competing*font+wrapQuality;
+            out.push({mark:m,label:{...l,safe:true,overlay:true,...(exits.length?{sourceExitProofs:exits}:{})},font,path:near?null:path,axis,cost,distance:routeDistance,extraWrap:Math.max(0,z.wrapped-natural.wrapped)});
           }
         }
       }
@@ -392,7 +434,7 @@
     }
     const r=m.rect,q=safe?labelConnection(r,label,w,h):null,font=markFontSize(m,w)*w,other=marks.filter(v=>v!==m&&shapeVisible(v)),span=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*w,vertical=(a,b)=>Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y))*h,aligned=q&&(span(r,label)>=Math.min(font*.55,r.w*w,label.w*w)||vertical(r,label)>=Math.min(font*.55,r.h*h,label.h*h)),near=q&&aligned&&q.distance<=font*.7&&!other.some(v=>labelConnection(v.rect,label,w,h).distance<q.distance+font*.3&&(span(v.rect,label)>0||vertical(v.rect,label)>0));
     const stored=label?.connection,exact=q&&stored&&['a','b'].every(k=>validPoint(stored[k])&&Math.abs(stored[k].x-q[k].x)<1e-8&&Math.abs(stored[k].y-q[k].y)<1e-8);
-    const path=label?.localRoute,local=safe&&Array.isArray(path)&&path.length>=2&&path.every(validPoint)&&onEdge(path[0],r,w,h)&&onEdge(path.at(-1),label,w,h)&&routeSamples(path,w,h).every(s=>!other.some(v=>overlaps(s,v.rect)||v.label?.safe&&overlaps(s,v.label)))?{a:path[0],b:path.at(-1),path}:null,leader=local||(!near&&exact&&q.distance>font*.7&&connectionSamples(q,w,h).every(s=>!other.some(v=>overlaps(s,v.rect)||v.label?.safe&&overlaps(s,v.label)))?stored:null);
+    const path=label?.localRoute,local=safe&&Array.isArray(path)&&path.length>=2&&path.every(validPoint)&&onEdge(path[0],r,w,h)&&onEdge(path.at(-1),label,w,h)&&!blockedTeachingRoute(path,other.map(v=>v.rect),w,h,liveStoredExitProofs(m))&&!blockedTeachingRoute(path,other.flatMap(v=>v.label?.safe?[v.label]:[]),w,h)?{a:path[0],b:path.at(-1),path}:null,leader=local||(!near&&exact&&q.distance>font*.7&&connectionSamples(q,w,h).every(s=>!other.some(v=>overlaps(s,v.rect)||v.label?.safe&&overlaps(s,v.label)))?stored:null);
     const tableHeader=label?.sourceTableHeader,tableAdjacent=safe&&sourceBound&&tableHeader&&validRect(tableHeader.headerRect)&&validRect(tableHeader.ownerRect)&&['x','y','w','h'].every(k=>tableHeader.ownerRect[k]===r[k])&&label.y+label.h<=tableHeader.headerRect.y+Number.EPSILON&&span(tableHeader.headerRect,label)>0;
     const visible=safe&&(near||leader||tableAdjacent)?label:null;
     let badge=null;if(number!==null&&m.observed?.source!=='manual-pdf-source-reference'&&(!visible||leader&&!leader.path)){
@@ -438,10 +480,10 @@
     // The source editor may have a narrow valid fallback label. For actual
     // presentation whitespace choose a readable direct source-bound side
     // label if it recovers measured text capacity. Do not mutate its source.
-    const alternatives=ctx?marks.flatMap((m,index)=>{const g=teachingGeometry(m,marks,w,h,numbers[index]),text=annotationLabelText(marks,index,numbers),natural=labelSize(text,w,h,{fontSize:preferred/w}),old=g.label&&labelSize(text,w,h,m,g.label.w);const o=m.observed,target=s.sourceFunction.placementTargets?.find(q=>q.text===m.text&&['x','y','w','h'].every(k=>q.rect[k]===m.rect[k])),sourceOwned=target&&!o?.contextStale&&((['source-scoped-ui-state','source-scoped-ui-function'].includes(o?.source)&&(o.batchOriginal||o.functionGeometry)===teachingSnapshot(m))||(o?.source==='exact-reviewed-guide'&&o.sourceCommit===s.sourceFunction.sourceCommit&&o.sourceReceiptSHA===ctx.sourceReceiptSHA&&o.batchOriginal===teachingSnapshot(m)));return sourceOwned&&g.automatic&&g.label&&old&&text&&!items.some(v=>v.index===index)&&(old.font<preferred||!labelWordsFit(text,w,old.font,old.w)||old.wrapped>natural.wrapped&&(g.label.x===0||g.label.x+g.label.w===1))?[{mark:m,index,text,number:numbers[index],optionalLocal:true,old,preferred,natural}]:[];}):[];
+    const alternatives=ctx?marks.flatMap((m,index)=>{const g=teachingGeometry(m,marks,w,h,numbers[index]),text=annotationLabelText(marks,index,numbers),natural=labelSize(text,w,h,{fontSize:preferred/w}),old=g.label&&labelSize(text,w,h,m,g.label.w);const o=m.observed,target=s.sourceFunction.placementTargets?.find(q=>q.text===m.text&&['x','y','w','h'].every(k=>q.rect[k]===m.rect[k])),sourceOwned=target&&!o?.contextStale&&((['source-scoped-ui-state','source-scoped-ui-function'].includes(o?.source)&&(o.batchOriginal||o.functionGeometry)===teachingSnapshot(m))||(o?.source==='exact-reviewed-guide'&&o.sourceCommit===s.sourceFunction.sourceCommit&&o.sourceReceiptSHA===ctx.sourceReceiptSHA&&o.batchOriginal===teachingSnapshot(m)));return sourceOwned&&g.automatic&&g.label&&old&&text&&!items.some(v=>v.index===index)&&(old.font<preferred||!labelWordsFit(text,w,old.font,old.w)||old.wrapped>natural.wrapped&&(g.label.x<=Number.EPSILON||1-(g.label.x+g.label.w)<=Number.EPSILON))?[{mark:m,index,text,number:numbers[index],optionalLocal:true,old,preferred,natural}]:[];}):[];
     for(const v of [...items.filter(v=>!v.connected||v.a&&v.b&&v.c),...alternatives].sort((a,b)=>a.mark.rect.y-b.mark.rect.y||a.mark.rect.x-b.mark.rect.x)){const r=v.mark.rect,others=marks.filter(m=>m!==v.mark&&shapeVisible(m)),protectedRegions=s.sourceFunction&&s.sourceFunction.imageSHA===s.sha?((sourcePlacementContext(s)?.essentialRegions||s.sourceFunction.protectedRegions)||[]).filter(p=>validRect(p)&&!['x','y','w','h'].every(k=>p[k]===r[k])):[],blocked=[...others.flatMap(m=>[m.rect,...(m.label?.safe?[m.label]:[])]),...protectedRegions],font=(v.preferred||Math.max(22,w*.028))/w,gap=Math.max(3,font*w*.35)/w;let found=false;
       for(const side of [...sides].sort((a,b)=>Math.abs(a.edge-r.x-r.w/2)-Math.abs(b.edge-r.x-r.w/2))){const room=side.width-gap;if(!(room>0))continue;const size=labelSize(v.text,w,h,{fontSize:font},room);if(!size.fits||size.w>room||!labelWordsFit(v.text,w,size.font,size.w)||v.optionalLocal&&size.font<=v.old.font&&size.wrapped>=v.old.wrapped)continue;
-        const center=r.y+r.h/2,a={x:side.dir>0?r.x+r.w:r.x,y:center},b={x:side.edge,y:center};if(blocked.some(q=>routeEntersRegion([a,b],q))||routeSamples([a,b],w,h).some(q=>blocked.some(x=>overlaps(q,x))))continue;
+        const center=r.y+r.h/2,a={x:side.dir>0?r.x+r.w:r.x,y:center},b={x:side.edge,y:center};if(blockedTeachingRoute([a,b],blocked,w,h,exitProofs(s,v.mark)))continue;
         for(const cy of [center,center-size.h,center+size.h,center-2*size.h,center+2*size.h]){const ly=clamp(cy-size.h/2,0,1-size.h),label={x:side.dir>0?1+gap:-gap-size.w,y:ly,w:size.w,h:size.h},c={x:side.dir>0?label.x:label.x+label.w,y:ly+size.h/2},path=[a,b,c],exit={x:Math.min(b.x,c.x)-1/w,y:Math.min(b.y,c.y)-1/h,w:Math.abs(b.x-c.x)+2/w,h:Math.abs(b.y-c.y)+2/h};const distance=p=>p.slice(1).reduce((n,x,i)=>n+Math.hypot((x.x-p[i].x)*w,(x.y-p[i].y)*h),0);
         // A direct source-safe side can be closer than a connected footer
         // when the actual presentation has room. Do not force either side.
@@ -610,7 +652,7 @@
     const guideProof=m=>m.observed.source==='exact-reviewed-guide'&&m.observed.batchOriginal===teachingSnapshot(m)&&verifiedGuideOwners.some(v=>v.markId===m.id&&v.imageSHA===step.sha&&v.key===m.observed.autoDraftKey&&v.sourceId===m.observed.sourceId&&v.sourceCommit===m.observed.sourceCommit&&v.sourceReceiptSHA===m.observed.sourceReceiptSHA&&v.pairKey===m.observed.batchPairKey&&v.text===m.text&&same(v.rect,m.rect))&&matches(m).length===1;
     const marks=step.marks.filter(m=>m.autoFontSize===true&&m.observed&&!m.observed.contextStale&&(functionProof(m)||pairProof(m)||guideProof(m)));
     if(!marks.length)return false;const before=marks.map(teachingSnapshot),instructionChanged=marks.some(m=>{const q=matches(m)[0];return q?.instruction&&(m.observed.source==='source-scoped-ui-function'&&m.observed.functionInstruction!==q.instruction||q.sourceInstructionOverride&&m.observed.source==='source-scoped-ui-state'&&m.observed.sourceInstruction!==q.instruction);});
-    const geometryCurrent=()=>marks.every(m=>{const target=matches(m)[0],g=teachingGeometry(m,step.marks,step.w,step.h,step.marks.indexOf(m)+1);return target&&target.text===m.text&&same(target.rect,m.rect)&&g.label&&!teachingLabelConflicts(step,m)&&!m.label?.edgeCallout&&(!m.label?.localRoute||g.leader?.path?.length===2&&!f.placementContext.essentialRegions.some(r=>!same(r,m.rect)&&routeEntersRegion(g.leader.path,r)));});
+    const geometryCurrent=()=>marks.every(m=>{const target=matches(m)[0],g=teachingGeometry(m,step.marks,step.w,step.h,step.marks.indexOf(m)+1);return target&&target.text===m.text&&same(target.rect,m.rect)&&g.label&&!teachingLabelConflicts(step,m)&&!m.label?.edgeCallout&&(!m.label?.localRoute||g.leader?.path&&!blockedTeachingRoute(g.leader.path,f.placementContext.essentialRegions.filter(r=>!same(r,m.rect)),step.w,step.h,exitProofs(step,m)));});
     const instructionOnly=preserveGeometryWhenOnlyInstruction&&instructionChanged&&geometryCurrent();
     for(const m of marks){const target=matches(m)[0];const change=target?.sourceOwnerExpansion||target?.sourceOwnerRelocation;if(change?.sourceFrameSHA===step.sha&&[change.priorRect,...(change.priorRects||[])].some(r=>same(r,m.rect)))m.rect={...target.rect};if(target?.sourceTextMigration?.sourceFrameSHA===step.sha&&target.sourceTextMigration.priorText===m.text)m.text=target.text;if(target?.instruction&&target.sourceInstructionOverride&&m.observed.source==='source-scoped-ui-state'){m.observed.sourceInstruction=target.instruction;m.observed.sourceInstructionOriginal=m.text;}if(target?.instruction&&m.observed.source==='source-scoped-ui-function'){m.observed.functionInstruction=target.instruction;m.observed.functionOriginal=m.text;}}
     // Remove prior automatic routes before finding the actual current owner.
@@ -624,7 +666,7 @@
     return step.marks.some((m,i)=>{if(!m.autoFontSize||m.observed?.contextStale)return false;
       const original=m.observed?.source==='source-scoped-ui-function'?m.observed.functionGeometry:m.observed?.source==='source-scoped-ui-state'&&verifiedPairRows.some(r=>r.key===m.observed.batchPairKey&&r.source===m.observed.sourceId&&r.sourceCommit===m.observed.sourceCommit)?m.observed.batchOriginal:null;
       if(!original||original!==teachingSnapshot(m))return false;const target=targets.find(q=>(q.text===m.text||q.sourceTextMigration?.sourceFrameSHA===step.sha&&q.sourceTextMigration.priorText===m.text)&&(same(q.rect,m.rect)||[(q.sourceOwnerExpansion||q.sourceOwnerRelocation)?.priorRect,...((q.sourceOwnerExpansion||q.sourceOwnerRelocation)?.priorRects||[])].some(r=>same(r,m.rect))));if(!target)return false;
-      const g=teachingGeometry(m,step.marks,step.w,step.h,i+1);return target.text!==m.text||!!target.instruction&&(m.observed.source==='source-scoped-ui-function'&&m.observed.functionInstruction!==target.instruction||target.sourceInstructionOverride&&m.observed.source==='source-scoped-ui-state'&&m.observed.sourceInstruction!==target.instruction)||!same(target.rect,m.rect)||!g.label||teachingLabelConflicts(step,m)||!!m.label?.edgeCallout||!!m.label?.localRoute&&(!g.leader||g.leader.path?.length!==2||f.placementContext.essentialRegions.some(r=>!same(r,m.rect)&&routeEntersRegion(g.leader.path,r)));
+      const g=teachingGeometry(m,step.marks,step.w,step.h,i+1);return target.text!==m.text||!!target.instruction&&(m.observed.source==='source-scoped-ui-function'&&m.observed.functionInstruction!==target.instruction||target.sourceInstructionOverride&&m.observed.source==='source-scoped-ui-state'&&m.observed.sourceInstruction!==target.instruction)||!same(target.rect,m.rect)||!g.label||teachingLabelConflicts(step,m)||!!m.label?.edgeCallout||!!m.label?.localRoute&&(!g.leader||!g.leader.path||blockedTeachingRoute(g.leader.path,f.placementContext.essentialRegions.filter(r=>!same(r,m.rect)),step.w,step.h,exitProofs(step,m)));
     });
   }
   function dismissAutoDraft(step,mark){const k=mark?.observed?.autoDraftKey;if(!short(k))return;step.dismissedAutoDraftKeys=[...new Set([...(step.dismissedAutoDraftKeys||[]),k])];}

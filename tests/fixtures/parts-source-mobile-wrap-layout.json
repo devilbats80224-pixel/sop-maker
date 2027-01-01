@@ -1,0 +1,613 @@
+[
+  {
+    "sha": "73f372be2d59da2a106beb7fc37402715e3302c1c9400479cef7873026092ad3",
+    "w": 390,
+    "h": 664,
+    "marks": [
+      {
+        "id": "36975f1f-15c9-454c-94c4-8e66a9624c48",
+        "rect": {
+          "x": 0.3215144230769231,
+          "y": 0.8991434487951807,
+          "w": 0.3546875,
+          "h": 0.07228915662650602
+        },
+        "text": "已儲存料號",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.6792019230769231,
+          "y": 0.8984939759036145,
+          "w": 0.31079647435897434,
+          "h": 0.10150602409638555,
+          "safe": true,
+          "overlay": true
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "已儲存料號",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "73f372be2d59da2a106beb7fc37402715e3302c1c9400479cef7873026092ad3:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-007:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-007",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "搜尋並核對已保存的原料號。",
+          "functionOriginal": "已儲存料號",
+          "functionImageSHA": "73f372be2d59da2a106beb7fc37402715e3302c1c9400479cef7873026092ad3",
+          "functionGeometry": "{\"text\":\"已儲存料號\",\"rect\":{\"x\":0.3215144230769231,\"y\":0.8991434487951807,\"w\":0.3546875,\"h\":0.07228915662650602},\"label\":{\"x\":0.6792019230769231,\"y\":0.8984939759036145,\"w\":0.31079647435897434,\"h\":0.10150602409638555,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-mobile-verified-visible-functions/parts-mobile-007",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "title": "查詢既有料號及建立新料件",
+      "imageSHA": "73f372be2d59da2a106beb7fc37402715e3302c1c9400479cef7873026092ad3",
+      "protectedRegions": [
+        {
+          "x": 0.3215144230769231,
+          "y": 0.8991434487951807,
+          "w": 0.3546875,
+          "h": 0.07228915662650602
+        },
+        {
+          "x": 0.03333333333333333,
+          "y": 0.8343373493975904,
+          "w": 0.9333333333333333,
+          "h": 0.06325301204819277
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+        "essentialRegions": [
+          {
+            "x": 0.3215144230769231,
+            "y": 0.8991434487951807,
+            "w": 0.3546875,
+            "h": 0.07228915662650602
+          },
+          {
+            "x": 0.03333333333333333,
+            "y": 0.8343373493975904,
+            "w": 0.9333333333333333,
+            "h": 0.06325301204819277
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "已儲存料號",
+          "rect": {
+            "x": 0.3215144230769231,
+            "y": 0.8991434487951807,
+            "w": 0.3546875,
+            "h": 0.07228915662650602
+          },
+          "instruction": "搜尋並核對已保存的原料號。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "parts-mobile-01-catalog"
+    }
+  },
+  {
+    "sha": "d4b0c5dcca76be4930292538f9483f480bcf737336774f1464dc9ced5ca052b9",
+    "w": 390,
+    "h": 664,
+    "marks": [
+      {
+        "id": "a8460e43-a8b2-4f31-93ea-9bd9c37bbe80",
+        "rect": {
+          "x": 0.3854967948717949,
+          "y": 0.803699171686747,
+          "w": 0.2673076923076923,
+          "h": 0.05120481927710843
+        },
+        "text": "先前已到料列",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.26145833333333335,
+          "y": 0.861199171686747,
+          "w": 0.5153846153846153,
+          "h": 0.056777108433734944,
+          "safe": true,
+          "overlay": true
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "先前已到料列",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "d4b0c5dcca76be4930292538f9483f480bcf737336774f1464dc9ced5ca052b9:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-023:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-023",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "本單先前已收到的這一列維持勾選。",
+          "functionOriginal": "先前已到料列",
+          "functionImageSHA": "d4b0c5dcca76be4930292538f9483f480bcf737336774f1464dc9ced5ca052b9",
+          "functionGeometry": "{\"text\":\"先前已到料列\",\"rect\":{\"x\":0.3854967948717949,\"y\":0.803699171686747,\"w\":0.2673076923076923,\"h\":0.05120481927710843},\"label\":{\"x\":0.26145833333333335,\"y\":0.861199171686747,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+        }
+      },
+      {
+        "id": "a2fc103f-2483-4db1-a84a-94bbcf13dfb6",
+        "rect": {
+          "x": 0.3854967948717949,
+          "y": 0.7299039909638554,
+          "w": 0.2673076923076923,
+          "h": 0.05120481927710843
+        },
+        "text": "最後待到料列",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 1.5612511283791264e-17,
+          "y": 0.7246686746987953,
+          "w": 0.37477884615384616,
+          "h": 0.10150602409638555,
+          "safe": true,
+          "overlay": true,
+          "localRoute": [
+            {
+              "x": 0.3854967948717949,
+              "y": 0.7555064006024096
+            },
+            {
+              "x": 0.37477884615384616,
+              "y": 0.7555064006024096
+            }
+          ]
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "最後待到料列",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "d4b0c5dcca76be4930292538f9483f480bcf737336774f1464dc9ced5ca052b9:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-023:1",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-023",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "最後一列確實收到時才勾選到料。",
+          "functionOriginal": "最後待到料列",
+          "functionImageSHA": "d4b0c5dcca76be4930292538f9483f480bcf737336774f1464dc9ced5ca052b9",
+          "functionGeometry": "{\"text\":\"最後待到料列\",\"rect\":{\"x\":0.3854967948717949,\"y\":0.7299039909638554,\"w\":0.2673076923076923,\"h\":0.05120481927710843},\"label\":{\"x\":1.5612511283791264e-17,\"y\":0.7246686746987953,\"w\":0.37477884615384616,\"h\":0.10150602409638555,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.3854967948717949,\"y\":0.7555064006024096},{\"x\":0.37477884615384616,\"y\":0.7555064006024096}]},\"fontSize\":0.05641025641025641}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-mobile-verified-visible-functions/parts-mobile-023",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "title": "查詢訂單與確認到料",
+      "imageSHA": "d4b0c5dcca76be4930292538f9483f480bcf737336774f1464dc9ced5ca052b9",
+      "protectedRegions": [
+        {
+          "x": 0.3854967948717949,
+          "y": 0.803699171686747,
+          "w": 0.2673076923076923,
+          "h": 0.05120481927710843
+        },
+        {
+          "x": 0.3854967948717949,
+          "y": 0.7299039909638554,
+          "w": 0.2673076923076923,
+          "h": 0.05120481927710843
+        },
+        {
+          "x": 0.06923076923076923,
+          "y": 0.6551204819277109,
+          "w": 0.8974358974358975,
+          "h": 0.06325301204819277
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f62043c68b4dc158f7b76b5ab84e1cd105be89f7e9604a73a2e0937be568b6eb",
+        "essentialRegions": [
+          {
+            "x": 0.3854967948717949,
+            "y": 0.803699171686747,
+            "w": 0.2673076923076923,
+            "h": 0.05120481927710843
+          },
+          {
+            "x": 0.3854967948717949,
+            "y": 0.7299039909638554,
+            "w": 0.2673076923076923,
+            "h": 0.05120481927710843
+          },
+          {
+            "x": 0.06923076923076923,
+            "y": 0.6551204819277109,
+            "w": 0.8974358974358975,
+            "h": 0.06325301204819277
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "先前已到料列",
+          "rect": {
+            "x": 0.3854967948717949,
+            "y": 0.803699171686747,
+            "w": 0.2673076923076923,
+            "h": 0.05120481927710843
+          },
+          "instruction": "本單先前已收到的這一列維持勾選。"
+        },
+        {
+          "text": "最後待到料列",
+          "rect": {
+            "x": 0.3854967948717949,
+            "y": 0.7299039909638554,
+            "w": 0.2673076923076923,
+            "h": 0.05120481927710843
+          },
+          "instruction": "最後一列確實收到時才勾選到料。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "parts-mobile-04-tracking"
+    }
+  },
+  {
+    "sha": "8860ddf3a746b8595c6c6943e5f2c16b4b0bd99aa0b37e482247f9a3aeda1ad4",
+    "w": 390,
+    "h": 664,
+    "marks": [
+      {
+        "id": "de24a200-caeb-441a-94c3-3d1ff4d44f55",
+        "rect": {
+          "x": 0.3854967948717949,
+          "y": 0.8039815512048193,
+          "w": 0.2673076923076923,
+          "h": 0.05120481927710843
+        },
+        "text": "第一列已到料",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.26145833333333335,
+          "y": 0.8614815512048193,
+          "w": 0.5153846153846153,
+          "h": 0.056777108433734944,
+          "safe": true,
+          "overlay": true
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "第一列已到料",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "8860ddf3a746b8595c6c6943e5f2c16b4b0bd99aa0b37e482247f9a3aeda1ad4:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-025:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-025",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "核對第一列已到料。",
+          "functionOriginal": "第一列已到料",
+          "functionImageSHA": "8860ddf3a746b8595c6c6943e5f2c16b4b0bd99aa0b37e482247f9a3aeda1ad4",
+          "functionGeometry": "{\"text\":\"第一列已到料\",\"rect\":{\"x\":0.3854967948717949,\"y\":0.8039815512048193,\"w\":0.2673076923076923,\"h\":0.05120481927710843},\"label\":{\"x\":0.26145833333333335,\"y\":0.8614815512048193,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+        }
+      },
+      {
+        "id": "a4f5dcba-6753-4cee-a891-f96ea16aa6d5",
+        "rect": {
+          "x": 0.3854967948717949,
+          "y": 0.7301863704819277,
+          "w": 0.2673076923076923,
+          "h": 0.05120481927710843
+        },
+        "text": "第二列已到料",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 1.5612511283791264e-17,
+          "y": 0.7246686746987953,
+          "w": 0.37477884615384616,
+          "h": 0.10150602409638555,
+          "safe": true,
+          "overlay": true,
+          "localRoute": [
+            {
+              "x": 0.3854967948717949,
+              "y": 0.7557887801204819
+            },
+            {
+              "x": 0.37477884615384616,
+              "y": 0.7557887801204819
+            }
+          ]
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "第二列已到料",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "8860ddf3a746b8595c6c6943e5f2c16b4b0bd99aa0b37e482247f9a3aeda1ad4:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-025:1",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-025",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "核對第二列已到料。",
+          "functionOriginal": "第二列已到料",
+          "functionImageSHA": "8860ddf3a746b8595c6c6943e5f2c16b4b0bd99aa0b37e482247f9a3aeda1ad4",
+          "functionGeometry": "{\"text\":\"第二列已到料\",\"rect\":{\"x\":0.3854967948717949,\"y\":0.7301863704819277,\"w\":0.2673076923076923,\"h\":0.05120481927710843},\"label\":{\"x\":1.5612511283791264e-17,\"y\":0.7246686746987953,\"w\":0.37477884615384616,\"h\":0.10150602409638555,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.3854967948717949,\"y\":0.7557887801204819},{\"x\":0.37477884615384616,\"y\":0.7557887801204819}]},\"fontSize\":0.05641025641025641}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-mobile-verified-visible-functions/parts-mobile-025",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "title": "查詢訂單與確認到料",
+      "imageSHA": "8860ddf3a746b8595c6c6943e5f2c16b4b0bd99aa0b37e482247f9a3aeda1ad4",
+      "protectedRegions": [
+        {
+          "x": 0.3854967948717949,
+          "y": 0.8039815512048193,
+          "w": 0.2673076923076923,
+          "h": 0.05120481927710843
+        },
+        {
+          "x": 0.3854967948717949,
+          "y": 0.7301863704819277,
+          "w": 0.2673076923076923,
+          "h": 0.05120481927710843
+        },
+        {
+          "x": 0.06923076923076923,
+          "y": 0.6551204819277109,
+          "w": 0.8974358974358975,
+          "h": 0.06325301204819277
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f62043c68b4dc158f7b76b5ab84e1cd105be89f7e9604a73a2e0937be568b6eb",
+        "essentialRegions": [
+          {
+            "x": 0.3854967948717949,
+            "y": 0.8039815512048193,
+            "w": 0.2673076923076923,
+            "h": 0.05120481927710843
+          },
+          {
+            "x": 0.3854967948717949,
+            "y": 0.7301863704819277,
+            "w": 0.2673076923076923,
+            "h": 0.05120481927710843
+          },
+          {
+            "x": 0.06923076923076923,
+            "y": 0.6551204819277109,
+            "w": 0.8974358974358975,
+            "h": 0.06325301204819277
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "第一列已到料",
+          "rect": {
+            "x": 0.3854967948717949,
+            "y": 0.8039815512048193,
+            "w": 0.2673076923076923,
+            "h": 0.05120481927710843
+          },
+          "instruction": "核對第一列已到料。"
+        },
+        {
+          "text": "第二列已到料",
+          "rect": {
+            "x": 0.3854967948717949,
+            "y": 0.7301863704819277,
+            "w": 0.2673076923076923,
+            "h": 0.05120481927710843
+          },
+          "instruction": "核對第二列已到料。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "parts-mobile-04-tracking"
+    }
+  },
+  {
+    "sha": "8fc4ca5cfa6821baeeb544a4ccb371e95f8c4f75851ee7ab41d2451a09f950a2",
+    "w": 390,
+    "h": 664,
+    "marks": [
+      {
+        "id": "2e205cf5-9bbd-4e00-a339-8bacc19e28b6",
+        "rect": {
+          "x": 0.3218349358974359,
+          "y": 0.8991434487951807,
+          "w": 0.3546875,
+          "h": 0.07228915662650602
+        },
+        "text": "已新增料號",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 0,
+          "y": 0.8984939759036145,
+          "w": 0.3127596153846154,
+          "h": 0.10150602409638555,
+          "safe": true,
+          "overlay": true
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "已新增料號",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "8fc4ca5cfa6821baeeb544a4ccb371e95f8c4f75851ee7ab41d2451a09f950a2:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-045:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-045",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "核對保存的原料號，前導0不省略。",
+          "functionOriginal": "已新增料號",
+          "functionImageSHA": "8fc4ca5cfa6821baeeb544a4ccb371e95f8c4f75851ee7ab41d2451a09f950a2",
+          "functionGeometry": "{\"text\":\"已新增料號\",\"rect\":{\"x\":0.3218349358974359,\"y\":0.8991434487951807,\"w\":0.3546875,\"h\":0.07228915662650602},\"label\":{\"x\":0,\"y\":0.8984939759036145,\"w\":0.3127596153846154,\"h\":0.10150602409638555,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-mobile-verified-visible-functions/parts-mobile-045",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "title": "匯入料號庫 Excel",
+      "imageSHA": "8fc4ca5cfa6821baeeb544a4ccb371e95f8c4f75851ee7ab41d2451a09f950a2",
+      "protectedRegions": [
+        {
+          "x": 0.3218349358974359,
+          "y": 0.8991434487951807,
+          "w": 0.3546875,
+          "h": 0.07228915662650602
+        },
+        {
+          "x": 0.03333333333333333,
+          "y": 0.8343373493975904,
+          "w": 0.9333333333333333,
+          "h": 0.06325301204819277
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+        "essentialRegions": [
+          {
+            "x": 0.3218349358974359,
+            "y": 0.8991434487951807,
+            "w": 0.3546875,
+            "h": 0.07228915662650602
+          },
+          {
+            "x": 0.03333333333333333,
+            "y": 0.8343373493975904,
+            "w": 0.9333333333333333,
+            "h": 0.06325301204819277
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "已新增料號",
+          "rect": {
+            "x": 0.3218349358974359,
+            "y": 0.8991434487951807,
+            "w": 0.3546875,
+            "h": 0.07228915662650602
+          },
+          "instruction": "核對保存的原料號，前導0不省略。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "parts-mobile-09-catalog-excel"
+    }
+  },
+  {
+    "sha": "df559aa58346a487576532559e3cceccd1f726b9a420ac45d857ffc58999a91e",
+    "w": 390,
+    "h": 664,
+    "marks": [
+      {
+        "id": "4838ab92-4bb0-410c-be70-82f32f837a05",
+        "rect": {
+          "x": 0.35941506410256413,
+          "y": 0.8991434487951807,
+          "w": 0.2824919871794872,
+          "h": 0.07228915662650602
+        },
+        "text": "單價尚未填寫",
+        "fontSize": 0.05641025641025641,
+        "autoFontSize": true,
+        "label": {
+          "x": 0.06620512820512821,
+          "y": 0.8984939759036145,
+          "w": 0.2824919871794872,
+          "h": 0.10150602409638555,
+          "safe": true,
+          "overlay": true
+        },
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "單價尚未填寫",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "df559aa58346a487576532559e3cceccd1f726b9a420ac45d857ffc58999a91e:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-046:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-046",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "未提供單價就保留空白，不當作零價。",
+          "functionOriginal": "單價尚未填寫",
+          "functionImageSHA": "df559aa58346a487576532559e3cceccd1f726b9a420ac45d857ffc58999a91e",
+          "functionGeometry": "{\"text\":\"單價尚未填寫\",\"rect\":{\"x\":0.35941506410256413,\"y\":0.8991434487951807,\"w\":0.2824919871794872,\"h\":0.07228915662650602},\"label\":{\"x\":0.06620512820512821,\"y\":0.8984939759036145,\"w\":0.2824919871794872,\"h\":0.10150602409638555,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-mobile-verified-visible-functions/parts-mobile-046",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "title": "匯入料號庫 Excel",
+      "imageSHA": "df559aa58346a487576532559e3cceccd1f726b9a420ac45d857ffc58999a91e",
+      "protectedRegions": [
+        {
+          "x": 0.35941506410256413,
+          "y": 0.8991434487951807,
+          "w": 0.2824919871794872,
+          "h": 0.07228915662650602
+        },
+        {
+          "x": 0.03333333333333333,
+          "y": 0.8343373493975904,
+          "w": 0.9333333333333333,
+          "h": 0.06325301204819277
+        }
+      ],
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386",
+        "essentialRegions": [
+          {
+            "x": 0.35941506410256413,
+            "y": 0.8991434487951807,
+            "w": 0.2824919871794872,
+            "h": 0.07228915662650602
+          },
+          {
+            "x": 0.03333333333333333,
+            "y": 0.8343373493975904,
+            "w": 0.9333333333333333,
+            "h": 0.06325301204819277
+          }
+        ]
+      },
+      "placementTargets": [
+        {
+          "text": "單價尚未填寫",
+          "rect": {
+            "x": 0.35941506410256413,
+            "y": 0.8991434487951807,
+            "w": 0.2824919871794872,
+            "h": 0.07228915662650602
+          },
+          "instruction": "未提供單價就保留空白，不當作零價。"
+        }
+      ],
+      "placementRevision": "current-operation-local-v4",
+      "topicGroup": "parts-mobile-09-catalog-excel"
+    }
+  }
+]
