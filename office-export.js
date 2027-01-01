@@ -93,7 +93,11 @@
   const sourceSeen=new Set(),sourceFont=18,sourceMeasure=typeof document!=='undefined'?document.createElement('canvas').getContext('2d'):null;
   if(sourceMeasure)sourceMeasure.font=(sourceFont*96/72)+'px '+fontFace;
   function sourceLines(text,width){
-   const measure=t=>sourceMeasure?sourceMeasure.measureText(t).width*72/96:Array.from(t).reduce((n,c)=>n+(c.codePointAt(0)<128?sourceFont*.65:sourceFont),0);
+   const glyphs=new Map(),advanceOf=c=>{if(glyphs.has(c))return glyphs.get(c);const m=sourceMeasure?.measureText(c),wide=/[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303f\uff00-\uffef]/u.test(c),advance=m?Math.max(m.width,Math.abs(m.actualBoundingBoxLeft||0)+Math.abs(m.actualBoundingBoxRight||0),wide?(m.fontBoundingBoxAscent||0)+(m.fontBoundingBoxDescent||0):0)*72/96:(c.codePointAt(0)<128?sourceFont*.65:sourceFont);glyphs.set(c,advance);return advance;};
+   // The CJK fallback viewer can advance wide glyphs by its font bounding
+   // em rather than the initiating Canvas's glyph advance; use the measured
+   // larger value, including actual overhang, for native line geometry.
+   const measure=t=>Array.from(t).reduce((n,c)=>n+advanceOf(c),0);
    // Reserve one actual widest glyph advance for cross-viewer font substitution
    // and native text bounds, not an arbitrary character or width cap.
    const advance=Math.max(sourceFont,...Array.from(new Set(Array.from(String(text))),c=>measure(c))),limit=Math.max(advance,width*72-advance);
