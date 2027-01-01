@@ -39,3 +39,9 @@ runtime original-reference pin and reference contents are not replaced. A
 same-source explicitly superseded target cannot occur in the retained
 reference; the Fo07 row remains held there. Current conceptual knowledge is
 not a claim to have regenerated all 384 reference pages or their geometry.
+
+### Independently qualified rotated source scope increment
+
+The exact current source custody from translator commit `41de81788928710c038b87a706c18b3afe9afdf1` (custody proof SHA `c39d2ab867fa4430bd083e0432ddcfc2443958e3f501bd5666ea9183c769c883`) verifies 15 source groups across Fo04 pages 1–5 and 7–9. Nine distinct complete source/target identities replace malformed extractor aliases without changing any approved target. Maker previously contained none of the ten retired malformed body-group keys; fourteen missing scoped concepts are added and the exact p8 first-member alias is replaced, preserving its previous local preference key. The remaining 3,298 rows remain identical and in their original order.
+
+Each new row is bound to the canonical member roster, capture, independent review, exact positive association pack and eligibility index; it has no operation, painting, saving or automatic-learning authority. Source captions remain contextual observations; held pages 6, 10 and 11 gain no learning. The actual source and translated text, screenshots, and original manuals are not newly copied into the published index. Existing PDF reference creation provenance and equipment photos are unchanged; the compatible reference explicitly binds the additional custody proof and all added relationship evidence hashes.
