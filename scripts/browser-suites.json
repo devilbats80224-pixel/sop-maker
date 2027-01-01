@@ -20,6 +20,7 @@
   "tests/operation-memory-browser.cjs",
   "tests/office-roundtrip-browser.cjs",
   "tests/gas-variant-browser.cjs",
+  "tests/gas-responsive-browser.cjs",
   "tests/gas-modal-browser.cjs",
   "tests/gas-admin-browser.cjs",
   "tests/gas-recycle-browser.cjs",

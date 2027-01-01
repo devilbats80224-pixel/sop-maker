@@ -77,10 +77,11 @@
     if(near)return {...near,safe:false};
     return null;
   }
-  // Default size is adaptive to actual blank original geometry only.
+  // Default size remains readable and selects the closest safe position on
+  // actual blank original geometry, with larger text breaking equal gaps.
   // Explicit user-selected sizes never shrink, and manually placed labels
   // are not automatically moved to accommodate another annotation.
-  function placeAnnotationLabel(m,text,w,h,blocked,blank){const initial=markFontSize(m,w),sizes=m.autoFontSize===true?[.035,.028,.023,.019,.016,.013,Math.max(.005,Math.max(15,Math.min(22,w*.016))/w)].filter((v,i,a)=>v<=.035&&a.indexOf(v)===i).sort((a,b)=>b-a):[initial];let first=null;for(const size of sizes){const label=placeLabel(m.rect,labelSize(text,w,h,{fontSize:size}),blocked,blank);if(!first&&label)first={label,size};if(label?.safe){if(m.autoFontSize===true)m.fontSize=size;return label;}}if(first&&m.autoFontSize===true)m.fontSize=first.size;return first?.label??null;}
+  function placeAnnotationLabel(m,text,w,h,blocked,blank){const initial=markFontSize(m,w),sizes=m.autoFontSize===true?[.035,.028,.023,.019,.016,.013,Math.max(.005,Math.max(15,Math.min(22,w*.016))/w)].filter((v,i,a)=>v<=.035&&a.indexOf(v)===i).sort((a,b)=>b-a):[initial];let first=null,best=null;const gap=r=>{const x=Math.max(0,m.rect.x-r.x-r.w,r.x-m.rect.x-m.rect.w)*w,y=Math.max(0,m.rect.y-r.y-r.h,r.y-m.rect.y-m.rect.h)*h;return Math.hypot(x,y);};for(const size of sizes){const label=placeLabel(m.rect,labelSize(text,w,h,{fontSize:size}),blocked,blank);if(!first&&label)first={label,size};if(label?.safe){const distance=gap(label);if(!best||distance<best.distance-1e-7)best={label,size,distance};}}const choice=best||first;if(choice&&m.autoFontSize===true)m.fontSize=choice.size;return choice?.label??null;}
   const imageURL=/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
   function validate(input){if(!input||input.version!==1||typeof input.title!=='string'||!Array.isArray(input.steps)||!Array.isArray(input.trash))throw Error('不是有效的 SOP 備份');
     const ids=new Set(),hash=new Set();
