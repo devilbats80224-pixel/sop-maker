@@ -80,3 +80,8 @@ test('five approved pages retain real source conditions; numeric example is not 
  const corn=I.rows.filter(x=>x.sourceId==='asml-cornell-stepper-training'&&x.page===4);assert.ok(corn.find(x=>x.ordinal===4).roles.some(x=>x.label.includes('248nm')));assert.ok(corn.find(x=>x.ordinal===7).roles.some(x=>x.label.includes('不可互換')));assert.ok(corn.find(x=>x.ordinal===5).roles.some(x=>x.label==='光罩'));
  const ex=I.rows.filter(x=>x.sourceId==='asml-cornell-stepper-training'&&x.page===13);assert.ok(ex.find(x=>x.ordinal===2).roles.some(x=>x.label.includes('非實際規格')));assert.ok(!ex.some(x=>x.ordinal===6));assert.ok(!I.rows.some(x=>x.sourceId==='foamtec-30'&&x.page===2&&x.ordinal===8));
 });
+test('four approved pages use whole historic context and source-specific measurement limitations',()=>{
+ for(const [id,p] of [['foamtec-10',5],['foamtec-13',1],['asml-cornell-stepper-training',1],['rit-asml',2]]){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===p);assert.ok(r.length,id);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[p-1].nativeMemberCount&&!x.operationAuthority));}
+ const hist=I.rows.find(x=>x.sourceId==='asml-cornell-stepper-training'&&x.page===1&&x.ordinal===4);assert.ok(hist&&hist.memberOrdinals.join(',')==='4,5'&&hist.roles.every(x=>x.kind==='purpose'));assert.ok(!I.rows.some(x=>x.sourceId==='asml-cornell-stepper-training'&&x.page===1&&[5,7].includes(x.ordinal)));
+ const rps=I.rows.find(x=>x.sourceId==='foamtec-13'&&x.page===1&&x.ordinal===8);assert.ok(rps&&rps.memberOrdinals.join(',')==='8,9');const dim=I.rows.filter(x=>x.sourceId==='rit-asml'&&x.page===2&&[11,12,13].includes(x.ordinal));assert.ok(dim.length===3&&dim.every(x=>x.roles.some(y=>y.label.includes('來源限定'))));
+});
