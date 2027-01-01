@@ -216,7 +216,25 @@
       if(!done){
         // Prefer an existing direct source-safe layout. Only then attempt a
         // nearby bent path, retaining all protected source rectangles.
+        // A local note beyond another annotated control can make the two
+        // controls appear related. Prefer an independently clear direct
+        // side exit in that case. The existing presentation layer can
+        // place the named note beside that exit using real page space.
+        // This is exact intervening-control geometry, not a distance cap.
+        const cy=r.y+r.h/2,sideExit=[0,1].some(x=>{
+          const path=[{x:x===0?r.x:r.x+r.w,y:cy},{x,y:cy}];
+          return ![...hard,...reserved,...routes].some(b=>routeEntersRegion(path,b))&&cleanPath(path);
+        });
+        const intervenes=l=>marks.some(v=>v!==m&&shapeVisible(v)&&(
+          Math.min(r.x+r.w,v.rect.x+v.rect.w)>Math.max(r.x,v.rect.x)&&(
+            r.y+r.h<=v.rect.y&&l.y>=v.rect.y+v.rect.h||
+            r.y>=v.rect.y+v.rect.h&&l.y+l.h<=v.rect.y)||
+          Math.min(r.y+r.h,v.rect.y+v.rect.h)>Math.max(r.y,v.rect.y)&&(
+            r.x+r.w<=v.rect.x&&l.x>=v.rect.x+v.rect.w||
+            r.x>=v.rect.x+v.rect.w&&l.x+l.w<=v.rect.x)
+        ));
         for(const {label,font} of bent.sort((a,b)=>b.font-a.font||a.distance-b.distance)){
+          if(sideExit&&intervenes(label))continue;
           for(const path of bentTeachingPaths(r,label,w,h))if(![...hard,...reserved,...routes,label].some(b=>routeEntersRegion(path,b))&&accept(label,font,path)){done=true;break;}
           if(done)break;
         }
