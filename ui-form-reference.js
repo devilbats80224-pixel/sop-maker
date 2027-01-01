@@ -333,10 +333,13 @@ canvas.width=canvas.height=1;return out;}
 // A source-bound single screen can describe visible functions without inventing
 // a preceding click or a subsequent result. The original bytes must be verified.
 function standalone(profile,s,options){
- const found=stateMatch(profile,s,options),g=found?.state.functionGuide;
- if(found?.method!=='verified-source-frame'||!g||typeof g.title!=='string'||!Array.isArray(g.marks)||!g.marks.length)return null;
- const marks=g.marks.map((m,i)=>({imageSHA:s.sha,key:[s.sha,'ui-function-v1',profile.id,found.state.id,i].join(':'),rect:m.rect,text:m.text,instruction:m.instruction,kind:m.kind,evidence:'visible-control',requiresReview:true,confidence:1,physicalControl:true}));
- return {source:profile.id+'/'+found.state.id,sourceCommit:profile.sourceCommit,title:g.title,...(typeof g.topicGroup==='string'&&/^[a-z0-9-]{1,64}$/.test(g.topicGroup)?{topicGroup:g.topicGroup}:{}),marks,protectedRegions:found.state.protectedRegions||[]};
+ // Standalone controls are exact source functions only. Form profiles and
+ // cached OCR may prove a pair, never authorize this independent lookup.
+ if(!options?.knownBytes?.has(s?.sha))return null;
+ const state=exactState(profile,s),g=state?.functionGuide;
+ if(!g||typeof g.title!=='string'||!Array.isArray(g.marks)||!g.marks.length)return null;
+ const marks=g.marks.map((m,i)=>({imageSHA:s.sha,key:[s.sha,'ui-function-v1',profile.id,state.id,i].join(':'),rect:m.rect,text:m.text,instruction:m.instruction,kind:m.kind,evidence:'visible-control',requiresReview:true,confidence:1,physicalControl:true}));
+ return {source:profile.id+'/'+state.id,sourceCommit:profile.sourceCommit,title:g.title,...(typeof g.topicGroup==='string'&&/^[a-z0-9-]{1,64}$/.test(g.topicGroup)?{topicGroup:g.topicGroup}:{}),marks,protectedRegions:state.protectedRegions||[]};
 }
 const api={standalone,canvasColorWitness,maskChangeWitness,photoStatusRole,sourceGradientRoleInk,sourceGradientRoles,sourceBorderRoles,sourceColorRoles,sourcePaintTable,registeredProfile,formVisualFacts,match,mayMatch,needsVisual,readVisualFacts,pair,probes,holdsKnownRoute,exactState,stateMatch,signature,identifyLabel,readSourceLabel};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopUIFormReference=api;
 })(globalThis);

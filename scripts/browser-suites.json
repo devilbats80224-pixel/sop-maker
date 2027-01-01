@@ -28,6 +28,7 @@
   "tests/gas-known-guide-browser.cjs",
   "tests/gas-leak-browser.cjs",
   "tests/workflow-source-browser.cjs",
+  "tests/gas-chemical-full-source-browser.cjs",
   "tests/radiation-source-browser.cjs",
   "tests/sop-browser-guide-browser.cjs",
   "tests/sop-browser-current-browser.cjs",

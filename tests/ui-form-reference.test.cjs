@@ -90,3 +90,12 @@ test('actual source gradient button requires independently matching ink, not ora
  const noInk=Uint8Array.from(raw);for(let i=0;i<noInk.length;i+=4)if(noInk[i]>225&&noInk[i+1]>225&&noInk[i+2]>225){noInk[i]=255;noInk[i+1]=125;noInk[i+2]=76;}
  assert.equal(U.sourceGradientRoles(noInk,r.width,r.height,p).length,0);
 });
+
+test('exact standalone function cannot attempt a form-only state matcher on a verified cached OCR frame',()=>{
+ const profiles=require('../ui-form-reference-index.json').profiles,form=profiles.find(q=>q.forms?.length&&!q.states),source=profiles.find(q=>q.id==='gas-chemical-mobile-verified-visible-functions'),raw=source.states[2].rawFrames[0],s={sha:raw.sha,w:raw.width,h:raw.height,ocrReading:{imageSHA:raw.sha,candidates:[{text:'查詢',confidence:.95,rect:{x:.1,y:.1,w:.2,h:.1}}]}};
+ assert.ok(form&&!form.states);const opts={knownBytes:new Set([s.sha])};
+ assert.equal(U.standalone(form,s,opts),null,'form-only profile cannot be an exact independently approved visible function');
+ assert.equal(U.standalone(source,s,{}),null,'declared image SHA without verified bytes is not authority');
+ assert.equal(U.standalone(source,{...s,w:s.w+1},opts),null,'wrong actual source dimensions are not authority');
+ assert.ok(U.standalone(source,s,opts)?.marks.length);
+});
