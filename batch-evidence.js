@@ -54,7 +54,42 @@
  function photoNote(r){return '已核對原圖的原廠方法參考（'+r.sourceId+' 第'+r.page+'頁步驟'+r.step+'，'+(r.translationVerification==='reviewed'?'已核對譯文':'建議中文，尚待核對')+'）：'+r.suggestedActionZh+'\n'+(r.publicSummary?'原廠圖說摘要：':'原廠圖說：')+r.before.sourceCaption+' → '+r.after.sourceCaption+'。'+(typeof module==='object'&&module.exports?require('./photo-reference.js'):root.SopPhotoReference).pairRoleExplanation(r.sourceLineage?.pairRole)+'不代表照片中已實際執行操作。';}
  // A verified pair and a verified standalone source can each own a frame.
  // The intervening unsupported adjacency is not another operation or image.
- function exactSourceOwnedFrames(pairs,rows,verified){const out=new Set();for(const p of pairs){const row=rows.get(p.key);if(!adjacent(p.before,p.after)||p.key!==key(p.before,p.after)||row?.key!==p.key||row.status!=='evidence-draft'||row.beforeId!==p.before.id||row.afterId!==p.after.id||!row.source||!/^[a-f0-9]{40,64}$/u.test(row.sourceCommit||'')||row.stateEvidence?.before?.method!=='verified-source-frame'||row.stateEvidence?.after?.method!=='verified-source-frame'||!verified.has(p.before.sha)||!verified.has(p.after.sha))continue;for(const s of [p.before,p.after])if(s.marks.some(m=>m.observed?.source==='source-scoped-ui-state'&&m.observed.sourceId===row.source&&m.observed.sourceCommit===row.sourceCommit&&m.observed.batchPairKey===p.key))out.add(s.id);}return out;}
+ function exactSourceOwnedFrames(pairs,rows,verified){const out=new Set();for(const p of pairs){
+  const row=rows.get(p.key);if(!adjacent(p.before,p.after)||p.key!==key(p.before,p.after)||row?.key!==p.key||row.beforeId!==p.before.id||row.afterId!==p.after.id||!verified.has(p.before.sha)||!verified.has(p.after.sha))continue;
+  if(row.status==='evidence-draft'&&row.source&&/^[a-f0-9]{40,64}$/u.test(row.sourceCommit||'')&&row.stateEvidence?.before?.method==='verified-source-frame'&&row.stateEvidence?.after?.method==='verified-source-frame'){for(const s of [p.before,p.after])if(s.marks.some(m=>m.observed?.source==='source-scoped-ui-state'&&m.observed.sourceId===row.source&&m.observed.sourceCommit===row.sourceCommit&&m.observed.batchPairKey===p.key))out.add(s.id);continue;}
+  // A genuinely exact reviewed guide may independently establish one
+  // original source frame just as a verified state pair can. The unrelated
+  // next screenshot is not an additional action needing a fabricated hold.
+  // Require the live exact guide receipt, source bytes and actual retained
+  // original mark; the row status by itself grants no source authority.
+  const r=p.kind==='guide'&&row.status==='guide-reference'&&p.guide?.record,g=r&&G.exact({records:[r]},p.before,p.after);if(!g||row.source!==r.sourceId||row.basis!==r.receiptSHA||p.basis!==r.receiptSHA||!hex(r.receiptSHA)||! /^[a-f0-9]{40,64}$/u.test(r.sourceCommit||''))continue;
+  for(const s of [p.before,p.after])if(s.marks.some(m=>m.observed?.source==='exact-reviewed-guide'&&!m.observed.contextStale&&m.observed.sourceId===r.sourceId&&m.observed.sourceCommit===r.sourceCommit&&m.observed.sourceReceiptSHA===r.receiptSHA&&m.observed.batchPairKey===p.key&&m.observed.batchOriginal===content(m)&&g.candidates.some(c=>c.imageSHA===s.sha&&c.key===m.observed.autoDraftKey&&c.text===m.text&&['x','y','w','h'].every(k=>c.rect[k]===m.rect[k]))))out.add(s.id);
+ }return out;}
+ // Exact pair actions and independently verified visible fields may own
+ // disjoint parts of one raw source. A paired frame is not a blanket
+ // suppression of actual independent UI evidence. Never replace or duplicate
+ // one existing owner; preserve user edits/dismissals and all related controls.
+ function disjointExactSourceFunctions(step,q,ownedPairs,verified){
+  const same=(a,b)=>a&&b&&['x','y','w','h'].every(k=>a[k]===b[k]),overlap=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+  if(!img(step)||!verified.has(step.sha)||!q?.placementContext||q.placementContext.kind!=='current-operation'||!hex(q.placementContext.sourceReceiptSHA)||!Array.isArray(q.marks)||!ownedPairs.length)return null;
+  const pairTargets=[],guideOwners=[];for(const {pair:p,row}of ownedPairs){
+   if(!adjacent(p.before,p.after)||p.key!==key(p.before,p.after)||row?.key!==p.key||row.beforeId!==p.before.id||row.afterId!==p.after.id||![p.before,p.after].includes(step)||!verified.has(p.before.sha)||!verified.has(p.after.sha))return null;
+   if(p.kind==='guide'&&row.status==='guide-reference'){
+    const r=p.guide?.record,g=r&&G.exact({records:[r]},p.before,p.after);
+    if(!g||r.sourceCommit!==q.sourceCommit||row.source!==r.sourceId||row.basis!==r.receiptSHA||p.basis!==r.receiptSHA)return null;
+    for(const c of g.candidates.filter(v=>v.imageSHA===step.sha)){
+     pairTargets.push({text:c.text,rect:c.rect});
+     for(const m of step.marks.filter(m=>m.observed?.autoDraftKey===c.key&&m.observed.source==='exact-reviewed-guide'&&m.observed.sourceId===r.sourceId&&m.observed.sourceCommit===r.sourceCommit&&m.observed.sourceReceiptSHA===r.receiptSHA&&m.observed.batchPairKey===p.key&&m.observed.batchOriginal===content(m)&&m.text===c.text&&same(m.rect,c.rect)&&m.autoFontSize===true)){
+      guideOwners.push({markId:m.id,imageSHA:step.sha,key:c.key,sourceId:r.sourceId,sourceCommit:r.sourceCommit,sourceReceiptSHA:r.receiptSHA,pairKey:p.key,text:c.text,rect:c.rect});
+     }
+    }
+   }else if(row.status==='evidence-draft'&&row.sourceCommit===q.sourceCommit&&row.stateEvidence?.before?.method==='verified-source-frame'&&row.stateEvidence?.after?.method==='verified-source-frame'){
+    for(const m of step.marks.filter(m=>m.observed?.source==='source-scoped-ui-state'&&m.observed.sourceId===row.source&&m.observed.sourceCommit===row.sourceCommit&&m.observed.batchPairKey===p.key&&m.observed.batchOriginal===content(m)))pairTargets.push({text:m.text,rect:m.rect});
+   }else return null;
+  }
+  const blocked=[...pairTargets.map(t=>t.rect),...step.marks.filter(m=>m.shapeVisible!==false).map(m=>m.rect)],marks=q.marks.filter(m=>m.imageSHA===step.sha&&m.physicalControl===true&&q.placementTargets?.some(t=>t.text===m.text&&t.instruction===m.instruction&&same(t.rect,m.rect))&&q.placementContext.essentialRegions?.some(r=>same(r,m.rect))&&!step.dismissedAutoDraftKeys?.includes(m.key)&&!step.marks.some(x=>x.observed?.autoDraftKey===m.key)&&!blocked.some(r=>overlap(r,m.rect)));
+  return {marks,pairTargets,guideOwners};
+ }
  function independentExactSourceFrame(s,verified,pairOwned){return verified.has(s.sha)&&(pairOwned.has(s.id)||s.sourceFunction?.imageSHA===s.sha&&s.marks.some(m=>m.observed?.source==='source-scoped-ui-function'&&m.observed.functionImageSHA===s.sha&&m.observed.sourceId===s.sourceFunction.source&&m.observed.sourceCommit===s.sourceFunction.sourceCommit));}
- const api={plan,key,adjacent,pairKeys,observationKey,exactSourceOwnedFrames,independentExactSourceFrame,observationNeedsUpdate,setObservationNote,rememberMark,rememberNote,prune,manualSourceProtection,width,pool,photoNote};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopBatchEvidence=api;
+ const api={plan,key,adjacent,pairKeys,observationKey,exactSourceOwnedFrames,disjointExactSourceFunctions,independentExactSourceFrame,observationNeedsUpdate,setObservationNote,rememberMark,rememberNote,prune,manualSourceProtection,width,pool,photoNote};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopBatchEvidence=api;
 })(globalThis);
