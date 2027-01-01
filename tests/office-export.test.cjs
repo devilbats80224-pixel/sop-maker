@@ -36,3 +36,12 @@ test('combined editable PowerPoint preserves narrow site connectors and separate
  assert.ok(gas);assert.ok((gas.match(/Teaching edge connector/g)||[]).length>=4);assert.ok(source);assert.equal((source.match(/Teaching edge connector/g)||[]).length,0);assert.ok(source.includes('C00013'));assert.equal((source.match(new RegExp(note,'gu'))||[]).length,1);
  const media=await Promise.all(Object.keys(z.files).filter(n=>n.startsWith('ppt/media/')&&!n.endsWith('/')).map(n=>z.file(n).async('nodebuffer').then(b=>crypto.createHash('sha256').update(b).digest('hex'))));assert.ok(media.every(h=>h===sha));
 });
+
+test('dense native source safety paragraphs use explicit measured line pitch and no implicit second wrap',async()=>{
+ const O=require('../office-export.js'),C=require('../core.js'),Zip=require('../vendor/jszip.min.js'),vm=require('node:vm');
+ global.JSZip=Zip;vm.runInThisContext(fs.readFileSync('./vendor/pptxgen.min.js','utf8'),{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
+ const d=C.fresh(),s=C.addTextStep(d);s.title='來源安全與待核對事項';s.note=Array.from({length:45},(_,i)=>'安全條件 '+(i+1)+'：不得改變已核對的原廠限制。').join('\n');s.sourceManual={kind:'review',sourceOnly:true,operationAuthority:false,automaticStore:false};
+ const raw=await O.generate('pptx',d,{C,Zip,Pptx:PptxGenJS}),z=await Zip.loadAsync(raw),slides=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>+a.match(/slide(\d+)/)[1]-+b.match(/slide(\d+)/)[1]);let out='';
+ for(const n of slides.slice(1)){const xml=await z.file(n).async('string'),shape=Array.from(xml.matchAll(/<p:sp>([\s\S]*?)<\/p:sp>/g),m=>m[1]).find(v=>v.includes('安全條件 '));assert.ok(shape);assert.match(shape,/<a:bodyPr[^>]*wrap="none"/);const pitch=Array.from(shape.matchAll(/<a:lnSpc><a:spcPts val="(\d+)"\/><\/a:lnSpc>/g),m=>+m[1]/100),rows=Array.from(shape.matchAll(/<a:t>(.*?)<\/a:t>/g),m=>m[1]);assert.equal(pitch.length,rows.length);const extent=shape.match(/<a:ext cx="\d+" cy="(\d+)"\/>/);assert.ok(extent&&pitch.reduce((a,b)=>a+b,0)<=+extent[1]/12700+.01);out+=rows.join('\n')+'\n';}
+ assert.equal(out.trim(),s.note);
+});

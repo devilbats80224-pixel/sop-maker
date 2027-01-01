@@ -94,9 +94,15 @@
   if(sourceMeasure)sourceMeasure.font=(sourceFont*96/72)+'px '+fontFace;
   function sourceLines(text,width){
    const limit=width*72,measure=t=>sourceMeasure?sourceMeasure.measureText(t).width*72/96:Array.from(t).reduce((n,c)=>n+(c.codePointAt(0)<128?sourceFont*.65:sourceFont),0);
-   const out=[];for(const line of String(text).split('\n')){let cur='';for(const c of line){if(cur&&measure(cur+c)>limit){out.push({text:cur,breakAfter:false});cur='';}cur+=c;}out.push({text:cur,breakAfter:true});}return out;
+   const out=[];for(const line of String(text).split('\n')){let cur='';const push=()=>{out.push({text:cur,breakAfter:false});cur='';};for(const token of line.match(/[A-Za-z0-9®™µμ%+./_-]+|./gu)||[]){if(cur&&measure(cur+token)>limit)push();if(measure(token)<=limit)cur+=token;else for(const c of token){if(cur&&measure(cur+c)>limit)push();cur+=c;}}out.push({text:cur,breakAfter:true});}return out;
   }
-  const sourceText=(slide,rows,box,procedure=false)=>slide.addText(rows.map(r=>r.text).join('\n'),{...box,fontFace,fontSize:sourceFont,color:procedure?'C00013':'172B40',breakLine:false,valign:'top',margin:0});
+  // Office defaults differ across viewers and may add a second implicit
+  // CJK line wrap or larger paragraph spacing. Measure actual font glyph
+  // ascent/descent, use the same explicit point pitch for pagination and
+  // native paragraphs, and preserve our measured source line breaks.
+  const sourcePitch=rows=>Math.max(sourceFont*1.35,...rows.map(r=>{const m=sourceMeasure?.measureText(r.text);return m?Math.max((m.fontBoundingBoxAscent||0)+(m.fontBoundingBoxDescent||0),(m.actualBoundingBoxAscent||0)+(m.actualBoundingBoxDescent||0))*72/96*1.2:0;}));
+  const sourceCapacity=(h,rows)=>Math.max(1,Math.floor(h*72/sourcePitch(rows)));
+  const sourceText=(slide,rows,box,procedure=false,pitch=sourcePitch(rows))=>slide.addText(rows.map(r=>r.text).join('\n'),{...box,fontFace,fontSize:sourceFont,color:procedure?'C00013':'172B40',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:pitch,paraSpaceBefore:0,paraSpaceAfter:0});
   function sourceMediaPlan(frames,box){
    const bands=frames.length>1?[[frames[0]],frames.slice(1)]:[frames],gap=.12,natural=bands.map(b=>Math.max(...b.map(({im})=>(box.w/b.length-gap)*im.h/im.w))),caps=bands.map(b=>b.some(({q})=>q.sourceManual?.kind==='procedure-photo')?.22:0),total=natural.reduce((n,v)=>n+v,0),capTotal=caps.reduce((n,v)=>n+v,0),scale=Math.min(1,Math.max(.01,(box.h-gap*(bands.length-1)-capTotal)/total));let top=box.y;const placed=[];
    for(const [i,band] of bands.entries()){
@@ -108,13 +114,13 @@
    const s=e.step,parts=s.groupId?list.filter(q=>q.step.groupId===s.groupId&&q.step.sourceManual).map(q=>q.step):[s];for(const q of parts)sourceSeen.add(q.id);
    const media=parts.filter(q=>q.kind!=='text'),texts=[];
    for(const q of parts){for(const t of [...actionLines(q,C),...(q.note?[q.note]:[])])if(t&&!texts.includes(t))texts.push(t);}
-   const total={x:.45,y:1.05,w:12.4,h:6.15},gap=.25,em=sourceFont/72,capacity=h=>Math.max(1,Math.floor(h/(em*1.35))),text=texts.join('\n'),frames=[];
+   const total={x:.45,y:1.05,w:12.4,h:6.15},gap=.25,em=sourceFont/72,text=texts.join('\n'),frames=[];
    for(const q of media){const im=/^data:image\/(png|jpeg);/.test(q.data)?{data:q.data,w:q.w,h:q.h}:await render(q,C,false);frames.push({q,im});}
    const candidates=[];
    const candidate=(imageBox,textBox)=>{
     const placed=imageBox?sourceMediaPlan(frames,imageBox):[];
     if(imageBox&&imageBox.x===textBox.x&&placed.length){const bottom=Math.max(...placed.map(p=>Math.max(p.y+p.f.h,p.q.sourceManual?.kind==='procedure-photo'?p.captionY+.22:0))),y=bottom+gap;textBox={...textBox,y,h:Math.max(.1,total.y+total.h-y)};}
-    const rows=sourceLines(text,textBox.w),count=capacity(textBox.h),overflow=Math.max(0,rows.length-count),area=placed.reduce((n,p)=>n+p.f.w*p.f.h,0);candidates.push({placed,textBox,rows,count,overflow,area});};
+    const rows=sourceLines(text,textBox.w),pitch=sourcePitch(rows),count=sourceCapacity(textBox.h,rows),overflow=Math.max(0,rows.length-count),area=placed.reduce((n,p)=>n+p.f.w*p.f.h,0);candidates.push({placed,textBox,rows,count,overflow,area,pitch});};
    if(!frames.length)candidate(null,total);
    else {
     // Explore physical panel sizes at a font-sized increment. No fixed
@@ -125,10 +131,10 @@
    }
    const chosen=candidates.sort((a,b)=>a.overflow-b.overflow||b.area-a.area)[0],slide=ppt.addSlide();addHeader(slide,e.title);
    for(const p of chosen.placed){slide.addImage({data:p.im.data,x:p.x,y:p.y,w:p.f.w,h:p.f.h});nativeMarks(ppt,slide,p.q,C,p.x,p.y,p.f,fontFace,null,undefined,undefined,true);if(p.q.sourceManual?.kind==='procedure-photo')slide.addText(p.q.title,{x:p.x,y:p.captionY,w:p.f.w,h:.2,fontFace,fontSize:12,color:'172B40',align:'center',margin:0});}
-   sourceText(slide,chosen.rows.slice(0,chosen.count),chosen.textBox,s.sourceManual.kind==='procedure');
+   sourceText(slide,chosen.rows.slice(0,chosen.count),chosen.textBox,s.sourceManual.kind==='procedure',chosen.pitch);
    // Reflow the remaining actual source paragraphs at the continuation's
    // full width; do not carry artificial narrow-panel line breaks forward.
-   const rest=chosen.rows.slice(chosen.count);if(rest.length){const more=sourceLines(rest.map(r=>r.text+(r.breakAfter?'\n':'')).join('').trimEnd(),total.w),n=capacity(total.h);for(let i=0;i<more.length;i+=n){const next=ppt.addSlide();addHeader(next,e.title+'（續）');sourceText(next,more.slice(i,i+n),total,s.sourceManual.kind==='procedure');}}
+   const rest=chosen.rows.slice(chosen.count);if(rest.length){const more=sourceLines(rest.map(r=>r.text+(r.breakAfter?'\n':'')).join('').trimEnd(),total.w),pitch=sourcePitch(more),n=sourceCapacity(total.h,more);for(let i=0;i<more.length;i+=n){const next=ppt.addSlide();addHeader(next,e.title+'（續）');sourceText(next,more.slice(i,i+n),total,s.sourceManual.kind==='procedure',pitch);}}
   }
   for(const e of list){const s=e.step;if(s.sourceManual){if(!sourceSeen.has(s.id))await sourceSlides(e);continue;}if(s.kind!=='text'){const im=/^data:image\/(png|jpeg);/.test(s.data)?{data:s.data,w:s.w,h:s.h}:await render(s,C,false),slide=ppt.addSlide();addHeader(slide,e.title);const group=C.teachingCallouts(s,effectiveNumbers(s,C)),f=big(im.w,im.h,12.5,6.15/(1+(group?.height||0))),x=(13.333-f.w)/2,y=1+(6.15-f.h*(1+(group?.height||0)))/2;slide.addImage({data:im.data,x,y,w:f.w,h:f.h});
     nativeMarks(ppt,slide,s,C,x,y,f,fontFace);
