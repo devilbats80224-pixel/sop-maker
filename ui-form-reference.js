@@ -113,7 +113,7 @@ function probes(profile,s,options){if(profile.states||!potentialForm(profile,s))
   for(const r of rs.filter(r=>labels.filter(t=>contains(r,t)).length>=(f.minResultLabels||labels.length)&&!state.values.some(v=>hasValue(r.text,v)))){
    const probe=resultValueProbe(s,f,r,state.values);if(probe&&!out.some(p=>p.key===probe.key))out.push(probe);
   }
-  for(const r of rs.filter(r=>labels.some(t=>contains(r,t))&&labels.filter(t=>contains(r,t)).length<(f.minResultLabels||labels.length)&&!norm(r.text).includes(norm(f.resultPrefix?.text||' '))))for(const value of state.values){const p=resultPrefixProbe(s,f,r,value);if(p&&!currentResultPrefix(s,f,r,value)&&!out.some(q=>q.key===p.key))out.push(p);}
+  for(const r of rs.filter(r=>labels.some(t=>contains(r,t))&&labels.filter(t=>contains(r,t)).length<(f.minResultLabels||labels.length)&&f.resultPrefix?.text&&!norm(r.text).includes(norm(f.resultPrefix.text))))for(const value of state.values){const p=resultPrefixProbe(s,f,r,value);if(p&&!currentResultPrefix(s,f,r,value)&&!out.some(q=>q.key===p.key))out.push(p);}
  }}return out;}
 function holdsKnownRoute(profile,a,b,options){if(profile.states){const x=stateMatch(profile,a,options),y=stateMatch(profile,b,options);return !!x&&!!y&&(x.state.id!==y.state.id||profile.transitions.some(t=>t.from===x.state.id&&t.to===y.state.id&&t.conditions?.length));}if(!match(profile,a)||!match(profile,b))return false;const before=formLayout(profile,a),after=formLayout(profile,b);return before.forms.some(f=>{const n=after.forms.find(x=>x.id===f.id);if(!n)return false;const x=fields(a,f,profile,options),y=fields(b,n,profile,options);return x.values.length||y.values.length;});}
 // Compare a tiny source-known label by scale-normalized ink structure, not full
