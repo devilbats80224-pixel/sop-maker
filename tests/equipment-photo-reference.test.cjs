@@ -126,3 +126,8 @@ test('five original photo observations separate source equipment illustrations, 
  assert.equal(I.cases.filter(x=>x.sourceId==='foamtec-13'&&x.page===1).length,0);
  const pack=I.observations.find(x=>x.sourceId==='foamtec-10'&&x.page===5&&x.figures.includes('13'));assert.match(pack.summary,/截斷.*不猜/);assert.ok(I.cases.find(x=>x.sourceId==='foamtec-10'&&x.page===5&&x.figures.join(',')==='11,12'));
 });
+test('cover photos require printed before-after; logo and vector are never separate equipment actions',()=>{
+ for(const [id,p,n] of [['foamtec-30',1,2],['foamtec-18',1,2],['foamtec-06',1,2],['kla-arizona-p15',1,1],['asml-cornell-stepper-training',5,0],['yale-kla-p7',1,0]])assert.equal(I.observations.filter(x=>x.sourceId===id&&x.page===p).length,n);
+ for(const id of ['foamtec-30','foamtec-18','foamtec-06'])assert.equal(I.cases.find(x=>x.sourceId===id&&x.page===1).role,'before-after-states');
+ assert.equal(I.cases.filter(x=>x.sourceId==='kla-arizona-p15'&&x.page===1).length,0);
+});
