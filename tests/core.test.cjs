@@ -253,6 +253,7 @@ test('actual mobile sync footer prefers a shorter source-safe native side route 
  assert.ok(side?.connected&&side.side&&side.path.length,'use measured source-safe available side, not a far-away connected footer');
  const dist=path=>path.slice(1).reduce((n,p,i)=>n+Math.hypot((p.x-path[i].x)*s.w,(p.y-path[i].y)*s.h),0);
  assert.ok(dist(side.path)<dist([item.a,item.b,item.c]));
+ const html=c.teachingBandHTML(s,group,new Map([[item.index,side]]));assert.match(html,/class="presentation-original-side-connector"/,'the superseded footer segment is individually identifiable for responsive visibility');
  const r=item.mark.rect,y=r.y+r.h/2;
  s.sourceFunction.protectedRegions.push({x:0,y:r.y,w:r.x,h:r.h},{x:r.x+r.w,y:r.y,w:1-r.x-r.w,h:r.h});
  assert.ok(!c.presentationSideCallouts(s,group,f.availableLeft,f.availableRight).has(item.index),'foreign occupied direct exits retain the original complete footer instead of crossing controls');
