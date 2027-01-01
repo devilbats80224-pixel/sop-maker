@@ -1,0 +1,44 @@
+[
+  {
+    "device": "desktop",
+    "file": "desktop-operator.png",
+    "sha": "655b01ff46d1138c6f945610a8d31a28c4b179d463636f718389d717a2aff19f",
+    "stateID": "desktop-operator-655b01ff46",
+    "group": "configuration"
+  },
+  {
+    "device": "desktop",
+    "file": "desktop-edit-code-entry.png",
+    "sha": "091c7c87efa040aac7d4f23afa8e5c73c751c57098f55e4cc8bb7aedc282881b",
+    "stateID": "desktop-edit-code-entry-091c7c87ef",
+    "group": "record-edit"
+  },
+  {
+    "device": "desktop",
+    "file": "desktop-restore-result.png",
+    "sha": "01f7fe1a159b75daebebdce5210c31b0c3bd8b9fcab080f81173a3b8e39a9ffc",
+    "stateID": "desktop-restore-result-01f7fe1a15",
+    "group": "handoff"
+  },
+  {
+    "device": "mobile",
+    "file": "mobile-operator.png",
+    "sha": "f6563aa5c3def0df914836c2b7b9c1f50375efbdc98547134469613b42c28b55",
+    "stateID": "mobile-operator-f6563aa5c3",
+    "group": "configuration"
+  },
+  {
+    "device": "mobile",
+    "file": "mobile-edit-code-entry.png",
+    "sha": "cf197d31b37601d74f1268b77ce235379b2c74af26496533c6bf325c3ede8ff3",
+    "stateID": "mobile-edit-code-entry-cf197d31b3",
+    "group": "record-edit"
+  },
+  {
+    "device": "mobile",
+    "file": "mobile-restore-result.png",
+    "sha": "3d8691b53bf66dfdbd9904fdbbb570e682da7cbb424223072a0143d7b6fbf9b7",
+    "stateID": "mobile-restore-result-3d8691b53b",
+    "group": "handoff"
+  }
+]

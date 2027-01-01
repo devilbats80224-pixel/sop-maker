@@ -1,0 +1,93 @@
+{
+  "row": {
+    "key": "[\"38a090e3-431b-4357-83b3-cce2d8a9c201\",\"00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e\",\"e81d902f-6d0c-4d2d-b0e6-89769a22b2a5\",\"89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a\"]",
+    "status": "evidence-draft",
+    "source": "radiation-armband-desktop/record-issue",
+    "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+    "beforeId": "38a090e3-431b-4357-83b3-cce2d8a9c201",
+    "afterId": "e81d902f-6d0c-4d2d-b0e6-89769a22b2a5",
+    "stateEvidence": {
+      "before": {
+        "method": "verified-source-frame"
+      },
+      "after": {
+        "method": "verified-source-frame"
+      }
+    }
+  },
+  "before": {
+    "id": "38a090e3-431b-4357-83b3-cce2d8a9c201",
+    "sha": "00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e",
+    "kind": "image",
+    "marks": [
+      {
+        "observed": {
+          "source": "source-scoped-ui-state",
+          "sourceId": "radiation-armband-desktop/record-issue",
+          "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+          "batchPairKey": "[\"38a090e3-431b-4357-83b3-cce2d8a9c201\",\"00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e\",\"e81d902f-6d0c-4d2d-b0e6-89769a22b2a5\",\"89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a\"]"
+        }
+      },
+      {
+        "observed": {
+          "source": "source-scoped-ui-state",
+          "sourceId": "radiation-armband-desktop/record-issue",
+          "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+          "batchPairKey": "[\"38a090e3-431b-4357-83b3-cce2d8a9c201\",\"00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e\",\"e81d902f-6d0c-4d2d-b0e6-89769a22b2a5\",\"89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a\"]"
+        }
+      }
+    ]
+  },
+  "after": {
+    "id": "e81d902f-6d0c-4d2d-b0e6-89769a22b2a5",
+    "sha": "89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a",
+    "kind": "image",
+    "marks": [
+      {
+        "observed": {
+          "source": "source-scoped-ui-state",
+          "sourceId": "radiation-armband-desktop/record-issue",
+          "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+          "batchPairKey": "[\"38a090e3-431b-4357-83b3-cce2d8a9c201\",\"00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e\",\"e81d902f-6d0c-4d2d-b0e6-89769a22b2a5\",\"89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a\"]"
+        }
+      },
+      {
+        "observed": {
+          "source": "source-scoped-ui-state",
+          "sourceId": "radiation-armband-desktop/record-issue",
+          "sourceCommit": "d1546eacf4636362c8b8f066158071dff1847416",
+          "batchPairKey": "[\"38a090e3-431b-4357-83b3-cce2d8a9c201\",\"00503c502237ae8794fc2a935af7bb569600671d3b0001060142d74b35883e5e\",\"e81d902f-6d0c-4d2d-b0e6-89769a22b2a5\",\"89fa859c5641b560a37e1b35e89e229acb379a229f4d8b9cc3dd87eb2b1cb79a\"]"
+        }
+      }
+    ]
+  },
+  "standalone": {
+    "id": "82b21ca9-f4e7-48f2-9365-4d284f8167dd",
+    "sha": "435305017a315dadeb8e0f7f37e5ba1ce1ba059da5a40f1c37d05c8f20381c1c",
+    "kind": "image",
+    "marks": [
+      {
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "sourceId": "radiation-armband-desktop-verified-visible-functions/desktop-import-entry-435305017a",
+          "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+          "functionImageSHA": "435305017a315dadeb8e0f7f37e5ba1ce1ba059da5a40f1c37d05c8f20381c1c"
+        }
+      },
+      {
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "sourceId": "radiation-armband-desktop-verified-visible-functions/desktop-import-entry-435305017a",
+          "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+          "functionImageSHA": "435305017a315dadeb8e0f7f37e5ba1ce1ba059da5a40f1c37d05c8f20381c1c"
+        }
+      }
+    ],
+    "sourceFunction": {
+      "source": "radiation-armband-desktop-verified-visible-functions/desktop-import-entry-435305017a",
+      "sourceCommit": "0c01362265734f36ab88bdb4081a202443abf746",
+      "imageSHA": "435305017a315dadeb8e0f7f37e5ba1ce1ba059da5a40f1c37d05c8f20381c1c"
+    }
+  },
+  "sourceReceiptSHA": "ec95dc777fb4cb0b530491537dfc274e5cad2c2496534731b78217e628aeff99"
+}
