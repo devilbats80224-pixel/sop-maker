@@ -149,3 +149,11 @@ test('full final accepted cohort has exact source-scoped coverage and retains co
  for(const [id,page,ords] of [['kla-arizona-p15',6,[7,13,14,20]],['kla-arizona-p15',7,[3,4,5]],['kla-tencor-utah',5,[12,14,15,22]],['kla-tencor-utah',6,[5,6,7]]])for(const n of ords){const r=I.rows.find(x=>x.sourceId===id&&x.page===page&&x.ordinal===n);assert.ok(r);assert.ok(r.roles.every(x=>x.kind==='purpose'));}
  assert.ok(!I.rows.some(x=>x.sourceId==='kla-tencor-utah'&&x.page===7&&x.ordinal===20),'revision author is not equipment knowledge');
 });
+
+test('superseded translations are replaced only by the currently approved same-source same-page target and incomplete source fragments are not learned',()=>{
+ const H=x=>require('node:crypto').createHash('sha256').update(x).digest('hex');
+ const exact=[['foamtec-20',1,26,'清潔前'],['foamtec-14',3,12,'1. 表面清潔：有效移除擦洗表面上已鬆脫的沉積物。'],['tel-lithius-pm',3,9,'圖 7：以丙酮沾濕 MiraWIPE 高纖無塵布。'],['yale-kla-p7',7,11,'1. 進行分析前，先對資料進行水平校正。'],['tel-rie-pc',1,5,'腔室板與內壁清潔']];
+ for(const [id,page,ordinal,target] of exact){const r=I.rows.find(x=>x.sourceId===id&&x.page===page&&x.ordinal===ordinal);assert.ok(r);assert.equal(r.translationSHA256,H(target),id+':'+page+':'+ordinal);assert.equal(r.operationAuthority,false);}
+ for(const [id,page,ordinal] of [['yale-kla-p7',7,12],['yale-kla-p7',7,15],['yale-kla-p7',7,26],['foamtec-31',2,8],['foamtec-16',1,10]])assert.ok(!I.rows.some(r=>r.sourceId===id&&r.page===page&&r.ordinal===ordinal),'ambiguous/incomplete source should be held rather than learned');
+ assert.ok(I.rows.some(r=>r.sourceId==='foamtec-20'&&r.page===1&&r.ordinal===26&&r.roles.some(x=>x.kind==='purpose'&&x.label==='清潔前')));
+});
