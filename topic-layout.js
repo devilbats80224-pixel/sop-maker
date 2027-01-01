@@ -197,7 +197,8 @@ function jointImagePages(topic,media,rows,{width,height,measure,heading=48,gap=1
    const markCount=new Set(chunk.map(r=>r.markId).filter(Boolean)).size,ratio=preferred/rendered,cost=Math.max(ratio**2,1+markCount*(ratio-1))+best[j];if(cost<best[i]||cost===best[i]&&j>next[i]){best[i]=cost;next[i]=j;}}
   if(!Number.isFinite(best[0]))throw Error('目前版面連單行說明及原始圖都無法顯示，請改用較大頁面。');
   let at=0,part=0;while(at<n){const end=next[at];if(end<=at)throw Error('圖片與說明無法配置');const steps=joined(atoms,originals,at,end),th=textHeight(steps),selected=new Set(steps.filter(r=>r.markId).map(r=>r.markId));
-   const step={...s,marks:s.marks.filter(m=>selected.has(m.topicMarkId)||(!core().annotationHasText(m)&&part===0))},band=core().teachingCallouts(step)?.height||0,totalHeight=s.h*(1+band),scale=Math.min(cap,(maxBody-th)/totalHeight);
+   const step={...s,marks:s.marks.filter(m=>selected.has(m.topicMarkId)||(!core().annotationHasText(m)&&part===0)).map(m=>{const q={...m};projectionNumbers.set(q,projectionNumbers.get(m));if(projectedSourceMarks.has(m))projectedSourceMarks.add(q);return q;})};core().improveProjectedSourceLabels(step);
+   const band=core().teachingCallouts(step)?.height||0,totalHeight=s.h*(1+band),scale=Math.min(cap,(maxBody-th)/totalHeight);
    const im={id:s.id,scale,width:s.w*scale,height:totalHeight*scale,numbers:steps.filter(r=>r.number>0).map(r=>r.number),step};
    const used=th+im.height+gap;if(active.media.length&&(active.heightUsed+used>height||part>0))flush();
    active.steps.push(...steps);active.images.push({...im,step:undefined});active.media.push(im);active.heightUsed+=used;

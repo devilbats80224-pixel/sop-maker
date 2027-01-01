@@ -38,3 +38,24 @@ test('three actual restored-source results are exact status owners, not evidence
   else{assert.equal(f.details.sameSyntheticEmployeeCount,4);assert.equal(f.details.sameSyntheticOrderCount,1);assert.match(q.marks[0].instruction,/未覆蓋任何正式資料/u);}
  }
 });
+
+test('exact retained synthetic gas controls recover natural typography in actual continuation or available side room',()=>{
+ const dense=require('./fixtures/gas-readable-current-synthetic-layout.json');
+ for(const f of dense)for(const [partIndex,part] of f.parts.entries()){
+  const s=structuredClone(f.step);s.marks=s.marks.filter((m,i)=>part.includes(i));
+  const original=structuredClone(s),old=s.marks.map(m=>({font:m.fontSize*s.w,width:m.label.w*s.w})),preferred=Math.max(...old.map(m=>m.font),Math.max(22,s.w*.026));
+  C.improveProjectedSourceLabels?.(s);
+  const p=f.nativeProjection[partIndex],side=C.presentationSideCallouts(s,C.teachingCallouts(s),(p.xEMU-p.columnLeftEMU)/p.widthEMU,(p.columnRightEMU-p.xEMU-p.widthEMU)/p.widthEMU),numbers=C.markNumbers(s.marks);
+  s.marks.forEach((m,i)=>{
+   assert.deepEqual(m.rect,original.marks[i].rect);assert.equal(m.text,original.marks[i].text);assert.equal(m.id,original.marks[i].id);
+   const text=C.annotationLabelText(s.marks,i,numbers),g=C.teachingGeometry(m,s.marks,s.w,s.h,numbers[i]),projected=side.get(i),actual=projected?C.labelSize(text,s.w,s.h,{fontSize:projected.font},projected.label.w):C.labelSize(text,s.w,s.h,m,g.label?.w),natural=C.labelSize(text,s.w,s.h,{fontSize:preferred/s.w});
+   assert.ok(actual.font>=preferred-Number.EPSILON*preferred, f.surface+'/'+m.text+' retains actual preferred type');
+   assert.ok(actual.wrapped<=natural.wrapped,f.surface+'/'+m.text+' natural text capacity, not a one-glyph strip');
+   if(projected){assert.equal(projected.optionalLocal,true);assert.ok(projected.path[0].y>=m.rect.y&&projected.path[0].y<=m.rect.y+m.rect.h);assert.ok(projected.path[0].x===m.rect.x||projected.path[0].x===m.rect.x+m.rect.w);assert.equal(projected.path.at(-1).x,projected.label.x<0?projected.label.x+projected.label.w:projected.label.x);assert.ok(projected.label.x>=1||projected.label.x+projected.label.w<=0);}
+   else{assert.ok(g.label&&!C.teachingLabelConflicts(s,m));assert.ok(!g.leader||g.leader.path.length===2);}
+  });
+  const noRoom=C.presentationSideCallouts(s,C.teachingCallouts(s),0,0);assert.equal(noRoom.size,0);
+  const foreign=structuredClone(s);foreign.sha='f'.repeat(64);assert.equal(C.presentationSideCallouts(foreign,null,2,2).size,0);assert.equal(C.improveProjectedSourceLabels?.(foreign)??false,false);
+  const edited=structuredClone(original);edited.marks[0].text='使用者自行改字';const before=structuredClone(edited.marks[0]);C.improveProjectedSourceLabels?.(edited);assert.deepEqual(edited.marks[0],before);assert.equal(C.presentationSideCallouts(edited,null,2,2).has(0),false);
+ }
+});

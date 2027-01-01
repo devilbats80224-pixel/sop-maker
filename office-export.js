@@ -13,7 +13,7 @@
  async function render(s,C,annotate=true,sideRoom=0){
   const image=new Image();image.src=s.data;await image.decode();
   const scale=Math.min(1,4096/Math.max(s.w,s.h),Math.sqrt(16000000/(s.w*s.h)));
-  const numbers=effectiveNumbers(s,C),group=annotate?C.teachingCallouts(s,numbers):null,side=C.presentationSideCallouts(s,group,sideRoom,sideRoom),c=document.createElement('canvas'),W=Math.round(s.w*scale),H=Math.round(s.h*scale),left=Math.ceil(Math.max(0,...[...side.values()].map(v=>-v.label.x))*W),right=Math.ceil(Math.max(0,...[...side.values()].map(v=>v.label.x+v.label.w-1))*W);c.width=W+left+right;c.height=H+Math.ceil((group?.height||0)*H);const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.translate(left,0);ctx.drawImage(image,0,0,W,H);
+  const numbers=effectiveNumbers(s,C),group=annotate?C.teachingCallouts(s,numbers):null,side=annotate?C.presentationSideCallouts(s,group,sideRoom,sideRoom):new Map(),c=document.createElement('canvas'),W=Math.round(s.w*scale),H=Math.round(s.h*scale),left=Math.ceil(Math.max(0,...[...side.values()].map(v=>-v.label.x))*W),right=Math.ceil(Math.max(0,...[...side.values()].map(v=>v.label.x+v.label.w-1))*W);c.width=W+left+right;c.height=H+Math.ceil((group?.height||0)*H);const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.translate(left,0);ctx.drawImage(image,0,0,W,H);
   ctx.textBaseline='top';ctx.textAlign='left';
   if(annotate)s.marks.forEach((m,j)=>{const r=m.rect,number=numbers[j];ctx.strokeStyle='#d00019';ctx.lineWidth=Math.max(m.lineWidth===undefined?2:1,W*(m.lineWidth??.0035));
    if(C.shapeVisible(m)){if(m.kind==='arrow'){const x=m.start.x*W,y=m.start.y*H,ex=m.end.x*W,ey=m.end.y*H,dx=ex-x,dy=ey-y,L=Math.hypot(dx,dy);
