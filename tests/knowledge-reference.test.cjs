@@ -75,3 +75,8 @@ test('five additional reviewed source pages retain current native source and com
  const page=P.sourceIndex.docs.find(x=>x.sourceId==='foamtec-34').pages[1];assert.equal(page.nativeMemberCount,24);assert.equal(page.nativeSourceSHA,'839067c9f777bc068efeb41a83e16172286daa5e0dd636bd65f9a452dd346979');assert.equal(page.steps.at(-1).ordinal,17);
  const group=I.rows.find(x=>x.sourceId==='foamtec-29'&&x.page===9&&x.ordinal===10);assert.ok(group&&group.memberOrdinals.join(',')==='10,11,12');
 });
+test('five approved pages retain real source conditions; numeric example is not a specification',()=>{
+ for(const [id,p] of [['foamtec-34',1],['foamtec-30',2],['foamtec-25',2],['asml-cornell-stepper-training',4],['asml-cornell-stepper-training',13]]){const s=P.sourceIndex.docs.find(d=>d.sourceId===id),r=I.rows.filter(x=>x.sourceId===id&&x.page===p);assert.ok(r.length,id);assert.ok(r.every(x=>x.sourceSHA===s.sourceSHA&&x.ordinal<s.pages[p-1].nativeMemberCount&&!x.operationAuthority));}
+ const corn=I.rows.filter(x=>x.sourceId==='asml-cornell-stepper-training'&&x.page===4);assert.ok(corn.find(x=>x.ordinal===4).roles.some(x=>x.label.includes('248nm')));assert.ok(corn.find(x=>x.ordinal===7).roles.some(x=>x.label.includes('不可互換')));assert.ok(corn.find(x=>x.ordinal===5).roles.some(x=>x.label==='光罩'));
+ const ex=I.rows.filter(x=>x.sourceId==='asml-cornell-stepper-training'&&x.page===13);assert.ok(ex.find(x=>x.ordinal===2).roles.some(x=>x.label.includes('非實際規格')));assert.ok(!ex.some(x=>x.ordinal===6));assert.ok(!I.rows.some(x=>x.sourceId==='foamtec-30'&&x.page===2&&x.ordinal===8));
+});

@@ -115,3 +115,9 @@ test('exact source paired and single photos exclude wordmarks and distinguish sh
  assert.equal(I.cases.find(x=>x.sourceId==='foamtec-19'&&x.page===1).role,'before-after-states');
  const shared=I.observations.find(x=>x.sourceId==='foamtec-34'&&x.page===2&&x.figures.includes('1a、1b'));assert.ok(shared);assert.ok([21,22,23].every(n=>shared.actions.some(x=>x.ordinal===n)));
 });
+test('seven new original photos and two exact sequence cases exclude diagrams, dates, and incomplete package words',()=>{
+ for(const [id,p,n] of [['foamtec-34',1,2],['foamtec-30',2,2],['foamtec-25',2,3],['asml-cornell-stepper-training',4,0],['asml-cornell-stepper-training',13,0]])assert.equal(I.observations.filter(x=>x.sourceId===id&&x.page===p).length,n);
+ assert.equal(I.cases.filter(x=>x.sourceId==='foamtec-34'&&x.page===1).length,0);
+ assert.ok(I.cases.find(x=>x.sourceId==='foamtec-25'&&x.page===2&&x.figures.join(',')==='1,2'));
+ assert.match(I.observations.find(x=>x.sourceId==='foamtec-25'&&x.page===2&&x.figures.includes('1')).summary,/平坦.*工作區/);
+});
