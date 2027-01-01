@@ -30,3 +30,12 @@ source-approved tier. No raw source/target text, photographs, private
 records or full manual is added. The eighteen other current frame
 proposals did not independently authorize new semantic origins and are
 not learned as new relationships by this increment.
+
+The separately retained manual PDF draft asset keeps its original creation
+fingerprint. The concept index explicitly binds compatibility to that exact
+unchanged reference asset, original knowledge and association fingerprints,
+source-index and ledger, and the four newly approved evidence hashes. The
+runtime original-reference pin and reference contents are not replaced. A
+same-source explicitly superseded target cannot occur in the retained
+reference; the Fo07 row remains held there. Current conceptual knowledge is
+not a claim to have regenerated all 384 reference pages or their geometry.
