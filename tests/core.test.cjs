@@ -164,7 +164,7 @@ test('automatic teaching geometry labels only own control; distant label require
 test('adjacent source controls with proved bottom exits get separated, numbered red callouts beyond the image; unknown exit stays held',()=>{
  const C=require('../core.js'),s={w:1000,h:600,marks:[.4,.5,.6].map((x,i)=>({id:'m'+i,rect:{x,y:.93,w:.095,h:.06},text:['編輯資料','欄位管理','照片管理'][i],autoFontSize:true,fontSize:.02,observed:{draft:true},label:{x,y:.8,w:.08,h:.05,safe:false,edgeCallout:{x:x+.0475,y:.99}}}))};
  const g=C.teachingCallouts(s,[1,2,3]);assert.equal(g.items.length,3);assert.deepEqual(g.items.map(v=>v.text),['1. 編輯資料','2. 欄位管理','3. 照片管理']);assert.ok(g.items.every(v=>v.a.y===.99&&v.b.y===1&&v.label.y>1));assert.ok(g.items.every((v,i)=>i===0||v.c.x>g.items[i-1].c.x));assert.match(C.teachingBandHTML(s,g),/1\. 編輯資料/);
- delete s.marks[1].label.edgeCallout;assert.equal(C.teachingCallouts(s,[1,2,3]),null,'unproven middle exit does not create a new cross-control line');s.marks[1].label.edgeCallout={x:.5475,y:.99};assert.equal(C.teachingCallouts(s,[1,null,3]),null,'number cancellation preserves user choice');
+ delete s.marks[1].label.edgeCallout;const held=C.teachingCallouts(s,[1,2,3]);assert.equal(held.items.length,3);assert.equal(held.items.find(q=>q.index===1).connected,false,'unproven exit retains named annotation but never invents a cross-control line');s.marks[1].label.edgeCallout={x:.5475,y:.99};assert.ok(!C.teachingCallouts(s,[1,null,3]).items.some(q=>q.index===1),'number cancellation preserves user choice');
 });
 
 test('neighboring controls below a wide input use separate source-blank local lanes without moving controls or touching an existing manual label',()=>{
@@ -175,4 +175,14 @@ test('neighboring controls below a wide input use separate source-blank local la
  const before=C.copy(s.marks);assert.equal(C.planLocalTeachingLanes(s,s.marks,()=>false),false);assert.deepEqual(s.marks,before);assert.equal(C.planLocalTeachingLanes(s,s.marks,blank,()=>false),false,'a protected or unproved connector corridor holds even when label rectangles are blank');assert.deepEqual(s.marks,before);
  assert.ok(C.planLocalTeachingLanes(s,s.marks,blank));const after=s.marks.map((m,i)=>C.teachingGeometry(m,s.marks,w,h,i+1));assert.ok(after.every(g=>g.label));assert.equal(after[1].leader.path.length,3);assert.equal(after[2].leader.path.length,2);assert.equal(after[1].badge,null);assert.equal(after[2].badge,null);assert.deepEqual(s.marks.map(m=>m.rect),before.map(m=>m.rect));assert.ok(C.teachingLeaderSVG(after[1].leader,w,h).includes('polyline'));
  const manual={...C.copy(before[0]),autoFontSize:false};s.marks=[manual,...C.copy(before.slice(1))];assert.equal(C.planLocalTeachingLanes(s,s.marks.slice(1),blank),false);assert.deepEqual(s.marks[0],manual);
+});
+
+test('source-grounded named labels allow unrelated covered pixels, separate downward neighbors, protect required controls/photo and retain manual label',()=>{
+ const C=require('../core.js'),s={w:1100,h:900,marks:[]},r=(x,y,w,h)=>({x,y,w,h}),mk=(rect,text)=>({rect,text,autoFontSize:true,fontSize:.035,observed:{draft:true},label:null}),a=mk(r(.1,.35,.79,.055),'輸入欄位名稱'),b=mk(r(.1,.42,.08,.05),'新增欄位'),c=mk(r(.19,.42,.10,.05),'套用欄位設定'),manual=mk(r(.85,.7,.05,.05),'手動編輯'),photo=r(.5,.65,.25,.25);
+ manual.autoFontSize=false;manual.label={...r(.8,.78,.18,.06),safe:true};s.marks=[a,b,c,manual];const prior=JSON.stringify(manual);
+ C.planRelevantTeachingLabels(s,[a,b,c],[photo],()=>false);
+ for(const m of [a,b,c]){const g=C.teachingGeometry(m,s.marks,s.w,s.h,s.marks.indexOf(m)+1);assert.ok(g.label&&g.leader?.path);assert.ok(g.label.overlay);assert.ok(!C.overlaps(g.label,photo));assert.ok(!s.marks.some(v=>C.overlaps(g.label,v.rect)));}
+ for(const m of [b,c]){const g=C.teachingGeometry(m,s.marks,s.w,s.h,s.marks.indexOf(m)+1);assert.ok(g.label.y>m.rect.y+m.rect.h);assert.equal(g.leader.a.y,m.rect.y+m.rect.h);}
+ assert.ok(!C.overlaps(b.label,c.label));assert.equal(JSON.stringify(manual),prior);
+ C.setAnnotationVisible(b,false);assert.ok(!C.annotationHasText(b));assert.ok(!C.teachingCallouts(s)?.items.some(q=>q.mark===b));
 });
