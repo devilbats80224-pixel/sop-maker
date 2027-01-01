@@ -541,21 +541,22 @@
     if(!step||!Array.isArray(marks)||!marks.length||marks.some(m=>!step.marks.includes(m)||m.autoFontSize!==true||!m.observed?.draft||m.observed.batchOriginal!==JSON.stringify({text:m.text,rect:m.rect,label:m.label,lineWidth:m.lineWidth,fontSize:m.fontSize,annotationVisible:m.annotationVisible,kind:m.kind,start:m.start,end:m.end})))return false;
     return planRelevantTeachingLabels(step,marks,protectedRegions,blank);
   }
-  function reflowVerifiedSourceFunctionMarks(step,blank,verifiedPairRows=[]){
+  function reflowVerifiedSourceFunctionMarks(step,blank,verifiedPairRows=[],{preserveGeometryWhenOnlyInstruction=false}={}){
     const f=step.sourceFunction;if(!sourcePlacementContext(step))return false;
     const same=(a,b)=>validRect(a)&&validRect(b)&&['x','y','w','h'].every(k=>Math.abs(a[k]-b[k])<1e-10),targets=f.placementTargets||null;
     const matches=m=>targets?.filter(q=>(q.text===m.text||q.sourceTextMigration?.sourceFrameSHA===step.sha&&q.sourceTextMigration.priorText===m.text)&&(same(q.rect,m.rect)||(q.sourceOwnerExpansion||q.sourceOwnerRelocation)?.sourceFrameSHA===step.sha&&same((q.sourceOwnerExpansion||q.sourceOwnerRelocation).priorRect,m.rect)))||[];
     const pairProof=m=>m.observed.source==='source-scoped-ui-state'&&m.observed.batchOriginal===teachingSnapshot(m)&&targets&&matches(m).length===1&&verifiedPairRows.some(r=>r.key===m.observed.batchPairKey&&r.source===m.observed.sourceId&&r.sourceCommit===m.observed.sourceCommit&&(r.sourceCommit===f.sourceCommit||r.sourceCommit===f.placementPriorCommit)&&r.status==='evidence-draft'&&(r.beforeId===step.id||r.afterId===step.id)&&r.stateEvidence?.before?.method==='verified-source-frame'&&r.stateEvidence?.after?.method==='verified-source-frame');
     const functionProof=m=>m.observed.source==='source-scoped-ui-function'&&m.observed.sourceId===f.source&&m.observed.sourceCommit===f.sourceCommit&&m.observed.functionImageSHA===step.sha&&m.observed.functionOriginal===m.text&&m.observed.functionGeometry===teachingSnapshot(m)&&(!targets||matches(m).length===1);
     const marks=step.marks.filter(m=>m.autoFontSize===true&&m.observed&&!m.observed.contextStale&&(functionProof(m)||pairProof(m)));
-    if(!marks.length)return false;const before=marks.map(teachingSnapshot);
+    if(!marks.length)return false;const before=marks.map(teachingSnapshot),instructionChanged=marks.some(m=>{const q=matches(m)[0];return q?.instruction&&(m.observed.source==='source-scoped-ui-function'&&m.observed.functionInstruction!==q.instruction||q.sourceInstructionOverride&&m.observed.source==='source-scoped-ui-state'&&m.observed.sourceInstruction!==q.instruction);});
+    const geometryCurrent=()=>marks.every(m=>{const target=matches(m)[0],g=teachingGeometry(m,step.marks,step.w,step.h,step.marks.indexOf(m)+1);return target&&target.text===m.text&&same(target.rect,m.rect)&&g.label&&!teachingLabelConflicts(step,m)&&!m.label?.edgeCallout&&(!m.label?.localRoute||g.leader?.path?.length===2&&!f.placementContext.essentialRegions.some(r=>!same(r,m.rect)&&routeEntersRegion(g.leader.path,r)));});
+    const instructionOnly=preserveGeometryWhenOnlyInstruction&&instructionChanged&&geometryCurrent();
     for(const m of marks){const target=matches(m)[0];const change=target?.sourceOwnerExpansion||target?.sourceOwnerRelocation;if(change?.sourceFrameSHA===step.sha&&same(change.priorRect,m.rect))m.rect={...target.rect};if(target?.sourceTextMigration?.sourceFrameSHA===step.sha&&target.sourceTextMigration.priorText===m.text)m.text=target.text;if(target?.instruction&&target.sourceInstructionOverride&&m.observed.source==='source-scoped-ui-state'){m.observed.sourceInstruction=target.instruction;m.observed.sourceInstructionOriginal=m.text;}if(target?.instruction&&m.observed.source==='source-scoped-ui-function'){m.observed.functionInstruction=target.instruction;m.observed.functionOriginal=m.text;}}
     // Remove prior automatic routes before finding the actual current owner.
     // A former blank-lane connector is never an authorization for this frame.
-    for(const m of marks){delete m.label?.edgeCallout;delete m.label?.localRoute;delete m.label?.connection;}
-    planRelevantTeachingLabels(step,marks,f.placementContext.essentialRegions,blank);
+    if(!instructionOnly){for(const m of marks){delete m.label?.edgeCallout;delete m.label?.localRoute;delete m.label?.connection;}planRelevantTeachingLabels(step,marks,f.placementContext.essentialRegions,blank);}
     for(const m of marks){if(m.observed.source==='source-scoped-ui-state')m.observed.batchOriginal=teachingSnapshot(m);else m.observed.functionGeometry=teachingSnapshot(m);}
-    return marks.some((m,i)=>teachingSnapshot(m)!==before[i]);
+    return instructionChanged||marks.some((m,i)=>teachingSnapshot(m)!==before[i]);
   }
   function verifiedContextLayoutNeedsRepair(step,verifiedPairRows=[]){
     if(!sourcePlacementContext(step))return false;const f=step.sourceFunction,targets=f.placementTargets||[],same=(a,b)=>validRect(a)&&validRect(b)&&['x','y','w','h'].every(k=>Math.abs(a[k]-b[k])<1e-10);
