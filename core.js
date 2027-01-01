@@ -194,7 +194,8 @@
       const r=m.rect,t=annotationLabelText(marks,marks.indexOf(m),nums),hard=[...shapes,...protectedRects],foreign=hard.filter(q=>!sameRect(q,r)),old=m.label,oldFont=markFontSize(m,w);
       const dense=rank(m),okLabel=q=>validRect(q)&&![...hard,...reserved,...routes].some(b=>overlaps(q,b,.002));
       const cleanPath=path=>routeSamples(path,w,h).every(p=>![...foreign,...reserved,...routes].some(q=>overlaps(p,q)));
-      const accept=(label,font,path)=>{if(!okLabel(label)||!cleanPath(path)||[...foreign,...reserved,...routes].some(q=>routeEntersRegion(path,q)))return false;m.label={...label,safe:true,overlay:!blank(label),localRoute:path};m.fontSize=font/w;reserved.push(m.label);routes.push(...routeSamples(path,w,h));return true;};
+      const exactSourceControls=step.sourceFunction?.imageSHA===step.sha;
+      const accept=(label,font,path)=>{if(!okLabel(label)||!cleanPath(path)||(exactSourceControls&&[...foreign,...reserved,...routes].some(q=>routeEntersRegion(path,q))))return false;m.label={...label,safe:true,overlay:!blank(label),localRoute:path};m.fontSize=font/w;reserved.push(m.label);routes.push(...routeSamples(path,w,h));return true;};
       let done=false;const bent=[];
       // A cluster of neighboring controls must point downward separately.
       // Start at distinct bottom-edge anchors; choose actual free rectangles
