@@ -28,9 +28,15 @@ function pdf(){
    // Each exact editable text shape can span several explicitly measured
    // native lines. Rejoin that shape's own text runs, not arbitrary slides.
    const shapes=Array.from(xml.matchAll(/<p:sp>([\s\S]*?)<\/p:sp>/g),m=>Array.from(m[1].matchAll(/<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>/g),v=>v[1]).join(''));
-   return {slides:names.length,pictures:(xml.match(/<p:pic>/g)||[]).length,mark:shapes.some(x=>x.includes('測試完整原文說明')),condition:shapes.some(x=>x.includes(first.note)),photo:shapes.some(x=>x.includes('來源圖（測試）'))};
+   const T=globalThis.SopTopicLayout,mixed=C.fresh();
+   for(const color of ['#c00000','#004000']){const c=document.createElement('canvas');c.width=320;c.height=240;const g=c.getContext('2d');g.fillStyle=color;g.fillRect(0,0,320,240);const data=c.toDataURL(),raw=await (await fetch(data)).arrayBuffer(),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),v=>v.toString(16).padStart(2,'0')).join('');C.addStep(mixed,{data,sha:hash,w:320,h:240});}
+   const [siteBefore,siteAfter]=mixed.steps;mixed.batchReview=[{key:'synthetic-pair',beforeId:siteBefore.id,afterId:siteAfter.id,source:'invented-source',status:'evidence-draft',basis:'synthetic',action:'原始操作',result:'原始結果'}];
+   const topic=T.draftTopics(mixed)[0];topic.edited=true;topic.title='使用者修訂主題';topic.steps[0].action='使用者修訂動作';topic.steps[0].result='使用者修訂結果';mixed.topicDrafts=[topic];mixed.steps.push(...doc.steps);
+   const expected=[topic.title,topic.steps[0].action,topic.steps[0].result,'測試完整原文說明',first.note],contains=text=>expected.every(v=>text.includes(v)),mixedProof={html:contains(C.exportHTML(mixed))};
+   for(const format of ['pptx','docx','md']){const bytes=await globalThis.SopOffice.generate(format,mixed,{roundtrip:false}),z=await globalThis.JSZip.loadAsync(bytes),files=Object.keys(z.files).filter(n=>format==='pptx'?/^ppt\/slides\/slide\d+\.xml$/.test(n):n===(format==='docx'?'word/document.xml':'SOP.md')),content=(await Promise.all(files.map(n=>z.file(n).async('string')))).join('').replace(/<[^>]+>/gu,'');mixedProof[format]=contains(content);}
+   return {slides:names.length,pictures:(xml.match(/<p:pic>/g)||[]).length,mark:shapes.some(x=>x.includes('測試完整原文說明')),condition:shapes.some(x=>x.includes(first.note)),photo:shapes.some(x=>x.includes('來源圖（測試）')),mixedProof};
   });
-  assert.deepEqual(office,{slides:2,pictures:2,mark:true,condition:true,photo:true});
+  assert.deepEqual(office,{slides:2,pictures:2,mark:true,condition:true,photo:true,mixedProof:{html:true,pptx:true,docx:true,md:true}});
   await page.locator('#note').fill('可編輯的原始頁面');await page.locator('#manual-appendix').check();const downloaded=page.waitForEvent('download');await page.locator('#export-format').selectOption('html');await page.locator('#export').click();const d=await downloaded;const html=await fs.promises.readFile(await d.path(),'utf8');assert.match(html,/可編輯的原始頁面/);assert.match(html,/data:image\/png/);
  }finally{await browser.close();}}}finally{server.close();}
  console.log('actual Chromium + WebKit local PDF import, original page, editable note, lazy reader, export and zero outside requests passed');

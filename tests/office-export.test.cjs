@@ -45,3 +45,22 @@ test('dense native source safety paragraphs use explicit measured line pitch and
  for(const n of slides.slice(1)){const xml=await z.file(n).async('string'),shape=Array.from(xml.matchAll(/<p:sp>([\s\S]*?)<\/p:sp>/g),m=>m[1]).find(v=>v.includes('安全條件 '));assert.ok(shape);assert.match(shape,/<a:bodyPr[^>]*wrap="none"/);const pitch=Array.from(shape.matchAll(/<a:lnSpc><a:spcPts val="(\d+)"\/><\/a:lnSpc>/g),m=>+m[1]/100),rows=Array.from(shape.matchAll(/<a:t>(.*?)<\/a:t>/g),m=>m[1]);assert.equal(pitch.length,rows.length);const extent=shape.match(/<a:ext cx="\d+" cy="(\d+)"\/>/);assert.ok(extent&&pitch.reduce((a,b)=>a+b,0)<=+extent[1]/12700+.01);out+=rows.join('\n')+'\n';}
  assert.equal(out.trim(),s.note);
 });
+
+test('edited screenshot topic title, action and result survive imported manual sections in every ordinary export',async()=>{
+ const C=require('../core.js'),T=require('../topic-layout.js'),O=require('../office-export.js'),Zip=require('../vendor/jszip.min.js'),vm=require('node:vm'),crypto=require('node:crypto');
+ const originalLayout=global.SopTopicLayout,originalMeasure=T.browserMeasure;global.SopTopicLayout=T;T.browserMeasure=(t,w)=>Math.max(1,Math.ceil(String(t).length/(w/10)))*20;
+ try{
+  const png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/XdcAAAAASUVORK5CYII=',sha=crypto.createHash('sha256').update(Buffer.from(png.split(',')[1],'base64')).digest('hex');
+  const image=(id,title)=>({id,kind:'image',title,sha,data:png,w:640,h:400,marks:[],note:''}),a=image('screen-before','原始畫面A'),b=image('screen-after','原始畫面B'),manual={...image('manual','手冊來源'),sourceManual:{kind:'procedure',operationAuthority:false,automaticStore:false},note:'來源安全條件不得遺漏'};
+  const doc={title:'Mixed document',steps:[a,b],batchReview:[{key:'exact-source',beforeId:a.id,afterId:b.id,source:'synthetic-source',status:'evidence-draft',basis:'fixture',action:'原始動作',result:'原始結果'}],trash:[]};
+  const topic=T.draftTopics(doc)[0];topic.title='使用者修改的標題';topic.edited=true;topic.steps[0].action='使用者修改的操作';topic.steps[0].result='使用者修改的結果';doc.topicDrafts=[topic];doc.steps.push(manual);
+  const before=JSON.stringify(doc),expected=[topic.title,topic.steps[0].action,topic.steps[0].result,manual.title,manual.note],html=C.exportHTML(doc);
+  for(const text of expected)assert.ok(html.includes(text),'HTML: '+text);assert.match(html,/class="sop-topic"/u);assert.match(html,/手冊來源/);
+  const sandbox={JSZip:Zip,console,TextEncoder,TextDecoder,Buffer,setTimeout,clearTimeout,Promise,process};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require.resolve('../vendor/pptxgen.min.js'),'utf8'),sandbox,{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
+  for(const format of ['pptx','docx','md']){
+   const bytes=await O.generate(format,doc,{C,Zip,Pptx:sandbox.PptxGenJS,renderImage:async s=>({data:s.data,w:s.w,h:s.h})}),z=await Zip.loadAsync(bytes),names=Object.keys(z.files).filter(n=>format==='pptx'?/^ppt\/slides\/slide\d+\.xml$/.test(n):n===(format==='docx'?'word/document.xml':'SOP.md')),body=(await Promise.all(names.map(n=>z.file(n).async('string')))).join('').replace(/<[^>]+>/gu,'');
+   for(const text of expected)assert.ok(body.includes(text),format+': '+text);
+  }
+  assert.equal(JSON.stringify(doc),before,'export must not modify source steps or user edits');
+ }finally{T.browserMeasure=originalMeasure;global.SopTopicLayout=originalLayout;}
+});

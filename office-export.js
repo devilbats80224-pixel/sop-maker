@@ -66,7 +66,7 @@
    const bytes=await generateTopic(format,prepared,{C,Zip,Pptx,renderImage,T,registry});
    return R.pack(bytes,registry,Zip);
   }
-  if(doc.topicDrafts?.length&&!doc.steps.some(s=>s.sourceManual)&&g.SopTopicLayout)return generateTopic(format,doc,{C,Zip,Pptx,renderImage,T:g.SopTopicLayout});
+  if(doc.topicDrafts?.length&&g.SopTopicLayout)return generateTopic(format,doc,{C,Zip,Pptx,renderImage,T:g.SopTopicLayout});
   const list=entries(doc,C);
   if(format==='md'){
    const zip=new Zip(),lines=['# '+md(doc.title),''];
@@ -90,6 +90,18 @@
   // Manual source groups have a genuine original crop and exact source text;
   // keep both editable on the same slide instead of always creating a
   // separate image slide followed by arbitrary fixed-row note slides.
+  const {sourceSeen,sourceSlides}=createSourceSlideWriter({ppt,C,list,fontFace,addHeader});
+  for(const e of list){const s=e.step;if(s.sourceManual){if(!sourceSeen.has(s.id))await sourceSlides(e);continue;}if(s.kind!=='text'){const im=/^data:image\/(png|jpeg);/.test(s.data)?{data:s.data,w:s.w,h:s.h}:await render(s,C,false),slide=ppt.addSlide();addHeader(slide,e.title);const group=C.teachingCallouts(s,effectiveNumbers(s,C)),f=big(im.w,im.h,12.5,6.15/(1+(group?.height||0))),x=(13.333-f.w)/2,y=1+(6.15-f.h*(1+(group?.height||0)))/2;slide.addImage({data:im.data,x,y,w:f.w,h:f.h});
+    nativeMarks(ppt,slide,s,C,x,y,f,fontFace);
+    }
+   const lines=[...actionLines(s,C),...(s.note?[s.note]:[])];if(s.kind==='text'&&!lines.length)lines.push('');
+   // Bound by the actual number of characters/lines, then retain every editable line across slides.
+   const rows=lines.flatMap(t=>String(t).split('\n').flatMap(l=>{const a=Array.from(l);return a.length?Array.from({length:Math.ceil(a.length/52)},(_,i)=>a.slice(i*52,i*52+52).join('')):[''];}));
+   for(let i=0;i<rows.length;i+=10){const slide=ppt.addSlide();addHeader(slide,e.title+(s.kind==='text'?'':'｜操作說明'));slide.addText(rows.slice(i,i+10).join('\n'),{x:.45,y:1.1,w:12.4,h:5.9,fontFace,fontSize:18,color:'172B40',breakLine:false,fit:'shrink',valign:'top',margin:0});}
+  }
+  return uniqueSlideObjects(new Uint8Array(await ppt.write({outputType:'arraybuffer'})),Zip);
+ }
+ function createSourceSlideWriter({ppt,C,list,fontFace,addHeader}){
   const sourceSeen=new Set(),sourceFont=18,sourceMeasure=typeof document!=='undefined'?document.createElement('canvas').getContext('2d'):null;
   if(sourceMeasure)sourceMeasure.font=(sourceFont*96/72)+'px '+fontFace;
   function sourceLines(text,width){
@@ -143,15 +155,7 @@
    // full width; do not carry artificial narrow-panel line breaks forward.
    const rest=chosen.rows.slice(chosen.count);if(rest.length){const more=sourceLines(rest.map(r=>r.text+(r.breakAfter?'\n':'')).join('').trimEnd(),total.w),pitch=sourcePitch(more),n=sourceCapacity(total.h,more);for(let i=0;i<more.length;i+=n){const next=ppt.addSlide();addHeader(next,e.title+'（續）');sourceText(next,more.slice(i,i+n),total,s.sourceManual.kind==='procedure',pitch);}}
   }
-  for(const e of list){const s=e.step;if(s.sourceManual){if(!sourceSeen.has(s.id))await sourceSlides(e);continue;}if(s.kind!=='text'){const im=/^data:image\/(png|jpeg);/.test(s.data)?{data:s.data,w:s.w,h:s.h}:await render(s,C,false),slide=ppt.addSlide();addHeader(slide,e.title);const group=C.teachingCallouts(s,effectiveNumbers(s,C)),f=big(im.w,im.h,12.5,6.15/(1+(group?.height||0))),x=(13.333-f.w)/2,y=1+(6.15-f.h*(1+(group?.height||0)))/2;slide.addImage({data:im.data,x,y,w:f.w,h:f.h});
-    nativeMarks(ppt,slide,s,C,x,y,f,fontFace);
-    }
-   const lines=[...actionLines(s,C),...(s.note?[s.note]:[])];if(s.kind==='text'&&!lines.length)lines.push('');
-   // Bound by the actual number of characters/lines, then retain every editable line across slides.
-   const rows=lines.flatMap(t=>String(t).split('\n').flatMap(l=>{const a=Array.from(l);return a.length?Array.from({length:Math.ceil(a.length/52)},(_,i)=>a.slice(i*52,i*52+52).join('')):[''];}));
-   for(let i=0;i<rows.length;i+=10){const slide=ppt.addSlide();addHeader(slide,e.title+(s.kind==='text'?'':'｜操作說明'));slide.addText(rows.slice(i,i+10).join('\n'),{x:.45,y:1.1,w:12.4,h:5.9,fontFace,fontSize:18,color:'172B40',breakLine:false,fit:'shrink',valign:'top',margin:0});}
-  }
-  return uniqueSlideObjects(new Uint8Array(await ppt.write({outputType:'arraybuffer'})),Zip);
+  return {sourceSeen,sourceSlides};
  }
  function nativeMarks(ppt,slide,s,C,x,y,f,fontFace,registry=null,mediaRef,bounds={left:.4,right:12.9},sourcePanel=false){
     const numbers=effectiveNumbers(s,C),group=C.teachingCallouts(s,numbers),side=sourcePanel?new Map():C.presentationSideCallouts(s,group,(x-bounds.left)/f.w,(bounds.right-x-f.w)/f.w);for(const [j,m] of s.marks.entries()){const r=m.rect,number=numbers[j],line=m.lineWidth===undefined?1.8:Math.max(.1,f.w*72*m.lineWidth),ref=(k,extra)=>registry?registry.ref(k,{stepId:s.id,markId:m.id,mediaRef,...extra}):undefined;
@@ -163,7 +167,8 @@
     }
  }
  async function generateTopic(format,doc,{C,Zip,Pptx,renderImage,T,registry=null}){
-  const specs=format==='docx'?{width:630,height:830}:{width:1200,height:625},topics=T.draftTopics(doc),pages=topics.flatMap((t,i)=>T.exportPlan(t,doc,{...specs,measure:T.browserMeasure,separateEvidence:!!registry}).map(p=>({...p,topic:t,title:(i+1)+'．'+t.title+(p.continuation?'（續 '+p.page+'）':'')})));
+  const specs=format==='docx'?{width:630,height:830}:{width:1200,height:625},topics=T.draftTopics(doc),mixed=!registry&&doc.steps.some(s=>s.sourceManual),blocks=mixed?T.mixedExportBlocks(doc):topics.map(topic=>({kind:'topic',topic,doc}));let index=0;
+  const pages=blocks.flatMap(block=>{if(block.kind==='manual')return [{manualSteps:block.steps,title:block.steps[0].title}];const t=block.topic,i=++index;return T.exportPlan(t,block.doc,{...specs,measure:T.browserMeasure,separateEvidence:!!registry}).map(p=>({...p,topic:t,title:i+'．'+t.title+(p.continuation?'（續 '+p.page+'）':'')}));});
   const rowText=r=>(r.number>0?r.number+'. ':'')+r.action+(r.result?'；'+r.result:'');
   const ref=(kind,meta)=>registry?registry.ref(kind,meta):undefined;
   const titleRef=page=>ref('topic-title',{topicKey:page.topic.key,value:page.topic.title,baseline:page.title,imageIds:page.topic.imageIds});
@@ -181,7 +186,7 @@
   const mediaRef=async(s,im)=>registry?ref('media',{stepId:s.id,imageSHA:s.sha,emittedSHA:await g.SopOfficeRoundtrip.digest(Uint8Array.from(atob(b64(im.data)),c=>c.charCodeAt(0)))}):undefined;
   if(format==='md'){
    const zip=new Zip(),lines=['# '+md(doc.title),''],originals=new Set();let k=0;
-   for(const page of pages){lines.push('## '+md(page.title),'',...page.steps.map(r=>'- '+md(rowText(r))),'');
+   for(const page of pages){if(page.manualSteps){lines.push('## '+md(page.title),'');for(const s of page.manualSteps){if(s!==page.manualSteps[0])lines.push('### '+md(s.title),'');if(s.kind!=='text'){const im=await renderImage(s,C),name='placement-'+String(++k).padStart(3,'0'),ext=s.data.match(/^data:image\/(\w+)/)[1].replace('jpeg','jpg'),original='originals/'+s.sha+'.'+ext;zip.file('images/'+name+'.png',b64(im.data),{base64:true});if(!originals.has(original)){zip.file(original,b64(s.data),{base64:true});originals.add(original);}lines.push('!['+md(s.title)+'](images/'+name+'.png)','',...actionLines(s,C).map(t=>'- '+md(t)),'','[原始截圖]('+original+')','');}if(s.note)lines.push(md(s.note),'');}continue;}lines.push('## '+md(page.title),'',...page.steps.map(r=>'- '+md(rowText(r))),'');
     for(const {step:s} of page.media){const im=await renderImage(s,C),name='placement-'+String(++k).padStart(3,'0'),ext=s.data.match(/^data:image\/(\w+)/)[1].replace('jpeg','jpg'),original='originals/'+s.sha+'.'+ext;zip.file('images/'+name+'.png',b64(im.data),{base64:true});if(!originals.has(original)){zip.file(original,b64(s.data),{base64:true});originals.add(original);}lines.push('!['+md(s.title)+'](images/'+name+'.png)','','[原始截圖]('+original+')','');}
    }zip.file('SOP.md',lines.join('\n'));return zip.generateAsync({type:'uint8array',compression:'STORE'});
   }
@@ -189,7 +194,7 @@
    const zip=new Zip(),rels=[],body=[tagged(p(doc.title,{size:36,bold:true,heading:true}),ref('document-title',{value:doc.title,baseline:doc.title}))];let i=0;
    const wordRows=(page,rows)=>rows.map(row=>tagged(p(rowText(row),{color:'171717'}),rowRef(page,row)));
    const wordMedia=async(m,maxWidth=6.55)=>{const s=m.step,displayWidth=Math.min(maxWidth,m.width/96),sideRoom=Math.max(0,(maxWidth-displayWidth)/2/displayWidth),im=await renderImage(s,C,true,sideRoom);++i;zip.file('word/media/image'+i+'.png',b64(im.data),{base64:true});const rel='rId'+i;rels.push('<Relationship Id="'+rel+'" Type="'+OD+'/image" Target="media/image'+i+'.png"/>');const fit=big(im.w,im.h,Math.min(maxWidth,displayWidth*(im.sourceWidth?im.w/im.sourceWidth:1)),Math.min(6,m.height/96));return drawing(rel,i,fit.w,fit.h,s.title,await mediaRef(s,im));};
-   for(const [pi,page] of pages.entries()){if(pi)body.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');body.push(tagged(p(page.title,{size:28,bold:true,heading:true}),titleRef(page)));
+   for(const [pi,page] of pages.entries()){if(pi)body.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');if(page.manualSteps){body.push(p(page.title,{size:28,bold:true,heading:true}));for(const s of page.manualSteps){if(s!==page.manualSteps[0])body.push(p(s.title,{size:24,bold:true,heading:true}));if(s.kind!=='text'){body.push(await wordMedia({step:s,width:s.w,height:s.h}));for(const line of actionLines(s,C))body.push(p(line,{color:'B00018'}));}if(s.note)body.push(p(s.note));}continue;}body.push(tagged(p(page.title,{size:28,bold:true,heading:true}),titleRef(page)));
     if(page.columns?.length){const cells=[],grid=[];let last=0;for(const col of page.columns){const space=Math.round((col.x-last)*15);if(space>0){grid.push('<w:gridCol w:w="'+space+'"/>');cells.push('<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="'+space+'"/></w:tcPr><w:p/></w:tc>');}const w=Math.floor(col.width*15);grid.push('<w:gridCol w:w="'+w+'"/>');const content=[...wordRows(page,col.steps)];for(const m of col.media)content.push(await wordMedia(m,col.width/96));cells.push('<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="'+w+'"/><w:vAlign w:val="top"/></w:tcPr>'+content.join('')+'</w:tc>');last=col.x+col.width;}
      body.push('<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="'+Math.floor(specs.width*15)+'"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+grid.join('')+'</w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>'+cells.join('')+'</w:tr></w:tbl>');}
     else{body.push(...wordRows(page,page.steps));for(const m of page.media)body.push(await wordMedia(m));}
@@ -202,7 +207,9 @@
   }
   if(!Pptx)throw Error('PowerPoint 匯出功能尚未載入');
   const ppt=new Pptx();ppt.layout='LAYOUT_WIDE';ppt.title=doc.title;const fontFace='Microsoft JhengHei';
-  for(const page of pages){const slide=ppt.addSlide();slide.addText(page.title,{objectName:titleRef(page),x:.4,y:.2,w:12.5,h:.55,fontFace,fontSize:23,bold:true,color:'172B40',margin:0});
+  const addHeader=(slide,title)=>slide.addText(title,{x:.4,y:.25,w:12.5,h:.7,fontFace,fontSize:23,bold:true,color:'172B40',fit:'shrink',margin:0});
+  const {sourceSeen,sourceSlides}=createSourceSlideWriter({ppt,C,list:entries(doc,C),fontFace,addHeader});
+  for(const page of pages){if(page.manualSteps){const step=page.manualSteps[0];if(!sourceSeen.has(step.id))await sourceSlides({step,title:page.title});continue;}const slide=ppt.addSlide();slide.addText(page.title,{objectName:titleRef(page),x:.4,y:.2,w:12.5,h:.55,fontFace,fontSize:23,bold:true,color:'172B40',margin:0});
    const addRows=(rows,x,w,measureWidth)=>{let top=.9;for(const row of rows){const text=rowText(row),h=T.browserMeasure(text,measureWidth)/96+.075;slide.addText(text,{objectName:rowRef(page,row),x,y:top,w,h,fontFace,fontSize:14.25,color:'171717',margin:0,valign:'top',breakLine:false});top+=h;}return top;};
    const addMedia=async(list,x,w,y)=>{const remaining=Math.max(.1,7.25-y),total=list.reduce((n,m)=>n+m.height,0);for(const m of list){const s=m.step,im=/^data:image\/(png|jpeg);/.test(s.data)?{data:s.data,w:s.w,h:s.h}:await render(s,C,false),available=Math.max(.1,(remaining-.1*(list.length-1))*m.height/(total||1)),group=C.teachingCallouts(s,effectiveNumbers(s,C)),f=big(im.w,im.h,w,available/(1+(group?.height||0))),left=x+(w-f.w)/2;const media=await mediaRef(s,im);slide.addImage({data:im.data,x:left,y,w:f.w,h:f.h,objectName:media});nativeMarks(ppt,slide,s,C,left,y,f,fontFace,registry,media,{left:x,right:x+w});y+=f.h*(1+(group?.height||0))+.1;}};
    if(page.columns?.length){for(const col of page.columns){const x=.45+col.x/specs.width*12.4,w=col.width/specs.width*12.4;await addMedia(col.media,x,w,addRows(col.steps,x,w,col.width));}}
