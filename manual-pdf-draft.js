@@ -116,9 +116,15 @@
   const add=(page,asset,title,note,{kind='reference',number=null,marks=[],groupId=null,ownerSourceSHA=null}={})=>{
    const existing=doc.steps.find(s=>!C.isText(s)&&s.sha===asset?.sha);
    const sourceManual={...page.sourceManual,kind,number,ownerSourceSHA,...(kind==='reference'?{summary:page.summary}:{}),originalPageSHA:page.sha,imageSHA:asset?.sha??null,originalNote:note,...(asset?.pixelRect?{pixelRect:asset.pixelRect}:{})};
-   if(existing&&existing.sourceManual?.sourceSHA===sourceManual.sourceSHA&&existing.sourceManual?.page===sourceManual.page&&existing.sourceManual?.kind===kind&&existing.sourceManual?.number===number&&existing.sourceManual?.ownerSourceSHA===ownerSourceSHA)return null;
-   if(!asset||existing){const s=C.addTextStep(doc,index++);s.title=title;s.note=note+(existing?'\n原圖與已加入來源完全相同；見 '+existing.title+'。':'');s.sourceManual=sourceManual;added.push(s);return s;}
-   const {step,duplicate}=C.addStep(doc,asset,index++);if(duplicate)return null;
+   const sameSource=s=>{const m=s.sourceManual;return !!m&&m.sourceSHA===sourceManual.sourceSHA&&m.page===sourceManual.page&&m.kind===kind&&m.number===number&&m.ownerSourceSHA===ownerSourceSHA&&m.originalPageSHA===page.sha&&m.imageSHA===sourceManual.imageSHA;};
+   // An already visible procedure can still have a deleted source photo.
+   // Return its actual identity to the caller without counting an addition.
+   const active=doc.steps.find(sameSource);if(active)return active;
+   const removed=doc.trash.find(sameSource);
+   if(removed&&C.restoreStep(doc,removed.id)){added.push(removed);return removed;}
+   const unrelatedRemoved=asset&&doc.trash.find(s=>!C.isText(s)&&s.sha===asset.sha);
+   if(!asset||existing||unrelatedRemoved){const s=C.addTextStep(doc,index++);s.title=title;s.note=note+(existing?'\n原圖與已加入來源完全相同；見 '+existing.title+'。':unrelatedRemoved?'\n同一原圖仍在回收區；未自動恢復其他來源的編輯內容。':'');s.sourceManual=sourceManual;added.push(s);return s;}
+   const {step,duplicate,restored}=C.addStep(doc,asset,index++);if(restored){if(!doc.steps.includes(step))return null;added.push(step);return step;}if(duplicate)return null;
    step.title=title;step.note=note;step.sourceManual=sourceManual;if(groupId)step.groupId=groupId;for(const mark of marks)stamp(step,mark);added.push(step);return step;
   };
   // Documented operations first, original source references afterwards. The
@@ -130,7 +136,7 @@
    const note=(g.mark?.text?g.mark.text+'\n':'')+g.note;
    const step=add(page,crop,label,note,{kind:'procedure',number:g.number,ownerSourceSHA:g.ownerSourceSHA,marks,groupId:crop?groupId:null});
    if(!step)continue;
-   for(const [i,f] of g.photos.entries()){const image=page.crops?.[g.key+':photo:'+i];if(image)add(page,image,'原廠圖 '+f.figure,'確切來源圖像，與上列原文步驟有已核對的關聯；不代表現場已執行。',{kind:'procedure-photo',number:g.number,groupId:crop?groupId:null});}
+   for(const [i,f] of g.photos.entries()){const image=page.crops?.[g.key+':photo:'+i];if(image)add(page,image,'原廠圖 '+f.figure,'確切來源圖像，與上列原文步驟有已核對的關聯；不代表現場已執行。',{kind:'procedure-photo',number:g.number,groupId:step.groupId??null});}
   }
   for(const page of draft.pages)add(page,page,'來源附錄 · '+page.title,page.note,{marks:page.procedures?.length?[]:page.marks});
   return added;
@@ -153,7 +159,7 @@
    return {id:'source-review-'+key,kind:'text',title:name+' · '+(g.procedure?'來源安全與待核對事項':'來源參考綱要'),note,marks:[],sourceManual:{sourceSHA:key,kind:'review',operationAuthority:false,automaticStore:false}};
   };
   const seen=new Set(),steps=[];for(const s of doc.steps){const key=sourceKey(s),g=groups.get(key);if(g&&!seen.has(key)){seen.add(key);steps.push(summary(key,g));}if(s.sourceManual?.kind!=='reference'){
-    let note=s.note;const mark=s.sourceManual?.kind==='procedure'&&s.marks?.find(m=>m.observed?.source==='manual-pdf-source-reference'&&m.observed.manualGeometry);
+    let note=s.note;const mark=s.sourceManual?.kind==='procedure'&&s.marks?.find(m=>m.annotationVisible!==false&&typeof m.text==='string'&&m.text.trim()&&m.observed?.source==='manual-pdf-source-reference'&&m.observed.manualGeometry);
     if(mark&&typeof note==='string'&&note.startsWith(mark.text+'\n'))note=note.slice(mark.text.length+1);
     steps.push(note===s.note?s:{...s,note});
    }}

@@ -82,3 +82,19 @@ test('exact prior approved priority source roles restore only explicitly reviewe
  const pin=pins.rows.find(x=>x.role==='condition-reference'),bad=structuredClone(I),r=bad.documents.find(d=>d.sourceSHA===pin.edition).pages[pin.page-1].rows.find(r=>r.sourceSHA===pin.sourceSHA);delete r.safetyReference;assert.throws(()=>M.readCatalog(bad,R.digestText),/舊核准來源證據/);
  const p=cat.page(I.documents.find(d=>d.id==='uic-kla-p7'),1);assert.ok(p.procedures.some(g=>g.number==='3.'));assert.ok(p.procedures.some(g=>g.number==='4.'));
 });
+
+test('real source PDF reimport restores edited procedure group and source appendix with genuine added identities, not duplicates',()=>{
+ const cat=M.readCatalog(I,R.digestText),d=I.documents.find(r=>r.id==='foamtec-17'),draft=M.pageDraft(3,cat.page(d,3)),source=sha('actual-source-page'),page={...draft,sha:source,data:'data:image/png;base64,AAAA',w:1224,h:1584,sourceManual:{sourceSHA:d.sourceSHA,page:3,pageCount:4,sourceId:d.id,imageSHA:source,sourceOnly:true,operationAuthority:false,automaticStore:false},crops:{}};
+ for(const [i,q] of M.cropPlans(draft).entries()){const b=M.cropPixels(q.rect,page.w,page.h);page.crops[q.key]={sha:sha('restore-crop-'+i),data:page.data,w:b.w,h:b.h,pixelRect:b};}
+ const doc=C.fresh(),first=M.addToDocument(doc,{pages:[page]},C),body=first.find(s=>s.sourceManual.kind==='procedure'&&s.sourceManual.number===7),group=doc.steps.filter(s=>s.groupId===body.groupId),ref=first.find(s=>s.sourceManual.kind==='reference');
+ assert.equal(group.length,3);body.title='使用者修訂標題';body.note+='\n已核對補充';body.marks[0].text='使用者修訂註解';const original=C.copy([...group,ref]);assert.ok(C.deleteSteps(doc,[...group,ref].map(s=>s.id)));
+ const restored=M.addToDocument(doc,{pages:[page]},C);assert.deepEqual(new Set(restored.map(s=>s.id)),new Set(original.map(s=>s.id)));for(const s of original)assert.deepEqual(doc.steps.find(x=>x.id===s.id),s);assert.equal(doc.trash.length,0);assert.ok(C.validate(JSON.parse(JSON.stringify(doc))));
+ const photo=group[1];assert.ok(C.deleteStep(doc,photo.id));const one=M.addToDocument(doc,{pages:[page]},C);assert.deepEqual(one.map(s=>s.id),[photo.id]);assert.deepEqual(doc.steps.find(s=>s.id===photo.id),photo);assert.equal(M.addToDocument(doc,{pages:[page]},C).length,0);
+});
+test('hidden original source annotation keeps the editable procedure command in default export note',()=>{
+ const cat=M.readCatalog(I,R.digestText),d=I.documents.find(r=>r.id==='foamtec-17'),draft=M.pageDraft(3,cat.page(d,3)),source=sha('hidden-source-page'),page={...draft,sha:source,data:'data:image/png;base64,AAAA',w:1224,h:1584,sourceManual:{sourceSHA:d.sourceSHA,page:3,pageCount:4,sourceId:d.id,imageSHA:source,sourceOnly:true,operationAuthority:false,automaticStore:false},crops:{}};
+ for(const [i,q] of M.cropPlans(draft).entries()){const b=M.cropPixels(q.rect,page.w,page.h);page.crops[q.key]={sha:sha('hidden-crop-'+i),data:page.data,w:b.w,h:b.h,pixelRect:b};}
+ const doc=C.fresh();M.addToDocument(doc,{pages:[page]},C);const s=doc.steps.find(s=>s.sourceManual.kind==='procedure'&&s.sourceManual.number===7),mark=s.marks[0],command=mark.text;assert.ok(s.note.startsWith(command+'\n'));
+ assert.ok(!M.exportProjection(doc).steps.find(x=>x.id===s.id).note.startsWith(command+'\n'));
+ assert.ok(C.setAnnotationVisible(mark,false));const restored=M.exportProjection(doc).steps.find(x=>x.id===s.id);assert.ok(restored.note.startsWith(command+'\n'));assert.equal(C.annotationHasText(restored.marks[0]),false);assert.match(C.exportHTML(M.exportProjection(doc)),new RegExp(command.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\$&')));
+});
