@@ -50,3 +50,32 @@ test('actual current whole settings lifecycle teaches backup before import, fina
  const p=profiles.find(p=>p.id==='f20-local-config-public-desktop');assert.deepEqual(p.transitions[0].afterMarks.map(m=>m.text),['匯出設定','匯入設定 JSON']);
  for(const v of manifest.sourceSemanticSupplements){assert.match(v.visibleSourceCropSHA,/^[a-f0-9]{64}$/);const s=profiles.flatMap(p=>p.states||[]).find(s=>s.rawFrames?.some(r=>r.sha===v.sourceFrameSHA));assert.equal(s.sourceReceiptSHA,v.sourceReceiptSHA);assert.ok(s.placementContext.essentialRegions.some(r=>JSON.stringify(r)===JSON.stringify(v.rect)));}
 });
+test('retained actual F20 prior automatic owner ordinal migrates before fresh filter, teaches actual button before result without another OCR or manual overwrite',()=>{
+ const cases=require('./fixtures/f20-retained-source-key-migration.json');
+ for(const c of cases){
+  const old=C.copy(c.step),p=profiles.find(p=>p.states?.some(s=>s.rawFrames?.some(f=>f.sha===old.sha))),q=U.standalone(p,old,{knownBytes:new Set([old.sha])});assert.ok(q);
+  const mark=old.marks[0],before=C.teachingSnapshot(mark),priorKey=mark.observed.autoDraftKey,desired=q.marks.find(t=>t.text===mark.text);
+  assert.equal(priorKey,q.marks[0].key,'real old emitted result key masks new verified control');
+  assert.notEqual(priorKey,desired.key);
+  const oldFresh=q.marks.filter(t=>!old.marks.some(m=>m.observed.autoDraftKey===t.key));assert.deepEqual(oldFresh.map(m=>m.text),['核對內嵌檢查提示']);assert.equal(C.applyAutomaticDrafts(C.copy(old),oldFresh,()=>false).length,0,'old implementation never admits the genuine new action');
+  let backed=0;const migrated=C.rebindVerifiedSourceFunctionDraftKeys(old,q,()=>backed++);assert.deepEqual(migrated,{rebound:1,sourceOrder:true});assert.equal(backed,1);assert.equal(mark.observed.autoDraftKey,desired.key);assert.equal(C.teachingSnapshot(mark),before);
+  const fresh=q.marks.filter(t=>!old.marks.some(m=>m.observed.autoDraftKey===t.key));assert.deepEqual(fresh.map(m=>m.text),['按內嵌檢查']);
+  old.sourceFunction={...old.sourceFunction,placementContext:q.placementContext,placementTargets:q.placementTargets,protectedRegions:q.protectedRegions};C.reflowVerifiedSourceFunctionMarks(old,()=>false);
+  const added=C.applyAutomaticDrafts(old,fresh,()=>false,{protectedRegions:q.protectedRegions,lineBlank:()=>false});assert.equal(added.length,1);const action=added[0];action.observed={...action.observed,source:'source-scoped-ui-function',sourceId:q.source,sourceCommit:q.sourceCommit,functionInstruction:fresh[0].instruction,functionOriginal:action.text,functionImageSHA:old.sha,functionGeometry:C.teachingSnapshot(action)};
+  assert.ok(C.orderReboundVerifiedSourceFunctionDrafts(old,q));C.reflowVerifiedSourceFunctionMarks(old,()=>false);assert.deepEqual(old.marks.map(m=>m.text),['按內嵌檢查','核對內嵌檢查提示']);assert.equal(old.marks[1].id,mark.id);assert.ok(old.marks.every(m=>!C.teachingLabelConflicts(old,m)));
+  // Editing visible source/geometry/number is a user action, not authoring migration.
+  for(const alter of [
+   s=>s.marks[0].text='個人備註',
+   s=>s.marks[0].rect.x+=.01,
+   s=>s.marks[0].fontSize*=1.2,
+   s=>{s.marks[0].numberMode='custom';s.marks[0].customNumber=7;},
+   s=>s.marks[0].observed.contextStale=true,
+   s=>s.marks[0].observed.sourceId='foreign/source',
+   s=>s.marks[0].observed.sourceCommit='foreign',
+   s=>s.sourceFunction.imageSHA='0'.repeat(64),
+   s=>s.dismissedAutoDraftKeys=[desired.key],
+   s=>s.marks.push({...C.copy(s.marks[0]),id:'another-manual-owner',text:'個人標記',observed:{autoDraftKey:desired.key}}),
+  ]){const s=C.copy(c.step);alter(s);const snapshot=JSON.stringify(s);assert.deepEqual(C.rebindVerifiedSourceFunctionDraftKeys(s,q),{rebound:0,sourceOrder:false});assert.equal(JSON.stringify(s),snapshot);}
+  const bad=C.copy(q);bad.marks=[...bad.marks,{...bad.marks[1],key:bad.marks[0].key+'1'}];const s=C.copy(c.step);assert.equal(C.rebindVerifiedSourceFunctionDraftKeys(s,bad).rebound,0,'ambiguous current owner is held');
+ }
+});
