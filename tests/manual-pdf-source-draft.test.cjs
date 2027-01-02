@@ -3,7 +3,7 @@ const M=require('../manual-pdf-draft.js'),R=require('../photo-reference.js'),C=r
 const priorConceptRows=K.rows.filter(r=>!(r.sourceId==='foamtec-14'&&r.page===2&&r.ordinal===18&&r.sourceSHA256==='b853f57aec9a9d54eaf6ab23e779e30996329f04f61747389a8963c5c8ac8263'));
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 function withdrawReferenceFollowups(data,retainCount=0){
- const prior=structuredClone(data),followups=prior.referenceProjectionFollowups||[];delete prior.referenceProjectionFollowups;
+ const prior=structuredClone(data),tableProjection=prior.referenceTableGroups;if(tableProjection){delete prior.referenceTableGroups;assert.equal(sha(JSON.stringify(prior)),tableProjection.previousCanonicalSHA,'exact source catalogue before table-role metadata only');}const followups=prior.referenceProjectionFollowups||[];delete prior.referenceProjectionFollowups;
  for(let i=followups.length-1;i>=retainCount;i--){const inc=followups[i];for(const s of inc.scopes){const p=prior.documents.find(d=>d.id===s.sourceId).pages[s.page-1],previous=new Map(s.priorRows.map(r=>[r.ordinal,r]));p.rows=p.rows.filter(r=>!s.addedOrdinals.includes(r.ordinal)).map(r=>previous.get(r.ordinal)||r);p.heldCount=s.priorHeldCount;p.heldSafetyCount=s.priorHeldSafetyCount;p.sourceGeometryBound=s.priorSourceGeometryBound;p.sourceStepNumbers=s.priorSourceStepNumbers;p.sourceSteps=s.priorSourceSteps;p.procedures=s.priorProcedures;}for(const key of inc.addedTargetSHAs)delete prior.targets[key];if(i>0)prior.referenceProjectionFollowups=followups.slice(0,i);else delete prior.referenceProjectionFollowups;assert.equal(sha(JSON.stringify(prior)),inc.previousCanonicalSHA,'exact previous reference from only source-qualified delta');}return prior;
 }
 
@@ -352,4 +352,19 @@ test('complete qualified current source batch restores 456 eligible native refer
  }
  assert.equal(groups,412);assert.equal(eligible,456);assert.equal(headers,10);assert.equal(members.size,466);
  for(const h of inc.heldNative){const [id,n]=h.key.split(':');const p=I.documents.find(d=>d.id===id).pages[+n-1];assert.ok(h.memberOrdinals.every(n=>!p.rows.some(r=>r.ordinal===n)));assert.equal(h.reason,'incomplete-or-ambiguous-protected-source');}withdrawReferenceFollowups(I);
+});
+
+test('source-native Fo11 BOM keeps each original quantity/SKU/name row together and moves only verified footer after all products',()=>{
+ const reg=I.referenceTableGroups;assert.equal(reg.schema,'manual-current-native-product-table-reference-pack-v1');assert.equal(reg.sourceTableProofSHA,'5bdb10890bc36d2a74683bf6fc5e899397106291ad1a2ed09df08f4a9b877ca0');assert.equal(reg.tables.length,27);assert.equal(reg.tables.reduce((n,t)=>n+t.rows.filter(r=>r.role==='product').length,0),156);assert.equal(reg.operationAuthority,false);
+ assert.deepEqual(reg.held.map(r=>r.key),['tel-oxs-sop:1','foamtec-03:1','foamtec-17:1','tel-unity-drm:1']);
+ const d=I.documents.find(d=>d.id==='foamtec-11'),cat=M.readCatalog(I,R.digestText),p=cat.page(d,1),draft=M.pageDraft(1,p),t=p.referenceTable,table=draft.referenceTable;
+ assert.equal(t.nativeSourceSHA,p.nativeSourceSHA);assert.deepEqual(t.columns,['quantity','sku','name']);assert.deepEqual(t.rows.map(r=>r.cells.map(c=>c.members.map(m=>m.ordinal))),[[[14],[15],[16]],[[17],[18],[19]],[[20],[21],[22]],[[23],[24],[27]],[[28],[29],[30]]]);assert.deepEqual(t.footer.map(m=>m.ordinal),[25,26,31]);
+ for(const r of t.rows){const cells=r.cells.map(c=>c.members[0].rect);assert.ok(cells[0][0]+cells[0][2]<=cells[1][0]&&cells[1][0]+cells[1][2]<=cells[2][0]);assert.ok(Math.max(...cells.map(x=>x[1]))<Math.min(...cells.map(x=>x[1]+x[3])));}
+ assert.deepEqual(table.columns,['數量','料號','品名']);assert.deepEqual(table.rows[3].cells,['5 ea.','HT5790S','MiraWIPE® 高纖無塵布']);assert.deepEqual(table.rows[4].cells,['5-10 ea.','HT1700 及 HT1701','無塵泡棉清潔棉棒（UltraSOLV® Swab）']);
+ assert.ok(draft.note.indexOf('5 ea. ｜ HT5790S ｜ MiraWIPE® 高纖無塵布')<draft.note.indexOf('5-10 ea. ｜ HT1700 及 HT1701'));assert.ok(draft.note.lastIndexOf('www.foamtecintlwcc.com')>draft.note.indexOf('5-10 ea. ｜ HT1700 及 HT1701'));assert.equal(draft.procedures.length,0);
+ const s={id:'known',kind:'text',title:'來源用品',note:draft.note,marks:[],sourceManual:{kind:'reference',originalNote:draft.note,referenceTable:table}},doc={...C.fresh(),steps:[s]};
+ const html=C.exportHTML(doc);assert.match(html,/<tr><td>5 ea\.<\/td><td>HT5790S<\/td><td>MiraWIPE® 高纖無塵布<\/td><\/tr>/u);assert.match(html,/<tr><td>5-10 ea\.<\/td><td>HT1700 及 HT1701<\/td><td>無塵泡棉清潔棉棒（UltraSOLV® Swab）<\/td><\/tr>/u);assert.ok(html.lastIndexOf('www.foamtecintlwcc.com')>html.indexOf('</table>'));
+ s.note+='\n使用者修改';assert.equal(C.sourceReferenceTable(s),null);assert.match(C.exportHTML(doc),/使用者修改/);assert.doesNotMatch(C.exportHTML(doc),/<table class="source-product-table">/);
+ const bad=structuredClone(I),m=bad.referenceTableGroups.tables.find(t=>t.sourceId==='foamtec-11');m.rows[3].cells[2].members[0].ordinal=25;assert.throws(()=>M.readCatalog(bad,R.digestText),/用品表成員來源不符/);
+ const grouped=cat.page(I.documents.find(d=>d.id==='foamtec-35'),1).referenceTable;assert.ok(grouped.rows.some(r=>r.cells[0].members.map(m=>m.ordinal).join(',')==='24,25'));withdrawReferenceFollowups(I);
 });

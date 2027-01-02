@@ -15,7 +15,7 @@
  function readCatalog(data,digest){
   if(data?.schema!=='manual-pdf-source-draft-v1'||data.operationAuthority!==false||data.automaticStore!==false||!hex(data.ledgerSHA)||!Array.isArray(data.documents)||!data.targets||typeof digest!=='function')throw Error('手冊來源索引格式不符');
   const target=new Map(Object.entries(data.targets));for(const [key,value] of target){if(!hex(key)||typeof value!=='string'||digest(value)!==key)throw Error('手冊譯文指紋不符');}
-  const docs=new Map();for(const d of data.documents){
+  const docs=new Map(),tables=new Map();for(const d of data.documents){
    if(!hex(d.sourceSHA)||docs.has(d.sourceSHA)||!Number.isSafeInteger(d.bytes)||d.bytes<1||typeof d.id!=='string'||!Array.isArray(d.pages)||!d.pages.length)throw Error('手冊來源身分不符');
    for(const [i,p] of d.pages.entries()){
     if(p.page!==i+1||!hex(p.nativeSourceSHA)||!Number.isSafeInteger(p.heldCount)||p.heldCount<0||!Number.isSafeInteger(p.heldSafetyCount)||p.heldSafetyCount<0||p.heldSafetyCount>p.heldCount||!Array.isArray(p.rows)||p.sourceCount!==p.rows.length+p.heldCount||typeof p.sourceGeometryBound!=='boolean'||!Array.isArray(p.view)||p.view.length!==3||!p.view.every(Number.isFinite)||p.view[0]<=0||p.view[1]<=0||![0,90,180,270].includes(p.view[2]))throw Error('手冊來源頁不符');
@@ -48,10 +48,42 @@
    }
    docs.set(d.sourceSHA,d);
   }
-  return {lookup:(sourceSHA,bytes,pageCount)=>{const d=docs.get(sourceSHA);return d&&d.bytes===bytes&&d.pages.length===pageCount?d:null;},page:(doc,p)=>{const raw=doc?.pages[p-1];if(!raw)return null;return {...raw,rows:raw.rows.map(r=>({...r,translation:target.get(r.targetSHA)}))};}};
+  // Exact source-native material rows are separate from action ownership.
+  // The package pin protects the entire table registry and source catalogue.
+  if(data.referenceTableGroups!==undefined){
+   const reg=data.referenceTableGroups;if(reg.schema!=='manual-current-native-product-table-reference-pack-v1'||reg.sourceOnly!==true||reg.operationAuthority!==false||!hex(reg.sourceTableProofSHA)||!hex(reg.qualifiedLedgerSHA)||!Array.isArray(reg.tables))throw Error('手冊原生用品表來源不符');
+   for(const t of reg.tables){
+    const d=docs.get(t.edition),p=d?.pages[t.page-1],key=t.edition+':'+t.page,roles=t.columns;
+    if(t.schema!=='manual-native-product-table-v1'||t.sourceOnly!==true||t.operationAuthority!==false||!hex(t.sourceEvidenceSHA)||!p||d.id!==t.sourceId||t.nativeSourceSHA!==p.nativeSourceSHA||JSON.stringify(t.sourceView)!==JSON.stringify(p.view)||tables.has(key)||!Array.isArray(roles)||!([['quantity','sku','name'],['item']].some(r=>JSON.stringify(r)===JSON.stringify(roles)))||!Array.isArray(t.rows)||!t.rows.length||!Array.isArray(t.context)||!Array.isArray(t.footer))throw Error('手冊原生用品表來源不符');
+    const members=[t.heading,...t.context,...t.footer],known=new Map(p.rows.map(r=>[r.ordinal,r]));
+    for(const r of t.rows){if(!['product','context'].includes(r.role)||!Array.isArray(r.cells)||JSON.stringify(r.cells.map(c=>c.role))!==JSON.stringify(roles)||r.cells.some(c=>!Array.isArray(c.members)||!c.members.length))throw Error('原生用品列來源不符');for(const c of r.cells)members.push(...c.members);}
+    const seen=new Set();for(const m of members){if(!m||!Number.isSafeInteger(m.ordinal)||m.ordinal<0||m.ordinal>=p.sourceCount||seen.has(m.ordinal)||!hex(m.sourceSHA)||!validRect(m.rect)||known.has(m.ordinal)&&known.get(m.ordinal).sourceSHA!==m.sourceSHA)throw Error('原生用品表成員來源不符');seen.add(m.ordinal);}
+    // A linked approved whole source may occupy many raw native rows, but
+    // cannot be split across unrelated quantity / SKU / description cells.
+    for(const r of t.rows)for(const c of r.cells){const ids=new Set(c.members.map(m=>m.ordinal));for(const m of c.members){const x=known.get(m.ordinal);if(x?.sourceGroup&&x.sourceGroup.memberOrdinals.some(n=>!ids.has(n))||x?.route==='accepted-linked-source-member'&&!ids.has(x.linkedOwnerOrdinal))throw Error('原生用品表完整語意跨欄來源不符');}}
+    tables.set(key,t);
+   }
+  }
+  return {lookup:(sourceSHA,bytes,pageCount)=>{const d=docs.get(sourceSHA);return d&&d.bytes===bytes&&d.pages.length===pageCount?d:null;},page:(doc,p)=>{const raw=doc?.pages[p-1];if(!raw)return null;return {...raw,rows:raw.rows.map(r=>({...r,translation:target.get(r.targetSHA)})),...(tables.has(doc.sourceSHA+':'+p)?{referenceTable:tables.get(doc.sourceSHA+':'+p)}:{})};}};
  }
  // The imported original page is kept unmodified. Notes from exact approved
  // source pairs follow original member order. Every missing member is visible.
+ function tableReferenceNote(t){
+  const heading=[t.heading,...t.context].filter(Boolean);
+  return [...t.before,...heading,...(t.columns.length>1?[t.columns.join(' ｜ ')]:[]),...t.rows.map(r=>r.cells.join(' ｜ ')),...t.after].filter(Boolean).join('\n');
+ }
+ function projectProductTable(known){
+  const t=known.referenceTable;if(!t)return null;const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,...t.rows.flatMap(r=>r.cells.flatMap(c=>c.members)),...t.footer],used=new Set(pins.map(m=>m.ordinal));
+  // Reject cross-role ownership rather than duplicating a whole target or
+  // emitting a false split; the complete original reference remains visible.
+  for(const m of pins){const r=by.get(m.ordinal);if(r?.sourceGroup&&r.sourceGroup.memberOrdinals.some(x=>!used.has(x))||r?.route==='accepted-linked-source-member'&&!used.has(r.linkedOwnerOrdinal))return null;}
+  const rowText=n=>{const r=by.get(n);if(!r)return '［原文項目待核對］';if(r.route==='accepted-linked-source-member')return '';return (r.step!==undefined?'【'+sourceLabel(r.step,r.stepRole)+'】\n':'')+r.translation;};
+  const text=members=>members.map(m=>rowText(m.ordinal)).filter(Boolean).join('\n');
+  const before=[],after=[];for(let n=0;n<known.sourceCount;n++)if(!used.has(n)){const v=rowText(n);if(v)(n<t.heading.ordinal?before:after).push(v);}
+  const columns=t.columns.map(k=>({quantity:'數量',sku:'料號',name:'品名',item:'原文用品項目'}[k]));
+  const result={schema:'source-reference-product-table-presentation-v1',sourceEvidenceSHA:t.sourceEvidenceSHA,before:['原始手冊內容參考（非現場操作／完成證明）',...before],heading:rowText(t.heading.ordinal),context:t.context.map(m=>rowText(m.ordinal)).filter(Boolean),columns,rows:t.rows.map(r=>({role:r.role,cells:r.cells.map(c=>text(c.members))})),after:[...after,...t.footer.map(m=>rowText(m.ordinal)).filter(Boolean)],sourceOnly:true,operationAuthority:false};
+  return result;
+ }
  function pageDraft(p,known,nativeText=''){
   if(!known)return {title:'原始文件第 '+p+' 頁（未建立來源關聯）',note:'未核對的 PDF 原文參考，不是已驗證的操作指令。\n'+nativeText,marks:[],procedures:[],summary:{page:p,held:true,heldCount:null,heldSafetyCount:null,conditions:[],omittedSteps:[],context:[nativeText].filter(Boolean)},held:true};
   const lines=[];let held=0;
@@ -86,7 +118,8 @@
   const covered=new Set(known.procedures.flatMap(g=>g.rows)),conditions=known.rows.filter(r=>r.route!=='accepted-linked-source-member'&&!covered.has(r.ordinal)&&(r.safetyReference||r.conceptRoles?.includes('condition')||r.conceptRoles?.includes('purpose'))).map(r=>r.translation),context=known.rows.filter(r=>r.route!=='accepted-linked-source-member'&&!covered.has(r.ordinal)&&r.conceptRoles?.length).map(r=>r.translation);
   const summary={page:p,held:known.heldCount>0,heldCount:known.heldCount,heldSafetyCount:known.heldSafetyCount,conditions,context,omittedSteps:known.sourceSteps.filter(r=>!known.procedures.some(g=>g.ownerSourceSHA===r.sourceSHA)).map(r=>r.number===null?'未編號操作':r.number)};
   const role=marks.length?(marks.some(r=>r.step==null)?'原文未編號操作':'原文已編號步驟'):known.rows.some(r=>r.conceptRoles?.includes('operation'))?'未編號操作相關原文':'背景、規格及原文參考';
-  return {title:'原廠／公開手冊第 '+p+' 頁 · '+role+(known.heldCount?'（部分待核對）':''),note:'原始手冊內容參考（非現場操作／完成證明）\n'+lines.join('\n'),marks,procedures,summary,held:known.heldCount>0};
+  const referenceTable=projectProductTable(known);
+  return {title:'原廠／公開手冊第 '+p+' 頁 · '+role+(known.heldCount?'（部分待核對）':''),note:referenceTable?tableReferenceNote(referenceTable):'原始手冊內容參考（非現場操作／完成證明）\n'+lines.join('\n'),marks,procedures,summary,held:known.heldCount>0,...(referenceTable?{referenceTable}: {})};
 
  }
  let catalogPromise,readerPromise;
@@ -135,7 +168,7 @@
   const stamp=(step,row)=>{const m=C.addMark(step,row.rect,true);if(!m)return;m.text=row.text;if(Number.isSafeInteger(row.step)&&row.step>0){m.numberMode='custom';m.customNumber=row.step;}else m.numberMode='none';m.observed={source:'manual-pdf-source-reference',imageSHA:step.sha,sourceSHA:row.sourceSHA,targetSHA:row.targetSHA,detailSourceSHA:row.detailSourceSHA,detailTargetSHA:row.detailTargetSHA,detailMembers:row.detailMembers,printedStep:row.step,label:'原始手冊來源'};m.observed.manualGeometry=C.teachingSnapshot(m);};
   const add=(page,asset,title,note,{kind='reference',number=null,marks=[],groupId=null,ownerSourceSHA=null}={})=>{
    const existing=doc.steps.find(s=>!C.isText(s)&&s.sha===asset?.sha);
-   const sourceManual={...page.sourceManual,kind,number,ownerSourceSHA,...(kind==='reference'?{summary:page.summary}:{}),originalPageSHA:page.sha,imageSHA:asset?.sha??null,originalNote:note,...(asset?.pixelRect?{pixelRect:asset.pixelRect}:{})};
+   const sourceManual={...page.sourceManual,kind,number,ownerSourceSHA,...(kind==='reference'?{summary:page.summary,...(page.referenceTable?{referenceTable:page.referenceTable}:{})}:{}),originalPageSHA:page.sha,imageSHA:asset?.sha??null,originalNote:note,...(asset?.pixelRect?{pixelRect:asset.pixelRect}:{})};
    const sameSource=s=>{const m=s.sourceManual;return !!m&&m.sourceSHA===sourceManual.sourceSHA&&m.page===sourceManual.page&&m.kind===kind&&m.number===number&&m.ownerSourceSHA===ownerSourceSHA&&m.originalPageSHA===page.sha&&m.imageSHA===sourceManual.imageSHA;};
    // An already visible procedure can still have a deleted source photo.
    // Return its actual identity to the caller without counting an addition.
@@ -178,7 +211,9 @@
    const note=(g.procedure?'原廠原始程序及安全條件參考，不代表現場已執行。':'此文件未建立已核對操作；以下為原文參考綱要，不推定操作。')+'\n'+(safety.length?'【來源安全／條件／用途】\n'+safety.join('\n')+'\n':'')+(!g.procedure&&context.length?'【已核對原文相關知識】\n'+context.join('\n')+'\n':'')+(issues.length?'【待核對】\n'+issues.join('\n')+'\n':'')+'完整原始頁面（'+pages+'）保留於編輯器來源附錄；需核對實際原圖、規格及其他原文時可勾選一併匯出。';
    return {id:'source-review-'+key,kind:'text',title:name+' · '+(g.procedure?'來源安全與待核對事項':'來源參考綱要'),note,marks:[],sourceManual:{sourceSHA:key,kind:'review',operationAuthority:false,automaticStore:false}};
   };
-  const seen=new Set(),steps=[];for(const s of doc.steps){const key=sourceKey(s),g=groups.get(key);if(g&&!seen.has(key)){seen.add(key);steps.push(summary(key,g));}if(s.sourceManual?.kind!=='reference'){
+  const seen=new Set(),steps=[];for(const s of doc.steps){const key=sourceKey(s),g=groups.get(key);if(g&&!seen.has(key)){seen.add(key);steps.push(summary(key,g));
+    for(const r of g.refs){const a=r.sourceManual;if(!a.referenceTable||r.note!==a.originalNote)continue;const table={...a.referenceTable,before:['原廠手冊用品資料參考（非現場操作／完成證明）'],after:[]},note=tableReferenceNote(table);steps.push({id:'source-materials-'+key+'-'+a.page,kind:'text',title:(a.sourceId||'原文')+' · 第 '+a.page+' 頁用品參考',note,marks:[],sourceManual:{sourceSHA:key,sourceId:a.sourceId,page:a.page,kind:'materials',originalNote:note,referenceTable:table,operationAuthority:false,automaticStore:false}});}
+   }if(s.sourceManual?.kind!=='reference'){
     let note=s.note;const mark=s.sourceManual?.kind==='procedure'&&s.marks?.find(m=>m.annotationVisible!==false&&typeof m.text==='string'&&m.text.trim()&&m.observed?.source==='manual-pdf-source-reference'&&m.observed.manualGeometry);
     if(mark&&typeof note==='string'&&note.startsWith(mark.text+'\n'))note=note.slice(mark.text.length+1);
     steps.push(note===s.note?s:{...s,note});
