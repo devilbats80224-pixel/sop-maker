@@ -51,11 +51,15 @@ jobs:
       - name: Actual same-origin translator approval synchronization and deletion
         shell: bash
         run: |
-          set -euo pipefail
-          trap 'printf "### Shared translator approval regression failed\nExpected: exact approved index, same-origin transactional add/replace/revoke/clear, shared builtin unchanged, zero external fixture requests. First failed step: see exact source, digest, dependency or browser log.\n" >> "$GITHUB_STEP_SUMMARY"' ERR
+          set -Eeuo pipefail
+          stage=source-and-pin
+          trap 'printf "### Shared translator approval regression failed\nExpected: exact approved index, same-origin transactional add/replace/revoke/clear, shared builtin unchanged, zero external fixture requests. Actual: %s failed (exit %s).\n" "$stage" "$?" >> "$GITHUB_STEP_SUMMARY"; if [[ -s "$RUNNER_TEMP/local-approved-browser.log" ]]; then node scripts/ci-failure-summary.cjs "$RUNNER_TEMP/local-approved-browser.log" >> "$GITHUB_STEP_SUMMARY"; fi' ERR
           node -e 'const {execFileSync}=require("node:child_process"),p=require("./tests/fixtures/local-approved-translator-source.json"),m=require("./.ci-approved-translator/src/trained-mozilla-public-release-assets.json"); if(execFileSync("git",["-C",".ci-approved-translator","rev-parse","HEAD^{tree}"],{encoding:"utf8"}).trim()!==p.tree||m.releaseTag!==p.releaseTag||JSON.stringify(m.assets["mozilla-native-index"])!==JSON.stringify(p.nativeIndex))throw Error("exact candidate source or native pin mismatch"); if(!/^[a-z0-9-]+$/.test(p.releaseTag)||!/^mozilla-native-index-[a-z0-9.-]+\.json$/.test(p.nativeIndex.file))throw Error("invalid public asset path"); console.log("https://github.com/"+p.repository+"/releases/download/"+p.releaseTag+"/"+p.nativeIndex.file)' > "$RUNNER_TEMP/approved-native-url"
+          stage=exact-asset-download
           curl --fail --location --silent --show-error "$(cat "$RUNNER_TEMP/approved-native-url")" -o "$RUNNER_TEMP/approved-native-index.json"
+          stage=translator-dependencies
           npm ci --prefix .ci-approved-translator --ignore-scripts --no-audit --no-fund
+          stage=real-browser-local-approval
           TRANSLATOR_SOURCE="$PWD/.ci-approved-translator" TRANSLATOR_NATIVE_INDEX="$RUNNER_TEMP/approved-native-index.json" npm run test:local-approved-browser 2>&1 | tee "$RUNNER_TEMP/local-approved-browser.log"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
