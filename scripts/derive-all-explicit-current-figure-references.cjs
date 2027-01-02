@@ -22,17 +22,18 @@ const overlap=(a,b)=>Math.max(a[0],b[0])<Math.min(a[0]+a[2],b[0]+b[2])&&Math.max
 function rect(box,v){const [x,y,r,b]=box,m=v.transform,q=[[x,y],[r,y],[x,b],[r,b]].map(([u,z])=>[(m[0]*u+m[2]*z+m[4])/v.width,(m[1]*u+m[3]*z+m[5])/v.height]);const l=Math.min(...q.map(x=>x[0])),t=Math.min(...q.map(x=>x[1])),rr=Math.max(...q.map(x=>x[0])),bb=Math.max(...q.map(x=>x[1]));return l>=0&&t>=0&&rr<=1&&bb<=1&&rr>l&&bb>t?[l,t,rr-l,bb-t]:null;}
 const pin=r=>({ordinal:r.ordinal,sourceSHA:r.sourceSHA,targetSHA:r.targetSHA,evidenceSHA:r.evidenceSHA});
 const exact=(r,u)=>r&&u&&H(u.orig)===r.sourceSHA&&hex(r.targetSHA)&&hex(r.evidenceSHA)&&r.route!=='accepted-linked-source-member';
-function derive({catalog,index,observations,packs,assetMaps,selected,actualDir,priorLocal,priorCross}){
- const old=structuredClone(priorCross.groups||[]),groups=[...old],actionOwners=[],stats={selectedPages:selected.length,explicitOwners:0,admittedOwners:0,heldOwners:0,alreadyBoundOwners:0,held:[]};
+function derive({catalog,index,observations,packs,assetMaps,selected,actualDir,priorLocal,priorCross,scopeOwnerKeys,sourceReceipts}){
+ const old=structuredClone(priorCross.groups||[]),groups=[...old],actionOwners=scopeOwnerKeys?structuredClone(priorCross.actionOwners||[]).filter(x=>!scopeOwnerKeys.has(x.edition+':'+x.page+':'+x.ownerSourceSHA)):[],stats={selectedPages:selected.length,explicitOwners:0,admittedOwners:0,heldOwners:0,alreadyBoundOwners:0,held:[]};
  const selectedSet=new Map(selected.map(x=>[x.key,x])),allAssets=assetMaps.filter(a=>hex(a.assetSHA)&&hex(a.decodedRGBASHA)&&Array.isArray(a.sourceBox));
  for(const d of catalog.documents){
+  if(scopeOwnerKeys&&![...scopeOwnerKeys].some(k=>k.startsWith(d.sourceSHA+':')))continue;
   const pages=new Map(),si=index.sourceIndex.docs.find(x=>x.sourceId===d.id); if(!si)continue;
-  let actual;try{actual=read(path.join(actualDir,d.id,'receipt.json'));}catch{continue;}
-  if(actual.edition!==d.sourceSHA||actual.operationAuthority!==false)continue;
+  let actual;try{actual=read(path.join(actualDir,d.id,'receipt.json'));}catch{}
+  if(actual&&(actual.edition!==d.sourceSHA||actual.operationAuthority!==false))continue;
   for(const p of d.pages){
    const sel=selectedSet.get(d.id+':'+p.page);if(!sel||sel.sourceSHA!==d.sourceSHA||sel.nativeSourceSHA!==p.nativeSourceSHA)continue;
    const n=packs.filter(q=>q.id===d.id&&q.rawSHA===d.sourceSHA).map(q=>q.nativeSkeleton?.[p.page-1]).find(n=>n?.view&&H(JSON.stringify(n.units.map(x=>x.orig)))===p.nativeSourceSHA);
-   const ix=si.pages[p.page-1],current=actual.pages.find(q=>q.page===p.page);
+   const ix=si.pages[p.page-1],current=actual?.pages.find(q=>q.page===p.page)||sourceReceipts?.get(d.id+':'+p.page);
    if(!n||ix?.nativeSourceSHA!==p.nativeSourceSHA||current?.nativeSourceSHA!==p.nativeSourceSHA||!hex(current.originalSHA))continue;
    pages.set(p.page,{p,n,ix,current});
   }
@@ -71,6 +72,7 @@ function derive({catalog,index,observations,packs,assetMaps,selected,actualDir,p
    }
   }
   for(const {p,n} of pages.values())for(const owner of p.procedures||[]){
+   if(scopeOwnerKeys&&!scopeOwnerKeys.has(d.sourceSHA+':'+p.page+':'+owner.ownerSourceSHA))continue;
    const actionRows=owner.rows.map(i=>p.rows.find(r=>r.ordinal===i)).filter(r=>r&&exact(r,n.units[r.ordinal])&&!r.caption&&r.stepOwnerSHA===owner.ownerSourceSHA&&refs(n.units[r.ordinal].orig).length);
    if(!actionRows.length)continue;stats.explicitOwners++;
    const required=[...new Set(actionRows.flatMap(r=>refs(n.units[r.ordinal].orig)))],marker=p.rows.find(r=>r.sourceSHA===owner.ownerSourceSHA&&owner.rows.includes(r.ordinal));
@@ -78,7 +80,7 @@ function derive({catalog,index,observations,packs,assetMaps,selected,actualDir,p
    const actionRect=actionBoxes.length&&actionBoxes.every(Boolean)?union(actionBoxes):null;
    const register=state=>{if(!actionRect||!marker||!exact(marker,n.units[marker.ordinal]))return;const body={sourceId:d.id,edition:d.sourceSHA,page:p.page,nativeSourceSHA:p.nativeSourceSHA,ownerSourceSHA:owner.ownerSourceSHA,number:owner.number,marker:pin(marker),actions:actionRows.map(pin),figures:required,actionRect,state,sourceOnly:true,operationAuthority:false};actionOwners.push({...body,evidenceSHA:H(JSON.stringify(body))});};
    const bound=priorLocal.groups.some(g=>g.edition===d.sourceSHA&&g.page===p.page&&g.ownerSourceSHA===owner.ownerSourceSHA&&required.every(f=>g.figures.some(x=>x.figure===f)))||required.every(f=>old.some(g=>g.edition===d.sourceSHA&&g.number===f&&g.actions.some(x=>x.page===p.page&&x.ownerSourceSHA===owner.ownerSourceSHA)));
-   if(bound){stats.alreadyBoundOwners++;continue;}
+   if(bound){if(scopeOwnerKeys&&required.every(f=>old.some(g=>g.edition===d.sourceSHA&&g.number===f&&g.actions.some(x=>x.page===p.page&&x.ownerSourceSHA===owner.ownerSourceSHA))))register('bound');stats.alreadyBoundOwners++;continue;}
    if(required.every(f=>owner.photos?.some(x=>String(x.figure).toLowerCase()===f&&hex(x.assetSHA)&&hex(x.evidenceSHA)))){register('prior-bound');stats.alreadyBoundOwners++;continue;}
    const valid=required.map(f=>{const prior=old.filter(g=>g.kind==='explicit-original-figure'&&g.edition===d.sourceSHA&&g.number===f&&pages.has(g.page)&&pages.get(g.page).current.originalSHA===g.originalPageSHA);
     const cs=candidates.get(f)||[];const r=actionRows.find(r=>refs(n.units[r.ordinal].orig).includes(f));
@@ -95,7 +97,7 @@ function derive({catalog,index,observations,packs,assetMaps,selected,actualDir,p
   }
   for(const cs of candidates.values())for(const {g} of cs)if(g.actions.length)groups.push({...g,evidenceSHA:H(JSON.stringify(g))});
  }
- return {registry:{...priorCross,groups:groups.map(g=>{const {evidenceSHA,...body}=g;return {...body,evidenceSHA:H(JSON.stringify(body))};}),actionOwners},stats};
+ return {registry:{...priorCross,groups:groups.filter(g=>g.kind!=='explicit-original-figure'||g.actions.length).map(g=>{const {evidenceSHA,...body}=g;return {...body,evidenceSHA:H(JSON.stringify(body))};}),actionOwners},stats};
 }
 module.exports={refs,derive};
 if(require.main===module){

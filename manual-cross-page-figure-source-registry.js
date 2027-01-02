@@ -34,5 +34,51 @@
   }
   return found;
  }
- const api={resolve,resolveActionOwners};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopManualCrossPageFigureSourceRegistry=api;
+ // The authored-step overlay is independently validated first. Figure
+ // relations can then use exactly its current procedure membership. The
+ // earlier source graph remains byte-identical in the underlying catalogue.
+ function applyAuthoredExtension(extension,base,validated,digest,localHelper){
+  const fail=()=>{throw Error('手冊原生完整步驟圖文來源證據不符');};
+  const authored=base?.referenceAuthoredStepAdmission,prior=base?.referenceFigureOwnershipGroups;
+  if(!authored||!prior||!validated||!localHelper||typeof digest!=='function')fail();
+  const {catalogSHA,...authoredContent}=authored,{evidenceSHA,...body}=extension||{};
+  if(extension?.schema!=='manual-post-authored-figure-extension-v1'||extension.sourceOnly!==true||extension.operationAuthority!==false||extension.automaticStore!==false||!hex(extension.qualifiedLedgerSHA)||!hex(evidenceSHA)||digest(JSON.stringify(body))!==evidenceSHA||extension.authoredAdmissionSHA!==digest(JSON.stringify(authoredContent))||extension.priorCrossRegistrySHA!==digest(JSON.stringify(prior.crossFigures))||!Array.isArray(extension.scopes)||!Array.isArray(extension.registry?.groups)||!Array.isArray(extension.registry?.actionOwners))fail();
+  const affected=new Map(),authoredScopes=new Map(authored.scopes.map(x=>[x.edition+':'+x.page,x]));
+  for(const s of extension.scopes){
+   const k=s.edition+':'+s.page,d=base.documents.find(d=>d.id===s.sourceId&&d.sourceSHA===s.edition),p=d?.pages[s.page-1],a=authoredScopes.get(k);
+   if(!p||p.nativeSourceSHA!==s.nativeSourceSHA||affected.has(k)||(!a&&!hex(s.newQualifiedProofSHA))||(a&&a.proofSHA!==s.authoredProofSHA))fail();
+   affected.set(k,s);
+  }
+  if([...authoredScopes.keys()].some(k=>!affected.has(k)))fail();
+  const projected=new Map(),crossByDoc=new Map(),explicitByPage=new Map(),localByPage=new Map(),allCross=new Set(),allExplicit=new Set();
+  for(const d of base.documents){
+   const current={...d,pages:d.pages.map(p=>validated.page(d,p.page))};projected.set(d.sourceSHA,current);
+   const groups=resolve(extension.registry,current,digest),owners=resolveActionOwners(extension.registry,current,digest,groups);
+   for(const g of groups)allCross.add(g.evidenceSHA);for(const g of owners){allExplicit.add(g.evidenceSHA);const k=d.sourceSHA+':'+g.page;if(!explicitByPage.has(k))explicitByPage.set(k,new Map());explicitByPage.get(k).set(g.ownerSourceSHA,g);}
+   crossByDoc.set(d.sourceSHA,groups);
+   // Keep prior same-page evidence only if selected member still belongs
+   // to the reprojected owner; newly admitted former held groups are valid.
+   for(const p of current.pages){const k=d.sourceSHA+':'+p.page;if(!affected.has(k))continue;
+    const exact={...prior.figures,groups:prior.figures.groups.filter(g=>{if(g.edition!==d.sourceSHA||g.page!==p.page)return true;const o=p.procedures.find(q=>q.ownerSourceSHA===g.ownerSourceSHA);return !o||o.rows.includes(g.action.ordinal);})};
+    localByPage.set(k,localHelper.project(exact,current,p,digest));
+   }
+  }
+  if(allCross.size!==extension.registry.groups.length||allExplicit.size!==extension.registry.actionOwners.length)fail();
+  // The old source figure identity is immutable. Additional actions can
+  // be associated only using the exact current admitted source membership;
+  // no unrelated changes to an untouched source action are permitted.
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),active=(g,a)=>{const p=projected.get(g.edition)?.pages[a.page-1],o=p?.procedures.find(x=>x.number===a.number&&x.ownerSourceSHA===a.ownerSourceSHA);return p?.nativeSourceSHA===a.nativeSourceSHA&&o?.rows.includes(a.action.ordinal)&&row(p,a.action);};
+  for(const g of prior.crossFigures.groups){
+   const q=extension.registry.groups.find(x=>x.edition===g.edition&&x.kind===g.kind&&x.number===g.number&&x.page===g.page),{actions:ga,evidenceSHA:ge,...source}=g;
+   if(!q){if(g.kind!=='explicit-original-figure'||ga.some(a=>active(g,a)))fail();continue;}
+   const {actions:qa,evidenceSHA:qe,...next}=q;if(!same(source,next)||ga.some(a=>active(g,a)&&!qa.some(b=>same(a,b)))||qa.some(a=>!ga.some(b=>same(a,b))&&!affected.has(g.edition+':'+a.page)))fail();
+  }
+  for(const g of prior.crossFigures.actionOwners||[]){if(!affected.has(g.edition+':'+g.page)&&!extension.registry.actionOwners.some(x=>same(x,g)))fail();}
+  return {...validated,page:(doc,page)=>{
+   const p=validated.page(doc,page);if(!p)return p;const k=doc.sourceSHA+':'+page,groups=crossByDoc.get(doc.sourceSHA)||[],explicit=explicitByPage.get(k),local=localByPage.get(k);
+   const {crossFigureProjection,explicitFigureOwners,...rest}=p;
+   return {...rest,...(local?{figureProjection:local}:{}),...(explicit?{explicitFigureOwners:explicit}:{}),...(groups.length?{crossFigureProjection:groups.map(g=>({...g,...(g.caption?{captionText:base.targets[g.caption.targetSHA]}:{}),...(g.labels?{labels:g.labels.map(l=>({...l,text:base.targets[l.member.targetSHA]}))}:{})}))}:{})};
+  }};
+ }
+ const api={resolve,resolveActionOwners,applyAuthoredExtension};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopManualCrossPageFigureSourceRegistry=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

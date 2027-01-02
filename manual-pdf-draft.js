@@ -98,6 +98,10 @@
   }};
  }
  function readCatalog(data,digest){
+  if(data?.referenceAuthoredFigureExtension!==undefined){
+   const {referenceAuthoredFigureExtension,...base}=data,helper=root.SopManualCrossPageFigureSourceRegistry||(typeof module==='object'&&module.exports?require('./manual-cross-page-figure-source-registry.js'):null),local=root.SopManualFigureSourceRegistry||(typeof module==='object'&&module.exports?require('./manual-figure-source-registry.js'):null);
+   return helper.applyAuthoredExtension(referenceAuthoredFigureExtension,base,readCatalog(base,digest),digest,local);
+  }
   if(data?.referenceAuthoredStepAdmission!==undefined){const {referenceAuthoredStepAdmission,...base}=data;return authoredStepProjection(referenceAuthoredStepAdmission,base,readCatalog(base,digest),digest);}
   if(data?.schema!=='manual-pdf-source-draft-v1'||data.operationAuthority!==false||data.automaticStore!==false||!hex(data.ledgerSHA)||!Array.isArray(data.documents)||!data.targets||typeof digest!=='function')throw Error('手冊來源索引格式不符');
   const target=new Map(Object.entries(data.targets));for(const [key,value] of target){if(!hex(key)||typeof value!=='string'||digest(value)!==key)throw Error('手冊譯文指紋不符');}
