@@ -301,7 +301,7 @@
 
   const sourceText=(slide,rows,box,procedure=false,pitch=sourcePitch(rows))=>slide.addText(rows.map(r=>r.text).join('\n'),{...box,fontFace,fontSize:sourceFont,color:procedure?'C00013':'172B40',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:pitch,paraSpaceBefore:0,paraSpaceAfter:0});
   function sourceMediaPlan(frames,box){
-   const bands=frames.length>1?[[frames[0]],frames.slice(1)]:[frames],gap=.12,natural=bands.map(b=>Math.max(...b.map(({im})=>(box.w/b.length-gap)*im.h/im.w))),caps=bands.map(b=>b.some(({q})=>q.sourceManual?.kind==='procedure-photo')?.22:0),total=natural.reduce((n,v)=>n+v,0),capTotal=caps.reduce((n,v)=>n+v,0),scale=Math.min(1,Math.max(.01,(box.h-gap*(bands.length-1)-capTotal)/total));let top=box.y;const placed=[];
+   const bands=frames.length>1&&!frames.every(v=>v.q.sourceManual?.teachingOnly&&v.q.sourceManual.kind==='procedure-photo')?[[frames[0]],frames.slice(1)]:[frames],gap=.12,natural=bands.map(b=>Math.max(...b.map(({im})=>(box.w/b.length-gap)*im.h/im.w))),caps=bands.map(b=>b.some(({q})=>q.sourceManual?.kind==='procedure-photo')?.22:0),total=natural.reduce((n,v)=>n+v,0),capTotal=caps.reduce((n,v)=>n+v,0),scale=Math.min(1,Math.max(.01,(box.h-gap*(bands.length-1)-capTotal)/total));let top=box.y;const placed=[];
    for(const [i,band] of bands.entries()){
     const bh=natural[i]*scale,slot=box.w/band.length;
     for(const [j,{q,im}] of band.entries()){const f=big(im.w,im.h,Math.max(.1,slot-gap),Math.max(.1,bh)),x=box.x+j*slot+(slot-f.w)/2,y=top;placed.push({q,im,f,x,y,captionY:top+bh});}top+=bh+caps[i]+gap;
@@ -372,7 +372,7 @@
    const media=parts.filter(q=>q.kind!=='text'),texts=[],table=parts.length===1?C.sourceReferenceTable?.(s):null;
    if(table){if(media.length||table.before.length>1)texts.push(...table.before);}
    else for(const q of parts){for(const t of [...actionLines(q,C),...(q.note?[q.note]:[])])if(t&&!texts.includes(t))texts.push(t);}
-   const total={x:.45,y:1.05,w:12.4,h:6.15},gap=.25,em=sourceFont/72,text=texts.join('\n'),frames=[],primaryBlocks=s.sourceManual.kind==='procedure'?sourceBlocks(actionLines(s,C).join('\n')):[];
+   const total={x:.45,y:1.05,w:12.4,h:6.15},gap=.25,em=sourceFont/72,text=texts.join('\n'),frames=[],primaryBlocks=s.sourceManual.kind==='procedure'?sourceBlocks(s.sourceManual.teachingAction||actionLines(s,C).join('\n')):[];
    if(table&&!media.length&&!texts.length){sourceProductTableSlides(table,e,total);return;}
    for(const q of media){const im=/^data:image\/(png|jpeg);/.test(q.data)?{data:q.data,w:q.w,h:q.h}:await render(q,C,false);frames.push({q,im});}
    const candidates=[];
@@ -400,15 +400,15 @@
    // original command fully wide above the photo and align its actual
    // visible-control label with that control in the adjacent panel.
    const uiLayouts=[],uiFrame=frames.find(v=>v.q.sourceManual?.uiContext===true&&v.q.marks?.length===1),bodyFrame=frames.find(v=>v.q.id===s.id);
-   if(s.sourceManual.kind==='procedure'&&frames.length===2&&uiFrame&&bodyFrame){
-    const m=uiFrame.q.marks[0],uiLabel=actionLines(uiFrame.q,C)[0],bodyFit=big(bodyFrame.im.w,bodyFrame.im.h,total.w,total.h),bodyPlaced={...bodyFrame,f:bodyFit,x:total.x+(total.w-bodyFit.w)/2,y:total.y},below=total.y+bodyFit.h+gap,belowHeight=total.y+total.h-below;
+   if(s.sourceManual.kind==='procedure'&&(frames.length===2&&bodyFrame||frames.length===1&&s.sourceManual.teachingOnly)&&uiFrame){
+    const m=uiFrame.q.marks[0],uiLabel=actionLines(uiFrame.q,C)[0],bodyFit=bodyFrame?big(bodyFrame.im.w,bodyFrame.im.h,total.w,total.h):null,bodyPlaced=bodyFrame?{...bodyFrame,f:bodyFit,x:total.x+(total.w-bodyFit.w)/2,y:total.y}:null,below=bodyPlaced?total.y+bodyFit.h+gap:total.y,belowHeight=total.y+total.h-below;
     const uiText=sourceBlocks(texts.filter(t=>t!==uiLabel).join('\n'));
     if(uiLabel&&belowHeight>0)for(let tw=em*10;tw<=total.w-gap-em*12;tw+=em){
      const imageBox={x:total.x,y:below,w:total.w-gap-tw,h:belowHeight},picture=sourceMediaPlan([uiFrame],imageBox)[0],right=picture.x+picture.f.w+gap,width=total.x+total.w-right;
      if(width<=0)continue;const rows=sourceLines(uiLabel,width),pitch=sourcePitch(rows),h=rows.length*pitch/72,control={x:picture.x+(m.rect.x+m.rect.w)*picture.f.w,y:picture.y+(m.rect.y+m.rect.h/2)*picture.f.h},ly=Math.max(below,Math.min(total.y+total.h-h,control.y-h/2));
      const textBox={x:right,y:below,w:width,h:ly-below-gap};if(textBox.h<=0||!rows.length||ly+h>total.y+total.h)continue;
      const pack=packSourceBlocks(uiText,textBox,total);if(pack.rest.length||!primaryBlocks.every((v,i)=>pack.blocks[i]===v))continue;
-     const placed=[bodyPlaced,picture],area=placed.reduce((n,p)=>n+p.f.w*p.f.h,0);
+     const placed=[bodyPlaced,picture].filter(Boolean),area=placed.reduce((n,p)=>n+p.f.w*p.f.h,0);
      uiLayouts.push({placed,textBox,...pack,continuations:[],overflow:0,area,primaryActionComplete:true,uiCallout:{m,rows,pitch,box:{x:right,y:ly,w:width,h},control}});
     }
    }
@@ -429,7 +429,22 @@
      compositeLayouts.push({placed:[bodyPlaced,placed],textBox,...pack,continuations:[],overflow:0,area:bodyFit.w*bodyFit.h+fit.w*fit.h,primaryActionComplete:true,captionCallouts:labels,captionFrame:composite.q.id});
     }
    }
-   let chosen=chooseSourceLayout(compositeLayouts.length?compositeLayouts:uiLayouts.length?uiLayouts:candidates,s.sourceManual.kind==='procedure');
+   const teachingPhotoLayouts=[];
+   if(s.sourceManual.teachingOnly&&frames.length&&frames.every(v=>v.q.sourceManual?.teachingOnly&&v.q.sourceManual.kind==='procedure-photo'&&!v.q.sourceManual.uiContext)){
+    const narrative=sourceBlocks(s.note||''),narrativeRows=sourceLines(s.note||'',total.w),narrativePitch=sourcePitch(narrativeRows),narrativeH=narrativeRows.length*narrativePitch/72,below=total.y+narrativeH+gap;
+    // The actual action is taught in Chinese. Each verified individual
+    // original image has its own adjacent editable caption. A source
+    // figure identifier remains a citation, never a new step.
+    for(let cols=1;cols<=frames.length;cols++){
+     const bandCount=Math.ceil(frames.length/cols),slot=(total.w-(cols-1)*gap)/cols,bandH=(total.y+total.h-below-(bandCount-1)*gap)/bandCount;
+     if(bandH<=0||slot<=0)continue;const placed=[],labels=[];let valid=true;
+     for(const [i,v] of frames.entries()){const row=Math.floor(i/cols),col=i%cols,x=total.x+col*(slot+gap),y=below+row*(bandH+gap),text=v.q.sourceManual.teachingCaption||v.q.note,caption=text||'',rows=caption?sourceLines(caption,slot):[],pitch=sourcePitch(rows),labelH=rows.length*pitch/72,h=bandH-labelH-(rows.length?gap/3:0);if(h<=0){valid=false;break;}
+      const f=big(v.im.w,v.im.h,slot,h),px=x+(slot-f.w)/2,captionY=y+f.h;placed.push({...v,f,x:px,y,captionY});if(rows.length)labels.push({rows,pitch,box:{x,y:captionY+gap/3,w:slot,h:labelH}});
+     }
+     if(valid){const area=placed.reduce((n,p)=>n+p.f.w*p.f.h,0);teachingPhotoLayouts.push({placed,textBox:{x:total.x,y:total.y,w:total.w,h:narrativeH},rows:narrativeRows,pitch:narrativePitch,blocks:narrative,continuations:[],overflow:0,area,primaryActionComplete:true,captionCallouts:labels,captionFrames:frames.map(v=>v.q.id)});}
+    }
+   }
+   let chosen=chooseSourceLayout(teachingPhotoLayouts.length?teachingPhotoLayouts:compositeLayouts.length?compositeLayouts:uiLayouts.length?uiLayouts:candidates,s.sourceManual.kind==='procedure');
    // The previous layout may fit the original action and its original
    // numbered figure but put the exact caption in a text-only continuation.
    // Repack the already measured same physical panels only when a complete
@@ -447,12 +462,13 @@
     }
    }
    const slide=ppt.addSlide();addHeader(slide,e.title);
-   for(const p of chosen.placed){slide.addImage({data:p.im.data,x:p.x,y:p.y,w:p.f.w,h:p.f.h});nativeMarks(ppt,slide,p.q,C,p.x,p.y,p.f,fontFace,null,undefined,undefined,true);if(p.q.sourceManual?.kind==='procedure-photo'&&p.q.id!==chosen.captionFrame)slide.addText(p.q.title,{x:p.x,y:p.captionY,w:p.f.w,h:.2,fontFace,fontSize:12,color:'172B40',align:'center',margin:0});}
+   for(const p of chosen.placed){slide.addImage({data:p.im.data,x:p.x,y:p.y,w:p.f.w,h:p.f.h});nativeMarks(ppt,slide,p.q,C,p.x,p.y,p.f,fontFace,null,undefined,undefined,true);if(p.q.sourceManual?.kind==='procedure-photo'&&p.q.id!==chosen.captionFrame&&!chosen.captionFrames?.includes(p.q.id))slide.addText(p.q.title,{x:p.x,y:p.captionY,w:p.f.w,h:.2,fontFace,fontSize:12,color:'172B40',align:'center',margin:0});}
    if(chosen.captionCallouts)for(const [i,q] of chosen.captionCallouts.entries())slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source figure attached caption '+i,fontFace,fontSize:sourceFont,bold:true,color:'C00013',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});
    if(chosen.rows.length)sourceText(slide,chosen.rows,chosen.textBox,s.sourceManual.kind==='procedure',chosen.pitch);
    if(chosen.uiCallout){const q=chosen.uiCallout,anchor={x:q.box.x-gap/3,y:q.box.y+q.box.h/2};slide.addShape(ppt.ShapeType.line,{objectName:'Source UI label connector '+q.m.id,x:Math.min(q.control.x,anchor.x),y:Math.min(q.control.y,anchor.y),w:Math.abs(q.control.x-anchor.x),h:Math.abs(q.control.y-anchor.y),flipH:q.control.x>anchor.x,flipV:q.control.y>anchor.y,line:{color:'D00019',width:1.4}});
     slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source UI visible label '+q.m.id,fontFace,fontSize:sourceFont,bold:true,color:'C00013',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});
    }
+   if(s.sourceManual.teachingOnly&&s.sourceManual.teachingCitation)slide.addText(s.sourceManual.teachingCitation,{x:9.4,y:7.24,w:3.4,h:.2,fontFace,fontSize:10,color:'516475',align:'right',margin:0});
    for(const p of chosen.continuations){const next=ppt.addSlide();addHeader(next,e.title+'（續）');sourceText(next,p.rows,total,s.sourceManual.kind==='procedure',p.pitch);}
    if(table)sourceProductTableSlides({...table,before:[]},e,total);
   }

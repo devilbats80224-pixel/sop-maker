@@ -424,7 +424,7 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
   if(!Array.isArray(s.photoRects)||!s.photoRects.length||!s.photoRects.every(inside)||!Array.isArray(s.captionMembers)||!s.captionMembers.length||!s.captionMembers.every(x=>inside(x.rect)))return null;
   const captions=s.captionMembers.map(m=>known.rows.find(r=>r.ordinal===m.ordinal&&r.sourceSHA===m.sourceSHA&&r.targetSHA===m.targetSHA&&r.evidenceSHA===m.evidenceSHA));if(!captions.every(Boolean))return null;
   const text=[...new Set(captions.filter(c=>c.route!=='accepted-linked-source-member').map(c=>c.translation))].join('\n');
-  return text?{rect:s.rect,sourceCaption:text,sourceCropProofSHA:evidenceSHA,captionMemberOrdinals:s.captionMembers.map(r=>r.ordinal)}:null;
+  return text?{rect:s.rect,sourceCaption:text,sourceCropProofSHA:evidenceSHA,teachingPhotoRects:s.photoRects,captionMemberOrdinals:s.captionMembers.map(r=>r.ordinal)}:null;
  }
  // Adjacent figures can share a caption region. Where both independently
  // verified figures explicitly belong to the same action, one original
@@ -437,8 +437,8 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
   if(!members.every(g=>g&&g.actions.length===1&&g.actions[0].page===known.page&&g.actions[0].ownerSourceSHA===group.ownerSourceSHA&&g.actions[0].number===group.number&&g.caption&&s.captionMembers.some(r=>r.ordinal===g.caption.ordinal&&r.sourceSHA===g.caption.sourceSHA&&r.targetSHA===g.caption.targetSHA&&r.evidenceSHA===g.caption.evidenceSHA))||members.map(g=>g.number).join('、')!==s.number)return null;
   const rs=members.map(g=>g.figureRect),l=Math.min(...rs.map(r=>r[0])),t=Math.min(...rs.map(r=>r[1])),r=Math.max(...rs.map(r=>r[0]+r[2])),b=Math.max(...rs.map(r=>r[1]+r[3])),base=[l,t,r-l,b-t];
   const proof=physicalFigurePresentation(known,'composite',s.key,base,s.edition,s.originalSHA);
-  const captions=members.map((g,i)=>({figure:g.number,text:proof?.sourceCaption.split('\n').find(t=>new RegExp('^圖\\s*'+g.number+'[：:]','u').test(t)),photoRect:s.photoRects[i]}));
-  return proof?{figure:s.number,sourcePage:s.page,key:'cross-composite-'+s.evidenceSHA,assetSHA:s.originalSHA,evidenceSHA:s.evidenceSHA,sourceSet:true,sourceNote:false,memberKeys:s.memberKeys,...proof,...(captions.every(c=>typeof c.text==='string'&&validRect(c.photoRect))?{captionAnchors:captions}:{})}:null;
+  const captions=members.map((g,i)=>({figure:g.number,assetSHA:g.assets?.length===1?g.assets[0].assetSHA:null,text:proof?.sourceCaption.split('\n').find(t=>new RegExp('^圖\\s*'+g.number+'[：:]','u').test(t)),photoRect:s.photoRects[i]}));
+  return proof?{figure:s.number,sourcePage:s.page,key:'cross-composite-'+s.evidenceSHA,assetSHA:s.originalSHA,evidenceSHA:s.evidenceSHA,sourceSet:true,sourceNote:false,memberKeys:s.memberKeys,...proof,teachingAssets:members.flatMap(g=>g.assets||[]),...(captions.every(c=>typeof c.text==='string'&&validRect(c.photoRect))?{captionAnchors:captions}:{})}:null;
  }
  // An independently verified unnumbered original UI photograph can
  // explain an existing source action without minting a new figure number,
@@ -515,7 +515,7 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    const originalPhotos=group.photos.filter(f=>!foreignFigures.some(g=>g.assets.some(a=>overlaps(f.rect,a.sourceRect)))).filter((f,i,all)=>all.findIndex(q=>q.figure===f.figure&&q.assetSHA===f.assetSHA&&JSON.stringify(q.rect)===JSON.stringify(f.rect))===i).sort(photoCompare);
    const localPhotos=reviewed?reviewed.photos:explicitFigure?.state==='bound'?[]:explicitFigure?.state==='held'||explicitFigure?.state==='prior-bound'?originalPhotos.filter(f=>explicitFigure.figures.includes(String(f.figure).toLowerCase())):figureProof?[{figure:figureProof.figures.map(f=>f.figure).join('、'),rect:figureProof.rect,assetSHA:figureProof.originalPageSHA,evidenceSHA:figureProof.evidenceSHA,sourceCaption:figureProof.figures.flatMap(f=>f.captionMembers.map(x=>known.rows.find(r=>r.ordinal===x.ordinal)?.translation)).filter(Boolean).join('\n')}]:originalPhotos;
    const sourcePhotos=localPhotos.map(f=>{const scope=physicalFigurePresentation(known,'local',group.ownerSourceSHA+':'+f.figure+':'+f.assetSHA,f.rect,known.exactProcedureBodyScopeEdition);return scope?{...f,...scope,...(f.sourceCaption?.startsWith('原廠來源比較')?{sourceCaption:'原廠來源比較（非操作步驟）：'+scope.sourceCaption}:{})}:f;});
-   const individuallyBoundCrossPhotos=(known.crossFigureProjection||[]).filter(g=>(g.kind==='explicit-original-figure'||g.kind==='explicit-original-figure-set')&&g.actions.some(a=>a.page===p&&a.ownerSourceSHA===group.ownerSourceSHA)).sort((a,b)=>{const order=explicitFigure?.figures||[],index=g=>order.findIndex(f=>f===g.number||g.figures?.includes(f));const ai=index(a),bi=index(b);return ai<0||bi<0?0:ai-bi;}).map(g=>({figure:g.number,sourcePage:g.page,key:'cross-figure-'+g.evidenceSHA,rect:g.figureRect,assetSHA:g.originalPageSHA,evidenceSHA:g.evidenceSHA,sourceCaption:g.captionText,sourceSet:g.kind==='explicit-original-figure-set',sourceNote:!!g.sourceNoteMembers?.length,...(g.page===p?physicalFigurePresentation(known,'cross',g.evidenceSHA,g.figureRect,g.edition,g.originalPageSHA)||{}:{})}));
+   const individuallyBoundCrossPhotos=(known.crossFigureProjection||[]).filter(g=>(g.kind==='explicit-original-figure'||g.kind==='explicit-original-figure-set')&&g.actions.some(a=>a.page===p&&a.ownerSourceSHA===group.ownerSourceSHA)).sort((a,b)=>{const order=explicitFigure?.figures||[],index=g=>order.findIndex(f=>f===g.number||g.figures?.includes(f));const ai=index(a),bi=index(b);return ai<0||bi<0?0:ai-bi;}).map(g=>({figure:g.number,sourcePage:g.page,key:'cross-figure-'+g.evidenceSHA,rect:g.figureRect,assetSHA:g.originalPageSHA,evidenceSHA:g.evidenceSHA,sourceCaption:g.captionText,teachingPhotoRects:g.assets.map(a=>a.sourceRect),teachingAssets:g.assets,sourceSet:g.kind==='explicit-original-figure-set',sourceNote:!!g.sourceNoteMembers?.length,...(g.page===p?physicalFigurePresentation(known,'cross',g.evidenceSHA,g.figureRect,g.edition,g.originalPageSHA)||{}:{})}));
    const composite=physicalCompositePresentation(known,group),sourceUI=physicalSourceUI(known,group),crossPhotos=[...(composite?[...individuallyBoundCrossPhotos.filter(f=>!composite.memberKeys.includes(f.evidenceSHA)),composite]:individuallyBoundCrossPhotos),...(sourceUI?[sourceUI]:[])];
    const missingFigures=missingExplicitSourceFigures(mark?.text,[...sourcePhotos,...crossPhotos].map(f=>f.figure)),explicitHold=explicitFigure?.state==='held'||missingFigures.length>0;
    const selectedRect=(bodyScope?.narrowCrop?bodyScope.rect:null)||(group.authoredComplete?group.rect:explicitFigure?.actionRect||figureProof?.actionRect||group.rect);
@@ -570,7 +570,7 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    sourceLines.push(...comparison.map(g=>'原廠來源比較（非現場操作／完成證明）：'+g.labels.map(l=>(l.role==='before'?'左圖：':'右圖：')+l.text).join('；')));
   }
   const composites=known.procedures.map(group=>physicalCompositePresentation(known,group)).filter(Boolean),memberKeys=new Set(composites.flatMap(g=>g.memberKeys));
-  const crossSourceFigures=[...(known.crossFigureProjection||[]).filter(g=>(g.kind==='explicit-original-figure'||g.kind==='explicit-original-figure-set')&&g.page===p&&!memberKeys.has(g.evidenceSHA)).map(g=>({key:'cross-figure-'+g.evidenceSHA,rect:physicalFigurePresentation(known,'cross',g.evidenceSHA,g.figureRect,g.edition,g.originalPageSHA)?.rect||g.figureRect})),...composites.map(g=>({key:g.key,rect:g.rect})),...known.procedures.map(g=>physicalSourceUI(known,g)).filter(Boolean).map(g=>({key:g.key,rect:g.rect}))];
+  const crossSourceFigures=[...(known.crossFigureProjection||[]).filter(g=>(g.kind==='explicit-original-figure'||g.kind==='explicit-original-figure-set')&&g.page===p&&!memberKeys.has(g.evidenceSHA)).map(g=>({key:'cross-figure-'+g.evidenceSHA,rect:physicalFigurePresentation(known,'cross',g.evidenceSHA,g.figureRect,g.edition,g.originalPageSHA)?.rect||g.figureRect,teachingAssets:g.assets})),...composites.map(g=>({key:g.key,rect:g.rect,teachingAssets:g.teachingAssets})),...known.procedures.map(g=>physicalSourceUI(known,g)).filter(Boolean).map(g=>({key:g.key,rect:g.rect}))];
   return {title:'原廠／公開手冊第 '+p+' 頁 · '+(comparison.length&&!procedures.length?'原文比較參考':role)+(known.heldCount?'（部分待核對）':''),note:referenceTable?tableReferenceNote(referenceTable):'原始手冊內容參考（非現場操作／完成證明）\n'+sourceLines.join('\n'),marks:[...marks,...comparisonMarks],procedures,summary,crossSourceFigures,documentConditions:known.documentConditions,sourceSummary:known.procedureContext?.sourceSummary||[],postProcedureReferences:known.postProcedureReferences||[],held:known.heldCount>0,...(referenceTable?{referenceTable}: {})};
 
  }
@@ -601,7 +601,7 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
      const draft=pageDraft(n,known,text);if(ref)draft.title=ref.id+' · '+draft.title;if(known&&!geometryCurrent&&draft.marks.length){
       const owners=scopedAuthoredOwners(known,sourceView);draft.marks=draft.marks.filter(m=>owners.has(m.sourceSHA));draft.procedures=draft.procedures.filter(g=>owners.has(g.ownerSourceSHA));draft.note+='\n［其餘未核對原文標記位置已保留原圖及來源譯文；不推定操作］';draft.held=true;
      }
-     const original=await render(page,n,draft);
+     const original=await render(page,n,draft,lib);
      pages.push({...original,...draft,sourceManual:{schema:'sop-manual-page-reference-v1',sourceSHA,page:n,pageCount:source.numPages,sourceId:ref?.id||null,imageSHA:original.sha,held:draft.held,sourceOnly:true,operationAuthority:false,automaticStore:false}});
      progress(n,source.numPages);
     }finally{page.cleanup?.();}
@@ -610,24 +610,33 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
   }finally{await loading.destroy();}
  }
  function cropPlans(draft){
-  return [...(draft.procedures||[]).flatMap(g=>[...(!g.rect.every((v,i)=>v===[0,0,1,1][i])?[{key:g.key+':body',rect:g.rect}]:[]),...g.photos.map((f,i)=>({key:g.key+':photo:'+i,rect:f.rect}))]),...(draft.crossSourceFigures||[])];
+  return [...(draft.procedures||[]).flatMap(g=>[...(!g.rect.every((v,i)=>v===[0,0,1,1][i])?[{key:g.key+':body',rect:g.rect}]:[]),...g.photos.map((f,i)=>({key:g.key+':photo:'+i,rect:f.rect,teachingAssets:f.teachingAssets}))]),...(draft.crossSourceFigures||[])];
  }
  function cropPixels(rect,w,h){const [x,y,a,b]=rect,snap=n=>Math.abs(n-Math.round(n))<=Number.EPSILON*Math.max(1,Math.abs(n))*2?Math.round(n):n,l=Math.max(0,Math.floor(snap(x*w))),t=Math.max(0,Math.floor(snap(y*h))),r=Math.min(w,Math.ceil(snap((x+a)*w))),bottom=Math.min(h,Math.ceil(snap((y+b)*h)));return {x:l,y:t,w:r-l,h:bottom-t};}
- async function renderPage(page,n,draft){
+ async function renderPage(page,n,draft,lib=null){
   const view=page.getViewport({scale:2}),canvas=document.createElement('canvas');canvas.width=Math.ceil(view.width);canvas.height=Math.ceil(view.height);
   const encode=async cv=>{const blob=await new Promise((yes,no)=>cv.toBlob(b=>b?yes(b):no(Error('PDF 頁面無法輸出')),'image/png'));return {sha:await sha(await blob.arrayBuffer()),data:await new Promise((yes,no)=>{const fr=new FileReader();fr.onload=()=>yes(fr.result);fr.onerror=()=>no(fr.error);fr.readAsDataURL(blob);}),w:cv.width,h:cv.height};};
   try{await page.render({canvas,canvasContext:canvas.getContext('2d'),viewport:view}).promise;
-   const original=await encode(canvas),crops={};
-   for(const q of cropPlans(draft)){const box=cropPixels(q.rect,canvas.width,canvas.height);if(box.w<1||box.h<1)continue;const cropped=document.createElement('canvas');cropped.width=box.w;cropped.height=box.h;try{cropped.getContext('2d').drawImage(canvas,box.x,box.y,box.w,box.h,0,0,box.w,box.h);crops[q.key]={...await encode(cropped),pixelRect:box};}finally{cropped.width=cropped.height=1;}}
+   const original=await encode(canvas),crops={},plans=cropPlans(draft),nativeAssets=new Map(),needed=plans.flatMap(q=>q.teachingAssets||[]);
+   if(needed.length)try{const list=await page.getOperatorList(),ops=(lib||await reader()).OPS;
+    for(const a of needed){if(nativeAssets.has(a.assetSHA)||!hex(a.assetSHA)||!hex(a.decodedRGBASHA))continue;const args=list.argsArray[a.operatorIndex];if(list.fnArray[a.operatorIndex]!==ops.paintImageXObject||!args)continue;
+     try{const pool=String(args[0]).startsWith('g_')?page.commonObjs:page.objs,im=pool.get(args[0]);if(!im||im.width!==args[1]||im.height!==args[2]||!(im.width>0&&im.height>0))continue;
+      const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;try{const ctx=cv.getContext('2d');if(im.bitmap)ctx.drawImage(im.bitmap,0,0);else if(im.kind===2||im.kind===3){const rgb=im.data,rgba=new Uint8ClampedArray(im.width*im.height*4);if(im.kind===3)rgba.set(rgb);else for(let j=0,k=0;k<rgba.length;j+=3,k+=4){rgba[k]=rgb[j];rgba[k+1]=rgb[j+1];rgba[k+2]=rgb[j+2];rgba[k+3]=255;}ctx.putImageData(new ImageData(rgba,im.width,im.height),0,0);}else continue;
+       const decoded=await sha(ctx.getImageData(0,0,cv.width,cv.height).data);if(decoded!==a.decodedRGBASHA)continue;nativeAssets.set(a.assetSHA,{...await encode(cv),assetSHA:a.assetSHA,decodedRGBASHA:decoded});
+      }finally{cv.width=cv.height=1;}
+     }catch{/* unverified browser-decoder variation falls back to exact source-photo boundary */}
+    }
+   }catch{/* original rendered page remains source; no separate source rerender */}
+   for(const q of plans){const box=cropPixels(q.rect,canvas.width,canvas.height);if(box.w<1||box.h<1)continue;const cropped=document.createElement('canvas');cropped.width=box.w;cropped.height=box.h;try{cropped.getContext('2d').drawImage(canvas,box.x,box.y,box.w,box.h,0,0,box.w,box.h);crops[q.key]={...await encode(cropped),pixelRect:box,...(q.teachingAssets?.some(a=>nativeAssets.has(a.assetSHA))?{teachingNative:[...new Set(q.teachingAssets.map(a=>a.assetSHA))].map(k=>nativeAssets.get(k)).filter(Boolean)}:{})};}finally{cropped.width=cropped.height=1;}}
    return {...original,crops};
   }finally{canvas.width=canvas.height=1;}
  }
  function addToDocument(doc,draft,C,index=doc.steps.length){
-  const added=[];
+  const added=[],storedNative=new Set([...doc.steps,...doc.trash].flatMap(s=>(s.sourceManual?.teachingNative||[]).map(n=>n.assetSHA)));
   const stamp=(step,row)=>{const m=C.addMark(step,row.rect,true);if(!m)return;m.text=row.text;if(Number.isSafeInteger(row.step)&&row.step>0){m.numberMode='custom';m.customNumber=row.step;}else m.numberMode='none';m.observed={source:'manual-pdf-source-reference',imageSHA:step.sha,sourceSHA:row.sourceSHA,targetSHA:row.targetSHA,detailSourceSHA:row.detailSourceSHA,detailTargetSHA:row.detailTargetSHA,detailMembers:row.detailMembers,printedStep:row.step,label:'原始手冊來源'};m.observed.manualGeometry=C.teachingSnapshot(m);};
-  const add=(page,asset,title,note,{kind='reference',number=null,marks=[],groupId=null,ownerSourceSHA=null,procedureHeld=false,procedureStepId=null,uiContext=false,captionAnchors=null}={})=>{
+  const add=(page,asset,title,note,{kind='reference',number=null,marks=[],groupId=null,ownerSourceSHA=null,procedureHeld=false,procedureStepId=null,uiContext=false,captionAnchors=null,teachingPhotoRects=null,teachingAssets=null}={})=>{
    const existing=doc.steps.find(s=>!C.isText(s)&&s.sha===asset?.sha);
-   const sourceManual={...page.sourceManual,kind,number,ownerSourceSHA,...(procedureStepId?{procedureStepId}:{}),...(kind==='procedure-photo'&&uiContext?{uiContext:true}:{}),...(kind==='procedure-photo'&&captionAnchors?{captionAnchors}:{}),...(kind==='procedure'?{procedureHeld}:{}),...(kind==='reference'?{summary:page.summary,...(page.referenceTable?{referenceTable:page.referenceTable}:{})}:{}),originalPageSHA:page.sha,imageSHA:asset?.sha??null,originalNote:note,...(asset?.pixelRect?{pixelRect:asset.pixelRect}:{})};
+   const sourceManual={...page.sourceManual,kind,number,ownerSourceSHA,...(procedureStepId?{procedureStepId}:{}),...(kind==='procedure-photo'&&uiContext?{uiContext:true}:{}),...(kind==='procedure-photo'&&captionAnchors?{captionAnchors}:{}),...(kind==='procedure-photo'&&teachingPhotoRects?{teachingPhotoRects}:{}),...(kind==='procedure-photo'&&teachingAssets?{teachingAssets}:{}),...(kind==='procedure'?{procedureHeld}:{}),...(kind==='reference'?{summary:page.summary,...(page.referenceTable?{referenceTable:page.referenceTable}:{})}:{}),originalPageSHA:page.sha,imageSHA:asset?.sha??null,originalNote:note,...(asset?.pixelRect?{pixelRect:asset.pixelRect}:{})};
    const sameSource=s=>{const m=s.sourceManual;return !!m&&m.sourceSHA===sourceManual.sourceSHA&&m.page===sourceManual.page&&m.kind===kind&&m.number===number&&m.ownerSourceSHA===ownerSourceSHA&&m.originalPageSHA===page.sha&&m.imageSHA===sourceManual.imageSHA&&(!m.procedureStepId||m.procedureStepId===procedureStepId);};
    const unrelatedRemoved=asset&&doc.trash.find(s=>!C.isText(s)&&s.sha===asset.sha),original=existing||unrelatedRemoved,m=original?.sourceManual,rect=asset?.pixelRect;
    const equalRect=(a,b)=>!!a&&!!b&&['x','y','w','h'].every(k=>a[k]===b[k]);
@@ -635,6 +644,7 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    // figure. Only its current exact physical source can be reused.
    const shared=kind==='procedure-photo'&&asset&&procedureStepId&&groupId&&original;
    const proven=shared&&m?.kind==='procedure-photo'&&m.sourceSHA===sourceManual.sourceSHA&&m.page===sourceManual.page&&m.originalPageSHA===page.sha&&m.imageSHA===asset.sha&&equalRect(m.pixelRect,rect)&&original.w===asset.w&&original.h===asset.h&&original.data===asset.data;
+   if(!shared&&kind==='procedure-photo'&&Array.isArray(asset?.teachingNative)){const unique=asset.teachingNative.filter(v=>!storedNative.has(v.assetSHA)&&storedNative.add(v.assetSHA));if(unique.length)sourceManual.teachingNative=unique;}
    const visualReference=shared?{assetStepId:proven?original.id:null,procedureStepId,width:asset.w,height:asset.h}:null;
    // An explicitly repeated import can restore this exact source occurrence
    // (as before), but export and another action never restore unrelated images.
@@ -670,6 +680,7 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    const safety=add(first,null,(first.sourceManual.sourceId||'原文')+' · 原廠全冊安全與前置條件','原廠全冊來源規定（非現場操作證明）\n'+lines.join('\n'),{kind:'review',ownerSourceSHA:global.evidenceSHA});
    if(safety&&safety.note===safety.sourceManual.originalNote)safety.sourceManual.coveredConditions=global.refs.map(r=>r.text);
   }
+  const photoCoordinates=(rs,image,original)=>rs&&image.pixelRect?rs.map(r=>[(r[0]*original.w-image.pixelRect.x)/image.pixelRect.w,(r[1]*original.h-image.pixelRect.y)/image.pixelRect.h,r[2]*original.w/image.pixelRect.w,r[3]*original.h/image.pixelRect.h]):null;
   for(const page of draft.pages){for(const g of page.procedures||[]){
    const whole=g.rect.every((v,i)=>v===[0,0,1,1][i]),crop=page.crops?.[g.key+':body']||(whole?{...page,pixelRect:{x:0,y:0,w:page.w,h:page.h}}:null),groupId=C.uid(),label=(page.sourceManual.sourceId||'原文')+' · '+(g.sectionTitle?g.sectionTitle.trim().replace(/[：:]\s*$/u,'')+' · ':'')+sourceLabel(g.number,g.sourceRole)+(g.sourceRole!=='indexed-source-step'?' · 第 '+page.sourceManual.page+' 頁':'')+(g.held?'（待核對）':''),marks=[];
    if(crop&&g.mark){const b=crop.pixelRect,r=g.mark.rect,x=(r.x*page.w-b.x)/b.w,y=(r.y*page.h-b.y)/b.h,w=r.w*page.w/b.w,h=r.h*page.h/b.h;if(x>=0&&y>=0&&x+w<=1.00001&&y+h<=1.00001)marks.push({...g.mark,rect:{x,y,w,h}});}
@@ -679,12 +690,12 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    const note=(g.mark?.text?g.mark.text+'\n':'')+g.note+([...missingCross,...missingLocal].length?'\n'+[...missingCross,...missingLocal].join('\n'):'');
    const step=add(page,crop,label,note,{kind:'procedure',number:g.number,ownerSourceSHA:g.ownerSourceSHA,marks,groupId:crop?groupId:null,procedureHeld:g.held||missingCross.length>0||missingLocal.length>0});
    if(!step)continue;
-   for(const [i,f] of g.photos.entries()){const image=page.crops?.[g.key+':photo:'+i];if(image)add(page,image,'原廠圖 '+f.figure,f.sourceCaption||'確切原廠圖像參考。',{kind:'procedure-photo',number:g.number,groupId:step.groupId??null,procedureStepId:step.id,ownerSourceSHA:f.sourceCaption?g.ownerSourceSHA:null});}
+   for(const [i,f] of g.photos.entries()){const image=page.crops?.[g.key+':photo:'+i];if(image)add(page,image,'原廠圖 '+f.figure,f.sourceCaption||'確切原廠圖像參考。',{kind:'procedure-photo',number:g.number,groupId:step.groupId??null,procedureStepId:step.id,ownerSourceSHA:f.sourceCaption?g.ownerSourceSHA:null,teachingPhotoRects:photoCoordinates(f.teachingPhotoRects||[f.rect],image,page),teachingAssets:f.teachingAssets});}
    for(const {f,original} of crossRefs){
     const image=original?.crops?.[f.key];
     if(image){
      const sourceMarks=[];if(f.sourceUI&&f.sourceMark&&image.pixelRect){const b=image.pixelRect,r=f.sourceMark.rect,x=(r.x*original.w-b.x)/b.w,y=(r.y*original.h-b.y)/b.h,w=r.w*original.w/b.w,h=r.h*original.h/b.h;if(x>=0&&y>=0&&x+w<=1.00001&&y+h<=1.00001)sourceMarks.push({...f.sourceMark,rect:{x,y,w,h}});}
-     add(original,image,f.sourceUI?'原廠介面參考':'原廠圖 '+f.figure,(f.sourceNote?'同一步驟原文 NOTE 補充：\n':'')+(f.sourceCaption||'確切原廠圖像參考。')+(f.sourcePage!==page.sourceManual.page?'\n（原文第 '+f.sourcePage+' 頁）':''),{kind:'procedure-photo',number:g.number,groupId:step.groupId??null,procedureStepId:step.id,ownerSourceSHA:g.ownerSourceSHA,marks:sourceMarks,uiContext:f.sourceUI===true,captionAnchors:f.captionAnchors&&image.pixelRect?f.captionAnchors.map(c=>({...c,photoRect:[(c.photoRect[0]*original.w-image.pixelRect.x)/image.pixelRect.w,(c.photoRect[1]*original.h-image.pixelRect.y)/image.pixelRect.h,c.photoRect[2]*original.w/image.pixelRect.w,c.photoRect[3]*original.h/image.pixelRect.h]})):null});
+     add(original,image,f.sourceUI?'原廠介面參考':'原廠圖 '+f.figure,(f.sourceNote?'同一步驟原文 NOTE 補充：\n':'')+(f.sourceCaption||'確切原廠圖像參考。')+(f.sourcePage!==page.sourceManual.page?'\n（原文第 '+f.sourcePage+' 頁）':''),{kind:'procedure-photo',number:g.number,groupId:step.groupId??null,procedureStepId:step.id,ownerSourceSHA:g.ownerSourceSHA,marks:sourceMarks,uiContext:f.sourceUI===true,teachingPhotoRects:photoCoordinates(f.teachingPhotoRects,image,original),teachingAssets:f.teachingAssets,captionAnchors:f.captionAnchors&&image.pixelRect?f.captionAnchors.map(c=>({...c,photoRect:[(c.photoRect[0]*original.w-image.pixelRect.x)/image.pixelRect.w,(c.photoRect[1]*original.h-image.pixelRect.y)/image.pixelRect.h,c.photoRect[2]*original.w/image.pixelRect.w,c.photoRect[3]*original.h/image.pixelRect.h]})):null});
     }
    }
   }
@@ -779,5 +790,43 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    }}
   return {...doc,title,steps};
  }
- const api={readCatalog,loadCatalog:catalog,pageDraft,scopedAuthoredOwners,open,renderPage,cropPlans,cropPixels,addToDocument,exportProjection,validateExportProjection,sha};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopManualPdfDraft=api;
+ // Teaching output is a transient presentation, not a new stored source
+ // or learning authority. Full editable evidence and original source images
+ // stay in the document/roundtrip path. Only source-owned actual photographs
+ // are cropped; the native English command is never an instruction image.
+ async function teachingProjection(doc,C,{crop,nativePhoto,includeAppendix=false}={}){
+  const steps=[],groups=new Map(doc.steps.filter(s=>s.sourceManual?.kind==='procedure').map(s=>[s.id,s.groupId||'teaching-'+s.id])),nativeByAsset=new Map(doc.steps.flatMap(s=>(s.sourceManual?.teachingNative||[]).map(n=>[n.assetSHA,n])));for(const s of doc.steps){const a=s.sourceManual;if(!a){steps.push(s);continue;}
+   if(a.kind==='procedure'){
+    if(s.marks.some(m=>m.observed?.source!=='manual-pdf-source-reference')){steps.push(s);continue;}
+    const mark=s.marks.find(m=>C.annotationHasText(m)),action=mark?C.annotationActionText(s.marks,s.marks.indexOf(mark)):'';const note=C.sourceProcedurePresentationNote(s)||'',prefix=/^原廠手冊第 \d+ 頁 · [^\n]+（非現場操作證明）\n?/u,rest=note.replace(prefix,'').trim(),title=s.title.replace(/^([^·]+ · )/u,'').replace(/原文步驟/u,'步驟');
+    const {data,sha,w,h,sourceRowPanel,...body}=s;steps.push({...body,groupId:groups.get(s.id),kind:'text',title,note:[action,rest].filter(Boolean).join('\n'),marks:[],sourceManual:{...a,teachingAction:action,teachingCitation:'原廠手冊第 '+a.page+' 頁',teachingOnly:true}});continue;
+   }
+   if(a.kind==='procedure-photo'&&s.kind!=='text'){
+    if(a.uiContext===true){steps.push({...s,groupId:groups.get(a.procedureStepId)||s.groupId,note:s.note===a.originalNote?'':s.note,sourceManual:{...a,teachingOnly:true}});continue;}
+    if(s.marks.some(m=>m.observed?.source!=='manual-pdf-source-reference')||s.note!==a.originalNote){steps.push(s);continue;}
+    const captions=Array.isArray(a.captionAnchors)&&a.captionAnchors.length&&s.note===a.originalNote?a.captionAnchors:null,rects=captions?captions.map(c=>c.photoRect):a.teachingPhotoRects;
+    if(!Array.isArray(rects)||!rects.length){const {data,sha,w,h,sourceRowPanel,...body}=s;steps.push({...body,groupId:groups.get(a.procedureStepId)||s.groupId,kind:'text',marks:[],note:[s.note,'［原圖個別邊界未核對；完整來源保留於附錄］'].filter(Boolean).join('\n'),sourceManual:{...a,teachingOnly:true}});continue;}
+    for(const [i,r] of rects.entries()){
+     const [x,y,w,h]=r,box=cropPixels([Math.max(0,x),Math.max(0,y),Math.min(1,x+w)-Math.max(0,x),Math.min(1,y+h)-Math.max(0,y)],s.w,s.h);
+     if(!box.w||!box.h||!Number.isFinite(box.x+box.y+box.w+box.h))throw Error('原廠個別圖片邊界無法確認');
+     const ref=(a.teachingAssets||[]).find(v=>v.assetSHA===captions?.[i]?.assetSHA)||(a.teachingAssets||[])[i],payload=nativeByAsset.get(ref?.assetSHA),native=payload||ref&&nativePhoto&&await nativePhoto(ref);
+     let nativeOK=native&&native.assetSHA===ref?.assetSHA&&native.decodedRGBASHA===ref.decodedRGBASHA&&hex(native.sha)&&native.w>0&&native.h>0&&/^data:image\/(?:jpeg|png);base64,/u.test(native.data);if(nativeOK)try{nativeOK=await sha(await (await fetch(native.data)).arrayBuffer())===native.sha;}catch{nativeOK=false;}
+     const image=nativeOK?native:box.x===0&&box.y===0&&box.w===s.w&&box.h===s.h?{data:s.data,sha:s.sha,w:s.w,h:s.h}:await crop(s,box);
+     if(!image||!nativeOK&&(image.w!==box.w||image.h!==box.h)||!hex(image.sha))throw Error('原廠個別圖片尺寸不符');
+     const caption=captions?.[i]?.text||(!i?s.note:''),figure=captions?.[i]?.figure;
+     steps.push({...s,...image,groupId:groups.get(a.procedureStepId)||s.groupId,id:rects.length===1?s.id:s.id+'-teaching-photo-'+i,title:figure?'原圖 '+figure:rects.length>1?s.title+'（'+(i+1)+'）':s.title,note:caption,marks:[],sourceManual:{...a,teachingOnly:true,teachingCaption:caption,teachingOriginalCropSHA:s.sha,teachingCropBox:box,...(nativeOK?{teachingNativeAssetSHA:ref.assetSHA,teachingDecodedRGBASHA:ref.decodedRGBASHA}:{}),originalNote:caption}});
+    }continue;
+   }
+   if(a.kind==='review'&&s.id.startsWith('source-review-')){
+    const note=(s.note||'').replace(/^原廠原始程序及安全條件參考，不代表現場已執行。\n?/u,'').replace(/\n?完整原始頁面（[^\n]*?）保留於編輯器來源附錄；需核對實際原圖、規格及其他原文時可勾選一併匯出。$/u,'').trim();
+    if(note)steps.push({...s,title:s.title.endsWith('來源安全與待核對事項')?'操作前安全與待核對事項':s.title,note});continue;
+   }
+   if(a.kind==='reference'&&!includeAppendix){
+    if(a.referenceTable?.tableKind==='comparison'){const {data,sha,w,h,sourceRowPanel,...body}=s;steps.push({...body,kind:'text',marks:[]});}continue;
+   }
+   steps.push(s);
+  }
+  return {...doc,steps,manualTeachingProjection:true};
+ }
+ const api={readCatalog,loadCatalog:catalog,pageDraft,scopedAuthoredOwners,open,renderPage,cropPlans,cropPixels,addToDocument,exportProjection,teachingProjection,validateExportProjection,sha};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopManualPdfDraft=api;
 })(globalThis);
