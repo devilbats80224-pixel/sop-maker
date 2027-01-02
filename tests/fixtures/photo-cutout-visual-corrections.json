@@ -1,0 +1,4812 @@
+[
+  {
+    "lane": "desktop",
+    "source": "c644f22e66ff64adc681d9e24006547c2d37f3e3b8905ae73547cb04f449dea7",
+    "step": {
+      "sha": "c644f22e66ff64adc681d9e24006547c2d37f3e3b8905ae73547cb04f449dea7",
+      "w": 1360,
+      "h": 1000,
+      "marks": [
+        {
+          "id": "1b2fac4a-2c2f-4a3e-abcb-66342c148968",
+          "rect": {
+            "x": 0.5303970588235294,
+            "y": 0.26081031250000003,
+            "w": 0.26748529411764704,
+            "h": 0.39377
+          },
+          "text": "點主體（示例位置）",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.4577426470588235,
+            "y": 0.17950631250000004,
+            "w": 0.4127941176470588,
+            "h": 0.07226,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "點主體（示例位置）",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "c644f22e66ff64adc681d9e24006547c2d37f3e3b8905ae73547cb04f449dea7:ui-function-v1:photo-cutout-full-desktop-current-synthetic-ai-edit-export:photo-cutout-desktop-010:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-010",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "在前景畫布點主體，不是點背景。此圖是實際 AI 已完成後的畫面；核對主體及格紋透明區。",
+            "functionOriginal": "點主體（示例位置）",
+            "functionImageSHA": "c644f22e66ff64adc681d9e24006547c2d37f3e3b8905ae73547cb04f449dea7",
+            "functionGeometry": "{\"text\":\"點主體（示例位置）\",\"rect\":{\"x\":0.5303970588235294,\"y\":0.26081031250000003,\"w\":0.26748529411764704,\"h\":0.39377},\"label\":{\"x\":0.4577426470588235,\"y\":0.17950631250000004,\"w\":0.4127941176470588,\"h\":0.07226,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "dd570771-da4c-441e-9b7f-993977ac4d35",
+          "rect": {
+            "x": 0.3492647058823529,
+            "y": 0.776328125,
+            "w": 0.6235294117647059,
+            "h": 0.02
+          },
+          "text": "AI 主體分割完成",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.46338235294117647,
+            "y": 0.695024125,
+            "w": 0.39529411764705885,
+            "h": 0.07226,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "AI 主體分割完成",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "c644f22e66ff64adc681d9e24006547c2d37f3e3b8905ae73547cb04f449dea7:ui-function-v1:photo-cutout-full-desktop-current-synthetic-ai-edit-export:photo-cutout-desktop-010:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-010",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "確認畫面顯示依主體重新建立遮罩；不代表任何照片一定完全去乾淨，髮絲可再微修。",
+            "functionOriginal": "AI 主體分割完成",
+            "functionImageSHA": "c644f22e66ff64adc681d9e24006547c2d37f3e3b8905ae73547cb04f449dea7",
+            "functionGeometry": "{\"text\":\"AI 主體分割完成\",\"rect\":{\"x\":0.3492647058823529,\"y\":0.776328125,\"w\":0.6235294117647059,\"h\":0.02},\"label\":{\"x\":0.46338235294117647,\"y\":0.695024125,\"w\":0.39529411764705885,\"h\":0.07226,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-010",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：本機 AI 主體分割",
+        "imageSHA": "c644f22e66ff64adc681d9e24006547c2d37f3e3b8905ae73547cb04f449dea7",
+        "protectedRegions": [
+          {
+            "x": 0.5303970588235294,
+            "y": 0.26081031250000003,
+            "w": 0.26748529411764704,
+            "h": 0.39377
+          },
+          {
+            "x": 0.3492647058823529,
+            "y": 0.776328125,
+            "w": 0.6235294117647059,
+            "h": 0.02
+          },
+          {
+            "x": 0.3748823529411765,
+            "y": 0.4084740625,
+            "w": 0.0870882352941176,
+            "h": 0.25225890625
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.5303970588235294,
+              "y": 0.26081031250000003,
+              "w": 0.26748529411764704,
+              "h": 0.39377
+            },
+            {
+              "x": 0.3492647058823529,
+              "y": 0.776328125,
+              "w": 0.6235294117647059,
+              "h": 0.02
+            },
+            {
+              "x": 0.3748823529411765,
+              "y": 0.4084740625,
+              "w": 0.0870882352941176,
+              "h": 0.25225890625
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "點主體（示例位置）",
+            "rect": {
+              "x": 0.5303970588235294,
+              "y": 0.26081031250000003,
+              "w": 0.26748529411764704,
+              "h": 0.39377
+            },
+            "instruction": "在前景畫布點主體，不是點背景。此圖是實際 AI 已完成後的畫面；核對主體及格紋透明區。"
+          },
+          {
+            "text": "AI 主體分割完成",
+            "rect": {
+              "x": 0.3492647058823529,
+              "y": 0.776328125,
+              "w": 0.6235294117647059,
+              "h": 0.02
+            },
+            "instruction": "確認畫面顯示依主體重新建立遮罩；不代表任何照片一定完全去乾淨，髮絲可再微修。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-desktop-05-ai"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-010",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：本機 AI 主體分割",
+        "imageSHA": "c644f22e66ff64adc681d9e24006547c2d37f3e3b8905ae73547cb04f449dea7",
+        "protectedRegions": [
+          {
+            "x": 0.5303970588235294,
+            "y": 0.322336875,
+            "w": 0.26748529411764704,
+            "h": 0.33224343749999996
+          },
+          {
+            "x": 0.3492647058823529,
+            "y": 0.776328125,
+            "w": 0.6235294117647059,
+            "h": 0.02
+          },
+          {
+            "x": 0.3748823529411765,
+            "y": 0.4084740625,
+            "w": 0.0870882352941176,
+            "h": 0.25225890625
+          },
+          {
+            "x": 0.38918970588235297,
+            "y": 0.202360078125,
+            "w": 0.5175529411764707,
+            "h": 0.118746265625
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.5303970588235294,
+              "y": 0.322336875,
+              "w": 0.26748529411764704,
+              "h": 0.33224343749999996
+            },
+            {
+              "x": 0.3492647058823529,
+              "y": 0.776328125,
+              "w": 0.6235294117647059,
+              "h": 0.02
+            },
+            {
+              "x": 0.3748823529411765,
+              "y": 0.4084740625,
+              "w": 0.0870882352941176,
+              "h": 0.25225890625
+            },
+            {
+              "x": 0.38918970588235297,
+              "y": 0.202360078125,
+              "w": 0.5175529411764707,
+              "h": 0.118746265625
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "點主體（示例位置）",
+            "rect": {
+              "x": 0.5303970588235294,
+              "y": 0.322336875,
+              "w": 0.26748529411764704,
+              "h": 0.33224343749999996
+            },
+            "instruction": "在前景畫布點主體，不是點背景。此圖是實際 AI 已完成後的畫面；核對主體及格紋透明區。",
+            "sourceOwnerRelocation": {
+              "kind": "exact-visible-current-subject-below-mode-ribbon",
+              "sourceFrameSHA": "c644f22e66ff64adc681d9e24006547c2d37f3e3b8905ae73547cb04f449dea7",
+              "priorRect": {
+                "x": 0.5303970588235294,
+                "y": 0.26081031250000003,
+                "w": 0.26748529411764704,
+                "h": 0.39377
+              },
+              "ownerRect": {
+                "x": 0.5303970588235294,
+                "y": 0.322336875,
+                "w": 0.26748529411764704,
+                "h": 0.33224343749999996
+              },
+              "proof": {
+                "kind": "actual-visible-source-role",
+                "sourceFrameSHA": "c644f22e66ff64adc681d9e24006547c2d37f3e3b8905ae73547cb04f449dea7",
+                "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+                "sourceCropSHA": "48889129c7963b7d1afcd20a8749d0191c6c70d50519ea0768ca81d2cfce567c"
+              }
+            }
+          },
+          {
+            "text": "AI 主體分割完成",
+            "rect": {
+              "x": 0.3492647058823529,
+              "y": 0.776328125,
+              "w": 0.6235294117647059,
+              "h": 0.02
+            },
+            "instruction": "確認畫面顯示依主體重新建立遮罩；不代表任何照片一定完全去乾淨，髮絲可再微修。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-desktop-05-ai"
+      },
+      "marks": [
+        {
+          "id": "1b2fac4a-2c2f-4a3e-abcb-66342c148968",
+          "rect": {
+            "x": 0.5303970588235294,
+            "y": 0.322336875,
+            "w": 0.26748529411764704,
+            "h": 0.33224343749999996
+          },
+          "text": "點主體（示例位置）",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.4577426470588235,
+            "y": 0.6636243125000001,
+            "w": 0.4127941176470588,
+            "h": 0.07226,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "點主體（示例位置）",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "c644f22e66ff64adc681d9e24006547c2d37f3e3b8905ae73547cb04f449dea7:ui-function-v1:photo-cutout-full-desktop-current-synthetic-ai-edit-export:photo-cutout-desktop-010:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-010",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "在前景畫布點主體，不是點背景。此圖是實際 AI 已完成後的畫面；核對主體及格紋透明區。",
+            "functionOriginal": "點主體（示例位置）",
+            "functionImageSHA": "c644f22e66ff64adc681d9e24006547c2d37f3e3b8905ae73547cb04f449dea7",
+            "functionGeometry": "{\"text\":\"點主體（示例位置）\",\"rect\":{\"x\":0.5303970588235294,\"y\":0.322336875,\"w\":0.26748529411764704,\"h\":0.33224343749999996},\"label\":{\"x\":0.4577426470588235,\"y\":0.6636243125000001,\"w\":0.4127941176470588,\"h\":0.07226,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "dd570771-da4c-441e-9b7f-993977ac4d35",
+          "rect": {
+            "x": 0.3492647058823529,
+            "y": 0.776328125,
+            "w": 0.6235294117647059,
+            "h": 0.02
+          },
+          "text": "AI 主體分割完成",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.46338235294117647,
+            "y": 0.8053721250000001,
+            "w": 0.39529411764705885,
+            "h": 0.07226,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "AI 主體分割完成",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "c644f22e66ff64adc681d9e24006547c2d37f3e3b8905ae73547cb04f449dea7:ui-function-v1:photo-cutout-full-desktop-current-synthetic-ai-edit-export:photo-cutout-desktop-010:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-010",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "確認畫面顯示依主體重新建立遮罩；不代表任何照片一定完全去乾淨，髮絲可再微修。",
+            "functionOriginal": "AI 主體分割完成",
+            "functionImageSHA": "c644f22e66ff64adc681d9e24006547c2d37f3e3b8905ae73547cb04f449dea7",
+            "functionGeometry": "{\"text\":\"AI 主體分割完成\",\"rect\":{\"x\":0.3492647058823529,\"y\":0.776328125,\"w\":0.6235294117647059,\"h\":0.02},\"label\":{\"x\":0.46338235294117647,\"y\":0.8053721250000001,\"w\":0.39529411764705885,\"h\":0.07226,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "title": "進階：本機 AI 主體分割",
+      "sourceTopicId": "photo-cutout-desktop-05-ai"
+    },
+    "priorTitle": "進階：本機 AI 主體分割",
+    "priorTopic": "photo-cutout-desktop-05-ai",
+    "ctxChanged": true,
+    "targetsChanged": true,
+    "topicChanged": false,
+    "needs": true,
+    "bad": [
+      "點主體（示例位置）"
+    ]
+  },
+  {
+    "lane": "desktop",
+    "source": "66d8d50204c8e3c9074238768200f0cf14a992691d7bb709021aac43e2e99fa1",
+    "step": {
+      "sha": "66d8d50204c8e3c9074238768200f0cf14a992691d7bb709021aac43e2e99fa1",
+      "w": 1360,
+      "h": 1000,
+      "marks": [
+        {
+          "id": "ae39d67a-52d5-40e2-bd5b-e9aa490e8c57",
+          "rect": {
+            "x": 0.5303970588235294,
+            "y": 0.2308103125,
+            "w": 0.26748529411764704,
+            "h": 0.39377
+          },
+          "text": "沿主體描一小段",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.49274264705882354,
+            "y": 0.14950631250000002,
+            "w": 0.3427941176470588,
+            "h": 0.07226,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "沿主體描一小段",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "66d8d50204c8e3c9074238768200f0cf14a992691d7bb709021aac43e2e99fa1:ui-function-v1:photo-cutout-full-desktop-current-synthetic-ai-edit-export:photo-cutout-desktop-012:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-012",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "在主體範圍內拖曳一小段，放開才啟動分割。",
+            "functionOriginal": "沿主體描一小段",
+            "functionImageSHA": "66d8d50204c8e3c9074238768200f0cf14a992691d7bb709021aac43e2e99fa1",
+            "functionGeometry": "{\"text\":\"沿主體描一小段\",\"rect\":{\"x\":0.5303970588235294,\"y\":0.2308103125,\"w\":0.26748529411764704,\"h\":0.39377},\"label\":{\"x\":0.49274264705882354,\"y\":0.14950631250000002,\"w\":0.3427941176470588,\"h\":0.07226,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "c6744dc0-4e94-434f-8c23-a6db78d227d4",
+          "rect": {
+            "x": 0.3492647058823529,
+            "y": 0.746328125,
+            "w": 0.6235294117647059,
+            "h": 0.02
+          },
+          "text": "AI 畫線分割完成",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.46338235294117647,
+            "y": 0.665024125,
+            "w": 0.39529411764705885,
+            "h": 0.07226,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "AI 畫線分割完成",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "66d8d50204c8e3c9074238768200f0cf14a992691d7bb709021aac43e2e99fa1:ui-function-v1:photo-cutout-full-desktop-current-synthetic-ai-edit-export:photo-cutout-desktop-012:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-012",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "核對依已畫主體路徑重新建立遮罩的實際提示，必要時手動修補。",
+            "functionOriginal": "AI 畫線分割完成",
+            "functionImageSHA": "66d8d50204c8e3c9074238768200f0cf14a992691d7bb709021aac43e2e99fa1",
+            "functionGeometry": "{\"text\":\"AI 畫線分割完成\",\"rect\":{\"x\":0.3492647058823529,\"y\":0.746328125,\"w\":0.6235294117647059,\"h\":0.02},\"label\":{\"x\":0.46338235294117647,\"y\":0.665024125,\"w\":0.39529411764705885,\"h\":0.07226,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-012",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：本機 AI 主體分割",
+        "imageSHA": "66d8d50204c8e3c9074238768200f0cf14a992691d7bb709021aac43e2e99fa1",
+        "protectedRegions": [
+          {
+            "x": 0.5303970588235294,
+            "y": 0.2308103125,
+            "w": 0.26748529411764704,
+            "h": 0.39377
+          },
+          {
+            "x": 0.3492647058823529,
+            "y": 0.746328125,
+            "w": 0.6235294117647059,
+            "h": 0.02
+          },
+          {
+            "x": 0.3748823529411765,
+            "y": 0.3784740625,
+            "w": 0.0870882352941176,
+            "h": 0.25225890625
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.5303970588235294,
+              "y": 0.2308103125,
+              "w": 0.26748529411764704,
+              "h": 0.39377
+            },
+            {
+              "x": 0.3492647058823529,
+              "y": 0.746328125,
+              "w": 0.6235294117647059,
+              "h": 0.02
+            },
+            {
+              "x": 0.3748823529411765,
+              "y": 0.3784740625,
+              "w": 0.0870882352941176,
+              "h": 0.25225890625
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "沿主體描一小段",
+            "rect": {
+              "x": 0.5303970588235294,
+              "y": 0.2308103125,
+              "w": 0.26748529411764704,
+              "h": 0.39377
+            },
+            "instruction": "在主體範圍內拖曳一小段，放開才啟動分割。"
+          },
+          {
+            "text": "AI 畫線分割完成",
+            "rect": {
+              "x": 0.3492647058823529,
+              "y": 0.746328125,
+              "w": 0.6235294117647059,
+              "h": 0.02
+            },
+            "instruction": "核對依已畫主體路徑重新建立遮罩的實際提示，必要時手動修補。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-desktop-05-ai"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-012",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：本機 AI 主體分割",
+        "imageSHA": "66d8d50204c8e3c9074238768200f0cf14a992691d7bb709021aac43e2e99fa1",
+        "protectedRegions": [
+          {
+            "x": 0.5303970588235294,
+            "y": 0.292336875,
+            "w": 0.26748529411764704,
+            "h": 0.33224343749999996
+          },
+          {
+            "x": 0.3492647058823529,
+            "y": 0.746328125,
+            "w": 0.6235294117647059,
+            "h": 0.02
+          },
+          {
+            "x": 0.3748823529411765,
+            "y": 0.3784740625,
+            "w": 0.0870882352941176,
+            "h": 0.25225890625
+          },
+          {
+            "x": 0.38918970588235297,
+            "y": 0.172360078125,
+            "w": 0.5175529411764707,
+            "h": 0.118746265625
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.5303970588235294,
+              "y": 0.292336875,
+              "w": 0.26748529411764704,
+              "h": 0.33224343749999996
+            },
+            {
+              "x": 0.3492647058823529,
+              "y": 0.746328125,
+              "w": 0.6235294117647059,
+              "h": 0.02
+            },
+            {
+              "x": 0.3748823529411765,
+              "y": 0.3784740625,
+              "w": 0.0870882352941176,
+              "h": 0.25225890625
+            },
+            {
+              "x": 0.38918970588235297,
+              "y": 0.172360078125,
+              "w": 0.5175529411764707,
+              "h": 0.118746265625
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "沿主體描一小段",
+            "rect": {
+              "x": 0.5303970588235294,
+              "y": 0.292336875,
+              "w": 0.26748529411764704,
+              "h": 0.33224343749999996
+            },
+            "instruction": "在主體範圍內拖曳一小段，放開才啟動分割。",
+            "sourceOwnerRelocation": {
+              "kind": "exact-visible-current-subject-below-mode-ribbon",
+              "sourceFrameSHA": "66d8d50204c8e3c9074238768200f0cf14a992691d7bb709021aac43e2e99fa1",
+              "priorRect": {
+                "x": 0.5303970588235294,
+                "y": 0.2308103125,
+                "w": 0.26748529411764704,
+                "h": 0.39377
+              },
+              "ownerRect": {
+                "x": 0.5303970588235294,
+                "y": 0.292336875,
+                "w": 0.26748529411764704,
+                "h": 0.33224343749999996
+              },
+              "proof": {
+                "kind": "actual-visible-source-role",
+                "sourceFrameSHA": "66d8d50204c8e3c9074238768200f0cf14a992691d7bb709021aac43e2e99fa1",
+                "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+                "sourceCropSHA": "a46c809f941cae8a296e4f8e16a83cce212c753b11606509fdf982f4bb3b9704"
+              }
+            }
+          },
+          {
+            "text": "AI 畫線分割完成",
+            "rect": {
+              "x": 0.3492647058823529,
+              "y": 0.746328125,
+              "w": 0.6235294117647059,
+              "h": 0.02
+            },
+            "instruction": "核對依已畫主體路徑重新建立遮罩的實際提示，必要時手動修補。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-desktop-05-ai"
+      },
+      "marks": [
+        {
+          "id": "ae39d67a-52d5-40e2-bd5b-e9aa490e8c57",
+          "rect": {
+            "x": 0.5303970588235294,
+            "y": 0.292336875,
+            "w": 0.26748529411764704,
+            "h": 0.33224343749999996
+          },
+          "text": "沿主體描一小段",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.49274264705882354,
+            "y": 0.6336243125000001,
+            "w": 0.3427941176470588,
+            "h": 0.07226,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "沿主體描一小段",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "66d8d50204c8e3c9074238768200f0cf14a992691d7bb709021aac43e2e99fa1:ui-function-v1:photo-cutout-full-desktop-current-synthetic-ai-edit-export:photo-cutout-desktop-012:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-012",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "在主體範圍內拖曳一小段，放開才啟動分割。",
+            "functionOriginal": "沿主體描一小段",
+            "functionImageSHA": "66d8d50204c8e3c9074238768200f0cf14a992691d7bb709021aac43e2e99fa1",
+            "functionGeometry": "{\"text\":\"沿主體描一小段\",\"rect\":{\"x\":0.5303970588235294,\"y\":0.292336875,\"w\":0.26748529411764704,\"h\":0.33224343749999996},\"label\":{\"x\":0.49274264705882354,\"y\":0.6336243125000001,\"w\":0.3427941176470588,\"h\":0.07226,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "c6744dc0-4e94-434f-8c23-a6db78d227d4",
+          "rect": {
+            "x": 0.3492647058823529,
+            "y": 0.746328125,
+            "w": 0.6235294117647059,
+            "h": 0.02
+          },
+          "text": "AI 畫線分割完成",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.46338235294117647,
+            "y": 0.7753721250000001,
+            "w": 0.39529411764705885,
+            "h": 0.07226,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "AI 畫線分割完成",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "66d8d50204c8e3c9074238768200f0cf14a992691d7bb709021aac43e2e99fa1:ui-function-v1:photo-cutout-full-desktop-current-synthetic-ai-edit-export:photo-cutout-desktop-012:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-012",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "核對依已畫主體路徑重新建立遮罩的實際提示，必要時手動修補。",
+            "functionOriginal": "AI 畫線分割完成",
+            "functionImageSHA": "66d8d50204c8e3c9074238768200f0cf14a992691d7bb709021aac43e2e99fa1",
+            "functionGeometry": "{\"text\":\"AI 畫線分割完成\",\"rect\":{\"x\":0.3492647058823529,\"y\":0.746328125,\"w\":0.6235294117647059,\"h\":0.02},\"label\":{\"x\":0.46338235294117647,\"y\":0.7753721250000001,\"w\":0.39529411764705885,\"h\":0.07226,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "title": "進階：本機 AI 主體分割",
+      "sourceTopicId": "photo-cutout-desktop-05-ai"
+    },
+    "priorTitle": "進階：本機 AI 主體分割",
+    "priorTopic": "photo-cutout-desktop-05-ai",
+    "ctxChanged": true,
+    "targetsChanged": true,
+    "topicChanged": false,
+    "needs": true,
+    "bad": [
+      "沿主體描一小段"
+    ]
+  },
+  {
+    "lane": "desktop",
+    "source": "6e064691189df1c1180a23ffe462b0f8d1fcaeb00d54d644a3a4f19f3d24aefe",
+    "step": {
+      "sha": "6e064691189df1c1180a23ffe462b0f8d1fcaeb00d54d644a3a4f19f3d24aefe",
+      "w": 1360,
+      "h": 1000,
+      "marks": [
+        {
+          "id": "6aeeef45-7839-46bb-a981-cb313398bb6f",
+          "rect": {
+            "x": 0.5988235294117648,
+            "y": 0.3138634375,
+            "w": 0.12441176470588222,
+            "h": 0.17842703124999998
+          },
+          "text": "擦除實際效果",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.5071323529411764,
+            "y": 0.50133446875,
+            "w": 0.30779411764705883,
+            "h": 0.07226,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "擦除實際效果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "6e064691189df1c1180a23ffe462b0f8d1fcaeb00d54d644a3a4f19f3d24aefe:ui-function-v1:photo-cutout-full-desktop-current-synthetic-ai-edit-export:photo-cutout-desktop-014:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-014",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "本合成示例刻意擦主體中央，確認擦到的位置變透明；正常修圖只擦不要的部分。",
+            "functionOriginal": "擦除實際效果",
+            "functionImageSHA": "6e064691189df1c1180a23ffe462b0f8d1fcaeb00d54d644a3a4f19f3d24aefe",
+            "functionGeometry": "{\"text\":\"擦除實際效果\",\"rect\":{\"x\":0.5988235294117648,\"y\":0.3138634375,\"w\":0.12441176470588222,\"h\":0.17842703124999998},\"label\":{\"x\":0.5071323529411764,\"y\":0.50133446875,\"w\":0.30779411764705883,\"h\":0.07226,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-014",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：擦除與還原修邊",
+        "imageSHA": "6e064691189df1c1180a23ffe462b0f8d1fcaeb00d54d644a3a4f19f3d24aefe",
+        "protectedRegions": [
+          {
+            "x": 0.5988235294117648,
+            "y": 0.3138634375,
+            "w": 0.12441176470588222,
+            "h": 0.17842703124999998
+          },
+          {
+            "x": 0.5926029411764706,
+            "y": 0.20311562500000002,
+            "w": 0.1368529411764705,
+            "h": 0.0984425
+          },
+          {
+            "x": 0.5303970588235294,
+            "y": 0.32616875000000006,
+            "w": 0.04976470588235299,
+            "h": 0.14151109374999993
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.5988235294117648,
+              "y": 0.3138634375,
+              "w": 0.12441176470588222,
+              "h": 0.17842703124999998
+            },
+            {
+              "x": 0.5926029411764706,
+              "y": 0.20311562500000002,
+              "w": 0.1368529411764705,
+              "h": 0.0984425
+            },
+            {
+              "x": 0.5303970588235294,
+              "y": 0.32616875000000006,
+              "w": 0.04976470588235299,
+              "h": 0.14151109374999993
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "擦除實際效果",
+            "rect": {
+              "x": 0.5988235294117648,
+              "y": 0.3138634375,
+              "w": 0.12441176470588222,
+              "h": 0.17842703124999998
+            },
+            "instruction": "本合成示例刻意擦主體中央，確認擦到的位置變透明；正常修圖只擦不要的部分。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-desktop-06-brush"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-014",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：擦除與還原修邊",
+        "imageSHA": "6e064691189df1c1180a23ffe462b0f8d1fcaeb00d54d644a3a4f19f3d24aefe",
+        "protectedRegions": [
+          {
+            "x": 0.5303970588235294,
+            "y": 0.252336875,
+            "w": 0.26748529411764704,
+            "h": 0.33224343749999996
+          },
+          {
+            "x": 0.38918970588235297,
+            "y": 0.132360078125,
+            "w": 0.5175529411764707,
+            "h": 0.118746265625
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.5303970588235294,
+              "y": 0.252336875,
+              "w": 0.26748529411764704,
+              "h": 0.33224343749999996
+            },
+            {
+              "x": 0.38918970588235297,
+              "y": 0.132360078125,
+              "w": 0.5175529411764707,
+              "h": 0.118746265625
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "擦除實際效果",
+            "rect": {
+              "x": 0.5303970588235294,
+              "y": 0.252336875,
+              "w": 0.26748529411764704,
+              "h": 0.33224343749999996
+            },
+            "instruction": "本合成示例刻意擦主體中央，確認擦到的位置變透明；正常修圖只擦不要的部分。",
+            "sourceOwnerRelocation": {
+              "kind": "exact-visible-current-subject-below-mode-ribbon",
+              "sourceFrameSHA": "6e064691189df1c1180a23ffe462b0f8d1fcaeb00d54d644a3a4f19f3d24aefe",
+              "priorRect": {
+                "x": 0.5988235294117648,
+                "y": 0.3138634375,
+                "w": 0.12441176470588222,
+                "h": 0.17842703124999998
+              },
+              "ownerRect": {
+                "x": 0.5303970588235294,
+                "y": 0.252336875,
+                "w": 0.26748529411764704,
+                "h": 0.33224343749999996
+              },
+              "proof": {
+                "kind": "actual-visible-source-role",
+                "sourceFrameSHA": "6e064691189df1c1180a23ffe462b0f8d1fcaeb00d54d644a3a4f19f3d24aefe",
+                "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+                "sourceCropSHA": "23a293845bc2e247abada414e1629f75afffc965add746c6a89a6644a1043af7"
+              }
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-desktop-06-brush"
+      },
+      "marks": [
+        {
+          "id": "6aeeef45-7839-46bb-a981-cb313398bb6f",
+          "rect": {
+            "x": 0.5303970588235294,
+            "y": 0.252336875,
+            "w": 0.26748529411764704,
+            "h": 0.33224343749999996
+          },
+          "text": "擦除實際效果",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.5102426470588235,
+            "y": 0.5936243125,
+            "w": 0.30779411764705883,
+            "h": 0.07226,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "擦除實際效果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "6e064691189df1c1180a23ffe462b0f8d1fcaeb00d54d644a3a4f19f3d24aefe:ui-function-v1:photo-cutout-full-desktop-current-synthetic-ai-edit-export:photo-cutout-desktop-014:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-014",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "本合成示例刻意擦主體中央，確認擦到的位置變透明；正常修圖只擦不要的部分。",
+            "functionOriginal": "擦除實際效果",
+            "functionImageSHA": "6e064691189df1c1180a23ffe462b0f8d1fcaeb00d54d644a3a4f19f3d24aefe",
+            "functionGeometry": "{\"text\":\"擦除實際效果\",\"rect\":{\"x\":0.5303970588235294,\"y\":0.252336875,\"w\":0.26748529411764704,\"h\":0.33224343749999996},\"label\":{\"x\":0.5102426470588235,\"y\":0.5936243125,\"w\":0.30779411764705883,\"h\":0.07226,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "title": "進階：擦除與還原修邊",
+      "sourceTopicId": "photo-cutout-desktop-06-brush"
+    },
+    "priorTitle": "進階：擦除與還原修邊",
+    "priorTopic": "photo-cutout-desktop-06-brush",
+    "ctxChanged": true,
+    "targetsChanged": true,
+    "topicChanged": false,
+    "needs": true,
+    "bad": [
+      "擦除實際效果"
+    ]
+  },
+  {
+    "lane": "desktop",
+    "source": "4c945e71bbcbad698ede0b35d63b83fca003027498f2012feaa07433f898bae0",
+    "step": {
+      "sha": "4c945e71bbcbad698ede0b35d63b83fca003027498f2012feaa07433f898bae0",
+      "w": 1360,
+      "h": 1000,
+      "marks": [
+        {
+          "id": "1e542ea3-2575-45b2-94fc-7eb46253afeb",
+          "rect": {
+            "x": 0.5988235294117648,
+            "y": 0.3138634375,
+            "w": 0.12441176470588222,
+            "h": 0.17842703124999998
+          },
+          "text": "還原實際效果",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.5071323529411764,
+            "y": 0.50133446875,
+            "w": 0.30779411764705883,
+            "h": 0.07226,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "還原實際效果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "4c945e71bbcbad698ede0b35d63b83fca003027498f2012feaa07433f898bae0:ui-function-v1:photo-cutout-full-desktop-current-synthetic-ai-edit-export:photo-cutout-desktop-015:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-015",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "切到還原筆刷，點回誤擦位置；本例已部分補回，柔邊仍有淡圈時繼續適度補修，不把部分還原當成完整。",
+            "functionOriginal": "還原實際效果",
+            "functionImageSHA": "4c945e71bbcbad698ede0b35d63b83fca003027498f2012feaa07433f898bae0",
+            "functionGeometry": "{\"text\":\"還原實際效果\",\"rect\":{\"x\":0.5988235294117648,\"y\":0.3138634375,\"w\":0.12441176470588222,\"h\":0.17842703124999998},\"label\":{\"x\":0.5071323529411764,\"y\":0.50133446875,\"w\":0.30779411764705883,\"h\":0.07226,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-015",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：擦除與還原修邊",
+        "imageSHA": "4c945e71bbcbad698ede0b35d63b83fca003027498f2012feaa07433f898bae0",
+        "protectedRegions": [
+          {
+            "x": 0.5988235294117648,
+            "y": 0.3138634375,
+            "w": 0.12441176470588222,
+            "h": 0.17842703124999998
+          },
+          {
+            "x": 0.5926029411764706,
+            "y": 0.20311562500000002,
+            "w": 0.1368529411764705,
+            "h": 0.0984425
+          },
+          {
+            "x": 0.5303970588235294,
+            "y": 0.32616875000000006,
+            "w": 0.04976470588235299,
+            "h": 0.14151109374999993
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.5988235294117648,
+              "y": 0.3138634375,
+              "w": 0.12441176470588222,
+              "h": 0.17842703124999998
+            },
+            {
+              "x": 0.5926029411764706,
+              "y": 0.20311562500000002,
+              "w": 0.1368529411764705,
+              "h": 0.0984425
+            },
+            {
+              "x": 0.5303970588235294,
+              "y": 0.32616875000000006,
+              "w": 0.04976470588235299,
+              "h": 0.14151109374999993
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "還原實際效果",
+            "rect": {
+              "x": 0.5988235294117648,
+              "y": 0.3138634375,
+              "w": 0.12441176470588222,
+              "h": 0.17842703124999998
+            },
+            "instruction": "切到還原筆刷，點回誤擦位置；本例已部分補回，柔邊仍有淡圈時繼續適度補修，不把部分還原當成完整。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-desktop-06-brush"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-015",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：擦除與還原修邊",
+        "imageSHA": "4c945e71bbcbad698ede0b35d63b83fca003027498f2012feaa07433f898bae0",
+        "protectedRegions": [
+          {
+            "x": 0.5303970588235294,
+            "y": 0.252336875,
+            "w": 0.26748529411764704,
+            "h": 0.33224343749999996
+          },
+          {
+            "x": 0.38918970588235297,
+            "y": 0.132360078125,
+            "w": 0.5175529411764707,
+            "h": 0.118746265625
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.5303970588235294,
+              "y": 0.252336875,
+              "w": 0.26748529411764704,
+              "h": 0.33224343749999996
+            },
+            {
+              "x": 0.38918970588235297,
+              "y": 0.132360078125,
+              "w": 0.5175529411764707,
+              "h": 0.118746265625
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "還原實際效果",
+            "rect": {
+              "x": 0.5303970588235294,
+              "y": 0.252336875,
+              "w": 0.26748529411764704,
+              "h": 0.33224343749999996
+            },
+            "instruction": "切到還原筆刷，點回誤擦位置；本例已部分補回，柔邊仍有淡圈時繼續適度補修，不把部分還原當成完整。",
+            "sourceOwnerRelocation": {
+              "kind": "exact-visible-current-subject-below-mode-ribbon",
+              "sourceFrameSHA": "4c945e71bbcbad698ede0b35d63b83fca003027498f2012feaa07433f898bae0",
+              "priorRect": {
+                "x": 0.5988235294117648,
+                "y": 0.3138634375,
+                "w": 0.12441176470588222,
+                "h": 0.17842703124999998
+              },
+              "ownerRect": {
+                "x": 0.5303970588235294,
+                "y": 0.252336875,
+                "w": 0.26748529411764704,
+                "h": 0.33224343749999996
+              },
+              "proof": {
+                "kind": "actual-visible-source-role",
+                "sourceFrameSHA": "4c945e71bbcbad698ede0b35d63b83fca003027498f2012feaa07433f898bae0",
+                "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+                "sourceCropSHA": "ac26d8b7d8012873f2aefae943346db875f370cdea59eba7ca5c59d91b13f4f2"
+              }
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-desktop-06-brush"
+      },
+      "marks": [
+        {
+          "id": "1e542ea3-2575-45b2-94fc-7eb46253afeb",
+          "rect": {
+            "x": 0.5303970588235294,
+            "y": 0.252336875,
+            "w": 0.26748529411764704,
+            "h": 0.33224343749999996
+          },
+          "text": "還原實際效果",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.5102426470588235,
+            "y": 0.5936243125,
+            "w": 0.30779411764705883,
+            "h": 0.07226,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "還原實際效果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "4c945e71bbcbad698ede0b35d63b83fca003027498f2012feaa07433f898bae0:ui-function-v1:photo-cutout-full-desktop-current-synthetic-ai-edit-export:photo-cutout-desktop-015:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-015",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "切到還原筆刷，點回誤擦位置；本例已部分補回，柔邊仍有淡圈時繼續適度補修，不把部分還原當成完整。",
+            "functionOriginal": "還原實際效果",
+            "functionImageSHA": "4c945e71bbcbad698ede0b35d63b83fca003027498f2012feaa07433f898bae0",
+            "functionGeometry": "{\"text\":\"還原實際效果\",\"rect\":{\"x\":0.5303970588235294,\"y\":0.252336875,\"w\":0.26748529411764704,\"h\":0.33224343749999996},\"label\":{\"x\":0.5102426470588235,\"y\":0.5936243125,\"w\":0.30779411764705883,\"h\":0.07226,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "title": "進階：擦除與還原修邊",
+      "sourceTopicId": "photo-cutout-desktop-06-brush"
+    },
+    "priorTitle": "進階：擦除與還原修邊",
+    "priorTopic": "photo-cutout-desktop-06-brush",
+    "ctxChanged": true,
+    "targetsChanged": true,
+    "topicChanged": false,
+    "needs": true,
+    "bad": [
+      "還原實際效果"
+    ]
+  },
+  {
+    "lane": "desktop",
+    "source": "092dc2628242a78143d63177639c6196553b5b4ac2672a91143c958d1eeaa54c",
+    "step": {
+      "sha": "092dc2628242a78143d63177639c6196553b5b4ac2672a91143c958d1eeaa54c",
+      "w": 1360,
+      "h": 1000,
+      "marks": [
+        {
+          "id": "70c2a258-b3f0-4e5c-a4b5-90f315981804",
+          "rect": {
+            "x": 0.027205882352941177,
+            "y": 0.680015625,
+            "w": 0.638235294117647,
+            "h": 0.02
+          },
+          "text": "進階調整後匯出 JPG",
+          "fontSize": 0.026,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.1721764705882353,
+            "y": 0.617561225,
+            "w": 0.3482941176470588,
+            "h": 0.055736,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "進階調整後匯出 JPG",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "092dc2628242a78143d63177639c6196553b5b4ac2672a91143c958d1eeaa54c:ui-function-v1:photo-cutout-full-desktop-current-synthetic-ai-edit-export:photo-cutout-desktop-033:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-033",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "進階合成示例經實際 native JPG 下載及重新開啟，尺寸320×210；示例筆刷淡圈仍在，正式照片需先修好再匯出。",
+            "functionOriginal": "進階調整後匯出 JPG",
+            "functionImageSHA": "092dc2628242a78143d63177639c6196553b5b4ac2672a91143c958d1eeaa54c",
+            "functionGeometry": "{\"text\":\"進階調整後匯出 JPG\",\"rect\":{\"x\":0.027205882352941177,\"y\":0.680015625,\"w\":0.638235294117647,\"h\":0.02},\"label\":{\"x\":0.1721764705882353,\"y\":0.617561225,\"w\":0.3482941176470588,\"h\":0.055736,\"safe\":true,\"overlay\":true},\"fontSize\":0.026}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-033",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：細部色彩、陰影及修邊",
+        "imageSHA": "092dc2628242a78143d63177639c6196553b5b4ac2672a91143c958d1eeaa54c",
+        "protectedRegions": [
+          {
+            "x": 0.027205882352941177,
+            "y": 0.680015625,
+            "w": 0.638235294117647,
+            "h": 0.02
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.027205882352941177,
+              "y": 0.680015625,
+              "w": 0.638235294117647,
+              "h": 0.02
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "進階調整後匯出 JPG",
+            "rect": {
+              "x": 0.027205882352941177,
+              "y": 0.680015625,
+              "w": 0.638235294117647,
+              "h": 0.02
+            },
+            "instruction": "進階合成示例經實際 native JPG 下載及重新開啟，尺寸320×210；示例筆刷淡圈仍在，正式照片需先修好再匯出。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-desktop-09-effects"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-033",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：細部色彩、陰影及修邊",
+        "imageSHA": "092dc2628242a78143d63177639c6196553b5b4ac2672a91143c958d1eeaa54c",
+        "protectedRegions": [
+          {
+            "x": 0.027205882352941177,
+            "y": 0.680015625,
+            "w": 0.638235294117647,
+            "h": 0.02
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.027205882352941177,
+              "y": 0.680015625,
+              "w": 0.638235294117647,
+              "h": 0.02
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "進階調整後匯出 JPG",
+            "rect": {
+              "x": 0.027205882352941177,
+              "y": 0.680015625,
+              "w": 0.638235294117647,
+              "h": 0.02
+            },
+            "instruction": "進階合成示例已實際下載 JPG 並重新開啟，尺寸320×210；示例筆刷淡圈仍在，正式照片需先修好再匯出。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-desktop-09-effects"
+      },
+      "marks": [
+        {
+          "id": "70c2a258-b3f0-4e5c-a4b5-90f315981804",
+          "rect": {
+            "x": 0.027205882352941177,
+            "y": 0.680015625,
+            "w": 0.638235294117647,
+            "h": 0.02
+          },
+          "text": "進階調整後匯出 JPG",
+          "fontSize": 0.026,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.1721764705882353,
+            "y": 0.617561225,
+            "w": 0.3482941176470588,
+            "h": 0.055736,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "進階調整後匯出 JPG",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "092dc2628242a78143d63177639c6196553b5b4ac2672a91143c958d1eeaa54c:ui-function-v1:photo-cutout-full-desktop-current-synthetic-ai-edit-export:photo-cutout-desktop-033:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-desktop-current-synthetic-ai-edit-export/photo-cutout-desktop-033",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "進階合成示例已實際下載 JPG 並重新開啟，尺寸320×210；示例筆刷淡圈仍在，正式照片需先修好再匯出。",
+            "functionOriginal": "進階調整後匯出 JPG",
+            "functionImageSHA": "092dc2628242a78143d63177639c6196553b5b4ac2672a91143c958d1eeaa54c",
+            "functionGeometry": "{\"text\":\"進階調整後匯出 JPG\",\"rect\":{\"x\":0.027205882352941177,\"y\":0.680015625,\"w\":0.638235294117647,\"h\":0.02},\"label\":{\"x\":0.1721764705882353,\"y\":0.617561225,\"w\":0.3482941176470588,\"h\":0.055736,\"safe\":true,\"overlay\":true},\"fontSize\":0.026}"
+          }
+        }
+      ],
+      "title": "進階：細部色彩、陰影及修邊",
+      "sourceTopicId": "photo-cutout-desktop-09-effects"
+    },
+    "priorTitle": "進階：細部色彩、陰影及修邊",
+    "priorTopic": "photo-cutout-desktop-09-effects",
+    "ctxChanged": false,
+    "targetsChanged": true,
+    "topicChanged": false,
+    "needs": true,
+    "bad": []
+  },
+  {
+    "lane": "mobile",
+    "source": "9a75fcf479c661c59b4a4623928e877c527f45edf3c60df1622423290147f395",
+    "step": {
+      "sha": "9a75fcf479c661c59b4a4623928e877c527f45edf3c60df1622423290147f395",
+      "w": 390,
+      "h": 664,
+      "marks": [
+        {
+          "id": "19a7eb88-a324-4b42-8c26-3e5599107ce8",
+          "rect": {
+            "x": 0.11130769230769232,
+            "y": 0.45728821536144576,
+            "w": 0.09612820512820514,
+            "h": 0.05837349397590369
+          },
+          "text": "點要去除的背景",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.18475809487951808,
+            "w": 0.5717948717948718,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.1593717948717949,
+                "y": 0.45728821536144576
+              },
+              {
+                "x": 0.1593717948717949,
+                "y": 0.241535203313253
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "點要去除的背景",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "9a75fcf479c661c59b4a4623928e877c527f45edf3c60df1622423290147f395:ui-function-v1:photo-cutout-full-mobile-prior-current-manual-native:photo-cutout-mobile-003:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-prior-current-manual-native/photo-cutout-mobile-003",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "前景遮罩的模式為「點背景去背」；單純色塊直接點示例灰色背景，不是點主體。",
+            "functionOriginal": "點要去除的背景",
+            "functionImageSHA": "9a75fcf479c661c59b4a4623928e877c527f45edf3c60df1622423290147f395",
+            "functionGeometry": "{\"text\":\"點要去除的背景\",\"rect\":{\"x\":0.11130769230769232,\"y\":0.45728821536144576,\"w\":0.09612820512820514,\"h\":0.05837349397590369},\"label\":{\"x\":0,\"y\":0.18475809487951808,\"w\":0.5717948717948718,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.1593717948717949,\"y\":0.45728821536144576},{\"x\":0.1593717948717949,\"y\":0.241535203313253}]},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-prior-current-manual-native/photo-cutout-mobile-003",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "純色背景快速去背",
+        "imageSHA": "9a75fcf479c661c59b4a4623928e877c527f45edf3c60df1622423290147f395",
+        "protectedRegions": [
+          {
+            "x": 0.11130769230769232,
+            "y": 0.45728821536144576,
+            "w": 0.09612820512820514,
+            "h": 0.05837349397590369
+          },
+          {
+            "x": 0.29102564102564105,
+            "y": 0.24783038403614457,
+            "w": 0.4263076923076923,
+            "h": 0.24722891566265065
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.5562641189759037,
+            "w": 0.841025641025641,
+            "h": 0.05421686746987952
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "6c4ad870d1e9bcd65aba5947e4b15b78fcf4c6db51f652e032c3a94da1aaca98",
+          "essentialRegions": [
+            {
+              "x": 0.11130769230769232,
+              "y": 0.45728821536144576,
+              "w": 0.09612820512820514,
+              "h": 0.05837349397590369
+            },
+            {
+              "x": 0.29102564102564105,
+              "y": 0.24783038403614457,
+              "w": 0.4263076923076923,
+              "h": 0.24722891566265065
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.5562641189759037,
+              "w": 0.841025641025641,
+              "h": 0.05421686746987952
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "點要去除的背景",
+            "rect": {
+              "x": 0.11130769230769232,
+              "y": 0.45728821536144576,
+              "w": 0.09612820512820514,
+              "h": 0.05837349397590369
+            },
+            "instruction": "前景遮罩的模式為「點背景去背」；單純色塊直接點示例灰色背景，不是點主體。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-02-manual"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-prior-current-manual-native/photo-cutout-mobile-003",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "純色背景快速去背",
+        "imageSHA": "9a75fcf479c661c59b4a4623928e877c527f45edf3c60df1622423290147f395",
+        "protectedRegions": [
+          {
+            "x": 0.11130769230769232,
+            "y": 0.45728821536144576,
+            "w": 0.09612820512820514,
+            "h": 0.05837349397590369
+          },
+          {
+            "x": 0.29102564102564105,
+            "y": 0.24783038403614457,
+            "w": 0.4263076923076923,
+            "h": 0.24722891566265065
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.5562641189759037,
+            "w": 0.841025641025641,
+            "h": 0.05421686746987952
+          },
+          {
+            "x": 0.11794871794871795,
+            "y": 0.21686746987951808,
+            "w": 0.4666666666666667,
+            "h": 0.046686746987951805
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "6c4ad870d1e9bcd65aba5947e4b15b78fcf4c6db51f652e032c3a94da1aaca98",
+          "essentialRegions": [
+            {
+              "x": 0.11130769230769232,
+              "y": 0.45728821536144576,
+              "w": 0.09612820512820514,
+              "h": 0.05837349397590369
+            },
+            {
+              "x": 0.29102564102564105,
+              "y": 0.24783038403614457,
+              "w": 0.4263076923076923,
+              "h": 0.24722891566265065
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.5562641189759037,
+              "w": 0.841025641025641,
+              "h": 0.05421686746987952
+            },
+            {
+              "x": 0.11794871794871795,
+              "y": 0.21686746987951808,
+              "w": 0.4666666666666667,
+              "h": 0.046686746987951805
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "點要去除的背景",
+            "rect": {
+              "x": 0.11130769230769232,
+              "y": 0.45728821536144576,
+              "w": 0.09612820512820514,
+              "h": 0.05837349397590369
+            },
+            "instruction": "前景遮罩的模式為「點背景去背」；單純色塊直接點示例灰色背景，不是點主體。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-02-manual"
+      },
+      "marks": [
+        {
+          "id": "19a7eb88-a324-4b42-8c26-3e5599107ce8",
+          "rect": {
+            "x": 0.11130769230769232,
+            "y": 0.45728821536144576,
+            "w": 0.09612820512820514,
+            "h": 0.05837349397590369
+          },
+          "text": "點要去除的背景",
+          "fontSize": 0.006809716599190285,
+          "autoFontSize": true,
+          "label": {
+            "x": 1.734723475976807e-18,
+            "y": 0.47775107997780597,
+            "w": 0.1005897435897436,
+            "h": 0.017447764743183262,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.11130769230769232,
+                "y": 0.4864749623493976
+              },
+              {
+                "x": 0.1005897435897436,
+                "y": 0.4864749623493976
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "點要去除的背景",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "9a75fcf479c661c59b4a4623928e877c527f45edf3c60df1622423290147f395:ui-function-v1:photo-cutout-full-mobile-prior-current-manual-native:photo-cutout-mobile-003:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-prior-current-manual-native/photo-cutout-mobile-003",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "前景遮罩的模式為「點背景去背」；單純色塊直接點示例灰色背景，不是點主體。",
+            "functionOriginal": "點要去除的背景",
+            "functionImageSHA": "9a75fcf479c661c59b4a4623928e877c527f45edf3c60df1622423290147f395",
+            "functionGeometry": "{\"text\":\"點要去除的背景\",\"rect\":{\"x\":0.11130769230769232,\"y\":0.45728821536144576,\"w\":0.09612820512820514,\"h\":0.05837349397590369},\"label\":{\"x\":1.734723475976807e-18,\"y\":0.47775107997780597,\"w\":0.1005897435897436,\"h\":0.017447764743183262,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.11130769230769232,\"y\":0.4864749623493976},{\"x\":0.1005897435897436,\"y\":0.4864749623493976}]},\"fontSize\":0.006809716599190285}"
+          }
+        }
+      ],
+      "title": "純色背景快速去背",
+      "sourceTopicId": "photo-cutout-mobile-02-manual"
+    },
+    "priorTitle": "純色背景快速去背",
+    "priorTopic": "photo-cutout-mobile-02-manual",
+    "ctxChanged": true,
+    "targetsChanged": false,
+    "topicChanged": false,
+    "needs": true,
+    "bad": [
+      "點要去除的背景"
+    ]
+  },
+  {
+    "lane": "mobile",
+    "source": "ed66cf46231ebe54e8063506fe4ce3b5e6687a52fd53119d64b4df0d891bf60d",
+    "step": {
+      "sha": "ed66cf46231ebe54e8063506fe4ce3b5e6687a52fd53119d64b4df0d891bf60d",
+      "w": 390,
+      "h": 664,
+      "marks": [
+        {
+          "id": "a94dd151-2cb7-44b4-ba74-a98bd6a34d28",
+          "rect": {
+            "x": 0.32446153846153847,
+            "y": 0.18529132153614455,
+            "w": 0.35943589743589754,
+            "h": 0.22850903614457835
+          },
+          "text": "點主體（示例位置）",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.16187179487179493,
+            "y": 0.12221903237951806,
+            "w": 0.6846153846153846,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "點主體（示例位置）",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "ed66cf46231ebe54e8063506fe4ce3b5e6687a52fd53119d64b4df0d891bf60d:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-011:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-011",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "在前景畫布點主體，不是點背景。此圖是實際 AI 已完成後的畫面；核對主體及格紋透明區。",
+            "functionOriginal": "點主體（示例位置）",
+            "functionImageSHA": "ed66cf46231ebe54e8063506fe4ce3b5e6687a52fd53119d64b4df0d891bf60d",
+            "functionGeometry": "{\"text\":\"點主體（示例位置）\",\"rect\":{\"x\":0.32446153846153847,\"y\":0.18529132153614455,\"w\":0.35943589743589754,\"h\":0.22850903614457835},\"label\":{\"x\":0.16187179487179493,\"y\":0.12221903237951806,\"w\":0.6846153846153846,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "87608106-1d14-491e-afd5-888579ee594a",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.4946347891566265,
+            "w": 0.841025641025641,
+            "h": 0.05421686746987952
+          },
+          "text": "AI 主體分割完成",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.1717948717948718,
+            "y": 0.43156249999999996,
+            "w": 0.6564102564102564,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "AI 主體分割完成",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "ed66cf46231ebe54e8063506fe4ce3b5e6687a52fd53119d64b4df0d891bf60d:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-011:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-011",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "確認畫面顯示依主體重新建立遮罩；不代表任何照片一定完全去乾淨，髮絲可再微修。",
+            "functionOriginal": "AI 主體分割完成",
+            "functionImageSHA": "ed66cf46231ebe54e8063506fe4ce3b5e6687a52fd53119d64b4df0d891bf60d",
+            "functionGeometry": "{\"text\":\"AI 主體分割完成\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.4946347891566265,\"w\":0.841025641025641,\"h\":0.05421686746987952},\"label\":{\"x\":0.1717948717948718,\"y\":0.43156249999999996,\"w\":0.6564102564102564,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-011",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：本機 AI 主體分割",
+        "imageSHA": "ed66cf46231ebe54e8063506fe4ce3b5e6687a52fd53119d64b4df0d891bf60d",
+        "protectedRegions": [
+          {
+            "x": 0.32446153846153847,
+            "y": 0.18529132153614455,
+            "w": 0.35943589743589754,
+            "h": 0.22850903614457835
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.4946347891566265,
+            "w": 0.841025641025641,
+            "h": 0.05421686746987952
+          },
+          {
+            "x": 0.11548717948717949,
+            "y": 0.27098221009036144,
+            "w": 0.11702564102564104,
+            "h": 0.1463886012801205
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.32446153846153847,
+              "y": 0.18529132153614455,
+              "w": 0.35943589743589754,
+              "h": 0.22850903614457835
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.4946347891566265,
+              "w": 0.841025641025641,
+              "h": 0.05421686746987952
+            },
+            {
+              "x": 0.11548717948717949,
+              "y": 0.27098221009036144,
+              "w": 0.11702564102564104,
+              "h": 0.1463886012801205
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "點主體（示例位置）",
+            "rect": {
+              "x": 0.32446153846153847,
+              "y": 0.18529132153614455,
+              "w": 0.35943589743589754,
+              "h": 0.22850903614457835
+            },
+            "instruction": "在前景畫布點主體，不是點背景。此圖是實際 AI 已完成後的畫面；核對主體及格紋透明區。"
+          },
+          {
+            "text": "AI 主體分割完成",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.4946347891566265,
+              "w": 0.841025641025641,
+              "h": 0.05421686746987952
+            },
+            "instruction": "確認畫面顯示依主體重新建立遮罩；不代表任何照片一定完全去乾淨，髮絲可再微修。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-05-ai"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-011",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：本機 AI 主體分割",
+        "imageSHA": "ed66cf46231ebe54e8063506fe4ce3b5e6687a52fd53119d64b4df0d891bf60d",
+        "protectedRegions": [
+          {
+            "x": 0.32446153846153847,
+            "y": 0.22099585843373495,
+            "w": 0.35943589743589754,
+            "h": 0.19280449924698795
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.4946347891566265,
+            "w": 0.841025641025641,
+            "h": 0.05421686746987952
+          },
+          {
+            "x": 0.11548717948717949,
+            "y": 0.27098221009036144,
+            "w": 0.11702564102564104,
+            "h": 0.1463886012801205
+          },
+          {
+            "x": 0.1347128205128205,
+            "y": 0.15137201148343374,
+            "w": 0.6954666666666666,
+            "h": 0.06890975621234942
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.32446153846153847,
+              "y": 0.22099585843373495,
+              "w": 0.35943589743589754,
+              "h": 0.19280449924698795
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.4946347891566265,
+              "w": 0.841025641025641,
+              "h": 0.05421686746987952
+            },
+            {
+              "x": 0.11548717948717949,
+              "y": 0.27098221009036144,
+              "w": 0.11702564102564104,
+              "h": 0.1463886012801205
+            },
+            {
+              "x": 0.1347128205128205,
+              "y": 0.15137201148343374,
+              "w": 0.6954666666666666,
+              "h": 0.06890975621234942
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "點主體（示例位置）",
+            "rect": {
+              "x": 0.32446153846153847,
+              "y": 0.22099585843373495,
+              "w": 0.35943589743589754,
+              "h": 0.19280449924698795
+            },
+            "instruction": "在前景畫布點主體，不是點背景。此圖是實際 AI 已完成後的畫面；核對主體及格紋透明區。",
+            "sourceOwnerRelocation": {
+              "kind": "exact-visible-current-subject-below-mode-ribbon",
+              "sourceFrameSHA": "ed66cf46231ebe54e8063506fe4ce3b5e6687a52fd53119d64b4df0d891bf60d",
+              "priorRect": {
+                "x": 0.32446153846153847,
+                "y": 0.18529132153614455,
+                "w": 0.35943589743589754,
+                "h": 0.22850903614457835
+              },
+              "ownerRect": {
+                "x": 0.32446153846153847,
+                "y": 0.22099585843373495,
+                "w": 0.35943589743589754,
+                "h": 0.19280449924698795
+              },
+              "proof": {
+                "kind": "actual-visible-source-role",
+                "sourceFrameSHA": "ed66cf46231ebe54e8063506fe4ce3b5e6687a52fd53119d64b4df0d891bf60d",
+                "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+                "sourceCropSHA": "41c5f5c3e6244668659317abd792b77b7f1da72fe7e1a410c3cf321f2afe0dfc"
+              }
+            }
+          },
+          {
+            "text": "AI 主體分割完成",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.4946347891566265,
+              "w": 0.841025641025641,
+              "h": 0.05421686746987952
+            },
+            "instruction": "確認畫面顯示依主體重新建立遮罩；不代表任何照片一定完全去乾淨，髮絲可再微修。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-05-ai"
+      },
+      "marks": [
+        {
+          "id": "a94dd151-2cb7-44b4-ba74-a98bd6a34d28",
+          "rect": {
+            "x": 0.32446153846153847,
+            "y": 0.22099585843373495,
+            "w": 0.35943589743589754,
+            "h": 0.19280449924698795
+          },
+          "text": "點主體（示例位置）",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.16187179487179493,
+            "y": 0.42009553840361447,
+            "w": 0.6846153846153846,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "點主體（示例位置）",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "ed66cf46231ebe54e8063506fe4ce3b5e6687a52fd53119d64b4df0d891bf60d:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-011:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-011",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "在前景畫布點主體，不是點背景。此圖是實際 AI 已完成後的畫面；核對主體及格紋透明區。",
+            "functionOriginal": "點主體（示例位置）",
+            "functionImageSHA": "ed66cf46231ebe54e8063506fe4ce3b5e6687a52fd53119d64b4df0d891bf60d",
+            "functionGeometry": "{\"text\":\"點主體（示例位置）\",\"rect\":{\"x\":0.32446153846153847,\"y\":0.22099585843373495,\"w\":0.35943589743589754,\"h\":0.19280449924698795},\"label\":{\"x\":0.16187179487179493,\"y\":0.42009553840361447,\"w\":0.6846153846153846,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "87608106-1d14-491e-afd5-888579ee594a",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.4946347891566265,
+            "w": 0.841025641025641,
+            "h": 0.05421686746987952
+          },
+          "text": "AI 主體分割完成",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.1717948717948718,
+            "y": 0.5551468373493976,
+            "w": 0.6564102564102564,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "AI 主體分割完成",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "ed66cf46231ebe54e8063506fe4ce3b5e6687a52fd53119d64b4df0d891bf60d:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-011:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-011",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "確認畫面顯示依主體重新建立遮罩；不代表任何照片一定完全去乾淨，髮絲可再微修。",
+            "functionOriginal": "AI 主體分割完成",
+            "functionImageSHA": "ed66cf46231ebe54e8063506fe4ce3b5e6687a52fd53119d64b4df0d891bf60d",
+            "functionGeometry": "{\"text\":\"AI 主體分割完成\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.4946347891566265,\"w\":0.841025641025641,\"h\":0.05421686746987952},\"label\":{\"x\":0.1717948717948718,\"y\":0.5551468373493976,\"w\":0.6564102564102564,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "title": "進階：本機 AI 主體分割",
+      "sourceTopicId": "photo-cutout-mobile-05-ai"
+    },
+    "priorTitle": "進階：本機 AI 主體分割",
+    "priorTopic": "photo-cutout-mobile-05-ai",
+    "ctxChanged": true,
+    "targetsChanged": true,
+    "topicChanged": false,
+    "needs": true,
+    "bad": [
+      "點主體（示例位置）"
+    ]
+  },
+  {
+    "lane": "mobile",
+    "source": "1c4112cc511a3bf728f62e014dc7adee4839712bbb2949585747f2f8023598a7",
+    "step": {
+      "sha": "1c4112cc511a3bf728f62e014dc7adee4839712bbb2949585747f2f8023598a7",
+      "w": 390,
+      "h": 664,
+      "marks": [
+        {
+          "id": "2669b6ad-6dd4-41d9-98d3-2e36663c3a24",
+          "rect": {
+            "x": 0.32446153846153847,
+            "y": 0.17776120105421686,
+            "w": 0.35943589743589754,
+            "h": 0.22850903614457835
+          },
+          "text": "沿主體描一小段",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.21828205128205136,
+            "y": 0.11468891189759035,
+            "w": 0.5717948717948718,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "沿主體描一小段",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "1c4112cc511a3bf728f62e014dc7adee4839712bbb2949585747f2f8023598a7:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-013:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-013",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "在主體範圍內拖曳一小段，放開才啟動分割。",
+            "functionOriginal": "沿主體描一小段",
+            "functionImageSHA": "1c4112cc511a3bf728f62e014dc7adee4839712bbb2949585747f2f8023598a7",
+            "functionGeometry": "{\"text\":\"沿主體描一小段\",\"rect\":{\"x\":0.32446153846153847,\"y\":0.17776120105421686,\"w\":0.35943589743589754,\"h\":0.22850903614457835},\"label\":{\"x\":0.21828205128205136,\"y\":0.11468891189759035,\"w\":0.5717948717948718,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "d525a5fd-82d4-491e-8d37-27fc90dd3d09",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.4871046686746988,
+            "w": 0.841025641025641,
+            "h": 0.05421686746987952
+          },
+          "text": "AI 畫線分割完成",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.1717948717948718,
+            "y": 0.42403237951807227,
+            "w": 0.6564102564102564,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "AI 畫線分割完成",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "1c4112cc511a3bf728f62e014dc7adee4839712bbb2949585747f2f8023598a7:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-013:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-013",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "核對依已畫主體路徑重新建立遮罩的實際提示，必要時手動修補。",
+            "functionOriginal": "AI 畫線分割完成",
+            "functionImageSHA": "1c4112cc511a3bf728f62e014dc7adee4839712bbb2949585747f2f8023598a7",
+            "functionGeometry": "{\"text\":\"AI 畫線分割完成\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.4871046686746988,\"w\":0.841025641025641,\"h\":0.05421686746987952},\"label\":{\"x\":0.1717948717948718,\"y\":0.42403237951807227,\"w\":0.6564102564102564,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-013",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：本機 AI 主體分割",
+        "imageSHA": "1c4112cc511a3bf728f62e014dc7adee4839712bbb2949585747f2f8023598a7",
+        "protectedRegions": [
+          {
+            "x": 0.32446153846153847,
+            "y": 0.17776120105421686,
+            "w": 0.35943589743589754,
+            "h": 0.22850903614457835
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.4871046686746988,
+            "w": 0.841025641025641,
+            "h": 0.05421686746987952
+          },
+          {
+            "x": 0.11548717948717949,
+            "y": 0.26345208960843375,
+            "w": 0.11702564102564104,
+            "h": 0.1463886012801205
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.32446153846153847,
+              "y": 0.17776120105421686,
+              "w": 0.35943589743589754,
+              "h": 0.22850903614457835
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.4871046686746988,
+              "w": 0.841025641025641,
+              "h": 0.05421686746987952
+            },
+            {
+              "x": 0.11548717948717949,
+              "y": 0.26345208960843375,
+              "w": 0.11702564102564104,
+              "h": 0.1463886012801205
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "沿主體描一小段",
+            "rect": {
+              "x": 0.32446153846153847,
+              "y": 0.17776120105421686,
+              "w": 0.35943589743589754,
+              "h": 0.22850903614457835
+            },
+            "instruction": "在主體範圍內拖曳一小段，放開才啟動分割。"
+          },
+          {
+            "text": "AI 畫線分割完成",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.4871046686746988,
+              "w": 0.841025641025641,
+              "h": 0.05421686746987952
+            },
+            "instruction": "核對依已畫主體路徑重新建立遮罩的實際提示，必要時手動修補。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-05-ai"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-013",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：本機 AI 主體分割",
+        "imageSHA": "1c4112cc511a3bf728f62e014dc7adee4839712bbb2949585747f2f8023598a7",
+        "protectedRegions": [
+          {
+            "x": 0.32446153846153847,
+            "y": 0.21346573795180723,
+            "w": 0.35943589743589754,
+            "h": 0.19280449924698795
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.4871046686746988,
+            "w": 0.841025641025641,
+            "h": 0.05421686746987952
+          },
+          {
+            "x": 0.11548717948717949,
+            "y": 0.26345208960843375,
+            "w": 0.11702564102564104,
+            "h": 0.1463886012801205
+          },
+          {
+            "x": 0.1347128205128205,
+            "y": 0.14384189100150602,
+            "w": 0.6954666666666666,
+            "h": 0.06890975621234942
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.32446153846153847,
+              "y": 0.21346573795180723,
+              "w": 0.35943589743589754,
+              "h": 0.19280449924698795
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.4871046686746988,
+              "w": 0.841025641025641,
+              "h": 0.05421686746987952
+            },
+            {
+              "x": 0.11548717948717949,
+              "y": 0.26345208960843375,
+              "w": 0.11702564102564104,
+              "h": 0.1463886012801205
+            },
+            {
+              "x": 0.1347128205128205,
+              "y": 0.14384189100150602,
+              "w": 0.6954666666666666,
+              "h": 0.06890975621234942
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "沿主體描一小段",
+            "rect": {
+              "x": 0.32446153846153847,
+              "y": 0.21346573795180723,
+              "w": 0.35943589743589754,
+              "h": 0.19280449924698795
+            },
+            "instruction": "在主體範圍內拖曳一小段，放開才啟動分割。",
+            "sourceOwnerRelocation": {
+              "kind": "exact-visible-current-subject-below-mode-ribbon",
+              "sourceFrameSHA": "1c4112cc511a3bf728f62e014dc7adee4839712bbb2949585747f2f8023598a7",
+              "priorRect": {
+                "x": 0.32446153846153847,
+                "y": 0.17776120105421686,
+                "w": 0.35943589743589754,
+                "h": 0.22850903614457835
+              },
+              "ownerRect": {
+                "x": 0.32446153846153847,
+                "y": 0.21346573795180723,
+                "w": 0.35943589743589754,
+                "h": 0.19280449924698795
+              },
+              "proof": {
+                "kind": "actual-visible-source-role",
+                "sourceFrameSHA": "1c4112cc511a3bf728f62e014dc7adee4839712bbb2949585747f2f8023598a7",
+                "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+                "sourceCropSHA": "bcbf0c2c8079fe9c7f3b40d05895e18513c5fdae879a7493510a8fbca1ad72e2"
+              }
+            }
+          },
+          {
+            "text": "AI 畫線分割完成",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.4871046686746988,
+              "w": 0.841025641025641,
+              "h": 0.05421686746987952
+            },
+            "instruction": "核對依已畫主體路徑重新建立遮罩的實際提示，必要時手動修補。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-05-ai"
+      },
+      "marks": [
+        {
+          "id": "2669b6ad-6dd4-41d9-98d3-2e36663c3a24",
+          "rect": {
+            "x": 0.32446153846153847,
+            "y": 0.21346573795180723,
+            "w": 0.35943589743589754,
+            "h": 0.19280449924698795
+          },
+          "text": "沿主體描一小段",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.21828205128205136,
+            "y": 0.4125654179216868,
+            "w": 0.5717948717948718,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "沿主體描一小段",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "1c4112cc511a3bf728f62e014dc7adee4839712bbb2949585747f2f8023598a7:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-013:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-013",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "在主體範圍內拖曳一小段，放開才啟動分割。",
+            "functionOriginal": "沿主體描一小段",
+            "functionImageSHA": "1c4112cc511a3bf728f62e014dc7adee4839712bbb2949585747f2f8023598a7",
+            "functionGeometry": "{\"text\":\"沿主體描一小段\",\"rect\":{\"x\":0.32446153846153847,\"y\":0.21346573795180723,\"w\":0.35943589743589754,\"h\":0.19280449924698795},\"label\":{\"x\":0.21828205128205136,\"y\":0.4125654179216868,\"w\":0.5717948717948718,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "d525a5fd-82d4-491e-8d37-27fc90dd3d09",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.4871046686746988,
+            "w": 0.841025641025641,
+            "h": 0.05421686746987952
+          },
+          "text": "AI 畫線分割完成",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.1717948717948718,
+            "y": 0.5476167168674699,
+            "w": 0.6564102564102564,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "AI 畫線分割完成",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "1c4112cc511a3bf728f62e014dc7adee4839712bbb2949585747f2f8023598a7:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-013:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-013",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "核對依已畫主體路徑重新建立遮罩的實際提示，必要時手動修補。",
+            "functionOriginal": "AI 畫線分割完成",
+            "functionImageSHA": "1c4112cc511a3bf728f62e014dc7adee4839712bbb2949585747f2f8023598a7",
+            "functionGeometry": "{\"text\":\"AI 畫線分割完成\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.4871046686746988,\"w\":0.841025641025641,\"h\":0.05421686746987952},\"label\":{\"x\":0.1717948717948718,\"y\":0.5476167168674699,\"w\":0.6564102564102564,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "title": "進階：本機 AI 主體分割",
+      "sourceTopicId": "photo-cutout-mobile-05-ai"
+    },
+    "priorTitle": "進階：本機 AI 主體分割",
+    "priorTopic": "photo-cutout-mobile-05-ai",
+    "ctxChanged": true,
+    "targetsChanged": true,
+    "topicChanged": false,
+    "needs": true,
+    "bad": [
+      "沿主體描一小段"
+    ]
+  },
+  {
+    "lane": "mobile",
+    "source": "4a4ed05d82bbfa14763498cbdfd2e3c35a26f33ab443bf1dcf23bfc45b4ab922",
+    "step": {
+      "sha": "4a4ed05d82bbfa14763498cbdfd2e3c35a26f33ab443bf1dcf23bfc45b4ab922",
+      "w": 390,
+      "h": 664,
+      "marks": [
+        {
+          "id": "726005a7-aeba-483a-992c-58024ccdcd0d",
+          "rect": {
+            "x": 0.4164102564102564,
+            "y": 0.25670039533132527,
+            "w": 0.16717948717948716,
+            "h": 0.10354315700301205
+          },
+          "text": "擦除實際效果",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24230769230769234,
+            "y": 0.3665387330572289,
+            "w": 0.5153846153846153,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "擦除實際效果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "4a4ed05d82bbfa14763498cbdfd2e3c35a26f33ab443bf1dcf23bfc45b4ab922:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-015:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-015",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "本合成示例刻意擦主體中央，確認擦到的位置變透明；正常修圖只擦不要的部分。",
+            "functionOriginal": "擦除實際效果",
+            "functionImageSHA": "4a4ed05d82bbfa14763498cbdfd2e3c35a26f33ab443bf1dcf23bfc45b4ab922",
+            "functionGeometry": "{\"text\":\"擦除實際效果\",\"rect\":{\"x\":0.4164102564102564,\"y\":0.25670039533132527,\"w\":0.16717948717948716,\"h\":0.10354315700301205},\"label\":{\"x\":0.24230769230769234,\"y\":0.3665387330572289,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-015",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：擦除與還原修邊",
+        "imageSHA": "4a4ed05d82bbfa14763498cbdfd2e3c35a26f33ab443bf1dcf23bfc45b4ab922",
+        "protectedRegions": [
+          {
+            "x": 0.4164102564102564,
+            "y": 0.25670039533132527,
+            "w": 0.16717948717948716,
+            "h": 0.10354315700301205
+          },
+          {
+            "x": 0.408051282051282,
+            "y": 0.19243222891566267,
+            "w": 0.1838974358974359,
+            "h": 0.057127259036144545
+          },
+          {
+            "x": 0.32446153846153847,
+            "y": 0.2638413027108434,
+            "w": 0.0668717948717949,
+            "h": 0.0821204348644578
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.4164102564102564,
+              "y": 0.25670039533132527,
+              "w": 0.16717948717948716,
+              "h": 0.10354315700301205
+            },
+            {
+              "x": 0.408051282051282,
+              "y": 0.19243222891566267,
+              "w": 0.1838974358974359,
+              "h": 0.057127259036144545
+            },
+            {
+              "x": 0.32446153846153847,
+              "y": 0.2638413027108434,
+              "w": 0.0668717948717949,
+              "h": 0.0821204348644578
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "擦除實際效果",
+            "rect": {
+              "x": 0.4164102564102564,
+              "y": 0.25670039533132527,
+              "w": 0.16717948717948716,
+              "h": 0.10354315700301205
+            },
+            "instruction": "本合成示例刻意擦主體中央，確認擦到的位置變透明；正常修圖只擦不要的部分。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-06-brush"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-015",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：擦除與還原修邊",
+        "imageSHA": "4a4ed05d82bbfa14763498cbdfd2e3c35a26f33ab443bf1dcf23bfc45b4ab922",
+        "protectedRegions": [
+          {
+            "x": 0.32446153846153847,
+            "y": 0.22099585843373495,
+            "w": 0.35943589743589754,
+            "h": 0.19280449924698795
+          },
+          {
+            "x": 0.1347128205128205,
+            "y": 0.15137201148343374,
+            "w": 0.6954666666666666,
+            "h": 0.06890975621234942
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.32446153846153847,
+              "y": 0.22099585843373495,
+              "w": 0.35943589743589754,
+              "h": 0.19280449924698795
+            },
+            {
+              "x": 0.1347128205128205,
+              "y": 0.15137201148343374,
+              "w": 0.6954666666666666,
+              "h": 0.06890975621234942
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "擦除實際效果",
+            "rect": {
+              "x": 0.32446153846153847,
+              "y": 0.22099585843373495,
+              "w": 0.35943589743589754,
+              "h": 0.19280449924698795
+            },
+            "instruction": "本合成示例刻意擦主體中央，確認擦到的位置變透明；正常修圖只擦不要的部分。",
+            "sourceOwnerRelocation": {
+              "kind": "exact-visible-current-subject-below-mode-ribbon",
+              "sourceFrameSHA": "4a4ed05d82bbfa14763498cbdfd2e3c35a26f33ab443bf1dcf23bfc45b4ab922",
+              "priorRect": {
+                "x": 0.4164102564102564,
+                "y": 0.25670039533132527,
+                "w": 0.16717948717948716,
+                "h": 0.10354315700301205
+              },
+              "ownerRect": {
+                "x": 0.32446153846153847,
+                "y": 0.22099585843373495,
+                "w": 0.35943589743589754,
+                "h": 0.19280449924698795
+              },
+              "proof": {
+                "kind": "actual-visible-source-role",
+                "sourceFrameSHA": "4a4ed05d82bbfa14763498cbdfd2e3c35a26f33ab443bf1dcf23bfc45b4ab922",
+                "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+                "sourceCropSHA": "d2a5a070048c69a2a86c2c03e767d7ff8d4cfb3f35afa8c29253f0117f3b783f"
+              }
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-06-brush"
+      },
+      "marks": [
+        {
+          "id": "726005a7-aeba-483a-992c-58024ccdcd0d",
+          "rect": {
+            "x": 0.32446153846153847,
+            "y": 0.22099585843373495,
+            "w": 0.35943589743589754,
+            "h": 0.19280449924698795
+          },
+          "text": "擦除實際效果",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24648717948717958,
+            "y": 0.42009553840361447,
+            "w": 0.5153846153846153,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "擦除實際效果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "4a4ed05d82bbfa14763498cbdfd2e3c35a26f33ab443bf1dcf23bfc45b4ab922:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-015:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-015",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "本合成示例刻意擦主體中央，確認擦到的位置變透明；正常修圖只擦不要的部分。",
+            "functionOriginal": "擦除實際效果",
+            "functionImageSHA": "4a4ed05d82bbfa14763498cbdfd2e3c35a26f33ab443bf1dcf23bfc45b4ab922",
+            "functionGeometry": "{\"text\":\"擦除實際效果\",\"rect\":{\"x\":0.32446153846153847,\"y\":0.22099585843373495,\"w\":0.35943589743589754,\"h\":0.19280449924698795},\"label\":{\"x\":0.24648717948717958,\"y\":0.42009553840361447,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "title": "進階：擦除與還原修邊",
+      "sourceTopicId": "photo-cutout-mobile-06-brush"
+    },
+    "priorTitle": "進階：擦除與還原修邊",
+    "priorTopic": "photo-cutout-mobile-06-brush",
+    "ctxChanged": true,
+    "targetsChanged": true,
+    "topicChanged": false,
+    "needs": true,
+    "bad": [
+      "擦除實際效果"
+    ]
+  },
+  {
+    "lane": "mobile",
+    "source": "d9ad1b2a658406eb1b1f824f6167f530dbc1781754c6ac5d4fbc288361f87310",
+    "step": {
+      "sha": "d9ad1b2a658406eb1b1f824f6167f530dbc1781754c6ac5d4fbc288361f87310",
+      "w": 390,
+      "h": 664,
+      "marks": [
+        {
+          "id": "2f679a45-d270-4d82-9db2-c5825f24128c",
+          "rect": {
+            "x": 0.4164102564102564,
+            "y": 0.25670039533132527,
+            "w": 0.16717948717948716,
+            "h": 0.10354315700301205
+          },
+          "text": "還原實際效果",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24230769230769234,
+            "y": 0.3665387330572289,
+            "w": 0.5153846153846153,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "還原實際效果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "d9ad1b2a658406eb1b1f824f6167f530dbc1781754c6ac5d4fbc288361f87310:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-016:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-016",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "切到還原筆刷，點回誤擦位置；本例已部分補回，柔邊仍有淡圈時繼續適度補修，不把部分還原當成完整。",
+            "functionOriginal": "還原實際效果",
+            "functionImageSHA": "d9ad1b2a658406eb1b1f824f6167f530dbc1781754c6ac5d4fbc288361f87310",
+            "functionGeometry": "{\"text\":\"還原實際效果\",\"rect\":{\"x\":0.4164102564102564,\"y\":0.25670039533132527,\"w\":0.16717948717948716,\"h\":0.10354315700301205},\"label\":{\"x\":0.24230769230769234,\"y\":0.3665387330572289,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-016",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：擦除與還原修邊",
+        "imageSHA": "d9ad1b2a658406eb1b1f824f6167f530dbc1781754c6ac5d4fbc288361f87310",
+        "protectedRegions": [
+          {
+            "x": 0.4164102564102564,
+            "y": 0.25670039533132527,
+            "w": 0.16717948717948716,
+            "h": 0.10354315700301205
+          },
+          {
+            "x": 0.408051282051282,
+            "y": 0.19243222891566267,
+            "w": 0.1838974358974359,
+            "h": 0.057127259036144545
+          },
+          {
+            "x": 0.32446153846153847,
+            "y": 0.2638413027108434,
+            "w": 0.0668717948717949,
+            "h": 0.0821204348644578
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.4164102564102564,
+              "y": 0.25670039533132527,
+              "w": 0.16717948717948716,
+              "h": 0.10354315700301205
+            },
+            {
+              "x": 0.408051282051282,
+              "y": 0.19243222891566267,
+              "w": 0.1838974358974359,
+              "h": 0.057127259036144545
+            },
+            {
+              "x": 0.32446153846153847,
+              "y": 0.2638413027108434,
+              "w": 0.0668717948717949,
+              "h": 0.0821204348644578
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "還原實際效果",
+            "rect": {
+              "x": 0.4164102564102564,
+              "y": 0.25670039533132527,
+              "w": 0.16717948717948716,
+              "h": 0.10354315700301205
+            },
+            "instruction": "切到還原筆刷，點回誤擦位置；本例已部分補回，柔邊仍有淡圈時繼續適度補修，不把部分還原當成完整。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-06-brush"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-016",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：擦除與還原修邊",
+        "imageSHA": "d9ad1b2a658406eb1b1f824f6167f530dbc1781754c6ac5d4fbc288361f87310",
+        "protectedRegions": [
+          {
+            "x": 0.32446153846153847,
+            "y": 0.22099585843373495,
+            "w": 0.35943589743589754,
+            "h": 0.19280449924698795
+          },
+          {
+            "x": 0.1347128205128205,
+            "y": 0.15137201148343374,
+            "w": 0.6954666666666666,
+            "h": 0.06890975621234942
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.32446153846153847,
+              "y": 0.22099585843373495,
+              "w": 0.35943589743589754,
+              "h": 0.19280449924698795
+            },
+            {
+              "x": 0.1347128205128205,
+              "y": 0.15137201148343374,
+              "w": 0.6954666666666666,
+              "h": 0.06890975621234942
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "還原實際效果",
+            "rect": {
+              "x": 0.32446153846153847,
+              "y": 0.22099585843373495,
+              "w": 0.35943589743589754,
+              "h": 0.19280449924698795
+            },
+            "instruction": "切到還原筆刷，點回誤擦位置；本例已部分補回，柔邊仍有淡圈時繼續適度補修，不把部分還原當成完整。",
+            "sourceOwnerRelocation": {
+              "kind": "exact-visible-current-subject-below-mode-ribbon",
+              "sourceFrameSHA": "d9ad1b2a658406eb1b1f824f6167f530dbc1781754c6ac5d4fbc288361f87310",
+              "priorRect": {
+                "x": 0.4164102564102564,
+                "y": 0.25670039533132527,
+                "w": 0.16717948717948716,
+                "h": 0.10354315700301205
+              },
+              "ownerRect": {
+                "x": 0.32446153846153847,
+                "y": 0.22099585843373495,
+                "w": 0.35943589743589754,
+                "h": 0.19280449924698795
+              },
+              "proof": {
+                "kind": "actual-visible-source-role",
+                "sourceFrameSHA": "d9ad1b2a658406eb1b1f824f6167f530dbc1781754c6ac5d4fbc288361f87310",
+                "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+                "sourceCropSHA": "0c97719285650cce0c56aa1c5088a5ae66c34e5ee877d50b04098ce7a082b8b5"
+              }
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-06-brush"
+      },
+      "marks": [
+        {
+          "id": "2f679a45-d270-4d82-9db2-c5825f24128c",
+          "rect": {
+            "x": 0.32446153846153847,
+            "y": 0.22099585843373495,
+            "w": 0.35943589743589754,
+            "h": 0.19280449924698795
+          },
+          "text": "還原實際效果",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24648717948717958,
+            "y": 0.42009553840361447,
+            "w": 0.5153846153846153,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "還原實際效果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "d9ad1b2a658406eb1b1f824f6167f530dbc1781754c6ac5d4fbc288361f87310:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-016:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-016",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "切到還原筆刷，點回誤擦位置；本例已部分補回，柔邊仍有淡圈時繼續適度補修，不把部分還原當成完整。",
+            "functionOriginal": "還原實際效果",
+            "functionImageSHA": "d9ad1b2a658406eb1b1f824f6167f530dbc1781754c6ac5d4fbc288361f87310",
+            "functionGeometry": "{\"text\":\"還原實際效果\",\"rect\":{\"x\":0.32446153846153847,\"y\":0.22099585843373495,\"w\":0.35943589743589754,\"h\":0.19280449924698795},\"label\":{\"x\":0.24648717948717958,\"y\":0.42009553840361447,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "title": "進階：擦除與還原修邊",
+      "sourceTopicId": "photo-cutout-mobile-06-brush"
+    },
+    "priorTitle": "進階：擦除與還原修邊",
+    "priorTopic": "photo-cutout-mobile-06-brush",
+    "ctxChanged": true,
+    "targetsChanged": true,
+    "topicChanged": false,
+    "needs": true,
+    "bad": [
+      "還原實際效果"
+    ]
+  },
+  {
+    "lane": "mobile",
+    "source": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8",
+    "step": {
+      "sha": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8",
+      "w": 390,
+      "h": 664,
+      "marks": [
+        {
+          "id": "7996f5eb-b48c-451e-89c8-4af4cc078bd3",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.06009977409638554,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "邊緣羽化",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2987179487179487,
+            "y": 0,
+            "w": 0.4025641025641026,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "邊緣羽化",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-029:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-029",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "讓主體邊緣較自然。",
+            "functionOriginal": "邊緣羽化",
+            "functionImageSHA": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8",
+            "functionGeometry": "{\"text\":\"邊緣羽化\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.06009977409638554,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.2987179487179487,\"y\":0,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "7fc56dd0-5837-4c48-84b8-537c9e964901",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.19112387048192772,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "去色邊",
+          "fontSize": 0.005976689976689987,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.9312307692307692,
+            "y": 0.2407121782584885,
+            "w": 0.06876923076923082,
+            "h": 0.01678723986856518,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.9205128205128206,
+                "y": 0.2491057981927711
+              },
+              {
+                "x": 0.9312307692307692,
+                "y": 0.2491057981927711
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "去色邊",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-029:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-029",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "減少原背景殘留的色邊。",
+            "functionOriginal": "去色邊",
+            "functionImageSHA": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8",
+            "functionGeometry": "{\"text\":\"去色邊\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.19112387048192772,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.9312307692307692,\"y\":0.2407121782584885,\"w\":0.06876923076923082,\"h\":0.01678723986856518,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.9205128205128206,\"y\":0.2491057981927711},{\"x\":0.9312307692307692,\"y\":0.2491057981927711}]},\"fontSize\":0.005976689976689987}"
+          }
+        },
+        {
+          "id": "6b1ed840-2a26-478b-9abb-4b2a4157792b",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.3221479668674699,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "主體模糊",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2987179487179487,
+            "y": 0.4444070030120482,
+            "w": 0.4025641025641026,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "主體模糊",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-029:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-029",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "需要與背景景深接近時再小幅調整。",
+            "functionOriginal": "主體模糊",
+            "functionImageSHA": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8",
+            "functionGeometry": "{\"text\":\"主體模糊\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.3221479668674699,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.2987179487179487,\"y\":0.4444070030120482,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-029",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：細部色彩、陰影及修邊",
+        "imageSHA": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8",
+        "protectedRegions": [
+          {
+            "x": 0.07948717948717948,
+            "y": 0.06009977409638554,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.19112387048192772,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.3221479668674699,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.07948717948717948,
+              "y": 0.06009977409638554,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.19112387048192772,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.3221479668674699,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "邊緣羽化",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.06009977409638554,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "讓主體邊緣較自然。"
+          },
+          {
+            "text": "去色邊",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.19112387048192772,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "減少原背景殘留的色邊。"
+          },
+          {
+            "text": "主體模糊",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.3221479668674699,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "需要與背景景深接近時再小幅調整。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-09-effects"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-029",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：細部修邊",
+        "imageSHA": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8",
+        "protectedRegions": [
+          {
+            "x": 0.07948717948717948,
+            "y": 0.06009977409638554,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.19112387048192772,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.3221479668674699,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.07948717948717948,
+              "y": 0.06009977409638554,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.19112387048192772,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.3221479668674699,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "邊緣羽化",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.06009977409638554,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "讓主體邊緣較自然。"
+          },
+          {
+            "text": "去色邊",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.19112387048192772,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "減少原背景殘留的色邊。"
+          },
+          {
+            "text": "主體模糊",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.3221479668674699,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "需要與背景景深接近時再小幅調整。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-09-edge"
+      },
+      "marks": [
+        {
+          "id": "7996f5eb-b48c-451e-89c8-4af4cc078bd3",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.06009977409638554,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "邊緣羽化",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2987179487179487,
+            "y": 0,
+            "w": 0.4025641025641026,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "邊緣羽化",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-029:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-029",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "讓主體邊緣較自然。",
+            "functionOriginal": "邊緣羽化",
+            "functionImageSHA": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8",
+            "functionGeometry": "{\"text\":\"邊緣羽化\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.06009977409638554,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.2987179487179487,\"y\":0,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "7fc56dd0-5837-4c48-84b8-537c9e964901",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.19112387048192772,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "去色邊",
+          "fontSize": 0.005976689976689987,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.9312307692307692,
+            "y": 0.2407121782584885,
+            "w": 0.06876923076923082,
+            "h": 0.01678723986856518,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.9205128205128206,
+                "y": 0.2491057981927711
+              },
+              {
+                "x": 0.9312307692307692,
+                "y": 0.2491057981927711
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "去色邊",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-029:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-029",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "減少原背景殘留的色邊。",
+            "functionOriginal": "去色邊",
+            "functionImageSHA": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8",
+            "functionGeometry": "{\"text\":\"去色邊\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.19112387048192772,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.9312307692307692,\"y\":0.2407121782584885,\"w\":0.06876923076923082,\"h\":0.01678723986856518,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.9205128205128206,\"y\":0.2491057981927711},{\"x\":0.9312307692307692,\"y\":0.2491057981927711}]},\"fontSize\":0.005976689976689987}"
+          }
+        },
+        {
+          "id": "6b1ed840-2a26-478b-9abb-4b2a4157792b",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.3221479668674699,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "主體模糊",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2987179487179487,
+            "y": 0.4444070030120482,
+            "w": 0.4025641025641026,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "主體模糊",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-029:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-029",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "需要與背景景深接近時再小幅調整。",
+            "functionOriginal": "主體模糊",
+            "functionImageSHA": "df09a65c2f01790dbaf697155072be2e392d13c25cbd084235ff75f77e963df8",
+            "functionGeometry": "{\"text\":\"主體模糊\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.3221479668674699,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.2987179487179487,\"y\":0.4444070030120482,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "title": "進階：細部修邊",
+      "sourceTopicId": "photo-cutout-mobile-09-edge"
+    },
+    "priorTitle": "進階：細部色彩、陰影及修邊",
+    "priorTopic": "photo-cutout-mobile-09-effects",
+    "ctxChanged": false,
+    "targetsChanged": false,
+    "topicChanged": true,
+    "needs": false,
+    "bad": []
+  },
+  {
+    "lane": "mobile",
+    "source": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac",
+    "step": {
+      "sha": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac",
+      "w": 390,
+      "h": 664,
+      "marks": [
+        {
+          "id": "c51a00e4-fa52-482a-9a17-d94a96a7b31e",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.06009977409638554,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "亮度",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.3551282051282051,
+            "y": 0,
+            "w": 0.28974358974358977,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "亮度",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-030:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-030",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整主體亮暗。",
+            "functionOriginal": "亮度",
+            "functionImageSHA": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac",
+            "functionGeometry": "{\"text\":\"亮度\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.06009977409638554,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.3551282051282051,\"y\":0,\"w\":0.28974358974358977,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "0344dc6f-887a-4b73-87dc-0c8aafebd4f8",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.19112387048192772,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "對比",
+          "fontSize": 0.019,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.9261025641025641,
+            "y": 0.22801618975903615,
+            "w": 0.0738974358974359,
+            "h": 0.04217921686746988,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "對比",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-030:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-030",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整主體明暗反差。",
+            "functionOriginal": "對比",
+            "functionImageSHA": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac",
+            "functionGeometry": "{\"text\":\"對比\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.19112387048192772,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.9261025641025641,\"y\":0.22801618975903615,\"w\":0.0738974358974359,\"h\":0.04217921686746988,\"safe\":true,\"overlay\":true},\"fontSize\":0.019}"
+          }
+        },
+        {
+          "id": "c59b60f3-4437-4f16-bc9a-7a081da0f57e",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.3221479668674699,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "飽和度",
+          "fontSize": 0.005976689976689987,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.9312307692307692,
+            "y": 0.37173627464403064,
+            "w": 0.06876923076923082,
+            "h": 0.01678723986856518,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.9205128205128206,
+                "y": 0.38012989457831325
+              },
+              {
+                "x": 0.9312307692307692,
+                "y": 0.38012989457831325
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "飽和度",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-030:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-030",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整主體色彩濃淡。",
+            "functionOriginal": "飽和度",
+            "functionImageSHA": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac",
+            "functionGeometry": "{\"text\":\"飽和度\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.3221479668674699,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.9312307692307692,\"y\":0.37173627464403064,\"w\":0.06876923076923082,\"h\":0.01678723986856518,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.9205128205128206,\"y\":0.38012989457831325},{\"x\":0.9312307692307692,\"y\":0.38012989457831325}]},\"fontSize\":0.005976689976689987}"
+          }
+        },
+        {
+          "id": "06df8c02-d2bb-4d21-99db-437cd1fd62ef",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.45317206325301207,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "色溫",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.3551282051282051,
+            "y": 0.5754310993975904,
+            "w": 0.28974358974358977,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "色溫",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-030:3",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-030",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整主體偏暖或偏冷。",
+            "functionOriginal": "色溫",
+            "functionImageSHA": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac",
+            "functionGeometry": "{\"text\":\"色溫\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.45317206325301207,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.3551282051282051,\"y\":0.5754310993975904,\"w\":0.28974358974358977,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-030",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：細部色彩、陰影及修邊",
+        "imageSHA": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac",
+        "protectedRegions": [
+          {
+            "x": 0.07948717948717948,
+            "y": 0.06009977409638554,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.19112387048192772,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.3221479668674699,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.45317206325301207,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.07948717948717948,
+              "y": 0.06009977409638554,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.19112387048192772,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.3221479668674699,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.45317206325301207,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "亮度",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.06009977409638554,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整主體亮暗。"
+          },
+          {
+            "text": "對比",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.19112387048192772,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整主體明暗反差。"
+          },
+          {
+            "text": "飽和度",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.3221479668674699,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整主體色彩濃淡。"
+          },
+          {
+            "text": "色溫",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.45317206325301207,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整主體偏暖或偏冷。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-09-effects"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-030",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：色彩微調",
+        "imageSHA": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac",
+        "protectedRegions": [
+          {
+            "x": 0.07948717948717948,
+            "y": 0.06009977409638554,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.19112387048192772,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.3221479668674699,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.45317206325301207,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.07948717948717948,
+              "y": 0.06009977409638554,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.19112387048192772,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.3221479668674699,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.45317206325301207,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "亮度",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.06009977409638554,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整主體亮暗。"
+          },
+          {
+            "text": "對比",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.19112387048192772,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整主體明暗反差。"
+          },
+          {
+            "text": "飽和度",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.3221479668674699,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整主體色彩濃淡。"
+          },
+          {
+            "text": "色溫",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.45317206325301207,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整主體偏暖或偏冷。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-09-colour"
+      },
+      "marks": [
+        {
+          "id": "c51a00e4-fa52-482a-9a17-d94a96a7b31e",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.06009977409638554,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "亮度",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.3551282051282051,
+            "y": 0,
+            "w": 0.28974358974358977,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "亮度",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-030:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-030",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整主體亮暗。",
+            "functionOriginal": "亮度",
+            "functionImageSHA": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac",
+            "functionGeometry": "{\"text\":\"亮度\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.06009977409638554,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.3551282051282051,\"y\":0,\"w\":0.28974358974358977,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "0344dc6f-887a-4b73-87dc-0c8aafebd4f8",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.19112387048192772,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "對比",
+          "fontSize": 0.019,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.9261025641025641,
+            "y": 0.22801618975903615,
+            "w": 0.0738974358974359,
+            "h": 0.04217921686746988,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "對比",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-030:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-030",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整主體明暗反差。",
+            "functionOriginal": "對比",
+            "functionImageSHA": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac",
+            "functionGeometry": "{\"text\":\"對比\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.19112387048192772,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.9261025641025641,\"y\":0.22801618975903615,\"w\":0.0738974358974359,\"h\":0.04217921686746988,\"safe\":true,\"overlay\":true},\"fontSize\":0.019}"
+          }
+        },
+        {
+          "id": "c59b60f3-4437-4f16-bc9a-7a081da0f57e",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.3221479668674699,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "飽和度",
+          "fontSize": 0.005976689976689987,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.9312307692307692,
+            "y": 0.37173627464403064,
+            "w": 0.06876923076923082,
+            "h": 0.01678723986856518,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.9205128205128206,
+                "y": 0.38012989457831325
+              },
+              {
+                "x": 0.9312307692307692,
+                "y": 0.38012989457831325
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "飽和度",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-030:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-030",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整主體色彩濃淡。",
+            "functionOriginal": "飽和度",
+            "functionImageSHA": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac",
+            "functionGeometry": "{\"text\":\"飽和度\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.3221479668674699,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.9312307692307692,\"y\":0.37173627464403064,\"w\":0.06876923076923082,\"h\":0.01678723986856518,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.9205128205128206,\"y\":0.38012989457831325},{\"x\":0.9312307692307692,\"y\":0.38012989457831325}]},\"fontSize\":0.005976689976689987}"
+          }
+        },
+        {
+          "id": "06df8c02-d2bb-4d21-99db-437cd1fd62ef",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.45317206325301207,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "色溫",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.3551282051282051,
+            "y": 0.5754310993975904,
+            "w": 0.28974358974358977,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "色溫",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-030:3",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-030",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整主體偏暖或偏冷。",
+            "functionOriginal": "色溫",
+            "functionImageSHA": "395d13385193209b55133882f0b30e83152d63fe81c073592bfe924bc41020ac",
+            "functionGeometry": "{\"text\":\"色溫\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.45317206325301207,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.3551282051282051,\"y\":0.5754310993975904,\"w\":0.28974358974358977,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "title": "進階：色彩微調",
+      "sourceTopicId": "photo-cutout-mobile-09-colour"
+    },
+    "priorTitle": "進階：細部色彩、陰影及修邊",
+    "priorTopic": "photo-cutout-mobile-09-effects",
+    "ctxChanged": false,
+    "targetsChanged": false,
+    "topicChanged": true,
+    "needs": false,
+    "bad": []
+  },
+  {
+    "lane": "mobile",
+    "source": "f714808e402f663a8df125059f22be8ffedc1c37b6bb7096fff1620dce9fe8e1",
+    "step": {
+      "sha": "f714808e402f663a8df125059f22be8ffedc1c37b6bb7096fff1620dce9fe8e1",
+      "w": 390,
+      "h": 664,
+      "marks": [
+        {
+          "id": "f97c9a73-5120-43d5-bf97-48ea5a4cd424",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.06009977409638554,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "陰影濃度",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2987179487179487,
+            "y": 0,
+            "w": 0.4025641025641026,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "陰影濃度",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "f714808e402f663a8df125059f22be8ffedc1c37b6bb7096fff1620dce9fe8e1:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-031:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-031",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整陰影強弱，依場景光線判斷。",
+            "functionOriginal": "陰影濃度",
+            "functionImageSHA": "f714808e402f663a8df125059f22be8ffedc1c37b6bb7096fff1620dce9fe8e1",
+            "functionGeometry": "{\"text\":\"陰影濃度\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.06009977409638554,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.2987179487179487,\"y\":0,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "b3b9ba3e-2b87-4c52-9b46-97a4ad9bbb11",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.19112387048192772,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "陰影模糊",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2987179487179487,
+            "y": 0.31338290662650603,
+            "w": 0.4025641025641026,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "陰影模糊",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "f714808e402f663a8df125059f22be8ffedc1c37b6bb7096fff1620dce9fe8e1:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-031:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-031",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整陰影邊緣的柔和程度。",
+            "functionOriginal": "陰影模糊",
+            "functionImageSHA": "f714808e402f663a8df125059f22be8ffedc1c37b6bb7096fff1620dce9fe8e1",
+            "functionGeometry": "{\"text\":\"陰影模糊\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.19112387048192772,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.2987179487179487,\"y\":0.31338290662650603,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-031",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：細部色彩、陰影及修邊",
+        "imageSHA": "f714808e402f663a8df125059f22be8ffedc1c37b6bb7096fff1620dce9fe8e1",
+        "protectedRegions": [
+          {
+            "x": 0.07948717948717948,
+            "y": 0.06009977409638554,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.19112387048192772,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.07948717948717948,
+              "y": 0.06009977409638554,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.19112387048192772,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "陰影濃度",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.06009977409638554,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整陰影強弱，依場景光線判斷。"
+          },
+          {
+            "text": "陰影模糊",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.19112387048192772,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整陰影邊緣的柔和程度。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-09-effects"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-031",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：陰影與光包覆",
+        "imageSHA": "f714808e402f663a8df125059f22be8ffedc1c37b6bb7096fff1620dce9fe8e1",
+        "protectedRegions": [
+          {
+            "x": 0.07948717948717948,
+            "y": 0.06009977409638554,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.19112387048192772,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.07948717948717948,
+              "y": 0.06009977409638554,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.19112387048192772,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "陰影濃度",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.06009977409638554,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整陰影強弱，依場景光線判斷。"
+          },
+          {
+            "text": "陰影模糊",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.19112387048192772,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整陰影邊緣的柔和程度。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-09-shadow"
+      },
+      "marks": [
+        {
+          "id": "f97c9a73-5120-43d5-bf97-48ea5a4cd424",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.06009977409638554,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "陰影濃度",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2987179487179487,
+            "y": 0,
+            "w": 0.4025641025641026,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "陰影濃度",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "f714808e402f663a8df125059f22be8ffedc1c37b6bb7096fff1620dce9fe8e1:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-031:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-031",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整陰影強弱，依場景光線判斷。",
+            "functionOriginal": "陰影濃度",
+            "functionImageSHA": "f714808e402f663a8df125059f22be8ffedc1c37b6bb7096fff1620dce9fe8e1",
+            "functionGeometry": "{\"text\":\"陰影濃度\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.06009977409638554,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.2987179487179487,\"y\":0,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "b3b9ba3e-2b87-4c52-9b46-97a4ad9bbb11",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.19112387048192772,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "陰影模糊",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2987179487179487,
+            "y": 0.31338290662650603,
+            "w": 0.4025641025641026,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "陰影模糊",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "f714808e402f663a8df125059f22be8ffedc1c37b6bb7096fff1620dce9fe8e1:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-031:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-031",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整陰影邊緣的柔和程度。",
+            "functionOriginal": "陰影模糊",
+            "functionImageSHA": "f714808e402f663a8df125059f22be8ffedc1c37b6bb7096fff1620dce9fe8e1",
+            "functionGeometry": "{\"text\":\"陰影模糊\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.19112387048192772,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.2987179487179487,\"y\":0.31338290662650603,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "title": "進階：陰影與光包覆",
+      "sourceTopicId": "photo-cutout-mobile-09-shadow"
+    },
+    "priorTitle": "進階：細部色彩、陰影及修邊",
+    "priorTopic": "photo-cutout-mobile-09-effects",
+    "ctxChanged": false,
+    "targetsChanged": false,
+    "topicChanged": true,
+    "needs": false,
+    "bad": []
+  },
+  {
+    "lane": "mobile",
+    "source": "805b574ebd24bf3273a39aa6f69b9a989d86adfdc4348073ad92b4144edefccf",
+    "step": {
+      "sha": "805b574ebd24bf3273a39aa6f69b9a989d86adfdc4348073ad92b4144edefccf",
+      "w": 390,
+      "h": 664,
+      "marks": [
+        {
+          "id": "5fa3dcde-0538-448b-a283-abc564dd249a",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.16100338855421686,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "陰影水平偏移",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24230769230769234,
+            "y": 0.09793109939759036,
+            "w": 0.5153846153846153,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "陰影水平偏移",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "805b574ebd24bf3273a39aa6f69b9a989d86adfdc4348073ad92b4144edefccf:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-032:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-032",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整陰影左右位置。",
+            "functionOriginal": "陰影水平偏移",
+            "functionImageSHA": "805b574ebd24bf3273a39aa6f69b9a989d86adfdc4348073ad92b4144edefccf",
+            "functionGeometry": "{\"text\":\"陰影水平偏移\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.16100338855421686,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.24230769230769234,\"y\":0.09793109939759036,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "c86c7111-9130-4d80-a85c-af4da45d8494",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.29202748493975905,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "陰影垂直偏移",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24230769230769234,
+            "y": 0.4142865210843374,
+            "w": 0.5153846153846153,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "陰影垂直偏移",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "805b574ebd24bf3273a39aa6f69b9a989d86adfdc4348073ad92b4144edefccf:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-032:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-032",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整陰影上下位置。",
+            "functionOriginal": "陰影垂直偏移",
+            "functionImageSHA": "805b574ebd24bf3273a39aa6f69b9a989d86adfdc4348073ad92b4144edefccf",
+            "functionGeometry": "{\"text\":\"陰影垂直偏移\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.29202748493975905,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.24230769230769234,\"y\":0.4142865210843374,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-032",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：細部色彩、陰影及修邊",
+        "imageSHA": "805b574ebd24bf3273a39aa6f69b9a989d86adfdc4348073ad92b4144edefccf",
+        "protectedRegions": [
+          {
+            "x": 0.07948717948717948,
+            "y": 0.16100338855421686,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.29202748493975905,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.07948717948717948,
+              "y": 0.16100338855421686,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.29202748493975905,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "陰影水平偏移",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.16100338855421686,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整陰影左右位置。"
+          },
+          {
+            "text": "陰影垂直偏移",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.29202748493975905,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整陰影上下位置。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-09-effects"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-032",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：陰影與光包覆",
+        "imageSHA": "805b574ebd24bf3273a39aa6f69b9a989d86adfdc4348073ad92b4144edefccf",
+        "protectedRegions": [
+          {
+            "x": 0.07948717948717948,
+            "y": 0.16100338855421686,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.29202748493975905,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.07948717948717948,
+              "y": 0.16100338855421686,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.29202748493975905,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "陰影水平偏移",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.16100338855421686,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整陰影左右位置。"
+          },
+          {
+            "text": "陰影垂直偏移",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.29202748493975905,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整陰影上下位置。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-09-shadow"
+      },
+      "marks": [
+        {
+          "id": "5fa3dcde-0538-448b-a283-abc564dd249a",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.16100338855421686,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "陰影水平偏移",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24230769230769234,
+            "y": 0.09793109939759036,
+            "w": 0.5153846153846153,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "陰影水平偏移",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "805b574ebd24bf3273a39aa6f69b9a989d86adfdc4348073ad92b4144edefccf:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-032:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-032",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整陰影左右位置。",
+            "functionOriginal": "陰影水平偏移",
+            "functionImageSHA": "805b574ebd24bf3273a39aa6f69b9a989d86adfdc4348073ad92b4144edefccf",
+            "functionGeometry": "{\"text\":\"陰影水平偏移\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.16100338855421686,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.24230769230769234,\"y\":0.09793109939759036,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "c86c7111-9130-4d80-a85c-af4da45d8494",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.29202748493975905,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "陰影垂直偏移",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24230769230769234,
+            "y": 0.4142865210843374,
+            "w": 0.5153846153846153,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "陰影垂直偏移",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "805b574ebd24bf3273a39aa6f69b9a989d86adfdc4348073ad92b4144edefccf:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-032:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-032",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整陰影上下位置。",
+            "functionOriginal": "陰影垂直偏移",
+            "functionImageSHA": "805b574ebd24bf3273a39aa6f69b9a989d86adfdc4348073ad92b4144edefccf",
+            "functionGeometry": "{\"text\":\"陰影垂直偏移\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.29202748493975905,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.24230769230769234,\"y\":0.4142865210843374,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "title": "進階：陰影與光包覆",
+      "sourceTopicId": "photo-cutout-mobile-09-shadow"
+    },
+    "priorTitle": "進階：細部色彩、陰影及修邊",
+    "priorTopic": "photo-cutout-mobile-09-effects",
+    "ctxChanged": false,
+    "targetsChanged": false,
+    "topicChanged": true,
+    "needs": false,
+    "bad": []
+  },
+  {
+    "lane": "mobile",
+    "source": "e7fe5e4530d36ca342baf4f854100d3af97ced43daa2250c5961b26d6220d914",
+    "step": {
+      "sha": "e7fe5e4530d36ca342baf4f854100d3af97ced43daa2250c5961b26d6220d914",
+      "w": 390,
+      "h": 664,
+      "marks": [
+        {
+          "id": "d2189813-3cb7-4721-9ca4-41743cbacbd7",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.4230515813253012,
+            "w": 0.841025641025641,
+            "h": 0.2469879518072289
+          },
+          "text": "光包覆／擴散",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24230769230769234,
+            "y": 0.35997929216867464,
+            "w": 0.5153846153846153,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "光包覆／擴散",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "e7fe5e4530d36ca342baf4f854100d3af97ced43daa2250c5961b26d6220d914:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-033:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-033",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整背景光線融入主體邊緣的程度及柔化範圍。",
+            "functionOriginal": "光包覆／擴散",
+            "functionImageSHA": "e7fe5e4530d36ca342baf4f854100d3af97ced43daa2250c5961b26d6220d914",
+            "functionGeometry": "{\"text\":\"光包覆／擴散\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.4230515813253012,\"w\":0.841025641025641,\"h\":0.2469879518072289},\"label\":{\"x\":0.24230769230769234,\"y\":0.35997929216867464,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "52b88e88-45ae-474a-846c-fffb097ad39a",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.6850997740963856,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "全圖顆粒",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2987179487179487,
+            "y": 0.8073588102409639,
+            "w": 0.4025641025641026,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "全圖顆粒",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "e7fe5e4530d36ca342baf4f854100d3af97ced43daa2250c5961b26d6220d914:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-033:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-033",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整整張合成圖的顆粒感。",
+            "functionOriginal": "全圖顆粒",
+            "functionImageSHA": "e7fe5e4530d36ca342baf4f854100d3af97ced43daa2250c5961b26d6220d914",
+            "functionGeometry": "{\"text\":\"全圖顆粒\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.6850997740963856,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.2987179487179487,\"y\":0.8073588102409639,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-033",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：細部色彩、陰影及修邊",
+        "imageSHA": "e7fe5e4530d36ca342baf4f854100d3af97ced43daa2250c5961b26d6220d914",
+        "protectedRegions": [
+          {
+            "x": 0.07948717948717948,
+            "y": 0.4230515813253012,
+            "w": 0.841025641025641,
+            "h": 0.2469879518072289
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.6850997740963856,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.07948717948717948,
+              "y": 0.4230515813253012,
+              "w": 0.841025641025641,
+              "h": 0.2469879518072289
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.6850997740963856,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "光包覆／擴散",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.4230515813253012,
+              "w": 0.841025641025641,
+              "h": 0.2469879518072289
+            },
+            "instruction": "調整背景光線融入主體邊緣的程度及柔化範圍。"
+          },
+          {
+            "text": "全圖顆粒",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.6850997740963856,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整整張合成圖的顆粒感。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-09-effects"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-033",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：陰影與光包覆",
+        "imageSHA": "e7fe5e4530d36ca342baf4f854100d3af97ced43daa2250c5961b26d6220d914",
+        "protectedRegions": [
+          {
+            "x": 0.07948717948717948,
+            "y": 0.4230515813253012,
+            "w": 0.841025641025641,
+            "h": 0.2469879518072289
+          },
+          {
+            "x": 0.07948717948717948,
+            "y": 0.6850997740963856,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.07948717948717948,
+              "y": 0.4230515813253012,
+              "w": 0.841025641025641,
+              "h": 0.2469879518072289
+            },
+            {
+              "x": 0.07948717948717948,
+              "y": 0.6850997740963856,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "光包覆／擴散",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.4230515813253012,
+              "w": 0.841025641025641,
+              "h": 0.2469879518072289
+            },
+            "instruction": "調整背景光線融入主體邊緣的程度及柔化範圍。"
+          },
+          {
+            "text": "全圖顆粒",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.6850997740963856,
+              "w": 0.841025641025641,
+              "h": 0.11596385542168675
+            },
+            "instruction": "調整整張合成圖的顆粒感。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-09-shadow"
+      },
+      "marks": [
+        {
+          "id": "d2189813-3cb7-4721-9ca4-41743cbacbd7",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.4230515813253012,
+            "w": 0.841025641025641,
+            "h": 0.2469879518072289
+          },
+          "text": "光包覆／擴散",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24230769230769234,
+            "y": 0.35997929216867464,
+            "w": 0.5153846153846153,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "光包覆／擴散",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "e7fe5e4530d36ca342baf4f854100d3af97ced43daa2250c5961b26d6220d914:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-033:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-033",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整背景光線融入主體邊緣的程度及柔化範圍。",
+            "functionOriginal": "光包覆／擴散",
+            "functionImageSHA": "e7fe5e4530d36ca342baf4f854100d3af97ced43daa2250c5961b26d6220d914",
+            "functionGeometry": "{\"text\":\"光包覆／擴散\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.4230515813253012,\"w\":0.841025641025641,\"h\":0.2469879518072289},\"label\":{\"x\":0.24230769230769234,\"y\":0.35997929216867464,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "52b88e88-45ae-474a-846c-fffb097ad39a",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.6850997740963856,
+            "w": 0.841025641025641,
+            "h": 0.11596385542168675
+          },
+          "text": "全圖顆粒",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2987179487179487,
+            "y": 0.8073588102409639,
+            "w": 0.4025641025641026,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "全圖顆粒",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "e7fe5e4530d36ca342baf4f854100d3af97ced43daa2250c5961b26d6220d914:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-033:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-033",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "調整整張合成圖的顆粒感。",
+            "functionOriginal": "全圖顆粒",
+            "functionImageSHA": "e7fe5e4530d36ca342baf4f854100d3af97ced43daa2250c5961b26d6220d914",
+            "functionGeometry": "{\"text\":\"全圖顆粒\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.6850997740963856,\"w\":0.841025641025641,\"h\":0.11596385542168675},\"label\":{\"x\":0.2987179487179487,\"y\":0.8073588102409639,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "title": "進階：陰影與光包覆",
+      "sourceTopicId": "photo-cutout-mobile-09-shadow"
+    },
+    "priorTitle": "進階：細部色彩、陰影及修邊",
+    "priorTopic": "photo-cutout-mobile-09-effects",
+    "ctxChanged": false,
+    "targetsChanged": false,
+    "topicChanged": true,
+    "needs": false,
+    "bad": []
+  },
+  {
+    "lane": "mobile",
+    "source": "c878802232bffe3ce895213d9f313d3a5b4ce8faeb3537a41d6fb990e7fd599d",
+    "step": {
+      "sha": "c878802232bffe3ce895213d9f313d3a5b4ce8faeb3537a41d6fb990e7fd599d",
+      "w": 390,
+      "h": 664,
+      "marks": [
+        {
+          "id": "0b7484da-c1cd-4087-a25b-7258183aba0e",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.2715785015060241,
+            "w": 0.841025641025641,
+            "h": 0.030120481927710843
+          },
+          "text": "進階調整後匯出 JPG",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.11538461538461536,
+            "y": 0.20850621234939756,
+            "w": 0.7692307692307693,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "進階調整後匯出 JPG",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "c878802232bffe3ce895213d9f313d3a5b4ce8faeb3537a41d6fb990e7fd599d:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-034:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-034",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "進階合成示例經實際 native JPG 下載及重新開啟，尺寸320×210；示例筆刷淡圈仍在，正式照片需先修好再匯出。",
+            "functionOriginal": "進階調整後匯出 JPG",
+            "functionImageSHA": "c878802232bffe3ce895213d9f313d3a5b4ce8faeb3537a41d6fb990e7fd599d",
+            "functionGeometry": "{\"text\":\"進階調整後匯出 JPG\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.2715785015060241,\"w\":0.841025641025641,\"h\":0.030120481927710843},\"label\":{\"x\":0.11538461538461536,\"y\":0.20850621234939756,\"w\":0.7692307692307693,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-034",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：細部色彩、陰影及修邊",
+        "imageSHA": "c878802232bffe3ce895213d9f313d3a5b4ce8faeb3537a41d6fb990e7fd599d",
+        "protectedRegions": [
+          {
+            "x": 0.07948717948717948,
+            "y": 0.2715785015060241,
+            "w": 0.841025641025641,
+            "h": 0.030120481927710843
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.07948717948717948,
+              "y": 0.2715785015060241,
+              "w": 0.841025641025641,
+              "h": 0.030120481927710843
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "進階調整後匯出 JPG",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.2715785015060241,
+              "w": 0.841025641025641,
+              "h": 0.030120481927710843
+            },
+            "instruction": "進階合成示例經實際 native JPG 下載及重新開啟，尺寸320×210；示例筆刷淡圈仍在，正式照片需先修好再匯出。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-09-effects"
+      }
+    },
+    "current": {
+      "sourceFunction": {
+        "source": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-034",
+        "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+        "title": "進階：匯出調整結果",
+        "imageSHA": "c878802232bffe3ce895213d9f313d3a5b4ce8faeb3537a41d6fb990e7fd599d",
+        "protectedRegions": [
+          {
+            "x": 0.07948717948717948,
+            "y": 0.2715785015060241,
+            "w": 0.841025641025641,
+            "h": 0.030120481927710843
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
+          "essentialRegions": [
+            {
+              "x": 0.07948717948717948,
+              "y": 0.2715785015060241,
+              "w": 0.841025641025641,
+              "h": 0.030120481927710843
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "進階調整後匯出 JPG",
+            "rect": {
+              "x": 0.07948717948717948,
+              "y": 0.2715785015060241,
+              "w": 0.841025641025641,
+              "h": 0.030120481927710843
+            },
+            "instruction": "進階合成示例已實際下載 JPG 並重新開啟，尺寸320×210；示例筆刷淡圈仍在，正式照片需先修好再匯出。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "photo-cutout-mobile-09-output"
+      },
+      "marks": [
+        {
+          "id": "0b7484da-c1cd-4087-a25b-7258183aba0e",
+          "rect": {
+            "x": 0.07948717948717948,
+            "y": 0.2715785015060241,
+            "w": 0.841025641025641,
+            "h": 0.030120481927710843
+          },
+          "text": "進階調整後匯出 JPG",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.11538461538461536,
+            "y": 0.20850621234939756,
+            "w": 0.7692307692307693,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "進階調整後匯出 JPG",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "c878802232bffe3ce895213d9f313d3a5b4ce8faeb3537a41d6fb990e7fd599d:ui-function-v1:photo-cutout-full-mobile-current-synthetic-ai-edit-export:photo-cutout-mobile-034:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "photo-cutout-full-mobile-current-synthetic-ai-edit-export/photo-cutout-mobile-034",
+            "sourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
+            "functionInstruction": "進階合成示例已實際下載 JPG 並重新開啟，尺寸320×210；示例筆刷淡圈仍在，正式照片需先修好再匯出。",
+            "functionOriginal": "進階調整後匯出 JPG",
+            "functionImageSHA": "c878802232bffe3ce895213d9f313d3a5b4ce8faeb3537a41d6fb990e7fd599d",
+            "functionGeometry": "{\"text\":\"進階調整後匯出 JPG\",\"rect\":{\"x\":0.07948717948717948,\"y\":0.2715785015060241,\"w\":0.841025641025641,\"h\":0.030120481927710843},\"label\":{\"x\":0.11538461538461536,\"y\":0.20850621234939756,\"w\":0.7692307692307693,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "title": "進階：匯出調整結果",
+      "sourceTopicId": "photo-cutout-mobile-09-output"
+    },
+    "priorTitle": "進階：細部色彩、陰影及修邊",
+    "priorTopic": "photo-cutout-mobile-09-effects",
+    "ctxChanged": false,
+    "targetsChanged": true,
+    "topicChanged": true,
+    "needs": true,
+    "bad": []
+  }
+]
