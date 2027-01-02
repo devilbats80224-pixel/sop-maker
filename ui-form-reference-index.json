@@ -62823,8 +62823,13 @@
                   "w": 0.08600260416666666,
                   "h": 0.021688179347826086
                 },
-                "instruction": "確認已永久刪除主檔，不可還原；歷史訂單仍保留。",
-                "kind": "status"
+                "instruction": "若選擇永久刪除：畫面顯示已永久刪除、回收區無可還原項目；歷史訂單仍保留。",
+                "kind": "status",
+                "sourceTeachingBranch": "optional",
+                "sourceTeachingBranchProof": {
+                  "sourceFrameSHA": "6c0324139fcac901ed56a87e79125145c323b819ca75059debb77886cd15dc88",
+                  "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386"
+                }
               }
             ]
           },
@@ -64108,12 +64113,15 @@
                   "w": 0.17231570512820513,
                   "h": 0.04819277108433735
                 },
-                "instruction": "先核對原單號及筆數；移至回收區，可還原。",
-                "kind": "status",
-                "sourceTeachingBranch": "not-current-operation",
+                "instruction": "只有需要移除這張整單時才按此鍵，先核對原單號及筆數；移至回收區，可還原。",
+                "kind": "control",
+                "sourceTeachingBranch": "separate-operation",
                 "sourceTeachingBranchProof": {
                   "sourceFrameSHA": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92",
-                  "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4"
+                  "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4",
+                  "targetFrameSHA": "3c0bac1c55947f78b66fe0967fdbd1335532176647708d22d1a8cc2f2ebf4e93",
+                  "targetReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4",
+                  "targetTopicGroup": "parts-mobile-11-order-trash"
                 }
               },
               {
@@ -67487,8 +67495,13 @@
                   "w": 0.3175480769230769,
                   "h": 0.03004988704819277
                 },
-                "instruction": "確認已永久刪除主檔，不可還原；歷史訂單仍保留。",
-                "kind": "status"
+                "instruction": "若選擇永久刪除：畫面顯示已永久刪除、回收區無可還原項目；歷史訂單仍保留。",
+                "kind": "status",
+                "sourceTeachingBranch": "optional",
+                "sourceTeachingBranchProof": {
+                  "sourceFrameSHA": "c727d649a3ec62ae6d4f4de3585881a896864cbb843aeaa0bd7216cf83248f6b",
+                  "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386"
+                }
               }
             ]
           },
