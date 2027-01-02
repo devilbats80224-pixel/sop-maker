@@ -1,0 +1,393 @@
+{
+  "schema": "manual-current-native-figure-reference-registry-v1",
+  "sourceOnly": true,
+  "operationAuthority": false,
+  "automaticStore": false,
+  "groups": [
+    {
+      "sourceId": "foamtec-18",
+      "edition": "5964baa3d9536310530967c455013af7833e6d3edd608b4b9112623cdd044931",
+      "page": 4,
+      "nativeSourceSHA": "26bd267cb07d0184c029bc28da68917e1fb32f96434b66fe30fb3a86b55e0ce1",
+      "originalPageSHA": "ed2de733f5bf0938e998109665d13c940e3c4a8a99d02ed55bd2ec4bcde1d835",
+      "number": 7,
+      "ownerSourceSHA": "014297996a3b938e517499db76e49e183bc7f5be385ac1da47a2055458a7ef98",
+      "marker": {
+        "ordinal": 3,
+        "sourceSHA": "014297996a3b938e517499db76e49e183bc7f5be385ac1da47a2055458a7ef98",
+        "targetSHA": "6181e4c55635a6569f7b1e631609ac52255d0d32af08730eef9bd731727edabe",
+        "evidenceSHA": "080ee5e9b16fc1112de467cd764c55699e90830a892667c1a50d114abbcf39f8"
+      },
+      "action": {
+        "ordinal": 4,
+        "sourceSHA": "d3212a5393286da6e26effef262f57633ff76d4f2361c87398623e936f4bb275",
+        "targetSHA": "1f4e574215767fe92d16a6ced29d2f8c1c0f0d580388389ceff802d2c888b3fc",
+        "evidenceSHA": "080ee5e9b16fc1112de467cd764c55699e90830a892667c1a50d114abbcf39f8"
+      },
+      "figures": [
+        {
+          "figure": "7",
+          "captionMembers": [
+            {
+              "ordinal": 5,
+              "sourceSHA": "564365f5e62230f1b1c8deacbb46a81682f90570dd33bd7d7f936d78b54d1daa",
+              "targetSHA": "786a6c9a4f2a2946d3f9eaec0a9ecbb02affce21a54dbc7538c1cb5fc48a1251",
+              "evidenceSHA": "080ee5e9b16fc1112de467cd764c55699e90830a892667c1a50d114abbcf39f8"
+            }
+          ],
+          "operatorIndex": 219,
+          "decodedRGBASHA": "72a8496db9db6726859b5102cbd11b4277f2140e179ac268a512f986a5b7fc01",
+          "sourceRect": [
+            0.5992156882352941,
+            0.1728030310606061,
+            0.24101142630718952,
+            0.17871211275252527
+          ],
+          "assetSHA": "dda05fe13312c938474a6a466fdf60ebf6ae24a421d820935df2ac41c9f035be",
+          "reviewEvidenceSHA": "348b4bf0c5582843fb532303d2eaa165fe4b2796f603b5daabf2077f75bea254"
+        }
+      ],
+      "rect": [
+        0,
+        0.14946969696969697,
+        1,
+        0.20393939393939392
+      ],
+      "visualReviewSHA": "443decd657b12c1b29225ae9a1fdb165bd47f6e400138496ad76404cee28420b",
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "evidenceSHA": "880c1800644c0969e1ff62baa6cf0df6a679eeff2e454bde973004c271958cc5"
+    },
+    {
+      "sourceId": "foamtec-30",
+      "edition": "c044b568e506cb860df010c9dc283fcc44587e9f0a73510e56ed851748ec69fe",
+      "page": 2,
+      "nativeSourceSHA": "5025b05bc56eb9477c8362c496a5f2030531e352de0809cb985c4d383b640d0f",
+      "originalPageSHA": "f4345eff5fec592a8de91fef2e0aed547348757e9af5e2ef3e13c347a12d5a48",
+      "number": 3,
+      "ownerSourceSHA": "4f47bbe8198b05880409b72ee6a9b26592d1b2380f286b2008b1622389a2587c",
+      "marker": {
+        "ordinal": 9,
+        "sourceSHA": "4f47bbe8198b05880409b72ee6a9b26592d1b2380f286b2008b1622389a2587c",
+        "targetSHA": "1669f70de9a61a7ab136d86e381c818490a37670eefcdcf4a98257ecb32cd82a",
+        "evidenceSHA": "c8ecff58807bf41435e3d7906de6bba8a825f30d60c25c3ac4752cac21da3846"
+      },
+      "action": {
+        "ordinal": 10,
+        "sourceSHA": "ab7932e1ad509da56c9f84a54f7edab9684bdd84be608bd5f32e314f7da09c36",
+        "targetSHA": "7789566c34b7864bc65e3a9a38ce37161269923dd957ce5ce01908c544196391",
+        "evidenceSHA": "c8ecff58807bf41435e3d7906de6bba8a825f30d60c25c3ac4752cac21da3846"
+      },
+      "figures": [
+        {
+          "figure": "1",
+          "captionMembers": [
+            {
+              "ordinal": 15,
+              "sourceSHA": "69d273dd666114ec09b7d97cbc432c0aaee84a90e449d1dbdd26ce115d9ac363",
+              "targetSHA": "efbd5fb286def03282d21849537e07c1f070985f356a640369c26b70c8b1488c",
+              "evidenceSHA": "c8ecff58807bf41435e3d7906de6bba8a825f30d60c25c3ac4752cac21da3846"
+            }
+          ],
+          "operatorIndex": 797,
+          "decodedRGBASHA": "748e01b2a0cb02f66c57b1e2b26ebf339f6aa6bb7354f5a47126730d4f473d70",
+          "sourceRect": [
+            0.19450979297385623,
+            0.31211962765151574,
+            0.3105882382352941,
+            0.20893938851010047
+          ],
+          "assetSHA": "e8f1fc6e59a77f47d70dad49bdc761020e757e8d1ec2545068ddea47f80d4389",
+          "reviewEvidenceSHA": "ef1042aa38af5962ee57cd5d16dc3f53bd1e9222fb01e18eb6e89679d0430d53",
+          "sourceInventorySHA": "4bbeac85404891411c0ec7c40fec298a234aed8ca07328b9f5fe06667fcd90d8"
+        }
+      ],
+      "rect": [
+        0,
+        0.2695438131313127,
+        1,
+        0.2910606060606066
+      ],
+      "visualReviewSHA": "a02a1b151fa1a62ab7c1e3f950ce6b534395a82d4e1d954c586170c73864c872",
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "evidenceSHA": "2706a01caf2a51543205653a6c5a877729bca7d84a6111d13913d37d5627a5cc"
+    },
+    {
+      "sourceId": "foamtec-30",
+      "edition": "c044b568e506cb860df010c9dc283fcc44587e9f0a73510e56ed851748ec69fe",
+      "page": 2,
+      "nativeSourceSHA": "5025b05bc56eb9477c8362c496a5f2030531e352de0809cb985c4d383b640d0f",
+      "originalPageSHA": "f4345eff5fec592a8de91fef2e0aed547348757e9af5e2ef3e13c347a12d5a48",
+      "number": 4,
+      "ownerSourceSHA": "3ead1405345a7e2c65b10dc49c54bfc3c2c7c5d76d3d84da4ee867a05f113315",
+      "marker": {
+        "ordinal": 11,
+        "sourceSHA": "3ead1405345a7e2c65b10dc49c54bfc3c2c7c5d76d3d84da4ee867a05f113315",
+        "targetSHA": "7676276ed5cbf099ea0e5b19828203c3f1b3b6050f9b1fa23381609342e527a5",
+        "evidenceSHA": "c8ecff58807bf41435e3d7906de6bba8a825f30d60c25c3ac4752cac21da3846"
+      },
+      "action": {
+        "ordinal": 12,
+        "sourceSHA": "c2af9c209dd54e836baf21da308484a126aabde8377ea912900c47241b38966d",
+        "targetSHA": "b436c4b57402fd9c3ca95eb3eba6bb99aadf1e39fce0d9ce933d8caa7e6d361f",
+        "evidenceSHA": "c8ecff58807bf41435e3d7906de6bba8a825f30d60c25c3ac4752cac21da3846"
+      },
+      "figures": [
+        {
+          "figure": "2",
+          "captionMembers": [
+            {
+              "ordinal": 16,
+              "sourceSHA": "2103c29433213de7bfec55062067285a0953a30478e43af7b2f53e377ece10ba",
+              "targetSHA": "5683339a1b15fcf5b3c2c90d35229bf5165e323f93340680dde9730b98c007da",
+              "evidenceSHA": "c8ecff58807bf41435e3d7906de6bba8a825f30d60c25c3ac4752cac21da3846"
+            }
+          ],
+          "operatorIndex": 1159,
+          "decodedRGBASHA": "d4f822f407936c6512ac3ae61db40b8bd77935526f657b1b3353a36251058893",
+          "sourceRect": [
+            0.1539215635620915,
+            0.6366645343434341,
+            0.3309803632352941,
+            0.2089393885101004
+          ],
+          "assetSHA": "fd3ce814b3bd1294b0e869d70b72552fb1b4cadf6d686e7cba323cf431b071c2",
+          "reviewEvidenceSHA": "a01b03768f568b8c077a560414746cb43bed87db07b20b0573c275756ed1efc6",
+          "sourceInventorySHA": "4bbeac85404891411c0ec7c40fec298a234aed8ca07328b9f5fe06667fcd90d8"
+        }
+      ],
+      "rect": [
+        0,
+        0.6122709595959596,
+        1,
+        0.2853030303030304
+      ],
+      "visualReviewSHA": "a02a1b151fa1a62ab7c1e3f950ce6b534395a82d4e1d954c586170c73864c872",
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "evidenceSHA": "7058bc8e80bcdc1127a16c4a5b38138265a20d8d0d48631fcae51d237699b0d1"
+    },
+    {
+      "sourceId": "foamtec-30",
+      "edition": "c044b568e506cb860df010c9dc283fcc44587e9f0a73510e56ed851748ec69fe",
+      "page": 4,
+      "nativeSourceSHA": "b4beb568c7f2d640632bea23e1bf55a38a3949bbc2c64b2245c5028b470dad3c",
+      "originalPageSHA": "74a0acd593580f7b648a69cb877c072728307fb78402686f49d8603e00cfc0d8",
+      "number": 9,
+      "ownerSourceSHA": "1cc979d854eed069bfe33f43d3ad626670811268c9ff8d25fd179d322f9f88ef",
+      "marker": {
+        "ordinal": 3,
+        "sourceSHA": "1cc979d854eed069bfe33f43d3ad626670811268c9ff8d25fd179d322f9f88ef",
+        "targetSHA": "441f76cded1b5f4f4d1e14722ebfbb53bea1abe3e5a396d7f1e28edd8fe99a36",
+        "evidenceSHA": "d00655ec30a225b4faaa602f969a1bb7310b019bfcbd8335f3851a7b376020e3"
+      },
+      "action": {
+        "ordinal": 4,
+        "sourceSHA": "223e8d605501fe7e4542d12b3c8c341f150745f388213f6f84a18bf22f68eeb5",
+        "targetSHA": "27ee3adab50d3444691a7563f2395d8ed263c90be97f26d8dbb221de34b02624",
+        "evidenceSHA": "d00655ec30a225b4faaa602f969a1bb7310b019bfcbd8335f3851a7b376020e3"
+      },
+      "figures": [
+        {
+          "figure": "7",
+          "captionMembers": [
+            {
+              "ordinal": 11,
+              "sourceSHA": "5c6e696c91daa6d6dcd54419104f87ba46e40dabf13319bee8f8352fc08176bc",
+              "targetSHA": "d4da7cf9770ec78b452662562dc5ab5ddeb0d755bc4ad0346396692129068b17",
+              "evidenceSHA": "d00655ec30a225b4faaa602f969a1bb7310b019bfcbd8335f3851a7b376020e3"
+            },
+            {
+              "ordinal": 12,
+              "sourceSHA": "a380544c4b4ff846215a3ce37a5e95e542b36ac09289bd84124911fd1f745c11",
+              "targetSHA": "59c528ccff35b56bab7ee941ab16ecdc3e8962e9b0bba847f17b94e9038422f7",
+              "evidenceSHA": "d00655ec30a225b4faaa602f969a1bb7310b019bfcbd8335f3851a7b376020e3"
+            }
+          ],
+          "operatorIndex": 301,
+          "decodedRGBASHA": "183d3b78e24c4553fbd12a367264f206051b91a0b817e35d68f134fe66fbe83f",
+          "sourceRect": [
+            0.16823530506535947,
+            0.1665133843434336,
+            0.31745095343137253,
+            0.21803029381313155
+          ],
+          "sourceInventorySHA": "a613fde56e684c8a2d3a0d344a7f6347a5a89f5e0b31adb0a29fb2ac7510be50"
+        },
+        {
+          "figure": "8",
+          "captionMembers": [
+            {
+              "ordinal": 13,
+              "sourceSHA": "26ce7f07bfbaeb9049faf4f5a41863aa70550fdd35441165d2329ef4fae2cba4",
+              "targetSHA": "6ee1f879b30e3b3b6b29e8951af8b90fb45573dd610ddbbc3dd64f5421e81b08",
+              "evidenceSHA": "d00655ec30a225b4faaa602f969a1bb7310b019bfcbd8335f3851a7b376020e3"
+            },
+            {
+              "ordinal": 14,
+              "sourceSHA": "8bc068268360356531e0cb4c71c58ced439486ce95b6a3b38d564b0db6e4b652",
+              "targetSHA": "96e90e00d00f99eb73ce03cafa6db7a0608e08bc4c05598d73cfd9f7aa0168c0",
+              "evidenceSHA": "d00655ec30a225b4faaa602f969a1bb7310b019bfcbd8335f3851a7b376020e3"
+            }
+          ],
+          "operatorIndex": 318,
+          "decodedRGBASHA": "389684e7e3a25da37d2651b0b67bc7463cc3880c268722593689050723d3771a",
+          "sourceRect": [
+            0.5552941366013072,
+            0.1665133843434336,
+            0.32549019101307186,
+            0.21803029381313155
+          ],
+          "sourceInventorySHA": "a613fde56e684c8a2d3a0d344a7f6347a5a89f5e0b31adb0a29fb2ac7510be50"
+        }
+      ],
+      "rect": [
+        0,
+        0.14545315656565583,
+        1,
+        0.34469696969696967
+      ],
+      "visualReviewSHA": "1defaa60bf5e4057d061f7861e034ff89ed30a1b5d5ba305dc91663c34cacd0a",
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "evidenceSHA": "c21b6c5eeeb87e24b57c4d3a2b7482f156a044d23b26272a21572a74e4ddff8a"
+    },
+    {
+      "sourceId": "foamtec-35",
+      "edition": "fc1db5e63dbbd88707c247779d1a218aec441c8764069e7e9646553e3f3d0e1f",
+      "page": 2,
+      "nativeSourceSHA": "401791e91557377ea99cddcfb44510d1909da7e2a4daf3cd570068ee4ef5a135",
+      "originalPageSHA": "f4062dfe0537d00ac4a87227b82bf75579dc92a1ee6365c1525282dcdcd29b5f",
+      "number": 6,
+      "ownerSourceSHA": "7fdd1c091a9943008899e67dd1d806f3b96a3cc1d648eb05fd26638c1060d517",
+      "marker": {
+        "ordinal": 15,
+        "sourceSHA": "7fdd1c091a9943008899e67dd1d806f3b96a3cc1d648eb05fd26638c1060d517",
+        "targetSHA": "c42c69b524f49d3e1168792244abc6f2b691f3a5c08306d6f6e2d520bc3e2d6d",
+        "evidenceSHA": "8d2a1493f88bdeaade3eb4b0e23e574a40d1aee0996042f25d29ed37bcd9c2b5"
+      },
+      "action": {
+        "ordinal": 16,
+        "sourceSHA": "84b8eb6c8426f2191c67b1ccbecb51a0760d428384dedec5224bb7a023bc99ae",
+        "targetSHA": "7b87957df8f9af25251fd6800500ae6d59d7babd51075b7473e58bb761824700",
+        "evidenceSHA": "8d2a1493f88bdeaade3eb4b0e23e574a40d1aee0996042f25d29ed37bcd9c2b5"
+      },
+      "figures": [
+        {
+          "figure": "4",
+          "captionMembers": [
+            {
+              "ordinal": 21,
+              "sourceSHA": "906440d004f4663202d420d34a110349aa939cb040ca0be5e17c1f7b9dcac9c1",
+              "targetSHA": "feb74096024edf3f7ffcf770f34f60ae567f7a014534fffa0b32adb6858ed3b8",
+              "evidenceSHA": "8d2a1493f88bdeaade3eb4b0e23e574a40d1aee0996042f25d29ed37bcd9c2b5"
+            }
+          ],
+          "operatorIndex": 42,
+          "decodedRGBASHA": "9875b064526d0d4b1c8fbe828d834d36e8c03f3a3a276c6189308e0a8bc0ee6f",
+          "sourceRect": [
+            0.10470588235294118,
+            0.7065151515151514,
+            0.27117647058823535,
+            0.21265151515151526
+          ],
+          "assetSHA": "efeda00ac2775d1cdc156d5d4784f272c11b938f2f1434bb3704df0526277124",
+          "reviewEvidenceSHA": "f61cf4371bd981906eda89fa40367102fcb95e0b03cf723091269e1a55fb27e2"
+        },
+        {
+          "figure": "5",
+          "captionMembers": [
+            {
+              "ordinal": 20,
+              "sourceSHA": "dee278818031dbb629c3c8ef02f3cbfa1fbc27caf65429911f12a093e335b68e",
+              "targetSHA": "31ed811ec29615d49e066256d2eee9399af4869afeac3b7cab0ae5a90b85851c",
+              "evidenceSHA": "8d2a1493f88bdeaade3eb4b0e23e574a40d1aee0996042f25d29ed37bcd9c2b5"
+            }
+          ],
+          "operatorIndex": 54,
+          "decodedRGBASHA": "b9aa638c939978b6cd04f4c0a60fe0a4704615171eb36c72d0cc2bbe7136de8d",
+          "sourceRect": [
+            0.6222549019607843,
+            0.7046212121212121,
+            0.27117647058823535,
+            0.2145454545454546
+          ],
+          "assetSHA": "dd52279578e614e1335a78d02259844baf79641cdc9eca583fce7771a60f2ed4",
+          "reviewEvidenceSHA": "cbcfa3d20f9514148d49b973f158efb32de46007b9abdadfb4731abc6164d2b3"
+        }
+      ],
+      "rect": [
+        0,
+        0.6824991619191919,
+        1,
+        0.3175008380808081
+      ],
+      "visualReviewSHA": "cbdb17f7038f159694b6eb4d3986ec6109af90beb3d1154291c281ae1c8d4e0f",
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "evidenceSHA": "68e0edd56a8db93310c7c09326df9f4a12ae0fb89c353a2539d6ea2ff97fc897"
+    },
+    {
+      "sourceId": "foamtec-24",
+      "edition": "1bf30f9d194cda0d8a5fc50c148cb735560b0ff50e4353f53737cfd8c7002b82",
+      "page": 3,
+      "nativeSourceSHA": "e3ae0fdb4cf84c899c1e3e1aae8c164405be40527e496be3b47bcd73eeab7593",
+      "originalPageSHA": "3a1db632b7a67efe9592ba14b93f59d2210817ea4aa2fd8e7d09612633bf2758",
+      "number": 5,
+      "ownerSourceSHA": "e8703e3b527f4acc320594518548584da02e76c37e2cbdc56b0557849d33e6d0",
+      "marker": {
+        "ordinal": 4,
+        "sourceSHA": "e8703e3b527f4acc320594518548584da02e76c37e2cbdc56b0557849d33e6d0",
+        "targetSHA": "7e86ec28fbb43ae4d244e8d20e37e3ce709a1e94956e1063cafa1b52b77c7a9b",
+        "evidenceSHA": "2fb64c848bb7ef8e11298655b16bdb5e1e799ef466d272d88a1c1e26e2cb16e8"
+      },
+      "action": {
+        "ordinal": 5,
+        "sourceSHA": "bb11340b2f3c2268f934e6e16638a8c140a0addeb81307bb84b7c02c67c0a847",
+        "targetSHA": "86d3deaffc8409ee5b1db3b5f0ead863bbe0c6b64f8f8525ef8d8b2f13687d91",
+        "evidenceSHA": "2fb64c848bb7ef8e11298655b16bdb5e1e799ef466d272d88a1c1e26e2cb16e8"
+      },
+      "figures": [
+        {
+          "figure": "4",
+          "captionMembers": [
+            {
+              "ordinal": 8,
+              "sourceSHA": "41fcd04f5f108bf09fa3b6b7d187fc0559a6fadd160f44372d77b3c91de5d719",
+              "targetSHA": "174db3a10c7a363fdbde3399fbcfa570281cafc4f57034085e44a1ba20ad8292",
+              "evidenceSHA": "2fb64c848bb7ef8e11298655b16bdb5e1e799ef466d272d88a1c1e26e2cb16e8"
+            }
+          ],
+          "operatorIndex": 154,
+          "decodedRGBASHA": "5b0c1b43bbac672e52039bb14eaa37e2bb27230d977b7efa35ba4b2de37d3004",
+          "sourceRect": [
+            0.5086274490196078,
+            0.16340910782828286,
+            0.34372549117647055,
+            0.19999999229797974
+          ],
+          "assetSHA": "3afb6401b69e048ffe8b3061fb07bc39fe9bf878890bedae12d3316b9bb1568f",
+          "reviewEvidenceSHA": "8cf55cbff578242738ee7e2120f5a9b8370afe6aa103bfe469881f34c3d3d125",
+          "sourceInventorySHA": "495c544e044851b0491721eb7157dd0dbadcb7fcb055273eb8fd929675b3d0f2"
+        }
+      ],
+      "rect": [
+        0,
+        0.14954545454545462,
+        1,
+        0.24090909090909082
+      ],
+      "visualReviewSHA": "a841eb29a87bbc04d28e46692ba544b429ddb58c54246e252c4ca51d74a97d17",
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "evidenceSHA": "aee227b7427fc1da0564a443879b7455149d424c532c9df6e30aa8b9c4786ee8"
+    }
+  ]
+}
