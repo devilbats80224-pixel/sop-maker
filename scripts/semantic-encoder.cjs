@@ -7,7 +7,6 @@ const SHA=b=>crypto.createHash('sha256').update(b).digest('hex');
 const decode=`import sys,io, warnings
 from PIL import Image,ImageOps
 import numpy as np
-Image.MAX_IMAGE_PIXELS=16000000
 warnings.simplefilter("error",Image.DecompressionBombWarning)
 im=ImageOps.exif_transpose(Image.open(io.BytesIO(sys.stdin.buffer.read()))).convert('RGB')
 a=np.asarray(im.resize((224,224),Image.Resampling.BILINEAR),dtype=np.float32)/255

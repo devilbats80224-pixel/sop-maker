@@ -169,3 +169,17 @@ test('actual source appendix paragraphs, SKU descriptions and step headings stay
   assert.equal(JSON.stringify(doc),stable);
  }
 });
+
+test('flattened Office/Markdown image rendering uses exact source dimensions rather than a fixed canvas cap',async()=>{
+ const O=require('../office-export.js'),C=require('../core.js'),previous={Image:globalThis.Image,document:globalThis.document};let size,drawn,encoded,canvas;
+ try{
+  globalThis.Image=class {async decode(){this.naturalWidth=5000;this.naturalHeight=3600;}};
+  globalThis.document={createElement:()=>canvas={width:0,height:0,getContext(){return {fillRect(){},translate(){},drawImage(_image,...args){drawn=args;}};},toDataURL(){encoded=[this.width,this.height];return 'data:image/png;base64,AAAA';}}};
+  const s={w:5000,h:3600,data:'data:image/png;base64,AAAA',marks:[]};size=await O.render(s,C,false);
+  assert.deepEqual(drawn,[0,0,5000,3600]);assert.deepEqual(encoded,[5000,3600]);assert.equal(size.sourceWidth,5000);assert.equal(size.w,5000);assert.equal(size.h,3600);assert.equal(canvas.width*canvas.height,1);
+  globalThis.document={createElement:()=>({width:0,height:0,getContext(){return null;}})};
+  await assert.rejects(()=>O.render(s,C,false),/畫布|資源/);
+  globalThis.document={createElement:()=>({width:0,height:0,getContext(){return {fillRect(){},translate(){},drawImage(){}};},toDataURL(){return 'data:,';}})};
+  await assert.rejects(()=>O.render(s,C,false),/畫布|資源/);
+ }finally{globalThis.Image=previous.Image;globalThis.document=previous.document;}
+});

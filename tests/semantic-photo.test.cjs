@@ -20,3 +20,14 @@ test('semantic index augments exact source records but cannot overwrite source s
  const R=require('../photo-reference.js'),mk=(n,key)=>({assetSHA:key.repeat(64),figure:n,sourceCaption:'fixture',feature:R.feature({sha:key.repeat(64),w:16,h:16,rgba:new Uint8Array(1024)})}),r={sourceId:'source fixture',sourceSHA:'a'.repeat(64),page:3,step:7,verification:'manufacturer-source-reviewed',sourceAction:'original evidence',suggestedActionZh:'待核對說明',translationVerification:'suggested',before:mk(3,'b'),after:mk(5,'c')},old={schema:'sop-photo-reference-v1',records:[r]},newer={schema:old.schema,records:[{...r,before:{...r.before,semantic:d(r.before.assetSHA,0)},after:{...r.after,semantic:d(r.after.assetSHA,1)}}]};
  const merged=R.mergeBundles(old,newer);assert.equal(merged.records.length,1);assert.equal(merged.records[0].before.semantic.modelSHA,S.modelSHA);assert.equal(old.records[0].before.semantic,undefined);assert.throws(()=>R.mergeBundles(merged,{schema:old.schema,records:[{...newer.records[0],before:{...newer.records[0].before,semantic:d(r.before.assetSHA,2)}}]}),/未覆寫/);assert.throws(()=>R.mergeBundles(merged,{schema:old.schema,records:[{...r,suggestedActionZh:'wrong scope'}]}),/未覆寫/);
 });
+test('vision feature preprocessing retains original source identity and uses only model input tensor size',async()=>{
+ const fs=require('node:fs'),vm=require('node:vm'),app=fs.readFileSync(require.resolve('../app.js'),'utf8'),start=app.indexOf('async function visualFrame(step)'),end=app.indexOf('\n',start),source=app.slice(start,end);
+ const step={sha:'a'.repeat(64),w:5000,h:3600,data:'data:image/png;base64,AAAA'},existing=JSON.stringify(step);let drawn;
+ const ctx={decode:async()=>({naturalWidth:step.w,naturalHeight:step.h}),document:{createElement:()=>({width:0,height:0,getContext(){return {fillRect(){},drawImage(_im,...args){drawn=args;},getImageData(_x,_y,w,h){return {data:new Uint8Array(w*h*4)};}};}})}};
+ const frame=await vm.runInNewContext(source+'; visualFrame(step)',{...ctx,step});
+ assert.equal(frame.sha,step.sha);assert.equal(frame.sourceW,5000);assert.equal(frame.sourceH,3600);assert.deepEqual(drawn,[0,0,640,461]);assert.equal(frame.rgba.length,640*461*4);assert.equal(JSON.stringify(step),existing);
+ const decoder=fs.readFileSync(require.resolve('../scripts/semantic-encoder.cjs'),'utf8');
+ // Maintain the library's decoder protection and fixed model tensor, not a
+ // distinct Maker pixel ceiling imposed on the original source image.
+ assert.doesNotMatch(decoder,/Image\.MAX_IMAGE_PIXELS\s*=/u);assert.match(decoder,/DecompressionBombWarning/u);assert.match(decoder,/resize\(\(224,224\)/u);
+});
