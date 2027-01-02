@@ -36,3 +36,17 @@ test('current role corrections mark visible content and actual third tab, never 
   assert.ok(find('上傳 HTML').length===1&&find('核對已上傳檔名').length===1&&find('在新分頁開啟').length===1);
  }
 });
+test('actual current whole settings lifecycle teaches backup before import, final Save after configuring and preserves the real embed control and result',()=>{
+ for(const d of manifest.devices){
+  const states=d.frames.map(f=>profiles.find(p=>p.id===f.profile).states.find(s=>s.id===f.stateId));
+  const byMark=t=>states.find(s=>s.functionGuide.marks.some(m=>m.text===t));
+  const backup=byMark('匯出設定');assert.deepEqual(backup.functionGuide.marks.map(m=>m.text),['匯出設定','匯入設定 JSON']);
+  const add=byMark('最後儲存套用');assert.ok(add.functionGuide.marks.some(m=>m.text==='新增分頁'));assert.match(add.functionGuide.marks.find(m=>m.text==='最後儲存套用').instruction,/完成所有分頁.*才按儲存套用/);
+  const upload=byMark('核對已上傳檔名');assert.match(upload.functionGuide.marks.find(m=>m.text==='核對已上傳檔名').instruction,/儲存套用/);
+  const inspected=byMark('按內嵌檢查');assert.deepEqual(inspected.functionGuide.marks.map(m=>m.text),['按內嵌檢查','核對內嵌檢查提示']);
+  const iframe=byMark('確認可見的分頁資料');assert.ok(iframe.sourceAdditionalContextProof?.rects.length);
+  const group=states.filter(s=>s.functionGuide.topicGroup.endsWith('06-cancel-delete'));assert.equal(new Set(group.map(s=>s.functionGuide.title)).size,1,'same verified operation group, no accidental title-based extra chapter');
+ }
+ const p=profiles.find(p=>p.id==='f20-local-config-public-desktop');assert.deepEqual(p.transitions[0].afterMarks.map(m=>m.text),['匯出設定','匯入設定 JSON']);
+ for(const v of manifest.sourceSemanticSupplements){assert.match(v.visibleSourceCropSHA,/^[a-f0-9]{64}$/);const s=profiles.flatMap(p=>p.states||[]).find(s=>s.rawFrames?.some(r=>r.sha===v.sourceFrameSHA));assert.equal(s.sourceReceiptSHA,v.sourceReceiptSHA);assert.ok(s.placementContext.essentialRegions.some(r=>JSON.stringify(r)===JSON.stringify(v.rect)));}
+});

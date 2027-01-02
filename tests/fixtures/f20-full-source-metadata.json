@@ -3,7 +3,7 @@
   "formalSourceCommit": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
   "formalRuntimeSHA": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
   "guideSHA": "805380fe063f47a21ef4247c524a663fd30bbc8628402c44fb1dc35847787c38",
-  "rosterSHA": "fddb2dcf4f1cbe01128dab1f30b5b43be360959043de1e91f0667b5cd6e13a32",
+  "rosterSHA": "51e8b38f1dc27b8d99dc3ab10be2401825a7002bad3b7a478c910115ee071df6",
   "devices": [
     {
       "surface": "f20-desktop",
@@ -49,9 +49,9 @@
           "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
           "sourceProvenance": "current-synthetic-source-ui",
           "topicGroup": "f20-desktop-02-settings",
-          "marks": 1,
-          "marksSHA": "3798c5aae28c0f8885cc5c3a13970dededf787e22747c49144d2d8f0269f78e7",
-          "essentialSHA": "29aa5bd45f285cfe9bdeb0d13ff1c76416ac0326dbbbc6fd406ec75b03bfbe6d"
+          "marks": 2,
+          "marksSHA": "c424b9dae94a20f44e86c418ce1adf6a758769223331af7e0c19cab86e10de32",
+          "essentialSHA": "33a85f6862a512617af8f978bc2263ec9b06d793d6fd74c1c8ccea35bf9b269e"
         },
         {
           "sha": "45b664a150189008a198c1b7383110d7f72558ce46f5223febf039f5f7182be5",
@@ -95,7 +95,7 @@
           "sourceProvenance": "current-synthetic-source-ui",
           "topicGroup": "f20-desktop-03-upload",
           "marks": 1,
-          "marksSHA": "cf02d07c3fb9eb250fd2a1e5ef5b966075fb6afa36e035013a5c9709e49a68ab",
+          "marksSHA": "d039c3815366d2273af934146aafaac2bc4f1b23347f68ec665aa0ae00fbcf9e",
           "essentialSHA": "a0f20e5dc1b38b4299b47cc87e51a4bdcf10f305e93df00360476d5970fc8408"
         },
         {
@@ -139,9 +139,9 @@
           "sourceReceiptSHA": "fdf276ea902e41ba56de87461ee9ec6d519a4db2c797e94b6d6c615cb73a1583",
           "sourceProvenance": "prior-current-exact-ui",
           "topicGroup": "f20-desktop-04-embeds",
-          "marks": 1,
-          "marksSHA": "f5d384b01312a6c318c8f2578d55e288b073f0a57917bf4b6d5136ec7e88f3f1",
-          "essentialSHA": "ad1a3f146d4916f11e6ea95ec879b3d3ad2e4f5e25c2be61f9f7c9f31b41c7b6"
+          "marks": 2,
+          "marksSHA": "f67bdcad303504f103d263fe175dad4e1d492b8225f91a569875dfc24cca6a21",
+          "essentialSHA": "0cf1fa85fd80200e8d8a826bc1ca7aee2c6176439850a45b5c1be97e69eac7e8"
         },
         {
           "sha": "c550e1fda4b58eb8a976871e72978da9be186063578bc2f16cc56a6bbd02e4bb",
@@ -156,7 +156,7 @@
           "topicGroup": "f20-desktop-04-embeds",
           "marks": 2,
           "marksSHA": "0ef069d26cf764ce8e79e79030ec18f7215099287d8dced79b133658b7c94da7",
-          "essentialSHA": "89cbae44bf9e2aa385920bf2b2c56efe452f7367ce1227245a73c3e8fcfa848d"
+          "essentialSHA": "571660c6ef72a52957bf8f21fddce87abfbde34b54ccc2fef10e3277c8f169bd"
         },
         {
           "sha": "30142a6693d89d9cc7ca03ada0bf2b7a3c340645d62472cdb423b30f47fa2100",
@@ -200,8 +200,8 @@
           "sourceProvenance": "prior-current-exact-ui",
           "topicGroup": "f20-desktop-05-settings-restore",
           "marks": 2,
-          "marksSHA": "c1a476bd401a5df48d78da81c0a6f510ae9d768a521e3ceb8c4ff536e13fa39a",
-          "essentialSHA": "7f6ec9eecb60fa7207d42d8c8af017382662e55563f59fdcdfefa545eae9ba3e"
+          "marksSHA": "7c4564df84f54bf71fe42f951cb0ecccc9df1bac1842943d171d7d6f857c14ee",
+          "essentialSHA": "0d0696200456e932776f654327bd4fa631f25024e23384af69e90fd86bd68fe7"
         },
         {
           "sha": "ca3aa6ca0379bf38ba57d27dfceeb923b697813cb8164042938ae67e0b54513f",
@@ -325,7 +325,7 @@
         }
       ],
       "framesCount": 21,
-      "marksCount": 43,
+      "marksCount": 45,
       "topics": [
         "01-default",
         "02-settings",
@@ -380,9 +380,9 @@
           "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
           "sourceProvenance": "current-synthetic-source-ui",
           "topicGroup": "f20-mobile-02-settings",
-          "marks": 1,
-          "marksSHA": "8f0be45c5f73734e4a2b09690a6408181efb79c678a80e0f666865d654fe6957",
-          "essentialSHA": "49c63f17b69518b9393fadca395e004d8ad4cc9e792ea28f78a17cc631d2ee5e"
+          "marks": 2,
+          "marksSHA": "fce2eeda65305b08d7cc86bc6187d372382660aee7741485e91f752c137bb243",
+          "essentialSHA": "e9efd37e68dfa82ca9bbbca6c255622be50f681b59c2eee7f83776cd18412401"
         },
         {
           "sha": "22b9a012e17d625a5516240079e26d31fc17429f566d6865d00593414d0c0647",
@@ -426,7 +426,7 @@
           "sourceProvenance": "current-synthetic-source-ui",
           "topicGroup": "f20-mobile-03-upload",
           "marks": 1,
-          "marksSHA": "6f82ef1dc7d6b136d53872234591eb593f37b4569fc27e4ee3f4192512710e9f",
+          "marksSHA": "9b030c7afb32940354373f60b3cb98defab28c727e2e92d7b0754c485a2661e8",
           "essentialSHA": "cb184aee3adf0ffdecf5fc8e381eee453292dd7c5f15d76bdda3aaacaceca249"
         },
         {
@@ -470,9 +470,9 @@
           "sourceReceiptSHA": "fdf276ea902e41ba56de87461ee9ec6d519a4db2c797e94b6d6c615cb73a1583",
           "sourceProvenance": "prior-current-exact-ui",
           "topicGroup": "f20-mobile-04-embeds",
-          "marks": 1,
-          "marksSHA": "a4d8b65816e8e0edb366e93e3e65eb6658b501d3315b18190c1e90705286e8bf",
-          "essentialSHA": "dd7785db520ca4751b5b2939ac6612be3bb09b40f23538c6ff98aa1c43597700"
+          "marks": 2,
+          "marksSHA": "618c1409548b77fa6775a5c5cedd35131a9aad397649fb65512fa29e74575865",
+          "essentialSHA": "3c8919c4930ded67be27f0002dfd68d4de78e528f323df78be20186a009af6bf"
         },
         {
           "sha": "5317ed6332f103cc952a404c342355d7695eaea4a171e761f806346ac4a89833",
@@ -487,7 +487,7 @@
           "topicGroup": "f20-mobile-04-embeds",
           "marks": 2,
           "marksSHA": "5653f2cbe88b346a7fafe7b778a2550bd2bb0b3aff6dd74ab03e5f3d5d066f8b",
-          "essentialSHA": "222fa2abe21b95e83a2bd95a85571aaecdf1a3a6386568c5169822987693d4c0"
+          "essentialSHA": "2092006d31c9b724c3987f481edd3464615914e184eeec54bb0f8fb9cad08051"
         },
         {
           "sha": "5c78239b30fca95079d8a6edd44c60d2f3f97f37541ba35c28c5473d200c374e",
@@ -531,8 +531,8 @@
           "sourceProvenance": "prior-current-exact-ui",
           "topicGroup": "f20-mobile-05-settings-restore",
           "marks": 2,
-          "marksSHA": "09667f418cd0e844a372b5798414f83e61a5e00d7c3dc7025a17a1592f4a96c6",
-          "essentialSHA": "a3acd0e5bec34032babdc88fd9488b64dcba4ef114fc1631df3b011207d725c8"
+          "marksSHA": "095d395c7d49a163c387341fd01968f066021eceb1579b80f4050e444a4ee7f2",
+          "essentialSHA": "7cbff4b5b74901d44b62296f173b2d6d9a65e0312c4473da57bb035ce8276045"
         },
         {
           "sha": "d6178eb0d80b647a9a6633d938216c81a4dc33c2145d353d66527869173a4712",
@@ -686,7 +686,7 @@
         }
       ],
       "framesCount": 23,
-      "marksCount": 43,
+      "marksCount": 45,
       "topics": [
         "01-default",
         "02-settings",
@@ -813,6 +813,80 @@
         90,
         778
       ]
+    }
+  ],
+  "sourceSemanticSupplements": [
+    {
+      "sourceFrameSHA": "7aef3cd10f073b21b29a02f7d1715f8ba5a1eb8bc8260f0db6eb2c73cdf46bfd",
+      "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+      "text": "最後儲存套用",
+      "rect": {
+        "x": 0.6718181818181819,
+        "y": 0.8908680555555556,
+        "w": 0.07454545454545454,
+        "h": 0.04
+      },
+      "visibleSourceCropSHA": "b0cfb6dfca306e2fb0e39757c5e7fa248b78fb7467b84509453643aadad3c50c"
+    },
+    {
+      "sourceFrameSHA": "4f2f8691807615cc85f85b874d492205c9fd7f818b16a15d3b3e2a7def82aeb4",
+      "sourceReceiptSHA": "fdf276ea902e41ba56de87461ee9ec6d519a4db2c797e94b6d6c615cb73a1583",
+      "text": "按內嵌檢查",
+      "rect": {
+        "x": 0.04090909090909091,
+        "y": 0.3888888888888889,
+        "w": 0.07636363636363637,
+        "h": 0.042222222222222223
+      },
+      "visibleSourceCropSHA": "ecab018e9167ffc18218b50375cd3c6f4191203532e390946a1d799e1d9147ca"
+    },
+    {
+      "sourceFrameSHA": "c550e1fda4b58eb8a976871e72978da9be186063578bc2f16cc56a6bbd02e4bb",
+      "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+      "text": "實際外部網址提示（必要說明）",
+      "rect": {
+        "x": 0.024545454545454544,
+        "y": 0.13,
+        "w": 0.9509090909090909,
+        "h": 0.057777777777777775
+      },
+      "visibleSourceCropSHA": "e387ea73e9fa5202bcae00e671d7cd4327f900a78b4b30e8c6e6c22445737c43"
+    },
+    {
+      "sourceFrameSHA": "a91483912fa2328aac42729c5babdf492eccce8f5dd09b27a98361d03a9536f5",
+      "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+      "text": "最後儲存套用",
+      "rect": {
+        "x": 0.7205128205128205,
+        "y": 0.8874222452606635,
+        "w": 0.21025641025641026,
+        "h": 0.04265402843601896
+      },
+      "visibleSourceCropSHA": "4b7c6c4f2bd1ccbe5fde3355e17840bcf5f4da9514c757e12665164686bae314"
+    },
+    {
+      "sourceFrameSHA": "161eba6ce23d8f4e9fe1bb49243304c6c0941be68c3fcb3a30b5b389a5e999d0",
+      "sourceReceiptSHA": "fdf276ea902e41ba56de87461ee9ec6d519a4db2c797e94b6d6c615cb73a1583",
+      "text": "按內嵌檢查",
+      "rect": {
+        "x": 0.09487179487179487,
+        "y": 0.5090361445783133,
+        "w": 0.2153846153846154,
+        "h": 0.0572289156626506
+      },
+      "visibleSourceCropSHA": "ecab018e9167ffc18218b50375cd3c6f4191203532e390946a1d799e1d9147ca"
+    },
+    {
+      "sourceFrameSHA": "5317ed6332f103cc952a404c342355d7695eaea4a171e761f806346ac4a89833",
+      "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+      "text": "實際外部網址提示（必要說明）",
+      "rect": {
+        "x": 0.05128205128205128,
+        "y": 0.1362559241706161,
+        "w": 0.8948717948717949,
+        "h": 0.061611374407582936
+      },
+      "visibleSourceCropSHA": "c078eb54fafd9da657e273356bb7d03fca7c3a37b97e28c35f2fb7428bcdfcb8"
     }
   ]
 }
