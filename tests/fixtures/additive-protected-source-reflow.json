@@ -1,0 +1,683 @@
+[
+  {
+    "source": {
+      "sha": "e7473c5c4b94bb4d52f5a8a2842a6e77c5167ff35b4b451be1eef4c6e4e19794",
+      "w": 1280,
+      "h": 900,
+      "marks": [
+        {
+          "id": "38f00b0b-ee9f-46d0-80b8-1f2884754fb2",
+          "rect": {
+            "x": 0.2703125,
+            "y": 0.5109201388888889,
+            "w": 0.0453125,
+            "h": 0.04576388888888889
+          },
+          "text": "還原主檔",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.13699750000000002,
+            "y": 0.44508547222222217,
+            "w": 0.1799375,
+            "h": 0.0588088888888889,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "還原主檔",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "e7473c5c4b94bb4d52f5a8a2842a6e77c5167ff35b4b451be1eef4c6e4e19794:ui-function-v1:additive-full-desktop-raw-custom:additive-desktop-036:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "additive-full-desktop-raw-custom/additive-desktop-036",
+            "sourceCommit": "25b45428a9c57761c4174c065b82199927a4684a",
+            "functionInstruction": "誤刪機台或添加劑可進回收區還原；刪除主檔不會刪除歷史紀錄。",
+            "functionOriginal": "還原主檔",
+            "functionImageSHA": "e7473c5c4b94bb4d52f5a8a2842a6e77c5167ff35b4b451be1eef4c6e4e19794",
+            "functionGeometry": "{\"text\":\"還原主檔\",\"rect\":{\"x\":0.2703125,\"y\":0.5109201388888889,\"w\":0.0453125,\"h\":0.04576388888888889},\"label\":{\"x\":0.13699750000000002,\"y\":0.44508547222222217,\"w\":0.1799375,\"h\":0.0588088888888889,\"safe\":true,\"overlay\":true},\"fontSize\":0.026000000000000002}"
+          }
+        },
+        {
+          "id": "e98f4a00-631b-46fd-b62d-c12c93dcc5ea",
+          "rect": {
+            "x": 0.321875,
+            "y": 0.5109201388888889,
+            "w": 0.0703125,
+            "h": 0.04576388888888889
+          },
+          "text": "永久刪除（慎用）",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.320565,
+            "y": 0.44508547222222217,
+            "w": 0.2839375,
+            "h": 0.0588088888888889,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "永久刪除（慎用）",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "e7473c5c4b94bb4d52f5a8a2842a6e77c5167ff35b4b451be1eef4c6e4e19794:ui-function-v1:additive-full-desktop-raw-custom:additive-desktop-036:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "additive-full-desktop-raw-custom/additive-desktop-036",
+            "sourceCommit": "25b45428a9c57761c4174c065b82199927a4684a",
+            "functionInstruction": "確認不要保留才永久刪除；正常匯入與交接不會復生已永久刪除資料。",
+            "functionOriginal": "永久刪除（慎用）",
+            "functionImageSHA": "e7473c5c4b94bb4d52f5a8a2842a6e77c5167ff35b4b451be1eef4c6e4e19794",
+            "functionGeometry": "{\"text\":\"永久刪除（慎用）\",\"rect\":{\"x\":0.321875,\"y\":0.5109201388888889,\"w\":0.0703125,\"h\":0.04576388888888889},\"label\":{\"x\":0.320565,\"y\":0.44508547222222217,\"w\":0.2839375,\"h\":0.0588088888888889,\"safe\":true,\"overlay\":true},\"fontSize\":0.026000000000000002}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "additive-full-desktop-raw-custom/additive-desktop-036",
+        "sourceCommit": "25b45428a9c57761c4174c065b82199927a4684a",
+        "title": "刪除及回收區",
+        "imageSHA": "e7473c5c4b94bb4d52f5a8a2842a6e77c5167ff35b4b451be1eef4c6e4e19794",
+        "protectedRegions": [
+          {
+            "x": 0.2703125,
+            "y": 0.5109201388888889,
+            "w": 0.0453125,
+            "h": 0.04576388888888889
+          },
+          {
+            "x": 0.321875,
+            "y": 0.5109201388888889,
+            "w": 0.0703125,
+            "h": 0.04576388888888889
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "9377b73d6c4899008cc0b7bf953b735881e004077bdf1425cdd7d1a65d233fbd",
+          "essentialRegions": [
+            {
+              "x": 0.2703125,
+              "y": 0.5109201388888889,
+              "w": 0.0453125,
+              "h": 0.04576388888888889
+            },
+            {
+              "x": 0.321875,
+              "y": 0.5109201388888889,
+              "w": 0.0703125,
+              "h": 0.04576388888888889
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "還原主檔",
+            "rect": {
+              "x": 0.2703125,
+              "y": 0.5109201388888889,
+              "w": 0.0453125,
+              "h": 0.04576388888888889
+            },
+            "instruction": "誤刪機台或添加劑可進回收區還原；刪除主檔不會刪除歷史紀錄。"
+          },
+          {
+            "text": "永久刪除（慎用）",
+            "rect": {
+              "x": 0.321875,
+              "y": 0.5109201388888889,
+              "w": 0.0703125,
+              "h": 0.04576388888888889
+            },
+            "instruction": "確認不要保留才永久刪除；正常匯入與交接不會復生已永久刪除資料。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "additive-desktop-08-recycle"
+      }
+    },
+    "oldConflicts": [
+      "還原主檔",
+      "永久刪除（慎用）"
+    ],
+    "side": []
+  },
+  {
+    "source": {
+      "sha": "18bd3b5b91ebfa2afaab6481746b41035039dcea64728af47fd46cc8b14ca332",
+      "w": 390,
+      "h": 664,
+      "marks": [
+        {
+          "id": "02594187-89c8-428f-8e8f-98c9564d9037",
+          "rect": {
+            "x": 0.08717948717948718,
+            "y": 0.4190512048192771,
+            "w": 0.8256410256410256,
+            "h": 0.06202936746987952
+          },
+          "text": "機台名稱",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2987179487179487,
+            "y": 0.35597891566265055,
+            "w": 0.4025641025641026,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "機台名稱",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "18bd3b5b91ebfa2afaab6481746b41035039dcea64728af47fd46cc8b14ca332:ui-function-v1:additive-full-mobile-raw-current-guide:additive-mobile-005:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "additive-full-mobile-raw-current-guide/additive-mobile-005",
+            "sourceCommit": "25b45428a9c57761c4174c065b82199927a4684a",
+            "functionInstruction": "填實際機台名稱。此圖只是示範設定。",
+            "functionOriginal": "機台名稱",
+            "functionImageSHA": "18bd3b5b91ebfa2afaab6481746b41035039dcea64728af47fd46cc8b14ca332",
+            "functionGeometry": "{\"text\":\"機台名稱\",\"rect\":{\"x\":0.08717948717948718,\"y\":0.4190512048192771,\"w\":0.8256410256410256,\"h\":0.06202936746987952},\"label\":{\"x\":0.2987179487179487,\"y\":0.35597891566265055,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "111cad2f-dfb9-4878-8507-1ea15f491bc1",
+          "rect": {
+            "x": 0.08717948717948718,
+            "y": 0.527320218373494,
+            "w": 0.8256410256410256,
+            "h": 0.06325301204819277
+          },
+          "text": "機型",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.403301282051282,
+            "y": 0.48122458584337346,
+            "w": 0.19339743589743594,
+            "h": 0.03980045180722892,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.5,
+                "y": 0.527320218373494
+              },
+              {
+                "x": 0.5,
+                "y": 0.5210250376506024
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "機型",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "18bd3b5b91ebfa2afaab6481746b41035039dcea64728af47fd46cc8b14ca332:ui-function-v1:additive-full-mobile-raw-current-guide:additive-mobile-005:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "additive-full-mobile-raw-current-guide/additive-mobile-005",
+            "sourceCommit": "25b45428a9c57761c4174c065b82199927a4684a",
+            "functionInstruction": "選實際機型（NEXT、3D、其他或新增機型）。",
+            "functionOriginal": "機型",
+            "functionImageSHA": "18bd3b5b91ebfa2afaab6481746b41035039dcea64728af47fd46cc8b14ca332",
+            "functionGeometry": "{\"text\":\"機型\",\"rect\":{\"x\":0.08717948717948718,\"y\":0.527320218373494,\"w\":0.8256410256410256,\"h\":0.06325301204819277},\"label\":{\"x\":0.403301282051282,\"y\":0.48122458584337346,\"w\":0.19339743589743594,\"h\":0.03980045180722892,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.5,\"y\":0.527320218373494},{\"x\":0.5,\"y\":0.5210250376506024}]},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "d668aad0-79ef-4ea7-961b-d19ec9608d1d",
+          "rect": {
+            "x": 0.08717948717948718,
+            "y": 0.6385542168674698,
+            "w": 0.8256410256410256,
+            "h": 0.06325301204819277
+          },
+          "text": "主機台／ECI",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.315801282051282,
+            "y": 0.5924585843373493,
+            "w": 0.36839743589743595,
+            "h": 0.03980045180722892,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.49999999999999994,
+                "y": 0.6385542168674698
+              },
+              {
+                "x": 0.49999999999999994,
+                "y": 0.6322590361445782
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "主機台／ECI",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "18bd3b5b91ebfa2afaab6481746b41035039dcea64728af47fd46cc8b14ca332:ui-function-v1:additive-full-mobile-raw-current-guide:additive-mobile-005:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "additive-full-mobile-raw-current-guide/additive-mobile-005",
+            "sourceCommit": "25b45428a9c57761c4174c065b82199927a4684a",
+            "functionInstruction": "選實際類型，主機台與 ECI 表格獨立。",
+            "functionOriginal": "主機台／ECI",
+            "functionImageSHA": "18bd3b5b91ebfa2afaab6481746b41035039dcea64728af47fd46cc8b14ca332",
+            "functionGeometry": "{\"text\":\"主機台／ECI\",\"rect\":{\"x\":0.08717948717948718,\"y\":0.6385542168674698,\"w\":0.8256410256410256,\"h\":0.06325301204819277},\"label\":{\"x\":0.315801282051282,\"y\":0.5924585843373493,\"w\":0.36839743589743595,\"h\":0.03980045180722892,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.49999999999999994,\"y\":0.6385542168674698},{\"x\":0.49999999999999994,\"y\":0.6322590361445782}]},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "e594e2ac-a39d-4d32-8866-ac19a665a703",
+          "rect": {
+            "x": 0.08717948717948718,
+            "y": 0.7123493975903614,
+            "w": 0.8256410256410256,
+            "h": 0.07379518072289157
+          },
+          "text": "儲存機台",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2987179487179487,
+            "y": 0.7924397590361446,
+            "w": 0.4025641025641026,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "儲存機台",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "18bd3b5b91ebfa2afaab6481746b41035039dcea64728af47fd46cc8b14ca332:ui-function-v1:additive-full-mobile-raw-current-guide:additive-mobile-005:3",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "additive-full-mobile-raw-current-guide/additive-mobile-005",
+            "sourceCommit": "25b45428a9c57761c4174c065b82199927a4684a",
+            "functionInstruction": "確認名稱、機型、類型後儲存。",
+            "functionOriginal": "儲存機台",
+            "functionImageSHA": "18bd3b5b91ebfa2afaab6481746b41035039dcea64728af47fd46cc8b14ca332",
+            "functionGeometry": "{\"text\":\"儲存機台\",\"rect\":{\"x\":0.08717948717948718,\"y\":0.7123493975903614,\"w\":0.8256410256410256,\"h\":0.07379518072289157},\"label\":{\"x\":0.2987179487179487,\"y\":0.7924397590361446,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "additive-full-mobile-raw-current-guide/additive-mobile-005",
+        "sourceCommit": "25b45428a9c57761c4174c065b82199927a4684a",
+        "title": "新增機台、機型與添加劑",
+        "imageSHA": "18bd3b5b91ebfa2afaab6481746b41035039dcea64728af47fd46cc8b14ca332",
+        "protectedRegions": [
+          {
+            "x": 0.08717948717948718,
+            "y": 0.4190512048192771,
+            "w": 0.8256410256410256,
+            "h": 0.06202936746987952
+          },
+          {
+            "x": 0.08717948717948718,
+            "y": 0.527320218373494,
+            "w": 0.8256410256410256,
+            "h": 0.06325301204819277
+          },
+          {
+            "x": 0.08717948717948718,
+            "y": 0.6385542168674698,
+            "w": 0.8256410256410256,
+            "h": 0.06325301204819277
+          },
+          {
+            "x": 0.08717948717948718,
+            "y": 0.7123493975903614,
+            "w": 0.8256410256410256,
+            "h": 0.07379518072289157
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "fae8e9477983bb7208542f797e76b01c7328659beacc3fcba4a8c8dc7002f855",
+          "essentialRegions": [
+            {
+              "x": 0.08717948717948718,
+              "y": 0.4190512048192771,
+              "w": 0.8256410256410256,
+              "h": 0.06202936746987952
+            },
+            {
+              "x": 0.08717948717948718,
+              "y": 0.527320218373494,
+              "w": 0.8256410256410256,
+              "h": 0.06325301204819277
+            },
+            {
+              "x": 0.08717948717948718,
+              "y": 0.6385542168674698,
+              "w": 0.8256410256410256,
+              "h": 0.06325301204819277
+            },
+            {
+              "x": 0.08717948717948718,
+              "y": 0.7123493975903614,
+              "w": 0.8256410256410256,
+              "h": 0.07379518072289157
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "機台名稱",
+            "rect": {
+              "x": 0.08717948717948718,
+              "y": 0.4190512048192771,
+              "w": 0.8256410256410256,
+              "h": 0.06202936746987952
+            },
+            "instruction": "填實際機台名稱。此圖只是示範設定。"
+          },
+          {
+            "text": "機型",
+            "rect": {
+              "x": 0.08717948717948718,
+              "y": 0.527320218373494,
+              "w": 0.8256410256410256,
+              "h": 0.06325301204819277
+            },
+            "instruction": "選實際機型（NEXT、3D、其他或新增機型）。"
+          },
+          {
+            "text": "主機台／ECI",
+            "rect": {
+              "x": 0.08717948717948718,
+              "y": 0.6385542168674698,
+              "w": 0.8256410256410256,
+              "h": 0.06325301204819277
+            },
+            "instruction": "選實際類型，主機台與 ECI 表格獨立。"
+          },
+          {
+            "text": "儲存機台",
+            "rect": {
+              "x": 0.08717948717948718,
+              "y": 0.7123493975903614,
+              "w": 0.8256410256410256,
+              "h": 0.07379518072289157
+            },
+            "instruction": "確認名稱、機型、類型後儲存。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "additive-mobile-01-master"
+      }
+    },
+    "oldConflicts": [
+      "機型",
+      "主機台／ECI"
+    ],
+    "side": [
+      "2. 機型",
+      "3. 類型"
+    ]
+  },
+  {
+    "source": {
+      "sha": "1b8ee4cf58a237678ce8a27f887d76f6a25530ed912672cfd3afbe85fe02266e",
+      "w": 430,
+      "h": 932,
+      "marks": [
+        {
+          "id": "e8ba23da-1deb-44fc-ae92-50f78a06643c",
+          "rect": {
+            "x": 0.1,
+            "y": 0.453862660944206,
+            "w": 0.8348837209302326,
+            "h": 0.09227467811158799
+          },
+          "text": "核對還原結果",
+          "fontSize": 0.05116279069767442,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2837209302325582,
+            "y": 0.40892703862660945,
+            "w": 0.46744186046511627,
+            "h": 0.04045064377682404,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "核對還原結果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "1b8ee4cf58a237678ce8a27f887d76f6a25530ed912672cfd3afbe85fe02266e:ui-function-v1:additive-full-mobile-prior-exact-current-public-source:additive-mobile-035:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "additive-full-mobile-prior-exact-current-public-source/additive-mobile-035",
+            "sourceCommit": "25b45428a9c57761c4174c065b82199927a4684a",
+            "functionInstruction": "實際還原後原日期、巡檢者及 47% 合成測試值仍在；不是重新新增。",
+            "functionOriginal": "核對還原結果",
+            "functionImageSHA": "1b8ee4cf58a237678ce8a27f887d76f6a25530ed912672cfd3afbe85fe02266e",
+            "functionGeometry": "{\"text\":\"核對還原結果\",\"rect\":{\"x\":0.1,\"y\":0.453862660944206,\"w\":0.8348837209302326,\"h\":0.09227467811158799},\"label\":{\"x\":0.2837209302325582,\"y\":0.40892703862660945,\"w\":0.46744186046511627,\"h\":0.04045064377682404,\"safe\":true,\"overlay\":true},\"fontSize\":0.05116279069767442}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "additive-full-mobile-prior-exact-current-public-source/additive-mobile-035",
+        "sourceCommit": "25b45428a9c57761c4174c065b82199927a4684a",
+        "title": "刪除及回收區",
+        "imageSHA": "1b8ee4cf58a237678ce8a27f887d76f6a25530ed912672cfd3afbe85fe02266e",
+        "protectedRegions": [
+          {
+            "x": 0.1,
+            "y": 0.453862660944206,
+            "w": 0.8348837209302326,
+            "h": 0.09227467811158799
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "b5312531f26e9f2f187ca5a6068083291fa4e39844f3f6bdf7925260bcf38a59",
+          "essentialRegions": [
+            {
+              "x": 0.1,
+              "y": 0.453862660944206,
+              "w": 0.8348837209302326,
+              "h": 0.09227467811158799
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "核對還原結果",
+            "rect": {
+              "x": 0.1,
+              "y": 0.453862660944206,
+              "w": 0.8348837209302326,
+              "h": 0.09227467811158799
+            },
+            "instruction": "實際還原後原日期、巡檢者及 47% 合成測試值仍在；不是重新新增。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "additive-mobile-08-recycle"
+      }
+    },
+    "oldConflicts": [
+      "核對還原結果"
+    ],
+    "side": []
+  },
+  {
+    "source": {
+      "sha": "4b5643fdbe6e7795dc43a39236d0e18eaa39f25a2192a89b1e532cf818d192c7",
+      "w": 390,
+      "h": 664,
+      "marks": [
+        {
+          "id": "89d3e7dc-77c6-4949-9556-539e95771a9b",
+          "rect": {
+            "x": 0.11538461538461539,
+            "y": 0.5202607304216867,
+            "w": 0.14871794871794872,
+            "h": 0.07228915662650602
+          },
+          "text": "還原主檔",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24000000000000007,
+            "y": 0.5955498870481928,
+            "w": 0.4025641025641026,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.2520512820512821,
+                "y": 0.5925498870481928
+              },
+              {
+                "x": 0.2520512820512821,
+                "y": 0.5955498870481928
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "還原主檔",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "4b5643fdbe6e7795dc43a39236d0e18eaa39f25a2192a89b1e532cf818d192c7:ui-function-v1:additive-full-mobile-raw-custom:additive-mobile-036:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "additive-full-mobile-raw-custom/additive-mobile-036",
+            "sourceCommit": "25b45428a9c57761c4174c065b82199927a4684a",
+            "functionInstruction": "誤刪機台或添加劑可進回收區還原；刪除主檔不會刪除歷史紀錄。",
+            "functionOriginal": "還原主檔",
+            "functionImageSHA": "4b5643fdbe6e7795dc43a39236d0e18eaa39f25a2192a89b1e532cf818d192c7",
+            "functionGeometry": "{\"text\":\"還原主檔\",\"rect\":{\"x\":0.11538461538461539,\"y\":0.5202607304216867,\"w\":0.14871794871794872,\"h\":0.07228915662650602},\"label\":{\"x\":0.24000000000000007,\"y\":0.5955498870481928,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.2520512820512821,\"y\":0.5925498870481928},{\"x\":0.2520512820512821,\"y\":0.5955498870481928}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "492c4570-45c3-4be2-b507-dda7b77214a2",
+          "rect": {
+            "x": 0.2846153846153846,
+            "y": 0.5202607304216867,
+            "w": 0.23076923076923078,
+            "h": 0.07228915662650602
+          },
+          "text": "永久刪除（慎用）",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.27482051282051284,
+            "y": 0.4571884412650602,
+            "w": 0.6282051282051282,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "永久刪除（慎用）",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "4b5643fdbe6e7795dc43a39236d0e18eaa39f25a2192a89b1e532cf818d192c7:ui-function-v1:additive-full-mobile-raw-custom:additive-mobile-036:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "additive-full-mobile-raw-custom/additive-mobile-036",
+            "sourceCommit": "25b45428a9c57761c4174c065b82199927a4684a",
+            "functionInstruction": "確認不要保留才永久刪除；正常匯入與交接不會復生已永久刪除資料。",
+            "functionOriginal": "永久刪除（慎用）",
+            "functionImageSHA": "4b5643fdbe6e7795dc43a39236d0e18eaa39f25a2192a89b1e532cf818d192c7",
+            "functionGeometry": "{\"text\":\"永久刪除（慎用）\",\"rect\":{\"x\":0.2846153846153846,\"y\":0.5202607304216867,\"w\":0.23076923076923078,\"h\":0.07228915662650602},\"label\":{\"x\":0.27482051282051284,\"y\":0.4571884412650602,\"w\":0.6282051282051282,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "additive-full-mobile-raw-custom/additive-mobile-036",
+        "sourceCommit": "25b45428a9c57761c4174c065b82199927a4684a",
+        "title": "刪除及回收區",
+        "imageSHA": "4b5643fdbe6e7795dc43a39236d0e18eaa39f25a2192a89b1e532cf818d192c7",
+        "protectedRegions": [
+          {
+            "x": 0.11538461538461539,
+            "y": 0.5202607304216867,
+            "w": 0.14871794871794872,
+            "h": 0.07228915662650602
+          },
+          {
+            "x": 0.2846153846153846,
+            "y": 0.5202607304216867,
+            "w": 0.23076923076923078,
+            "h": 0.07228915662650602
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "9377b73d6c4899008cc0b7bf953b735881e004077bdf1425cdd7d1a65d233fbd",
+          "essentialRegions": [
+            {
+              "x": 0.11538461538461539,
+              "y": 0.5202607304216867,
+              "w": 0.14871794871794872,
+              "h": 0.07228915662650602
+            },
+            {
+              "x": 0.2846153846153846,
+              "y": 0.5202607304216867,
+              "w": 0.23076923076923078,
+              "h": 0.07228915662650602
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "還原主檔",
+            "rect": {
+              "x": 0.11538461538461539,
+              "y": 0.5202607304216867,
+              "w": 0.14871794871794872,
+              "h": 0.07228915662650602
+            },
+            "instruction": "誤刪機台或添加劑可進回收區還原；刪除主檔不會刪除歷史紀錄。"
+          },
+          {
+            "text": "永久刪除（慎用）",
+            "rect": {
+              "x": 0.2846153846153846,
+              "y": 0.5202607304216867,
+              "w": 0.23076923076923078,
+              "h": 0.07228915662650602
+            },
+            "instruction": "確認不要保留才永久刪除；正常匯入與交接不會復生已永久刪除資料。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "additive-mobile-08-recycle"
+      }
+    },
+    "oldConflicts": [
+      "永久刪除（慎用）"
+    ],
+    "side": []
+  }
+]
