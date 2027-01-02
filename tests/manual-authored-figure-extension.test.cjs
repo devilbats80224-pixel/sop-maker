@@ -26,3 +26,9 @@ test('wrong author membership, dropped prior source, stale scope and changed gra
  const altered=E.registry.actionOwners.find(x=>x.state==='bound'&&authored.scopes.some(s=>s.edition===x.edition&&s.page===x.page&&s.groups.some(g=>g.ownerSourceSHA===x.ownerSourceSHA))),p=by.get(altered.edition).pages[altered.page-1];p.procedures.find(g=>g.ownerSourceSHA===altered.ownerSourceSHA).rows=[];
  A.throws(()=>M.applyAuthoredExtension(E,base,validated,H,L),/圖文來源證據/);
 });
+test('final MIT Rainbow Step2 and Yale finishing Step1 update exact source scopes without inventing figure references',()=>{
+ const {base,validated,by}=setup(),result=M.applyAuthoredExtension(E,base,validated,H,L);
+ for(const [id,page,owner] of [['mit-lam-rainbow',1,'cd542cc96df804ad5b2a34857d411cfc9cb0f84f80ae3b945ecdfa2aef092dbf'],['yale-kla-p7',7,'9dae89ba14752e25dc4c9b020cfe7c08f4863101afb927733f7de3b2f3507661']]){
+  const d=[...by.values()].find(x=>x.id===id),p=result.page(d,page);A.ok(p.procedures.some(x=>x.ownerSourceSHA===owner&&x.authoredComplete));A.ok(!p.explicitFigureOwners?.has(owner));A.ok(!p.crossFigureProjection?.some(g=>g.actions.some(a=>a.page===page&&a.ownerSourceSHA===owner)));
+ }
+});

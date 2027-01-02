@@ -3,7 +3,7 @@
   "sourceOnly": true,
   "operationAuthority": false,
   "automaticStore": false,
-  "authoredAdmissionSHA": "8c78ec8f34f7f9a67162c7309a50238e75859a552320032c3a863aa86e42cf30",
+  "authoredAdmissionSHA": "0e0988875b53f947f98a055c4c538fa875a2f283ea3e0a13038aa3ca9787750b",
   "priorCrossRegistrySHA": "90815261be512d3758bb385d78ae28fba941acdd2aebebe182f3681301eafed4",
   "qualifiedLedgerSHA": "29c2950fae5873f471b251eb17263ee427185adec4769cbbd90aa844328c326c",
   "scopes": [
@@ -124,7 +124,7 @@
       "edition": "27a4f231981ad978c7444bee3bb00f7639e58ea40c6e3ae715046323bec72b1b",
       "page": 1,
       "nativeSourceSHA": "0c5a50fc8143c05d3f007793579c3f58af4350efa4b0b31edf871ef22d564705",
-      "authoredProofSHA": "9c5fbbbf36aa83aab91749e0267acbd89dd87b5e342d0cc4969e18315b8b4233"
+      "authoredProofSHA": "f0bd0ac461ff07cde2e5c7019ca85ab8a98950fe5621913408b7fcb2edf2cc33"
     },
     {
       "sourceId": "foamtec-15",
@@ -901,7 +901,7 @@
       "edition": "74d40a3588a7d5680a89357920155c187bb904dede174113593b8ba2abbe0a7c",
       "page": 7,
       "nativeSourceSHA": "f7e4124cba568f0f5f6a03fd20a8ec1a6e1dfa458f51ac79c6865f021546b3e9",
-      "authoredProofSHA": "8746dde91fac212b83693aa7bbcab0fb8a79f9f3add66b4c557746a23a1804d6"
+      "authoredProofSHA": "283782a1ca4df17d0d8293c5c0bc8fc3e8b240244e330deaa30dbf67696144bf"
     },
     {
       "sourceId": "yale-kla-p7",
@@ -15916,5 +15916,5 @@
       }
     ]
   },
-  "evidenceSHA": "e80ffb95a5f59a35c345db94d99eae17586b1ffda6b8491f3cce36379a7c349a"
+  "evidenceSHA": "0bf160a9ae1eb1680ecd3d1db6dba0c4faf69a59867c2ccf301a098f15ef9c55"
 }
