@@ -41,6 +41,7 @@ test('legacy WxP fragment is not a current approval; exact verified RIT safety r
  const k=K.createLookup(I,L,null,null,bridge);
  A.equal(k.browse({query:'接續第6頁'}).matched,0);
  const whole=P.pairs.find(p=>p.ordinal===3009);A.equal(whole.sourceSHA,'dcc77426041544cc4d707f9253ae02dc97e97fa94aad472ea2f52e839242f837');A.equal(whole.targetSHA,'ded34d532d1c2ab6651fb6a1da9620ae548b8b7f505a1e0df3007678146ab1b9');
+ const origin=whole.origins.find(o=>o.page===7&&o.kind==='body-group');A.ok(origin);const exact=bridge.exact({sourceSHA:whole.sourceSHA,...origin});A.equal(exact.targetSHA,whole.targetSHA);A.equal(exact.operationAuthority,false);A.equal(bridge.exact({sourceSHA:old.sourceSHA256,...origin}),null);
  const combined=k.browse({kind:'semantic',query:'皆無法再擦除更多沉積物'}).items;A.deepEqual(combined.map(r=>r.page).sort(),[6,7]);A.ok(combined.every(r=>r.sourceId===old.sourceId&&r.sourceKind==='body-group'&&r.operationAuthority===false));
  const safe=I.rows.find(r=>r.sourceId==='rit-asml'&&r.page===3&&r.ordinal===16);
  A.equal(bridge.rowStatus(safe),'active');const matching=k.browse({query:'聯絡機台技術人員'}).items;
