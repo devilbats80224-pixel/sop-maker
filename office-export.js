@@ -12,6 +12,11 @@
  function chooseSourceLayout(candidates,procedure){
   const original=(a,b)=>a.continuations.length-b.continuations.length||a.overflow-b.overflow||b.area-a.area;
   if(!procedure||candidates.length<2||!candidates.some(c=>c.placed.length&&c.rows.length))return [...candidates].sort(original)[0];
+  // A procedure is taught by its original source action beside the related
+  // image. If measured layouts can keep the full primary action there,
+  // prioritize that semantic pairing before minimizing continuation pages.
+  // Secondary safety/notes still flow into measured continuation panels.
+  const together=candidates.filter(c=>c.placed.length&&c.primaryActionComplete),withText=candidates.filter(c=>c.placed.length&&c.rows.length);candidates=together.length?together:withText;
   const continuations=Math.min(...candidates.map(c=>c.continuations.length)),pool=candidates.filter(c=>c.continuations.length===continuations),count=c=>c.rows.length+c.continuations.reduce((n,p)=>n+p.rows.length,0);
   const minRows=Math.min(...pool.map(count)),best=new Map();
   for(const c of pool)for(const p of c.placed){const id=p.q.id;best.set(id,Math.max(best.get(id)||0,p.f.w*p.f.h));}
@@ -292,14 +297,14 @@
    const media=parts.filter(q=>q.kind!=='text'),texts=[],table=parts.length===1?C.sourceReferenceTable?.(s):null;
    if(table){if(media.length||table.before.length>1)texts.push(...table.before);}
    else for(const q of parts){for(const t of [...actionLines(q,C),...(q.note?[q.note]:[])])if(t&&!texts.includes(t))texts.push(t);}
-   const total={x:.45,y:1.05,w:12.4,h:6.15},gap=.25,em=sourceFont/72,text=texts.join('\n'),frames=[];
+   const total={x:.45,y:1.05,w:12.4,h:6.15},gap=.25,em=sourceFont/72,text=texts.join('\n'),frames=[],primaryBlocks=s.sourceManual.kind==='procedure'?sourceBlocks(actionLines(s,C).join('\n')):[];
    if(table&&!media.length&&!texts.length){sourceProductTableSlides(table,e,total);return;}
    for(const q of media){const im=/^data:image\/(png|jpeg);/.test(q.data)?{data:q.data,w:q.w,h:q.h}:await render(q,C,false);frames.push({q,im});}
    const candidates=[];
    const candidate=(imageBox,textBox)=>{
     const placed=imageBox?sourceMediaPlan(frames,imageBox):[];
     if(imageBox&&imageBox.x===textBox.x&&placed.length){const bottom=Math.max(...placed.map(p=>Math.max(p.y+p.f.h,p.q.sourceManual?.kind==='procedure-photo'?p.captionY+.22:0))),y=bottom+gap;textBox={...textBox,y,h:Math.max(.1,total.y+total.h-y)};}
-    const pack=packSourceBlocks(sourceBlocks(text),textBox,total),continuations=fullSourceContinuations(pack.rest,total),overflow=continuations.reduce((n,p)=>n+p.rows.length*p.pitch,0),area=placed.reduce((n,p)=>n+p.f.w*p.f.h,0);candidates.push({placed,textBox,...pack,continuations,overflow,area});};
+    const pack=packSourceBlocks(sourceBlocks(text),textBox,total),continuations=fullSourceContinuations(pack.rest,total),overflow=continuations.reduce((n,p)=>n+p.rows.length*p.pitch,0),area=placed.reduce((n,p)=>n+p.f.w*p.f.h,0);candidates.push({placed,textBox,...pack,continuations,overflow,area,primaryActionComplete:!!primaryBlocks.length&&primaryBlocks.every((b,i)=>pack.blocks[i]===b)});};
    const portraitReference=s.sourceManual.kind==='reference'&&frames.length===1&&frames[0].im.h>frames[0].im.w;
    if(!frames.length)candidate(null,total);
    else if(portraitReference){
