@@ -300,3 +300,20 @@ test('Fo11 exact reopened conjunction resolves only the historical canonical hol
  assert.deepEqual(inc.resolvedHistoricalHeldNative.map(x=>[x.key,x.rowId,x.sourceSHA,x.targetSHA]),[['foamtec-11:1',29,row.sourceSHA,row.targetSHA]]);
  assert.equal(g.positiveDefaultEligible,true);assert.equal(g.existingConcept,false);assert.equal(K.rows.length,3318);assert.equal(s.addedStepCount,0);assert.equal(s.addedProcedureCount,0);assert.deepEqual(p.procedures,s.priorProcedures);assert.equal(inc.operationAuthority,false);assert.equal(inc.automaticStore,false);withdrawReferenceFollowups(I);
 });
+
+test('packaged current PDF catalog loader binds exact released source bytes and rejects stale or modified catalog before exact lookup',async()=>{
+ const vm=require('node:vm'),source=fs.readFileSync(require.resolve('../manual-pdf-draft.js'),'utf8'),catalog=fs.readFileSync(require.resolve('../builtin-manual-pdf-source-drafts.json'));
+ const {bindManualCatalog}=require('../scripts/manual-pdf-catalog-binding.cjs');
+ const emitted=bindManualCatalog(source,catalog);
+ async function load(bytes){
+  const sandbox={TextEncoder,TextDecoder,crypto:crypto.webcrypto,fetch:async()=>({ok:true,arrayBuffer:async()=>new Uint8Array(bytes).buffer}),SopPhotoReference:R};
+  vm.runInNewContext(emitted,sandbox);
+  return sandbox.SopManualPdfDraft.loadCatalog();
+ }
+ const cat=await load(catalog),d=I.documents.find(d=>d.id==='foamtec-11'),known=cat.lookup(d.sourceSHA,d.bytes,d.pages.length);
+ assert.equal(known.id,'foamtec-11');assert.equal(cat.page(known,1).rows.find(r=>r.ordinal===29).translation,'HT1700 及 HT1701');
+ assert.equal(cat.lookup('f'.repeat(64),d.bytes,d.pages.length),null);assert.equal(cat.lookup(d.sourceSHA,d.bytes+1,d.pages.length),null);
+ await assert.rejects(load(Buffer.concat([catalog,Buffer.from(' ')])),/來源索引指紋不符/);
+ const altered=JSON.parse(catalog);altered.documents.pop();await assert.rejects(load(Buffer.from(JSON.stringify(altered))),/來源索引指紋不符/);
+ assert.throws(()=>bindManualCatalog(emitted,catalog),/catalog pin placeholder/);
+});
