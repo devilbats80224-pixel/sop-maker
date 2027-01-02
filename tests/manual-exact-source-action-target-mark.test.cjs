@@ -15,3 +15,17 @@ test('actual original explicit figure references without attached current source
  const bound=M.pageDraft(5,page('tel-rie-pc',5)).procedures.find(q=>q.number===9);
  A.ok(bound.crossPhotos.length||bound.photos.length);A.equal(bound.held,false);
 });
+
+test('actual unnumbered source commands keep their exact native row mark inside the independently retained UI context',()=>{
+ const d=I.documents.find(q=>q.id==='asml-cornell-job-programming');let count=0;
+ for(const p of d.pages){const k=C.page(d,p.page),out=M.pageDraft(p.page,k);
+  for(const g of k.procedures.filter(q=>q.sourceRole==='unnumbered-ui-imperative')){
+   const owner=k.rows.find(r=>r.sourceSHA===g.ownerSourceSHA),actual=out.procedures.find(q=>q.ownerSourceSHA===g.ownerSourceSHA);
+   A.equal(g.rows.length,1,'actual context group owns one approved command: page '+p.page);
+   A.equal(g.rows[0],owner.ordinal);A.deepEqual(actual.rect,g.rect,'retain original UI/source context');
+   A.deepEqual(markRect(actual),owner.rect,'only native command row receives red mark: page '+p.page+' ordinal '+owner.ordinal);
+   A.equal(actual.mark.text,owner.translation);A.equal(actual.held,false);A.match(actual.note,/不推定畫面內控件位置/);count++;
+  }
+ }
+ A.equal(count,21);
+});

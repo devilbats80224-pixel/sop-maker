@@ -483,7 +483,11 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    // covers the complete action. Never expand into mixed captions, unknown
    // source rows, other step owners, or a separately bound source photo.
    const ownActionOrdinals=new Set(selected.map(r=>r.ordinal));const markerRow=known.rows.find(r=>r.sourceSHA===group.ownerSourceSHA);if(markerRow)ownActionOrdinals.add(markerRow.ordinal);
-   const fullOwnAction=mark&&!incomplete&&!group.heldCount&&known.sourceGeometryBound&&!bodyScope?.fullActionMark&&!foreignInBody&&validRect(bodyRect)&&(JSON.stringify(bodyRect)===JSON.stringify(group.rect)||JSON.stringify(bodyRect)===JSON.stringify(explicitFigure?.actionRect)||JSON.stringify(bodyRect)===JSON.stringify(figureProof?.actionRect))&&group.rows.every(n=>{const r=known.rows.find(v=>v.ordinal===n);if(!r||r.caption||r.stepOwnerSHA!==group.ownerSourceSHA)return false;return ownActionOrdinals.has(n)||r.route==='accepted-linked-source-member'&&ownActionOrdinals.has(r.linkedOwnerOrdinal);})&&!sourcePhotos.some(f=>overlaps(bodyRect,f.rect))&&!crossPhotos.some(f=>f.sourcePage===p&&overlaps(bodyRect,f.rect));
+   // An unnumbered UI command's group rectangle intentionally includes its
+   // original screen and surrounding context. Its independently admitted
+   // row rectangle, not the context crop, is the red source-instruction
+   // mark. A context crop is not evidence of ownership of every control.
+   const fullOwnAction=group.sourceRole!=='unnumbered-ui-imperative'&&mark&&!incomplete&&!group.heldCount&&known.sourceGeometryBound&&!bodyScope?.fullActionMark&&!foreignInBody&&validRect(bodyRect)&&(JSON.stringify(bodyRect)===JSON.stringify(group.rect)||JSON.stringify(bodyRect)===JSON.stringify(explicitFigure?.actionRect)||JSON.stringify(bodyRect)===JSON.stringify(figureProof?.actionRect))&&group.rows.every(n=>{const r=known.rows.find(v=>v.ordinal===n);if(!r||r.caption||r.stepOwnerSHA!==group.ownerSourceSHA)return false;return ownActionOrdinals.has(n)||r.route==='accepted-linked-source-member'&&ownActionOrdinals.has(r.linkedOwnerOrdinal);})&&!sourcePhotos.some(f=>overlaps(bodyRect,f.rect))&&!crossPhotos.some(f=>f.sourcePage===p&&overlaps(bodyRect,f.rect));
    if(fullOwnAction){const [x,y,w,h]=bodyRect;mark={...mark,rect:{x,y,w,h}};}
 
    const reviewedHold=reviewed?.missing?.length||reviewed?.conditionHeld;
