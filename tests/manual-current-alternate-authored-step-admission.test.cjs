@@ -4,7 +4,9 @@ test('Actual TEOS p4 original source heading number discrepancy does not block s
  const d=I.documents.find(d=>d.id==='amat-p5000-rit-teos'),before=M.readCatalog(I,R.digestText),s=A.scopes.find(s=>s.sourceId===d.id&&s.page===4);
  assert.equal(before.page(d,4).sourceGeometryBound,false);assert.equal(M.pageDraft(4,before.page(d,4)).procedures.length,0);
  const p=cat().page(d,4);assert.equal(p.sourceGeometryBound,false,'no blanket page-geometry admission');
- const g=M.pageDraft(4,p).procedures.find(q=>q.number==='6.4.3');assert.ok(g?.mark&&!g.held);
+ const draft=M.pageDraft(4,p);for(const number of ['6.4.1','6.4.2','6.4.3']){const g=draft.procedures.find(q=>q.number===number);assert.ok(g?.mark&&!g.held);}
+ assert.deepEqual(p.procedures.find(q=>q.number==='6.4.1').rows,[8,9,10]);assert.deepEqual(p.procedures.find(q=>q.number==='6.4.2').rows,[11,12]);
+ assert.equal(draft.procedures.find(q=>q.number==='6.4.1').mark.text,p.rows.find(r=>r.ordinal===8).translation,'complete approved native group appears once');
  const viewport={...s.alternateRoster.originalViewport,width:p.view[0],height:p.view[1]};assert.deepEqual([...M.scopedAuthoredOwners(p,viewport)],s.groups.map(g=>g.ownerSourceSHA));
  assert.equal(M.scopedAuthoredOwners(p,{...viewport,rotation:90}).size,0);assert.equal(M.scopedAuthoredOwners(p,{...viewport,userUnit:2}).size,0);
  assert.equal(s.alternateRoster.differingOrdinals.some(x=>x.ordinal===7),true);assert.equal(s.groups.some(g=>g.members.some(m=>m.ordinal===7)),false,'heading not action');

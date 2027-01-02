@@ -139,6 +139,21 @@ def derive(page,native,parents):
   obj={'number':pin['number'] if pin else num,'sourceRole':'printed-numbered-imperative','ownerSourceSHA':sh,'marker':binding(rr),'detail':binding(rr),'members':[binding(rows[k]) for k in members], 'rect':action,'markerRect':boxes[i],'bodyRect':action,'previousOwner':oldg,'sourceOnly':True,'operationAuthority':False}
   result.append(obj)
  return result,None
+def bind_exact_joined_native_groups(page,body,exact,grouped):
+ # The actual native target may occupy multiple physical source rows.
+ # Concatenate only the immutable actual target fragments (no inserted
+ # space/punctuation or normalization) and compare the exact known whole
+ # approved target SHA. Every actual source/target constituent must have
+ # independent exact raw or reopened-search evidence.
+ rows={r['ordinal']:r for r in page['rows']};lines=body.get('lines',[]);results=body.get('result',[])
+ if len(lines)!=len(results):return
+ for r in rows.values():
+  sg=r.get('sourceGroup')
+  if not sg:continue
+  members=sg['memberOrdinals']
+  if any(i not in rows or i>=len(lines) or H(lines[i])!=rows[i]['sourceSHA'] or exact.get(i)!=(H(lines[i]),H(results[i])) for i in members):continue
+  if H(''.join(results[i] for i in members))==r['targetSHA']:
+   grouped[r['ordinal']]=(sg['sourceSHA'],r['targetSHA'],members)
 def current_rows(selected,doc,page):
  proof=selected['actualQualifiedProof']
  for path_key,sha_key in [('capturePath','captureSHA'),('independentProofPath','independentProofSHA'),('reviewFile','reviewSHA')]:
@@ -159,7 +174,7 @@ def current_rows(selected,doc,page):
   page_identity=x.get('page')
   if identity!=doc['sourceSHA'] or (page_identity!=page['page'] and x.get('key')!=selected['key']):continue
   if x.get('body'):
-   b=x['body'];return ({i:(H(a),H(z)) for i,(a,z) in enumerate(zip(b['lines'],b['result']))},{},expected)
+   b=x['body'];exact={i:(H(a),H(z)) for i,(a,z) in enumerate(zip(b['lines'],b['result']))};grouped={};bind_exact_joined_native_groups(page,b,exact,grouped);return exact,grouped,expected
   rows=x.get('allRows') or x.get('bodyRows') or x.get('bodyOwners') or []
   if not isinstance(rows,list):continue
   exact={};grouped={}
@@ -178,6 +193,7 @@ def current_rows(selected,doc,page):
      ord=r.get('rowId');m=r.get('memberOrdinals',[])
      if len(m)>1 and isinstance(ord,int) and exact.get(ord)==(H(r['source']),H(r['translation'])):
       grouped[ord]=(H(r['source']),H(r['translation']),m)
+    bind_exact_joined_native_groups(page,bodyProof.get('body',{}),exact,grouped)
   if exact or grouped:return exact,grouped,expected
  return {},{},None
 def target_proof(g,page,exact,grouped):
