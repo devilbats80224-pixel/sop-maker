@@ -221,9 +221,9 @@
    const heading=sourceLines([...(comparison?[]:[t.heading]),...t.context].filter(Boolean).join('\n'),total.w),headingPitch=sourcePitch(heading);
    const prefix=t.before.length===1?sourceLines(t.before[0],total.w):[],prefixPitch=sourcePitch(prefix);
    const maxY=total.y+total.h,headingFits=heading.length*headingPitch/72+headerHeight+sourceFont/72+pad*2<total.h;
-   let slide,y,pageNo=0;
+   let slide,y,pageNo=0,materialOnSlide=false;
    const begin=(continuation=false,includeHeader=true)=>{
-    slide=ppt.addSlide();pageNo++;addHeader(slide,(comparison?t.heading+' · 原文第 '+t.sourcePage+' 頁':e.title+' · '+(t.heading||'用品來源參考'))+(continuation?'（續）':''));y=total.y;
+    slide=ppt.addSlide();pageNo++;addHeader(slide,(comparison?t.heading+' · 原文第 '+t.sourcePage+' 頁':e.title+' · '+(t.heading||'用品來源參考'))+(continuation?'（續）':''));y=total.y;materialOnSlide=false;
     if(!continuation&&prefix.length){const h=prefix.length*prefixPitch/72;sourceText(slide,prefix,{x:total.x,y,w:total.w,h},false,prefixPitch);y+=h+pad;}
     if(includeHeader&&headingFits&&heading.length){const h=heading.length*headingPitch/72;sourceText(slide,heading,{x:total.x,y,w:total.w,h},false,headingPitch);y+=h+pad;}
     if(includeHeader)draw(header,0,header.rows,'header',true);
@@ -235,7 +235,7 @@
      else slide.addShape(ppt.ShapeType.rect,{x,y,w:widths[i],h,line:{color:'C5CDD5',width:.5},fill:{color:'FFFFFF',transparency:100}});
      const cells=row.lines[i].slice(off,off+count);if(cells.length)slide.addText(cells.map(r=>r.text).join('\n'),{objectName:(comparison?'Source comparison ':'Source BOM ')+name+' '+t.columns[i],x:x+pad,y:y+pad,w:widths[i]-pad*2,h:h-pad*2,fontFace,fontSize:sourceFont,bold:isHeader,color:'172B40',breakLine:false,valign:'top',margin:0,wrap:false,fit:'shrink',lineSpacing:row.pitch,paraSpaceAfter:0,paraSpaceBefore:0});
      x+=widths[i];
-    }y+=h;
+    }y+=h;if(!isHeader)materialOnSlide=true;
    }
    // Very long source context is kept as readable original text, without
    // repeating it at the cost of losing a product row on each continuation.
@@ -244,11 +244,21 @@
    for(let r=0;r<t.rows.length;r++){
     const prepared=prepare(t.rows[r].cells),full=prepared.rows*prepared.pitch/72+pad*2;
     const freshCapacity=total.h-headerHeight-(headingFits?heading.length*headingPitch/72+pad:0);
+    const final=r===t.rows.length-1,footerRows=final&&t.after.length?sourceLines(t.after.join('\n'),total.w):[],footerHeight=footerRows.length?footerRows.length*sourcePitch(footerRows)/72+pad:0;
     if(y+full>maxY&&full<=freshCapacity)begin(true);
+    // A short source footer must stay with the last real material whenever
+    // that pair fits on a fresh native slide. Keep complete rows together.
+    if(final&&footerHeight&&materialOnSlide&&y+full+footerHeight>maxY&&full+footerHeight<=freshCapacity)begin(true);
+    const composite=t.columns.length===1?prepared.lines[0]:[],lastItem=composite.map((v,i)=>/^\s*(?:[•●▪]|\(\d+(?:[-–]\d+)?\))/u.test(v.text)?i:-1).filter(i=>i>=0).at(-1);
     let off=0;while(off<prepared.rows){
      let n=Math.floor((maxY-y-pad*2)*72/prepared.pitch);
      if(n<1){begin(true);n=Math.floor((maxY-y-pad*2)*72/prepared.pitch);if(n<1)throw Error('用品表原生列沒有可讀空間');}
-     const take=Math.min(n,prepared.rows-off);draw(prepared,off,take,'row '+(r+1)+(off?' continuation':''));off+=take;if(off<prepared.rows)begin(true);
+     let take=Math.min(n,prepared.rows-off);
+     // The original one-cell BOM can contain multiple explicitly printed
+     // materials. When necessary, carry the final whole printed item with
+     // the legal/source footer, never cleave the SKU or a wrapped item.
+     if(final&&footerHeight&&take===prepared.rows-off&&y+take*prepared.pitch/72+pad*2+footerHeight>maxY&&lastItem>off&&(prepared.rows-lastItem)*prepared.pitch/72+pad*2+footerHeight<=freshCapacity)take=lastItem-off;
+     draw(prepared,off,take,'row '+(r+1)+(off?' continuation':''));off+=take;if(off<prepared.rows)begin(true);
     }
    }
    // Native footer and remaining source context are emitted only AFTER all
@@ -259,7 +269,7 @@
    }
   }
   async function sourceSlides(e){
-   const s=e.step,parts=s.groupId?list.filter(q=>q.step.groupId===s.groupId&&q.step.sourceManual).map(q=>q.step):[s];for(const q of parts)sourceSeen.add(q.id);
+   const s=e.step,parts=s.groupId?list.filter(q=>q.step.groupId===s.groupId&&q.step.sourceManual).map(q=>q.step):[s];for(const q of parts)sourceSeen.add(q.id);if(parts.length>1)e={...e,title:s.title};
    const media=parts.filter(q=>q.kind!=='text'),texts=[],table=parts.length===1?C.sourceReferenceTable?.(s):null;
    if(table){if(media.length||table.before.length>1)texts.push(...table.before);}
    else for(const q of parts){for(const t of [...actionLines(q,C),...(q.note?[q.note]:[])])if(t&&!texts.includes(t))texts.push(t);}
