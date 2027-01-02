@@ -64,3 +64,30 @@ test('edited screenshot topic title, action and result survive imported manual s
   assert.equal(JSON.stringify(doc),before,'export must not modify source steps or user edits');
  }finally{T.browserMeasure=originalMeasure;global.SopTopicLayout=originalLayout;}
 });
+
+test('real native Office source table preserves measured Fo11 BOM row identities, repeated columns, terminal footer and editable cells',async()=>{
+ const vm=require('node:vm'),C=require('../core.js'),O=require('../office-export.js'),M=require('../manual-pdf-draft.js'),R=require('../photo-reference.js'),I=require('../builtin-manual-pdf-source-drafts.json'),Zip=require('../vendor/jszip.min.js'),cat=M.readCatalog(I,R.digestText),d=I.documents.find(d=>d.id==='foamtec-11'),draft=M.pageDraft(1,cat.page(d,1));
+ const doc=C.fresh(),s=C.addTextStep(doc);s.title='實際來源用品參考';s.note=draft.note;s.sourceManual={kind:'reference',sourceSHA:d.sourceSHA,originalNote:s.note,referenceTable:draft.referenceTable,sourceOnly:true,operationAuthority:false};const before=JSON.stringify(doc);
+ const sandbox={JSZip:Zip,console,TextEncoder,TextDecoder,Buffer,setTimeout,clearTimeout,Promise,process};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require.resolve('../vendor/pptxgen.min.js'),'utf8'),sandbox,{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
+ const norm=x=>x.normalize('NFKC').replace(/\s+/gu,''),text=x=>[...x.matchAll(/<(?:a|w):t(?:\s[^>]*)?>([\s\S]*?)<\/(?:a|w):t>/g)].map(m=>m[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>')).join('');
+ const z=await Zip.loadAsync(await O.generate('pptx',doc,{C,Zip,Pptx:sandbox.PptxGenJS})),names=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>+a.match(/\d+/)[0]-+b.match(/\d+/)[0]),pages=await Promise.all(names.map(n=>z.file(n).async('string'))),ownerPages=[];
+ for(const [i,row] of draft.referenceTable.rows.entries()){
+  const matches=pages.map((p,j)=>({j,cells:[...p.matchAll(/<p:sp(?:\s[^>]*)?>[\s\S]*?<\/p:sp>/g)].map(m=>m[0]).filter(v=>v.includes('Source BOM row '+(i+1)+' '))})).filter(x=>x.cells.length);assert.equal(matches.length,1,'real source BOM row shares one native slide when physically fits');assert.equal(matches[0].cells.length,3);assert.deepEqual(matches[0].cells.map(x=>norm(text(x))),row.cells.map(norm));ownerPages.push(matches[0].j);
+ }
+ for(const j of new Set(ownerPages))for(const label of ['數量','料號','品名'])assert.ok(text(pages[j]).includes(label));
+ const footer=pages.findIndex(p=>text(p).includes('本文件僅供參考')&&text(p).includes('Scotch')&&text(p).includes('商標'));assert.ok(footer>=Math.max(...ownerPages));
+ const w=await Zip.loadAsync(await O.generate('docx',doc,{C,Zip})),xml=await w.file('word/document.xml').async('string'),trs=[...xml.matchAll(/<w:tr>[\s\S]*?<\/w:tr>/g)].map(m=>m[0]);assert.ok(xml.includes('<w:tblHeader/>'));for(const row of draft.referenceTable.rows)assert.ok(trs.some(v=>(v.match(/<w:tc>/g)||[]).length===3&&row.cells.every(c=>norm(text(v)).includes(norm(c)))));
+ const m=await Zip.loadAsync(await O.generate('md',doc,{C,Zip})),md=await m.file('SOP.md').async('string');assert.ok(md.includes('| 5 ea. | HT5790S | MiraWIPE® 高纖無塵布 |'));assert.ok(md.indexOf('HT1700 及 HT1701')<md.lastIndexOf('本文件僅供參考'));assert.equal(JSON.stringify(doc),before);
+});
+
+test('source product rows paginate by actual measured content with repeated header, not a fixed row limit or split SKU',async()=>{
+ const vm=require('node:vm'),C=require('../core.js'),O=require('../office-export.js'),Zip=require('../vendor/jszip.min.js');const doc=C.fresh(),s=C.addTextStep(doc);s.title='合成原文用品排版回歸';s.note='僅合成版面';
+ const rows=Array.from({length:23},(_,i)=>({role:'product',cells:[String(i+1)+' ea.','SYN-'+(i+1),'合成品名 '+(i+1)+' '+('完整來源項目描述'.repeat(i%4+1))]}));const table={schema:'source-reference-product-table-presentation-v1',before:['僅合成版面'],heading:'用品清單',context:['實際語意需另行核對'],columns:['數量','料號','品名'],rows,after:['完整清單終端來源註記'],sourceOnly:true,operationAuthority:false};s.sourceManual={kind:'materials',originalNote:s.note,referenceTable:table,sourceOnly:true,operationAuthority:false};
+ const sandbox={JSZip:Zip,console,TextEncoder,TextDecoder,Buffer,setTimeout,clearTimeout,Promise,process};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require.resolve('../vendor/pptxgen.min.js'),'utf8'),sandbox,{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
+ const z=await Zip.loadAsync(await O.generate('pptx',doc,{C,Zip,Pptx:sandbox.PptxGenJS})),names=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>+a.match(/\d+/)[0]-+b.match(/\d+/)[0]),pages=await Promise.all(names.map(n=>z.file(n).async('string'))),ownerPages=[],norm=x=>x.normalize('NFKC').replace(/\s+/gu,''),text=x=>[...x.matchAll(/<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>/g)].map(m=>m[1]).join('');
+ for(const [i,row] of rows.entries()){
+  const matches=pages.map((p,j)=>({j,cells:[...p.matchAll(/<p:sp(?:\s[^>]*)?>[\s\S]*?<\/p:sp>/g)].map(m=>m[0]).filter(v=>v.includes('Source BOM row '+(i+1)+' '))})).filter(x=>x.cells.length);
+  assert.equal(matches.length,1);assert.equal(matches[0].cells.length,3);assert.deepEqual(matches[0].cells.map(x=>norm(text(x))),row.cells.map(norm));ownerPages.push(matches[0].j);
+ }
+ assert.ok(new Set(ownerPages).size>1,'actual source material requires continuation');for(const j of new Set(ownerPages))for(const label of table.columns)assert.ok(text(pages[j]).includes(label));assert.ok(pages.findIndex(x=>text(x).includes('完整清單終端來源註記'))>=Math.max(...ownerPages));
+});

@@ -21,6 +21,24 @@ function pdf(){
   assert.deepEqual(current,{id:'foamtec-11',target:'HT1700 及 HT1701',foreign:null,wrongBytes:null});
   assert.equal(shipped.documents.length,51);assert.equal(shipped.documents.reduce((n,d)=>n+d.pages.length,0),384);
   assert.ok(requests.some(u=>u.endsWith('builtin-manual-pdf-source-drafts.json')));
+  // Actual native output from the exact shipped Fo11 source table, without
+  // publishing any source PDF. Quantity/SKU/description must share their own
+  // native row; no fixed slide count, and the original footer follows all rows.
+  const productProof=await page.evaluate(async({sourceSHA,bytes,pages})=>{
+   const M=globalThis.SopManualPdfDraft,C=globalThis.SopCore,cat=await M.loadCatalog(),known=cat.lookup(sourceSHA,bytes,pages),draft=M.pageDraft(1,cat.page(known,1)),table=draft.referenceTable;
+   const doc=C.fresh();doc.title='原文用品參考驗證';const step=C.addTextStep(doc);step.title='已核對原廠用品';step.note=draft.note;step.sourceManual={kind:'reference',sourceSHA,originalNote:draft.note,referenceTable:table,sourceOnly:true,operationAuthority:false};
+   const norm=x=>x.normalize('NFKC').replace(/\s+/gu,''),strip=x=>[...x.matchAll(/<(?:a|w):t(?:\s[^>]*)?>([\s\S]*?)<\/(?:a|w):t>/g)].map(m=>m[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>')).join('');
+   const pptx=await globalThis.SopOffice.generate('pptx',doc,{roundtrip:false}),zip=await JSZip.loadAsync(pptx),names=Object.keys(zip.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>+a.match(/\d+/)[0]-+b.match(/\d+/)[0]),slides=await Promise.all(names.map(n=>zip.file(n).async('string'))),rows=[];
+   for(let i=0;i<table.rows.length;i++){
+    const expected=table.rows[i].cells.map(norm),marker='Source BOM row '+(i+1)+' ',owners=slides.map((x,k)=>({k,shapes:[...x.matchAll(/<p:sp(?:\s[^>]*)?>[\s\S]*?<\/p:sp>/g)].map(m=>m[0]).filter(v=>v.includes(marker))})).filter(x=>x.shapes.length);
+    rows.push(owners.length===1&&owners[0].shapes.length===expected.length&&expected.every((v,j)=>norm(strip(owners[0].shapes[j]))===v)?owners[0].k:-1);
+   }
+   const footer=slides.findIndex(x=>strip(x).includes('本文件僅供參考')&&strip(x).includes('Scotch')&&strip(x).includes('商標')),headerSlides=[...new Set(rows)].filter(n=>n>=0).every(n=>['數量','料號','品名'].every(v=>strip(slides[n]).includes(v)));
+   const docx=await globalThis.SopOffice.generate('docx',doc,{roundtrip:false}),z=await JSZip.loadAsync(docx),word=await z.file('word/document.xml').async('string'),wordRows=[...word.matchAll(/<w:tr>[\s\S]*?<\/w:tr>/g)].map(m=>m[0]);const wordExact=table.rows.every(r=>wordRows.some(w=>r.cells.every(c=>norm(strip(w)).includes(norm(c)))&&(w.match(/<w:tc>/g)||[]).length===3));
+   const html=C.exportHTML(doc);return {rows,footer,headerSlides,wordExact,wordRepeatingHeader:word.includes('<w:tblHeader/>'),htmlExact:html.includes('<table class="source-product-table">')&&html.includes('<td>HT1700 及 HT1701</td><td>無塵泡棉清潔棉棒（UltraSOLV® Swab）</td>')};
+  },{sourceSHA:fo11.sourceSHA,bytes:fo11.bytes,pages:fo11.pages.length});
+  assert.equal(productProof.rows.length,5);assert.ok(productProof.rows.every(x=>x>=0),JSON.stringify(productProof));assert.ok(productProof.footer>=Math.max(...productProof.rows));assert.equal(productProof.headerSlides,true);assert.equal(productProof.wordExact,true);assert.equal(productProof.wordRepeatingHeader,true);assert.equal(productProof.htmlExact,true);
+
 
   await page.locator('#files').setInputFiles({name:'source-reference.pdf',mimeType:'application/pdf',buffer:pdf()});
   await page.waitForFunction(()=>document.querySelector('#note').value.includes('REFERENCE ONLY')&&document.querySelector('#shot').naturalWidth>0);
