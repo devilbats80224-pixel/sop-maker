@@ -79,3 +79,7 @@ test('retained actual F20 prior automatic owner ordinal migrates before fresh fi
   const bad=C.copy(q);bad.marks=[...bad.marks,{...bad.marks[1],key:bad.marks[0].key+'1'}];const s=C.copy(c.step);assert.equal(C.rebindVerifiedSourceFunctionDraftKeys(s,bad).rebound,0,'ambiguous current owner is held');
  }
 });
+test('the actual embed check source URL is relevant alongside its button and result, not an available annotation background',()=>{
+ const proof=manifest.sourceSemanticSupplements.filter(x=>x.text==='目前輸入的網址（本次內嵌檢查依據）');assert.equal(proof.length,manifest.devices.length);
+ for(const v of proof){const s=profiles.flatMap(p=>p.states||[]).find(s=>s.rawFrames?.some(r=>r.sha===v.sourceFrameSHA));assert.ok(s.sourceAdditionalContextProof.rects.some(r=>JSON.stringify(r)===JSON.stringify(v.rect)));assert.equal(s.sourceAdditionalContextProof.sourceReceiptSHA,v.sourceReceiptSHA);assert.match(v.visibleSourceCropSHA,/^[0-9a-f]{64}$/);}
+});

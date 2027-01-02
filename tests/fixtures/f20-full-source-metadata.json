@@ -3,7 +3,7 @@
   "formalSourceCommit": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
   "formalRuntimeSHA": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
   "guideSHA": "805380fe063f47a21ef4247c524a663fd30bbc8628402c44fb1dc35847787c38",
-  "rosterSHA": "51e8b38f1dc27b8d99dc3ab10be2401825a7002bad3b7a478c910115ee071df6",
+  "rosterSHA": "6a03081fd5ce3d1ea3a3a41c79199158ad30f1e04bd8de32880a93a2d3d13bd5",
   "devices": [
     {
       "surface": "f20-desktop",
@@ -141,7 +141,7 @@
           "topicGroup": "f20-desktop-04-embeds",
           "marks": 2,
           "marksSHA": "f67bdcad303504f103d263fe175dad4e1d492b8225f91a569875dfc24cca6a21",
-          "essentialSHA": "0cf1fa85fd80200e8d8a826bc1ca7aee2c6176439850a45b5c1be97e69eac7e8"
+          "essentialSHA": "4846994c9799d357a2afb47b3cc1caede032254b2a220ce2fdf9e4828795c946"
         },
         {
           "sha": "c550e1fda4b58eb8a976871e72978da9be186063578bc2f16cc56a6bbd02e4bb",
@@ -472,7 +472,7 @@
           "topicGroup": "f20-mobile-04-embeds",
           "marks": 2,
           "marksSHA": "618c1409548b77fa6775a5c5cedd35131a9aad397649fb65512fa29e74575865",
-          "essentialSHA": "3c8919c4930ded67be27f0002dfd68d4de78e528f323df78be20186a009af6bf"
+          "essentialSHA": "07e085f9f727cdc3ae0200c7da533aae43fa87dac550028ecb30c3d41d75fe28"
         },
         {
           "sha": "5317ed6332f103cc952a404c342355d7695eaea4a171e761f806346ac4a89833",
@@ -887,6 +887,30 @@
         "h": 0.061611374407582936
       },
       "visibleSourceCropSHA": "c078eb54fafd9da657e273356bb7d03fca7c3a37b97e28c35f2fb7428bcdfcb8"
+    },
+    {
+      "sourceFrameSHA": "4f2f8691807615cc85f85b874d492205c9fd7f818b16a15d3b3e2a7def82aeb4",
+      "sourceReceiptSHA": "fdf276ea902e41ba56de87461ee9ec6d519a4db2c797e94b6d6c615cb73a1583",
+      "text": "目前輸入的網址（本次內嵌檢查依據）",
+      "rect": {
+        "x": 0.04090909090909091,
+        "y": 0.3433333333333333,
+        "w": 0.6963636363636364,
+        "h": 0.03888888888888889
+      },
+      "visibleSourceCropSHA": "3ccfb53ccb2abec656ce5f2dc9ea505ce40808c471a7b31800e7ccb40b7c3c44"
+    },
+    {
+      "sourceFrameSHA": "161eba6ce23d8f4e9fe1bb49243304c6c0941be68c3fcb3a30b5b389a5e999d0",
+      "sourceReceiptSHA": "fdf276ea902e41ba56de87461ee9ec6d519a4db2c797e94b6d6c615cb73a1583",
+      "text": "目前輸入的網址（本次內嵌檢查依據）",
+      "rect": {
+        "x": 0.09487179487179487,
+        "y": 0.4457831325301205,
+        "w": 0.8102564102564103,
+        "h": 0.05421686746987952
+      },
+      "visibleSourceCropSHA": "c04a7d1e113523fe326873f81924ddfba3fb9a51443ef2c6c150ad35402e6a0d"
     }
   ]
 }
