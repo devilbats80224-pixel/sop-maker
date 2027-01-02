@@ -16,3 +16,16 @@ test('body-scope proof cannot attach to foreign edition, stale source row or cha
  A.ok(get(p).rect[1]>.75);
  for(const change of [{...p,exactProcedureBodyScopeEdition:'f'.repeat(64)},{...p,nativeSourceSHA:'f'.repeat(64)},{...p,rows:p.rows.map(r=>r.ordinal===11?{...r,targetSHA:'f'.repeat(64)}:r)},{...p,procedures:p.procedures.map(g=>g.number===13?{...g,rect:[.08,.24,.83,.56]}:g)}]){const bad=get(change);A.ok(bad.rect[1]<.3);A.ok(bad.note.includes('圖 10'));}
 });
+test('every actual confirmed source-body geometry scope has current exact owner, complete local mark where proved, no foreign caption or heading and keeps original reference',()=>{
+ const c=M.readCatalog(I,R.digestText),proof=require('../builtin-manual-procedure-body-scope-registry.json');A.equal(proof.schema,'exact-existing-native-procedure-body-scope-v1');A.equal(proof.operationAuthority,false);A.equal(proof.sourceOnly,true);
+ const seen=new Set();for(const s of proof.scopes){const key=s.edition+':'+s.page+':'+s.ownerSourceSHA;A.ok(!seen.has(key));seen.add(key);
+  const d=I.documents.find(x=>x.sourceSHA===s.edition),p=c.page(d,s.page),draft=M.pageDraft(s.page,p),g=draft.procedures.find(x=>x.ownerSourceSHA===s.ownerSourceSHA),group=p.procedures.find(x=>x.ownerSourceSHA===s.ownerSourceSHA);
+  A.equal(d.id,s.sourceId);A.equal(p.nativeSourceSHA,s.nativeSourceSHA);A.ok(/^[a-f0-9]{64}$/.test(s.originalPageSHA));A.equal(g.number,s.number);
+  for(const m of s.actionMembers){const row=p.rows.find(x=>x.ordinal===m.ordinal);A.equal(row.sourceSHA,m.sourceSHA);A.equal(row.targetSHA,m.targetSHA);A.equal(row.evidenceSHA,m.evidenceSHA);}
+  if(s.narrowCrop!==false)A.deepEqual(g.rect,s.actionRect);
+  if(s.fullActionMark){const {x,y,w,h}=g.mark.rect;A.deepEqual([x,y,w,h],s.actionRect);A.ok(g.mark.text);}
+  for(const m of s.foreign){const row=p.rows.find(x=>x.ordinal===m.ordinal);A.ok(!g.note.includes(row.translation),key+':'+m.ordinal);A.ok(draft.note.includes(row.translation)||row.route==='accepted-linked-source-member');}
+  if(group.heldCount||p.explicitFigureOwners?.get(group.ownerSourceSHA)?.state==='held')A.ok(g.held,key+' preserve real source hold');
+ }
+ A.equal(seen.size,59);A.equal(proof.scopes.filter(s=>s.visualEvidence).length,55);
+});

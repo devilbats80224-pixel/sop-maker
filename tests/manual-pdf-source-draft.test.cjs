@@ -305,9 +305,9 @@ test('Fo11 exact reopened conjunction resolves only the historical canonical hol
 test('packaged current PDF catalog loader binds exact released source bytes and rejects stale or modified catalog before exact lookup',async()=>{
  const vm=require('node:vm'),source=fs.readFileSync(require.resolve('../manual-pdf-draft.js'),'utf8'),catalog=fs.readFileSync(require.resolve('../builtin-manual-pdf-source-drafts.json'));
  const {bindManualCatalog}=require('../scripts/manual-pdf-catalog-binding.cjs');
- const emitted=bindManualCatalog(source,catalog);
- async function load(bytes){
-  const sandbox={TextEncoder,TextDecoder,structuredClone,crypto:crypto.webcrypto,fetch:async()=>({ok:true,arrayBuffer:async()=>new Uint8Array(bytes).buffer}),SopPhotoReference:R,SopManualFigureSourceRegistry:require('../manual-figure-source-registry.js'),SopManualCrossPageFigureSourceRegistry:require('../manual-cross-page-figure-source-registry.js')};
+ const bodyScopes=fs.readFileSync(require.resolve('../builtin-manual-procedure-body-scope-registry.json')),emitted=bindManualCatalog(source,catalog,bodyScopes);
+ async function load(bytes,scopeBytes=bodyScopes){
+  const sandbox={TextEncoder,TextDecoder,structuredClone,crypto:crypto.webcrypto,fetch:async path=>({ok:true,arrayBuffer:async()=>new Uint8Array(path==='builtin-manual-procedure-body-scope-registry.json'?scopeBytes:bytes).buffer}),SopPhotoReference:R,SopManualFigureSourceRegistry:require('../manual-figure-source-registry.js'),SopManualCrossPageFigureSourceRegistry:require('../manual-cross-page-figure-source-registry.js')};
   vm.runInNewContext(emitted,sandbox);
   return sandbox.SopManualPdfDraft.loadCatalog();
  }
@@ -315,6 +315,8 @@ test('packaged current PDF catalog loader binds exact released source bytes and 
  assert.equal(known.id,'foamtec-11');assert.equal(cat.page(known,1).rows.find(r=>r.ordinal===29).translation,'HT1700 及 HT1701');
  assert.equal(cat.lookup('f'.repeat(64),d.bytes,d.pages.length),null);assert.equal(cat.lookup(d.sourceSHA,d.bytes+1,d.pages.length),null);
  await assert.rejects(load(Buffer.concat([catalog,Buffer.from(' ')])),/來源索引指紋不符/);
+ await assert.rejects(load(catalog,Buffer.concat([bodyScopes,Buffer.from(' ')])),/原廠步驟位置來源索引指紋不符/);
+ const fo33=I.documents.find(d=>d.id==='foamtec-33'),corrected=cat.page(fo33,4);assert.equal(corrected.exactProcedureBodyScopeEdition,fo33.sourceSHA);
  const altered=JSON.parse(catalog);altered.documents.pop();await assert.rejects(load(Buffer.from(JSON.stringify(altered))),/來源索引指紋不符/);
  assert.throws(()=>bindManualCatalog(emitted,catalog),/catalog pin placeholder/);
 });
