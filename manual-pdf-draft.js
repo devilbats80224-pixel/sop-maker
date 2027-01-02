@@ -657,6 +657,32 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
   }
   return {...doc,steps};
  }
+ // The stored editor document and the transient native presentation
+ // have different image invariants. A verified reusable source figure is
+ // stored once with an editable text occurrence, but is displayed under
+ // every independently bound action. Never accept its materialized
+ // image as a second stored screenshot.
+ function validateExportProjection(source,projected,C){
+  const fail=()=>{throw Error('原圖投影來源關聯不符');};
+  const refs=new Map(source.steps.filter(s=>s.sourceManual?.visualReference).map(s=>[s.id,s]));
+  if(!refs.size){C.validate(projected);return projected;}
+  const assets=new Map(source.steps.map(s=>[s.id,s])),visible=new Map(projected.steps.map(s=>[s.id,s]));
+  const equalRect=(a,b)=>!!a&&!!b&&['x','y','w','h'].every(k=>Number.isFinite(a[k])&&a[k]===b[k]),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const normalized=[];
+  for(const s of projected.steps){
+   const ref=refs.get(s.id);
+   if(!ref){normalized.push(s);continue;}
+   const m=ref.sourceManual,{visualReference:v,...metadata}=m,owner=assets.get(v.procedureStepId),asset=assets.get(v.assetStepId),o=owner?.sourceManual,a=asset?.sourceManual,p=visible.get(owner?.id);
+   if(ref.kind!=='text'||ref.marks.length||m.kind!=='procedure-photo'||o?.kind!=='procedure'||!owner.groupId||o.sourceSHA!==m.sourceSHA||m.procedureStepId!==owner.id||o.number!==m.number||(m.ownerSourceSHA!==null&&o.ownerSourceSHA!==m.ownerSourceSHA)||p?.groupId!==owner.groupId||p?.sourceManual?.ownerSourceSHA!==o.ownerSourceSHA||a?.kind!=='procedure-photo'||asset.kind==='text'||a.sourceSHA!==m.sourceSHA||a.page!==m.page||a.originalPageSHA!==m.originalPageSHA||a.imageSHA!==m.imageSHA||asset.sha!==m.imageSHA||asset.w!==v.width||asset.h!==v.height||!equalRect(a.pixelRect,m.pixelRect)||typeof asset.data!=='string')fail();
+   if(s.kind!=='image'||s.sha!==asset.sha||s.data!==asset.data||s.w!==asset.w||s.h!==asset.h||s.groupId!==owner.groupId||s.title!==ref.title||s.note!==ref.note||!same(s.marks,ref.marks)||!same(s.sourceManual,metadata))fail();
+   // Only this exact proven occurrence may be normalized for the strict
+   // stored-backup validator. Keep its own ID/title/note, never suppress
+   // arbitrary duplicated images or mutate the authoritative source.
+   const {groupId,...durable}=ref;normalized.push(durable);
+  }
+  const groups=new Set();for(const g of C.stepGroups(projected.steps)){const id=g[0].groupId;if(id){if(groups.has(id)||g.some(C.isText))fail();groups.add(id);}}
+  C.validate({...projected,steps:normalized});return projected;
+ }
  function exportProjection(doc,{includeAppendix=false}={}){
   doc=projectSharedFigureOccurrences(doc);
   const sourceRefs=doc.steps.filter(s=>s.sourceManual?.kind==='reference');
@@ -687,5 +713,5 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    }}
   return {...doc,title,steps};
  }
- const api={readCatalog,loadCatalog:catalog,pageDraft,scopedAuthoredOwners,open,renderPage,cropPlans,cropPixels,addToDocument,exportProjection,sha};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopManualPdfDraft=api;
+ const api={readCatalog,loadCatalog:catalog,pageDraft,scopedAuthoredOwners,open,renderPage,cropPlans,cropPixels,addToDocument,exportProjection,validateExportProjection,sha};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopManualPdfDraft=api;
 })(globalThis);

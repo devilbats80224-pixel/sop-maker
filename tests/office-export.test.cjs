@@ -207,6 +207,20 @@ test('actual Utah shared Fig3 has one durable asset but native figure in each di
  assert.equal(saved.steps.filter(s=>s.sha===asset.sha).length,1);assert.equal(aliases.length,1);assert.equal(aliases[0].data,undefined);assert.notEqual(asset.sourceManual.ownerSourceSHA,aliases[0].sourceManual.ownerSourceSHA);
  const original=JSON.stringify(saved);assert.equal(M.addToDocument(saved,{pages},C).length,0);assert.equal(JSON.stringify(saved),original);
  const output=M.exportProjection(saved,{includeAppendix:true});for(const n of ['6.3.3','6.3.4']){const body=output.steps.find(s=>s.sourceManual.kind==='procedure'&&s.sourceManual.number===n),photos=output.steps.filter(s=>s.groupId===body.groupId&&s.sourceManual.kind==='procedure-photo');assert.equal(photos.length,1);assert.equal(photos[0].data,asset.data);assert.equal(photos[0].sha,asset.sha);assert.equal(photos[0].sourceManual.ownerSourceSHA,body.sourceManual.ownerSourceSHA);}
+ // Exact worker path: the presentation has two visible occurrences, while
+ // the durable project has only one image asset and an independent alias.
+ assert.throws(()=>C.validate(output),/重複的截圖/);
+ for(const projected of [M.exportProjection(saved),output]){
+  assert.equal(M.validateExportProjection(saved,projected,C),projected);
+  const occurrence=projected.steps.find(s=>s.id===aliases[0].id);
+  assert.equal(occurrence.data,asset.data);
+  const forged=C.copy(projected);forged.steps.find(s=>s.id===aliases[0].id).data=png+'A';
+  assert.throws(()=>M.validateExportProjection(saved,forged,C),/原圖投影/);
+  const wrongOwner=C.copy(projected);wrongOwner.steps.find(s=>s.id===aliases[0].id).sourceManual.ownerSourceSHA=hash('other');
+  assert.throws(()=>M.validateExportProjection(saved,wrongOwner,C),/原圖投影/);
+  const unexpected=C.copy(projected);unexpected.steps.push({...asset,id:'unrelated-extra',groupId:undefined});
+  assert.throws(()=>M.validateExportProjection(saved,unexpected,C),/重複的截圖/);
+ }
  const sandbox={JSZip:Zip,console,TextEncoder,TextDecoder,Buffer,setTimeout,clearTimeout,Promise,process};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require.resolve('../vendor/pptxgen.min.js'),'utf8'),sandbox,{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
  const z=await Zip.loadAsync(await O.generate('pptx',output,{C,Zip,Pptx:sandbox.PptxGenJS})),slides=await Promise.all(Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).map(n=>z.file(n).async('string')));
  for(const n of ['6.3.3','6.3.4']){const p=slides.find(s=>s.includes('原文步驟 '+n)&&s.includes('原廠圖 3'));assert.ok(p,'authored action and actual figure on same native slide '+n);assert.equal((p.match(/<p:pic>/g)||[]).length,2);}
