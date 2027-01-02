@@ -31,11 +31,23 @@ test('actual unnumbered source commands keep their exact native row mark inside 
 });
 
 test('independent current explicit figure action mark covers the whole authenticated command even when old row group also contains a caption or heading',()=>{
+ const registry=require('../builtin-manual-procedure-body-scope-registry.json'),proofRoutes=new Set();
  for(const [id,n,step] of [['foamtec-06',5,12],['foamtec-08',2,3],['foamtec-19',2,5],['foamtec-26',5,8],['foamtec-29',3,5],['foamtec-29',5,9]]){
   const p=page(id,n),g=p.procedures.find(q=>q.number===step),e=p.explicitFigureOwners.get(g.ownerSourceSHA),out=M.pageDraft(n,p).procedures.find(q=>q.number===step);
   A.equal(e.state,'bound');A.equal(out.held,false);A.deepEqual(out.rect,e.actionRect);A.deepEqual(markRect(out),e.actionRect);
   A.ok(out.crossPhotos.length);A.ok(out.crossPhotos.every(f=>f.rect!==e.actionRect));
   const foreign={...p,explicitFigureOwners:new Map(p.explicitFigureOwners)};foreign.explicitFigureOwners.set(g.ownerSourceSHA,{...e,actions:e.actions.map(a=>({...a,targetSHA:'a'.repeat(64)}))});
-  A.notDeepEqual(markRect(M.pageDraft(n,foreign).procedures.find(q=>q.number===step)),e.actionRect,'foreign current target cannot expand source mark');
+  const project=x=>M.pageDraft(n,x).procedures.find(q=>q.number===step),body=registry.scopes.find(s=>s.edition===p.exactProcedureBodyScopeEdition&&s.page===n&&s.nativeSourceSHA===p.nativeSourceSHA&&s.ownerSourceSHA===g.ownerSourceSHA&&s.fullActionMark),marker=p.rows.find(r=>r.sourceSHA===g.ownerSourceSHA&&r.step===step);
+  // Exact native body proof and explicit figure owner proof are independent.
+  // Reject the foreign explicit target, but do not undo a separately verified
+  // body mark merely because its other authority is held.
+  if(body){proofRoutes.add('both');A.deepEqual(body.actionRect,e.actionRect);A.deepEqual(markRect(project(foreign)),body.actionRect,'independently verified native body mark survives invalid figure target');}
+  else{proofRoutes.add('explicit-only');A.deepEqual(markRect(project(foreign)),marker.rect,'foreign explicit target without independent body proof cannot expand mark');}
+  const staleBody={...p,exactProcedureBodyScopeEdition:'f'.repeat(64)};
+  A.deepEqual(markRect(project(staleBody)),e.actionRect,'independent exact explicit figure proof survives a mismatched body edition');
+  const bothInvalid={...foreign,exactProcedureBodyScopeEdition:'f'.repeat(64)};
+  A.deepEqual(markRect(project(bothInvalid)),marker.rect,'neither invalid proof can authorize expansion');
+  A.notDeepEqual(markRect(project(bothInvalid)),e.actionRect);
  }
+ A.ok(proofRoutes.has('both')&&proofRoutes.has('explicit-only'),'exercise independent alternatives and a sole-authority case');
 });
