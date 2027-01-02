@@ -11029,7 +11029,71 @@
               "width": 1100,
               "height": 900
             }
-          ]
+          ],
+          "protectedRegions": [
+            {
+              "x": 0.9327272727272727,
+              "y": 0.015555555555555555,
+              "w": 0.05272727272727273,
+              "h": 0.042222222222222223
+            },
+            {
+              "x": 0.014545454545454545,
+              "y": 0.07555555555555556,
+              "w": 0.11818181818181818,
+              "h": 0.043333333333333335
+            }
+          ],
+          "functionGuide": {
+            "title": "備份、匯入與重新開啟",
+            "topicGroup": "f20-desktop-05-settings-restore",
+            "marks": [
+              {
+                "text": "開啟設定",
+                "kind": "control",
+                "rect": {
+                  "x": 0.9327272727272727,
+                  "y": 0.015555555555555555,
+                  "w": 0.05272727272727273,
+                  "h": 0.042222222222222223
+                },
+                "instruction": "需修改內容時按右上角設定。"
+              },
+              {
+                "text": "目前分頁",
+                "kind": "status",
+                "rect": {
+                  "x": 0.014545454545454545,
+                  "y": 0.07555555555555556,
+                  "w": 0.11818181818181818,
+                  "h": 0.043333333333333335
+                },
+                "instruction": "這是已保存、目前選取的分頁。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "6d95f670cc330a04b1718b708b57cf240227057be4034cc7ac570ea0972ce79c",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "prior-current-exact-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "6d95f670cc330a04b1718b708b57cf240227057be4034cc7ac570ea0972ce79c",
+            "essentialRegions": [
+              {
+                "x": 0.9327272727272727,
+                "y": 0.015555555555555555,
+                "w": 0.05272727272727273,
+                "h": 0.042222222222222223
+              },
+              {
+                "x": 0.014545454545454545,
+                "y": 0.07555555555555556,
+                "w": 0.11818181818181818,
+                "h": 0.043333333333333335
+              }
+            ]
+          }
         },
         {
           "id": "settings-backup",
@@ -11040,7 +11104,71 @@
               "width": 1100,
               "height": 900
             }
-          ]
+          ],
+          "protectedRegions": [
+            {
+              "x": 0.11363636363636363,
+              "y": 0.7196527777777778,
+              "w": 0.07454545454545454,
+              "h": 0.04
+            },
+            {
+              "x": 0.031818181818181815,
+              "y": 0.7196527777777778,
+              "w": 0.07454545454545454,
+              "h": 0.04
+            }
+          ],
+          "functionGuide": {
+            "title": "備份、匯入與重新開啟",
+            "topicGroup": "f20-desktop-05-settings-restore",
+            "marks": [
+              {
+                "text": "匯入設定 JSON",
+                "kind": "control",
+                "rect": {
+                  "x": 0.11363636363636363,
+                  "y": 0.7196527777777778,
+                  "w": 0.07454545454545454,
+                  "h": 0.04
+                },
+                "instruction": "選擇自己的 JSON 備份，匯入只載入編輯區。"
+              },
+              {
+                "text": "匯出設定",
+                "kind": "control",
+                "rect": {
+                  "x": 0.031818181818181815,
+                  "y": 0.7196527777777778,
+                  "w": 0.07454545454545454,
+                  "h": 0.04
+                },
+                "instruction": "先匯出 JSON 備份，方便還原或換裝置。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "6d95f670cc330a04b1718b708b57cf240227057be4034cc7ac570ea0972ce79c",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "prior-current-exact-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "6d95f670cc330a04b1718b708b57cf240227057be4034cc7ac570ea0972ce79c",
+            "essentialRegions": [
+              {
+                "x": 0.11363636363636363,
+                "y": 0.7196527777777778,
+                "w": 0.07454545454545454,
+                "h": 0.04
+              },
+              {
+                "x": 0.031818181818181815,
+                "y": 0.7196527777777778,
+                "w": 0.07454545454545454,
+                "h": 0.04
+              }
+            ]
+          }
         },
         {
           "id": "imported-staged",
@@ -11051,7 +11179,94 @@
               "width": 1100,
               "height": 900
             }
-          ]
+          ],
+          "protectedRegions": [
+            {
+              "x": 0.031818181818181815,
+              "y": 0.26477430555555553,
+              "w": 0.7145454545454546,
+              "h": 0.03777777777777778
+            },
+            {
+              "x": 0.04181818181818182,
+              "y": 0.4125520833333333,
+              "w": 0.6945454545454546,
+              "h": 0.03777777777777778
+            },
+            {
+              "x": 0.6718181818181819,
+              "y": 0.7752083333333334,
+              "w": 0.07454545454545454,
+              "h": 0.04
+            }
+          ],
+          "functionGuide": {
+            "title": "備份、匯入與重新開啟",
+            "topicGroup": "f20-desktop-05-settings-restore",
+            "marks": [
+              {
+                "text": "核對待套用頁面標題",
+                "kind": "status",
+                "rect": {
+                  "x": 0.031818181818181815,
+                  "y": 0.26477430555555553,
+                  "w": 0.7145454545454546,
+                  "h": 0.03777777777777778
+                },
+                "instruction": "核對待套用設定中的頁面標題。"
+              },
+              {
+                "text": "核對待套用分頁名稱",
+                "kind": "status",
+                "rect": {
+                  "x": 0.04181818181818182,
+                  "y": 0.4125520833333333,
+                  "w": 0.6945454545454546,
+                  "h": 0.03777777777777778
+                },
+                "instruction": "核對待套用設定中的分頁名稱。"
+              },
+              {
+                "text": "儲存套用設定",
+                "kind": "control",
+                "rect": {
+                  "x": 0.6718181818181819,
+                  "y": 0.7752083333333334,
+                  "w": 0.07454545454545454,
+                  "h": 0.04
+                },
+                "instruction": "確認匯入資料無誤後，才按儲存套用。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "6d95f670cc330a04b1718b708b57cf240227057be4034cc7ac570ea0972ce79c",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "prior-current-exact-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "6d95f670cc330a04b1718b708b57cf240227057be4034cc7ac570ea0972ce79c",
+            "essentialRegions": [
+              {
+                "x": 0.031818181818181815,
+                "y": 0.26477430555555553,
+                "w": 0.7145454545454546,
+                "h": 0.03777777777777778
+              },
+              {
+                "x": 0.04181818181818182,
+                "y": 0.4125520833333333,
+                "w": 0.6945454545454546,
+                "h": 0.03777777777777778
+              },
+              {
+                "x": 0.6718181818181819,
+                "y": 0.7752083333333334,
+                "w": 0.07454545454545454,
+                "h": 0.04
+              }
+            ]
+          }
         },
         {
           "id": "saved-visible",
@@ -11062,7 +11277,94 @@
               "width": 1100,
               "height": 900
             }
-          ]
+          ],
+          "protectedRegions": [
+            {
+              "x": 0.4074005681818182,
+              "y": 0.017604166666666667,
+              "w": 0.1851846590909091,
+              "h": 0.038125
+            },
+            {
+              "x": 0.014545454545454545,
+              "y": 0.07555555555555556,
+              "w": 0.11818181818181818,
+              "h": 0.043333333333333335
+            },
+            {
+              "x": 0.8345454545454546,
+              "y": 0.9451215277777778,
+              "w": 0.15272727272727274,
+              "h": 0.039322916666666666
+            }
+          ],
+          "functionGuide": {
+            "title": "備份、匯入與重新開啟",
+            "topicGroup": "f20-desktop-05-settings-restore",
+            "marks": [
+              {
+                "text": "核對新頁面標題",
+                "kind": "status",
+                "rect": {
+                  "x": 0.4074005681818182,
+                  "y": 0.017604166666666667,
+                  "w": 0.1851846590909091,
+                  "h": 0.038125
+                },
+                "instruction": "確認套用後的頁面標題。"
+              },
+              {
+                "text": "核對新分頁",
+                "kind": "status",
+                "rect": {
+                  "x": 0.014545454545454545,
+                  "y": 0.07555555555555556,
+                  "w": 0.11818181818181818,
+                  "h": 0.043333333333333335
+                },
+                "instruction": "確認套用後的分頁名稱。"
+              },
+              {
+                "text": "設定已儲存",
+                "kind": "status",
+                "rect": {
+                  "x": 0.8345454545454546,
+                  "y": 0.9451215277777778,
+                  "w": 0.15272727272727274,
+                  "h": 0.039322916666666666
+                },
+                "instruction": "確認畫面顯示本機已儲存。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "6d95f670cc330a04b1718b708b57cf240227057be4034cc7ac570ea0972ce79c",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "prior-current-exact-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "6d95f670cc330a04b1718b708b57cf240227057be4034cc7ac570ea0972ce79c",
+            "essentialRegions": [
+              {
+                "x": 0.4074005681818182,
+                "y": 0.017604166666666667,
+                "w": 0.1851846590909091,
+                "h": 0.038125
+              },
+              {
+                "x": 0.014545454545454545,
+                "y": 0.07555555555555556,
+                "w": 0.11818181818181818,
+                "h": 0.043333333333333335
+              },
+              {
+                "x": 0.8345454545454546,
+                "y": 0.9451215277777778,
+                "w": 0.15272727272727274,
+                "h": 0.039322916666666666
+              }
+            ]
+          }
         },
         {
           "id": "reload-readback",
@@ -11073,7 +11375,71 @@
               "width": 1100,
               "height": 900
             }
-          ]
+          ],
+          "protectedRegions": [
+            {
+              "x": 0.8345454545454546,
+              "y": 0.9451215277777778,
+              "w": 0.15272727272727274,
+              "h": 0.039322916666666666
+            },
+            {
+              "x": 0.014545454545454545,
+              "y": 0.07555555555555556,
+              "w": 0.11818181818181818,
+              "h": 0.043333333333333335
+            }
+          ],
+          "functionGuide": {
+            "title": "備份、匯入與重新開啟",
+            "topicGroup": "f20-desktop-05-settings-restore",
+            "marks": [
+              {
+                "text": "重新開啟已載入本機設定",
+                "kind": "status",
+                "rect": {
+                  "x": 0.8345454545454546,
+                  "y": 0.9451215277777778,
+                  "w": 0.15272727272727274,
+                  "h": 0.039322916666666666
+                },
+                "instruction": "重開網頁，核對本機設定載入狀態。"
+              },
+              {
+                "text": "核對保留分頁",
+                "kind": "status",
+                "rect": {
+                  "x": 0.014545454545454545,
+                  "y": 0.07555555555555556,
+                  "w": 0.11818181818181818,
+                  "h": 0.043333333333333335
+                },
+                "instruction": "確認原設定分頁仍在。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "6d95f670cc330a04b1718b708b57cf240227057be4034cc7ac570ea0972ce79c",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "prior-current-exact-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "6d95f670cc330a04b1718b708b57cf240227057be4034cc7ac570ea0972ce79c",
+            "essentialRegions": [
+              {
+                "x": 0.8345454545454546,
+                "y": 0.9451215277777778,
+                "w": 0.15272727272727274,
+                "h": 0.039322916666666666
+              },
+              {
+                "x": 0.014545454545454545,
+                "y": 0.07555555555555556,
+                "w": 0.11818181818181818,
+                "h": 0.043333333333333335
+              }
+            ]
+          }
         }
       ],
       "transitions": [
@@ -89302,6 +89668,2913 @@
                 "y": 0.2858151355421687,
                 "w": 0.841025641025641,
                 "h": 0.030120481927710843
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "f20-full-desktop-current-verified-source",
+      "sourceCommit": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+      "sourceSHA": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+      "sourceMode": "current-verified-ui-only",
+      "formalSourceCommit": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "f20-desktop-default-empty",
+          "rawFrames": [
+            {
+              "sha": "6d2aa06abe32f3fc71e1ffd76893e0d5b7cd320675c289d692f02f084d306732",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.014545454545454545,
+              "y": 0.07444444444444444,
+              "w": 0.11818181818181818,
+              "h": 0.043333333333333335
+            },
+            {
+              "x": 0.35241477272727273,
+              "y": 0.5195486111111111,
+              "w": 0.29517045454545454,
+              "h": 0.02666666666666667
+            },
+            {
+              "x": 0.9327272727272727,
+              "y": 0.015555555555555555,
+              "w": 0.05272727272727273,
+              "h": 0.042222222222222223
+            }
+          ],
+          "functionGuide": {
+            "title": "選擇分頁與初次設定",
+            "topicGroup": "f20-desktop-01-default",
+            "marks": [
+              {
+                "text": "選擇欲查看分頁",
+                "kind": "control",
+                "rect": {
+                  "x": 0.014545454545454545,
+                  "y": 0.07444444444444444,
+                  "w": 0.11818181818181818,
+                  "h": 0.043333333333333335
+                },
+                "instruction": "點選上方分頁來查看已設定的來源。"
+              },
+              {
+                "text": "預設尚無內容",
+                "kind": "status",
+                "rect": {
+                  "x": 0.35241477272727273,
+                  "y": 0.5195486111111111,
+                  "w": 0.29517045454545454,
+                  "h": 0.02666666666666667
+                },
+                "instruction": "新裝置預設沒有來源，空白是正常狀態。"
+              },
+              {
+                "text": "開啟設定",
+                "kind": "control",
+                "rect": {
+                  "x": 0.9327272727272727,
+                  "y": 0.015555555555555555,
+                  "w": 0.05272727272727273,
+                  "h": 0.042222222222222223
+                },
+                "instruction": "需新增或修改來源時按設定。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "essentialRegions": [
+              {
+                "x": 0.014545454545454545,
+                "y": 0.07444444444444444,
+                "w": 0.11818181818181818,
+                "h": 0.043333333333333335
+              },
+              {
+                "x": 0.35241477272727273,
+                "y": 0.5195486111111111,
+                "w": 0.29517045454545454,
+                "h": 0.02666666666666667
+              },
+              {
+                "x": 0.9327272727272727,
+                "y": 0.015555555555555555,
+                "w": 0.05272727272727273,
+                "h": 0.042222222222222223
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-desktop-edit-title-and-name",
+          "rawFrames": [
+            {
+              "sha": "0f125bbee236167f9ad400a676c8914e6fbae8d99f64129c3130cdd3f532f4b5",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.031818181818181815,
+              "y": 0.14888888888888888,
+              "w": 0.7145454545454546,
+              "h": 0.03777777777777778
+            },
+            {
+              "x": 0.04181818181818182,
+              "y": 0.2966666666666667,
+              "w": 0.6945454545454546,
+              "h": 0.03777777777777778
+            }
+          ],
+          "functionGuide": {
+            "title": "新增分頁、設定名稱和來源",
+            "topicGroup": "f20-desktop-02-settings",
+            "marks": [
+              {
+                "text": "輸入頁面標題",
+                "kind": "control",
+                "rect": {
+                  "x": 0.031818181818181815,
+                  "y": 0.14888888888888888,
+                  "w": 0.7145454545454546,
+                  "h": 0.03777777777777778
+                },
+                "instruction": "將整合頁面設定為易辨識的名稱。"
+              },
+              {
+                "text": "輸入分頁名稱",
+                "kind": "control",
+                "rect": {
+                  "x": 0.04181818181818182,
+                  "y": 0.2966666666666667,
+                  "w": 0.6945454545454546,
+                  "h": 0.03777777777777778
+                },
+                "instruction": "分頁名稱應對應該分頁資料。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "essentialRegions": [
+              {
+                "x": 0.031818181818181815,
+                "y": 0.14888888888888888,
+                "w": 0.7145454545454546,
+                "h": 0.03777777777777778
+              },
+              {
+                "x": 0.04181818181818182,
+                "y": 0.2966666666666667,
+                "w": 0.6945454545454546,
+                "h": 0.03777777777777778
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-desktop-add-tab",
+          "rawFrames": [
+            {
+              "sha": "7aef3cd10f073b21b29a02f7d1715f8ba5a1eb8bc8260f0db6eb2c73cdf46bfd",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.031818181818181815,
+              "y": 0.8908680555555556,
+              "w": 0.07454545454545454,
+              "h": 0.04
+            }
+          ],
+          "functionGuide": {
+            "title": "新增分頁、設定名稱和來源",
+            "topicGroup": "f20-desktop-02-settings",
+            "marks": [
+              {
+                "text": "新增分頁",
+                "kind": "control",
+                "rect": {
+                  "x": 0.031818181818181815,
+                  "y": 0.8908680555555556,
+                  "w": 0.07454545454545454,
+                  "h": 0.04
+                },
+                "instruction": "需要另一個獨立資訊來源時新增分頁。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "essentialRegions": [
+              {
+                "x": 0.031818181818181815,
+                "y": 0.8908680555555556,
+                "w": 0.07454545454545454,
+                "h": 0.04
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-desktop-added-tab-iframe",
+          "rawFrames": [
+            {
+              "sha": "45b664a150189008a198c1b7383110d7f72558ce46f5223febf039f5f7182be5",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.04181818181818182,
+              "y": 0.8386458333333333,
+              "w": 0.6945454545454546,
+              "h": 0.03777777777777778
+            },
+            {
+              "x": 0.04181818181818182,
+              "y": 0.8853125,
+              "w": 0.6945454545454546,
+              "h": 0.03777777777777778
+            }
+          ],
+          "functionGuide": {
+            "title": "新增分頁、設定名稱和來源",
+            "topicGroup": "f20-desktop-02-settings",
+            "marks": [
+              {
+                "text": "新增分頁名稱",
+                "kind": "control",
+                "rect": {
+                  "x": 0.04181818181818182,
+                  "y": 0.8386458333333333,
+                  "w": 0.6945454545454546,
+                  "h": 0.03777777777777778
+                },
+                "instruction": "輸入新增分頁的易辨識名稱。"
+              },
+              {
+                "text": "填入 iframe 來源",
+                "kind": "control",
+                "rect": {
+                  "x": 0.04181818181818182,
+                  "y": 0.8853125,
+                  "w": 0.6945454545454546,
+                  "h": 0.03777777777777778
+                },
+                "instruction": "可填入已核准的 iframe 代碼；此例是本機合成來源。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "essentialRegions": [
+              {
+                "x": 0.04181818181818182,
+                "y": 0.8386458333333333,
+                "w": 0.6945454545454546,
+                "h": 0.03777777777777778
+              },
+              {
+                "x": 0.04181818181818182,
+                "y": 0.8853125,
+                "w": 0.6945454545454546,
+                "h": 0.03777777777777778
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-desktop-upload-control",
+          "rawFrames": [
+            {
+              "sha": "40add8f488343bf9af3850c3b034c8d2216d2dc5546207c5210d33abb5ee4310",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.04181818181818182,
+              "y": 0.40598958333333335,
+              "w": 0.08727272727272728,
+              "h": 0.04
+            }
+          ],
+          "functionGuide": {
+            "title": "用本機 HTML 建立分頁",
+            "topicGroup": "f20-desktop-03-upload",
+            "marks": [
+              {
+                "text": "上傳 HTML",
+                "kind": "control",
+                "rect": {
+                  "x": 0.04181818181818182,
+                  "y": 0.40598958333333335,
+                  "w": 0.08727272727272728,
+                  "h": 0.04
+                },
+                "instruction": "選擇本機已授權的 HTML 檔。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "essentialRegions": [
+              {
+                "x": 0.04181818181818182,
+                "y": 0.40598958333333335,
+                "w": 0.08727272727272728,
+                "h": 0.04
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-desktop-uploaded-filename",
+          "rawFrames": [
+            {
+              "sha": "f5b0741947a40c951bdd03b94d57b5745969b91d5e0ada782fa37542aaca3139",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.21818181818181817,
+              "y": 0.4165451388888889,
+              "w": 0.15785511363636365,
+              "h": 0.01888888888888889
+            }
+          ],
+          "functionGuide": {
+            "title": "用本機 HTML 建立分頁",
+            "topicGroup": "f20-desktop-03-upload",
+            "marks": [
+              {
+                "text": "核對已上傳檔名",
+                "kind": "status",
+                "rect": {
+                  "x": 0.21818181818181817,
+                  "y": 0.4165451388888889,
+                  "w": 0.15785511363636365,
+                  "h": 0.01888888888888889
+                },
+                "instruction": "確認是欲使用的 HTML 檔。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "essentialRegions": [
+              {
+                "x": 0.21818181818181817,
+                "y": 0.4165451388888889,
+                "w": 0.15785511363636365,
+                "h": 0.01888888888888889
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-desktop-html-visible",
+          "rawFrames": [
+            {
+              "sha": "89ce3904153a9cba8c372d930533eaef292bcac4a16b25c257c15efa70dbb50e",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.014545454545454545,
+              "y": 0.07444444444444444,
+              "w": 0.11818181818181818,
+              "h": 0.043333333333333335
+            },
+            {
+              "x": 0.017272727272727273,
+              "y": 0.14222222222222222,
+              "w": 0.17454545454545456,
+              "h": 0.08333333333333333
+            }
+          ],
+          "functionGuide": {
+            "title": "用本機 HTML 建立分頁",
+            "topicGroup": "f20-desktop-03-upload",
+            "marks": [
+              {
+                "text": "切換 HTML 分頁",
+                "kind": "control",
+                "rect": {
+                  "x": 0.014545454545454545,
+                  "y": 0.07444444444444444,
+                  "w": 0.11818181818181818,
+                  "h": 0.043333333333333335
+                },
+                "instruction": "點選已設定的 HTML 分頁。"
+              },
+              {
+                "text": "實際顯示 HTML 資料",
+                "kind": "status",
+                "rect": {
+                  "x": 0.017272727272727273,
+                  "y": 0.14222222222222222,
+                  "w": 0.17454545454545456,
+                  "h": 0.08333333333333333
+                },
+                "instruction": "分頁內顯示剛才選取的合成文件。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "essentialRegions": [
+              {
+                "x": 0.014545454545454545,
+                "y": 0.07444444444444444,
+                "w": 0.11818181818181818,
+                "h": 0.043333333333333335
+              },
+              {
+                "x": 0.017272727272727273,
+                "y": 0.14222222222222222,
+                "w": 0.17454545454545456,
+                "h": 0.08333333333333333
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-desktop-url-source-control",
+          "rawFrames": [
+            {
+              "sha": "f6d4c15269f46d67b7689ca337cae496757fd391335e882a29cc703cfeb3e8f9",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.04181818181818182,
+              "y": 0.5748784722222222,
+              "w": 0.6945454545454546,
+              "h": 0.03777777777777778
+            },
+            {
+              "x": 0.04181818181818182,
+              "y": 0.5282118055555556,
+              "w": 0.6945454545454546,
+              "h": 0.03777777777777778
+            }
+          ],
+          "functionGuide": {
+            "title": "網址或 iframe 來源與新分頁",
+            "topicGroup": "f20-desktop-04-embeds",
+            "marks": [
+              {
+                "text": "填入來源網址",
+                "kind": "control",
+                "rect": {
+                  "x": 0.04181818181818182,
+                  "y": 0.5748784722222222,
+                  "w": 0.6945454545454546,
+                  "h": 0.03777777777777778
+                },
+                "instruction": "網址是另一種來源方式；此例是隔離測試網址。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "essentialRegions": [
+              {
+                "x": 0.04181818181818182,
+                "y": 0.5748784722222222,
+                "w": 0.6945454545454546,
+                "h": 0.03777777777777778
+              },
+              {
+                "x": 0.04181818181818182,
+                "y": 0.5282118055555556,
+                "w": 0.6945454545454546,
+                "h": 0.03777777777777778
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "f6d4c15269f46d67b7689ca337cae496757fd391335e882a29cc703cfeb3e8f9",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "sourceReviewSHA": "fddb2dcf4f1cbe01128dab1f30b5b43be360959043de1e91f0667b5cd6e13a32",
+            "rects": [
+              {
+                "x": 0.04181818181818182,
+                "y": 0.5282118055555556,
+                "w": 0.6945454545454546,
+                "h": 0.03777777777777778
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-desktop-embed-result-existing",
+          "rawFrames": [
+            {
+              "sha": "4f2f8691807615cc85f85b874d492205c9fd7f818b16a15d3b3e2a7def82aeb4",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.04181818181818182,
+              "y": 0.4388888888888889,
+              "w": 0.6945454545454546,
+              "h": 0.03710069444444444
+            }
+          ],
+          "functionGuide": {
+            "title": "網址或 iframe 來源與新分頁",
+            "topicGroup": "f20-desktop-04-embeds",
+            "marks": [
+              {
+                "text": "核對內嵌檢查提示",
+                "kind": "status",
+                "rect": {
+                  "x": 0.04181818181818182,
+                  "y": 0.4388888888888889,
+                  "w": 0.6945454545454546,
+                  "h": 0.03710069444444444
+                },
+                "instruction": "綠色提示只表示系統將嘗試原網址，不代表遠端連線成功。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "fdf276ea902e41ba56de87461ee9ec6d519a4db2c797e94b6d6c615cb73a1583",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "prior-current-exact-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "fdf276ea902e41ba56de87461ee9ec6d519a4db2c797e94b6d6c615cb73a1583",
+            "essentialRegions": [
+              {
+                "x": 0.04181818181818182,
+                "y": 0.4388888888888889,
+                "w": 0.6945454545454546,
+                "h": 0.03710069444444444
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-desktop-iframe-visible",
+          "rawFrames": [
+            {
+              "sha": "c550e1fda4b58eb8a976871e72978da9be186063578bc2f16cc56a6bbd02e4bb",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.26181818181818184,
+              "y": 0.07444444444444444,
+              "w": 0.11818181818181818,
+              "h": 0.043333333333333335
+            },
+            {
+              "x": 0.02090909090909091,
+              "y": 0.20222222222222222,
+              "w": 0.11636363636363636,
+              "h": 0.021111111111111112
+            }
+          ],
+          "functionGuide": {
+            "title": "網址或 iframe 來源與新分頁",
+            "topicGroup": "f20-desktop-04-embeds",
+            "marks": [
+              {
+                "text": "切換 iframe 分頁",
+                "kind": "control",
+                "rect": {
+                  "x": 0.26181818181818184,
+                  "y": 0.07444444444444444,
+                  "w": 0.11818181818181818,
+                  "h": 0.043333333333333335
+                },
+                "instruction": "點選已設定的 iframe 分頁。"
+              },
+              {
+                "text": "確認可見的分頁資料",
+                "kind": "status",
+                "rect": {
+                  "x": 0.02090909090909091,
+                  "y": 0.20222222222222222,
+                  "w": 0.11636363636363636,
+                  "h": 0.021111111111111112
+                },
+                "instruction": "畫面已顯示合成分頁內容；上方的外部網址提示不代表顯示失敗。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "essentialRegions": [
+              {
+                "x": 0.26181818181818184,
+                "y": 0.07444444444444444,
+                "w": 0.11818181818181818,
+                "h": 0.043333333333333335
+              },
+              {
+                "x": 0.02090909090909091,
+                "y": 0.20222222222222222,
+                "w": 0.11636363636363636,
+                "h": 0.021111111111111112
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-desktop-external-alternative",
+          "rawFrames": [
+            {
+              "sha": "30142a6693d89d9cc7ca03ada0bf2b7a3c340645d62472cdb423b30f47fa2100",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.8745454545454545,
+              "y": 0.1411111111111111,
+              "w": 0.09090909090909091,
+              "h": 0.035555555555555556
+            },
+            {
+              "x": 0.034545454545454546,
+              "y": 0.14888888888888888,
+              "w": 0.49566761363636364,
+              "h": 0.02
+            }
+          ],
+          "functionGuide": {
+            "title": "網址或 iframe 來源與新分頁",
+            "topicGroup": "f20-desktop-04-embeds",
+            "marks": [
+              {
+                "text": "在新分頁開啟",
+                "kind": "control",
+                "rect": {
+                  "x": 0.8745454545454545,
+                  "y": 0.1411111111111111,
+                  "w": 0.09090909090909091,
+                  "h": 0.035555555555555556
+                },
+                "instruction": "網站限制內嵌時可改用正常的新分頁開啟方式。"
+              },
+              {
+                "text": "查看內嵌提示",
+                "kind": "status",
+                "rect": {
+                  "x": 0.034545454545454546,
+                  "y": 0.14888888888888888,
+                  "w": 0.49566761363636364,
+                  "h": 0.02
+                },
+                "instruction": "提示不代表成功內嵌。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "essentialRegions": [
+              {
+                "x": 0.8745454545454545,
+                "y": 0.1411111111111111,
+                "w": 0.09090909090909091,
+                "h": 0.035555555555555556
+              },
+              {
+                "x": 0.034545454545454546,
+                "y": 0.14888888888888888,
+                "w": 0.49566761363636364,
+                "h": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-desktop-clear-upload",
+          "rawFrames": [
+            {
+              "sha": "8ee2fa7683f97ac5ff7581f05839f793d31a4ecd01a6327db18a8d833314c9eb",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.13636363636363635,
+              "y": 0.09598958333333334,
+              "w": 0.07454545454545454,
+              "h": 0.04
+            },
+            {
+              "x": 0.21818181818181817,
+              "y": 0.10654513888888889,
+              "w": 0.15785511363636365,
+              "h": 0.01888888888888889
+            },
+            {
+              "x": 0.19545454545454546,
+              "y": 0.8357465277777778,
+              "w": 0.07454545454545454,
+              "h": 0.04
+            }
+          ],
+          "functionGuide": {
+            "title": "修改、刪除、取消或還原設定",
+            "topicGroup": "f20-desktop-06-cancel-delete",
+            "marks": [
+              {
+                "text": "清除上傳",
+                "kind": "control",
+                "rect": {
+                  "x": 0.13636363636363635,
+                  "y": 0.09598958333333334,
+                  "w": 0.07454545454545454,
+                  "h": 0.04
+                },
+                "instruction": "只移除選定分頁的 HTML 檔；不會刪除整個分頁。"
+              },
+              {
+                "text": "核對目前檔名",
+                "kind": "status",
+                "rect": {
+                  "x": 0.21818181818181817,
+                  "y": 0.10654513888888889,
+                  "w": 0.15785511363636365,
+                  "h": 0.01888888888888889
+                },
+                "instruction": "確認要清除的是這個分頁的原上傳檔。"
+              },
+              {
+                "text": "還原預設",
+                "kind": "control",
+                "rect": {
+                  "x": 0.19545454545454546,
+                  "y": 0.8357465277777778,
+                  "w": 0.07454545454545454,
+                  "h": 0.04
+                },
+                "instruction": "另一個獨立操作：僅需要重設全部配置時選還原預設；不要當作清除單一上傳的一部分。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "essentialRegions": [
+              {
+                "x": 0.13636363636363635,
+                "y": 0.09598958333333334,
+                "w": 0.07454545454545454,
+                "h": 0.04
+              },
+              {
+                "x": 0.21818181818181817,
+                "y": 0.10654513888888889,
+                "w": 0.15785511363636365,
+                "h": 0.01888888888888889
+              },
+              {
+                "x": 0.19545454545454546,
+                "y": 0.8357465277777778,
+                "w": 0.07454545454545454,
+                "h": 0.04
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-desktop-cleared-staged",
+          "rawFrames": [
+            {
+              "sha": "86edaa80200c5e7e102317dfb4e672a1944c736b35fa9f07112397c09d39e102",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.13636363636363635,
+              "y": 0.10654513888888889,
+              "w": 0.10336647727272727,
+              "h": 0.01888888888888889
+            },
+            {
+              "x": 0.6872727272727273,
+              "y": 0.47975694444444444,
+              "w": 0.04909090909090909,
+              "h": 0.04
+            },
+            {
+              "x": 0.04181818181818182,
+              "y": 0.5286458333333334,
+              "w": 0.6945454545454546,
+              "h": 0.03777777777777778
+            }
+          ],
+          "functionGuide": {
+            "title": "修改、清除、刪除及取消",
+            "topicGroup": "f20-desktop-06-cancel-delete",
+            "marks": [
+              {
+                "text": "已清除待套用 HTML",
+                "kind": "status",
+                "rect": {
+                  "x": 0.13636363636363635,
+                  "y": 0.10654513888888889,
+                  "w": 0.10336647727272727,
+                  "h": 0.01888888888888889
+                },
+                "instruction": "此時只是編輯中的變更，尚未儲存。"
+              },
+              {
+                "text": "刪除指定分頁",
+                "kind": "control",
+                "rect": {
+                  "x": 0.6872727272727273,
+                  "y": 0.47975694444444444,
+                  "w": 0.04909090909090909,
+                  "h": 0.04
+                },
+                "instruction": "只刪除正確的分頁；此例選合成 iframe。"
+              },
+              {
+                "text": "核對分頁名稱",
+                "kind": "status",
+                "rect": {
+                  "x": 0.04181818181818182,
+                  "y": 0.5286458333333334,
+                  "w": 0.6945454545454546,
+                  "h": 0.03777777777777778
+                },
+                "instruction": "刪除前核對指定分頁身份。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "essentialRegions": [
+              {
+                "x": 0.13636363636363635,
+                "y": 0.10654513888888889,
+                "w": 0.10336647727272727,
+                "h": 0.01888888888888889
+              },
+              {
+                "x": 0.6872727272727273,
+                "y": 0.47975694444444444,
+                "w": 0.04909090909090909,
+                "h": 0.04
+              },
+              {
+                "x": 0.04181818181818182,
+                "y": 0.5286458333333334,
+                "w": 0.6945454545454546,
+                "h": 0.03777777777777778
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-desktop-cancel-staged",
+          "rawFrames": [
+            {
+              "sha": "bb0908db6c02d135d3ae51798efe1f95c590089cfe69817b1771805e2a23c6b5",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.6154545454545455,
+              "y": 0.8908680555555556,
+              "w": 0.04909090909090909,
+              "h": 0.04
+            }
+          ],
+          "functionGuide": {
+            "title": "修改、清除、刪除及取消",
+            "topicGroup": "f20-desktop-06-cancel-delete",
+            "marks": [
+              {
+                "text": "取消本次編輯",
+                "kind": "control",
+                "rect": {
+                  "x": 0.6154545454545455,
+                  "y": 0.8908680555555556,
+                  "w": 0.04909090909090909,
+                  "h": 0.04
+                },
+                "instruction": "取消，保留原已儲存設定。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "essentialRegions": [
+              {
+                "x": 0.6154545454545455,
+                "y": 0.8908680555555556,
+                "w": 0.04909090909090909,
+                "h": 0.04
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-desktop-reset-staged",
+          "rawFrames": [
+            {
+              "sha": "1c1fa885c3610b1b1c72365ff3887ebbb79eea86eae4530a348078e1f516efe9",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.031818181818181815,
+              "y": 0.07,
+              "w": 0.7145454545454546,
+              "h": 0.03777777777777778
+            },
+            {
+              "x": 0.04181818181818182,
+              "y": 0.21777777777777776,
+              "w": 0.6945454545454546,
+              "h": 0.03777777777777778
+            },
+            {
+              "x": 0.6718181818181819,
+              "y": 0.8908680555555556,
+              "w": 0.07454545454545454,
+              "h": 0.04
+            }
+          ],
+          "functionGuide": {
+            "title": "還原預設與確認套用",
+            "topicGroup": "f20-desktop-07-reset",
+            "marks": [
+              {
+                "text": "核對待套用預設標題",
+                "kind": "status",
+                "rect": {
+                  "x": 0.031818181818181815,
+                  "y": 0.07,
+                  "w": 0.7145454545454546,
+                  "h": 0.03777777777777778
+                },
+                "instruction": "預設已載入編輯區，但仍未取代之前的設定。"
+              },
+              {
+                "text": "核對預設分頁",
+                "kind": "status",
+                "rect": {
+                  "x": 0.04181818181818182,
+                  "y": 0.21777777777777776,
+                  "w": 0.6945454545454546,
+                  "h": 0.03777777777777778
+                },
+                "instruction": "此處確認待套用的預設名稱。"
+              },
+              {
+                "text": "儲存套用預設",
+                "kind": "control",
+                "rect": {
+                  "x": 0.6718181818181819,
+                  "y": 0.8908680555555556,
+                  "w": 0.07454545454545454,
+                  "h": 0.04
+                },
+                "instruction": "確定才儲存；這才取代目前設定。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "essentialRegions": [
+              {
+                "x": 0.031818181818181815,
+                "y": 0.07,
+                "w": 0.7145454545454546,
+                "h": 0.03777777777777778
+              },
+              {
+                "x": 0.04181818181818182,
+                "y": 0.21777777777777776,
+                "w": 0.6945454545454546,
+                "h": 0.03777777777777778
+              },
+              {
+                "x": 0.6718181818181819,
+                "y": 0.8908680555555556,
+                "w": 0.07454545454545454,
+                "h": 0.04
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-desktop-reset-reopened",
+          "rawFrames": [
+            {
+              "sha": "2d521c47d54be5bd7b73872fb187f7733f1fa544a5519906b09acc30a117f80d",
+              "width": 1100,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.014545454545454545,
+              "y": 0.07444444444444444,
+              "w": 0.11818181818181818,
+              "h": 0.043333333333333335
+            },
+            {
+              "x": 0.35241477272727273,
+              "y": 0.5195486111111111,
+              "w": 0.29517045454545454,
+              "h": 0.02666666666666667
+            },
+            {
+              "x": 0.8345454545454546,
+              "y": 0.9451215277777778,
+              "w": 0.15272727272727274,
+              "h": 0.039322916666666666
+            }
+          ],
+          "functionGuide": {
+            "title": "還原預設與確認套用",
+            "topicGroup": "f20-desktop-07-reset",
+            "marks": [
+              {
+                "text": "確認預設分頁",
+                "kind": "status",
+                "rect": {
+                  "x": 0.014545454545454545,
+                  "y": 0.07444444444444444,
+                  "w": 0.11818181818181818,
+                  "h": 0.043333333333333335
+                },
+                "instruction": "重開後確認兩個預設分頁。"
+              },
+              {
+                "text": "確認預設為空白內容",
+                "kind": "status",
+                "rect": {
+                  "x": 0.35241477272727273,
+                  "y": 0.5195486111111111,
+                  "w": 0.29517045454545454,
+                  "h": 0.02666666666666667
+                },
+                "instruction": "套用重設並重開後，空白來源為正常預設。"
+              },
+              {
+                "text": "確認本機設定已載入",
+                "kind": "status",
+                "rect": {
+                  "x": 0.8345454545454546,
+                  "y": 0.9451215277777778,
+                  "w": 0.15272727272727274,
+                  "h": 0.039322916666666666
+                },
+                "instruction": "重新開啟後確認載入狀態。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
+            "essentialRegions": [
+              {
+                "x": 0.014545454545454545,
+                "y": 0.07444444444444444,
+                "w": 0.11818181818181818,
+                "h": 0.043333333333333335
+              },
+              {
+                "x": 0.35241477272727273,
+                "y": 0.5195486111111111,
+                "w": 0.29517045454545454,
+                "h": 0.02666666666666667
+              },
+              {
+                "x": 0.8345454545454546,
+                "y": 0.9451215277777778,
+                "w": 0.15272727272727274,
+                "h": 0.039322916666666666
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "f20-full-mobile-current-verified-source",
+      "sourceCommit": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+      "sourceSHA": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+      "sourceMode": "current-verified-ui-only",
+      "formalSourceCommit": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "f20-mobile-default-empty",
+          "rawFrames": [
+            {
+              "sha": "5d0650c1c70b24cb3a747f384e3f934c76a64bcdbe44e00b95d51b78f5a278f4",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.02564102564102564,
+              "y": 0.07701421800947868,
+              "w": 0.3333333333333333,
+              "h": 0.0462085308056872
+            },
+            {
+              "x": 0.08974358974358974,
+              "y": 0.5109041765402843,
+              "w": 0.8205128205128205,
+              "h": 0.02843601895734597
+            },
+            {
+              "x": 0.8102564102564103,
+              "y": 0.014218009478672985,
+              "w": 0.14871794871794872,
+              "h": 0.045023696682464455
+            }
+          ],
+          "functionGuide": {
+            "title": "選擇分頁與初次設定",
+            "topicGroup": "f20-mobile-01-default",
+            "marks": [
+              {
+                "text": "選擇欲查看分頁",
+                "kind": "control",
+                "rect": {
+                  "x": 0.02564102564102564,
+                  "y": 0.07701421800947868,
+                  "w": 0.3333333333333333,
+                  "h": 0.0462085308056872
+                },
+                "instruction": "點選上方分頁來查看已設定的來源。"
+              },
+              {
+                "text": "預設尚無內容",
+                "kind": "status",
+                "rect": {
+                  "x": 0.08974358974358974,
+                  "y": 0.5109041765402843,
+                  "w": 0.8205128205128205,
+                  "h": 0.02843601895734597
+                },
+                "instruction": "新裝置預設沒有來源，空白是正常狀態。"
+              },
+              {
+                "text": "開啟設定",
+                "kind": "control",
+                "rect": {
+                  "x": 0.8102564102564103,
+                  "y": 0.014218009478672985,
+                  "w": 0.14871794871794872,
+                  "h": 0.045023696682464455
+                },
+                "instruction": "需新增或修改來源時按設定。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.02564102564102564,
+                "y": 0.07701421800947868,
+                "w": 0.3333333333333333,
+                "h": 0.0462085308056872
+              },
+              {
+                "x": 0.08974358974358974,
+                "y": 0.5109041765402843,
+                "w": 0.8205128205128205,
+                "h": 0.02843601895734597
+              },
+              {
+                "x": 0.8102564102564103,
+                "y": 0.014218009478672985,
+                "w": 0.14871794871794872,
+                "h": 0.045023696682464455
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-edit-title-and-name",
+          "rawFrames": [
+            {
+              "sha": "aa4d20aa8c63f17b8f150d5456d37e84c455198ace63ee2866db988e91e2a642",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.06923076923076923,
+              "y": 0.1554539395734597,
+              "w": 0.8615384615384616,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.3130368779620853,
+              "w": 0.8051282051282052,
+              "h": 0.04028436018957346
+            }
+          ],
+          "functionGuide": {
+            "title": "新增分頁、設定名稱和來源",
+            "topicGroup": "f20-mobile-02-settings",
+            "marks": [
+              {
+                "text": "輸入頁面標題",
+                "kind": "control",
+                "rect": {
+                  "x": 0.06923076923076923,
+                  "y": 0.1554539395734597,
+                  "w": 0.8615384615384616,
+                  "h": 0.04028436018957346
+                },
+                "instruction": "將整合頁面設定為易辨識的名稱。"
+              },
+              {
+                "text": "輸入分頁名稱",
+                "kind": "control",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.3130368779620853,
+                  "w": 0.8051282051282052,
+                  "h": 0.04028436018957346
+                },
+                "instruction": "分頁名稱應對應該分頁資料。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.06923076923076923,
+                "y": 0.1554539395734597,
+                "w": 0.8615384615384616,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.09743589743589744,
+                "y": 0.3130368779620853,
+                "w": 0.8051282051282052,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-add-tab",
+          "rawFrames": [
+            {
+              "sha": "a91483912fa2328aac42729c5babdf492eccce8f5dd09b27a98361d03a9536f5",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.06923076923076923,
+              "y": 0.8874222452606635,
+              "w": 0.21025641025641026,
+              "h": 0.04265402843601896
+            }
+          ],
+          "functionGuide": {
+            "title": "新增分頁、設定名稱和來源",
+            "topicGroup": "f20-mobile-02-settings",
+            "marks": [
+              {
+                "text": "新增分頁",
+                "kind": "control",
+                "rect": {
+                  "x": 0.06923076923076923,
+                  "y": 0.8874222452606635,
+                  "w": 0.21025641025641026,
+                  "h": 0.04265402843601896
+                },
+                "instruction": "需要另一個獨立資訊來源時新增分頁。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.06923076923076923,
+                "y": 0.8874222452606635,
+                "w": 0.21025641025641026,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-added-tab-iframe",
+          "rawFrames": [
+            {
+              "sha": "22b9a012e17d625a5516240079e26d31fc17429f566d6865d00593414d0c0647",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09743589743589744,
+              "y": 0.7677539988151659,
+              "w": 0.8051282051282052,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.8175170319905213,
+              "w": 0.8051282051282052,
+              "h": 0.04028436018957346
+            }
+          ],
+          "functionGuide": {
+            "title": "新增分頁、設定名稱和來源",
+            "topicGroup": "f20-mobile-02-settings",
+            "marks": [
+              {
+                "text": "新增分頁名稱",
+                "kind": "control",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.7677539988151659,
+                  "w": 0.8051282051282052,
+                  "h": 0.04028436018957346
+                },
+                "instruction": "輸入新增分頁的易辨識名稱。"
+              },
+              {
+                "text": "填入 iframe 來源",
+                "kind": "control",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.8175170319905213,
+                  "w": 0.8051282051282052,
+                  "h": 0.04028436018957346
+                },
+                "instruction": "可填入已核准的 iframe 代碼；此例是本機合成來源。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.09743589743589744,
+                "y": 0.7677539988151659,
+                "w": 0.8051282051282052,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.09743589743589744,
+                "y": 0.8175170319905213,
+                "w": 0.8051282051282052,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-upload-control",
+          "rawFrames": [
+            {
+              "sha": "090020e003ac25a12787c94cd074487cb8ce4325cdcc4e09e8606a268bf773a8",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09743589743589744,
+              "y": 0.3063906990521327,
+              "w": 0.24615384615384617,
+              "h": 0.04265402843601896
+            }
+          ],
+          "functionGuide": {
+            "title": "用本機 HTML 建立分頁",
+            "topicGroup": "f20-mobile-03-upload",
+            "marks": [
+              {
+                "text": "上傳 HTML",
+                "kind": "control",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.3063906990521327,
+                  "w": 0.24615384615384617,
+                  "h": 0.04265402843601896
+                },
+                "instruction": "選擇本機已授權的 HTML 檔。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.09743589743589744,
+                "y": 0.3063906990521327,
+                "w": 0.24615384615384617,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-uploaded-filename",
+          "rawFrames": [
+            {
+              "sha": "8237c1dc738935f3ff3c57282dc5830fae181393d97984d33d1c81c5cb19d3ae",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09743589743589744,
+              "y": 0.35852340047393366,
+              "w": 0.4452323717948718,
+              "h": 0.02014218009478673
+            }
+          ],
+          "functionGuide": {
+            "title": "用本機 HTML 建立分頁",
+            "topicGroup": "f20-mobile-03-upload",
+            "marks": [
+              {
+                "text": "核對已上傳檔名",
+                "kind": "status",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.35852340047393366,
+                  "w": 0.4452323717948718,
+                  "h": 0.02014218009478673
+                },
+                "instruction": "確認是欲使用的 HTML 檔。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.09743589743589744,
+                "y": 0.35852340047393366,
+                "w": 0.4452323717948718,
+                "h": 0.02014218009478673
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-html-visible",
+          "rawFrames": [
+            {
+              "sha": "7212d914b5ec65c3e21c6131ad512a68d2752475f4004c7bbb9cd387e8b8115f",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.02564102564102564,
+              "y": 0.07701421800947868,
+              "w": 0.3333333333333333,
+              "h": 0.0462085308056872
+            },
+            {
+              "x": 0.038461538461538464,
+              "y": 0.14928909952606634,
+              "w": 0.49230769230769234,
+              "h": 0.08886255924170616
+            }
+          ],
+          "functionGuide": {
+            "title": "用本機 HTML 建立分頁",
+            "topicGroup": "f20-mobile-03-upload",
+            "marks": [
+              {
+                "text": "切換 HTML 分頁",
+                "kind": "control",
+                "rect": {
+                  "x": 0.02564102564102564,
+                  "y": 0.07701421800947868,
+                  "w": 0.3333333333333333,
+                  "h": 0.0462085308056872
+                },
+                "instruction": "點選已設定的 HTML 分頁。"
+              },
+              {
+                "text": "實際顯示 HTML 資料",
+                "kind": "status",
+                "rect": {
+                  "x": 0.038461538461538464,
+                  "y": 0.14928909952606634,
+                  "w": 0.49230769230769234,
+                  "h": 0.08886255924170616
+                },
+                "instruction": "分頁內顯示剛才選取的合成文件。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.02564102564102564,
+                "y": 0.07701421800947868,
+                "w": 0.3333333333333333,
+                "h": 0.0462085308056872
+              },
+              {
+                "x": 0.038461538461538464,
+                "y": 0.14928909952606634,
+                "w": 0.49230769230769234,
+                "h": 0.08886255924170616
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-url-source-control",
+          "rawFrames": [
+            {
+              "sha": "0e0d7397135f838a74fadde3fadcd00ee6fcdb1113ababff33159ff1c0dbdfc0",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09743589743589744,
+              "y": 0.4864854857819905,
+              "w": 0.8051282051282052,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.43672245260663506,
+              "w": 0.8051282051282052,
+              "h": 0.04028436018957346
+            }
+          ],
+          "functionGuide": {
+            "title": "網址或 iframe 來源與新分頁",
+            "topicGroup": "f20-mobile-04-embeds",
+            "marks": [
+              {
+                "text": "填入來源網址",
+                "kind": "control",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.4864854857819905,
+                  "w": 0.8051282051282052,
+                  "h": 0.04028436018957346
+                },
+                "instruction": "網址是另一種來源方式；此例是隔離測試網址。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.09743589743589744,
+                "y": 0.4864854857819905,
+                "w": 0.8051282051282052,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.09743589743589744,
+                "y": 0.43672245260663506,
+                "w": 0.8051282051282052,
+                "h": 0.04028436018957346
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "0e0d7397135f838a74fadde3fadcd00ee6fcdb1113ababff33159ff1c0dbdfc0",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "sourceReviewSHA": "fddb2dcf4f1cbe01128dab1f30b5b43be360959043de1e91f0667b5cd6e13a32",
+            "rects": [
+              {
+                "x": 0.09743589743589744,
+                "y": 0.43672245260663506,
+                "w": 0.8051282051282052,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-embed-result-existing",
+          "rawFrames": [
+            {
+              "sha": "161eba6ce23d8f4e9fe1bb49243304c6c0941be68c3fcb3a30b5b389a5e999d0",
+              "width": 390,
+              "height": 664
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09743589743589744,
+              "y": 0.577113140060241,
+              "w": 0.8051282051282052,
+              "h": 0.10266848644578314
+            }
+          ],
+          "functionGuide": {
+            "title": "網址或 iframe 來源與新分頁",
+            "topicGroup": "f20-mobile-04-embeds",
+            "marks": [
+              {
+                "text": "核對內嵌檢查提示",
+                "kind": "status",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.577113140060241,
+                  "w": 0.8051282051282052,
+                  "h": 0.10266848644578314
+                },
+                "instruction": "綠色提示只表示系統將嘗試原網址，不代表遠端連線成功。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "fdf276ea902e41ba56de87461ee9ec6d519a4db2c797e94b6d6c615cb73a1583",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "prior-current-exact-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "fdf276ea902e41ba56de87461ee9ec6d519a4db2c797e94b6d6c615cb73a1583",
+            "essentialRegions": [
+              {
+                "x": 0.09743589743589744,
+                "y": 0.577113140060241,
+                "w": 0.8051282051282052,
+                "h": 0.10266848644578314
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-iframe-visible",
+          "rawFrames": [
+            {
+              "sha": "5317ed6332f103cc952a404c342355d7695eaea4a171e761f806346ac4a89833",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.6435897435897436,
+              "y": 0.07701421800947868,
+              "w": 0.3333333333333333,
+              "h": 0.0462085308056872
+            },
+            {
+              "x": 0.04358974358974359,
+              "y": 0.21208530805687204,
+              "w": 0.3282051282051282,
+              "h": 0.023696682464454975
+            }
+          ],
+          "functionGuide": {
+            "title": "網址或 iframe 來源與新分頁",
+            "topicGroup": "f20-mobile-04-embeds",
+            "marks": [
+              {
+                "text": "切換 iframe 分頁",
+                "kind": "control",
+                "rect": {
+                  "x": 0.6435897435897436,
+                  "y": 0.07701421800947868,
+                  "w": 0.3333333333333333,
+                  "h": 0.0462085308056872
+                },
+                "instruction": "點選已設定的 iframe 分頁。"
+              },
+              {
+                "text": "確認可見的分頁資料",
+                "kind": "status",
+                "rect": {
+                  "x": 0.04358974358974359,
+                  "y": 0.21208530805687204,
+                  "w": 0.3282051282051282,
+                  "h": 0.023696682464454975
+                },
+                "instruction": "畫面已顯示合成分頁內容；上方的外部網址提示不代表顯示失敗。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.6435897435897436,
+                "y": 0.07701421800947868,
+                "w": 0.3333333333333333,
+                "h": 0.0462085308056872
+              },
+              {
+                "x": 0.04358974358974359,
+                "y": 0.21208530805687204,
+                "w": 0.3282051282051282,
+                "h": 0.023696682464454975
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-external-alternative",
+          "rawFrames": [
+            {
+              "sha": "5c78239b30fca95079d8a6edd44c60d2f3f97f37541ba35c28c5473d200c374e",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.6615384615384615,
+              "y": 0.1481042654028436,
+              "w": 0.2564102564102564,
+              "h": 0.037914691943127965
+            },
+            {
+              "x": 0.08205128205128205,
+              "y": 0.15639810426540285,
+              "w": 0.5538461538461539,
+              "h": 0.02132701421800948
+            }
+          ],
+          "functionGuide": {
+            "title": "網址或 iframe 來源與新分頁",
+            "topicGroup": "f20-mobile-04-embeds",
+            "marks": [
+              {
+                "text": "在新分頁開啟",
+                "kind": "control",
+                "rect": {
+                  "x": 0.6615384615384615,
+                  "y": 0.1481042654028436,
+                  "w": 0.2564102564102564,
+                  "h": 0.037914691943127965
+                },
+                "instruction": "網站限制內嵌時可改用正常的新分頁開啟方式。"
+              },
+              {
+                "text": "查看內嵌提示",
+                "kind": "status",
+                "rect": {
+                  "x": 0.08205128205128205,
+                  "y": 0.15639810426540285,
+                  "w": 0.5538461538461539,
+                  "h": 0.02132701421800948
+                },
+                "instruction": "提示不代表成功內嵌。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.6615384615384615,
+                "y": 0.1481042654028436,
+                "w": 0.2564102564102564,
+                "h": 0.037914691943127965
+              },
+              {
+                "x": 0.08205128205128205,
+                "y": 0.15639810426540285,
+                "w": 0.5538461538461539,
+                "h": 0.02132701421800948
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-existing-loaded",
+          "rawFrames": [
+            {
+              "sha": "792f02884fe1f828a3c22529afbab825958594eab83b9b9a2dcf68164fe43fea",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.8102564102564103,
+              "y": 0.014218009478672985,
+              "w": 0.14871794871794872,
+              "h": 0.045023696682464455
+            },
+            {
+              "x": 0.02564102564102564,
+              "y": 0.07819905213270142,
+              "w": 0.3333333333333333,
+              "h": 0.0462085308056872
+            }
+          ],
+          "functionGuide": {
+            "title": "備份、匯入與重新開啟",
+            "topicGroup": "f20-mobile-05-settings-restore",
+            "marks": [
+              {
+                "text": "開啟設定",
+                "kind": "control",
+                "rect": {
+                  "x": 0.8102564102564103,
+                  "y": 0.014218009478672985,
+                  "w": 0.14871794871794872,
+                  "h": 0.045023696682464455
+                },
+                "instruction": "需修改內容時按右上角設定。"
+              },
+              {
+                "text": "目前分頁",
+                "kind": "status",
+                "rect": {
+                  "x": 0.02564102564102564,
+                  "y": 0.07819905213270142,
+                  "w": 0.3333333333333333,
+                  "h": 0.0462085308056872
+                },
+                "instruction": "這是已保存、目前選取的分頁。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a49661d923f873a84596af341c33cdf414e129c4253de3b6a8624a061914aca",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "prior-current-exact-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a49661d923f873a84596af341c33cdf414e129c4253de3b6a8624a061914aca",
+            "essentialRegions": [
+              {
+                "x": 0.8102564102564103,
+                "y": 0.014218009478672985,
+                "w": 0.14871794871794872,
+                "h": 0.045023696682464455
+              },
+              {
+                "x": 0.02564102564102564,
+                "y": 0.07819905213270142,
+                "w": 0.3333333333333333,
+                "h": 0.0462085308056872
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-settings-backup",
+          "rawFrames": [
+            {
+              "sha": "dc5967763035436756cb7906a8133f959753bac62442e0589222bfad436c2f69",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.3,
+              "y": 0.7810278436018957,
+              "w": 0.21025641025641026,
+              "h": 0.04265402843601896
+            },
+            {
+              "x": 0.06923076923076923,
+              "y": 0.7810278436018957,
+              "w": 0.21025641025641026,
+              "h": 0.04265402843601896
+            }
+          ],
+          "functionGuide": {
+            "title": "備份、匯入與重新開啟",
+            "topicGroup": "f20-mobile-05-settings-restore",
+            "marks": [
+              {
+                "text": "匯入設定 JSON",
+                "kind": "control",
+                "rect": {
+                  "x": 0.3,
+                  "y": 0.7810278436018957,
+                  "w": 0.21025641025641026,
+                  "h": 0.04265402843601896
+                },
+                "instruction": "選擇自己的 JSON 備份，匯入只載入編輯區。"
+              },
+              {
+                "text": "匯出設定",
+                "kind": "control",
+                "rect": {
+                  "x": 0.06923076923076923,
+                  "y": 0.7810278436018957,
+                  "w": 0.21025641025641026,
+                  "h": 0.04265402843601896
+                },
+                "instruction": "先匯出 JSON 備份，方便還原或換裝置。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a49661d923f873a84596af341c33cdf414e129c4253de3b6a8624a061914aca",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "prior-current-exact-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a49661d923f873a84596af341c33cdf414e129c4253de3b6a8624a061914aca",
+            "essentialRegions": [
+              {
+                "x": 0.3,
+                "y": 0.7810278436018957,
+                "w": 0.21025641025641026,
+                "h": 0.04265402843601896
+              },
+              {
+                "x": 0.06923076923076923,
+                "y": 0.7810278436018957,
+                "w": 0.21025641025641026,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-imported-staged",
+          "rawFrames": [
+            {
+              "sha": "d6178eb0d80b647a9a6633d938216c81a4dc33c2145d353d66527869173a4712",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.06923076923076923,
+              "y": 0.20236596563981044,
+              "w": 0.8615384615384616,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.35994890402843605,
+              "w": 0.8051282051282052,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.7205128205128205,
+              "y": 0.8402695497630331,
+              "w": 0.21025641025641026,
+              "h": 0.04265402843601896
+            }
+          ],
+          "functionGuide": {
+            "title": "備份、匯入與重新開啟",
+            "topicGroup": "f20-mobile-05-settings-restore",
+            "marks": [
+              {
+                "text": "核對待套用頁面標題",
+                "kind": "status",
+                "rect": {
+                  "x": 0.06923076923076923,
+                  "y": 0.20236596563981044,
+                  "w": 0.8615384615384616,
+                  "h": 0.04028436018957346
+                },
+                "instruction": "核對待套用設定中的頁面標題。"
+              },
+              {
+                "text": "核對待套用分頁名稱",
+                "kind": "status",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.35994890402843605,
+                  "w": 0.8051282051282052,
+                  "h": 0.04028436018957346
+                },
+                "instruction": "核對待套用設定中的分頁名稱。"
+              },
+              {
+                "text": "儲存套用設定",
+                "kind": "control",
+                "rect": {
+                  "x": 0.7205128205128205,
+                  "y": 0.8402695497630331,
+                  "w": 0.21025641025641026,
+                  "h": 0.04265402843601896
+                },
+                "instruction": "確認匯入資料無誤後，才按儲存套用。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a49661d923f873a84596af341c33cdf414e129c4253de3b6a8624a061914aca",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "prior-current-exact-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a49661d923f873a84596af341c33cdf414e129c4253de3b6a8624a061914aca",
+            "essentialRegions": [
+              {
+                "x": 0.06923076923076923,
+                "y": 0.20236596563981044,
+                "w": 0.8615384615384616,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.09743589743589744,
+                "y": 0.35994890402843605,
+                "w": 0.8051282051282052,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.7205128205128205,
+                "y": 0.8402695497630331,
+                "w": 0.21025641025641026,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-saved-visible",
+          "rawFrames": [
+            {
+              "sha": "3a6ed848b0bab2c723e4cf90a291d1df16c3fd96be50c756984b63108e26a16e",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.316025641025641,
+              "y": 0.022511848341232227,
+              "w": 0.367948717948718,
+              "h": 0.02843601895734597
+            },
+            {
+              "x": 0.02564102564102564,
+              "y": 0.07819905213270142,
+              "w": 0.3333333333333333,
+              "h": 0.0462085308056872
+            },
+            {
+              "x": 0.5435897435897435,
+              "y": 0.9462196386255924,
+              "w": 0.4307692307692308,
+              "h": 0.041932020142180094
+            }
+          ],
+          "functionGuide": {
+            "title": "備份、匯入與重新開啟",
+            "topicGroup": "f20-mobile-05-settings-restore",
+            "marks": [
+              {
+                "text": "核對新頁面標題",
+                "kind": "status",
+                "rect": {
+                  "x": 0.316025641025641,
+                  "y": 0.022511848341232227,
+                  "w": 0.367948717948718,
+                  "h": 0.02843601895734597
+                },
+                "instruction": "確認套用後的頁面標題。"
+              },
+              {
+                "text": "核對新分頁",
+                "kind": "status",
+                "rect": {
+                  "x": 0.02564102564102564,
+                  "y": 0.07819905213270142,
+                  "w": 0.3333333333333333,
+                  "h": 0.0462085308056872
+                },
+                "instruction": "確認套用後的分頁名稱。"
+              },
+              {
+                "text": "設定已儲存",
+                "kind": "status",
+                "rect": {
+                  "x": 0.5435897435897435,
+                  "y": 0.9462196386255924,
+                  "w": 0.4307692307692308,
+                  "h": 0.041932020142180094
+                },
+                "instruction": "確認畫面顯示本機已儲存。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a49661d923f873a84596af341c33cdf414e129c4253de3b6a8624a061914aca",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "prior-current-exact-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a49661d923f873a84596af341c33cdf414e129c4253de3b6a8624a061914aca",
+            "essentialRegions": [
+              {
+                "x": 0.316025641025641,
+                "y": 0.022511848341232227,
+                "w": 0.367948717948718,
+                "h": 0.02843601895734597
+              },
+              {
+                "x": 0.02564102564102564,
+                "y": 0.07819905213270142,
+                "w": 0.3333333333333333,
+                "h": 0.0462085308056872
+              },
+              {
+                "x": 0.5435897435897435,
+                "y": 0.9462196386255924,
+                "w": 0.4307692307692308,
+                "h": 0.041932020142180094
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-reload-readback",
+          "rawFrames": [
+            {
+              "sha": "072a396bd80fdcf62d7a28c3bee96258b09c70b6c8fbe5476f36aa5f49214db3",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.5435897435897435,
+              "y": 0.9462196386255924,
+              "w": 0.4307692307692308,
+              "h": 0.041932020142180094
+            },
+            {
+              "x": 0.02564102564102564,
+              "y": 0.07819905213270142,
+              "w": 0.3333333333333333,
+              "h": 0.0462085308056872
+            }
+          ],
+          "functionGuide": {
+            "title": "備份、匯入與重新開啟",
+            "topicGroup": "f20-mobile-05-settings-restore",
+            "marks": [
+              {
+                "text": "重新開啟已載入本機設定",
+                "kind": "status",
+                "rect": {
+                  "x": 0.5435897435897435,
+                  "y": 0.9462196386255924,
+                  "w": 0.4307692307692308,
+                  "h": 0.041932020142180094
+                },
+                "instruction": "重開網頁，核對本機設定載入狀態。"
+              },
+              {
+                "text": "核對保留分頁",
+                "kind": "status",
+                "rect": {
+                  "x": 0.02564102564102564,
+                  "y": 0.07819905213270142,
+                  "w": 0.3333333333333333,
+                  "h": 0.0462085308056872
+                },
+                "instruction": "確認原設定分頁仍在。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a49661d923f873a84596af341c33cdf414e129c4253de3b6a8624a061914aca",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "prior-current-exact-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a49661d923f873a84596af341c33cdf414e129c4253de3b6a8624a061914aca",
+            "essentialRegions": [
+              {
+                "x": 0.5435897435897435,
+                "y": 0.9462196386255924,
+                "w": 0.4307692307692308,
+                "h": 0.041932020142180094
+              },
+              {
+                "x": 0.02564102564102564,
+                "y": 0.07819905213270142,
+                "w": 0.3333333333333333,
+                "h": 0.0462085308056872
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-clear-upload",
+          "rawFrames": [
+            {
+              "sha": "8688a121f86557c24929fe6737e2047e1d14ccf90283c89720ae1409b0c46423",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.3641025641025641,
+              "y": 0.4781916469194313,
+              "w": 0.21025641025641026,
+              "h": 0.04265402843601896
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.5303243483412322,
+              "w": 0.4452323717948718,
+              "h": 0.02014218009478673
+            }
+          ],
+          "functionGuide": {
+            "title": "修改、清除、刪除及取消",
+            "topicGroup": "f20-mobile-06-cancel-delete",
+            "marks": [
+              {
+                "text": "清除上傳",
+                "kind": "control",
+                "rect": {
+                  "x": 0.3641025641025641,
+                  "y": 0.4781916469194313,
+                  "w": 0.21025641025641026,
+                  "h": 0.04265402843601896
+                },
+                "instruction": "只移除選定分頁的 HTML 檔；不會刪除整個分頁。"
+              },
+              {
+                "text": "核對目前檔名",
+                "kind": "status",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.5303243483412322,
+                  "w": 0.4452323717948718,
+                  "h": 0.02014218009478673
+                },
+                "instruction": "確認要清除的是這個分頁的原上傳檔。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.3641025641025641,
+                "y": 0.4781916469194313,
+                "w": 0.21025641025641026,
+                "h": 0.04265402843601896
+              },
+              {
+                "x": 0.09743589743589744,
+                "y": 0.5303243483412322,
+                "w": 0.4452323717948718,
+                "h": 0.02014218009478673
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-cleared-staged",
+          "rawFrames": [
+            {
+              "sha": "6b7a300cd1d8847e470739b5ddbe40c7ddc6db468b5f533bc24fd110e7f07636",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.3641025641025641,
+              "y": 0.4894475710900474,
+              "w": 0.29154647435897435,
+              "h": 0.02014218009478673
+            },
+            {
+              "x": 0.764102564102564,
+              "y": 0.8874222452606635,
+              "w": 0.13846153846153847,
+              "h": 0.04265402843601896
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.8969194312796208,
+              "w": 0.13333333333333333,
+              "h": 0.024881516587677725
+            }
+          ],
+          "functionGuide": {
+            "title": "修改、清除、刪除及取消",
+            "topicGroup": "f20-mobile-06-cancel-delete",
+            "marks": [
+              {
+                "text": "已清除待套用 HTML",
+                "kind": "status",
+                "rect": {
+                  "x": 0.3641025641025641,
+                  "y": 0.4894475710900474,
+                  "w": 0.29154647435897435,
+                  "h": 0.02014218009478673
+                },
+                "instruction": "此時只是編輯中的變更，尚未儲存。"
+              },
+              {
+                "text": "刪除指定分頁",
+                "kind": "control",
+                "rect": {
+                  "x": 0.764102564102564,
+                  "y": 0.8874222452606635,
+                  "w": 0.13846153846153847,
+                  "h": 0.04265402843601896
+                },
+                "instruction": "只刪除正確的分頁；此例選合成 iframe。"
+              },
+              {
+                "text": "核對分頁 #3",
+                "kind": "status",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.8969194312796208,
+                  "w": 0.13333333333333333,
+                  "h": 0.024881516587677725
+                },
+                "instruction": "此例刪除的是分頁 #3，先前已命名為合成 iframe。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.3641025641025641,
+                "y": 0.4894475710900474,
+                "w": 0.29154647435897435,
+                "h": 0.02014218009478673
+              },
+              {
+                "x": 0.764102564102564,
+                "y": 0.8874222452606635,
+                "w": 0.13846153846153847,
+                "h": 0.04265402843601896
+              },
+              {
+                "x": 0.09743589743589744,
+                "y": 0.8969194312796208,
+                "w": 0.13333333333333333,
+                "h": 0.024881516587677725
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-cancel-staged",
+          "rawFrames": [
+            {
+              "sha": "0ebac1b38e2080f9436fa39e8d430b1c2983ec349869b486950f71c253f755bc",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.5615384615384615,
+              "y": 0.8874222452606635,
+              "w": 0.13846153846153847,
+              "h": 0.04265402843601896
+            }
+          ],
+          "functionGuide": {
+            "title": "修改、清除、刪除及取消",
+            "topicGroup": "f20-mobile-06-cancel-delete",
+            "marks": [
+              {
+                "text": "取消本次編輯",
+                "kind": "control",
+                "rect": {
+                  "x": 0.5615384615384615,
+                  "y": 0.8874222452606635,
+                  "w": 0.13846153846153847,
+                  "h": 0.04265402843601896
+                },
+                "instruction": "取消，保留原已儲存設定。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.5615384615384615,
+                "y": 0.8874222452606635,
+                "w": 0.13846153846153847,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-reset-control",
+          "rawFrames": [
+            {
+              "sha": "6ec0958da14a0ab4dbce22e552d9f36dc8500e84b91f64155dcd3a5a6ee3e700",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.5307692307692308,
+              "y": 0.82864336492891,
+              "w": 0.21025641025641026,
+              "h": 0.04265402843601896
+            }
+          ],
+          "functionGuide": {
+            "title": "還原預設與確認套用",
+            "topicGroup": "f20-mobile-07-reset",
+            "marks": [
+              {
+                "text": "還原預設",
+                "kind": "control",
+                "rect": {
+                  "x": 0.5307692307692308,
+                  "y": 0.82864336492891,
+                  "w": 0.21025641025641026,
+                  "h": 0.04265402843601896
+                },
+                "instruction": "先保留備份，再決定是否重設。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.5307692307692308,
+                "y": 0.82864336492891,
+                "w": 0.21025641025641026,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-reset-staged",
+          "rawFrames": [
+            {
+              "sha": "3fd22aaa19747bb8670b1912c7ee228a2cd8f9d9343b5b96a0059390e4fe4cbe",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.06923076923076923,
+              "y": 0.1554539395734597,
+              "w": 0.8615384615384616,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.3130368779620853,
+              "w": 0.8051282051282052,
+              "h": 0.04028436018957346
+            }
+          ],
+          "functionGuide": {
+            "title": "還原預設與確認套用",
+            "topicGroup": "f20-mobile-07-reset",
+            "marks": [
+              {
+                "text": "核對待套用預設標題",
+                "kind": "status",
+                "rect": {
+                  "x": 0.06923076923076923,
+                  "y": 0.1554539395734597,
+                  "w": 0.8615384615384616,
+                  "h": 0.04028436018957346
+                },
+                "instruction": "預設已載入編輯區，但仍未取代之前的設定。"
+              },
+              {
+                "text": "核對預設分頁",
+                "kind": "status",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.3130368779620853,
+                  "w": 0.8051282051282052,
+                  "h": 0.04028436018957346
+                },
+                "instruction": "此處確認待套用的預設名稱。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.06923076923076923,
+                "y": 0.1554539395734597,
+                "w": 0.8615384615384616,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.09743589743589744,
+                "y": 0.3130368779620853,
+                "w": 0.8051282051282052,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-apply-reset",
+          "rawFrames": [
+            {
+              "sha": "c2d2e4249ae974e7c4b53877171cb60acd38e5c437ac276d5467f6ee6e0be70d",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.7205128205128205,
+              "y": 0.8874222452606635,
+              "w": 0.21025641025641026,
+              "h": 0.04265402843601896
+            }
+          ],
+          "functionGuide": {
+            "title": "還原預設與確認套用",
+            "topicGroup": "f20-mobile-07-reset",
+            "marks": [
+              {
+                "text": "儲存套用預設",
+                "kind": "control",
+                "rect": {
+                  "x": 0.7205128205128205,
+                  "y": 0.8874222452606635,
+                  "w": 0.21025641025641026,
+                  "h": 0.04265402843601896
+                },
+                "instruction": "確定才儲存；這才取代目前設定。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.7205128205128205,
+                "y": 0.8874222452606635,
+                "w": 0.21025641025641026,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
+        },
+        {
+          "id": "f20-mobile-reset-reopened",
+          "rawFrames": [
+            {
+              "sha": "48834a786dfbcb870976c634d46d9791c6d05613189eb34a8af90a4f6f7f2025",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.02564102564102564,
+              "y": 0.07701421800947868,
+              "w": 0.3333333333333333,
+              "h": 0.0462085308056872
+            },
+            {
+              "x": 0.08974358974358974,
+              "y": 0.5109041765402843,
+              "w": 0.8205128205128205,
+              "h": 0.02843601895734597
+            },
+            {
+              "x": 0.5435897435897435,
+              "y": 0.9462196386255924,
+              "w": 0.4307692307692308,
+              "h": 0.041932020142180094
+            }
+          ],
+          "functionGuide": {
+            "title": "還原預設與確認套用",
+            "topicGroup": "f20-mobile-07-reset",
+            "marks": [
+              {
+                "text": "確認預設分頁",
+                "kind": "status",
+                "rect": {
+                  "x": 0.02564102564102564,
+                  "y": 0.07701421800947868,
+                  "w": 0.3333333333333333,
+                  "h": 0.0462085308056872
+                },
+                "instruction": "重開後確認兩個預設分頁。"
+              },
+              {
+                "text": "確認預設為空白內容",
+                "kind": "status",
+                "rect": {
+                  "x": 0.08974358974358974,
+                  "y": 0.5109041765402843,
+                  "w": 0.8205128205128205,
+                  "h": 0.02843601895734597
+                },
+                "instruction": "套用重設並重開後，空白來源為正常預設。"
+              },
+              {
+                "text": "確認本機設定已載入",
+                "kind": "status",
+                "rect": {
+                  "x": 0.5435897435897435,
+                  "y": 0.9462196386255924,
+                  "w": 0.4307692307692308,
+                  "h": 0.041932020142180094
+                },
+                "instruction": "重新開啟後確認載入狀態。"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+          "captureAppHash": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+          "sourceProvenance": "current-synthetic-source-ui",
+          "sourceFormalRelease": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
+            "essentialRegions": [
+              {
+                "x": 0.02564102564102564,
+                "y": 0.07701421800947868,
+                "w": 0.3333333333333333,
+                "h": 0.0462085308056872
+              },
+              {
+                "x": 0.08974358974358974,
+                "y": 0.5109041765402843,
+                "w": 0.8205128205128205,
+                "h": 0.02843601895734597
+              },
+              {
+                "x": 0.5435897435897435,
+                "y": 0.9462196386255924,
+                "w": 0.4307692307692308,
+                "h": 0.041932020142180094
               }
             ]
           }
