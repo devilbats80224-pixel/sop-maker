@@ -424,7 +424,20 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
   if(!Array.isArray(s.photoRects)||!s.photoRects.length||!s.photoRects.every(inside)||!Array.isArray(s.captionMembers)||!s.captionMembers.length||!s.captionMembers.every(x=>inside(x.rect)))return null;
   const captions=s.captionMembers.map(m=>known.rows.find(r=>r.ordinal===m.ordinal&&r.sourceSHA===m.sourceSHA&&r.targetSHA===m.targetSHA&&r.evidenceSHA===m.evidenceSHA));if(!captions.every(Boolean))return null;
   const text=[...new Set(captions.filter(c=>c.route!=='accepted-linked-source-member').map(c=>c.translation))].join('\n');
-  return text?{rect:s.rect,sourceCaption:text,sourceCropProofSHA:evidenceSHA}:null;
+  return text?{rect:s.rect,sourceCaption:text,sourceCropProofSHA:evidenceSHA,captionMemberOrdinals:s.captionMembers.map(r=>r.ordinal)}:null;
+ }
+ // Adjacent figures can share a caption region. Where both independently
+ // verified figures explicitly belong to the same action, one original
+ // composite is clearer than two cropped arrow tails. The proof must name
+ // every exact member; a second action or unrelated source is not admitted.
+ function physicalCompositePresentation(known,group){
+  const scopes=figureCropScopes.filter(s=>s.kind==='composite'&&s.key===group.ownerSourceSHA&&s.page===known.page&&s.nativeSourceSHA===known.nativeSourceSHA);if(scopes.length!==1)return null;
+  const s=scopes[0];if(s.ownerNumber!==group.number||!Array.isArray(s.memberKeys)||s.memberKeys.length<2||new Set(s.memberKeys).size!==s.memberKeys.length)return null;
+  const members=s.memberKeys.map(k=>known.crossFigureProjection?.find(g=>g.evidenceSHA===k&&g.kind==='explicit-original-figure'&&g.edition===s.edition&&g.page===known.page&&g.nativeSourceSHA===known.nativeSourceSHA&&g.originalPageSHA===s.originalSHA));
+  if(!members.every(g=>g&&g.actions.length===1&&g.actions[0].page===known.page&&g.actions[0].ownerSourceSHA===group.ownerSourceSHA&&g.actions[0].number===group.number&&g.caption&&s.captionMembers.some(r=>r.ordinal===g.caption.ordinal&&r.sourceSHA===g.caption.sourceSHA&&r.targetSHA===g.caption.targetSHA&&r.evidenceSHA===g.caption.evidenceSHA))||members.map(g=>g.number).join('、')!==s.number)return null;
+  const rs=members.map(g=>g.figureRect),l=Math.min(...rs.map(r=>r[0])),t=Math.min(...rs.map(r=>r[1])),r=Math.max(...rs.map(r=>r[0]+r[2])),b=Math.max(...rs.map(r=>r[1]+r[3])),base=[l,t,r-l,b-t];
+  const proof=physicalFigurePresentation(known,'composite',s.key,base,s.edition,s.originalSHA);
+  return proof?{figure:s.number,sourcePage:s.page,key:'cross-composite-'+s.evidenceSHA,assetSHA:s.originalSHA,evidenceSHA:s.evidenceSHA,sourceSet:true,sourceNote:false,memberKeys:s.memberKeys,...proof}:null;
  }
  function pageDraft(p,known,nativeText=''){
   if(!known)return {title:'原始文件第 '+p+' 頁（未建立來源關聯）',note:'未核對的 PDF 原文參考，不是已驗證的操作指令。\n'+nativeText,marks:[],procedures:[],summary:{page:p,held:true,heldCount:null,heldSafetyCount:null,conditions:[],omittedSteps:[],context:[nativeText].filter(Boolean)},held:true};
@@ -486,7 +499,8 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    const originalPhotos=group.photos.filter(f=>!foreignFigures.some(g=>g.assets.some(a=>overlaps(f.rect,a.sourceRect)))).filter((f,i,all)=>all.findIndex(q=>q.figure===f.figure&&q.assetSHA===f.assetSHA&&JSON.stringify(q.rect)===JSON.stringify(f.rect))===i).sort(photoCompare);
    const localPhotos=reviewed?reviewed.photos:explicitFigure?.state==='bound'?[]:explicitFigure?.state==='held'||explicitFigure?.state==='prior-bound'?originalPhotos.filter(f=>explicitFigure.figures.includes(String(f.figure).toLowerCase())):figureProof?[{figure:figureProof.figures.map(f=>f.figure).join('、'),rect:figureProof.rect,assetSHA:figureProof.originalPageSHA,evidenceSHA:figureProof.evidenceSHA,sourceCaption:figureProof.figures.flatMap(f=>f.captionMembers.map(x=>known.rows.find(r=>r.ordinal===x.ordinal)?.translation)).filter(Boolean).join('\n')}]:originalPhotos;
    const sourcePhotos=localPhotos.map(f=>{const scope=physicalFigurePresentation(known,'local',group.ownerSourceSHA+':'+f.figure+':'+f.assetSHA,f.rect,known.exactProcedureBodyScopeEdition);return scope?{...f,...scope,...(f.sourceCaption?.startsWith('原廠來源比較')?{sourceCaption:'原廠來源比較（非操作步驟）：'+scope.sourceCaption}:{})}:f;});
-   const crossPhotos=(known.crossFigureProjection||[]).filter(g=>(g.kind==='explicit-original-figure'||g.kind==='explicit-original-figure-set')&&g.actions.some(a=>a.page===p&&a.ownerSourceSHA===group.ownerSourceSHA)).sort((a,b)=>{const order=explicitFigure?.figures||[],index=g=>order.findIndex(f=>f===g.number||g.figures?.includes(f));const ai=index(a),bi=index(b);return ai<0||bi<0?0:ai-bi;}).map(g=>({figure:g.number,sourcePage:g.page,key:'cross-figure-'+g.evidenceSHA,rect:g.figureRect,assetSHA:g.originalPageSHA,evidenceSHA:g.evidenceSHA,sourceCaption:g.captionText,sourceSet:g.kind==='explicit-original-figure-set',sourceNote:!!g.sourceNoteMembers?.length,...(g.page===p?physicalFigurePresentation(known,'cross',g.evidenceSHA,g.figureRect,g.edition,g.originalPageSHA)||{}:{})}));
+   const individuallyBoundCrossPhotos=(known.crossFigureProjection||[]).filter(g=>(g.kind==='explicit-original-figure'||g.kind==='explicit-original-figure-set')&&g.actions.some(a=>a.page===p&&a.ownerSourceSHA===group.ownerSourceSHA)).sort((a,b)=>{const order=explicitFigure?.figures||[],index=g=>order.findIndex(f=>f===g.number||g.figures?.includes(f));const ai=index(a),bi=index(b);return ai<0||bi<0?0:ai-bi;}).map(g=>({figure:g.number,sourcePage:g.page,key:'cross-figure-'+g.evidenceSHA,rect:g.figureRect,assetSHA:g.originalPageSHA,evidenceSHA:g.evidenceSHA,sourceCaption:g.captionText,sourceSet:g.kind==='explicit-original-figure-set',sourceNote:!!g.sourceNoteMembers?.length,...(g.page===p?physicalFigurePresentation(known,'cross',g.evidenceSHA,g.figureRect,g.edition,g.originalPageSHA)||{}:{})}));
+   const composite=physicalCompositePresentation(known,group),crossPhotos=composite?[...individuallyBoundCrossPhotos.filter(f=>!composite.memberKeys.includes(f.evidenceSHA)),composite]:individuallyBoundCrossPhotos;
    const missingFigures=missingExplicitSourceFigures(mark?.text,[...sourcePhotos,...crossPhotos].map(f=>f.figure)),explicitHold=explicitFigure?.state==='held'||missingFigures.length>0;
    const selectedRect=(bodyScope?.narrowCrop?bodyScope.rect:null)||(group.authoredComplete?group.rect:explicitFigure?.actionRect||figureProof?.actionRect||group.rect);
    const foreignInBody=foreignFigures.some(g=>g.assets.some(a=>overlaps(selectedRect,a.sourceRect)));
@@ -521,6 +535,11 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    // preserve the full original source appendix and fallback when no crop exists.
    const attachedCaptions=[...new Set([...sourcePhotos,...crossPhotos].map(f=>f.sourceCaption).filter(t=>typeof t==='string'&&/^圖\s*\d/u.test(t.trim())))];
    let linesOfNote=note.split('\n');for(const cap of attachedCaptions){const rows=cap.split('\n');for(let j=linesOfNote.length-rows.length;j>=0;j--)if(rows.every((x,i)=>x===linesOfNote[j+i]))linesOfNote.splice(j,rows.length);}
+   // A source caption continuation may have been extracted as a separate
+   // older action member. Its exact verified Figure panel now carries it.
+   const attachedOrdinals=new Set([...sourcePhotos,...crossPhotos].flatMap(f=>f.captionMemberOrdinals||[]));
+   for(const row of members.filter(r=>attachedOrdinals.has(r.ordinal)&&!selected.includes(r)&&!r.safetyReference)){const parts=row.translation.split('\n');for(let j=linesOfNote.length-parts.length;j>=0;j--)if(parts.every((x,i)=>x===linesOfNote[j+i])){linesOfNote.splice(j,parts.length);break;}}
+
    return {key:String(i),number:group.number,sourceRole:group.sourceRole,ownerSourceSHA:group.ownerSourceSHA,rect:bodyRect,photos:sourcePhotos,crossPhotos,mark,note:linesOfNote.join('\n')+figureNote+reviewedNote,sectionTitle:normalHeadings.map(r=>r.text).concat(conditionalHeadings[0]?.text.match(/^([^:：]+)[:：]/u)?.[1]?.replace(/^\s*\*\s*/u,'')||[]).join(' / '),held:!!reviewedHold||explicitHold||group.heldCount>0||incomplete||(group.sourceRole==='unnumbered-ui-imperative'&&known.heldCount>0)};
   });
   const covered=new Set(known.procedures.flatMap(g=>g.rows)),conditions=known.rows.filter(r=>r.route!=='accepted-linked-source-member'&&!covered.has(r.ordinal)&&(r.safetyReference||r.conceptRoles?.includes('condition')||r.conceptRoles?.includes('purpose'))).map(r=>r.translation),context=known.rows.filter(r=>r.route!=='accepted-linked-source-member'&&!covered.has(r.ordinal)&&r.conceptRoles?.length).map(r=>r.translation);
@@ -534,7 +553,8 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    sourceLines=lines.filter(s=>!oldLabels.has(s));
    sourceLines.push(...comparison.map(g=>'原廠來源比較（非現場操作／完成證明）：'+g.labels.map(l=>(l.role==='before'?'左圖：':'右圖：')+l.text).join('；')));
   }
-  const crossSourceFigures=(known.crossFigureProjection||[]).filter(g=>(g.kind==='explicit-original-figure'||g.kind==='explicit-original-figure-set')&&g.page===p).map(g=>({key:'cross-figure-'+g.evidenceSHA,rect:physicalFigurePresentation(known,'cross',g.evidenceSHA,g.figureRect,g.edition,g.originalPageSHA)?.rect||g.figureRect}));
+  const composites=known.procedures.map(group=>physicalCompositePresentation(known,group)).filter(Boolean),memberKeys=new Set(composites.flatMap(g=>g.memberKeys));
+  const crossSourceFigures=[...(known.crossFigureProjection||[]).filter(g=>(g.kind==='explicit-original-figure'||g.kind==='explicit-original-figure-set')&&g.page===p&&!memberKeys.has(g.evidenceSHA)).map(g=>({key:'cross-figure-'+g.evidenceSHA,rect:physicalFigurePresentation(known,'cross',g.evidenceSHA,g.figureRect,g.edition,g.originalPageSHA)?.rect||g.figureRect})),...composites.map(g=>({key:g.key,rect:g.rect}))];
   return {title:'原廠／公開手冊第 '+p+' 頁 · '+(comparison.length&&!procedures.length?'原文比較參考':role)+(known.heldCount?'（部分待核對）':''),note:referenceTable?tableReferenceNote(referenceTable):'原始手冊內容參考（非現場操作／完成證明）\n'+sourceLines.join('\n'),marks:[...marks,...comparisonMarks],procedures,summary,crossSourceFigures,documentConditions:known.documentConditions,sourceSummary:known.procedureContext?.sourceSummary||[],postProcedureReferences:known.postProcedureReferences||[],held:known.heldCount>0,...(referenceTable?{referenceTable}: {})};
 
  }

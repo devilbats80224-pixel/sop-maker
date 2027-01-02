@@ -13951,6 +13951,288 @@
       "operationAuthority": false,
       "cropRGBSHA": "062997c1c28dd8f5e348731ca02e141d13d3ceb2063e7585ad9c813bd0657610",
       "evidenceSHA": "0a8636674187b7115c068df7712dba911abfb838b5bd5139ea5993bf3efeea71"
+    },
+    {
+      "sourceId": "foamtec-02",
+      "edition": "0aa5585ccffa3e70552d4dbcc369b586236a35f64cf7c2db72a8575f43b1ff5a",
+      "page": 3,
+      "nativeSourceSHA": "615266d1ecdb431b04cdbcc89b820c32288ad99be442547886a868ab3fd5a182",
+      "originalSHA": "a275bdb6a9071853e45294ed1dc85e12d24882f57c71fbb3b8e8ea3dbffc27e8",
+      "sourceInventorySHA": "88f75a7290bf156008820d2eeeeab9cacc3a7704052b0ed2f66f5f2448dde806",
+      "kind": "composite",
+      "key": "014297996a3b938e517499db76e49e183bc7f5be385ac1da47a2055458a7ef98",
+      "number": "4、5",
+      "previousRect": [
+        0.08019607843137255,
+        0.24310606060606055,
+        0.8341176470588234,
+        0.17575757575757583
+      ],
+      "rect": [
+        0.07758620689655173,
+        0.24083333333333334,
+        0.8383620689655172,
+        0.18
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 16,
+          "sourceSHA": "686b1a44aa4979f3ebeedf5fb9cd654b74b0a6db213fe45f16e922720ff9a47b",
+          "targetSHA": "d615a28feb0069919e09690adc825c91146ff93ff0ed4a934669e75f012a90ed",
+          "evidenceSHA": "1472753d10be0e87aaef914c3bbfd8eb6d623821c8f36b73050c37269caae92e",
+          "rect": [
+            0.372156862745098,
+            0.24651515151515152,
+            0.14492513725490203,
+            0.012651515151515136
+          ]
+        },
+        {
+          "ordinal": 17,
+          "sourceSHA": "4648b90563e1976a540e3a48bc4c8abb3c1df0bf5ce2ade0e3212c4fc1e6ccdc",
+          "targetSHA": "55d898066e20b96ea7c7243bfadd4b7dbe188e89a063306e6d568651676edc0c",
+          "evidenceSHA": "1472753d10be0e87aaef914c3bbfd8eb6d623821c8f36b73050c37269caae92e",
+          "rect": [
+            0.37214892156862744,
+            0.25992424242424245,
+            0.1645085686274509,
+            0.01704310606060594
+          ]
+        },
+        {
+          "ordinal": 18,
+          "sourceSHA": "1a2e0e10aa7cfd6bd09223eff8215bcef020de9bdb54d2e9fec0d380ac142eca",
+          "targetSHA": "0089ddd433b1b84915333670e3058275d1f474a679bb06df958679b7b617fff2",
+          "evidenceSHA": "34d174796b493837c568e8ec54cbb2aae71952b1210b3abdbb0a7a538a5d3060",
+          "rect": [
+            0.372156862745098,
+            0.3540151515151515,
+            0.21996626470588249,
+            0.02917196969696967
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.08019607843137255,
+          0.24310606060606055,
+          0.2458823529411765,
+          0.17575757575757583
+        ],
+        [
+          0.6684313725490196,
+          0.24310606060606055,
+          0.24588235294117633,
+          0.17575757575757583
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        72,
+        289,
+        850,
+        505
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            302,
+            289,
+            566,
+            349
+          ]
+        ],
+        [
+          "red-caption-arrow",
+          [
+            302,
+            289,
+            566,
+            349
+          ]
+        ],
+        [
+          "red-caption-arrow",
+          [
+            332,
+            415,
+            621,
+            480
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            72,
+            289,
+            305,
+            505
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            617,
+            289,
+            850,
+            505
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "115729b1cc0ddb992e4454333bbb01d780a4550bcaf54de3764139c5d2df71e7",
+      "memberKeys": [
+        "8810b0070907b315cacf54291110c3bd54e81530cdac8cc07c9b67876d2b197a",
+        "e0f089a470ec458bf2ea3dfa891116d2992e49623a05a1ed437d28eaf27b22f4"
+      ],
+      "ownerNumber": 7,
+      "evidenceSHA": "65217c4987892cee67b56c3cc54e0d4db0d73f368a18c5aad0700003a8d23391"
+    },
+    {
+      "sourceId": "tel-unity-drm",
+      "edition": "5f4259f3ac252a76195ab765034c46370c07c71a645c0828a7129cd0d799f630",
+      "page": 2,
+      "nativeSourceSHA": "3149accbd6deada9df4948ea3b31e0f48054935bb79f6ef5a10abb55f191280d",
+      "originalSHA": "dd40ecdd1b5a91de070261acf0f9137314a5632d78df5e51a715e97a2b494b24",
+      "sourceInventorySHA": "44f4fd94d8bc7cf4cc44d733c76aac6a3060ee2f3b19b574c490e85094235c4e",
+      "kind": "composite",
+      "key": "4f47bbe8198b05880409b72ee6a9b26592d1b2380f286b2008b1622389a2587c",
+      "number": "4、5",
+      "previousRect": [
+        0.08019607843137255,
+        0.681969696969697,
+        0.8341176470588234,
+        0.17575757575757567
+      ],
+      "rect": [
+        0.07758620689655173,
+        0.6791666666666667,
+        0.8383620689655172,
+        0.18083333333333335
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 15,
+          "sourceSHA": "686b1a44aa4979f3ebeedf5fb9cd654b74b0a6db213fe45f16e922720ff9a47b",
+          "targetSHA": "d615a28feb0069919e09690adc825c91146ff93ff0ed4a934669e75f012a90ed",
+          "evidenceSHA": "a4bc62455429176f7c9c0b95e79879e4fb0fd9e1798f4f80d51139e89841b113",
+          "rect": [
+            0.372156862745098,
+            0.6854544191919192,
+            0.14492513725490203,
+            0.012651515151515191
+          ]
+        },
+        {
+          "ordinal": 16,
+          "sourceSHA": "4648b90563e1976a540e3a48bc4c8abb3c1df0bf5ce2ade0e3212c4fc1e6ccdc",
+          "targetSHA": "55d898066e20b96ea7c7243bfadd4b7dbe188e89a063306e6d568651676edc0c",
+          "evidenceSHA": "a4bc62455429176f7c9c0b95e79879e4fb0fd9e1798f4f80d51139e89841b113",
+          "rect": [
+            0.37215710784313727,
+            0.6987878787878788,
+            0.16450038235294107,
+            0.01704535858585854
+          ]
+        },
+        {
+          "ordinal": 17,
+          "sourceSHA": "1a2e0e10aa7cfd6bd09223eff8215bcef020de9bdb54d2e9fec0d380ac142eca",
+          "targetSHA": "0089ddd433b1b84915333670e3058275d1f474a679bb06df958679b7b617fff2",
+          "evidenceSHA": "2757081ade7668a88abe517f5e6197081359f1d0ff402f52144497841b4b6f7a",
+          "rect": [
+            0.3721562941176471,
+            0.792878787878788,
+            0.2199668333333334,
+            0.02916690909090902
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.08019607843137255,
+          0.681969696969697,
+          0.2458823529411765,
+          0.17575757575757567
+        ],
+        [
+          0.6684313725490196,
+          0.681969696969697,
+          0.24588235294117633,
+          0.17575757575757567
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        72,
+        815,
+        850,
+        1032
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            305,
+            815,
+            566,
+            876
+          ]
+        ],
+        [
+          "red-caption-arrow",
+          [
+            305,
+            815,
+            566,
+            876
+          ]
+        ],
+        [
+          "red-caption-arrow",
+          [
+            332,
+            942,
+            621,
+            1006
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            72,
+            816,
+            305,
+            1032
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            617,
+            816,
+            850,
+            1032
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "a0a79f0d815f93bdd83eb5b24e8269564771123720a807cc3c20d3185cd12691",
+      "memberKeys": [
+        "886f1f60498f843b7cb07ade3e4bf92ecd5b0fcbde49e833b32efb857ae70372",
+        "0268589dddcb82fa10317059d68cf2de5ac0d370b0e11fc76f16b1c378663591"
+      ],
+      "ownerNumber": 3,
+      "evidenceSHA": "46986e34c67e1d560a050411b86f5b287f7e2b5d09e7647de47983ac72c52b0a"
     }
   ]
 }
