@@ -437,7 +437,8 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
   if(!members.every(g=>g&&g.actions.length===1&&g.actions[0].page===known.page&&g.actions[0].ownerSourceSHA===group.ownerSourceSHA&&g.actions[0].number===group.number&&g.caption&&s.captionMembers.some(r=>r.ordinal===g.caption.ordinal&&r.sourceSHA===g.caption.sourceSHA&&r.targetSHA===g.caption.targetSHA&&r.evidenceSHA===g.caption.evidenceSHA))||members.map(g=>g.number).join('、')!==s.number)return null;
   const rs=members.map(g=>g.figureRect),l=Math.min(...rs.map(r=>r[0])),t=Math.min(...rs.map(r=>r[1])),r=Math.max(...rs.map(r=>r[0]+r[2])),b=Math.max(...rs.map(r=>r[1]+r[3])),base=[l,t,r-l,b-t];
   const proof=physicalFigurePresentation(known,'composite',s.key,base,s.edition,s.originalSHA);
-  return proof?{figure:s.number,sourcePage:s.page,key:'cross-composite-'+s.evidenceSHA,assetSHA:s.originalSHA,evidenceSHA:s.evidenceSHA,sourceSet:true,sourceNote:false,memberKeys:s.memberKeys,...proof}:null;
+  const captions=members.map((g,i)=>({figure:g.number,text:proof?.sourceCaption.split('\n').find(t=>new RegExp('^圖\\s*'+g.number+'[：:]','u').test(t)),photoRect:s.photoRects[i]}));
+  return proof?{figure:s.number,sourcePage:s.page,key:'cross-composite-'+s.evidenceSHA,assetSHA:s.originalSHA,evidenceSHA:s.evidenceSHA,sourceSet:true,sourceNote:false,memberKeys:s.memberKeys,...proof,...(captions.every(c=>typeof c.text==='string'&&validRect(c.photoRect))?{captionAnchors:captions}:{})}:null;
  }
  // An independently verified unnumbered original UI photograph can
  // explain an existing source action without minting a new figure number,
@@ -452,7 +453,7 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
   const box=v=>{const q=cropPixels(v,w,h);return[q.x,q.y,q.x+q.w,q.y+q.h];};
   if(!same(box(s.rect),s.sourcePixelBox)||!same(box(l.rect),l.sourcePagePixelBox))return null;
   const [a0,a1,a2,a3]=s.sourcePixelBox,[b0,b1,b2,b3]=l.sourcePagePixelBox;if(b0<a0||b1<a1||b2>a2||b3>a3)return null;
-  return {figure:'介面參考',sourcePage:known.page,key:'cross-ui-'+evidenceSHA,rect:s.rect,assetSHA:s.originalPageSHA,evidenceSHA,sourceCaption:s.sourceCaption,sourceUI:true,sourceMark:{rect:{x:l.rect[0],y:l.rect[1],w:l.rect[2],h:l.rect[3]},text:l.target,step:null,stepRole:'source-ui-label',sourceSHA:l.sourceSHA,targetSHA:l.targetSHA,detailSourceSHA:l.sourceSHA,detailTargetSHA:l.targetSHA},sourceSet:false,sourceNote:false};
+  return {figure:'介面參考',sourcePage:known.page,key:'cross-ui-'+evidenceSHA,rect:s.rect,assetSHA:s.originalPageSHA,evidenceSHA,sourceCaption:s.sourceCaption,sourceUI:true,sourceMark:{rect:{x:l.rect[0],y:l.rect[1],w:l.rect[2],h:l.rect[3]},text:l.target,step:group.number,stepRole:'source-ui-label',sourceSHA:l.sourceSHA,targetSHA:l.targetSHA,detailSourceSHA:l.sourceSHA,detailTargetSHA:l.targetSHA},sourceSet:false,sourceNote:false};
  }
  function pageDraft(p,known,nativeText=''){
   if(!known)return {title:'原始文件第 '+p+' 頁（未建立來源關聯）',note:'未核對的 PDF 原文參考，不是已驗證的操作指令。\n'+nativeText,marks:[],procedures:[],summary:{page:p,held:true,heldCount:null,heldSafetyCount:null,conditions:[],omittedSteps:[],context:[nativeText].filter(Boolean)},held:true};
@@ -624,9 +625,9 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
  function addToDocument(doc,draft,C,index=doc.steps.length){
   const added=[];
   const stamp=(step,row)=>{const m=C.addMark(step,row.rect,true);if(!m)return;m.text=row.text;if(Number.isSafeInteger(row.step)&&row.step>0){m.numberMode='custom';m.customNumber=row.step;}else m.numberMode='none';m.observed={source:'manual-pdf-source-reference',imageSHA:step.sha,sourceSHA:row.sourceSHA,targetSHA:row.targetSHA,detailSourceSHA:row.detailSourceSHA,detailTargetSHA:row.detailTargetSHA,detailMembers:row.detailMembers,printedStep:row.step,label:'原始手冊來源'};m.observed.manualGeometry=C.teachingSnapshot(m);};
-  const add=(page,asset,title,note,{kind='reference',number=null,marks=[],groupId=null,ownerSourceSHA=null,procedureHeld=false,procedureStepId=null,uiContext=false}={})=>{
+  const add=(page,asset,title,note,{kind='reference',number=null,marks=[],groupId=null,ownerSourceSHA=null,procedureHeld=false,procedureStepId=null,uiContext=false,captionAnchors=null}={})=>{
    const existing=doc.steps.find(s=>!C.isText(s)&&s.sha===asset?.sha);
-   const sourceManual={...page.sourceManual,kind,number,ownerSourceSHA,...(procedureStepId?{procedureStepId}:{}),...(kind==='procedure-photo'&&uiContext?{uiContext:true}:{}),...(kind==='procedure'?{procedureHeld}:{}),...(kind==='reference'?{summary:page.summary,...(page.referenceTable?{referenceTable:page.referenceTable}:{})}:{}),originalPageSHA:page.sha,imageSHA:asset?.sha??null,originalNote:note,...(asset?.pixelRect?{pixelRect:asset.pixelRect}:{})};
+   const sourceManual={...page.sourceManual,kind,number,ownerSourceSHA,...(procedureStepId?{procedureStepId}:{}),...(kind==='procedure-photo'&&uiContext?{uiContext:true}:{}),...(kind==='procedure-photo'&&captionAnchors?{captionAnchors}:{}),...(kind==='procedure'?{procedureHeld}:{}),...(kind==='reference'?{summary:page.summary,...(page.referenceTable?{referenceTable:page.referenceTable}:{})}:{}),originalPageSHA:page.sha,imageSHA:asset?.sha??null,originalNote:note,...(asset?.pixelRect?{pixelRect:asset.pixelRect}:{})};
    const sameSource=s=>{const m=s.sourceManual;return !!m&&m.sourceSHA===sourceManual.sourceSHA&&m.page===sourceManual.page&&m.kind===kind&&m.number===number&&m.ownerSourceSHA===ownerSourceSHA&&m.originalPageSHA===page.sha&&m.imageSHA===sourceManual.imageSHA&&(!m.procedureStepId||m.procedureStepId===procedureStepId);};
    const unrelatedRemoved=asset&&doc.trash.find(s=>!C.isText(s)&&s.sha===asset.sha),original=existing||unrelatedRemoved,m=original?.sourceManual,rect=asset?.pixelRect;
    const equalRect=(a,b)=>!!a&&!!b&&['x','y','w','h'].every(k=>a[k]===b[k]);
@@ -670,7 +671,7 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    if(safety&&safety.note===safety.sourceManual.originalNote)safety.sourceManual.coveredConditions=global.refs.map(r=>r.text);
   }
   for(const page of draft.pages){for(const g of page.procedures||[]){
-   const whole=g.rect.every((v,i)=>v===[0,0,1,1][i]),crop=page.crops?.[g.key+':body']||(whole?{...page,pixelRect:{x:0,y:0,w:page.w,h:page.h}}:null),groupId=C.uid(),label=(page.sourceManual.sourceId||'原文')+' · '+(g.sectionTitle?g.sectionTitle+' · ':'')+sourceLabel(g.number,g.sourceRole)+(g.sourceRole!=='indexed-source-step'?' · 第 '+page.sourceManual.page+' 頁':'')+(g.held?'（待核對）':''),marks=[];
+   const whole=g.rect.every((v,i)=>v===[0,0,1,1][i]),crop=page.crops?.[g.key+':body']||(whole?{...page,pixelRect:{x:0,y:0,w:page.w,h:page.h}}:null),groupId=C.uid(),label=(page.sourceManual.sourceId||'原文')+' · '+(g.sectionTitle?g.sectionTitle.trim().replace(/[：:]\s*$/u,'')+' · ':'')+sourceLabel(g.number,g.sourceRole)+(g.sourceRole!=='indexed-source-step'?' · 第 '+page.sourceManual.page+' 頁':'')+(g.held?'（待核對）':''),marks=[];
    if(crop&&g.mark){const b=crop.pixelRect,r=g.mark.rect,x=(r.x*page.w-b.x)/b.w,y=(r.y*page.h-b.y)/b.h,w=r.w*page.w/b.w,h=r.h*page.h/b.h;if(x>=0&&y>=0&&x+w<=1.00001&&y+h<=1.00001)marks.push({...g.mark,rect:{x,y,w,h}});}
    const crossRefs=(g.crossPhotos||[]).map(f=>({f,original:draft.pages.find(q=>q.sourceManual?.sourceSHA===page.sourceManual.sourceSHA&&q.sourceManual.page===f.sourcePage)}));
    const missingCross=crossRefs.filter(({f,original})=>!original?.crops?.[f.key]).map(({f})=>(f.sourceCaption?f.sourceCaption+'\n':'')+(f.sourceUI?'［原廠介面來源第 '+f.sourcePage+' 頁未加入；請核對原廠畫面］':'［原文指向圖 '+f.figure+'，來源第 '+f.sourcePage+' 頁未加入；請核對原廠圖］'));
@@ -683,7 +684,7 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
     const image=original?.crops?.[f.key];
     if(image){
      const sourceMarks=[];if(f.sourceUI&&f.sourceMark&&image.pixelRect){const b=image.pixelRect,r=f.sourceMark.rect,x=(r.x*original.w-b.x)/b.w,y=(r.y*original.h-b.y)/b.h,w=r.w*original.w/b.w,h=r.h*original.h/b.h;if(x>=0&&y>=0&&x+w<=1.00001&&y+h<=1.00001)sourceMarks.push({...f.sourceMark,rect:{x,y,w,h}});}
-     add(original,image,f.sourceUI?'原廠介面參考':'原廠圖 '+f.figure,(f.sourceNote?'同一步驟原文 NOTE 補充：\n':'')+(f.sourceCaption||'確切原廠圖像參考。')+(f.sourcePage!==page.sourceManual.page?'\n（原文第 '+f.sourcePage+' 頁）':''),{kind:'procedure-photo',number:g.number,groupId:step.groupId??null,procedureStepId:step.id,ownerSourceSHA:g.ownerSourceSHA,marks:sourceMarks,uiContext:f.sourceUI===true});
+     add(original,image,f.sourceUI?'原廠介面參考':'原廠圖 '+f.figure,(f.sourceNote?'同一步驟原文 NOTE 補充：\n':'')+(f.sourceCaption||'確切原廠圖像參考。')+(f.sourcePage!==page.sourceManual.page?'\n（原文第 '+f.sourcePage+' 頁）':''),{kind:'procedure-photo',number:g.number,groupId:step.groupId??null,procedureStepId:step.id,ownerSourceSHA:g.ownerSourceSHA,marks:sourceMarks,uiContext:f.sourceUI===true,captionAnchors:f.captionAnchors&&image.pixelRect?f.captionAnchors.map(c=>({...c,photoRect:[(c.photoRect[0]*original.w-image.pixelRect.x)/image.pixelRect.w,(c.photoRect[1]*original.h-image.pixelRect.y)/image.pixelRect.h,c.photoRect[2]*original.w/image.pixelRect.w,c.photoRect[3]*original.h/image.pixelRect.h]})):null});
     }
    }
   }
