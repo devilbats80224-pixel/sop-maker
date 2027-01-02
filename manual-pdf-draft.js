@@ -652,7 +652,7 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    const valid=a?.kind==='procedure-photo'&&asset.kind!=='text'&&a.sourceSHA===m.sourceSHA&&a.page===m.page&&a.originalPageSHA===m.originalPageSHA&&a.imageSHA===m.imageSHA&&asset.sha===m.imageSHA&&asset.w===v.width&&asset.h===v.height&&equalRect(a.pixelRect,m.pixelRect)&&typeof asset.data==='string';
    if(!valid){const at=steps.findIndex(s=>s.id===owner.id),old=steps[at];steps[at]={...old,note:old.note+'\n［'+ref.title+' 原圖未在目前文件中；請核對或從回收區復原原圖。］'+(ref.note?'\n原圖補充（待核對）：'+ref.note:''),sourceManual:{...old.sourceManual,procedureHeld:true}};continue;}
    const {visualReference,...sourceManual}=m;
-   const occurrence={...ref,kind:'image',sha:asset.sha,data:asset.data,w:asset.w,h:asset.h,groupId:owner.groupId,sourceManual};
+   const occurrence={...ref,kind:'image',sha:asset.sha,data:asset.data,w:asset.w,h:asset.h,groupId:owner.groupId,sourceManual,sourceVisualReference:{...v}};
    const at=steps.findLastIndex(s=>s.groupId===owner.groupId);steps.splice(at+1,0,occurrence);
   }
   return {...doc,steps};
@@ -674,7 +674,7 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    if(!ref){normalized.push(s);continue;}
    const m=ref.sourceManual,{visualReference:v,...metadata}=m,owner=assets.get(v.procedureStepId),asset=assets.get(v.assetStepId),o=owner?.sourceManual,a=asset?.sourceManual,p=visible.get(owner?.id);
    if(ref.kind!=='text'||ref.marks.length||m.kind!=='procedure-photo'||o?.kind!=='procedure'||!owner.groupId||o.sourceSHA!==m.sourceSHA||m.procedureStepId!==owner.id||o.number!==m.number||(m.ownerSourceSHA!==null&&o.ownerSourceSHA!==m.ownerSourceSHA)||p?.groupId!==owner.groupId||p?.sourceManual?.ownerSourceSHA!==o.ownerSourceSHA||a?.kind!=='procedure-photo'||asset.kind==='text'||a.sourceSHA!==m.sourceSHA||a.page!==m.page||a.originalPageSHA!==m.originalPageSHA||a.imageSHA!==m.imageSHA||asset.sha!==m.imageSHA||asset.w!==v.width||asset.h!==v.height||!equalRect(a.pixelRect,m.pixelRect)||typeof asset.data!=='string')fail();
-   if(s.kind!=='image'||s.sha!==asset.sha||s.data!==asset.data||s.w!==asset.w||s.h!==asset.h||s.groupId!==owner.groupId||s.title!==ref.title||s.note!==ref.note||!same(s.marks,ref.marks)||!same(s.sourceManual,metadata))fail();
+   if(s.kind!=='image'||s.sha!==asset.sha||s.data!==asset.data||s.w!==asset.w||s.h!==asset.h||s.groupId!==owner.groupId||s.title!==ref.title||s.note!==ref.note||!same(s.marks,ref.marks)||!same(s.sourceManual,metadata)||!same(s.sourceVisualReference,v))fail();
    // Only this exact proven occurrence may be normalized for the strict
    // stored-backup validator. Keep its own ID/title/note, never suppress
    // arbitrary duplicated images or mutate the authoritative source.

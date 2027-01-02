@@ -8,12 +8,33 @@
  const bytes64=x=>{let text='';for(let i=0;i<x.length;i+=8192)text+=String.fromCharCode(...x.subarray(i,i+8192));return btoa(text);};
  const from64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
  async function digest(raw){const value=await crypto.subtle.digest('SHA-256',typeof raw==='string'?encode(raw):raw);return [...new Uint8Array(value)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+ // Native presentation may show one confirmed source crop under several
+ // actions. The reversible Office manifest stores the bytes exactly once
+ // and binds each distinct visible occurrence to its own editable text
+ // owner; ordinary editor/backup duplicate validation stays unchanged.
+ function sharedSourceBinding(doc,step,projected=false){
+  const m=step.sourceManual,v=projected?step.sourceVisualReference:m?.visualReference;
+  const owner=doc.steps.find(s=>s.id===v?.procedureStepId),asset=doc.steps.find(s=>s.id===v?.assetStepId),a=asset?.sourceManual,o=owner?.sourceManual,eq=(x,y)=>!!x&&!!y&&['x','y','w','h'].every(k=>Number.isFinite(x[k])&&x[k]===y[k]);
+  if(!v||v.assetStepId===step.id||v.procedureStepId===step.id||asset?.sourceVisualReference||a?.visualReference||m?.kind!=='procedure-photo'||m.sourceOnly!==true||m.operationAuthority!==false||a?.kind!=='procedure-photo'||a.sourceOnly!==true||a.operationAuthority!==false||o?.kind!=='procedure'||o.sourceOnly!==true||o.operationAuthority!==false||!owner.groupId||o.sourceSHA!==m.sourceSHA||m.procedureStepId!==owner.id||o.number!==m.number||(m.ownerSourceSHA!==null&&o.ownerSourceSHA!==m.ownerSourceSHA)||a.sourceSHA!==m.sourceSHA||a.page!==m.page||a.originalPageSHA!==m.originalPageSHA||a.imageSHA!==m.imageSHA||asset.sha!==m.imageSHA||!hex(asset.sha)||asset.kind==='text'||typeof asset.data!=='string'||asset.w!==v.width||asset.h!==v.height||!eq(a.pixelRect,m.pixelRect)||!Array.isArray(step.marks)||step.marks.length)throw Error('回匯共用原圖來源不符');
+  if(projected&& (step.kind!=='image'||step.sha!==asset.sha||step.data!==asset.data||step.w!==asset.w||step.h!==asset.h||step.groupId!==owner.groupId))throw Error('回匯共用原圖投影不符');
+  if(!projected&&(step.kind!=='text'||step.sha||step.data||step.groupId))throw Error('回匯共用原圖須為獨立文字連結');
+  const canonicalOwner=a.procedureStepId&&doc.steps.find(s=>s.id===a.procedureStepId);
+  if(a.procedureStepId){const k=canonicalOwner?.sourceManual;if(k?.kind!=='procedure'||k.sourceSHA!==a.sourceSHA||k.number!==a.number||k.sourceOnly!==true||k.operationAuthority!==false||(a.ownerSourceSHA!==null&&a.ownerSourceSHA!==k.ownerSourceSHA)||!canonicalOwner.groupId||canonicalOwner.groupId!==asset.groupId)throw Error('回匯原圖主要操作來源不符');}
+  return {owner,asset,v,canonicalOwner};
+ }
+ const sourceFields=['sourceSHA','sourceId','page','pageCount','kind','number','ownerSourceSHA','originalPageSHA','imageSHA','pixelRect','procedureStepId','procedureHeld','sourceOnly','operationAuthority','automaticStore'];
+ const sourceMeta=s=>({...Object.fromEntries(sourceFields.filter(k=>s.sourceManual[k]!==undefined).map(k=>[k,clone(s.sourceManual[k])])),originalNote:s.note});
+ const sourceImageSHA=s=>s?.sha||(s?.sourceManual?.visualReference?s.sourceManual.imageSHA:null);
  function sourceDocument(doc){
   // A round-trip export contains only the authored, visible SOP and its
   // original media. Never embed deleted items, personal dictionaries, case
   // history, OCR caches, credentials or other stored documents.
+  const bindings=new Map(),related=new Set();
+  for(const s of doc.steps){if(!s.sourceVisualReference&&!s.sourceManual?.visualReference)continue;const b=sharedSourceBinding(doc,s,!!s.sourceVisualReference);bindings.set(s.id,b);related.add(b.owner.id);related.add(b.asset.id);if(b.canonicalOwner)related.add(b.canonicalOwner.id);}
   const steps=doc.steps.map(s=>{
-   if(s.kind==='text')return {id:s.id,kind:'text',title:s.title,note:s.note,marks:[]};
+   const base={id:s.id,kind:'text',title:s.title,note:s.note,marks:[]},binding=bindings.get(s.id);
+   if(binding)return {...base,sourceManual:{...sourceMeta(s),visualReference:clone(binding.v)}};
+   if(s.kind==='text')return base;
    const marks=(s.marks||[]).map(m=>{const out={};for(const k of ['id','kind','rect','text','label','lineWidth','fontSize','autoFontSize','annotationVisible','shapeVisible','numberMode','customNumber','start','end'])if(m[k]!==undefined)out[k]=clone(m[k]);if(m.observed){const observed={};for(const k of ['batchPairKey','topicRole','source','sourceId','sourceCommit','sourceReceiptSHA'])if(typeof m.observed[k]==='string')observed[k]=m.observed[k];
     // Only teaching metadata already visible in this export can survive. An
     // edited/hidden older instruction must not leak back through the registry.
@@ -21,7 +42,7 @@
     const visibleOriginal=JSON.stringify({text:m.text,rect:m.rect,label:m.label,lineWidth:m.lineWidth,fontSize:m.fontSize,annotationVisible:m.annotationVisible,kind:m.kind,start:m.start,end:m.end});if(m.annotationVisible!==false&&observed.functionImageSHA===s.sha&&m.observed.functionGeometry===visibleOriginal)observed.functionGeometry=visibleOriginal;
     if(m.annotationVisible!==false&&m.observed.source==='source-scoped-ui-state'&&m.observed.batchOriginal===visibleOriginal){observed.batchOriginal=visibleOriginal;if(m.observed.sourceInstructionOriginal===m.text&&typeof m.observed.sourceInstruction==='string'){observed.sourceInstruction=m.observed.sourceInstruction;observed.sourceInstructionOriginal=m.text;}}
     out.observed=observed;}if(m.annotationVisible===false){out.text='';out.label=null;}return out;});
-   return {id:s.id,kind:'image',title:s.title,note:s.note,marks,sha:s.sha,data:s.data,w:s.w,h:s.h,...(s.groupId?{groupId:s.groupId}:{}),...(typeof s.sourceTopicId==='string'&&s.sourceTopicId?{sourceTopicId:s.sourceTopicId}:{}),...(s.sourceFunction?.imageSHA===s.sha&&['source','sourceCommit','title'].every(k=>typeof s.sourceFunction[k]==='string')?{sourceFunction:Object.fromEntries(['source','sourceCommit','title','imageSHA',...(typeof s.sourceFunction.topicGroup==='string'&&/^[a-z0-9-]{1,64}$/.test(s.sourceFunction.topicGroup)?['topicGroup']:[])].map(k=>[k,s.sourceFunction[k]]))}:{}),...(Array.isArray(s.batchSourceNotes)?{batchSourceNotes:clone(s.batchSourceNotes.filter(n=>typeof n?.key==='string'&&typeof n.segment==='string'&&s.note.includes(n.segment)))}:{})};
+   return {id:s.id,kind:'image',title:s.title,note:s.note,marks,sha:s.sha,data:s.data,w:s.w,h:s.h,...(related.has(s.id)?{sourceManual:sourceMeta(s)}:{}),...(s.groupId?{groupId:s.groupId}:{}),...(typeof s.sourceTopicId==='string'&&s.sourceTopicId?{sourceTopicId:s.sourceTopicId}:{}),...(s.sourceFunction?.imageSHA===s.sha&&['source','sourceCommit','title'].every(k=>typeof s.sourceFunction[k]==='string')?{sourceFunction:Object.fromEntries(['source','sourceCommit','title','imageSHA',...(typeof s.sourceFunction.topicGroup==='string'&&/^[a-z0-9-]{1,64}$/.test(s.sourceFunction.topicGroup)?['topicGroup']:[])].map(k=>[k,s.sourceFunction[k]]))}:{}),...(Array.isArray(s.batchSourceNotes)?{batchSourceNotes:clone(s.batchSourceNotes.filter(n=>typeof n?.key==='string'&&typeof n.segment==='string'&&s.note.includes(n.segment)))}:{})};
   });
   const out={version:1,title:doc.title,steps,trash:[]};if(Array.isArray(doc.batchReview))out.batchReview=doc.batchReview.map(r=>({...Object.fromEntries(['key','basis','kind','beforeId','afterId','status','action','result','source','sourceCommit','topicTitle','knowledge'].filter(k=>r[k]!==undefined).map(k=>[k,k==='status'&&r[k]==='memory-confirmed'?'evidence-draft':clone(r[k])])),...(r.presentation?.schema==='source-presentation-v1'?{presentation:Object.fromEntries(['schema','kind','group','keep','action','result','omitStatus'].filter(k=>typeof r.presentation[k]==='string'||typeof r.presentation[k]==='boolean').map(k=>[k,r.presentation[k]]))}:{})}));if(Array.isArray(doc.topicDrafts))out.topicDrafts=clone(doc.topicDrafts);return out;
  }
@@ -59,8 +80,8 @@
   const json=decode(from64(payload));if(!hex(sha)||await digest(json)!==sha)throw Error('回匯來源校驗失敗');
   const manifest=JSON.parse(json);if(manifest.schema!==schema||manifest.format!==format||!/[a-z0-9]{6,32}/u.test(manifest.exportId)||!manifest.refs||typeof manifest.refs!=='object'||Array.isArray(manifest.refs))throw Error('回匯來源格式不符');
   const doc=validateDoc?validateDoc(manifest.sourceDoc):manifest.sourceDoc;if(!Array.isArray(doc.steps))throw Error('回匯原稿格式不符');
-  for(const s of doc.steps){if(s.kind==='text')continue;if(!hex(s.sha)||typeof s.data!=='string'||!/^data:image\/(png|jpeg|webp);base64,/u.test(s.data)||await digest(from64(s.data.split(',')[1]))!==s.sha)throw Error('回匯原圖校驗不一致');}
-  for(const [key,r] of Object.entries(manifest.refs)){if(!key.startsWith('SOPRT_'+manifest.exportId+'_')||!types.has(r?.kind)||r.stepId&&!doc.steps.some(s=>s.id===r.stepId))throw Error('回匯物件來源不符');if(r.imageSHA&&!doc.steps.some(s=>s.id===r.stepId&&s.sha===r.imageSHA))throw Error('回匯圖片來源不符');if(r.emittedSHA&&!hex(r.emittedSHA))throw Error('回匯圖片版本不符');}
+  for(const s of doc.steps){if(s.sourceManual?.visualReference)sharedSourceBinding(doc,s);if(s.kind==='text')continue;if(!hex(s.sha)||typeof s.data!=='string'||!/^data:image\/(png|jpeg|webp);base64,/u.test(s.data)||await digest(from64(s.data.split(',')[1]))!==s.sha)throw Error('回匯原圖校驗不一致');}
+  for(const [key,r] of Object.entries(manifest.refs)){if(!key.startsWith('SOPRT_'+manifest.exportId+'_')||!types.has(r?.kind)||r.stepId&&!doc.steps.some(s=>s.id===r.stepId))throw Error('回匯物件來源不符');if(r.imageSHA&&!doc.steps.some(s=>s.id===r.stepId&&sourceImageSHA(s)===r.imageSHA))throw Error('回匯圖片來源不符');if(r.emittedSHA&&!hex(r.emittedSHA))throw Error('回匯圖片版本不符');}
   return {...manifest,sourceDoc:doc};
  }
  function relativeRect(shape,media){
@@ -135,7 +156,7 @@
   const indexed=new Map();for(const o of objects){if(!indexed.has(o.name))indexed.set(o.name,[]);indexed.get(o.name).push(o);}
   const one=name=>indexed.get(name)?.length===1?indexed.get(name)[0]:null,proof=new Map(),verifiedSteps=new Set(),changes=[],held=[];let unchanged=0;
   for(const [name,meta] of Object.entries(manifest.refs)){if(meta.kind!=='media')continue;const o=one(name);if(o?.kind==='media'&&!o.grouped&&o.imageSHA===(meta.emittedSHA||meta.imageSHA)){proof.set(name,o);verifiedSteps.add(meta.stepId);unchanged++;}else held.push({name,kind:'media',meta,reason:'圖片已更換、重編碼、刪除或重複識別；未能確認原圖'});}
-  function source(meta){if(meta.mediaRef&&!proof.has(meta.mediaRef))return false;const ids=meta.imageIds||[meta.stepId].filter(Boolean),required=ids.filter(id=>manifest.sourceDoc.steps.some(s=>s.id===id&&s.kind!=='text'));return required.every(id=>verifiedSteps.has(id));}
+  function source(meta){if(meta.mediaRef&&!proof.has(meta.mediaRef))return false;const ids=meta.imageIds||[meta.stepId].filter(Boolean),required=ids.filter(id=>manifest.sourceDoc.steps.some(s=>s.id===id&&sourceImageSHA(s)));return required.every(id=>verifiedSteps.has(id));}
   const add=(name,meta,before,after,kind=meta.kind)=>changes.push({name,kind,meta,before,after,authority:'verified-source-revision'});
   for(const [name,meta] of Object.entries(manifest.refs)){
    if(meta.kind==='media')continue;const o=one(name);if(!o){held.push({name,kind:meta.kind,meta,reason:'原物件缺失或有重複識別；不自動刪除原內容'});continue;}

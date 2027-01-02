@@ -91,6 +91,11 @@
   // The same native source command projection serves direct API exports and
   // the UI's concise/appendix choices; the editable source note stays intact.
   if(C.sourceProcedurePresentationNote)doc={...doc,steps:doc.steps.map(s=>{const note=C.sourceProcedurePresentationNote(s);return note===s.note?s:{...s,note};})};
+  if(roundtrip&&doc.steps.some(s=>s.sourceManual?.visualReference)){
+   const M=g.SopManualPdfDraft||(typeof module==='object'&&module.exports?require('./manual-pdf-draft.js'):null);
+   if(!M)throw Error('原廠共用原圖回匯功能尚未載入');
+   doc=M.exportProjection(doc,{includeAppendix:true});
+  }
   if(roundtrip&&['pptx','docx'].includes(format)){
    const R=g.SopOfficeRoundtrip,T=g.SopTopicLayout;if(!R||!T)throw Error('回匯功能尚未載入');
    const prepared={...doc,topicDrafts:T.draftTopics(doc)},registry=R.createRegistry(prepared,format,registryId?{id:registryId}:{});

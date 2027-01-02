@@ -79,3 +79,57 @@ test('reversible source registry retains visible source-function and topic prese
  const d={...doc,steps:[{...image,sourceFunction,sourceTopicId:'reverse',ocrReading:{secret:'PRIVATE OCR'},marks:[visible,hidden,edited]}],batchReview:[{key:'case',basis:'generic-v2:end',kind:'generic',status:'evidence-draft',action:'按查詢',result:'顯示資料',presentation:{schema:'source-presentation-v1',kind:'execution',group:'query',keep:'both',secret:'PRIVATE PRESENTATION'}}]};
  const source=R.createRegistry(d,'pptx',{id:'sourcefunctions'}).snapshot().sourceDoc,s=source.steps[0];assert.equal(s.sourceTopicId,'reverse');assert.deepEqual(s.sourceFunction,{source:'known-visible-function',sourceCommit:'exact-current',title:'反查紙帶',imageSHA:hash});assert.equal(s.marks[0].observed.functionInstruction,visible.observed.functionInstruction);assert.equal(s.marks[1].observed.functionInstruction,undefined);assert.equal(s.marks[2].observed.functionInstruction,undefined);assert.equal(source.batchReview[0].presentation.group,'query');assert.doesNotMatch(JSON.stringify(source),/PRIVATE|HIDDEN/);
 });
+
+test('native Office shared source figure reopens with one durable image and separate edited occurrence/owner mark',async()=>{
+ const M=require('../manual-pdf-draft.js'),O=require('../office-export.js'),T=require('../topic-layout.js'),vm=require('node:vm');
+ const h=x=>crypto.createHash('sha256').update(x).digest('hex'),source=h('exact-reviewed-source'),original=h('original-page'),ownerA=h('action-A'),ownerB=h('action-B');
+ const load=(filename,id)=>{const b=fs.readFileSync(filename);return {id,kind:'image',title:id,note:'',marks:[],sha:h(b),w:b.readUInt32BE(16),h:b.readUInt32BE(20),data:'data:image/png;base64,'+b.toString('base64')};};
+ const a=load('tests/fixtures/hybrid-unseen-public/before.png','owner-a'),b=load('tests/fixtures/hybrid-unseen-public/after.png','owner-b'),asset=load('tests/fixtures/context-desktop-main-start-01.png','source-figure');
+ const base={sourceSHA:source,sourceId:'reviewed-fixture',sourceOnly:true,operationAuthority:false,automaticStore:false};
+ for(const [s,n,owner,g] of [[a,'6.3.3',ownerA,'group-a'],[b,'6.3.4',ownerB,'group-b']]){s.groupId=g;s.title='原文步驟 '+n;s.sourceManual={...base,kind:'procedure',number:n,ownerSourceSHA:owner,page:3};}
+ b.marks=[{id:'owner-mark',kind:'box',rect:{x:.1,y:.1,w:.3,h:.15},text:'原始紅字',label:{x:.45,y:.1,w:.3,h:.15,safe:true}}];
+ asset.groupId=a.groupId;asset.title='原廠圖3';asset.note='第一項原圖說明';const pixels={x:12,y:15,w:asset.w,h:asset.h};
+ asset.sourceManual={...base,kind:'procedure-photo',number:'6.3.3',ownerSourceSHA:ownerA,procedureStepId:a.id,page:5,originalPageSHA:original,imageSHA:asset.sha,pixelRect:pixels};
+ const alias={id:'source-figure-b',kind:'text',title:'原廠圖3',note:'第二項原圖說明',marks:[],sourceManual:{...asset.sourceManual,number:'6.3.4',ownerSourceSHA:ownerB,procedureStepId:b.id,visualReference:{assetStepId:asset.id,procedureStepId:b.id,width:asset.w,height:asset.h}}};
+ const durable={version:1,title:'共用原圖回匯',steps:[a,asset,b,alias],trash:[]},projected=M.exportProjection(C.validate(durable),{includeAppendix:true});
+ assert.equal(projected.steps.find(s=>s.id===alias.id).sha,asset.sha);
+ assert.throws(()=>C.validate(projected),/重複的截圖/);
+ const old={R:global.SopOfficeRoundtrip,T:global.SopTopicLayout,measure:T.browserMeasure};global.SopOfficeRoundtrip=R;global.SopTopicLayout=T;T.browserMeasure=(t,w)=>Math.max(1,Math.ceil(String(t).length/(w/10)))*20;
+ try{
+  const sandbox={JSZip:Zip,console,TextEncoder,TextDecoder,Buffer,setTimeout,clearTimeout,Promise,process};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require.resolve('../vendor/pptxgen.min.js'),'utf8'),sandbox,{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
+  const raw=await O.generate('pptx',projected,{C,Zip,Pptx:sandbox.PptxGenJS,roundtrip:true,registryId:'alias123'}),z=await Zip.loadAsync(raw),manifest=await R.readManifest(z,'pptx',C.validate);
+  assert.equal(manifest.sourceDoc.steps.filter(s=>s.sha===asset.sha).length,1);const stored=manifest.sourceDoc.steps.find(s=>s.id===alias.id);assert.equal(stored.kind,'text');assert.equal(stored.data,undefined);assert.equal(stored.sourceManual.visualReference.assetStepId,asset.id);assert.equal(stored.sourceManual.ownerSourceSHA,ownerB);assert.equal(manifest.sourceDoc.steps.find(s=>s.id===a.id).sourceManual.ownerSourceSHA,ownerA);assert.equal(manifest.sourceDoc.steps.find(s=>s.id===b.id).sourceManual.ownerSourceSHA,ownerB);
+  const refs=Object.entries(manifest.refs),find=(kind,id)=>refs.find(([,x])=>x.kind===kind&&x.stepId===id),aliasMedia=find('media',alias.id),mainMedia=find('media',asset.id),aliasNote=find('step-note',alias.id),mark=find('mark-label',b.id);
+  assert.ok(aliasMedia&&mainMedia&&aliasNote&&mark,'actual native object registry covers both photo occurrences and independent edits');
+  const names=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)),xmls=await Promise.all(names.map(n=>z.file(n).async('string')));
+  assert.ok(xmls.some(x=>x.includes(aliasMedia[0])));assert.ok(xmls.some(x=>x.includes(mainMedia[0])));assert.ok(xmls.some(x=>x.includes(aliasNote[0])));assert.ok(xmls.some(x=>x.includes(mark[0])));
+  // Change actual generated native text objects, then reopen the edited
+  // ZIP and retrieve its unchanged media bytes and edited object text.
+  // The Node harness uses exact names/relationships in our native output;
+  // browser DOM extraction remains the existing independently tested parser.
+  const targetText=new Map([[aliasNote[0],'第二項獨立修改'],[mark[0],mark[1].baseline.replace(mark[1].value,'第二項紅字修訂')]]);
+  for(const file of names){let native=await z.file(file).async('string');for(const [name,text] of targetText){const objects=[...native.matchAll(/<p:sp>[^]*?<\/p:sp>/gu)],object=objects.find(m=>m[0].includes('name="'+name+'"'));if(object){const changed=object[0].replace(/<a:t>[^]*?<\/a:t>/u,'<a:t>'+text+'</a:t>');assert.notEqual(changed,object[0]);native=native.replace(object[0],changed);}}z.file(file,native);}
+  const edited=await z.generateAsync({type:'uint8array'}),readback=await Zip.loadAsync(edited),nativeManifest=await R.readManifest(readback,'pptx',C.validate),facts=[];
+  for(const file of names){const native=await readback.file(file).async('string'),rels=await readback.file(file.replace('slides/','slides/_rels/')+'.rels').async('string');
+   for(const m of native.matchAll(/<p:pic>[^]*?<\/p:pic>/gu)){const name=m[0].match(/<p:cNvPr[^>]*name="([^"]+)"/u)?.[1],embed=m[0].match(/r:embed="([^"]+)"/u)?.[1];if(!name||!embed||!nativeManifest.refs[name])continue;const rel=[...rels.matchAll(/<Relationship\b[^>]*\/>/gu)].find(x=>x[0].includes('Id="'+embed+'"')),target=rel?.[0].match(/Target="([^"]+)"/u)?.[1];assert.ok(target);const filename=require('node:path').posix.normalize(require('node:path').posix.join('ppt/slides',target));facts.push({name,kind:'media',imageSHA:h(await readback.file(filename).async('nodebuffer'))});}
+   for(const m of native.matchAll(/<p:sp>[^]*?<\/p:sp>/gu)){const name=m[0].match(/<p:cNvPr[^>]*name="([^"]+)"/u)?.[1];if(!targetText.has(name))continue;const text=[...m[0].matchAll(/<a:t>([^]*?)<\/a:t>/gu)].map(x=>x[1]).join('');assert.equal(text,targetText.get(name));facts.push({name,kind:'shape',text});}
+  }
+  assert.ok(facts.some(x=>x.name===aliasMedia[0]&&x.imageSHA===asset.sha));assert.ok(facts.some(x=>x.name===mainMedia[0]&&x.imageSHA===asset.sha));
+  const review=R.diffObjects(nativeManifest,facts),revised=R.applyReviewed(review,[aliasNote[0],mark[0]],true);C.validate(revised);
+  assert.equal(revised.steps.find(s=>s.id===alias.id).note,'第二項獨立修改');assert.equal(revised.steps.find(s=>s.id===asset.id).note,'第一項原圖說明');assert.equal(revised.steps.find(s=>s.id===b.id).marks[0].text,'第二項紅字修訂');assert.equal(revised.steps.filter(s=>s.sha===asset.sha).length,1);
+  const reopened=M.exportProjection(revised,{includeAppendix:true});assert.equal(reopened.steps.find(s=>s.id===alias.id).data,asset.data);assert.equal(reopened.steps.find(s=>s.id===alias.id).note,'第二項獨立修改');
+  const wrong=facts.map(x=>x.name===aliasMedia[0]?{...x,imageSHA:h('different')}:x),held=R.diffObjects(manifest,wrong);assert.ok(!held.changes.some(x=>x.name===aliasNote[0]));assert.ok(held.changes.some(x=>x.name===mark[0]));
+  const forged=C.copy(projected);forged.steps.find(s=>s.id===alias.id).sourceVisualReference.assetStepId=b.id;assert.throws(()=>R.createRegistry(forged,'pptx',{id:'alias123'}),/共用原圖/);
+  // Direct durable DOCX re-export uses the same alias normalization and
+  // real editable native Word tags, without another source/OCR pass.
+  const word=await O.generate('docx',durable,{C,Zip,roundtrip:true,registryId:'aliasword',renderImage:async s=>({data:s.data,w:s.w,h:s.h,sourceWidth:s.w})}),wz=await Zip.loadAsync(word),wm=await R.readManifest(wz,'docx',C.validate);
+  assert.equal(wm.sourceDoc.steps.filter(s=>s.sha===asset.sha).length,1);
+  const wn=Object.entries(wm.refs).find(([,x])=>x.kind==='step-note'&&x.stepId===alias.id);
+  assert.ok(wn);let wx=await wz.file('word/document.xml').async('string');const tag=[...wx.matchAll(/<w:sdt>[^]*?<\/w:sdt>/gu)].find(m=>m[0].includes(wn[0]));assert.ok(tag);const changed=tag[0].replace(/<w:t(?: [^>]*)?>[^]*?<\/w:t>/u,'<w:t>Word獨立修改</w:t>');assert.notEqual(changed,tag[0]);wz.file('word/document.xml',wx.replace(tag[0],changed));
+  const wr=await Zip.loadAsync(await wz.generateAsync({type:'uint8array'})),manifestWord=await R.readManifest(wr,'docx',C.validate),wordXml=await wr.file('word/document.xml').async('string'),wordRels=await wr.file('word/_rels/document.xml.rels').async('string'),wordFacts=[];
+  for(const m of wordXml.matchAll(/<w:drawing>[^]*?<\/w:drawing>/gu)){const name=m[0].match(/<wp:docPr[^>]*name="([^"]+)"/u)?.[1],id=m[0].match(/r:embed="([^"]+)"/u)?.[1];if(!name||!id||!manifestWord.refs[name])continue;const rel=[...wordRels.matchAll(/<Relationship\b[^>]*\/>/gu)].find(x=>x[0].includes('Id="'+id+'"')),target=rel?.[0].match(/Target="([^"]+)"/u)?.[1];assert.ok(target);wordFacts.push({name,kind:'media',imageSHA:h(await wr.file('word/'+target).async('nodebuffer'))});}
+  const wt=[...wordXml.matchAll(/<w:sdt>[^]*?<\/w:sdt>/gu)].find(m=>m[0].includes(wn[0]));assert.ok(wt);wordFacts.push({name:wn[0],kind:'shape',text:wt[0].match(/<w:t(?: [^>]*)?>([^]*?)<\/w:t>/u)[1]});
+  const wordReview=R.diffObjects(manifestWord,wordFacts),wordRevised=R.applyReviewed(wordReview,[wn[0]],true);C.validate(wordRevised);assert.equal(wordRevised.steps.find(s=>s.id===alias.id).note,'Word獨立修改');assert.equal(wordRevised.steps.find(s=>s.id===asset.id).note,'第一項原圖說明');assert.equal(wordRevised.steps.filter(s=>s.sha===asset.sha).length,1);
+
+ }finally{global.SopOfficeRoundtrip=old.R;global.SopTopicLayout=old.T;T.browserMeasure=old.measure;}
+});
