@@ -227,7 +227,9 @@ test('Fo14 p2 bucket-lid note adds one exact current source concept, never an op
  assert.deepEqual(r.sourceOrigin.members[0].rawNativeIndices,[64,66,67]);assert.equal(r.sourceOrigin.sourceOnly,true);
  assert.equal(r.operationAuthority,false);assert.equal(r.step,null);assert.ok(r.roles.every(x=>x.kind==='condition'||x.kind==='result'));
  const lookup=K.createLookup(I,L);assert.ok(lookup.browse({sourceId:'foamtec-14',query:'防止液體溢漏'}).items.some(x=>x.page===2&&x.ordinal===18&&!x.operationAuthority));
- const draft=require('../builtin-manual-pdf-source-drafts.json').documents.find(d=>d.id==='foamtec-14').pages[1];
- assert.equal(draft.rows.find(x=>x.ordinal===18).targetSHA,r.translationSHA256);assert.equal(draft.heldCount,1,'other incomplete source remains held');
+ const catalog=require('../builtin-manual-pdf-source-drafts.json'),draft=catalog.documents.find(d=>d.id==='foamtec-14').pages[1];
+ assert.equal(draft.rows.find(x=>x.ordinal===18).targetSHA,r.translationSHA256);
+ const later=catalog.referenceProjectionFollowups.find(x=>x.actualComparisonJournalSHA==='5e01b77a8b68630e1584cff830c1d99ee69c58503d8a3429968ccd168b59c67e').scopes.find(s=>s.sourceId==='foamtec-14'&&s.page===2);
+ assert.equal(later.priorHeldCount,1,'historical bucket-lid increment did not itself approve another source');assert.equal(later.addedOrdinals.length,1);assert.equal(draft.heldCount,0);assert.equal(later.sourceGroups[0].positiveDefaultEligible,true);assert.ok(later.sourceGroups[0].actualProof);assert.notEqual(later.addedOrdinals[0],18);
  assert.equal(r.source,undefined);assert.equal(r.translation,undefined);
 });
