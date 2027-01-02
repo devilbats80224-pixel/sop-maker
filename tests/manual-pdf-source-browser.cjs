@@ -11,6 +11,17 @@ function pdf(){
  try{for(const engine of [chromium,webkit]){const browser=await engine.launch();try{
   const page=await browser.newPage({acceptDownloads:true}),requests=[],outside=[];await page.route('**/*',route=>{const u=route.request().url();requests.push(u);if(!u.startsWith(url)&&!u.startsWith('data:')&&!u.startsWith('blob:')){outside.push(u);return route.abort();}return route.continue();});await page.goto(url);await page.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('本機'));
   assert.equal(requests.some(u=>u.includes('pdfjs-dist/')),false,'PDF library not necessary before PDF input');
+  // Exact shipped catalogue via the SAME default loader used by real open().
+  // Do not upload a private manual or add a fictitious approved source.
+  const shipped=JSON.parse(fs.readFileSync(path.join(root,'builtin-manual-pdf-source-drafts.json'))),fo11=shipped.documents.find(d=>d.id==='foamtec-11');
+  const current=await page.evaluate(async({sourceSHA,bytes,pages})=>{
+   const M=globalThis.SopManualPdfDraft,cat=await M.loadCatalog(),known=cat.lookup(sourceSHA,bytes,pages);
+   return {id:known?.id,target:cat.page(known,1).rows.find(r=>r.ordinal===29)?.translation,foreign:cat.lookup('f'.repeat(64),bytes,pages),wrongBytes:cat.lookup(sourceSHA,bytes+1,pages)};
+  },{sourceSHA:fo11.sourceSHA,bytes:fo11.bytes,pages:fo11.pages.length});
+  assert.deepEqual(current,{id:'foamtec-11',target:'HT1700 及 HT1701',foreign:null,wrongBytes:null});
+  assert.equal(shipped.documents.length,51);assert.equal(shipped.documents.reduce((n,d)=>n+d.pages.length,0),384);
+  assert.ok(requests.some(u=>u.endsWith('builtin-manual-pdf-source-drafts.json')));
+
   await page.locator('#files').setInputFiles({name:'source-reference.pdf',mimeType:'application/pdf',buffer:pdf()});
   await page.waitForFunction(()=>document.querySelector('#note').value.includes('REFERENCE ONLY')&&document.querySelector('#shot').naturalWidth>0);
   assert.match(await page.locator('#note').inputValue(),/未核對的 PDF 原文參考/);
