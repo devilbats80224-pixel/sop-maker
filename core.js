@@ -601,7 +601,7 @@
   const translatorSnapshot=typeof module!=='undefined'&&module.exports?require('./translator-lexicon.js'):g.SopTranslatorLexicon;
   const translatorGroups=translatorSnapshot?.schema==='public-translator-dictionary-v1'?translatorSnapshot.groups:[];
   const translatorBySource=new Map();for(const group of translatorGroups){const key=termKey(group.source),list=translatorBySource.get(key)??[];list.push(group);translatorBySource.set(key,list);}
-  function sharedTranslatorTerm(label){const groups=translatorBySource.get(termKey(label))??[];if(new Set(groups.map(g=>g.target)).size!==1)return null;const pair=groups.find(g=>g.records.some(r=>r.kind==='glossary'&&r.processes.includes('通用')));return pair?{source:pair.source,target:pair.target,scope:'正式翻譯詞庫／通用',origin:'translator-public-shared'}:null;}
+  function sharedTranslatorTerm(label){if(g.SopApprovedSemanticBridge){const approved=g.SopApprovedSemanticBridge.current?.generalTerm(label,{disabledKeys:g.SopApprovedSemanticBridge.disabledKeys});return approved?{source:approved.source,target:approved.target,scope:'共用已核准原生詞義／通用',origin:'translator-public-shared'}:null;}const groups=translatorBySource.get(termKey(label))??[];if(new Set(groups.map(g=>g.target)).size!==1)return null;const pair=groups.find(g=>g.records.some(r=>r.kind==='glossary'&&r.processes.includes('通用')));return pair?{source:pair.source,target:pair.target,scope:'正式翻譯詞庫／通用',origin:'translator-public-shared'}:null;}
   const sopExtras=uiTerms.filter(r=>!translatorGroups.some(g=>termKey(g.source)===termKey(r.source)&&g.target===r.target));
   function termFor(label,rows=[]){
     const k=termKey(label);if(!k)return null;
@@ -618,13 +618,13 @@
   // a term from a substring or alter the resolver's scope/override rules.
   function lexiconPage(local=[],query='',page=0,process='all'){
     const fold=v=>String(v??'').normalize('NFKC').toLowerCase(),whole=fold(query).trim(),words=whole.split(/\s+/u).filter(Boolean),matches=row=>(process==='all'||row.processes.includes(process))&&words.every(w=>fold([row.source,row.target,row.context,row.url,...row.processes].join(' ')).includes(w));
-    const sourceGroups=translatorGroups.filter(pair=>pair.records.some(r=>matches({...r,source:pair.source,target:pair.target}))).map(pair=>({...pair,origin:'內建',status:'',scope:pair.summary.join('、')}));
-    const extras=[...sopExtras.map(row=>({row,origin:'內建',processes:['通用']})),...local.map(row=>({row,origin:row.origin==='user-selected'?'本機':'匯入',processes:['未分類']}))].filter(({row,processes})=>matches({...row,context:row.scope,processes})).map(({row,origin,processes})=>({...row,origin,rawOrigin:row.origin,processes,summary:[row.scope],records:[]}));
+    const approved=g.SopApprovedSemanticBridge?.current,activeGroups=approved?.lexiconGroups||translatorGroups,activeExtras=uiTerms.filter(r=>!activeGroups.some(g=>termKey(g.source)===termKey(r.source)&&g.target===r.target));const sourceGroups=activeGroups.filter(pair=>pair.records.some(r=>matches({...r,source:pair.source,target:pair.target}))).map(pair=>({...pair,origin:'內建',status:'',scope:pair.summary.join('、')}));
+    const extras=[...activeExtras.map(row=>({row,origin:'內建',processes:['通用']})),...local.map(row=>({row,origin:row.origin==='user-selected'?'本機':'匯入',processes:['未分類']}))].filter(({row,processes})=>matches({...row,context:row.scope,processes})).map(({row,origin,processes})=>({...row,origin,rawOrigin:row.origin,processes,summary:[row.scope],records:[]}));
     const rank=r=>!whole?0:fold(r.source)===whole||fold(r.target)===whole?0:fold(r.source).startsWith(whole)||fold(r.target).startsWith(whole)?1:2;
     const all=[...sourceGroups,...extras].sort((a,b)=>rank(a)-rank(b)||a.source.localeCompare(b.source,'en')||a.target.localeCompare(b.target,'zh-Hant'));
     const pages=Math.max(1,Math.ceil(all.length/12)),index=clamp(Math.trunc(Number(page)||0),0,pages-1);
     const rows=all.slice(index*12,index*12+12).map(row=>{const active=termFor(row.source,local),same=active?.target===row.target&&(row.rawOrigin?active.origin===row.rawOrigin:true),contextOnly=(row.origin==='匯入'&&row.rawOrigin!=='user-selected')||(row.records?.length&&!row.records.some(r=>r.kind==='glossary'&&r.processes.includes('通用')));return {...row,status:row.origin+'・'+(same?applicableTerm(active)?'目前使用':'適用範圍待核對':contextOnly?'適用範圍待核對':active?'未套用':'比對待核對')};});
-    return {translatorCount:translatorGroups.length,builtinCount:translatorGroups.length+sopExtras.length,sopExtraCount:sopExtras.length,localCount:local.length,count:all.length,page:index,pages,rows,sourceCommit:translatorSnapshot?.commit??null};
+    return {translatorCount:activeGroups.length,builtinCount:activeGroups.length+activeExtras.length,sopExtraCount:activeExtras.length,localCount:local.length,count:all.length,page:index,pages,rows,sourceCommit:approved?.translatorCommit??translatorSnapshot?.commit??null};
   }
   const targetRoles=new Set(['button','link','text-entry','select','checkbox','radio','file','other']);
   function describeTarget(t,rows=[]){
