@@ -16501,6 +16501,116 @@
       "cropRGBSHA": "e52e1265a609d27b3b87f9219f15577670765bdf6673bfed56a45aaf8ccb1a41",
       "teachingIcon": true,
       "evidenceSHA": "5ddfa2c59612bf32b30ca207c69e304867e3757c37b71e825567db9280d6bc89"
+    },
+    {
+      "sourceId": "yale-kla-p7",
+      "edition": "74d40a3588a7d5680a89357920155c187bb904dede174113593b8ba2abbe0a7c",
+      "page": 5,
+      "nativeSourceSHA": "91505c0c85cd8702412cb237980af1903964504e2c53f72a8aa8e5eced5085b2",
+      "sourceInventorySHA": "a487124c52f96174622a969c81964cece87e3a7e04ae9896098c34cf606910a3",
+      "sourceGeometrySHA": "03894a167c7a854188a3069bcf9e535beb5ead540e57d50796ab6a138d5f76f9",
+      "originalPageSHA": "af1bc5d817df4409699771f8bd8ca1b8946db5644ca47dd15a4f1e55c8090d79",
+      "ownerSourceSHA": "18a7262a33241ee957411481ed11258073414affee77cf97e0f87fba9c69d2d2",
+      "number": "5.",
+      "action": {
+        "ordinal": 14,
+        "sourceSHA": "919c3d45433c319ae344feaf7e6c3914a7a1aa47bc45e9c4391635475e94b9f0",
+        "targetSHA": "0b08a3b1132a397924524051fb58ff4ee6ebfd1b76d820e2606578ad84941543",
+        "evidenceSHA": "5f0d996fa2315f46a2d76a367fbe209885ce6984bafeaf931b071736011eddbd"
+      },
+      "observationSHA": "a703b5eb846ea4f0c1afe53408cd11678690a63205bf0b7aeeb9839ec3949ec3",
+      "sourceCaption": "若探針未高於樣品最高處，使用上升按鈕至安全高度。",
+      "schema": "exact-current-original-ui-context-v1",
+      "operatorIndex": 535,
+      "assetSHA": "537da4b064bc1be021e3fc42063f5712074485c99c2fe8091cd37e19ae1e4d3d",
+      "decodedRGBASHA": "27b3c66b44a9ae577e56f85882b56b17dd4ba21e6cd1e3a9a0da023142978242",
+      "sourceAssetDimensions": [
+        26,
+        25
+      ],
+      "rect": [
+        0.38572623055555555,
+        0.24282135618686868,
+        0.021411944771241843,
+        0.015909704545454605
+      ],
+      "visibleLabel": {
+        "source": "ELEV",
+        "target": "上升",
+        "sourceBox": [
+          0,
+          0,
+          26,
+          25
+        ],
+        "sourceCropSHA": "f19c6b203dcfe3c89a244e6ef79aad23b47c0d232e1d096823c976bf58d912ae",
+        "rect": [
+          0.38572623055555555,
+          0.24282135618686868,
+          0.021411944771241843,
+          0.015909704545454605
+        ],
+        "sourceSHA": "5ec651b4f0b06af4a6d8baa090a6b818a7a6c866d0a63ec6be0995577d3d5828",
+        "targetSHA": "13a33ae5bd1ea1b383fff45f042320b3b60d29d3ca15de9bf8900642f3c5576d",
+        "sourcePagePixelBox": [
+          357,
+          291,
+          378,
+          311
+        ],
+        "sourcePageCropRGBSHA": "a4a223cb7a6ded8ade67242fb8b6b623963e5af6f75a5829a5a814ee0464732a",
+        "instructionText": "若沒有，按下上升（Elevate Up）",
+        "instructionSHA": "61d360aaf178f1b1756ac37f0b563723586b6d0eb7b197f5d53e4c078ea25678",
+        "targetRegion": {
+          "role": "source-verified-ui-control",
+          "observedValue": "ELEV",
+          "sourceAssetSHA": "537da4b064bc1be021e3fc42063f5712074485c99c2fe8091cd37e19ae1e4d3d",
+          "rowHeaderSource": "ELEV",
+          "rowHeaderSourceCropSHA": "f19c6b203dcfe3c89a244e6ef79aad23b47c0d232e1d096823c976bf58d912ae",
+          "rowHeaderSourceBox": [
+            0,
+            0,
+            26,
+            25
+          ],
+          "sourceBox": [
+            0,
+            0,
+            26,
+            25
+          ],
+          "sourceCropRGBSHA": "f19c6b203dcfe3c89a244e6ef79aad23b47c0d232e1d096823c976bf58d912ae",
+          "rect": [
+            0.38572623055555555,
+            0.24282135618686868,
+            0.021411944771241843,
+            0.015909704545454605
+          ],
+          "sourcePagePixelBox": [
+            357,
+            291,
+            378,
+            311
+          ],
+          "sourcePageCropRGBSHA": "a4a223cb7a6ded8ade67242fb8b6b623963e5af6f75a5829a5a814ee0464732a"
+        }
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        357,
+        291,
+        378,
+        311
+      ],
+      "cropRGBSHA": "a4a223cb7a6ded8ade67242fb8b6b623963e5af6f75a5829a5a814ee0464732a",
+      "teachingIcon": true,
+      "evidenceSHA": "e21e4827547b8fe7776aaddf2100eb02d7c0cbdfdff815f40c3df13f13bf5f78"
     }
   ]
 }
