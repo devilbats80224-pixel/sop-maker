@@ -1,0 +1,3496 @@
+[
+  {
+    "lane": "desktop",
+    "sha": "40c1db47a72aa93f29ff9cf2f9d7f8f7c3e271105132384f1de8eb1526c012b2",
+    "sourceState": "desktop-word-selected.png",
+    "before": {
+      "sha": "40c1db47a72aa93f29ff9cf2f9d7f8f7c3e271105132384f1de8eb1526c012b2",
+      "w": 1280,
+      "h": 1000,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "13baa0fe-c805-49e6-a432-46f5d718eb64",
+          "rect": {
+            "x": 0.65009765625,
+            "y": 0.004,
+            "w": 0.0828125,
+            "h": 0.032
+          },
+          "text": "翻譯選取文字",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.5372851562500001,
+            "y": 0.044512,
+            "w": 0.30843750000000003,
+            "h": 0.06848000000000001,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "翻譯選取文字",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "40c1db47a72aa93f29ff9cf2f9d7f8f7c3e271105132384f1de8eb1526c012b2:ui-function-v1:sop-browser-full-desktop-current-office-readable-candidate:sop-browser-desktop-017:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-full-desktop-current-office-readable-candidate/sop-browser-desktop-017",
+            "sourceCommit": "3f586888e24d43213da039cd4cdfa485c77047f3",
+            "functionInstruction": "先反白選取英文中的 Recovery Time，再按上方翻譯選取文字。此功能只處理選取的文字。",
+            "functionOriginal": "翻譯選取文字",
+            "functionImageSHA": "40c1db47a72aa93f29ff9cf2f9d7f8f7c3e271105132384f1de8eb1526c012b2",
+            "functionGeometry": "{\"text\":\"翻譯選取文字\",\"rect\":{\"x\":0.65009765625,\"y\":0.004,\"w\":0.0828125,\"h\":0.032},\"label\":{\"x\":0.5372851562500001,\"y\":0.044512,\"w\":0.30843750000000003,\"h\":0.06848000000000001,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-full-desktop-current-office-readable-candidate/sop-browser-desktop-017",
+        "sourceCommit": "3f586888e24d43213da039cd4cdfa485c77047f3",
+        "title": "選取英文做本機詞組翻譯",
+        "imageSHA": "40c1db47a72aa93f29ff9cf2f9d7f8f7c3e271105132384f1de8eb1526c012b2",
+        "protectedRegions": [
+          {
+            "x": 0.65009765625,
+            "y": 0.004,
+            "w": 0.0828125,
+            "h": 0.032
+          },
+          {
+            "x": 0.15234375,
+            "y": 0.252,
+            "w": 0.16953125,
+            "h": 0.019
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "essentialRegions": [
+            {
+              "x": 0.65009765625,
+              "y": 0.004,
+              "w": 0.0828125,
+              "h": 0.032
+            },
+            {
+              "x": 0.15234375,
+              "y": 0.252,
+              "w": 0.16953125,
+              "h": 0.019
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "翻譯選取文字",
+            "rect": {
+              "x": 0.65009765625,
+              "y": 0.004,
+              "w": 0.0828125,
+              "h": 0.032
+            },
+            "instruction": "先反白選取英文中的 Recovery Time，再按上方翻譯選取文字。此功能只處理選取的文字。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-desktop-06-selected"
+      }
+    },
+    "after": {
+      "sha": "40c1db47a72aa93f29ff9cf2f9d7f8f7c3e271105132384f1de8eb1526c012b2",
+      "w": 1280,
+      "h": 1000,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "90dab609-8a1a-4bb1-9e87-cb25f545e634",
+          "rect": {
+            "x": 0.17734375,
+            "y": 0.249,
+            "w": 0.0796875,
+            "h": 0.026
+          },
+          "text": "選取英文",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.09796874999999997,
+            "y": 0.172008,
+            "w": 0.23843750000000002,
+            "h": 0.06848000000000001,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "選取英文",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "40c1db47a72aa93f29ff9cf2f9d7f8f7c3e271105132384f1de8eb1526c012b2:ui-function-v1:sop-browser-full-desktop-current-office-readable-candidate:sop-browser-desktop-017:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "sop-browser-full-desktop-current-office-readable-candidate/sop-browser-desktop-017",
+            "sourceCommit": "3f586888e24d43213da039cd4cdfa485c77047f3",
+            "functionInstruction": "先反白選取同一段中的 Recovery Time。",
+            "functionOriginal": "選取英文",
+            "functionImageSHA": "40c1db47a72aa93f29ff9cf2f9d7f8f7c3e271105132384f1de8eb1526c012b2",
+            "functionGeometry": "{\"text\":\"選取英文\",\"rect\":{\"x\":0.17734375,\"y\":0.249,\"w\":0.0796875,\"h\":0.026},\"label\":{\"x\":0.09796874999999997,\"y\":0.172008,\"w\":0.23843750000000002,\"h\":0.06848000000000001,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "13baa0fe-c805-49e6-a432-46f5d718eb64",
+          "rect": {
+            "x": 0.65009765625,
+            "y": 0.004,
+            "w": 0.0828125,
+            "h": 0.032
+          },
+          "text": "翻譯選取文字",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.5372851562500001,
+            "y": 0.044512,
+            "w": 0.30843750000000003,
+            "h": 0.06848000000000001,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "翻譯選取文字",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "40c1db47a72aa93f29ff9cf2f9d7f8f7c3e271105132384f1de8eb1526c012b2:ui-function-v1:sop-browser-full-desktop-current-office-readable-candidate:sop-browser-desktop-017:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-full-desktop-current-office-readable-candidate/sop-browser-desktop-017",
+            "sourceCommit": "3f586888e24d43213da039cd4cdfa485c77047f3",
+            "functionInstruction": "再按上方翻譯選取文字。此功能只處理選取的文字。",
+            "functionOriginal": "翻譯選取文字",
+            "functionImageSHA": "40c1db47a72aa93f29ff9cf2f9d7f8f7c3e271105132384f1de8eb1526c012b2",
+            "functionGeometry": "{\"text\":\"翻譯選取文字\",\"rect\":{\"x\":0.65009765625,\"y\":0.004,\"w\":0.0828125,\"h\":0.032},\"label\":{\"x\":0.5372851562500001,\"y\":0.044512,\"w\":0.30843750000000003,\"h\":0.06848000000000001,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-full-desktop-current-office-readable-candidate/sop-browser-desktop-017",
+        "sourceCommit": "3f586888e24d43213da039cd4cdfa485c77047f3",
+        "title": "選取英文做本機詞組翻譯",
+        "imageSHA": "40c1db47a72aa93f29ff9cf2f9d7f8f7c3e271105132384f1de8eb1526c012b2",
+        "protectedRegions": [
+          {
+            "x": 0.17734375,
+            "y": 0.249,
+            "w": 0.0796875,
+            "h": 0.026
+          },
+          {
+            "x": 0.65009765625,
+            "y": 0.004,
+            "w": 0.0828125,
+            "h": 0.032
+          },
+          {
+            "x": 0.15234375,
+            "y": 0.275,
+            "w": 0.16953125,
+            "h": 0.0010000000000000009
+          },
+          {
+            "x": 0.15234375,
+            "y": 0.249,
+            "w": 0.024999999999999994,
+            "h": 0.026000000000000023
+          },
+          {
+            "x": 0.25703125,
+            "y": 0.249,
+            "w": 0.06484375000000003,
+            "h": 0.026000000000000023
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "essentialRegions": [
+            {
+              "x": 0.17734375,
+              "y": 0.249,
+              "w": 0.0796875,
+              "h": 0.026
+            },
+            {
+              "x": 0.65009765625,
+              "y": 0.004,
+              "w": 0.0828125,
+              "h": 0.032
+            },
+            {
+              "x": 0.15234375,
+              "y": 0.275,
+              "w": 0.16953125,
+              "h": 0.0010000000000000009
+            },
+            {
+              "x": 0.15234375,
+              "y": 0.249,
+              "w": 0.024999999999999994,
+              "h": 0.026000000000000023
+            },
+            {
+              "x": 0.25703125,
+              "y": 0.249,
+              "w": 0.06484375000000003,
+              "h": 0.026000000000000023
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "選取英文",
+            "rect": {
+              "x": 0.17734375,
+              "y": 0.249,
+              "w": 0.0796875,
+              "h": 0.026
+            },
+            "instruction": "先反白選取同一段中的 Recovery Time。"
+          },
+          {
+            "text": "翻譯選取文字",
+            "rect": {
+              "x": 0.65009765625,
+              "y": 0.004,
+              "w": 0.0828125,
+              "h": 0.032
+            },
+            "instruction": "再按上方翻譯選取文字。此功能只處理選取的文字。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-desktop-06-selected"
+      }
+    },
+    "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+    "oldSourceMarksSHA": "0f4f6d177c8435ab226ac87a563c640701ed86142ae2967d29f79f04b66dd198",
+    "newSourceMarksSHA": "48bdf8c0bb17d01b3e16049a7c0ef7aa92acfdc53288e8b7c8b7b9308fef7164"
+  },
+  {
+    "lane": "desktop",
+    "sha": "a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65",
+    "sourceState": "desktop-05-starred.png",
+    "before": {
+      "sha": "a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65",
+      "w": 1280,
+      "h": 1000,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "fcbfe22a-889c-483c-9fda-863441a017e0",
+          "rect": {
+            "x": 0.92469482421875,
+            "y": 0.668,
+            "w": 0.0359375,
+            "h": 0.061
+          },
+          "text": "已收藏",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.7965625,
+            "y": 0.7320000000000001,
+            "w": 0.20343750000000002,
+            "h": 0.06848000000000001,
+            "delta": 0.003,
+            "safe": true,
+            "overlay": false,
+            "localRoute": [
+              {
+                "x": 0.94266357421875,
+                "y": 0.7290000000000001
+              },
+              {
+                "x": 0.94266357421875,
+                "y": 0.7320000000000001
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "已收藏",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65:ui-state-v2:04-unstarred:05-starred:status:0.92469482421875:0.668",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "sop-browser-current-desktop/favorites",
+            "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+            "batchPairKey": "[\"d232bf1b-ff7f-49e5-a3a6-3bbca3897b42\",\"37c3518c5a3cf4aca65d25704f51e79df113d49ee837e8674c54c1782f5fdbce\",\"815a721b-b5ed-48da-a69d-35dd9882a4a8\",\"a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65\"]",
+            "batchOriginal": "{\"text\":\"已收藏\",\"rect\":{\"x\":0.92469482421875,\"y\":0.668,\"w\":0.0359375,\"h\":0.061},\"label\":{\"x\":0.7965625,\"y\":0.7320000000000001,\"w\":0.20343750000000002,\"h\":0.06848000000000001,\"delta\":0.003,\"safe\":true,\"overlay\":false,\"localRoute\":[{\"x\":0.94266357421875,\"y\":0.7290000000000001},{\"x\":0.94266357421875,\"y\":0.7320000000000001}]},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "d7feae14-a4eb-4b06-b695-658e0253315c",
+          "rect": {
+            "x": 0.0140625,
+            "y": 0.2326875,
+            "w": 0.15546875,
+            "h": 0.038
+          },
+          "text": "收藏",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.02782812500000001,
+            "y": 0.28233549999999996,
+            "w": 0.12793749999999998,
+            "h": 0.052928,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.091796875,
+                "y": 0.27068749999999997
+              },
+              {
+                "x": 0.091796875,
+                "y": 0.28233549999999996
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "收藏",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65:ui-state-v2:05-starred:06-favorites:control:0.0140625:0.2326875",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "control",
+            "sourceId": "sop-browser-current-desktop/favorites",
+            "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+            "batchPairKey": "[\"815a721b-b5ed-48da-a69d-35dd9882a4a8\",\"a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65\",\"aba5a903-36a8-46a8-bc1a-665a681095a6\",\"258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790\"]",
+            "batchOriginal": "{\"text\":\"收藏\",\"rect\":{\"x\":0.0140625,\"y\":0.2326875,\"w\":0.15546875,\"h\":0.038},\"label\":{\"x\":0.02782812500000001,\"y\":0.28233549999999996,\"w\":0.12793749999999998,\"h\":0.052928,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.091796875,\"y\":0.27068749999999997},{\"x\":0.091796875,\"y\":0.28233549999999996}]},\"fontSize\":0.026000000000000002}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-current-desktop/05-starred",
+        "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+        "title": "收藏與最近開啟",
+        "imageSHA": "a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65",
+        "protectedRegions": [
+          {
+            "x": 0.92469482421875,
+            "y": 0.668,
+            "w": 0.0359375,
+            "h": 0.061
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+          "essentialRegions": [
+            {
+              "x": 0.92469482421875,
+              "y": 0.668,
+              "w": 0.0359375,
+              "h": 0.061
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "已加入收藏",
+            "rect": {
+              "x": 0.92469482421875,
+              "y": 0.668,
+              "w": 0.0359375,
+              "h": 0.061
+            },
+            "instruction": "實心星號表示已收藏；再次點選可取消。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-desktop-08-favorites"
+      }
+    },
+    "after": {
+      "sha": "a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65",
+      "w": 1280,
+      "h": 1000,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "fcbfe22a-889c-483c-9fda-863441a017e0",
+          "rect": {
+            "x": 0.92469482421875,
+            "y": 0.668,
+            "w": 0.0359375,
+            "h": 0.061
+          },
+          "text": "已收藏",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.71460732421875,
+            "y": 0.66426,
+            "w": 0.20343750000000002,
+            "h": 0.06848000000000001,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "已收藏",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65:ui-state-v2:04-unstarred:05-starred:status:0.92469482421875:0.668",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "sop-browser-current-desktop/favorites",
+            "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+            "batchPairKey": "[\"d232bf1b-ff7f-49e5-a3a6-3bbca3897b42\",\"37c3518c5a3cf4aca65d25704f51e79df113d49ee837e8674c54c1782f5fdbce\",\"815a721b-b5ed-48da-a69d-35dd9882a4a8\",\"a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65\"]",
+            "batchOriginal": "{\"text\":\"已收藏\",\"rect\":{\"x\":0.92469482421875,\"y\":0.668,\"w\":0.0359375,\"h\":0.061},\"label\":{\"x\":0.71460732421875,\"y\":0.66426,\"w\":0.20343750000000002,\"h\":0.06848000000000001,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "d7feae14-a4eb-4b06-b695-658e0253315c",
+          "rect": {
+            "x": 0.0140625,
+            "y": 0.2326875,
+            "w": 0.15546875,
+            "h": 0.038
+          },
+          "text": "收藏",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.17618124999999998,
+            "y": 0.21744750000000002,
+            "w": 0.16843750000000002,
+            "h": 0.06848000000000001,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "收藏",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65:ui-state-v2:05-starred:06-favorites:control:0.0140625:0.2326875",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "control",
+            "sourceId": "sop-browser-current-desktop/favorites",
+            "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+            "batchPairKey": "[\"815a721b-b5ed-48da-a69d-35dd9882a4a8\",\"a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65\",\"aba5a903-36a8-46a8-bc1a-665a681095a6\",\"258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790\"]",
+            "batchOriginal": "{\"text\":\"收藏\",\"rect\":{\"x\":0.0140625,\"y\":0.2326875,\"w\":0.15546875,\"h\":0.038},\"label\":{\"x\":0.17618124999999998,\"y\":0.21744750000000002,\"w\":0.16843750000000002,\"h\":0.06848000000000001,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-current-desktop/05-starred",
+        "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+        "title": "收藏與最近開啟",
+        "imageSHA": "a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65",
+        "protectedRegions": [
+          {
+            "x": 0.92469482421875,
+            "y": 0.668,
+            "w": 0.0359375,
+            "h": 0.061
+          },
+          {
+            "x": 0.0140625,
+            "y": 0.2326875,
+            "w": 0.15546875,
+            "h": 0.038
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+          "essentialRegions": [
+            {
+              "x": 0.92469482421875,
+              "y": 0.668,
+              "w": 0.0359375,
+              "h": 0.061
+            },
+            {
+              "x": 0.0140625,
+              "y": 0.2326875,
+              "w": 0.15546875,
+              "h": 0.038
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "已收藏",
+            "rect": {
+              "x": 0.92469482421875,
+              "y": 0.668,
+              "w": 0.0359375,
+              "h": 0.061
+            }
+          },
+          {
+            "text": "收藏",
+            "rect": {
+              "x": 0.0140625,
+              "y": 0.2326875,
+              "w": 0.15546875,
+              "h": 0.038
+            }
+          },
+          {
+            "text": "已加入收藏",
+            "rect": {
+              "x": 0.92469482421875,
+              "y": 0.668,
+              "w": 0.0359375,
+              "h": 0.061
+            },
+            "instruction": "實心星號表示已收藏；再次點選可取消。"
+          },
+          {
+            "text": "我的收藏",
+            "rect": {
+              "x": 0.0140625,
+              "y": 0.2326875,
+              "w": 0.15546875,
+              "h": 0.038
+            },
+            "instruction": "切換左側我的收藏。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-desktop-08-favorites"
+      }
+    },
+    "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+    "oldSourceMarksSHA": "347027f8ddafd1140073b59144ba55f5911fc78db486092811191020b795cf56",
+    "newSourceMarksSHA": "972a22e2256ce27d850e05d0a422914787fd8639de600158df9dd67eccb92499"
+  },
+  {
+    "lane": "desktop",
+    "sha": "258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790",
+    "sourceState": "desktop-06-favorites.png",
+    "before": {
+      "sha": "258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790",
+      "w": 1280,
+      "h": 1000,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "f260c9aa-1207-4b7d-b478-11fe035531d0",
+          "rect": {
+            "x": 0.21436767578125,
+            "y": 0.622,
+            "w": 0.7189208984375,
+            "h": 0.061
+          },
+          "text": "收藏文件",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.45460937499999987,
+            "y": 0.545008,
+            "w": 0.23843750000000002,
+            "h": 0.06848000000000001,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "收藏文件",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790:ui-state-v2:05-starred:06-favorites:status:0.21436767578125:0.622",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "sop-browser-current-desktop/favorites",
+            "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+            "batchPairKey": "[\"815a721b-b5ed-48da-a69d-35dd9882a4a8\",\"a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65\",\"aba5a903-36a8-46a8-bc1a-665a681095a6\",\"258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790\"]",
+            "batchOriginal": "{\"text\":\"收藏文件\",\"rect\":{\"x\":0.21436767578125,\"y\":0.622,\"w\":0.7189208984375,\"h\":0.061},\"label\":{\"x\":0.45460937499999987,\"y\":0.545008,\"w\":0.23843750000000002,\"h\":0.06848000000000001,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "e0f1d4c4-aeec-4e67-bc99-d795ce864e7c",
+          "rect": {
+            "x": 0.0140625,
+            "y": 0.2326875,
+            "w": 0.15546875,
+            "h": 0.038
+          },
+          "text": "我的收藏",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.17618124999999998,
+            "y": 0.20220749999999996,
+            "w": 0.23843750000000002,
+            "h": 0.06848000000000001,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "我的收藏",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790:ui-function-v1:sop-browser-current-desktop:06-favorites:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-current-desktop/06-favorites",
+            "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+            "functionInstruction": "左側我的收藏，只列目前已收藏的文件。",
+            "functionOriginal": "我的收藏",
+            "functionImageSHA": "258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790",
+            "functionGeometry": "{\"text\":\"我的收藏\",\"rect\":{\"x\":0.0140625,\"y\":0.2326875,\"w\":0.15546875,\"h\":0.038},\"label\":{\"x\":0.17618124999999998,\"y\":0.20220749999999996,\"w\":0.23843750000000002,\"h\":0.06848000000000001,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "a5788c6b-e425-4617-9d65-ca8bed82a7e0",
+          "rect": {
+            "x": 0.0140625,
+            "y": 0.27269,
+            "w": 0.15546875,
+            "h": 0.038
+          },
+          "text": "最近開啟",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.17618124999999998,
+            "y": 0.27269,
+            "w": 0.23843750000000002,
+            "h": 0.06848000000000001,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "最近開啟",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790:ui-function-v1:sop-browser-current-desktop:06-favorites:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-current-desktop/06-favorites",
+            "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+            "functionInstruction": "左側最近開啟可找已讀過的文件。",
+            "functionOriginal": "最近開啟",
+            "functionImageSHA": "258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790",
+            "functionGeometry": "{\"text\":\"最近開啟\",\"rect\":{\"x\":0.0140625,\"y\":0.27269,\"w\":0.15546875,\"h\":0.038},\"label\":{\"x\":0.17618124999999998,\"y\":0.27269,\"w\":0.23843750000000002,\"h\":0.06848000000000001,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-current-desktop/06-favorites",
+        "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+        "title": "收藏與最近開啟",
+        "imageSHA": "258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790",
+        "protectedRegions": [
+          {
+            "x": 0.0140625,
+            "y": 0.2326875,
+            "w": 0.15546875,
+            "h": 0.038
+          },
+          {
+            "x": 0.0140625,
+            "y": 0.27269,
+            "w": 0.15546875,
+            "h": 0.038
+          },
+          {
+            "x": 0.21436767578125,
+            "y": 0.622,
+            "w": 0.7189208984375,
+            "h": 0.061
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+          "essentialRegions": [
+            {
+              "x": 0.0140625,
+              "y": 0.2326875,
+              "w": 0.15546875,
+              "h": 0.038
+            },
+            {
+              "x": 0.0140625,
+              "y": 0.27269,
+              "w": 0.15546875,
+              "h": 0.038
+            },
+            {
+              "x": 0.21436767578125,
+              "y": 0.622,
+              "w": 0.7189208984375,
+              "h": 0.061
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "收藏文件",
+            "rect": {
+              "x": 0.21436767578125,
+              "y": 0.622,
+              "w": 0.7189208984375,
+              "h": 0.061
+            }
+          },
+          {
+            "text": "我的收藏",
+            "rect": {
+              "x": 0.0140625,
+              "y": 0.2326875,
+              "w": 0.15546875,
+              "h": 0.038
+            },
+            "instruction": "左側我的收藏，只列目前已收藏的文件。"
+          },
+          {
+            "text": "最近開啟",
+            "rect": {
+              "x": 0.0140625,
+              "y": 0.27269,
+              "w": 0.15546875,
+              "h": 0.038
+            },
+            "instruction": "左側最近開啟可找已讀過的文件。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-desktop-08-favorites"
+      }
+    },
+    "after": {
+      "sha": "258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790",
+      "w": 1280,
+      "h": 1000,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "f260c9aa-1207-4b7d-b478-11fe035531d0",
+          "rect": {
+            "x": 0.21436767578125,
+            "y": 0.622,
+            "w": 0.7189208984375,
+            "h": 0.061
+          },
+          "text": "收藏文件",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.45460937499999987,
+            "y": 0.545008,
+            "w": 0.23843750000000002,
+            "h": 0.06848000000000001,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "收藏文件",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790:ui-state-v2:05-starred:06-favorites:status:0.21436767578125:0.622",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "sop-browser-current-desktop/favorites",
+            "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+            "batchPairKey": "[\"815a721b-b5ed-48da-a69d-35dd9882a4a8\",\"a1580dd59cc829f6ce990916bb9077c6629253e4ffe1fdcf715abb832eeefc65\",\"aba5a903-36a8-46a8-bc1a-665a681095a6\",\"258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790\"]",
+            "batchOriginal": "{\"text\":\"收藏文件\",\"rect\":{\"x\":0.21436767578125,\"y\":0.622,\"w\":0.7189208984375,\"h\":0.061},\"label\":{\"x\":0.45460937499999987,\"y\":0.545008,\"w\":0.23843750000000002,\"h\":0.06848000000000001,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "a5788c6b-e425-4617-9d65-ca8bed82a7e0",
+          "rect": {
+            "x": 0.0140625,
+            "y": 0.27269,
+            "w": 0.15546875,
+            "h": 0.038
+          },
+          "text": "最近開啟",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.17618124999999998,
+            "y": 0.25745,
+            "w": 0.23843750000000002,
+            "h": 0.06848000000000001,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "最近開啟",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790:ui-function-v1:sop-browser-current-desktop:06-favorites:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-current-desktop/06-favorites",
+            "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+            "functionInstruction": "左側最近開啟可找已讀過的文件。",
+            "functionOriginal": "最近開啟",
+            "functionImageSHA": "258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790",
+            "functionGeometry": "{\"text\":\"最近開啟\",\"rect\":{\"x\":0.0140625,\"y\":0.27269,\"w\":0.15546875,\"h\":0.038},\"label\":{\"x\":0.17618124999999998,\"y\":0.25745,\"w\":0.23843750000000002,\"h\":0.06848000000000001,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-current-desktop/06-favorites",
+        "sourceCommit": "86f77453a65de7ec0104bdb975ef7e2dcfaeb366",
+        "title": "收藏與最近開啟",
+        "imageSHA": "258831ef2f26c04a9fcd73770be5efb5fcac7c6179742bd35f007f5fab11c790",
+        "protectedRegions": [
+          {
+            "x": 0.21436767578125,
+            "y": 0.622,
+            "w": 0.7189208984375,
+            "h": 0.061
+          },
+          {
+            "x": 0.0140625,
+            "y": 0.27269,
+            "w": 0.15546875,
+            "h": 0.038
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+          "essentialRegions": [
+            {
+              "x": 0.21436767578125,
+              "y": 0.622,
+              "w": 0.7189208984375,
+              "h": 0.061
+            },
+            {
+              "x": 0.0140625,
+              "y": 0.27269,
+              "w": 0.15546875,
+              "h": 0.038
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "收藏文件",
+            "rect": {
+              "x": 0.21436767578125,
+              "y": 0.622,
+              "w": 0.7189208984375,
+              "h": 0.061
+            },
+            "instruction": "目前只列已收藏的文件。"
+          },
+          {
+            "text": "最近開啟",
+            "rect": {
+              "x": 0.0140625,
+              "y": 0.27269,
+              "w": 0.15546875,
+              "h": 0.038
+            },
+            "instruction": "左側最近開啟可找已讀過的文件。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-desktop-08-favorites"
+      }
+    },
+    "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+    "oldSourceMarksSHA": "8b155c6515258d201f2b571e8b30eb393750a6de6f011d8ac6fecdfc63db5c00",
+    "newSourceMarksSHA": "c3f00097c3650e8b053f7a260a9827166dc23003eade5b1612f82b41fd1f1ff0"
+  },
+  {
+    "lane": "desktop",
+    "sha": "c8cfdacbbdc4e753e6c9756f0b6d3cfb6e4beec0b7d64941819efa8b4e77c57e",
+    "sourceState": "desktop-individual-file.png",
+    "before": {
+      "sha": "c8cfdacbbdc4e753e6c9756f0b6d3cfb6e4beec0b7d64941819efa8b4e77c57e",
+      "w": 1280,
+      "h": 1000,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "0e5d36c7-5456-4747-afa6-9dba92a36f4f",
+          "rect": {
+            "x": 0.21436767578125,
+            "y": 0.65,
+            "w": 0.7189208984375,
+            "h": 0.063
+          },
+          "text": "改選文件成功",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.4196093749999999,
+            "y": 0.5730080000000001,
+            "w": 0.30843750000000003,
+            "h": 0.06848000000000001,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "改選文件成功",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "c8cfdacbbdc4e753e6c9756f0b6d3cfb6e4beec0b7d64941819efa8b4e77c57e:ui-function-v1:sop-browser-full-desktop-current-synthetic-document-library:sop-browser-desktop-033:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "sop-browser-full-desktop-current-synthetic-document-library/sop-browser-desktop-033",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "若不能直接選整個資料夾，可改選一份或多份文件。本例已成功選到一份。",
+            "functionOriginal": "改選文件成功",
+            "functionImageSHA": "c8cfdacbbdc4e753e6c9756f0b6d3cfb6e4beec0b7d64941819efa8b4e77c57e",
+            "functionGeometry": "{\"text\":\"改選文件成功\",\"rect\":{\"x\":0.21436767578125,\"y\":0.65,\"w\":0.7189208984375,\"h\":0.063},\"label\":{\"x\":0.4196093749999999,\"y\":0.5730080000000001,\"w\":0.30843750000000003,\"h\":0.06848000000000001,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-full-desktop-current-synthetic-document-library/sop-browser-desktop-033",
+        "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+        "title": "清理本機資料與重新選檔",
+        "imageSHA": "c8cfdacbbdc4e753e6c9756f0b6d3cfb6e4beec0b7d64941819efa8b4e77c57e",
+        "protectedRegions": [
+          {
+            "x": 0.21436767578125,
+            "y": 0.65,
+            "w": 0.7189208984375,
+            "h": 0.063
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "essentialRegions": [
+            {
+              "x": 0.21436767578125,
+              "y": 0.65,
+              "w": 0.7189208984375,
+              "h": 0.063
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "改選文件成功",
+            "rect": {
+              "x": 0.21436767578125,
+              "y": 0.65,
+              "w": 0.7189208984375,
+              "h": 0.063
+            },
+            "instruction": "若不能直接選整個資料夾，可改選一份或多份文件。本例已成功選到一份。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-desktop-10-clear"
+      }
+    },
+    "after": {
+      "sha": "c8cfdacbbdc4e753e6c9756f0b6d3cfb6e4beec0b7d64941819efa8b4e77c57e",
+      "w": 1280,
+      "h": 1000,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "f4c3ffc1-4b00-4647-b887-6dffb44564ca",
+          "rect": {
+            "x": 0.84453125,
+            "y": 0.121,
+            "w": 0.12578125,
+            "h": 0.038
+          },
+          "text": "改選檔案（可多選）",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.42444374999999995,
+            "y": 0.10575999999999998,
+            "w": 0.4134375,
+            "h": 0.06848000000000001,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "改選檔案（可多選）",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "c8cfdacbbdc4e753e6c9756f0b6d3cfb6e4beec0b7d64941819efa8b4e77c57e:ui-function-v1:sop-browser-full-desktop-current-synthetic-document-library:sop-browser-desktop-033:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-full-desktop-current-synthetic-document-library/sop-browser-desktop-033",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "按改選檔案後選一份或多份文件。",
+            "functionOriginal": "改選檔案（可多選）",
+            "functionImageSHA": "c8cfdacbbdc4e753e6c9756f0b6d3cfb6e4beec0b7d64941819efa8b4e77c57e",
+            "functionGeometry": "{\"text\":\"改選檔案（可多選）\",\"rect\":{\"x\":0.84453125,\"y\":0.121,\"w\":0.12578125,\"h\":0.038},\"label\":{\"x\":0.42444374999999995,\"y\":0.10575999999999998,\"w\":0.4134375,\"h\":0.06848000000000001,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "0e5d36c7-5456-4747-afa6-9dba92a36f4f",
+          "rect": {
+            "x": 0.21436767578125,
+            "y": 0.65,
+            "w": 0.7189208984375,
+            "h": 0.063
+          },
+          "text": "改選文件成功",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.4196093749999999,
+            "y": 0.5730080000000001,
+            "w": 0.30843750000000003,
+            "h": 0.06848000000000001,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "改選文件成功",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "c8cfdacbbdc4e753e6c9756f0b6d3cfb6e4beec0b7d64941819efa8b4e77c57e:ui-function-v1:sop-browser-full-desktop-current-synthetic-document-library:sop-browser-desktop-033:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "sop-browser-full-desktop-current-synthetic-document-library/sop-browser-desktop-033",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "若不能直接選整個資料夾，可改選一份或多份文件。本例已成功選到一份。",
+            "functionOriginal": "改選文件成功",
+            "functionImageSHA": "c8cfdacbbdc4e753e6c9756f0b6d3cfb6e4beec0b7d64941819efa8b4e77c57e",
+            "functionGeometry": "{\"text\":\"改選文件成功\",\"rect\":{\"x\":0.21436767578125,\"y\":0.65,\"w\":0.7189208984375,\"h\":0.063},\"label\":{\"x\":0.4196093749999999,\"y\":0.5730080000000001,\"w\":0.30843750000000003,\"h\":0.06848000000000001,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-full-desktop-current-synthetic-document-library/sop-browser-desktop-033",
+        "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+        "title": "清理本機資料與重新選檔",
+        "imageSHA": "c8cfdacbbdc4e753e6c9756f0b6d3cfb6e4beec0b7d64941819efa8b4e77c57e",
+        "protectedRegions": [
+          {
+            "x": 0.84453125,
+            "y": 0.121,
+            "w": 0.12578125,
+            "h": 0.038
+          },
+          {
+            "x": 0.21436767578125,
+            "y": 0.65,
+            "w": 0.7189208984375,
+            "h": 0.063
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "essentialRegions": [
+            {
+              "x": 0.84453125,
+              "y": 0.121,
+              "w": 0.12578125,
+              "h": 0.038
+            },
+            {
+              "x": 0.21436767578125,
+              "y": 0.65,
+              "w": 0.7189208984375,
+              "h": 0.063
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "改選檔案（可多選）",
+            "rect": {
+              "x": 0.84453125,
+              "y": 0.121,
+              "w": 0.12578125,
+              "h": 0.038
+            },
+            "instruction": "按改選檔案後選一份或多份文件。"
+          },
+          {
+            "text": "改選文件成功",
+            "rect": {
+              "x": 0.21436767578125,
+              "y": 0.65,
+              "w": 0.7189208984375,
+              "h": 0.063
+            },
+            "instruction": "若不能直接選整個資料夾，可改選一份或多份文件。本例已成功選到一份。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-desktop-10-clear"
+      }
+    },
+    "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+    "oldSourceMarksSHA": "7795bdd5fa0fc4680235a1f5747e62a84cfaec5d86efaca074789c4f00455584",
+    "newSourceMarksSHA": "8bececc3e2de1c36a7b1a09bdac94ab6c195d62def7b27eecf52345f6b983381"
+  },
+  {
+    "lane": "mobile",
+    "sha": "2f8b2e546a067a743ad9646187293bfb187ff1a6d62fe850facc200956b70a72",
+    "sourceState": "mobile-pdf-preview.png",
+    "before": {
+      "sha": "2f8b2e546a067a743ad9646187293bfb187ff1a6d62fe850facc200956b70a72",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "39bab25f-dc98-4224-be6f-876caa2ddc38",
+          "rect": {
+            "x": 0.5780448717948717,
+            "y": 0.004739336492890996,
+            "w": 0.05641025641025641,
+            "h": 0.04028436018957346
+          },
+          "text": "放大預覽",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.16476282051282046,
+            "y": 0.0025473933649289085,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "放大預覽",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "2f8b2e546a067a743ad9646187293bfb187ff1a6d62fe850facc200956b70a72:ui-function-v1:sop-browser-full-mobile-current-synthetic-document-library:sop-browser-mobile-006:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-006",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "可用＋／－或比例欄調整；上方頁碼和箭頭可翻頁。",
+            "functionOriginal": "放大預覽",
+            "functionImageSHA": "2f8b2e546a067a743ad9646187293bfb187ff1a6d62fe850facc200956b70a72",
+            "functionGeometry": "{\"text\":\"放大預覽\",\"rect\":{\"x\":0.5780448717948717,\"y\":0.004739336492890996,\"w\":0.05641025641025641,\"h\":0.04028436018957346},\"label\":{\"x\":0.16476282051282046,\"y\":0.0025473933649289085,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "e0f9eed4-4622-4f41-a3d0-bb9fd6051f12",
+          "rect": {
+            "x": 0.09743589743589744,
+            "y": 0.08175355450236967,
+            "w": 0.48205128205128206,
+            "h": 0.041469194312796206
+          },
+          "text": "第 1 頁原文",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.08076923076923082,
+            "y": 0.12817535545023695,
+            "w": 0.5153846153846153,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "第 1 頁原文",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "2f8b2e546a067a743ad9646187293bfb187ff1a6d62fe850facc200956b70a72:ui-function-v1:sop-browser-full-mobile-current-synthetic-document-library:sop-browser-mobile-006:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-006",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "核對 PDF 當前原頁。",
+            "functionOriginal": "第 1 頁原文",
+            "functionImageSHA": "2f8b2e546a067a743ad9646187293bfb187ff1a6d62fe850facc200956b70a72",
+            "functionGeometry": "{\"text\":\"第 1 頁原文\",\"rect\":{\"x\":0.09743589743589744,\"y\":0.08175355450236967,\"w\":0.48205128205128206,\"h\":0.041469194312796206},\"label\":{\"x\":0.08076923076923082,\"y\":0.12817535545023695,\"w\":0.5153846153846153,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-006",
+        "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+        "title": "閱讀 PDF 與縮放翻頁",
+        "imageSHA": "2f8b2e546a067a743ad9646187293bfb187ff1a6d62fe850facc200956b70a72",
+        "protectedRegions": [
+          {
+            "x": 0.5780448717948717,
+            "y": 0.004739336492890996,
+            "w": 0.05641025641025641,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.09743589743589744,
+            "y": 0.08175355450236967,
+            "w": 0.48205128205128206,
+            "h": 0.041469194312796206
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "essentialRegions": [
+            {
+              "x": 0.5780448717948717,
+              "y": 0.004739336492890996,
+              "w": 0.05641025641025641,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.08175355450236967,
+              "w": 0.48205128205128206,
+              "h": 0.041469194312796206
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "放大預覽",
+            "rect": {
+              "x": 0.5780448717948717,
+              "y": 0.004739336492890996,
+              "w": 0.05641025641025641,
+              "h": 0.04028436018957346
+            },
+            "instruction": "可用＋／－或比例欄調整；上方頁碼和箭頭可翻頁。"
+          },
+          {
+            "text": "第 1 頁原文",
+            "rect": {
+              "x": 0.09743589743589744,
+              "y": 0.08175355450236967,
+              "w": 0.48205128205128206,
+              "h": 0.041469194312796206
+            },
+            "instruction": "核對 PDF 當前原頁。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-mobile-04-pdf"
+      }
+    },
+    "after": {
+      "sha": "2f8b2e546a067a743ad9646187293bfb187ff1a6d62fe850facc200956b70a72",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "39bab25f-dc98-4224-be6f-876caa2ddc38",
+          "rect": {
+            "x": 0.5780448717948717,
+            "y": 0.004739336492890996,
+            "w": 0.05641025641025641,
+            "h": 0.04028436018957346
+          },
+          "text": "放大預覽",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.585076923076923,
+            "y": 0.049976303317535546,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.6097660256410256,
+                "y": 0.045023696682464455
+              },
+              {
+                "x": 0.6097660256410256,
+                "y": 0.049976303317535546
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "放大預覽",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "2f8b2e546a067a743ad9646187293bfb187ff1a6d62fe850facc200956b70a72:ui-function-v1:sop-browser-full-mobile-current-synthetic-document-library:sop-browser-mobile-006:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-006",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "可用＋／－或比例欄調整；上方頁碼和箭頭可翻頁。",
+            "functionOriginal": "放大預覽",
+            "functionImageSHA": "2f8b2e546a067a743ad9646187293bfb187ff1a6d62fe850facc200956b70a72",
+            "functionGeometry": "{\"text\":\"放大預覽\",\"rect\":{\"x\":0.5780448717948717,\"y\":0.004739336492890996,\"w\":0.05641025641025641,\"h\":0.04028436018957346},\"label\":{\"x\":0.585076923076923,\"y\":0.049976303317535546,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.6097660256410256,\"y\":0.045023696682464455},{\"x\":0.6097660256410256,\"y\":0.049976303317535546}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "e0f9eed4-4622-4f41-a3d0-bb9fd6051f12",
+          "rect": {
+            "x": 0.09743589743589744,
+            "y": 0.08175355450236967,
+            "w": 0.48205128205128206,
+            "h": 0.041469194312796206
+          },
+          "text": "第 1 頁原文",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.08076923076923082,
+            "y": 0.12817535545023695,
+            "w": 0.5153846153846153,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "第 1 頁原文",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "2f8b2e546a067a743ad9646187293bfb187ff1a6d62fe850facc200956b70a72:ui-function-v1:sop-browser-full-mobile-current-synthetic-document-library:sop-browser-mobile-006:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-006",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "核對 PDF 當前原頁。",
+            "functionOriginal": "第 1 頁原文",
+            "functionImageSHA": "2f8b2e546a067a743ad9646187293bfb187ff1a6d62fe850facc200956b70a72",
+            "functionGeometry": "{\"text\":\"第 1 頁原文\",\"rect\":{\"x\":0.09743589743589744,\"y\":0.08175355450236967,\"w\":0.48205128205128206,\"h\":0.041469194312796206},\"label\":{\"x\":0.08076923076923082,\"y\":0.12817535545023695,\"w\":0.5153846153846153,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-006",
+        "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+        "title": "閱讀 PDF 與縮放翻頁",
+        "imageSHA": "2f8b2e546a067a743ad9646187293bfb187ff1a6d62fe850facc200956b70a72",
+        "protectedRegions": [
+          {
+            "x": 0.5780448717948717,
+            "y": 0.004739336492890996,
+            "w": 0.05641025641025641,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.09743589743589744,
+            "y": 0.08175355450236967,
+            "w": 0.48205128205128206,
+            "h": 0.041469194312796206
+          },
+          {
+            "x": 0.010256410256410256,
+            "y": 0.004739336492890996,
+            "w": 0.25384615384615383,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.358974358974359,
+            "y": 0.004739336492890996,
+            "w": 0.2153846153846154,
+            "h": 0.04028436018957346
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "essentialRegions": [
+            {
+              "x": 0.5780448717948717,
+              "y": 0.004739336492890996,
+              "w": 0.05641025641025641,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.08175355450236967,
+              "w": 0.48205128205128206,
+              "h": 0.041469194312796206
+            },
+            {
+              "x": 0.010256410256410256,
+              "y": 0.004739336492890996,
+              "w": 0.25384615384615383,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.358974358974359,
+              "y": 0.004739336492890996,
+              "w": 0.2153846153846154,
+              "h": 0.04028436018957346
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "放大預覽",
+            "rect": {
+              "x": 0.5780448717948717,
+              "y": 0.004739336492890996,
+              "w": 0.05641025641025641,
+              "h": 0.04028436018957346
+            },
+            "instruction": "可用＋／－或比例欄調整；上方頁碼和箭頭可翻頁。"
+          },
+          {
+            "text": "第 1 頁原文",
+            "rect": {
+              "x": 0.09743589743589744,
+              "y": 0.08175355450236967,
+              "w": 0.48205128205128206,
+              "h": 0.041469194312796206
+            },
+            "instruction": "核對 PDF 當前原頁。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-mobile-04-pdf"
+      }
+    },
+    "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+    "oldSourceMarksSHA": "c7683c3463255445e44556ae594f6ab33532afdaa26176f47c5faa364a64b0bd",
+    "newSourceMarksSHA": "c7683c3463255445e44556ae594f6ab33532afdaa26176f47c5faa364a64b0bd"
+  },
+  {
+    "lane": "mobile",
+    "sha": "b6749b9c4b10aed1976b22329684483e84ca369dbaa00f59583e3bf1e243cee4",
+    "sourceState": "mobile-pdf-page-zoom.png",
+    "before": {
+      "sha": "b6749b9c4b10aed1976b22329684483e84ca369dbaa00f59583e3bf1e243cee4",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "a2607f1b-a4e9-4f66-a9a1-ce01bc7e5a9b",
+          "rect": {
+            "x": 0.4109775641025641,
+            "y": 0.004739336492890996,
+            "w": 0.11923076923076924,
+            "h": 0.04028436018957346
+          },
+          "text": "核對縮放比例",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.1105160256410256,
+            "y": 0.00286729857819905,
+            "w": 0.28974358974358977,
+            "h": 0.07985781990521328,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.4109775641025641,
+                "y": 0.024881516587677725
+              },
+              {
+                "x": 0.40025961538461535,
+                "y": 0.024881516587677725
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "核對縮放比例",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "b6749b9c4b10aed1976b22329684483e84ca369dbaa00f59583e3bf1e243cee4:ui-function-v1:sop-browser-full-mobile-current-synthetic-document-library:sop-browser-mobile-007:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-007",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "本例翻至第2頁，再放大到125%；只影響顯示。",
+            "functionOriginal": "核對縮放比例",
+            "functionImageSHA": "b6749b9c4b10aed1976b22329684483e84ca369dbaa00f59583e3bf1e243cee4",
+            "functionGeometry": "{\"text\":\"核對縮放比例\",\"rect\":{\"x\":0.4109775641025641,\"y\":0.004739336492890996,\"w\":0.11923076923076924,\"h\":0.04028436018957346},\"label\":{\"x\":0.1105160256410256,\"y\":0.00286729857819905,\"w\":0.28974358974358977,\"h\":0.07985781990521328,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.4109775641025641,\"y\":0.024881516587677725},{\"x\":0.40025961538461535,\"y\":0.024881516587677725}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "0519781f-4f55-4a41-87ba-e48ef16459de",
+          "rect": {
+            "x": 0.11538461538461539,
+            "y": 0.08767772511848342,
+            "w": 0.5205128205128206,
+            "h": 0.02843601895734597
+          },
+          "text": "目前第 2 頁",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.11794871794871797,
+            "y": 0.12106635071090048,
+            "w": 0.5153846153846153,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "目前第 2 頁",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "b6749b9c4b10aed1976b22329684483e84ca369dbaa00f59583e3bf1e243cee4:ui-function-v1:sop-browser-full-mobile-current-synthetic-document-library:sop-browser-mobile-007:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-007",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "頁面仍為原 PDF，未修改。",
+            "functionOriginal": "目前第 2 頁",
+            "functionImageSHA": "b6749b9c4b10aed1976b22329684483e84ca369dbaa00f59583e3bf1e243cee4",
+            "functionGeometry": "{\"text\":\"目前第 2 頁\",\"rect\":{\"x\":0.11538461538461539,\"y\":0.08767772511848342,\"w\":0.5205128205128206,\"h\":0.02843601895734597},\"label\":{\"x\":0.11794871794871797,\"y\":0.12106635071090048,\"w\":0.5153846153846153,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-007",
+        "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+        "title": "閱讀 PDF 與縮放翻頁",
+        "imageSHA": "b6749b9c4b10aed1976b22329684483e84ca369dbaa00f59583e3bf1e243cee4",
+        "protectedRegions": [
+          {
+            "x": 0.4109775641025641,
+            "y": 0.004739336492890996,
+            "w": 0.11923076923076924,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.11538461538461539,
+            "y": 0.08767772511848342,
+            "w": 0.5205128205128206,
+            "h": 0.02843601895734597
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "essentialRegions": [
+            {
+              "x": 0.4109775641025641,
+              "y": 0.004739336492890996,
+              "w": 0.11923076923076924,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.11538461538461539,
+              "y": 0.08767772511848342,
+              "w": 0.5205128205128206,
+              "h": 0.02843601895734597
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "核對縮放比例",
+            "rect": {
+              "x": 0.4109775641025641,
+              "y": 0.004739336492890996,
+              "w": 0.11923076923076924,
+              "h": 0.04028436018957346
+            },
+            "instruction": "本例翻至第2頁，再放大到125%；只影響顯示。"
+          },
+          {
+            "text": "目前第 2 頁",
+            "rect": {
+              "x": 0.11538461538461539,
+              "y": 0.08767772511848342,
+              "w": 0.5205128205128206,
+              "h": 0.02843601895734597
+            },
+            "instruction": "頁面仍為原 PDF，未修改。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-mobile-04-pdf"
+      }
+    },
+    "after": {
+      "sha": "b6749b9c4b10aed1976b22329684483e84ca369dbaa00f59583e3bf1e243cee4",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "a2607f1b-a4e9-4f66-a9a1-ce01bc7e5a9b",
+          "rect": {
+            "x": 0.4109775641025641,
+            "y": 0.004739336492890996,
+            "w": 0.11923076923076924,
+            "h": 0.04028436018957346
+          },
+          "text": "核對縮放比例",
+          "fontSize": 0.04286613876319759,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.27046314102564106,
+            "y": 0.049976303317535546,
+            "w": 0.40025961538461535,
+            "h": 0.03621922044884305,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.47059294871794866,
+                "y": 0.045023696682464455
+              },
+              {
+                "x": 0.47059294871794866,
+                "y": 0.049976303317535546
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "核對縮放比例",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "b6749b9c4b10aed1976b22329684483e84ca369dbaa00f59583e3bf1e243cee4:ui-function-v1:sop-browser-full-mobile-current-synthetic-document-library:sop-browser-mobile-007:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-007",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "本例翻至第2頁，再放大到125%；只影響顯示。",
+            "functionOriginal": "核對縮放比例",
+            "functionImageSHA": "b6749b9c4b10aed1976b22329684483e84ca369dbaa00f59583e3bf1e243cee4",
+            "functionGeometry": "{\"text\":\"核對縮放比例\",\"rect\":{\"x\":0.4109775641025641,\"y\":0.004739336492890996,\"w\":0.11923076923076924,\"h\":0.04028436018957346},\"label\":{\"x\":0.27046314102564106,\"y\":0.049976303317535546,\"w\":0.40025961538461535,\"h\":0.03621922044884305,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.47059294871794866,\"y\":0.045023696682464455},{\"x\":0.47059294871794866,\"y\":0.049976303317535546}]},\"fontSize\":0.04286613876319759}"
+          }
+        },
+        {
+          "id": "0519781f-4f55-4a41-87ba-e48ef16459de",
+          "rect": {
+            "x": 0.11538461538461539,
+            "y": 0.08767772511848342,
+            "w": 0.5205128205128206,
+            "h": 0.02843601895734597
+          },
+          "text": "目前第 2 頁",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.11794871794871797,
+            "y": 0.12106635071090048,
+            "w": 0.5153846153846153,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "目前第 2 頁",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "b6749b9c4b10aed1976b22329684483e84ca369dbaa00f59583e3bf1e243cee4:ui-function-v1:sop-browser-full-mobile-current-synthetic-document-library:sop-browser-mobile-007:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-007",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "頁面仍為原 PDF，未修改。",
+            "functionOriginal": "目前第 2 頁",
+            "functionImageSHA": "b6749b9c4b10aed1976b22329684483e84ca369dbaa00f59583e3bf1e243cee4",
+            "functionGeometry": "{\"text\":\"目前第 2 頁\",\"rect\":{\"x\":0.11538461538461539,\"y\":0.08767772511848342,\"w\":0.5205128205128206,\"h\":0.02843601895734597},\"label\":{\"x\":0.11794871794871797,\"y\":0.12106635071090048,\"w\":0.5153846153846153,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-007",
+        "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+        "title": "閱讀 PDF 與縮放翻頁",
+        "imageSHA": "b6749b9c4b10aed1976b22329684483e84ca369dbaa00f59583e3bf1e243cee4",
+        "protectedRegions": [
+          {
+            "x": 0.4109775641025641,
+            "y": 0.004739336492890996,
+            "w": 0.11923076923076924,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.11538461538461539,
+            "y": 0.08767772511848342,
+            "w": 0.5205128205128206,
+            "h": 0.02843601895734597
+          },
+          {
+            "x": 0.010256410256410256,
+            "y": 0.004739336492890996,
+            "w": 0.25384615384615383,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.358974358974359,
+            "y": 0.004739336492890996,
+            "w": 0.046153846153846156,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.5333333333333333,
+            "y": 0.004739336492890996,
+            "w": 0.10256410256410256,
+            "h": 0.04028436018957346
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "essentialRegions": [
+            {
+              "x": 0.4109775641025641,
+              "y": 0.004739336492890996,
+              "w": 0.11923076923076924,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.11538461538461539,
+              "y": 0.08767772511848342,
+              "w": 0.5205128205128206,
+              "h": 0.02843601895734597
+            },
+            {
+              "x": 0.010256410256410256,
+              "y": 0.004739336492890996,
+              "w": 0.25384615384615383,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.358974358974359,
+              "y": 0.004739336492890996,
+              "w": 0.046153846153846156,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.5333333333333333,
+              "y": 0.004739336492890996,
+              "w": 0.10256410256410256,
+              "h": 0.04028436018957346
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "核對縮放比例",
+            "rect": {
+              "x": 0.4109775641025641,
+              "y": 0.004739336492890996,
+              "w": 0.11923076923076924,
+              "h": 0.04028436018957346
+            },
+            "instruction": "本例翻至第2頁，再放大到125%；只影響顯示。"
+          },
+          {
+            "text": "目前第 2 頁",
+            "rect": {
+              "x": 0.11538461538461539,
+              "y": 0.08767772511848342,
+              "w": 0.5205128205128206,
+              "h": 0.02843601895734597
+            },
+            "instruction": "頁面仍為原 PDF，未修改。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-mobile-04-pdf"
+      }
+    },
+    "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+    "oldSourceMarksSHA": "64daf75028a57ae319b3f512c975c31b07733f6a399c57d15192365b98955eeb",
+    "newSourceMarksSHA": "64daf75028a57ae319b3f512c975c31b07733f6a399c57d15192365b98955eeb"
+  },
+  {
+    "lane": "mobile",
+    "sha": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89",
+    "sourceState": "mobile-pdf-fit-control.png",
+    "before": {
+      "sha": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "de216303-edbd-44cb-a946-ca8d91e3e723",
+          "rect": {
+            "x": 0.4282051282051282,
+            "y": 0.26895734597156395,
+            "w": 0.5461538461538461,
+            "h": 0.04028436018957346
+          },
+          "text": "適合整頁",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.49999999999999994,
+            "y": 0.3141943127962085,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "適合整頁",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89:ui-function-v1:sop-browser-full-mobile-current-synthetic-document-library:sop-browser-mobile-008:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-008",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "在右上更多選單（⋯）點適合整頁。",
+            "functionOriginal": "適合整頁",
+            "functionImageSHA": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89",
+            "functionGeometry": "{\"text\":\"適合整頁\",\"rect\":{\"x\":0.4282051282051282,\"y\":0.26895734597156395,\"w\":0.5461538461538461,\"h\":0.04028436018957346},\"label\":{\"x\":0.49999999999999994,\"y\":0.3141943127962085,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "a99189dc-fdac-4dad-94d2-fb6b27078b92",
+          "rect": {
+            "x": 0.4282051282051282,
+            "y": 0.22511848341232227,
+            "w": 0.5461538461538461,
+            "h": 0.041469194312796206
+          },
+          "text": "加入本機內文搜尋",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.0431282051282051,
+            "y": 0.20592417061611373,
+            "w": 0.37435897435897436,
+            "h": 0.07985781990521328,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.4282051282051282,
+                "y": 0.24585308056872038
+              },
+              {
+                "x": 0.41748717948717945,
+                "y": 0.24585308056872038
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "加入本機內文搜尋",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89:ui-function-v1:sop-browser-full-mobile-current-synthetic-document-library:sop-browser-mobile-008:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-008",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "要查 PDF 內文，明確點加入本機內文搜尋；只加入可讀原生文字，不猜掃描圖片。",
+            "functionOriginal": "加入本機內文搜尋",
+            "functionImageSHA": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89",
+            "functionGeometry": "{\"text\":\"加入本機內文搜尋\",\"rect\":{\"x\":0.4282051282051282,\"y\":0.22511848341232227,\"w\":0.5461538461538461,\"h\":0.041469194312796206},\"label\":{\"x\":0.0431282051282051,\"y\":0.20592417061611373,\"w\":0.37435897435897436,\"h\":0.07985781990521328,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.4282051282051282,\"y\":0.24585308056872038},{\"x\":0.41748717948717945,\"y\":0.24585308056872038}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "5805caa1-4c76-47b8-bf03-ae9b761b1f51",
+          "rect": {
+            "x": 0.4282051282051282,
+            "y": 0.09597156398104266,
+            "w": 0.5461538461538461,
+            "h": 0.12559241706161137
+          },
+          "text": "PDF 翻譯與另開",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.07133333333333332,
+            "y": 0.1188388625592417,
+            "w": 0.34615384615384615,
+            "h": 0.07985781990521328,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "PDF 翻譯與另開",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89:ui-function-v1:sop-browser-full-mobile-current-synthetic-document-library:sop-browser-mobile-008:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-008",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "可另開 PDF、翻成中文、框選翻譯；完整翻譯另用翻譯工作區，不改原檔。",
+            "functionOriginal": "PDF 翻譯與另開",
+            "functionImageSHA": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89",
+            "functionGeometry": "{\"text\":\"PDF 翻譯與另開\",\"rect\":{\"x\":0.4282051282051282,\"y\":0.09597156398104266,\"w\":0.5461538461538461,\"h\":0.12559241706161137},\"label\":{\"x\":0.07133333333333332,\"y\":0.1188388625592417,\"w\":0.34615384615384615,\"h\":0.07985781990521328,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-008",
+        "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+        "title": "閱讀 PDF 與縮放翻頁",
+        "imageSHA": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89",
+        "protectedRegions": [
+          {
+            "x": 0.4282051282051282,
+            "y": 0.26895734597156395,
+            "w": 0.5461538461538461,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.4282051282051282,
+            "y": 0.22511848341232227,
+            "w": 0.5461538461538461,
+            "h": 0.041469194312796206
+          },
+          {
+            "x": 0.4282051282051282,
+            "y": 0.09597156398104266,
+            "w": 0.5461538461538461,
+            "h": 0.12559241706161137
+          },
+          {
+            "x": 0.4282051282051282,
+            "y": 0.058056872037914695,
+            "w": 0.5461538461538461,
+            "h": 0.035545023696682464
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "essentialRegions": [
+            {
+              "x": 0.4282051282051282,
+              "y": 0.26895734597156395,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.22511848341232227,
+              "w": 0.5461538461538461,
+              "h": 0.041469194312796206
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.09597156398104266,
+              "w": 0.5461538461538461,
+              "h": 0.12559241706161137
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.058056872037914695,
+              "w": 0.5461538461538461,
+              "h": 0.035545023696682464
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "適合整頁",
+            "rect": {
+              "x": 0.4282051282051282,
+              "y": 0.26895734597156395,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            },
+            "instruction": "在右上更多選單（⋯）點適合整頁。"
+          },
+          {
+            "text": "加入本機內文搜尋",
+            "rect": {
+              "x": 0.4282051282051282,
+              "y": 0.22511848341232227,
+              "w": 0.5461538461538461,
+              "h": 0.041469194312796206
+            },
+            "instruction": "要查 PDF 內文，明確點加入本機內文搜尋；只加入可讀原生文字，不猜掃描圖片。"
+          },
+          {
+            "text": "PDF 翻譯與另開",
+            "rect": {
+              "x": 0.4282051282051282,
+              "y": 0.09597156398104266,
+              "w": 0.5461538461538461,
+              "h": 0.12559241706161137
+            },
+            "instruction": "可另開 PDF、翻成中文、框選翻譯；完整翻譯另用翻譯工作區，不改原檔。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-mobile-04-pdf"
+      }
+    },
+    "after": {
+      "sha": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "de216303-edbd-44cb-a946-ca8d91e3e723",
+          "rect": {
+            "x": 0.4282051282051282,
+            "y": 0.26895734597156395,
+            "w": 0.5461538461538461,
+            "h": 0.04028436018957346
+          },
+          "text": "適合整頁",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.014923076923076888,
+            "y": 0.2667654028436019,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "適合整頁",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89:ui-function-v1:sop-browser-full-mobile-current-synthetic-document-library:sop-browser-mobile-008:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-008",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "在右上更多選單（⋯）點適合整頁。",
+            "functionOriginal": "適合整頁",
+            "functionImageSHA": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89",
+            "functionGeometry": "{\"text\":\"適合整頁\",\"rect\":{\"x\":0.4282051282051282,\"y\":0.26895734597156395,\"w\":0.5461538461538461,\"h\":0.04028436018957346},\"label\":{\"x\":0.014923076923076888,\"y\":0.2667654028436019,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "a99189dc-fdac-4dad-94d2-fb6b27078b92",
+          "rect": {
+            "x": 0.4282051282051282,
+            "y": 0.22511848341232227,
+            "w": 0.5461538461538461,
+            "h": 0.041469194312796206
+          },
+          "text": "加入本機內文搜尋",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.0431282051282051,
+            "y": 0.1867298578199052,
+            "w": 0.37435897435897436,
+            "h": 0.07985781990521328,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.4282051282051282,
+                "y": 0.24585308056872038
+              },
+              {
+                "x": 0.41748717948717945,
+                "y": 0.24585308056872038
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "加入本機內文搜尋",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89:ui-function-v1:sop-browser-full-mobile-current-synthetic-document-library:sop-browser-mobile-008:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-008",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "要查 PDF 內文，明確點加入本機內文搜尋；只加入可讀原生文字，不猜掃描圖片。",
+            "functionOriginal": "加入本機內文搜尋",
+            "functionImageSHA": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89",
+            "functionGeometry": "{\"text\":\"加入本機內文搜尋\",\"rect\":{\"x\":0.4282051282051282,\"y\":0.22511848341232227,\"w\":0.5461538461538461,\"h\":0.041469194312796206},\"label\":{\"x\":0.0431282051282051,\"y\":0.1867298578199052,\"w\":0.37435897435897436,\"h\":0.07985781990521328,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.4282051282051282,\"y\":0.24585308056872038},{\"x\":0.41748717948717945,\"y\":0.24585308056872038}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "5805caa1-4c76-47b8-bf03-ae9b761b1f51",
+          "rect": {
+            "x": 0.4282051282051282,
+            "y": 0.09597156398104266,
+            "w": 0.5461538461538461,
+            "h": 0.12559241706161137
+          },
+          "text": "PDF 翻譯與另開",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.07133333333333332,
+            "y": 0.10191943127962083,
+            "w": 0.34615384615384615,
+            "h": 0.07985781990521328,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "PDF 翻譯與另開",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89:ui-function-v1:sop-browser-full-mobile-current-synthetic-document-library:sop-browser-mobile-008:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-008",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "可另開 PDF、翻成中文或框選翻譯。",
+            "functionOriginal": "PDF 翻譯與另開",
+            "functionImageSHA": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89",
+            "functionGeometry": "{\"text\":\"PDF 翻譯與另開\",\"rect\":{\"x\":0.4282051282051282,\"y\":0.09597156398104266,\"w\":0.5461538461538461,\"h\":0.12559241706161137},\"label\":{\"x\":0.07133333333333332,\"y\":0.10191943127962083,\"w\":0.34615384615384615,\"h\":0.07985781990521328,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "47b36534-dae7-44e0-9613-619dca1bc239",
+          "rect": {
+            "x": 0.4282051282051282,
+            "y": 0.31161137440758296,
+            "w": 0.5461538461538461,
+            "h": 0.041469194312796206
+          },
+          "text": "完整翻譯工作區",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.09953846153846153,
+            "y": 0.31161137440758296,
+            "w": 0.31794871794871793,
+            "h": 0.07985781990521328,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "完整翻譯工作區",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89:ui-function-v1:sop-browser-full-mobile-current-synthetic-document-library:sop-browser-mobile-008:3",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-008",
+            "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+            "functionInstruction": "需要完整文件翻譯時，使用此入口開啟另外的翻譯工作區，不改原檔。",
+            "functionOriginal": "完整翻譯工作區",
+            "functionImageSHA": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89",
+            "functionGeometry": "{\"text\":\"完整翻譯工作區\",\"rect\":{\"x\":0.4282051282051282,\"y\":0.31161137440758296,\"w\":0.5461538461538461,\"h\":0.041469194312796206},\"label\":{\"x\":0.09953846153846153,\"y\":0.31161137440758296,\"w\":0.31794871794871793,\"h\":0.07985781990521328,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-full-mobile-current-synthetic-document-library/sop-browser-mobile-008",
+        "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+        "title": "閱讀 PDF 與縮放翻頁",
+        "imageSHA": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89",
+        "protectedRegions": [
+          {
+            "x": 0.4282051282051282,
+            "y": 0.26895734597156395,
+            "w": 0.5461538461538461,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.4282051282051282,
+            "y": 0.22511848341232227,
+            "w": 0.5461538461538461,
+            "h": 0.041469194312796206
+          },
+          {
+            "x": 0.4282051282051282,
+            "y": 0.09597156398104266,
+            "w": 0.5461538461538461,
+            "h": 0.12559241706161137
+          },
+          {
+            "x": 0.4282051282051282,
+            "y": 0.31161137440758296,
+            "w": 0.5461538461538461,
+            "h": 0.041469194312796206
+          },
+          {
+            "x": 0.9128205128205128,
+            "y": 0.004739336492890996,
+            "w": 0.07692307692307693,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.4282051282051282,
+            "y": 0.058056872037914695,
+            "w": 0.5461538461538461,
+            "h": 0.035545023696682464
+          },
+          {
+            "x": 0.4282051282051282,
+            "y": 0.3542654028436019,
+            "w": 0.5461538461538461,
+            "h": 0.04028436018957346
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "essentialRegions": [
+            {
+              "x": 0.4282051282051282,
+              "y": 0.26895734597156395,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.22511848341232227,
+              "w": 0.5461538461538461,
+              "h": 0.041469194312796206
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.09597156398104266,
+              "w": 0.5461538461538461,
+              "h": 0.12559241706161137
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.31161137440758296,
+              "w": 0.5461538461538461,
+              "h": 0.041469194312796206
+            },
+            {
+              "x": 0.9128205128205128,
+              "y": 0.004739336492890996,
+              "w": 0.07692307692307693,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.058056872037914695,
+              "w": 0.5461538461538461,
+              "h": 0.035545023696682464
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.3542654028436019,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "適合整頁",
+            "rect": {
+              "x": 0.4282051282051282,
+              "y": 0.26895734597156395,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            },
+            "instruction": "在右上更多選單（⋯）點適合整頁。"
+          },
+          {
+            "text": "加入本機內文搜尋",
+            "rect": {
+              "x": 0.4282051282051282,
+              "y": 0.22511848341232227,
+              "w": 0.5461538461538461,
+              "h": 0.041469194312796206
+            },
+            "instruction": "要查 PDF 內文，明確點加入本機內文搜尋；只加入可讀原生文字，不猜掃描圖片。"
+          },
+          {
+            "text": "PDF 翻譯與另開",
+            "rect": {
+              "x": 0.4282051282051282,
+              "y": 0.09597156398104266,
+              "w": 0.5461538461538461,
+              "h": 0.12559241706161137
+            },
+            "instruction": "可另開 PDF、翻成中文或框選翻譯。"
+          },
+          {
+            "text": "完整翻譯工作區",
+            "rect": {
+              "x": 0.4282051282051282,
+              "y": 0.31161137440758296,
+              "w": 0.5461538461538461,
+              "h": 0.041469194312796206
+            },
+            "instruction": "需要完整文件翻譯時，使用此入口開啟另外的翻譯工作區，不改原檔。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-mobile-04-pdf"
+      }
+    },
+    "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+    "oldSourceMarksSHA": "bf0436f40ca5af7ee1fe922fba1ea2dbba33e40f65494b802d37c661502e1053",
+    "newSourceMarksSHA": "2752cd33e5b976bb93ab6717a947a585890fe4ca8f492c74264d21dac7363d3a"
+  },
+  {
+    "lane": "mobile",
+    "sha": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd",
+    "sourceState": "mobile-word-selected.png",
+    "before": {
+      "sha": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "e338010c-0b83-4b56-a248-3d436ec54ccd",
+          "rect": {
+            "x": 0.4282051282051282,
+            "y": 0.09597156398104266,
+            "w": 0.5461538461538461,
+            "h": 0.04028436018957346
+          },
+          "text": "翻譯選取文字",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.44358974358974357,
+            "y": 0.14120853080568718,
+            "w": 0.5153846153846153,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "翻譯選取文字",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd:ui-function-v1:sop-browser-full-mobile-current-office-readable-candidate:sop-browser-mobile-015:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-full-mobile-current-office-readable-candidate/sop-browser-mobile-015",
+            "sourceCommit": "3f586888e24d43213da039cd4cdfa485c77047f3",
+            "functionInstruction": "先反白選取英文中的 Recovery Time，再開啟右上更多選單（⋯），按翻譯選取文字。此功能只處理選取的文字。",
+            "functionOriginal": "翻譯選取文字",
+            "functionImageSHA": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd",
+            "functionGeometry": "{\"text\":\"翻譯選取文字\",\"rect\":{\"x\":0.4282051282051282,\"y\":0.09597156398104266,\"w\":0.5461538461538461,\"h\":0.04028436018957346},\"label\":{\"x\":0.44358974358974357,\"y\":0.14120853080568718,\"w\":0.5153846153846153,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-full-mobile-current-office-readable-candidate/sop-browser-mobile-015",
+        "sourceCommit": "3f586888e24d43213da039cd4cdfa485c77047f3",
+        "title": "選取英文做本機詞組翻譯",
+        "imageSHA": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd",
+        "protectedRegions": [
+          {
+            "x": 0.4282051282051282,
+            "y": 0.09597156398104266,
+            "w": 0.5461538461538461,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.09743589743589744,
+            "y": 0.2985781990521327,
+            "w": 0.5153846153846153,
+            "h": 0.02843601895734597
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "essentialRegions": [
+            {
+              "x": 0.4282051282051282,
+              "y": 0.09597156398104266,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.2985781990521327,
+              "w": 0.5153846153846153,
+              "h": 0.02843601895734597
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "翻譯選取文字",
+            "rect": {
+              "x": 0.4282051282051282,
+              "y": 0.09597156398104266,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            },
+            "instruction": "先反白選取英文中的 Recovery Time，再開啟右上更多選單（⋯），按翻譯選取文字。此功能只處理選取的文字。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-mobile-06-selected"
+      }
+    },
+    "after": {
+      "sha": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "1af227f1-75b2-4e13-9231-8df61e0ff899",
+          "rect": {
+            "x": 0.1794871794871795,
+            "y": 0.29976303317535546,
+            "w": 0.26153846153846155,
+            "h": 0.023696682464454975
+          },
+          "text": "選取英文",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.10897435897435898,
+            "y": 0.2501421800947868,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "選取英文",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd:ui-function-v1:sop-browser-full-mobile-current-office-readable-candidate:sop-browser-mobile-015:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "sop-browser-full-mobile-current-office-readable-candidate/sop-browser-mobile-015",
+            "sourceCommit": "3f586888e24d43213da039cd4cdfa485c77047f3",
+            "functionInstruction": "先反白選取同一段中的 Recovery Time；手機長按文字並拖曳選取範圍。",
+            "functionOriginal": "選取英文",
+            "functionImageSHA": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd",
+            "functionGeometry": "{\"text\":\"選取英文\",\"rect\":{\"x\":0.1794871794871795,\"y\":0.29976303317535546,\"w\":0.26153846153846155,\"h\":0.023696682464454975},\"label\":{\"x\":0.10897435897435898,\"y\":0.2501421800947868,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "e338010c-0b83-4b56-a248-3d436ec54ccd",
+          "rect": {
+            "x": 0.4282051282051282,
+            "y": 0.09597156398104266,
+            "w": 0.5461538461538461,
+            "h": 0.04028436018957346
+          },
+          "text": "翻譯選取文字",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.1277435897435897,
+            "y": 0.07618483412322274,
+            "w": 0.28974358974358977,
+            "h": 0.07985781990521328,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "翻譯選取文字",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd:ui-function-v1:sop-browser-full-mobile-current-office-readable-candidate:sop-browser-mobile-015:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-full-mobile-current-office-readable-candidate/sop-browser-mobile-015",
+            "sourceCommit": "3f586888e24d43213da039cd4cdfa485c77047f3",
+            "functionInstruction": "再開啟右上更多選單（⋯），按翻譯選取文字。此功能只處理選取的文字。",
+            "functionOriginal": "翻譯選取文字",
+            "functionImageSHA": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd",
+            "functionGeometry": "{\"text\":\"翻譯選取文字\",\"rect\":{\"x\":0.4282051282051282,\"y\":0.09597156398104266,\"w\":0.5461538461538461,\"h\":0.04028436018957346},\"label\":{\"x\":0.1277435897435897,\"y\":0.07618483412322274,\"w\":0.28974358974358977,\"h\":0.07985781990521328,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-full-mobile-current-office-readable-candidate/sop-browser-mobile-015",
+        "sourceCommit": "3f586888e24d43213da039cd4cdfa485c77047f3",
+        "title": "選取英文做本機詞組翻譯",
+        "imageSHA": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd",
+        "protectedRegions": [
+          {
+            "x": 0.1794871794871795,
+            "y": 0.29976303317535546,
+            "w": 0.26153846153846155,
+            "h": 0.023696682464454975
+          },
+          {
+            "x": 0.4282051282051282,
+            "y": 0.09597156398104266,
+            "w": 0.5461538461538461,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.4282051282051282,
+            "y": 0.058056872037914695,
+            "w": 0.5461538461538461,
+            "h": 0.035545023696682464
+          },
+          {
+            "x": 0.4282051282051282,
+            "y": 0.1386255924170616,
+            "w": 0.5461538461538461,
+            "h": 0.04028436018957346
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "essentialRegions": [
+            {
+              "x": 0.1794871794871795,
+              "y": 0.29976303317535546,
+              "w": 0.26153846153846155,
+              "h": 0.023696682464454975
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.09597156398104266,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.058056872037914695,
+              "w": 0.5461538461538461,
+              "h": 0.035545023696682464
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.1386255924170616,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "選取英文",
+            "rect": {
+              "x": 0.1794871794871795,
+              "y": 0.29976303317535546,
+              "w": 0.26153846153846155,
+              "h": 0.023696682464454975
+            },
+            "instruction": "先反白選取同一段中的 Recovery Time；手機長按文字並拖曳選取範圍。"
+          },
+          {
+            "text": "翻譯選取文字",
+            "rect": {
+              "x": 0.4282051282051282,
+              "y": 0.09597156398104266,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            },
+            "instruction": "再開啟右上更多選單（⋯），按翻譯選取文字。此功能只處理選取的文字。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-mobile-06-selected"
+      }
+    },
+    "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+    "oldSourceMarksSHA": "fb63dee43e5dc9b7106d813f884b928f1f475c9f029fcece306bf463fdd77d77",
+    "newSourceMarksSHA": "79987c752bc6b2b8f5d5c955af83f52f55eeca3b977faf9e23d37e35dbc4b1cd",
+    "previousDisconnected": {
+      "sha": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "1af227f1-75b2-4e13-9231-8df61e0ff899",
+          "rect": {
+            "x": 0.1794871794871795,
+            "y": 0.29976303317535546,
+            "w": 0.26153846153846155,
+            "h": 0.023696682464454975
+          },
+          "text": "選取英文",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.1794871794871795,
+            "y": 0.26545082938388626,
+            "w": 0.2633974358974359,
+            "h": 0.0313122037914692,
+            "delta": 0.003,
+            "safe": false
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "選取英文",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd:ui-function-v1:sop-browser-full-mobile-current-office-readable-candidate:sop-browser-mobile-015:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "sop-browser-full-mobile-current-office-readable-candidate/sop-browser-mobile-015",
+            "sourceCommit": "3f586888e24d43213da039cd4cdfa485c77047f3",
+            "functionInstruction": "先反白選取同一段中的 Recovery Time；手機長按文字並拖曳選取範圍。",
+            "functionOriginal": "選取英文",
+            "functionImageSHA": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd",
+            "functionGeometry": "{\"text\":\"選取英文\",\"rect\":{\"x\":0.1794871794871795,\"y\":0.29976303317535546,\"w\":0.26153846153846155,\"h\":0.023696682464454975},\"label\":{\"x\":0.1794871794871795,\"y\":0.26545082938388626,\"w\":0.2633974358974359,\"h\":0.0313122037914692,\"delta\":0.003,\"safe\":false},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "e338010c-0b83-4b56-a248-3d436ec54ccd",
+          "rect": {
+            "x": 0.4282051282051282,
+            "y": 0.09597156398104266,
+            "w": 0.5461538461538461,
+            "h": 0.04028436018957346
+          },
+          "text": "翻譯選取文字",
+          "fontSize": 0.041025641025641026,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.1428909952606635,
+            "w": 0.38461538461538464,
+            "h": 0.035071090047393366,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.4282051282051282,
+                "y": 0.1362559241706161
+              },
+              {
+                "x": 0.38461538461538464,
+                "y": 0.1428909952606635
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "翻譯選取文字",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd:ui-function-v1:sop-browser-full-mobile-current-office-readable-candidate:sop-browser-mobile-015:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-full-mobile-current-office-readable-candidate/sop-browser-mobile-015",
+            "sourceCommit": "3f586888e24d43213da039cd4cdfa485c77047f3",
+            "functionInstruction": "再開啟右上更多選單（⋯），按翻譯選取文字。此功能只處理選取的文字。",
+            "functionOriginal": "翻譯選取文字",
+            "functionImageSHA": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd",
+            "functionGeometry": "{\"text\":\"翻譯選取文字\",\"rect\":{\"x\":0.4282051282051282,\"y\":0.09597156398104266,\"w\":0.5461538461538461,\"h\":0.04028436018957346},\"label\":{\"x\":0,\"y\":0.1428909952606635,\"w\":0.38461538461538464,\"h\":0.035071090047393366,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.4282051282051282,\"y\":0.1362559241706161},{\"x\":0.38461538461538464,\"y\":0.1428909952606635}]},\"fontSize\":0.041025641025641026}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-full-mobile-current-office-readable-candidate/sop-browser-mobile-015",
+        "sourceCommit": "3f586888e24d43213da039cd4cdfa485c77047f3",
+        "title": "選取英文做本機詞組翻譯",
+        "imageSHA": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd",
+        "protectedRegions": [
+          {
+            "x": 0.1794871794871795,
+            "y": 0.29976303317535546,
+            "w": 0.26153846153846155,
+            "h": 0.023696682464454975
+          },
+          {
+            "x": 0.4282051282051282,
+            "y": 0.09597156398104266,
+            "w": 0.5461538461538461,
+            "h": 0.04028436018957346
+          },
+          {
+            "x": 0.09743589743589744,
+            "y": 0.2985781990521327,
+            "w": 0.5153846153846153,
+            "h": 0.0011848341232227888
+          },
+          {
+            "x": 0.09743589743589744,
+            "y": 0.32345971563981046,
+            "w": 0.5153846153846153,
+            "h": 0.0035545023696682
+          },
+          {
+            "x": 0.09743589743589744,
+            "y": 0.29976303317535546,
+            "w": 0.08205128205128205,
+            "h": 0.023696682464455
+          },
+          {
+            "x": 0.441025641025641,
+            "y": 0.29976303317535546,
+            "w": 0.17179487179487174,
+            "h": 0.023696682464455
+          },
+          {
+            "x": 0.4282051282051282,
+            "y": 0.058056872037914695,
+            "w": 0.5461538461538461,
+            "h": 0.035545023696682464
+          },
+          {
+            "x": 0.4282051282051282,
+            "y": 0.1386255924170616,
+            "w": 0.5461538461538461,
+            "h": 0.04028436018957346
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "essentialRegions": [
+            {
+              "x": 0.1794871794871795,
+              "y": 0.29976303317535546,
+              "w": 0.26153846153846155,
+              "h": 0.023696682464454975
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.09597156398104266,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.2985781990521327,
+              "w": 0.5153846153846153,
+              "h": 0.0011848341232227888
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.32345971563981046,
+              "w": 0.5153846153846153,
+              "h": 0.0035545023696682
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.29976303317535546,
+              "w": 0.08205128205128205,
+              "h": 0.023696682464455
+            },
+            {
+              "x": 0.441025641025641,
+              "y": 0.29976303317535546,
+              "w": 0.17179487179487174,
+              "h": 0.023696682464455
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.058056872037914695,
+              "w": 0.5461538461538461,
+              "h": 0.035545023696682464
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.1386255924170616,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "選取英文",
+            "rect": {
+              "x": 0.1794871794871795,
+              "y": 0.29976303317535546,
+              "w": 0.26153846153846155,
+              "h": 0.023696682464454975
+            },
+            "instruction": "先反白選取同一段中的 Recovery Time；手機長按文字並拖曳選取範圍。"
+          },
+          {
+            "text": "翻譯選取文字",
+            "rect": {
+              "x": 0.4282051282051282,
+              "y": 0.09597156398104266,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            },
+            "instruction": "再開啟右上更多選單（⋯），按翻譯選取文字。此功能只處理選取的文字。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-mobile-06-selected"
+      }
+    }
+  },
+  {
+    "lane": "mobile",
+    "sha": "2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d",
+    "sourceState": "mobile-new-all.png",
+    "before": {
+      "sha": "2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "fed8b4f3-d265-4b35-a35b-9c062e202867",
+          "rect": {
+            "x": 0.3435897435897436,
+            "y": 0.06872037914691943,
+            "w": 0.3128205128205128,
+            "h": 0.052132701421800945
+          },
+          "text": "我的收藏",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2987179487179487,
+            "y": 0.12997630331753554,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.5,
+                "y": 0.12085308056872038
+              },
+              {
+                "x": 0.5,
+                "y": 0.12997630331753554
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "我的收藏",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d:ui-state-v2:all-starred:favorites:control:0.3435897435897436:0.06872037914691943",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "control",
+            "sourceId": "sop-browser-mobile-shortcuts-current/mobile-shortcuts-preview",
+            "sourceCommit": "6ccb10c8aaa22f8c360b03ba0ab1e9a5a2df1e98",
+            "batchPairKey": "[\"608c3dd0-d68a-4cac-988b-8ef3f4280e3f\",\"2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d\",\"b942ff97-5130-4cc9-81be-6e836e044c05\",\"be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6\"]",
+            "batchOriginal": "{\"text\":\"我的收藏\",\"rect\":{\"x\":0.3435897435897436,\"y\":0.06872037914691943,\"w\":0.3128205128205128,\"h\":0.052132701421800945},\"label\":{\"x\":0.2987179487179487,\"y\":0.12997630331753554,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.5,\"y\":0.12085308056872038},{\"x\":0.5,\"y\":0.12997630331753554}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "080c00a1-cc1d-4c7a-bfc2-092ec4ea1188",
+          "rect": {
+            "x": 0.8666666666666667,
+            "y": 0.9003443424170616,
+            "w": 0.09743589743589744,
+            "h": 0.06635071090047394
+          },
+          "text": "已收藏",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.6538461538461539,
+            "y": 0.8465528732227489,
+            "w": 0.34615384615384615,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.9153846153846155,
+                "y": 0.9003443424170616
+              },
+              {
+                "x": 0.9153846153846155,
+                "y": 0.8912211196682465
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "已收藏",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d:ui-state-v2:all-starred:favorites:status:0.8666666666666667:0.9003443424170616",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "sop-browser-mobile-shortcuts-current/mobile-shortcuts-preview",
+            "sourceCommit": "6ccb10c8aaa22f8c360b03ba0ab1e9a5a2df1e98",
+            "batchPairKey": "[\"608c3dd0-d68a-4cac-988b-8ef3f4280e3f\",\"2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d\",\"b942ff97-5130-4cc9-81be-6e836e044c05\",\"be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6\"]",
+            "batchOriginal": "{\"text\":\"已收藏\",\"rect\":{\"x\":0.8666666666666667,\"y\":0.9003443424170616,\"w\":0.09743589743589744,\"h\":0.06635071090047394},\"label\":{\"x\":0.6538461538461539,\"y\":0.8465528732227489,\"w\":0.34615384615384615,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.9153846153846155,\"y\":0.9003443424170616},{\"x\":0.9153846153846155,\"y\":0.8912211196682465}]},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-mobile-shortcuts-current/all-starred",
+        "sourceCommit": "6ccb10c8aaa22f8c360b03ba0ab1e9a5a2df1e98",
+        "title": "收藏與最近開啟",
+        "imageSHA": "2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d",
+        "protectedRegions": [
+          {
+            "x": 0.8666666666666667,
+            "y": 0.9003443424170616,
+            "w": 0.09743589743589744,
+            "h": 0.06635071090047394
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "40129efba92f060e209a12b05669eb2675d63cc0cf2840a96267133b5d12009d",
+          "essentialRegions": [
+            {
+              "x": 0.8666666666666667,
+              "y": 0.9003443424170616,
+              "w": 0.09743589743589744,
+              "h": 0.06635071090047394
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "收藏星號",
+            "rect": {
+              "x": 0.8666666666666667,
+              "y": 0.9003443424170616,
+              "w": 0.09743589743589744,
+              "h": 0.06635071090047394
+            },
+            "instruction": "點星號加入或取消收藏。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-mobile-08-favorites"
+      }
+    },
+    "after": {
+      "sha": "2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "fed8b4f3-d265-4b35-a35b-9c062e202867",
+          "rect": {
+            "x": 0.3435897435897436,
+            "y": 0.06872037914691943,
+            "w": 0.3128205128205128,
+            "h": 0.052132701421800945
+          },
+          "text": "我的收藏",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2987179487179487,
+            "y": 0.12580568720379146,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "我的收藏",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d:ui-state-v2:all-starred:favorites:control:0.3435897435897436:0.06872037914691943",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "control",
+            "sourceId": "sop-browser-mobile-shortcuts-current/mobile-shortcuts-preview",
+            "sourceCommit": "6ccb10c8aaa22f8c360b03ba0ab1e9a5a2df1e98",
+            "batchPairKey": "[\"608c3dd0-d68a-4cac-988b-8ef3f4280e3f\",\"2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d\",\"b942ff97-5130-4cc9-81be-6e836e044c05\",\"be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6\"]",
+            "batchOriginal": "{\"text\":\"我的收藏\",\"rect\":{\"x\":0.3435897435897436,\"y\":0.06872037914691943,\"w\":0.3128205128205128,\"h\":0.052132701421800945},\"label\":{\"x\":0.2987179487179487,\"y\":0.12580568720379146,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "080c00a1-cc1d-4c7a-bfc2-092ec4ea1188",
+          "rect": {
+            "x": 0.8666666666666667,
+            "y": 0.9003443424170616,
+            "w": 0.09743589743589744,
+            "h": 0.06635071090047394
+          },
+          "text": "已收藏",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.5097948717948718,
+            "y": 0.9111855746445497,
+            "w": 0.34615384615384615,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "已收藏",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d:ui-state-v2:all-starred:favorites:status:0.8666666666666667:0.9003443424170616",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "sop-browser-mobile-shortcuts-current/mobile-shortcuts-preview",
+            "sourceCommit": "6ccb10c8aaa22f8c360b03ba0ab1e9a5a2df1e98",
+            "batchPairKey": "[\"608c3dd0-d68a-4cac-988b-8ef3f4280e3f\",\"2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d\",\"b942ff97-5130-4cc9-81be-6e836e044c05\",\"be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6\"]",
+            "batchOriginal": "{\"text\":\"已收藏\",\"rect\":{\"x\":0.8666666666666667,\"y\":0.9003443424170616,\"w\":0.09743589743589744,\"h\":0.06635071090047394},\"label\":{\"x\":0.5097948717948718,\"y\":0.9111855746445497,\"w\":0.34615384615384615,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-mobile-shortcuts-current/all-starred",
+        "sourceCommit": "6ccb10c8aaa22f8c360b03ba0ab1e9a5a2df1e98",
+        "title": "收藏與最近開啟",
+        "imageSHA": "2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d",
+        "protectedRegions": [
+          {
+            "x": 0.8666666666666667,
+            "y": 0.9003443424170616,
+            "w": 0.09743589743589744,
+            "h": 0.06635071090047394
+          },
+          {
+            "x": 0.3435897435897436,
+            "y": 0.06872037914691943,
+            "w": 0.3128205128205128,
+            "h": 0.052132701421800945
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "40129efba92f060e209a12b05669eb2675d63cc0cf2840a96267133b5d12009d",
+          "essentialRegions": [
+            {
+              "x": 0.8666666666666667,
+              "y": 0.9003443424170616,
+              "w": 0.09743589743589744,
+              "h": 0.06635071090047394
+            },
+            {
+              "x": 0.3435897435897436,
+              "y": 0.06872037914691943,
+              "w": 0.3128205128205128,
+              "h": 0.052132701421800945
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "我的收藏",
+            "rect": {
+              "x": 0.3435897435897436,
+              "y": 0.06872037914691943,
+              "w": 0.3128205128205128,
+              "h": 0.052132701421800945
+            },
+            "instruction": "點上方我的收藏。"
+          },
+          {
+            "text": "已收藏",
+            "rect": {
+              "x": 0.8666666666666667,
+              "y": 0.9003443424170616,
+              "w": 0.09743589743589744,
+              "h": 0.06635071090047394
+            }
+          },
+          {
+            "text": "收藏星號",
+            "rect": {
+              "x": 0.8666666666666667,
+              "y": 0.9003443424170616,
+              "w": 0.09743589743589744,
+              "h": 0.06635071090047394
+            },
+            "instruction": "點星號加入或取消收藏。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-mobile-08-favorites"
+      }
+    },
+    "sourceReceiptSHA": "40129efba92f060e209a12b05669eb2675d63cc0cf2840a96267133b5d12009d",
+    "oldSourceMarksSHA": "c4b1b721438f35fe43408d113f91133ffb7bdb77c5b3594fb25f351a3daf68d3",
+    "newSourceMarksSHA": "4417cffbcd8f56550bc7b75facca4fdc4dd445467ac92ba7cc4e9140678afa7c"
+  },
+  {
+    "lane": "mobile",
+    "sha": "be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6",
+    "sourceState": "mobile-new-favorite.png",
+    "before": {
+      "sha": "be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "11cb6f98-c910-4ba4-9fbe-000a3c118d5f",
+          "rect": {
+            "x": 0.03333333333333333,
+            "y": 0.8612448163507109,
+            "w": 0.17435897435897435,
+            "h": 0.02843601895734597
+          },
+          "text": "收藏清單",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.8011026362559241,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "收藏清單",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6:ui-state-v2:all-starred:favorites:status:0.03333333333333333:0.8612448163507109",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "sop-browser-mobile-shortcuts-current/mobile-shortcuts-preview",
+            "sourceCommit": "6ccb10c8aaa22f8c360b03ba0ab1e9a5a2df1e98",
+            "batchPairKey": "[\"608c3dd0-d68a-4cac-988b-8ef3f4280e3f\",\"2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d\",\"b942ff97-5130-4cc9-81be-6e836e044c05\",\"be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6\"]",
+            "batchOriginal": "{\"text\":\"收藏清單\",\"rect\":{\"x\":0.03333333333333333,\"y\":0.8612448163507109,\"w\":0.17435897435897435,\"h\":0.02843601895734597},\"label\":{\"x\":0,\"y\":0.8011026362559241,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "d9e2befc-3a34-44db-a4ae-20eace1a9450",
+          "rect": {
+            "x": 0.035897435897435895,
+            "y": 0.9003443424170616,
+            "w": 0.8307692307692308,
+            "h": 0.06635071090047394
+          },
+          "text": "收藏文件",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.25,
+            "y": 0.8507234893364929,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "收藏文件",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6:ui-state-v2:all-starred:favorites:status:0.035897435897435895:0.9003443424170616",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "sop-browser-mobile-shortcuts-current/mobile-shortcuts-preview",
+            "sourceCommit": "6ccb10c8aaa22f8c360b03ba0ab1e9a5a2df1e98",
+            "batchPairKey": "[\"608c3dd0-d68a-4cac-988b-8ef3f4280e3f\",\"2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d\",\"b942ff97-5130-4cc9-81be-6e836e044c05\",\"be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6\"]",
+            "batchOriginal": "{\"text\":\"收藏文件\",\"rect\":{\"x\":0.035897435897435895,\"y\":0.9003443424170616,\"w\":0.8307692307692308,\"h\":0.06635071090047394},\"label\":{\"x\":0.25,\"y\":0.8507234893364929,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "48d6606c-1dbf-40c6-bcda-a1a207924600",
+          "rect": {
+            "x": 0.3435897435897436,
+            "y": 0.06872037914691943,
+            "w": 0.3128205128205128,
+            "h": 0.052132701421800945
+          },
+          "text": "我的收藏",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2987179487179487,
+            "y": 0.12580568720379146,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "我的收藏",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6:ui-function-v1:sop-browser-mobile-shortcuts-current:favorites:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-browser-mobile-shortcuts-current/favorites",
+            "sourceCommit": "6ccb10c8aaa22f8c360b03ba0ab1e9a5a2df1e98",
+            "functionInstruction": "上方我的收藏只列已收藏的文件。",
+            "functionOriginal": "我的收藏",
+            "functionImageSHA": "be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6",
+            "functionGeometry": "{\"text\":\"我的收藏\",\"rect\":{\"x\":0.3435897435897436,\"y\":0.06872037914691943,\"w\":0.3128205128205128,\"h\":0.052132701421800945},\"label\":{\"x\":0.2987179487179487,\"y\":0.12580568720379146,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-mobile-shortcuts-current/favorites",
+        "sourceCommit": "6ccb10c8aaa22f8c360b03ba0ab1e9a5a2df1e98",
+        "title": "收藏與最近開啟",
+        "imageSHA": "be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6",
+        "protectedRegions": [
+          {
+            "x": 0.3435897435897436,
+            "y": 0.06872037914691943,
+            "w": 0.3128205128205128,
+            "h": 0.052132701421800945
+          },
+          {
+            "x": 0.03333333333333333,
+            "y": 0.8612448163507109,
+            "w": 0.17435897435897435,
+            "h": 0.02843601895734597
+          },
+          {
+            "x": 0.035897435897435895,
+            "y": 0.9003443424170616,
+            "w": 0.8307692307692308,
+            "h": 0.06635071090047394
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "40129efba92f060e209a12b05669eb2675d63cc0cf2840a96267133b5d12009d",
+          "essentialRegions": [
+            {
+              "x": 0.3435897435897436,
+              "y": 0.06872037914691943,
+              "w": 0.3128205128205128,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.03333333333333333,
+              "y": 0.8612448163507109,
+              "w": 0.17435897435897435,
+              "h": 0.02843601895734597
+            },
+            {
+              "x": 0.035897435897435895,
+              "y": 0.9003443424170616,
+              "w": 0.8307692307692308,
+              "h": 0.06635071090047394
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "收藏清單",
+            "rect": {
+              "x": 0.03333333333333333,
+              "y": 0.8612448163507109,
+              "w": 0.17435897435897435,
+              "h": 0.02843601895734597
+            }
+          },
+          {
+            "text": "收藏文件",
+            "rect": {
+              "x": 0.035897435897435895,
+              "y": 0.9003443424170616,
+              "w": 0.8307692307692308,
+              "h": 0.06635071090047394
+            }
+          },
+          {
+            "text": "我的收藏",
+            "rect": {
+              "x": 0.3435897435897436,
+              "y": 0.06872037914691943,
+              "w": 0.3128205128205128,
+              "h": 0.052132701421800945
+            },
+            "instruction": "上方我的收藏只列已收藏的文件。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-mobile-08-favorites"
+      }
+    },
+    "after": {
+      "sha": "be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "11cb6f98-c910-4ba4-9fbe-000a3c118d5f",
+          "rect": {
+            "x": 0.03333333333333333,
+            "y": 0.8612448163507109,
+            "w": 0.17435897435897435,
+            "h": 0.02843601895734597
+          },
+          "text": "收藏清單",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.8011026362559241,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "收藏清單",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6:ui-state-v2:all-starred:favorites:status:0.03333333333333333:0.8612448163507109",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "sop-browser-mobile-shortcuts-current/mobile-shortcuts-preview",
+            "sourceCommit": "6ccb10c8aaa22f8c360b03ba0ab1e9a5a2df1e98",
+            "batchPairKey": "[\"608c3dd0-d68a-4cac-988b-8ef3f4280e3f\",\"2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d\",\"b942ff97-5130-4cc9-81be-6e836e044c05\",\"be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6\"]",
+            "batchOriginal": "{\"text\":\"收藏清單\",\"rect\":{\"x\":0.03333333333333333,\"y\":0.8612448163507109,\"w\":0.17435897435897435,\"h\":0.02843601895734597},\"label\":{\"x\":0,\"y\":0.8011026362559241,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "d9e2befc-3a34-44db-a4ae-20eace1a9450",
+          "rect": {
+            "x": 0.035897435897435895,
+            "y": 0.9003443424170616,
+            "w": 0.8307692307692308,
+            "h": 0.06635071090047394
+          },
+          "text": "收藏文件",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.25,
+            "y": 0.8507234893364929,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-state",
+            "label": "收藏文件",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6:ui-state-v2:all-starred:favorites:status:0.035897435897435895:0.9003443424170616",
+            "evidence": "state-change",
+            "confidence": 0.8,
+            "topicRole": "status",
+            "sourceId": "sop-browser-mobile-shortcuts-current/mobile-shortcuts-preview",
+            "sourceCommit": "6ccb10c8aaa22f8c360b03ba0ab1e9a5a2df1e98",
+            "batchPairKey": "[\"608c3dd0-d68a-4cac-988b-8ef3f4280e3f\",\"2bf1563c960a6a28dc52ece85aab5f9c943aa03eee4c64b6859b7ac7ac180c2d\",\"b942ff97-5130-4cc9-81be-6e836e044c05\",\"be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6\"]",
+            "batchOriginal": "{\"text\":\"收藏文件\",\"rect\":{\"x\":0.035897435897435895,\"y\":0.9003443424170616,\"w\":0.8307692307692308,\"h\":0.06635071090047394},\"label\":{\"x\":0.25,\"y\":0.8507234893364929,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-browser-mobile-shortcuts-current/favorites",
+        "sourceCommit": "6ccb10c8aaa22f8c360b03ba0ab1e9a5a2df1e98",
+        "title": "收藏與最近開啟",
+        "imageSHA": "be529974eedc523884fab4f2684bbaaa60f7077399e5660a79ec288a99a409f6",
+        "protectedRegions": [
+          {
+            "x": 0.03333333333333333,
+            "y": 0.8612448163507109,
+            "w": 0.17435897435897435,
+            "h": 0.02843601895734597
+          },
+          {
+            "x": 0.035897435897435895,
+            "y": 0.9003443424170616,
+            "w": 0.8307692307692308,
+            "h": 0.06635071090047394
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "40129efba92f060e209a12b05669eb2675d63cc0cf2840a96267133b5d12009d",
+          "essentialRegions": [
+            {
+              "x": 0.03333333333333333,
+              "y": 0.8612448163507109,
+              "w": 0.17435897435897435,
+              "h": 0.02843601895734597
+            },
+            {
+              "x": 0.035897435897435895,
+              "y": 0.9003443424170616,
+              "w": 0.8307692307692308,
+              "h": 0.06635071090047394
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "收藏清單",
+            "rect": {
+              "x": 0.03333333333333333,
+              "y": 0.8612448163507109,
+              "w": 0.17435897435897435,
+              "h": 0.02843601895734597
+            },
+            "instruction": "切換後只列已收藏的文件。"
+          },
+          {
+            "text": "收藏文件",
+            "rect": {
+              "x": 0.035897435897435895,
+              "y": 0.9003443424170616,
+              "w": 0.8307692307692308,
+              "h": 0.06635071090047394
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-browser-mobile-08-favorites"
+      }
+    },
+    "sourceReceiptSHA": "40129efba92f060e209a12b05669eb2675d63cc0cf2840a96267133b5d12009d",
+    "oldSourceMarksSHA": "f2849364e88b8f8365478aa94a3502883902c60fc9b828213ee7baede19a073b",
+    "newSourceMarksSHA": "501900c76f33a7148050079f8eb374f4f519baa6c71d29aa99589c95da991d8d"
+  }
+]

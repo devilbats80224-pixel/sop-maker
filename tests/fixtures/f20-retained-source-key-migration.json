@@ -1,0 +1,182 @@
+[
+  {
+    "lane": "desktop",
+    "step": {
+      "id": "23b3ded7-8033-4615-8912-bd20a7c631fd",
+      "sha": "4f2f8691807615cc85f85b874d492205c9fd7f818b16a15d3b3e2a7def82aeb4",
+      "w": 1100,
+      "h": 900,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "212aa7c6-4ef3-4b6a-8a08-c00db95947a8",
+          "rect": {
+            "x": 0.04181818181818182,
+            "y": 0.4388888888888889,
+            "w": 0.6945454545454546,
+            "h": 0.03710069444444444
+          },
+          "text": "核對內嵌檢查提示",
+          "fontSize": 0.028,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.23572727272727273,
+            "y": 0.37729777777777773,
+            "w": 0.30672727272727274,
+            "h": 0.055088888888888896,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "核對內嵌檢查提示",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "4f2f8691807615cc85f85b874d492205c9fd7f818b16a15d3b3e2a7def82aeb4:ui-function-v1:f20-full-desktop-current-verified-source:f20-desktop-embed-result-existing:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "f20-full-desktop-current-verified-source/f20-desktop-embed-result-existing",
+            "sourceCommit": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+            "functionInstruction": "綠色提示只表示系統將嘗試原網址，不代表遠端連線成功。",
+            "functionOriginal": "核對內嵌檢查提示",
+            "functionImageSHA": "4f2f8691807615cc85f85b874d492205c9fd7f818b16a15d3b3e2a7def82aeb4",
+            "functionGeometry": "{\"text\":\"核對內嵌檢查提示\",\"rect\":{\"x\":0.04181818181818182,\"y\":0.4388888888888889,\"w\":0.6945454545454546,\"h\":0.03710069444444444},\"label\":{\"x\":0.23572727272727273,\"y\":0.37729777777777773,\"w\":0.30672727272727274,\"h\":0.055088888888888896,\"safe\":true,\"overlay\":true},\"fontSize\":0.028}"
+          }
+        }
+      ],
+      "title": "網址或 iframe 來源與新分頁",
+      "note": "",
+      "sourceFunction": {
+        "source": "f20-full-desktop-current-verified-source/f20-desktop-embed-result-existing",
+        "sourceCommit": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+        "title": "網址或 iframe 來源與新分頁",
+        "imageSHA": "4f2f8691807615cc85f85b874d492205c9fd7f818b16a15d3b3e2a7def82aeb4",
+        "protectedRegions": [
+          {
+            "x": 0.04181818181818182,
+            "y": 0.4388888888888889,
+            "w": 0.6945454545454546,
+            "h": 0.03710069444444444
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "fdf276ea902e41ba56de87461ee9ec6d519a4db2c797e94b6d6c615cb73a1583",
+          "essentialRegions": [
+            {
+              "x": 0.04181818181818182,
+              "y": 0.4388888888888889,
+              "w": 0.6945454545454546,
+              "h": 0.03710069444444444
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "核對內嵌檢查提示",
+            "rect": {
+              "x": 0.04181818181818182,
+              "y": 0.4388888888888889,
+              "w": 0.6945454545454546,
+              "h": 0.03710069444444444
+            },
+            "instruction": "綠色提示只表示系統將嘗試原網址，不代表遠端連線成功。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "f20-desktop-04-embeds"
+      }
+    }
+  },
+  {
+    "lane": "mobile",
+    "step": {
+      "id": "6d3db40e-0deb-4ae5-8f54-0cbb975829bb",
+      "sha": "161eba6ce23d8f4e9fe1bb49243304c6c0941be68c3fcb3a30b5b389a5e999d0",
+      "w": 390,
+      "h": 664,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "b0bb2589-e8db-4037-ae65-4b4beffedcb8",
+          "rect": {
+            "x": 0.09743589743589744,
+            "y": 0.577113140060241,
+            "w": 0.8051282051282052,
+            "h": 0.10266848644578314
+          },
+          "text": "核對內嵌檢查提示",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.1858974358974359,
+            "y": 0.5140408509036144,
+            "w": 0.6282051282051282,
+            "h": 0.056777108433734944,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "核對內嵌檢查提示",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "161eba6ce23d8f4e9fe1bb49243304c6c0941be68c3fcb3a30b5b389a5e999d0:ui-function-v1:f20-full-mobile-current-verified-source:f20-mobile-embed-result-existing:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "f20-full-mobile-current-verified-source/f20-mobile-embed-result-existing",
+            "sourceCommit": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+            "functionInstruction": "綠色提示只表示系統將嘗試原網址，不代表遠端連線成功。",
+            "functionOriginal": "核對內嵌檢查提示",
+            "functionImageSHA": "161eba6ce23d8f4e9fe1bb49243304c6c0941be68c3fcb3a30b5b389a5e999d0",
+            "functionGeometry": "{\"text\":\"核對內嵌檢查提示\",\"rect\":{\"x\":0.09743589743589744,\"y\":0.577113140060241,\"w\":0.8051282051282052,\"h\":0.10266848644578314},\"label\":{\"x\":0.1858974358974359,\"y\":0.5140408509036144,\"w\":0.6282051282051282,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "title": "網址或 iframe 來源與新分頁",
+      "note": "",
+      "sourceFunction": {
+        "source": "f20-full-mobile-current-verified-source/f20-mobile-embed-result-existing",
+        "sourceCommit": "fb68d4928f793e0b2bd3ce93433ac7be2ff34199",
+        "title": "網址或 iframe 來源與新分頁",
+        "imageSHA": "161eba6ce23d8f4e9fe1bb49243304c6c0941be68c3fcb3a30b5b389a5e999d0",
+        "protectedRegions": [
+          {
+            "x": 0.09743589743589744,
+            "y": 0.577113140060241,
+            "w": 0.8051282051282052,
+            "h": 0.10266848644578314
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "fdf276ea902e41ba56de87461ee9ec6d519a4db2c797e94b6d6c615cb73a1583",
+          "essentialRegions": [
+            {
+              "x": 0.09743589743589744,
+              "y": 0.577113140060241,
+              "w": 0.8051282051282052,
+              "h": 0.10266848644578314
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "核對內嵌檢查提示",
+            "rect": {
+              "x": 0.09743589743589744,
+              "y": 0.577113140060241,
+              "w": 0.8051282051282052,
+              "h": 0.10266848644578314
+            },
+            "instruction": "綠色提示只表示系統將嘗試原網址，不代表遠端連線成功。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "f20-mobile-04-embeds"
+      }
+    }
+  }
+]
