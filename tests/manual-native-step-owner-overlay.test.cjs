@@ -6,7 +6,7 @@ const M=require('../manual-pdf-draft.js'),R=require('../photo-reference.js');
 const get=(data,id,page)=>data.documents.find(d=>d.id===id).pages[page-1];
 // Initial source fixture is the exact prior catalogue; after packaging the
 // same regression can validate the new artifact by independently reverting it.
-const original=current.referenceNativeStepOwnerGroups?revertNativeStepOwners(current):current;
+const original=current.referenceFigureOwnershipGroups?require('../scripts/apply-manual-presentation-geometry.cjs').revertPresentationGeometry(current):current.referenceNativeStepOwnerGroups?revertNativeStepOwners(current):current;
 test('native geometry helper protects source marker identity, column and overlap',()=>{
  const r=cp.spawnSync('python3',[path.resolve(__dirname,'../scripts/test_manual_pdf_native_step_owners.py')],{env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'},encoding:'utf8'});assert.equal(r.status,0,r.stderr);
 });
