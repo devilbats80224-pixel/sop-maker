@@ -148,3 +148,24 @@ test('actual native Stepper source comparison emits exact four-column matrix and
  const word=await Zip.loadAsync(await O.generate('docx',doc,{C,Zip})),xml=await word.file('word/document.xml').async('string'),trs=[...xml.matchAll(/<w:tr>[\s\S]*?<\/w:tr>/g)].map(m=>m[0]);assert.equal(trs.length,rows.length+1);for(const [i,r] of rows.entries()){const cells=[...trs[i+1].matchAll(/<w:tc>[\s\S]*?<\/w:tc>/g)].map(m=>norm(text(m[0])));assert.deepEqual(cells,r.cells.map(norm));}assert.ok(xml.indexOf('0.63 - 0.40')<xml.indexOf('DUV 光阻的 k1 值不同'));
  const md=await Zip.loadAsync(await O.generate('md',doc,{C,Zip})),source=await md.file('SOP.md').async('string');assert.ok(source.includes('| 數值孔徑（N.A.） | 0.30 | 0.45 | 0.63 - 0.40 |'));assert.ok(source.indexOf('0.63 - 0.40')<source.lastIndexOf('DUV 光阻的 k1 值不同'));
 });
+
+test('actual source appendix paragraphs, SKU descriptions and step headings stay together at measured native slide boundaries',async()=>{
+ const vm=require('node:vm'),C=require('../core.js'),O=require('../office-export.js'),M=require('../manual-pdf-draft.js'),R=require('../photo-reference.js'),I=require('../builtin-manual-pdf-source-drafts.json'),Zip=require('../vendor/jszip.min.js'),cat=M.readCatalog(I,R.digestText);
+ const sandbox={JSZip:Zip,console,TextEncoder,TextDecoder,Buffer,setTimeout,clearTimeout,Promise,process};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require.resolve('../vendor/pptxgen.min.js'),'utf8'),sandbox,{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
+ const data='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/XdcAAAAASUVORK5CYII=';
+ const normalize=x=>x.normalize('NFKC').replace(/\s+/gu,'');
+ const native=x=>[...x.matchAll(/<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>/g)].map(m=>m[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>')).join('');
+ for(const [id,p] of [['foamtec-07',5],['foamtec-22',2],['kla-arizona-p15',4]]){
+  const d=I.documents.find(x=>x.id===id),draft=M.pageDraft(p,cat.page(d,p)),doc=C.fresh(),s=C.addStep(doc,{sha:'synthetic-reference-'+id,data,w:612,h:792}).step;s.title='來源附錄 '+id;s.note=draft.note;s.sourceManual={kind:'reference',sourceOnly:true,operationAuthority:false,originalNote:s.note};
+  const stable=JSON.stringify(doc),z=await Zip.loadAsync(await O.generate('pptx',doc,{C,Zip,Pptx:sandbox.PptxGenJS})),names=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>+a.match(/slide(\d+)/)[1]-+b.match(/slide(\d+)/)[1]),slides=await Promise.all(names.map(n=>z.file(n).async('string'))),texts=slides.slice(1).map(native).map(normalize);
+  const authored=s.note.split('\n');
+  for(let i=0;i<authored.length;i++){
+   const line=normalize(authored[i]);if(!line)continue;
+   assert.ok(texts.some(t=>t.includes(line)),id+' source paragraph '+i+' stays on one slide');
+   if(/(?:註冊商標|registered trademark)/iu.test(authored[i])&&i>0)assert.ok(texts.some(t=>t.includes(normalize(authored[i-1]+authored[i]))),id+' terminal brand footer stays with its preceding source paragraph');
+   if(/^【原文步驟[^】]+】$/u.test(authored[i])){let last=i+1;while(last+1<authored.length&&/^步驟\s*[\d.]+\s*[：:]$/u.test(authored[last]))last++;assert.ok(texts.some(t=>t.includes(normalize(authored.slice(i,last+1).join('')))),id+' heading and command stay on one slide');}
+  }
+  assert.equal(slides.filter(x=>x.includes('<p:pic>')).length,1,'source reference picture is not repainted or repeated');
+  assert.equal(JSON.stringify(doc),stable);
+ }
+});

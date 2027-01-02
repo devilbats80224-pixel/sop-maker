@@ -143,6 +143,59 @@
   // native paragraphs, and preserve our measured source line breaks.
   const sourcePitch=rows=>Math.max(sourceFont*1.35,...rows.map(r=>{const m=sourceMeasure?.measureText(r.text);return m?Math.max((m.fontBoundingBoxAscent||0)+(m.fontBoundingBoxDescent||0),(m.actualBoundingBoxAscent||0)+(m.actualBoundingBoxDescent||0))*72/96*1.2:0;}));
   const sourceCapacity=(h,rows)=>Math.max(1,Math.floor(h*72/sourcePitch(rows)));
+  // Source note newlines are semantic rows, not the native viewer's wrapped
+  // line breaks. Keep named step headings and their actual command together,
+  // as well as terminal source branding with its preceding complete item.
+  function sourceBlocks(text){
+   if(!String(text).trim())return [];
+   const rows=String(text).split('\n'),out=[];let pending=[];
+   const heading=x=>/^【[^】]+】$/u.test(x.trim())||/^步驟\s*[\d.]+\s*[：:]$/u.test(x.trim())||/[：:]$/u.test(x.trim())||/^(?:重要提示|備註|注意|或)$/u.test(x.trim());
+   const terminal=x=>/(?:註冊商標|為.+商標|registered trademark)/iu.test(x)&&!heading(x);
+   for(const row of rows){if(heading(row)){pending.push(row);continue;}if(!row.trim()){pending.push(row);continue;}
+    if(terminal(row)&&!pending.length&&out.length)out[out.length-1]+='\n'+row;
+    else{out.push([...pending,row].join('\n'));pending=[];}
+   }
+   if(pending.length){if(out.length)out[out.length-1]+='\n'+pending.join('\n');else out.push(pending.join('\n'));}
+   return out;
+  }
+  const fitsSourceRows=(rows,h)=>!rows.length||rows.length*sourcePitch(rows)<=h*72;
+  const wrappedBlocks=(blocks,w)=>blocks.flatMap(b=>sourceLines(b,w));
+  // Permit a split only when one complete semantic block cannot fit even a
+  // fresh full slide. Prefer actual sentence boundaries, then actual source
+  // paragraph boundaries. A truly oversized one-sentence unit must use a
+  // physical line as the last resort; no text is discarded or retranslated.
+  function splitOversizeSourceBlock(block,full){
+   const matches=block.match(/[^。！？；!?;\n]+[。！？；!?;]?|[。！？；!?;]|\n/gu)||[block],chunks=[];let cur='';
+   for(const part of matches){const next=cur+part;if(cur&&part!=='\n'&&!fitsSourceRows(sourceLines(next,full.w),full.h)){chunks.push(cur);cur='';}cur+=part;}
+   if(cur)chunks.push(cur);
+   const headingOnly=x=>x.split('\n').filter(v=>v.trim()).every(v=>/^【[^】]+】$/u.test(v.trim())||/^步驟\s*[\d.]+\s*[：:]$/u.test(v.trim())||/[：:]$/u.test(v.trim())||/^(?:重要提示|備註|注意|或)$/u.test(v.trim()));
+   if(chunks.length>1&&headingOnly(chunks[0])){chunks[1]=chunks[0]+chunks[1];chunks.shift();}
+   if(chunks.length>1&&!chunks.some(x=>!x.trim())&&fitsSourceRows(sourceLines(chunks[0],full.w),full.h))return chunks;
+   const rows=sourceLines(block,full.w);
+   const n=sourceCapacity(full.h,rows);if(n>=rows.length)return null;
+   const a=rows.slice(0,n).map(r=>r.text+(r.breakAfter?'\n':'')).join(''),b=rows.slice(n).map(r=>r.text+(r.breakAfter?'\n':'')).join('').replace(/\n$/u,'');
+   return a&&b?[a,b]:null;
+  }
+  // Pack one actual measured panel from complete blocks. Continuations get
+  // their own full-width measurement, never a suffix of prior wrapped lines.
+  function packSourceBlocks(blocks,box,full){
+   const rest=blocks.slice(),placed=[];let rows=[];
+   while(rest.length){
+    const block=rest[0],wrapped=sourceLines(block,box.w),next=[...rows,...wrapped];
+    if(fitsSourceRows(next,box.h)){rest.shift();placed.push(block);rows=next;continue;}
+    if(rows.length)break;
+    if(fitsSourceRows(sourceLines(block,full.w),full.h))break;
+    const split=splitOversizeSourceBlock(block,full);if(!split)break;
+    rest.splice(0,1,...split);
+   }
+   return {rows,rest,blocks:placed,pitch:sourcePitch(rows)};
+  }
+  function fullSourceContinuations(blocks,total){
+   const pages=[];let rest=blocks.slice();
+   while(rest.length){const p=packSourceBlocks(rest,total,total);if(!p.rows.length)throw Error('來源段落無可用原生排版空間');pages.push(p);rest=p.rest;}
+   return pages;
+  }
+
   const sourceText=(slide,rows,box,procedure=false,pitch=sourcePitch(rows))=>slide.addText(rows.map(r=>r.text).join('\n'),{...box,fontFace,fontSize:sourceFont,color:procedure?'C00013':'172B40',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:pitch,paraSpaceBefore:0,paraSpaceAfter:0});
   function sourceMediaPlan(frames,box){
    const bands=frames.length>1?[[frames[0]],frames.slice(1)]:[frames],gap=.12,natural=bands.map(b=>Math.max(...b.map(({im})=>(box.w/b.length-gap)*im.h/im.w))),caps=bands.map(b=>b.some(({q})=>q.sourceManual?.kind==='procedure-photo')?.22:0),total=natural.reduce((n,v)=>n+v,0),capTotal=caps.reduce((n,v)=>n+v,0),scale=Math.min(1,Math.max(.01,(box.h-gap*(bands.length-1)-capTotal)/total));let top=box.y;const placed=[];
@@ -182,7 +235,7 @@
    }
    // Very long source context is kept as readable original text, without
    // repeating it at the cost of losing a product row on each continuation.
-   if(!headingFits&&heading.length){const n=sourceCapacity(total.h,heading);for(let i=0;i<heading.length;i+=n){const p=ppt.addSlide();addHeader(p,e.title+' · 用品來源說明'+(i?'（續）':''));sourceText(p,heading.slice(i,i+n),total,false,headingPitch);}}
+   if(!headingFits&&heading.length){for(const [i,part] of fullSourceContinuations(sourceBlocks([...(comparison?[]:[t.heading]),...t.context].filter(Boolean).join('\n')),total).entries()){const p=ppt.addSlide();addHeader(p,e.title+' · 用品來源說明'+(i?'（續）':''));sourceText(p,part.rows,total,false,part.pitch);}}
    begin(false);
    for(let r=0;r<t.rows.length;r++){
     const prepared=prepare(t.rows[r].cells),full=prepared.rows*prepared.pitch/72+pad*2;
@@ -196,8 +249,10 @@
    }
    // Native footer and remaining source context are emitted only AFTER all
    // complete material rows, using remaining physical space before a new slide.
-   const rest=sourceLines(t.after.join('\n'),total.w),pitch=sourcePitch(rest);
-   let off=0;while(off<rest.length&&t.after.length){let n=Math.floor((maxY-y-pad)*72/pitch);if(n<1){begin(true,false);n=sourceCapacity(total.h,rest);}const take=Math.min(n,rest.length-off);sourceText(slide,rest.slice(off,off+take),{x:total.x,y:y+pad,w:total.w,h:take*pitch/72},false,pitch);y+=pad+take*pitch/72;off+=take;}
+   if(t.after.length){const firstBox={x:total.x,y:y+pad,w:total.w,h:Math.max(0,maxY-y-pad)},first=packSourceBlocks(sourceBlocks(t.after.join('\n')),firstBox,total);
+    if(first.rows.length)sourceText(slide,first.rows,firstBox,false,first.pitch);
+    for(const part of fullSourceContinuations(first.rest,total)){begin(true,false);sourceText(slide,part.rows,total,false,part.pitch);}
+   }
   }
   async function sourceSlides(e){
    const s=e.step,parts=s.groupId?list.filter(q=>q.step.groupId===s.groupId&&q.step.sourceManual).map(q=>q.step):[s];for(const q of parts)sourceSeen.add(q.id);
@@ -211,7 +266,7 @@
    const candidate=(imageBox,textBox)=>{
     const placed=imageBox?sourceMediaPlan(frames,imageBox):[];
     if(imageBox&&imageBox.x===textBox.x&&placed.length){const bottom=Math.max(...placed.map(p=>Math.max(p.y+p.f.h,p.q.sourceManual?.kind==='procedure-photo'?p.captionY+.22:0))),y=bottom+gap;textBox={...textBox,y,h:Math.max(.1,total.y+total.h-y)};}
-    const rows=sourceLines(text,textBox.w),pitch=sourcePitch(rows),count=sourceCapacity(textBox.h,rows),overflow=Math.max(0,rows.length-count),area=placed.reduce((n,p)=>n+p.f.w*p.f.h,0);candidates.push({placed,textBox,rows,count,overflow,area,pitch});};
+    const pack=packSourceBlocks(sourceBlocks(text),textBox,total),continuations=fullSourceContinuations(pack.rest,total),overflow=continuations.reduce((n,p)=>n+p.rows.length*p.pitch,0),area=placed.reduce((n,p)=>n+p.f.w*p.f.h,0);candidates.push({placed,textBox,...pack,continuations,overflow,area});};
    const portraitReference=s.sourceManual.kind==='reference'&&frames.length===1&&frames[0].im.h>frames[0].im.w;
    if(!frames.length)candidate(null,total);
    else if(portraitReference){
@@ -227,12 +282,10 @@
     for(let tw=em*10;tw<=total.w-gap-em*12;tw+=em){const iw=total.w-gap-tw;candidate({x:total.x,y:total.y,w:iw,h:total.h},{x:total.x+iw+gap,y:total.y,w:tw,h:total.h});}
     for(let th=em*2.7;th<=total.h-gap-em*5;th+=em){const ih=total.h-gap-th;candidate({x:total.x,y:total.y,w:total.w,h:ih},{x:total.x,y:total.y+ih+gap,w:total.w,h:th});}
    }
-   const chosen=candidates.sort((a,b)=>a.overflow-b.overflow||b.area-a.area)[0],slide=ppt.addSlide();addHeader(slide,e.title);
+   const chosen=candidates.sort((a,b)=>a.continuations.length-b.continuations.length||a.overflow-b.overflow||b.area-a.area)[0],slide=ppt.addSlide();addHeader(slide,e.title);
    for(const p of chosen.placed){slide.addImage({data:p.im.data,x:p.x,y:p.y,w:p.f.w,h:p.f.h});nativeMarks(ppt,slide,p.q,C,p.x,p.y,p.f,fontFace,null,undefined,undefined,true);if(p.q.sourceManual?.kind==='procedure-photo')slide.addText(p.q.title,{x:p.x,y:p.captionY,w:p.f.w,h:.2,fontFace,fontSize:12,color:'172B40',align:'center',margin:0});}
-   sourceText(slide,chosen.rows.slice(0,chosen.count),chosen.textBox,s.sourceManual.kind==='procedure',chosen.pitch);
-   // Reflow the remaining actual source paragraphs at the continuation's
-   // full width; do not carry artificial narrow-panel line breaks forward.
-   const rest=chosen.rows.slice(chosen.count);if(rest.length){const more=sourceLines(rest.map(r=>r.text+(r.breakAfter?'\n':'')).join('').trimEnd(),total.w),pitch=sourcePitch(more),n=sourceCapacity(total.h,more);for(let i=0;i<more.length;i+=n){const next=ppt.addSlide();addHeader(next,e.title+'（續）');sourceText(next,more.slice(i,i+n),total,s.sourceManual.kind==='procedure',pitch);}}
+   if(chosen.rows.length)sourceText(slide,chosen.rows,chosen.textBox,s.sourceManual.kind==='procedure',chosen.pitch);
+   for(const p of chosen.continuations){const next=ppt.addSlide();addHeader(next,e.title+'（續）');sourceText(next,p.rows,total,s.sourceManual.kind==='procedure',p.pitch);}
    if(table)sourceProductTableSlides({...table,before:[]},e,total);
   }
   return {sourceSeen,sourceSlides};
