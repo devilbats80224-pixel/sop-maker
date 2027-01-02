@@ -66286,6 +66286,4923 @@
         }
       ],
       "transitions": []
+    },
+    {
+      "id": "machine-logbook-full-desktop-public-anonymous-current",
+      "sourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+      "sourceSHA": "bb9a0ac9783e4768110b0b73271916412d5011418ffbf96e1c0c7736d10ce21b",
+      "sourceMode": "public-anonymous-current",
+      "formalSourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "logbook-desktop-001",
+          "rawFrames": [
+            {
+              "sha": "e14f64eb7a8f2de2b8699d0f4a4af2e576201183bb1661d762d7a0006dd511a8",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.20625,
+              "y": 0.33098958333333334,
+              "w": 0.5875,
+              "h": 0.04583333333333333
+            },
+            {
+              "x": 0.20625,
+              "y": 0.38681640625,
+              "w": 0.08914930555555556,
+              "h": 0.04873046875
+            },
+            {
+              "x": 0.20625,
+              "y": 0.21354166666666666,
+              "w": 0.5833333333333334,
+              "h": 0.07291666666666667
+            }
+          ],
+          "functionGuide": {
+            "title": "開啟機台日誌及共用登入",
+            "topicGroup": "logbook-desktop-00-access",
+            "marks": [
+              {
+                "text": "貼上原邀請連結",
+                "rect": {
+                  "x": 0.20625,
+                  "y": 0.33098958333333334,
+                  "w": 0.5875,
+                  "h": 0.04583333333333333
+                },
+                "instruction": "從 FabHub 打開機台日誌；若尚未登入，貼管理者私下提供的完整邀請連結，不用建立帳號。已有有效登入可直接進入。",
+                "kind": "input"
+              },
+              {
+                "text": "使用連結進入",
+                "rect": {
+                  "x": 0.20625,
+                  "y": 0.38681640625,
+                  "w": 0.08914930555555556,
+                  "h": 0.04873046875
+                },
+                "instruction": "按使用連結進入；若過期或停用向管理者索取新連結。手機 Safari 若未保留登入，可用一般分頁重新貼上原連結。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "27c68c8d625218ed3f7557fd86c33871156a8a66d8882491a9c9e77f07c09c56",
+          "captureAppHash": "bb9a0ac9783e4768110b0b73271916412d5011418ffbf96e1c0c7736d10ce21b",
+          "sourceProvenance": "public-anonymous-current",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "27c68c8d625218ed3f7557fd86c33871156a8a66d8882491a9c9e77f07c09c56",
+            "essentialRegions": [
+              {
+                "x": 0.20625,
+                "y": 0.33098958333333334,
+                "w": 0.5875,
+                "h": 0.04583333333333333
+              },
+              {
+                "x": 0.20625,
+                "y": 0.38681640625,
+                "w": 0.08914930555555556,
+                "h": 0.04873046875
+              },
+              {
+                "x": 0.20625,
+                "y": 0.21354166666666666,
+                "w": 0.5833333333333334,
+                "h": 0.07291666666666667
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "e14f64eb7a8f2de2b8699d0f4a4af2e576201183bb1661d762d7a0006dd511a8",
+            "sourceReceiptSHA": "27c68c8d625218ed3f7557fd86c33871156a8a66d8882491a9c9e77f07c09c56",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.20625,
+                "y": 0.21354166666666666,
+                "w": 0.5833333333333334,
+                "h": 0.07291666666666667
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "machine-logbook-full-desktop-current-local-demo",
+      "sourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+      "sourceSHA": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+      "sourceMode": "current-local-demo",
+      "formalSourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "logbook-desktop-002",
+          "rawFrames": [
+            {
+              "sha": "4b0d5255065bfbdc913fdd1cdc52450e994a4d7aefd355421d9772fd537149f7",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.7625,
+              "y": 0.017708333333333333,
+              "w": 0.05,
+              "h": 0.04583333333333333
+            }
+          ],
+          "functionGuide": {
+            "title": "新增紀錄及填寫基本欄位",
+            "topicGroup": "logbook-desktop-01-entry",
+            "marks": [
+              {
+                "text": "記一筆",
+                "rect": {
+                  "x": 0.7625,
+                  "y": 0.017708333333333333,
+                  "w": 0.05,
+                  "h": 0.04583333333333333
+                },
+                "instruction": "進入可填寫紀錄後按「記一筆」開啟新增表單。下方畫面使用合成示範資料，正式共用登入顯示共用紀錄。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+            "essentialRegions": [
+              {
+                "x": 0.7625,
+                "y": 0.017708333333333333,
+                "w": 0.05,
+                "h": 0.04583333333333333
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-005",
+          "rawFrames": [
+            {
+              "sha": "84fcc35c67f2d3c7a3340b8b54e9c62ed67455ea123642925eb2c5753e6fc6aa",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.5036024305555555,
+              "y": 0.24091796875,
+              "w": 0.14146050347222222,
+              "h": 0.04583333333333333
+            },
+            {
+              "x": 0.6522786458333333,
+              "y": 0.24091796875,
+              "w": 0.14147135416666667,
+              "h": 0.04583333333333333
+            },
+            {
+              "x": 0.20625,
+              "y": 0.34620768229166665,
+              "w": 0.14146050347222222,
+              "h": 0.04583333333333333
+            },
+            {
+              "x": 0.21416015625,
+              "y": 0.483984375,
+              "w": 0.5716796875000001,
+              "h": 0.04583333333333328
+            }
+          ],
+          "functionGuide": {
+            "title": "新增紀錄及填寫基本欄位",
+            "topicGroup": "logbook-desktop-01-entry",
+            "marks": [
+              {
+                "text": "Chamber",
+                "rect": {
+                  "x": 0.5036024305555555,
+                  "y": 0.24091796875,
+                  "w": 0.14146050347222222,
+                  "h": 0.04583333333333333
+                },
+                "instruction": "從清單選擇本次實際腔室。",
+                "kind": "input"
+              },
+              {
+                "text": "事件類型",
+                "rect": {
+                  "x": 0.6522786458333333,
+                  "y": 0.24091796875,
+                  "w": 0.14147135416666667,
+                  "h": 0.04583333333333333
+                },
+                "instruction": "依事件選異常、保養、換件或交接。",
+                "kind": "input"
+              },
+              {
+                "text": "班別",
+                "rect": {
+                  "x": 0.20625,
+                  "y": 0.34620768229166665,
+                  "w": 0.14146050347222222,
+                  "h": 0.04583333333333333
+                },
+                "instruction": "選實際白班、中班或夜班；未知可保留未填。",
+                "kind": "input"
+              },
+              {
+                "text": "事件日期及時間",
+                "rect": {
+                  "x": 0.21416015625,
+                  "y": 0.483984375,
+                  "w": 0.5716796875000001,
+                  "h": 0.04583333333333328
+                },
+                "instruction": "依台灣時間填實際事件日期與時間，可補記先前事件；登錄時間另保留。",
+                "kind": "input"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.5036024305555555,
+                "y": 0.24091796875,
+                "w": 0.14146050347222222,
+                "h": 0.04583333333333333
+              },
+              {
+                "x": 0.6522786458333333,
+                "y": 0.24091796875,
+                "w": 0.14147135416666667,
+                "h": 0.04583333333333333
+              },
+              {
+                "x": 0.20625,
+                "y": 0.34620768229166665,
+                "w": 0.14146050347222222,
+                "h": 0.04583333333333333
+              },
+              {
+                "x": 0.21416015625,
+                "y": 0.483984375,
+                "w": 0.5716796875000001,
+                "h": 0.04583333333333328
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-006",
+          "rawFrames": [
+            {
+              "sha": "6e77af6d714f12106353cfafc1a60536b64b590e842ff461e4b143c15812ec65",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.21416015625,
+              "y": 0.4255859375,
+              "w": 0.5372395833333333,
+              "h": 0.04583333333333333
+            },
+            {
+              "x": 0.21416015625,
+              "y": 0.48141276041666664,
+              "w": 0.0813259548611111,
+              "h": 0.041666666666666664
+            },
+            {
+              "x": 0.21416015625,
+              "y": 0.6094075520833333,
+              "w": 0.2666775173611111,
+              "h": 0.04583333333333333
+            },
+            {
+              "x": 0.21416015625,
+              "y": 0.665234375,
+              "w": 0.06657986111111111,
+              "h": 0.041666666666666664
+            }
+          ],
+          "functionGuide": {
+            "title": "填寫多筆動作、料號及儲存",
+            "topicGroup": "logbook-desktop-02-actions",
+            "marks": [
+              {
+                "text": "填寫動作",
+                "rect": {
+                  "x": 0.21416015625,
+                  "y": 0.4255859375,
+                  "w": 0.5372395833333333,
+                  "h": 0.04583333333333333
+                },
+                "instruction": "每一個動作獨立填在 Action 欄位，至少填一項。",
+                "kind": "input"
+              },
+              {
+                "text": "新增 Action",
+                "rect": {
+                  "x": 0.21416015625,
+                  "y": 0.48141276041666664,
+                  "w": 0.0813259548611111,
+                  "h": 0.041666666666666664
+                },
+                "instruction": "有其他動作就按「＋ 新增 Action」，保留原列。",
+                "kind": "control"
+              },
+              {
+                "text": "料號／耗材",
+                "rect": {
+                  "x": 0.21416015625,
+                  "y": 0.6094075520833333,
+                  "w": 0.2666775173611111,
+                  "h": 0.04583333333333333
+                },
+                "instruction": "有更換料件再填這一列料號及對應耗材名稱；不必硬填。",
+                "kind": "input"
+              },
+              {
+                "text": "新增料號",
+                "rect": {
+                  "x": 0.21416015625,
+                  "y": 0.665234375,
+                  "w": 0.06657986111111111,
+                  "h": 0.041666666666666664
+                },
+                "instruction": "多個料件各新增一列，不必合在同一欄。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+            "essentialRegions": [
+              {
+                "x": 0.21416015625,
+                "y": 0.4255859375,
+                "w": 0.5372395833333333,
+                "h": 0.04583333333333333
+              },
+              {
+                "x": 0.21416015625,
+                "y": 0.48141276041666664,
+                "w": 0.0813259548611111,
+                "h": 0.041666666666666664
+              },
+              {
+                "x": 0.21416015625,
+                "y": 0.6094075520833333,
+                "w": 0.2666775173611111,
+                "h": 0.04583333333333333
+              },
+              {
+                "x": 0.21416015625,
+                "y": 0.665234375,
+                "w": 0.06657986111111111,
+                "h": 0.041666666666666664
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-007",
+          "rawFrames": [
+            {
+              "sha": "73e9be65a0dac996a56fe59c9bd25894718ce8915650052d884bb418449d37a3",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.7552842881944445,
+              "y": 0.49505208333333334,
+              "w": 0.030555555555555555,
+              "h": 0.041666666666666664
+            }
+          ],
+          "functionGuide": {
+            "title": "填寫多筆動作、料號及儲存",
+            "topicGroup": "logbook-desktop-02-actions",
+            "marks": [
+              {
+                "text": "移除多餘 Action",
+                "rect": {
+                  "x": 0.7552842881944445,
+                  "y": 0.49505208333333334,
+                  "w": 0.030555555555555555,
+                  "h": 0.041666666666666664
+                },
+                "instruction": "按該列的移除；本例不需要 Action 3，前兩筆動作保留。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.7552842881944445,
+                "y": 0.49505208333333334,
+                "w": 0.030555555555555555,
+                "h": 0.041666666666666664
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-008",
+          "rawFrames": [
+            {
+              "sha": "88cb02b77b47548cedf20f8c59884cf453e19a6b512b03e9fbffb55d886994de",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.21416015625,
+              "y": 0.4913736979166667,
+              "w": 0.2666775173611111,
+              "h": 0.04583333333333333
+            },
+            {
+              "x": 0.4847222222222222,
+              "y": 0.4913736979166667,
+              "w": 0.2666775173611111,
+              "h": 0.04583333333333333
+            },
+            {
+              "x": 0.20625,
+              "y": 0.6085611979166667,
+              "w": 0.06692708333333333,
+              "h": 0.04873046875
+            },
+            {
+              "x": 0.27317708333333335,
+              "y": 0.6120930989583334,
+              "w": 0.030555555555555555,
+              "h": 0.041666666666666664
+            }
+          ],
+          "functionGuide": {
+            "title": "填寫多筆動作、料號及儲存",
+            "topicGroup": "logbook-desktop-02-actions",
+            "marks": [
+              {
+                "text": "第二筆料號",
+                "rect": {
+                  "x": 0.21416015625,
+                  "y": 0.4913736979166667,
+                  "w": 0.2666775173611111,
+                  "h": 0.04583333333333333
+                },
+                "instruction": "新增的料件填自己的料號，本例與第一筆不同。",
+                "kind": "input"
+              },
+              {
+                "text": "耗材名稱",
+                "rect": {
+                  "x": 0.4847222222222222,
+                  "y": 0.4913736979166667,
+                  "w": 0.2666775173611111,
+                  "h": 0.04583333333333333
+                },
+                "instruction": "各料號對應各自耗材名稱，例如示範濾芯；欄位狹窄時以儲存結果核對完整號碼。",
+                "kind": "input"
+              },
+              {
+                "text": "儲存紀錄",
+                "rect": {
+                  "x": 0.20625,
+                  "y": 0.6085611979166667,
+                  "w": 0.06692708333333333,
+                  "h": 0.04873046875
+                },
+                "instruction": "核對全部欄位後按「儲存紀錄」；待驗證狀態不是完成復機。",
+                "kind": "control"
+              },
+              {
+                "text": "取消",
+                "rect": {
+                  "x": 0.27317708333333335,
+                  "y": 0.6120930989583334,
+                  "w": 0.030555555555555555,
+                  "h": 0.041666666666666664
+                },
+                "instruction": "不想新增時按取消，未儲存內容不會建立紀錄。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.21416015625,
+                "y": 0.4913736979166667,
+                "w": 0.2666775173611111,
+                "h": 0.04583333333333333
+              },
+              {
+                "x": 0.4847222222222222,
+                "y": 0.4913736979166667,
+                "w": 0.2666775173611111,
+                "h": 0.04583333333333333
+              },
+              {
+                "x": 0.20625,
+                "y": 0.6085611979166667,
+                "w": 0.06692708333333333,
+                "h": 0.04873046875
+              },
+              {
+                "x": 0.27317708333333335,
+                "y": 0.6120930989583334,
+                "w": 0.030555555555555555,
+                "h": 0.041666666666666664
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-009",
+          "rawFrames": [
+            {
+              "sha": "8ae1e7b34e0a854e7ed3f178db69e5378c74cdcaaf34b9fdfd9e2c88bcd6fc4d",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.23109809027777778,
+              "y": 0.5552734375,
+              "w": 0.5378038194444444,
+              "h": 0.030110677083333332
+            },
+            {
+              "x": 0.23109809027777778,
+              "y": 0.773779296875,
+              "w": 0.030555555555555555,
+              "h": 0.041666666666666664
+            },
+            {
+              "x": 0.2722222222222222,
+              "y": 0.7822916666666667,
+              "w": 0.030555555555555555,
+              "h": 0.025
+            },
+            {
+              "x": 0.22916666666666666,
+              "y": 0.5927083333333333,
+              "w": 0.2708333333333333,
+              "h": 0.175
+            }
+          ],
+          "functionGuide": {
+            "title": "填寫多筆動作、料號及儲存",
+            "topicGroup": "logbook-desktop-02-actions",
+            "marks": [
+              {
+                "text": "確認已儲存",
+                "rect": {
+                  "x": 0.23109809027777778,
+                  "y": 0.5552734375,
+                  "w": 0.5378038194444444,
+                  "h": 0.030110677083333332
+                },
+                "instruction": "找到新紀錄，核對設備、腔室、所有動作、料號／耗材及待驗證狀態；不等於已復機。",
+                "kind": "status"
+              },
+              {
+                "text": "編輯既有紀錄",
+                "rect": {
+                  "x": 0.23109809027777778,
+                  "y": 0.773779296875,
+                  "w": 0.030555555555555555,
+                  "h": 0.041666666666666664
+                },
+                "instruction": "若要更正，按該筆編輯；未修改不必操作。",
+                "kind": "control"
+              },
+              {
+                "text": "刪除紀錄（可還原）",
+                "rect": {
+                  "x": 0.2722222222222222,
+                  "y": 0.7822916666666667,
+                  "w": 0.030555555555555555,
+                  "h": 0.025
+                },
+                "instruction": "若需要移除，核對正確紀錄後按刪除，確認後移至已刪除區；不是永久刪除。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+            "essentialRegions": [
+              {
+                "x": 0.23109809027777778,
+                "y": 0.5552734375,
+                "w": 0.5378038194444444,
+                "h": 0.030110677083333332
+              },
+              {
+                "x": 0.23109809027777778,
+                "y": 0.773779296875,
+                "w": 0.030555555555555555,
+                "h": 0.041666666666666664
+              },
+              {
+                "x": 0.2722222222222222,
+                "y": 0.7822916666666667,
+                "w": 0.030555555555555555,
+                "h": 0.025
+              },
+              {
+                "x": 0.22916666666666666,
+                "y": 0.5927083333333333,
+                "w": 0.2708333333333333,
+                "h": 0.175
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "8ae1e7b34e0a854e7ed3f178db69e5378c74cdcaaf34b9fdfd9e2c88bcd6fc4d",
+            "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.22916666666666666,
+                "y": 0.5927083333333333,
+                "w": 0.2708333333333333,
+                "h": 0.175
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-010",
+          "rawFrames": [
+            {
+              "sha": "98a0274189a719c25e9d4a70f8bf8907e8997c2a9363d59e003240459f4e7a15",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.22096354166666668,
+              "y": 0.7394694010416667,
+              "w": 0.5580729166666667,
+              "h": 0.04873046875
+            }
+          ],
+          "functionGuide": {
+            "title": "查詢、日期與條件篩選",
+            "topicGroup": "logbook-desktop-03-lookup",
+            "marks": [
+              {
+                "text": "月份摺疊",
+                "rect": {
+                  "x": 0.22096354166666668,
+                  "y": 0.7394694010416667,
+                  "w": 0.5580729166666667,
+                  "h": 0.04873046875
+                },
+                "instruction": "點月份標題可展開或收合該月紀錄，不刪除內容.",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.22096354166666668,
+                "y": 0.7394694010416667,
+                "w": 0.5580729166666667,
+                "h": 0.04873046875
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-011",
+          "rawFrames": [
+            {
+              "sha": "f6655a3d52da6605c9f9abbe67f10af71ee3fcd69a010b0adff4c6363d419735",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.21360677083333332,
+              "y": 0.6788736979166666,
+              "w": 0.5727864583333333,
+              "h": 0.04873046875
+            }
+          ],
+          "functionGuide": {
+            "title": "查詢、日期與條件篩選",
+            "topicGroup": "logbook-desktop-03-lookup",
+            "marks": [
+              {
+                "text": "機型摺疊",
+                "rect": {
+                  "x": 0.21360677083333332,
+                  "y": 0.6788736979166666,
+                  "w": 0.5727864583333333,
+                  "h": 0.04873046875
+                },
+                "instruction": "點機型標題可展開或收合其月份與紀錄。不會刪除。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.21360677083333332,
+                "y": 0.6788736979166666,
+                "w": 0.5727864583333333,
+                "h": 0.04873046875
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-012",
+          "rawFrames": [
+            {
+              "sha": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.20625,
+              "y": 0.24529622395833334,
+              "w": 0.5875,
+              "h": 0.04583333333333333
+            },
+            {
+              "x": 0.20625,
+              "y": 0.334765625,
+              "w": 0.14146050347222222,
+              "h": 0.04583333333333333
+            },
+            {
+              "x": 0.3549262152777778,
+              "y": 0.334765625,
+              "w": 0.29013671875,
+              "h": 0.04583333333333334
+            },
+            {
+              "x": 0.39812282986111114,
+              "y": 0.39474283854166664,
+              "w": 0.08763020833333333,
+              "h": 0.041666666666666664
+            },
+            {
+              "x": 0.20625,
+              "y": 0.476708984375,
+              "w": 0.5874999999999999,
+              "h": 0.13613281249999998
+            },
+            {
+              "x": 0.20625,
+              "y": 0.6341634114583333,
+              "w": 0.039887152777777775,
+              "h": 0.024007161458333332
+            },
+            {
+              "x": 0.20625,
+              "y": 0.45,
+              "w": 0.5875,
+              "h": 0.026041666666666668
+            },
+            {
+              "x": 0.20625,
+              "y": 0.6739583333333333,
+              "w": 0.5875,
+              "h": 0.20208333333333334
+            },
+            {
+              "x": 0.7479166666666667,
+              "y": 0.634375,
+              "w": 0.04236111111111111,
+              "h": 0.026041666666666668
+            }
+          ],
+          "functionGuide": {
+            "title": "查詢、日期與條件篩選",
+            "topicGroup": "logbook-desktop-03-lookup",
+            "marks": [
+              {
+                "text": "輸入關鍵字",
+                "rect": {
+                  "x": 0.20625,
+                  "y": 0.24529622395833334,
+                  "w": 0.5875,
+                  "h": 0.04583333333333333
+                },
+                "instruction": "輸入設備、動作、料號、耗材或交接文字；例如真空也能找到抽氣速度偏慢。",
+                "kind": "input"
+              },
+              {
+                "text": "日期方式",
+                "rect": {
+                  "x": 0.20625,
+                  "y": 0.334765625,
+                  "w": 0.14146050347222222,
+                  "h": 0.04583333333333333
+                },
+                "instruction": "可選單日或日期區間。",
+                "kind": "input"
+              },
+              {
+                "text": "起始／結束日期",
+                "rect": {
+                  "x": 0.3549262152777778,
+                  "y": 0.334765625,
+                  "w": 0.29013671875,
+                  "h": 0.04583333333333334
+                },
+                "instruction": "選實際查詢的起訖日期，兩端均計入。",
+                "kind": "input"
+              },
+              {
+                "text": "選擇機型",
+                "rect": {
+                  "x": 0.39812282986111114,
+                  "y": 0.39474283854166664,
+                  "w": 0.08763020833333333,
+                  "h": 0.041666666666666664
+                },
+                "instruction": "點機型標籤縮小範圍，或回全部機型。",
+                "kind": "control"
+              },
+              {
+                "text": "篩選條件",
+                "rect": {
+                  "x": 0.20625,
+                  "y": 0.476708984375,
+                  "w": 0.5874999999999999,
+                  "h": 0.13613281249999998
+                },
+                "instruction": "依需求合併選 Tool ID、Chamber、事件類型、班別、狀態；不需要的項目保留全部。",
+                "kind": "input",
+                "sourceTextMigration": {
+                  "sourceFrameSHA": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3",
+                  "priorText": "Tool ID、Chamber 等條件"
+                }
+              },
+              {
+                "text": "查詢結果",
+                "rect": {
+                  "x": 0.20625,
+                  "y": 0.6341634114583333,
+                  "w": 0.039887152777777775,
+                  "h": 0.024007161458333332
+                },
+                "instruction": "本例實際找到一筆；清除篩選可回一般查詢。",
+                "kind": "status",
+                "sourceTextMigration": {
+                  "sourceFrameSHA": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3",
+                  "priorText": "核對查詢結果"
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.20625,
+                "y": 0.24529622395833334,
+                "w": 0.5875,
+                "h": 0.04583333333333333
+              },
+              {
+                "x": 0.20625,
+                "y": 0.334765625,
+                "w": 0.14146050347222222,
+                "h": 0.04583333333333333
+              },
+              {
+                "x": 0.3549262152777778,
+                "y": 0.334765625,
+                "w": 0.29013671875,
+                "h": 0.04583333333333334
+              },
+              {
+                "x": 0.39812282986111114,
+                "y": 0.39474283854166664,
+                "w": 0.08763020833333333,
+                "h": 0.041666666666666664
+              },
+              {
+                "x": 0.20625,
+                "y": 0.476708984375,
+                "w": 0.5874999999999999,
+                "h": 0.13613281249999998
+              },
+              {
+                "x": 0.20625,
+                "y": 0.6341634114583333,
+                "w": 0.039887152777777775,
+                "h": 0.024007161458333332
+              },
+              {
+                "x": 0.20625,
+                "y": 0.45,
+                "w": 0.5875,
+                "h": 0.026041666666666668
+              },
+              {
+                "x": 0.20625,
+                "y": 0.6739583333333333,
+                "w": 0.5875,
+                "h": 0.20208333333333334
+              },
+              {
+                "x": 0.7479166666666667,
+                "y": 0.634375,
+                "w": 0.04236111111111111,
+                "h": 0.026041666666666668
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.20625,
+                "y": 0.45,
+                "w": 0.5875,
+                "h": 0.026041666666666668
+              },
+              {
+                "x": 0.20625,
+                "y": 0.6739583333333333,
+                "w": 0.5875,
+                "h": 0.20208333333333334
+              },
+              {
+                "x": 0.7479166666666667,
+                "y": 0.634375,
+                "w": 0.04236111111111111,
+                "h": 0.026041666666666668
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-013",
+          "rawFrames": [
+            {
+              "sha": "bcfecfef7c834636c1a7fe1fdd20272fca6018f0eb75b6c45e286b1699480b1d",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.20625,
+              "y": 0.11103515625,
+              "w": 0.5875,
+              "h": 0.03125
+            }
+          ],
+          "functionGuide": {
+            "title": "更正紀錄及查閱舊版",
+            "topicGroup": "logbook-desktop-04-edit",
+            "marks": [
+              {
+                "text": "編輯原紀錄",
+                "rect": {
+                  "x": 0.20625,
+                  "y": 0.11103515625,
+                  "w": 0.5875,
+                  "h": 0.03125
+                },
+                "instruction": "找到指定設備紀錄後按編輯，核對原機型與 Tool ID，不是新增另一筆。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+            "essentialRegions": [
+              {
+                "x": 0.20625,
+                "y": 0.11103515625,
+                "w": 0.5875,
+                "h": 0.03125
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-014",
+          "rawFrames": [
+            {
+              "sha": "0c3d033861ba66cece53805f90c418fbd3ad58bb13f43e5b61a6988f57ec64c8",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.27317708333333335,
+              "y": 0.478759765625,
+              "w": 0.05277777777777778,
+              "h": 0.041666666666666664
+            }
+          ],
+          "functionGuide": {
+            "title": "更正紀錄及查閱舊版",
+            "topicGroup": "logbook-desktop-04-edit",
+            "marks": [
+              {
+                "text": "取消編輯",
+                "rect": {
+                  "x": 0.27317708333333335,
+                  "y": 0.478759765625,
+                  "w": 0.05277777777777778,
+                  "h": 0.041666666666666664
+                },
+                "instruction": "如尚未準備好更正，按取消編輯；原資料保持不變。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+            "essentialRegions": [
+              {
+                "x": 0.27317708333333335,
+                "y": 0.478759765625,
+                "w": 0.05277777777777778,
+                "h": 0.041666666666666664
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-015",
+          "rawFrames": [
+            {
+              "sha": "8b2ce51de3e308bda3cc68533eaea6b5a43c2530e5805b861a196968ade35f54",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.20625,
+              "y": 0.4759440104166667,
+              "w": 0.06692708333333333,
+              "h": 0.04873046875
+            }
+          ],
+          "functionGuide": {
+            "title": "更正紀錄及查閱舊版",
+            "topicGroup": "logbook-desktop-04-edit",
+            "marks": [
+              {
+                "text": "儲存更正",
+                "rect": {
+                  "x": 0.20625,
+                  "y": 0.4759440104166667,
+                  "w": 0.06692708333333333,
+                  "h": 0.04873046875
+                },
+                "instruction": "核對要修改的內容，再按儲存更正；原紀錄保留更正前版本。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.20625,
+                "y": 0.4759440104166667,
+                "w": 0.06692708333333333,
+                "h": 0.04873046875
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-016",
+          "rawFrames": [
+            {
+              "sha": "d5ec3abccb8cd10aae063da53b0f453035f163211326ee212c2a905615438f66",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.23109809027777778,
+              "y": 0.6296061197916667,
+              "w": 0.5378038194444444,
+              "h": 0.03997395833333333
+            },
+            {
+              "x": 0.24498697916666667,
+              "y": 0.7187337239583333,
+              "w": 0.5239149305555556,
+              "h": 0.07998046875
+            },
+            {
+              "x": 0.22916666666666666,
+              "y": 0.34375,
+              "w": 0.3055555555555556,
+              "h": 0.23645833333333333
+            },
+            {
+              "x": 0.725,
+              "y": 0.3416666666666667,
+              "w": 0.04513888888888889,
+              "h": 0.03333333333333333
+            },
+            {
+              "x": 0.23125,
+              "y": 0.6822916666666666,
+              "w": 0.1909722222222222,
+              "h": 0.03125
+            }
+          ],
+          "functionGuide": {
+            "title": "更正紀錄及查閱舊版",
+            "topicGroup": "logbook-desktop-04-edit",
+            "marks": [
+              {
+                "text": "變更紀錄",
+                "rect": {
+                  "x": 0.23109809027777778,
+                  "y": 0.6296061197916667,
+                  "w": 0.5378038194444444,
+                  "h": 0.03997395833333333
+                },
+                "instruction": "展開變更紀錄，查看更正時間、操作者及舊資料。",
+                "kind": "control"
+              },
+              {
+                "text": "更正前版本",
+                "rect": {
+                  "x": 0.24498697916666667,
+                  "y": 0.7187337239583333,
+                  "w": 0.5239149305555556,
+                  "h": 0.07998046875
+                },
+                "instruction": "核對實際保留的原動作、料號、名稱及事件時間。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.23109809027777778,
+                "y": 0.6296061197916667,
+                "w": 0.5378038194444444,
+                "h": 0.03997395833333333
+              },
+              {
+                "x": 0.24498697916666667,
+                "y": 0.7187337239583333,
+                "w": 0.5239149305555556,
+                "h": 0.07998046875
+              },
+              {
+                "x": 0.22916666666666666,
+                "y": 0.34375,
+                "w": 0.3055555555555556,
+                "h": 0.23645833333333333
+              },
+              {
+                "x": 0.725,
+                "y": 0.3416666666666667,
+                "w": 0.04513888888888889,
+                "h": 0.03333333333333333
+              },
+              {
+                "x": 0.23125,
+                "y": 0.6822916666666666,
+                "w": 0.1909722222222222,
+                "h": 0.03125
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "d5ec3abccb8cd10aae063da53b0f453035f163211326ee212c2a905615438f66",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.22916666666666666,
+                "y": 0.34375,
+                "w": 0.3055555555555556,
+                "h": 0.23645833333333333
+              },
+              {
+                "x": 0.725,
+                "y": 0.3416666666666667,
+                "w": 0.04513888888888889,
+                "h": 0.03333333333333333
+              },
+              {
+                "x": 0.23125,
+                "y": 0.6822916666666666,
+                "w": 0.1909722222222222,
+                "h": 0.03125
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-019",
+          "rawFrames": [
+            {
+              "sha": "ad31b003ac5628999c405305dc378788dad8200d67bddfa7e1b68f5b879929f4",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.7261284722222222,
+              "y": 0.42819010416666664,
+              "w": 0.0427734375,
+              "h": 0.030110677083333332
+            },
+            {
+              "x": 0.24498697916666667,
+              "y": 0.7716634114583333,
+              "w": 0.5239149305555556,
+              "h": 0.02666015625
+            },
+            {
+              "x": 0.22916666666666666,
+              "y": 0.4270833333333333,
+              "w": 0.3055555555555556,
+              "h": 0.23958333333333334
+            }
+          ],
+          "functionGuide": {
+            "title": "補驗證／交接及核對結果",
+            "topicGroup": "logbook-desktop-05-handoff",
+            "marks": [
+              {
+                "text": "真實結果狀態",
+                "rect": {
+                  "x": 0.7261284722222222,
+                  "y": 0.42819010416666664,
+                  "w": 0.0427734375,
+                  "h": 0.030110677083333332
+                },
+                "instruction": "本例實際核對後狀態變為已復機。",
+                "kind": "status"
+              },
+              {
+                "text": "已追加交接",
+                "rect": {
+                  "x": 0.24498697916666667,
+                  "y": 0.7716634114583333,
+                  "w": 0.5239149305555556,
+                  "h": 0.02666015625
+                },
+                "instruction": "核對追加的實際內容、登錄時間和操作人，原動作仍保留。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.7261284722222222,
+                "y": 0.42819010416666664,
+                "w": 0.0427734375,
+                "h": 0.030110677083333332
+              },
+              {
+                "x": 0.24498697916666667,
+                "y": 0.7716634114583333,
+                "w": 0.5239149305555556,
+                "h": 0.02666015625
+              },
+              {
+                "x": 0.22916666666666666,
+                "y": 0.4270833333333333,
+                "w": 0.3055555555555556,
+                "h": 0.23958333333333334
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "ad31b003ac5628999c405305dc378788dad8200d67bddfa7e1b68f5b879929f4",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.22916666666666666,
+                "y": 0.4270833333333333,
+                "w": 0.3055555555555556,
+                "h": 0.23958333333333334
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-020",
+          "rawFrames": [
+            {
+              "sha": "94cf8636fd05acd56e6e854097330e1ffe9604bc74f141dc45846564627646ad",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.23109809027777778,
+              "y": 0.46881510416666666,
+              "w": 0.5378038194444444,
+              "h": 0.030110677083333332
+            },
+            {
+              "x": 0.6670789930555555,
+              "y": 0.281591796875,
+              "w": 0.06833767361111111,
+              "h": 0.041666666666666664
+            },
+            {
+              "x": 0.22916666666666666,
+              "y": 0.5083333333333333,
+              "w": 0.3055555555555556,
+              "h": 0.2
+            },
+            {
+              "x": 0.23125,
+              "y": 0.8145833333333333,
+              "w": 0.33541666666666664,
+              "h": 0.029166666666666667
+            }
+          ],
+          "functionGuide": {
+            "title": "刪除、還原及永久刪除",
+            "topicGroup": "logbook-desktop-06-trash",
+            "marks": [
+              {
+                "text": "核對已刪除的原紀錄",
+                "rect": {
+                  "x": 0.23109809027777778,
+                  "y": 0.46881510416666666,
+                  "w": 0.5378038194444444,
+                  "h": 0.030110677083333332
+                },
+                "instruction": "進入已刪除區時，核對被移除的設備、內容及狀態；原記錄仍在。",
+                "kind": "status"
+              },
+              {
+                "text": "回到一般紀錄",
+                "rect": {
+                  "x": 0.6670789930555555,
+                  "y": 0.281591796875,
+                  "w": 0.06833767361111111,
+                  "h": 0.041666666666666664
+                },
+                "instruction": "還原後按「回到一般紀錄」可再次查找原紀錄。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.23109809027777778,
+                "y": 0.46881510416666666,
+                "w": 0.5378038194444444,
+                "h": 0.030110677083333332
+              },
+              {
+                "x": 0.6670789930555555,
+                "y": 0.281591796875,
+                "w": 0.06833767361111111,
+                "h": 0.041666666666666664
+              },
+              {
+                "x": 0.22916666666666666,
+                "y": 0.5083333333333333,
+                "w": 0.3055555555555556,
+                "h": 0.2
+              },
+              {
+                "x": 0.23125,
+                "y": 0.8145833333333333,
+                "w": 0.33541666666666664,
+                "h": 0.029166666666666667
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "94cf8636fd05acd56e6e854097330e1ffe9604bc74f141dc45846564627646ad",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.22916666666666666,
+                "y": 0.5083333333333333,
+                "w": 0.3055555555555556,
+                "h": 0.2
+              },
+              {
+                "x": 0.23125,
+                "y": 0.8145833333333333,
+                "w": 0.33541666666666664,
+                "h": 0.029166666666666667
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-022",
+          "rawFrames": [
+            {
+              "sha": "7c3213c4907d1af3d164bbdd41a880a6393c03509f2f3ca9dfb90b186bee8150",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.23109809027777778,
+              "y": 0.48444010416666666,
+              "w": 0.5378038194444444,
+              "h": 0.030110677083333332
+            },
+            {
+              "x": 0.22916666666666666,
+              "y": 0.5197916666666667,
+              "w": 0.3055555555555556,
+              "h": 0.20520833333333333
+            },
+            {
+              "x": 0.23125,
+              "y": 0.828125,
+              "w": 0.33541666666666664,
+              "h": 0.028125
+            }
+          ],
+          "functionGuide": {
+            "title": "刪除、還原及永久刪除",
+            "topicGroup": "logbook-desktop-06-trash",
+            "marks": [
+              {
+                "text": "已還原原紀錄",
+                "rect": {
+                  "x": 0.23109809027777778,
+                  "y": 0.48444010416666666,
+                  "w": 0.5378038194444444,
+                  "h": 0.030110677083333332
+                },
+                "instruction": "已回一般紀錄；核對同一機台、Chamber、狀態及原動作／料號，原交接也保留。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.23109809027777778,
+                "y": 0.48444010416666666,
+                "w": 0.5378038194444444,
+                "h": 0.030110677083333332
+              },
+              {
+                "x": 0.22916666666666666,
+                "y": 0.5197916666666667,
+                "w": 0.3055555555555556,
+                "h": 0.20520833333333333
+              },
+              {
+                "x": 0.23125,
+                "y": 0.828125,
+                "w": 0.33541666666666664,
+                "h": 0.028125
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "7c3213c4907d1af3d164bbdd41a880a6393c03509f2f3ca9dfb90b186bee8150",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.22916666666666666,
+                "y": 0.5197916666666667,
+                "w": 0.3055555555555556,
+                "h": 0.20520833333333333
+              },
+              {
+                "x": 0.23125,
+                "y": 0.828125,
+                "w": 0.33541666666666664,
+                "h": 0.028125
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-023",
+          "rawFrames": [
+            {
+              "sha": "638bc9a3761195f50ee90bbe4db4d9234dcd351105d5c2a1dd5326e6720a132f",
+              "width": 1440,
+              "height": 960
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.20625,
+              "y": 0.6836751302083334,
+              "w": 0.5875,
+              "h": 0.02666015625
+            },
+            {
+              "x": 0.20625,
+              "y": 0.6302083333333334,
+              "w": 0.05138888888888889,
+              "h": 0.03333333333333333
+            }
+          ],
+          "functionGuide": {
+            "title": "刪除、還原及永久刪除",
+            "topicGroup": "logbook-desktop-06-trash",
+            "marks": [
+              {
+                "text": "已永久刪除",
+                "rect": {
+                  "x": 0.20625,
+                  "y": 0.6836751302083334,
+                  "w": 0.5875,
+                  "h": 0.02666015625
+                },
+                "instruction": "兩次確認後實際回收區找不到本筆；此操作不能還原。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.20625,
+                "y": 0.6836751302083334,
+                "w": 0.5875,
+                "h": 0.02666015625
+              },
+              {
+                "x": 0.20625,
+                "y": 0.6302083333333334,
+                "w": 0.05138888888888889,
+                "h": 0.03333333333333333
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "638bc9a3761195f50ee90bbe4db4d9234dcd351105d5c2a1dd5326e6720a132f",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.20625,
+                "y": 0.6302083333333334,
+                "w": 0.05138888888888889,
+                "h": 0.03333333333333333
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "machine-logbook-full-desktop-verified-shared-popupoperations",
+      "sourceCommit": "2ce7f4711435bd9523bee40eab99546d1159434a",
+      "sourceSHA": "2e361b192f4897daa89eb374886d0f3bcf794702a63e8e5637d6542484471135",
+      "sourceMode": "verified-shared-popupOperations",
+      "formalSourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "logbook-desktop-003",
+          "rawFrames": [
+            {
+              "sha": "eaffd18189d38794355c4b7fbcc799afd833ecdf90a2a452094a2f270fb423c7",
+              "width": 1280,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.16953125,
+              "y": 0.3714640106635071,
+              "w": 0.15914306640625,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.3367919921875,
+              "y": 0.3714640106635071,
+              "w": 0.15914306640625,
+              "h": 0.052132701421800945
+            }
+          ],
+          "functionGuide": {
+            "title": "新增紀錄及填寫基本欄位",
+            "topicGroup": "logbook-desktop-01-entry",
+            "marks": [
+              {
+                "text": "機型",
+                "rect": {
+                  "x": 0.16953125,
+                  "y": 0.3714640106635071,
+                  "w": 0.15914306640625,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "填設備的機型；既有機型會提供可選建議，也能自行輸入。",
+                "kind": "input"
+              },
+              {
+                "text": "Tool ID",
+                "rect": {
+                  "x": 0.3367919921875,
+                  "y": 0.3714640106635071,
+                  "w": 0.15914306640625,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "輸入實際機台 Tool ID，確認選到正確設備。",
+                "kind": "input"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "2e361b192f4897daa89eb374886d0f3bcf794702a63e8e5637d6542484471135",
+          "sourceProvenance": "verified-shared-popupOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.16953125,
+                "y": 0.3714640106635071,
+                "w": 0.15914306640625,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.3367919921875,
+                "y": 0.3714640106635071,
+                "w": 0.15914306640625,
+                "h": 0.052132701421800945
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-004",
+          "rawFrames": [
+            {
+              "sha": "c81134d65bba45c90dc6e1bad5b04ec6284bb4c8acc4cbb700647edab401e2b3",
+              "width": 1280,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.504052734375,
+              "y": 0.3714640106635071,
+              "w": 0.15914306640625,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.3367919921875,
+              "y": 0.4912248222748815,
+              "w": 0.15914306640625,
+              "h": 0.052132701421800945
+            }
+          ],
+          "functionGuide": {
+            "title": "新增紀錄及填寫基本欄位",
+            "topicGroup": "logbook-desktop-01-entry",
+            "marks": [
+              {
+                "text": "新增 Chamber",
+                "rect": {
+                  "x": 0.504052734375,
+                  "y": 0.3714640106635071,
+                  "w": 0.15914306640625,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "若清單無所需腔室，選「＋ 新增 Chamber」。",
+                "kind": "control"
+              },
+              {
+                "text": "Chamber 名稱",
+                "rect": {
+                  "x": 0.3367919921875,
+                  "y": 0.4912248222748815,
+                  "w": 0.15914306640625,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "輸入正確的腔室名稱；紀錄儲存後出現在填寫及查詢選單。",
+                "kind": "input"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "2e361b192f4897daa89eb374886d0f3bcf794702a63e8e5637d6542484471135",
+          "sourceProvenance": "verified-shared-popupOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.504052734375,
+                "y": 0.3714640106635071,
+                "w": 0.15914306640625,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.3367919921875,
+                "y": 0.4912248222748815,
+                "w": 0.15914306640625,
+                "h": 0.052132701421800945
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-017",
+          "rawFrames": [
+            {
+              "sha": "bb9d37daad63d34aa05c0d8eb6d438fc2f4c251e0a71d076defc2f3bcd657cd6",
+              "width": 1280,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.37890625,
+              "y": 0.9136552132701422,
+              "w": 0.084375,
+              "h": 0.04739336492890995
+            },
+            {
+              "x": 0.16875,
+              "y": 0.7855450236966824,
+              "w": 0.12109375,
+              "h": 0.07819905213270142
+            },
+            {
+              "x": 0.16875,
+              "y": 0.8744075829383886,
+              "w": 0.22265625,
+              "h": 0.02962085308056872
+            },
+            {
+              "x": 0.16875,
+              "y": 0.9241706161137441,
+              "w": 0.0875,
+              "h": 0.02843601895734597
+            }
+          ],
+          "functionGuide": {
+            "title": "補驗證／交接及核對結果",
+            "topicGroup": "logbook-desktop-05-handoff",
+            "marks": [
+              {
+                "text": "補驗證／交接",
+                "rect": {
+                  "x": 0.37890625,
+                  "y": 0.9136552132701422,
+                  "w": 0.084375,
+                  "h": 0.04739336492890995
+                },
+                "instruction": "共用紀錄若顯示「查看完整紀錄」，可先展開；按本筆「補驗證／交接」填後續結果。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "2e361b192f4897daa89eb374886d0f3bcf794702a63e8e5637d6542484471135",
+          "sourceProvenance": "verified-shared-popupOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.37890625,
+                "y": 0.9136552132701422,
+                "w": 0.084375,
+                "h": 0.04739336492890995
+              },
+              {
+                "x": 0.16875,
+                "y": 0.7855450236966824,
+                "w": 0.12109375,
+                "h": 0.07819905213270142
+              },
+              {
+                "x": 0.16875,
+                "y": 0.8744075829383886,
+                "w": 0.22265625,
+                "h": 0.02962085308056872
+              },
+              {
+                "x": 0.16875,
+                "y": 0.9241706161137441,
+                "w": 0.0875,
+                "h": 0.02843601895734597
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "bb9d37daad63d34aa05c0d8eb6d438fc2f4c251e0a71d076defc2f3bcd657cd6",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.16875,
+                "y": 0.7855450236966824,
+                "w": 0.12109375,
+                "h": 0.07819905213270142
+              },
+              {
+                "x": 0.16875,
+                "y": 0.8744075829383886,
+                "w": 0.22265625,
+                "h": 0.02962085308056872
+              },
+              {
+                "x": 0.16875,
+                "y": 0.9241706161137441,
+                "w": 0.0875,
+                "h": 0.02843601895734597
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-018",
+          "rawFrames": [
+            {
+              "sha": "f81ac83f9bae5a855efbdf3fee9a2f7a17defa5541d3f7be6356ad1c58f40339",
+              "width": 1280,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.190625,
+              "y": 0.47422985781990523,
+              "w": 0.61875,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.190625,
+              "y": 0.5636848341232228,
+              "w": 0.61875,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.19375,
+              "y": 0.6252962085308057,
+              "w": 0.0625,
+              "h": 0.03743335308056872
+            }
+          ],
+          "functionGuide": {
+            "title": "補驗證／交接及核對結果",
+            "topicGroup": "logbook-desktop-05-handoff",
+            "marks": [
+              {
+                "text": "結果",
+                "rect": {
+                  "x": 0.190625,
+                  "y": 0.47422985781990523,
+                  "w": 0.61875,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "依真實狀況選待驗證、已復機或未排除，不要因儲存而預設已復機。",
+                "kind": "input"
+              },
+              {
+                "text": "補充內容",
+                "rect": {
+                  "x": 0.190625,
+                  "y": 0.5636848341232228,
+                  "w": 0.61875,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "填入接班需知道的結果、未完成事項或核對說明。",
+                "kind": "input"
+              },
+              {
+                "text": "加到紀錄",
+                "rect": {
+                  "x": 0.19375,
+                  "y": 0.6252962085308057,
+                  "w": 0.0625,
+                  "h": 0.03743335308056872
+                },
+                "instruction": "按「加到紀錄」，把後續驗證／交接追加至原紀錄，而非覆蓋原動作。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "2e361b192f4897daa89eb374886d0f3bcf794702a63e8e5637d6542484471135",
+          "sourceProvenance": "verified-shared-popupOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.190625,
+                "y": 0.47422985781990523,
+                "w": 0.61875,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.190625,
+                "y": 0.5636848341232228,
+                "w": 0.61875,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.19375,
+                "y": 0.6252962085308057,
+                "w": 0.0625,
+                "h": 0.03743335308056872
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-025",
+          "rawFrames": [
+            {
+              "sha": "2ab2bc499281c728aa5d6464b1b4edb85be0b123e8d66f755193d6cb03826cf2",
+              "width": 1280,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.16953125,
+              "y": 0.4741928317535545,
+              "w": 0.6609375,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.16953125,
+              "y": 0.5702754739336493,
+              "w": 0.6609375,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.16953125,
+              "y": 0.6663581161137441,
+              "w": 0.6609375,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.16953125,
+              "y": 0.7298578199052133,
+              "w": 0.10029296875,
+              "h": 0.055428021327014215
+            }
+          ],
+          "functionGuide": {
+            "title": "共用權限及邀請連結",
+            "topicGroup": "logbook-desktop-07-share",
+            "marks": [
+              {
+                "text": "對象或用途",
+                "rect": {
+                  "x": 0.16953125,
+                  "y": 0.4741928317535545,
+                  "w": 0.6609375,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "管理者展開管理邀請連結，輸入對象或用途；不要公開連結。",
+                "kind": "input"
+              },
+              {
+                "text": "權限",
+                "rect": {
+                  "x": 0.16953125,
+                  "y": 0.5702754739336493,
+                  "w": 0.6609375,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "選可填寫或唯讀；唯讀不能新增或編輯。",
+                "kind": "input"
+              },
+              {
+                "text": "有效時間",
+                "rect": {
+                  "x": 0.16953125,
+                  "y": 0.6663581161137441,
+                  "w": 0.6609375,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "按需選 7、30、90 天或不限期；不限期仍可單獨停用，瀏覽器登入最多保留7天。",
+                "kind": "input"
+              },
+              {
+                "text": "產生邀請連結",
+                "rect": {
+                  "x": 0.16953125,
+                  "y": 0.7298578199052133,
+                  "w": 0.10029296875,
+                  "h": 0.055428021327014215
+                },
+                "instruction": "確認對象、權限及有效時間後產生邀請；頁面只顯示一次完整連結，按複製後私下交給對方，不能公開截圖。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "2e361b192f4897daa89eb374886d0f3bcf794702a63e8e5637d6542484471135",
+          "sourceProvenance": "verified-shared-popupOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.16953125,
+                "y": 0.4741928317535545,
+                "w": 0.6609375,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.16953125,
+                "y": 0.5702754739336493,
+                "w": 0.6609375,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.16953125,
+                "y": 0.6663581161137441,
+                "w": 0.6609375,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.16953125,
+                "y": 0.7298578199052133,
+                "w": 0.10029296875,
+                "h": 0.055428021327014215
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-desktop-026",
+          "rawFrames": [
+            {
+              "sha": "4faaf47756489c1afeb9b8ceb455f94390be0d9241cf964554cfd6fe21883a30",
+              "width": 1280,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.34110107421875,
+              "y": 0.7284138033175356,
+              "w": 0.034375,
+              "h": 0.04739336492890995
+            }
+          ],
+          "functionGuide": {
+            "title": "共用權限及邀請連結",
+            "topicGroup": "logbook-desktop-07-share",
+            "marks": [
+              {
+                "text": "停用指定邀請",
+                "rect": {
+                  "x": 0.34110107421875,
+                  "y": 0.7284138033175356,
+                  "w": 0.034375,
+                  "h": 0.04739336492890995
+                },
+                "instruction": "核對清單中的對象、權限及有效時間；只停用指定連結，原登入即失去該連結權限，其他連結不受影響。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "2e361b192f4897daa89eb374886d0f3bcf794702a63e8e5637d6542484471135",
+          "sourceProvenance": "verified-shared-popupOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.34110107421875,
+                "y": 0.7284138033175356,
+                "w": 0.034375,
+                "h": 0.04739336492890995
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "machine-logbook-full-desktop-verified-shared-recycleoperations",
+      "sourceCommit": "eb174c1cb9753c7485d101a4993f7d7bccaff7ea",
+      "sourceSHA": "68b02c5deb41822dc18ab37cd6e1ea639e7cb58bee7a76e98013f2fe99bc9edb",
+      "sourceMode": "verified-shared-recycleOperations",
+      "formalSourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "logbook-desktop-021",
+          "rawFrames": [
+            {
+              "sha": "4f76ea6c07cb3d0d98d7f5085cccb22ad316b3a842da1eac40e2385d62a7c7a7",
+              "width": 1280,
+              "height": 840
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.19375,
+              "y": 0.4806547619047619,
+              "w": 0.0375,
+              "h": 0.03761160714285714
+            },
+            {
+              "x": 0.2375,
+              "y": 0.4806547619047619,
+              "w": 0.0625,
+              "h": 0.03761160714285714
+            },
+            {
+              "x": 0.18984375,
+              "y": 0.37976190476190474,
+              "w": 0.22734375,
+              "h": 0.02976190476190476
+            }
+          ],
+          "functionGuide": {
+            "title": "刪除、還原及永久刪除",
+            "topicGroup": "logbook-desktop-06-trash",
+            "marks": [
+              {
+                "text": "還原原紀錄",
+                "rect": {
+                  "x": 0.19375,
+                  "y": 0.4806547619047619,
+                  "w": 0.0375,
+                  "h": 0.03761160714285714
+                },
+                "instruction": "正式共用版只有管理者可還原。核對正確紀錄，按還原後回到一般紀錄。",
+                "kind": "control"
+              },
+              {
+                "text": "永久刪除（慎用）",
+                "rect": {
+                  "x": 0.2375,
+                  "y": 0.4806547619047619,
+                  "w": 0.0625,
+                  "h": 0.03761160714285714
+                },
+                "instruction": "正式共用版只有管理者可永久刪除。必須兩次確認；第二次取消仍保留，完成永久刪除就無法復原。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "68b02c5deb41822dc18ab37cd6e1ea639e7cb58bee7a76e98013f2fe99bc9edb",
+          "sourceProvenance": "verified-shared-recycleOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.19375,
+                "y": 0.4806547619047619,
+                "w": 0.0375,
+                "h": 0.03761160714285714
+              },
+              {
+                "x": 0.2375,
+                "y": 0.4806547619047619,
+                "w": 0.0625,
+                "h": 0.03761160714285714
+              },
+              {
+                "x": 0.18984375,
+                "y": 0.37976190476190474,
+                "w": 0.22734375,
+                "h": 0.02976190476190476
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "4f76ea6c07cb3d0d98d7f5085cccb22ad316b3a842da1eac40e2385d62a7c7a7",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.18984375,
+                "y": 0.37976190476190474,
+                "w": 0.22734375,
+                "h": 0.02976190476190476
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "machine-logbook-full-desktop-verified-shared-currentoperations",
+      "sourceCommit": "930e446796e62d98ad9299b905f5bd098f953e00",
+      "sourceSHA": "1068bc8a2ed00782291f26779ce4a93d1ead1bb338512b7b6238fe18911d1522",
+      "sourceMode": "verified-shared-currentOperations",
+      "formalSourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "logbook-desktop-024",
+          "rawFrames": [
+            {
+              "sha": "72c32f9914f8f7788d28ea778e255d66f829421c8089575bce12c02c4c2ca17e",
+              "width": 1280,
+              "height": 840
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.16953125,
+              "y": 0.4857142857142857,
+              "w": 0.04375,
+              "h": 0.027436755952380952
+            }
+          ],
+          "functionGuide": {
+            "title": "共用權限及邀請連結",
+            "topicGroup": "logbook-desktop-07-share",
+            "marks": [
+              {
+                "text": "唯讀紀錄",
+                "rect": {
+                  "x": 0.16953125,
+                  "y": 0.4857142857142857,
+                  "w": 0.04375,
+                  "h": 0.027436755952380952
+                },
+                "instruction": "共用唯讀連結只能查閱，不會顯示新增／編輯操作；請由管理者提供適當權限。此畫面為先前已驗證的合成唯讀示範。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "1068bc8a2ed00782291f26779ce4a93d1ead1bb338512b7b6238fe18911d1522",
+          "sourceProvenance": "verified-shared-currentOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.16953125,
+                "y": 0.4857142857142857,
+                "w": 0.04375,
+                "h": 0.027436755952380952
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "machine-logbook-full-mobile-public-anonymous-current",
+      "sourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+      "sourceSHA": "bb9a0ac9783e4768110b0b73271916412d5011418ffbf96e1c0c7736d10ce21b",
+      "sourceMode": "public-anonymous-current",
+      "formalSourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "logbook-mobile-001",
+          "rawFrames": [
+            {
+              "sha": "3df4b984b07d8ec2874ae59af7668b9a455c6b48e2020ebb5af4d00294fe2ec3",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.10087209302325581,
+              "y": 0.4138613197424893,
+              "w": 0.7982558139534883,
+              "h": 0.04721030042918455
+            },
+            {
+              "x": 0.10087209302325581,
+              "y": 0.47136534334763946,
+              "w": 0.29854651162790696,
+              "h": 0.05019447424892704
+            },
+            {
+              "x": 0.09767441860465116,
+              "y": 0.21351931330472104,
+              "w": 0.8023255813953488,
+              "h": 0.15128755364806867
+            }
+          ],
+          "functionGuide": {
+            "title": "開啟機台日誌及共用登入",
+            "topicGroup": "logbook-mobile-00-access",
+            "marks": [
+              {
+                "text": "貼上原邀請連結",
+                "rect": {
+                  "x": 0.10087209302325581,
+                  "y": 0.4138613197424893,
+                  "w": 0.7982558139534883,
+                  "h": 0.04721030042918455
+                },
+                "instruction": "從 FabHub 打開機台日誌；若尚未登入，貼管理者私下提供的完整邀請連結，不用建立帳號。已有有效登入可直接進入。",
+                "kind": "input"
+              },
+              {
+                "text": "使用連結進入",
+                "rect": {
+                  "x": 0.10087209302325581,
+                  "y": 0.47136534334763946,
+                  "w": 0.29854651162790696,
+                  "h": 0.05019447424892704
+                },
+                "instruction": "按使用連結進入；若過期或停用向管理者索取新連結。手機 Safari 若未保留登入，可用一般分頁重新貼上原連結。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "27c68c8d625218ed3f7557fd86c33871156a8a66d8882491a9c9e77f07c09c56",
+          "captureAppHash": "bb9a0ac9783e4768110b0b73271916412d5011418ffbf96e1c0c7736d10ce21b",
+          "sourceProvenance": "public-anonymous-current",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "27c68c8d625218ed3f7557fd86c33871156a8a66d8882491a9c9e77f07c09c56",
+            "essentialRegions": [
+              {
+                "x": 0.10087209302325581,
+                "y": 0.4138613197424893,
+                "w": 0.7982558139534883,
+                "h": 0.04721030042918455
+              },
+              {
+                "x": 0.10087209302325581,
+                "y": 0.47136534334763946,
+                "w": 0.29854651162790696,
+                "h": 0.05019447424892704
+              },
+              {
+                "x": 0.09767441860465116,
+                "y": 0.21351931330472104,
+                "w": 0.8023255813953488,
+                "h": 0.15128755364806867
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "3df4b984b07d8ec2874ae59af7668b9a455c6b48e2020ebb5af4d00294fe2ec3",
+            "sourceReceiptSHA": "27c68c8d625218ed3f7557fd86c33871156a8a66d8882491a9c9e77f07c09c56",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.09767441860465116,
+                "y": 0.21351931330472104,
+                "w": 0.8023255813953488,
+                "h": 0.15128755364806867
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "machine-logbook-full-mobile-current-local-demo",
+      "sourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+      "sourceSHA": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+      "sourceMode": "current-local-demo",
+      "formalSourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "logbook-mobile-002",
+          "rawFrames": [
+            {
+              "sha": "1c95850483fac78dd5ac5a02151bd96d101fde793b5911eea4a2349ef9314399",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.7739825581395349,
+              "y": 0.018240343347639486,
+              "w": 0.16744186046511628,
+              "h": 0.04721030042918455
+            }
+          ],
+          "functionGuide": {
+            "title": "新增紀錄及填寫基本欄位",
+            "topicGroup": "logbook-mobile-01-entry",
+            "marks": [
+              {
+                "text": "記一筆",
+                "rect": {
+                  "x": 0.7739825581395349,
+                  "y": 0.018240343347639486,
+                  "w": 0.16744186046511628,
+                  "h": 0.04721030042918455
+                },
+                "instruction": "進入可填寫紀錄後按「記一筆」開啟新增表單。下方畫面使用合成示範資料，正式共用登入顯示共用紀錄。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+            "essentialRegions": [
+              {
+                "x": 0.7739825581395349,
+                "y": 0.018240343347639486,
+                "w": 0.16744186046511628,
+                "h": 0.04721030042918455
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-005",
+          "rawFrames": [
+            {
+              "sha": "92769805478acea5e639847015c1ca62a49dff08340c4cbd56a727ef5f9aaec6",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.10087209302325581,
+              "y": 0.3754358905579399,
+              "w": 0.3870276162790698,
+              "h": 0.04721030042918455
+            },
+            {
+              "x": 0.5120639534883721,
+              "y": 0.3754358905579399,
+              "w": 0.3870639534883721,
+              "h": 0.04721030042918455
+            },
+            {
+              "x": 0.10087209302325581,
+              "y": 0.4838888143776824,
+              "w": 0.3870276162790698,
+              "h": 0.04721030042918455
+            },
+            {
+              "x": 0.12736191860465115,
+              "y": 0.6258047210300429,
+              "w": 0.7452761627906976,
+              "h": 0.047210300429184504
+            }
+          ],
+          "functionGuide": {
+            "title": "新增紀錄及填寫基本欄位",
+            "topicGroup": "logbook-mobile-01-entry",
+            "marks": [
+              {
+                "text": "Chamber",
+                "rect": {
+                  "x": 0.10087209302325581,
+                  "y": 0.3754358905579399,
+                  "w": 0.3870276162790698,
+                  "h": 0.04721030042918455
+                },
+                "instruction": "從清單選擇本次實際腔室。",
+                "kind": "input"
+              },
+              {
+                "text": "事件類型",
+                "rect": {
+                  "x": 0.5120639534883721,
+                  "y": 0.3754358905579399,
+                  "w": 0.3870639534883721,
+                  "h": 0.04721030042918455
+                },
+                "instruction": "依事件選異常、保養、換件或交接。",
+                "kind": "input"
+              },
+              {
+                "text": "班別",
+                "rect": {
+                  "x": 0.10087209302325581,
+                  "y": 0.4838888143776824,
+                  "w": 0.3870276162790698,
+                  "h": 0.04721030042918455
+                },
+                "instruction": "選實際白班、中班或夜班；未知可保留未填。",
+                "kind": "input"
+              },
+              {
+                "text": "事件日期及時間",
+                "rect": {
+                  "x": 0.12736191860465115,
+                  "y": 0.6258047210300429,
+                  "w": 0.7452761627906976,
+                  "h": 0.047210300429184504
+                },
+                "instruction": "依台灣時間填實際事件日期與時間，可補記先前事件；登錄時間另保留。",
+                "kind": "input"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.10087209302325581,
+                "y": 0.3754358905579399,
+                "w": 0.3870276162790698,
+                "h": 0.04721030042918455
+              },
+              {
+                "x": 0.5120639534883721,
+                "y": 0.3754358905579399,
+                "w": 0.3870639534883721,
+                "h": 0.04721030042918455
+              },
+              {
+                "x": 0.10087209302325581,
+                "y": 0.4838888143776824,
+                "w": 0.3870276162790698,
+                "h": 0.04721030042918455
+              },
+              {
+                "x": 0.12736191860465115,
+                "y": 0.6258047210300429,
+                "w": 0.7452761627906976,
+                "h": 0.047210300429184504
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-006",
+          "rawFrames": [
+            {
+              "sha": "fcd30b5d1138fcd6c20333829087ed7a39108683389125f151f3c5e06494614e",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.12736191860465115,
+              "y": 0.4240209227467811,
+              "w": 0.6299418604651162,
+              "h": 0.04721030042918455
+            },
+            {
+              "x": 0.12736191860465115,
+              "y": 0.4815249463519313,
+              "w": 0.27234738372093026,
+              "h": 0.04291845493562232
+            },
+            {
+              "x": 0.12736191860465115,
+              "y": 0.6133650751072961,
+              "w": 0.30846656976744186,
+              "h": 0.04721030042918455
+            },
+            {
+              "x": 0.12736191860465115,
+              "y": 0.6708690987124464,
+              "w": 0.22296511627906976,
+              "h": 0.04291845493562232
+            }
+          ],
+          "functionGuide": {
+            "title": "填寫多筆動作、料號及儲存",
+            "topicGroup": "logbook-mobile-02-actions",
+            "marks": [
+              {
+                "text": "填寫動作",
+                "rect": {
+                  "x": 0.12736191860465115,
+                  "y": 0.4240209227467811,
+                  "w": 0.6299418604651162,
+                  "h": 0.04721030042918455
+                },
+                "instruction": "每一個動作獨立填在 Action 欄位，至少填一項。",
+                "kind": "input"
+              },
+              {
+                "text": "新增 Action",
+                "rect": {
+                  "x": 0.12736191860465115,
+                  "y": 0.4815249463519313,
+                  "w": 0.27234738372093026,
+                  "h": 0.04291845493562232
+                },
+                "instruction": "有其他動作就按「＋ 新增 Action」，保留原列。",
+                "kind": "control"
+              },
+              {
+                "text": "料號／耗材",
+                "rect": {
+                  "x": 0.12736191860465115,
+                  "y": 0.6133650751072961,
+                  "w": 0.30846656976744186,
+                  "h": 0.04721030042918455
+                },
+                "instruction": "有更換料件再填這一列料號及對應耗材名稱；不必硬填。",
+                "kind": "input"
+              },
+              {
+                "text": "新增料號",
+                "rect": {
+                  "x": 0.12736191860465115,
+                  "y": 0.6708690987124464,
+                  "w": 0.22296511627906976,
+                  "h": 0.04291845493562232
+                },
+                "instruction": "多個料件各新增一列，不必合在同一欄。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+            "essentialRegions": [
+              {
+                "x": 0.12736191860465115,
+                "y": 0.4240209227467811,
+                "w": 0.6299418604651162,
+                "h": 0.04721030042918455
+              },
+              {
+                "x": 0.12736191860465115,
+                "y": 0.4815249463519313,
+                "w": 0.27234738372093026,
+                "h": 0.04291845493562232
+              },
+              {
+                "x": 0.12736191860465115,
+                "y": 0.6133650751072961,
+                "w": 0.30846656976744186,
+                "h": 0.04721030042918455
+              },
+              {
+                "x": 0.12736191860465115,
+                "y": 0.6708690987124464,
+                "w": 0.22296511627906976,
+                "h": 0.04291845493562232
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-007",
+          "rawFrames": [
+            {
+              "sha": "0f86ceb31321c732b5298aa107812e6ad9a7266a8ae071345da0f952c7945b61",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.7703125,
+              "y": 0.49557403433476394,
+              "w": 0.10232558139534884,
+              "h": 0.04291845493562232
+            }
+          ],
+          "functionGuide": {
+            "title": "填寫多筆動作、料號及儲存",
+            "topicGroup": "logbook-mobile-02-actions",
+            "marks": [
+              {
+                "text": "移除多餘 Action",
+                "rect": {
+                  "x": 0.7703125,
+                  "y": 0.49557403433476394,
+                  "w": 0.10232558139534884,
+                  "h": 0.04291845493562232
+                },
+                "instruction": "按該列的移除；本例不需要 Action 3，前兩筆動作保留。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.7703125,
+                "y": 0.49557403433476394,
+                "w": 0.10232558139534884,
+                "h": 0.04291845493562232
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-008",
+          "rawFrames": [
+            {
+              "sha": "926f88eb77771a5d8bcef95b35321d99f945a4706d00ccd29a1dcd897503be24",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.12736191860465115,
+              "y": 0.49071217811158796,
+              "w": 0.30846656976744186,
+              "h": 0.04721030042918455
+            },
+            {
+              "x": 0.44883720930232557,
+              "y": 0.49071217811158796,
+              "w": 0.30846656976744186,
+              "h": 0.04721030042918455
+            },
+            {
+              "x": 0.1,
+              "y": 0.6115879828326181,
+              "w": 0.2255813953488372,
+              "h": 0.04935622317596566
+            },
+            {
+              "x": 0.3325581395348837,
+              "y": 0.6255364806866953,
+              "w": 0.08837209302325581,
+              "h": 0.02145922746781116
+            }
+          ],
+          "functionGuide": {
+            "title": "填寫多筆動作、料號及儲存",
+            "topicGroup": "logbook-mobile-02-actions",
+            "marks": [
+              {
+                "text": "第二筆料號",
+                "rect": {
+                  "x": 0.12736191860465115,
+                  "y": 0.49071217811158796,
+                  "w": 0.30846656976744186,
+                  "h": 0.04721030042918455
+                },
+                "instruction": "新增的料件填自己的料號，本例與第一筆不同。",
+                "kind": "input"
+              },
+              {
+                "text": "耗材名稱",
+                "rect": {
+                  "x": 0.44883720930232557,
+                  "y": 0.49071217811158796,
+                  "w": 0.30846656976744186,
+                  "h": 0.04721030042918455
+                },
+                "instruction": "各料號對應各自耗材名稱，例如示範濾芯；欄位狹窄時以儲存結果核對完整號碼。",
+                "kind": "input"
+              },
+              {
+                "text": "儲存紀錄",
+                "rect": {
+                  "x": 0.1,
+                  "y": 0.6115879828326181,
+                  "w": 0.2255813953488372,
+                  "h": 0.04935622317596566
+                },
+                "instruction": "核對全部欄位後按「儲存紀錄」；待驗證狀態不是完成復機。",
+                "kind": "control"
+              },
+              {
+                "text": "取消",
+                "rect": {
+                  "x": 0.3325581395348837,
+                  "y": 0.6255364806866953,
+                  "w": 0.08837209302325581,
+                  "h": 0.02145922746781116
+                },
+                "instruction": "不想新增時按取消，未儲存內容不會建立紀錄。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.12736191860465115,
+                "y": 0.49071217811158796,
+                "w": 0.30846656976744186,
+                "h": 0.04721030042918455
+              },
+              {
+                "x": 0.44883720930232557,
+                "y": 0.49071217811158796,
+                "w": 0.30846656976744186,
+                "h": 0.04721030042918455
+              },
+              {
+                "x": 0.1,
+                "y": 0.6115879828326181,
+                "w": 0.2255813953488372,
+                "h": 0.04935622317596566
+              },
+              {
+                "x": 0.3325581395348837,
+                "y": 0.6255364806866953,
+                "w": 0.08837209302325581,
+                "h": 0.02145922746781116
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-009",
+          "rawFrames": [
+            {
+              "sha": "c839478e18fe2d9e71c403a479ecec908eeeba3f538d027bb8133c83b5238b99",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.1840843023255814,
+              "y": 0.46212781652360513,
+              "w": 0.6318313953488373,
+              "h": 0.09623122317596566
+            },
+            {
+              "x": 0.1840843023255814,
+              "y": 0.7765725590128756,
+              "w": 0.10232558139534884,
+              "h": 0.04291845493562232
+            },
+            {
+              "x": 0.32790697674418606,
+              "y": 0.7843347639484979,
+              "w": 0.09069767441860466,
+              "h": 0.02682403433476395
+            },
+            {
+              "x": 0.18372093023255814,
+              "y": 0.5633047210300429,
+              "w": 0.6348837209302326,
+              "h": 0.20493562231759657
+            }
+          ],
+          "functionGuide": {
+            "title": "填寫多筆動作、料號及儲存",
+            "topicGroup": "logbook-mobile-02-actions",
+            "marks": [
+              {
+                "text": "確認已儲存",
+                "rect": {
+                  "x": 0.1840843023255814,
+                  "y": 0.46212781652360513,
+                  "w": 0.6318313953488373,
+                  "h": 0.09623122317596566
+                },
+                "instruction": "找到新紀錄，核對設備、腔室、所有動作、料號／耗材及待驗證狀態；不等於已復機。",
+                "kind": "status"
+              },
+              {
+                "text": "編輯既有紀錄",
+                "rect": {
+                  "x": 0.1840843023255814,
+                  "y": 0.7765725590128756,
+                  "w": 0.10232558139534884,
+                  "h": 0.04291845493562232
+                },
+                "instruction": "若要更正，按該筆編輯；未修改不必操作。",
+                "kind": "control"
+              },
+              {
+                "text": "刪除紀錄（可還原）",
+                "rect": {
+                  "x": 0.32790697674418606,
+                  "y": 0.7843347639484979,
+                  "w": 0.09069767441860466,
+                  "h": 0.02682403433476395
+                },
+                "instruction": "若需要移除，核對正確紀錄後按刪除，確認後移至已刪除區；不是永久刪除。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+            "essentialRegions": [
+              {
+                "x": 0.1840843023255814,
+                "y": 0.46212781652360513,
+                "w": 0.6318313953488373,
+                "h": 0.09623122317596566
+              },
+              {
+                "x": 0.1840843023255814,
+                "y": 0.7765725590128756,
+                "w": 0.10232558139534884,
+                "h": 0.04291845493562232
+              },
+              {
+                "x": 0.32790697674418606,
+                "y": 0.7843347639484979,
+                "w": 0.09069767441860466,
+                "h": 0.02682403433476395
+              },
+              {
+                "x": 0.18372093023255814,
+                "y": 0.5633047210300429,
+                "w": 0.6348837209302326,
+                "h": 0.20493562231759657
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "c839478e18fe2d9e71c403a479ecec908eeeba3f538d027bb8133c83b5238b99",
+            "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.18372093023255814,
+                "y": 0.5633047210300429,
+                "w": 0.6348837209302326,
+                "h": 0.20493562231759657
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-010",
+          "rawFrames": [
+            {
+              "sha": "d6a2cba8ab2ccd453689cc5dd2a46cd2c059dfaba0d280e03654239719cbd7cc",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.1501453488372093,
+              "y": 0.8353339592274678,
+              "w": 0.6997093023255814,
+              "h": 0.05019447424892704
+            }
+          ],
+          "functionGuide": {
+            "title": "查詢、日期與條件篩選",
+            "topicGroup": "logbook-mobile-03-lookup",
+            "marks": [
+              {
+                "text": "月份摺疊",
+                "rect": {
+                  "x": 0.1501453488372093,
+                  "y": 0.8353339592274678,
+                  "w": 0.6997093023255814,
+                  "h": 0.05019447424892704
+                },
+                "instruction": "點月份標題可展開或收合該月紀錄，不刪除內容.",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.1501453488372093,
+                "y": 0.8353339592274678,
+                "w": 0.6997093023255814,
+                "h": 0.05019447424892704
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-011",
+          "rawFrames": [
+            {
+              "sha": "cda9a131cdf0cefd45acf382405833e302f7b1c404e9ffb8dbfe5aa5980b21b7",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.12550872093023255,
+              "y": 0.8072525482832618,
+              "w": 0.7489825581395348,
+              "h": 0.05019447424892704
+            }
+          ],
+          "functionGuide": {
+            "title": "查詢、日期與條件篩選",
+            "topicGroup": "logbook-mobile-03-lookup",
+            "marks": [
+              {
+                "text": "機型摺疊",
+                "rect": {
+                  "x": 0.12550872093023255,
+                  "y": 0.8072525482832618,
+                  "w": 0.7489825581395348,
+                  "h": 0.05019447424892704
+                },
+                "instruction": "點機型標題可展開或收合其月份與紀錄。不會刪除。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.12550872093023255,
+                "y": 0.8072525482832618,
+                "w": 0.7489825581395348,
+                "h": 0.05019447424892704
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-012",
+          "rawFrames": [
+            {
+              "sha": "3ed2583568996b18c2c8cbb153e6eb29891f6ea67f701ac6d1ebe381a12264d3",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.10087209302325581,
+              "y": 0.2676368025751073,
+              "w": 0.7982558139534883,
+              "h": 0.04721030042918455
+            },
+            {
+              "x": 0.10087209302325581,
+              "y": 0.3597941255364807,
+              "w": 0.3870276162790698,
+              "h": 0.04721030042918455
+            },
+            {
+              "x": 0.10087209302325581,
+              "y": 0.3597941255364807,
+              "w": 0.7982558139534883,
+              "h": 0.14022263948497848
+            }
+          ],
+          "functionGuide": {
+            "title": "查詢、日期與條件篩選",
+            "topicGroup": "logbook-mobile-03-lookup",
+            "marks": [
+              {
+                "text": "輸入關鍵字",
+                "rect": {
+                  "x": 0.10087209302325581,
+                  "y": 0.2676368025751073,
+                  "w": 0.7982558139534883,
+                  "h": 0.04721030042918455
+                },
+                "instruction": "輸入設備、動作、料號、耗材或交接文字；例如真空也能找到抽氣速度偏慢。",
+                "kind": "input"
+              },
+              {
+                "text": "日期方式",
+                "rect": {
+                  "x": 0.10087209302325581,
+                  "y": 0.3597941255364807,
+                  "w": 0.3870276162790698,
+                  "h": 0.04721030042918455
+                },
+                "instruction": "可選單日或日期區間。",
+                "kind": "input"
+              },
+              {
+                "text": "起始／結束日期",
+                "rect": {
+                  "x": 0.10087209302325581,
+                  "y": 0.3597941255364807,
+                  "w": 0.7982558139534883,
+                  "h": 0.14022263948497848
+                },
+                "instruction": "選實際查詢的起訖日期，兩端均計入。",
+                "kind": "input"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.10087209302325581,
+                "y": 0.2676368025751073,
+                "w": 0.7982558139534883,
+                "h": 0.04721030042918455
+              },
+              {
+                "x": 0.10087209302325581,
+                "y": 0.3597941255364807,
+                "w": 0.3870276162790698,
+                "h": 0.04721030042918455
+              },
+              {
+                "x": 0.10087209302325581,
+                "y": 0.3597941255364807,
+                "w": 0.7982558139534883,
+                "h": 0.14022263948497848
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-013",
+          "rawFrames": [
+            {
+              "sha": "fdb186099472255f1f1783bc8619e149a6a8836222141f2e880d99e3b64d1d5d",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.6062136627906977,
+              "y": 0.3922679721030043,
+              "w": 0.2934593023255814,
+              "h": 0.04291845493562232
+            },
+            {
+              "x": 0.10087209302325581,
+              "y": 0.4766966201716738,
+              "w": 0.7982558139534883,
+              "h": 0.23323497854077246
+            },
+            {
+              "x": 0.10087209302325581,
+              "y": 0.7318937768240343,
+              "w": 0.13357558139534884,
+              "h": 0.024728406652360514
+            },
+            {
+              "x": 0.1,
+              "y": 0.45064377682403434,
+              "w": 0.8,
+              "h": 0.02575107296137339
+            },
+            {
+              "x": 0.1,
+              "y": 0.7736051502145923,
+              "w": 0.8,
+              "h": 0.22639484978540772
+            },
+            {
+              "x": 0.7418604651162791,
+              "y": 0.7317596566523605,
+              "w": 0.15813953488372093,
+              "h": 0.027896995708154508
+            }
+          ],
+          "functionGuide": {
+            "title": "查詢、日期與條件篩選",
+            "topicGroup": "logbook-mobile-03-lookup",
+            "marks": [
+              {
+                "text": "選擇機型",
+                "rect": {
+                  "x": 0.6062136627906977,
+                  "y": 0.3922679721030043,
+                  "w": 0.2934593023255814,
+                  "h": 0.04291845493562232
+                },
+                "instruction": "點機型標籤縮小範圍，或回全部機型。",
+                "kind": "control"
+              },
+              {
+                "text": "篩選條件",
+                "rect": {
+                  "x": 0.10087209302325581,
+                  "y": 0.4766966201716738,
+                  "w": 0.7982558139534883,
+                  "h": 0.23323497854077246
+                },
+                "instruction": "依需求合併選 Tool ID、Chamber、事件類型、班別、狀態；不需要的項目保留全部。",
+                "kind": "input",
+                "sourceTextMigration": {
+                  "sourceFrameSHA": "fdb186099472255f1f1783bc8619e149a6a8836222141f2e880d99e3b64d1d5d",
+                  "priorText": "Tool ID、Chamber 等條件"
+                }
+              },
+              {
+                "text": "查詢結果",
+                "rect": {
+                  "x": 0.10087209302325581,
+                  "y": 0.7318937768240343,
+                  "w": 0.13357558139534884,
+                  "h": 0.024728406652360514
+                },
+                "instruction": "本例實際找到一筆；清除篩選可回一般查詢。",
+                "kind": "status",
+                "sourceTextMigration": {
+                  "sourceFrameSHA": "fdb186099472255f1f1783bc8619e149a6a8836222141f2e880d99e3b64d1d5d",
+                  "priorText": "核對查詢結果"
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.6062136627906977,
+                "y": 0.3922679721030043,
+                "w": 0.2934593023255814,
+                "h": 0.04291845493562232
+              },
+              {
+                "x": 0.10087209302325581,
+                "y": 0.4766966201716738,
+                "w": 0.7982558139534883,
+                "h": 0.23323497854077246
+              },
+              {
+                "x": 0.10087209302325581,
+                "y": 0.7318937768240343,
+                "w": 0.13357558139534884,
+                "h": 0.024728406652360514
+              },
+              {
+                "x": 0.1,
+                "y": 0.45064377682403434,
+                "w": 0.8,
+                "h": 0.02575107296137339
+              },
+              {
+                "x": 0.1,
+                "y": 0.7736051502145923,
+                "w": 0.8,
+                "h": 0.22639484978540772
+              },
+              {
+                "x": 0.7418604651162791,
+                "y": 0.7317596566523605,
+                "w": 0.15813953488372093,
+                "h": 0.027896995708154508
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "fdb186099472255f1f1783bc8619e149a6a8836222141f2e880d99e3b64d1d5d",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.1,
+                "y": 0.45064377682403434,
+                "w": 0.8,
+                "h": 0.02575107296137339
+              },
+              {
+                "x": 0.1,
+                "y": 0.7736051502145923,
+                "w": 0.8,
+                "h": 0.22639484978540772
+              },
+              {
+                "x": 0.7418604651162791,
+                "y": 0.7317596566523605,
+                "w": 0.15813953488372093,
+                "h": 0.027896995708154508
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-014",
+          "rawFrames": [
+            {
+              "sha": "faddcf576a31d785a3fff78a845411ac3bf9d67f9c3748baf68cd9a274cf8d63",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.10087209302325581,
+              "y": 0.10573699034334764,
+              "w": 0.7982558139534883,
+              "h": 0.032188841201716736
+            }
+          ],
+          "functionGuide": {
+            "title": "更正紀錄及查閱舊版",
+            "topicGroup": "logbook-mobile-04-edit",
+            "marks": [
+              {
+                "text": "編輯原紀錄",
+                "rect": {
+                  "x": 0.10087209302325581,
+                  "y": 0.10573699034334764,
+                  "w": 0.7982558139534883,
+                  "h": 0.032188841201716736
+                },
+                "instruction": "找到指定設備紀錄後按編輯，核對原機型與 Tool ID，不是新增另一筆。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+            "essentialRegions": [
+              {
+                "x": 0.10087209302325581,
+                "y": 0.10573699034334764,
+                "w": 0.7982558139534883,
+                "h": 0.032188841201716736
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-015",
+          "rawFrames": [
+            {
+              "sha": "527e0f23627c9b15c2afe37cb21d3530230355c507243b8e6de9d70495107f7b",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.325,
+              "y": 0.47879224785407726,
+              "w": 0.17674418604651163,
+              "h": 0.04291845493562232
+            }
+          ],
+          "functionGuide": {
+            "title": "更正紀錄及查閱舊版",
+            "topicGroup": "logbook-mobile-04-edit",
+            "marks": [
+              {
+                "text": "取消編輯",
+                "rect": {
+                  "x": 0.325,
+                  "y": 0.47879224785407726,
+                  "w": 0.17674418604651163,
+                  "h": 0.04291845493562232
+                },
+                "instruction": "如尚未準備好更正，按取消編輯；原資料保持不變。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "3de746f04858f3f48f9fee7c7d327f4e876025051ef1579271b7ccd9766505a4",
+            "essentialRegions": [
+              {
+                "x": 0.325,
+                "y": 0.47879224785407726,
+                "w": 0.17674418604651163,
+                "h": 0.04291845493562232
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-016",
+          "rawFrames": [
+            {
+              "sha": "8e9ae26203f90e80b5c8cad1a8bb716ce93f1391efbcd5d08feabdcb9fc02243",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.10087209302325581,
+              "y": 0.47481893776824036,
+              "w": 0.22412790697674417,
+              "h": 0.05019447424892704
+            }
+          ],
+          "functionGuide": {
+            "title": "更正紀錄及查閱舊版",
+            "topicGroup": "logbook-mobile-04-edit",
+            "marks": [
+              {
+                "text": "儲存更正",
+                "rect": {
+                  "x": 0.10087209302325581,
+                  "y": 0.47481893776824036,
+                  "w": 0.22412790697674417,
+                  "h": 0.05019447424892704
+                },
+                "instruction": "核對要修改的內容，再按儲存更正；原紀錄保留更正前版本。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.10087209302325581,
+                "y": 0.47481893776824036,
+                "w": 0.22412790697674417,
+                "h": 0.05019447424892704
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-017",
+          "rawFrames": [
+            {
+              "sha": "c23268f095000ea175ac0b68999339aa529471fb0b9795012d34ec32e6ab5986",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.1840843023255814,
+              "y": 0.5175529774678111,
+              "w": 0.6318313953488373,
+              "h": 0.04117489270386266
+            },
+            {
+              "x": 0.23059593023255814,
+              "y": 0.6093582349785408,
+              "w": 0.5853197674418604,
+              "h": 0.19222773605150215
+            },
+            {
+              "x": 0.17674418604651163,
+              "y": 0.13304721030042918,
+              "w": 0.6441860465116279,
+              "h": 0.33476394849785407
+            },
+            {
+              "x": 0.18372093023255814,
+              "y": 0.5772532188841202,
+              "w": 0.6348837209302326,
+              "h": 0.030042918454935622
+            }
+          ],
+          "functionGuide": {
+            "title": "更正紀錄及查閱舊版",
+            "topicGroup": "logbook-mobile-04-edit",
+            "marks": [
+              {
+                "text": "變更紀錄",
+                "rect": {
+                  "x": 0.1840843023255814,
+                  "y": 0.5175529774678111,
+                  "w": 0.6318313953488373,
+                  "h": 0.04117489270386266
+                },
+                "instruction": "展開變更紀錄，查看更正時間、操作者及舊資料。",
+                "kind": "control"
+              },
+              {
+                "text": "更正前版本",
+                "rect": {
+                  "x": 0.23059593023255814,
+                  "y": 0.6093582349785408,
+                  "w": 0.5853197674418604,
+                  "h": 0.19222773605150215
+                },
+                "instruction": "核對實際保留的原動作、料號、名稱及事件時間。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.1840843023255814,
+                "y": 0.5175529774678111,
+                "w": 0.6318313953488373,
+                "h": 0.04117489270386266
+              },
+              {
+                "x": 0.23059593023255814,
+                "y": 0.6093582349785408,
+                "w": 0.5853197674418604,
+                "h": 0.19222773605150215
+              },
+              {
+                "x": 0.17674418604651163,
+                "y": 0.13304721030042918,
+                "w": 0.6441860465116279,
+                "h": 0.33476394849785407
+              },
+              {
+                "x": 0.18372093023255814,
+                "y": 0.5772532188841202,
+                "w": 0.6348837209302326,
+                "h": 0.030042918454935622
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "c23268f095000ea175ac0b68999339aa529471fb0b9795012d34ec32e6ab5986",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.17674418604651163,
+                "y": 0.13304721030042918,
+                "w": 0.6441860465116279,
+                "h": 0.33476394849785407
+              },
+              {
+                "x": 0.18372093023255814,
+                "y": 0.5772532188841202,
+                "w": 0.6348837209302326,
+                "h": 0.030042918454935622
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-020",
+          "rawFrames": [
+            {
+              "sha": "9cea1748bba42640be7f52329cddf574ba08c471b94f10e63599a0fae4dca416",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.1840843023255814,
+              "y": 0.36961842811158796,
+              "w": 0.14324127906976744,
+              "h": 0.031015289699570816
+            },
+            {
+              "x": 0.23059593023255814,
+              "y": 0.747569071888412,
+              "w": 0.5853197674418604,
+              "h": 0.05492221030042919
+            },
+            {
+              "x": 0.1813953488372093,
+              "y": 0.30150214592274677,
+              "w": 0.6348837209302326,
+              "h": 0.06330472103004292
+            },
+            {
+              "x": 0.1813953488372093,
+              "y": 0.40987124463519314,
+              "w": 0.6348837209302326,
+              "h": 0.22532188841201717
+            }
+          ],
+          "functionGuide": {
+            "title": "補驗證／交接及核對結果",
+            "topicGroup": "logbook-mobile-05-handoff",
+            "marks": [
+              {
+                "text": "真實結果狀態",
+                "rect": {
+                  "x": 0.1840843023255814,
+                  "y": 0.36961842811158796,
+                  "w": 0.14324127906976744,
+                  "h": 0.031015289699570816
+                },
+                "instruction": "本例實際核對後狀態變為已復機。",
+                "kind": "status"
+              },
+              {
+                "text": "已追加交接",
+                "rect": {
+                  "x": 0.23059593023255814,
+                  "y": 0.747569071888412,
+                  "w": 0.5853197674418604,
+                  "h": 0.05492221030042919
+                },
+                "instruction": "核對追加的實際內容、登錄時間和操作人，原動作仍保留。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.1840843023255814,
+                "y": 0.36961842811158796,
+                "w": 0.14324127906976744,
+                "h": 0.031015289699570816
+              },
+              {
+                "x": 0.23059593023255814,
+                "y": 0.747569071888412,
+                "w": 0.5853197674418604,
+                "h": 0.05492221030042919
+              },
+              {
+                "x": 0.1813953488372093,
+                "y": 0.30150214592274677,
+                "w": 0.6348837209302326,
+                "h": 0.06330472103004292
+              },
+              {
+                "x": 0.1813953488372093,
+                "y": 0.40987124463519314,
+                "w": 0.6348837209302326,
+                "h": 0.22532188841201717
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "9cea1748bba42640be7f52329cddf574ba08c471b94f10e63599a0fae4dca416",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.1813953488372093,
+                "y": 0.30150214592274677,
+                "w": 0.6348837209302326,
+                "h": 0.06330472103004292
+              },
+              {
+                "x": 0.1813953488372093,
+                "y": 0.40987124463519314,
+                "w": 0.6348837209302326,
+                "h": 0.22532188841201717
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-021",
+          "rawFrames": [
+            {
+              "sha": "7cbbfb212cc9cbce1f6dfc59db0f7337410318d53f3ca15156ce770d355ddcda",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.1840843023255814,
+              "y": 0.34517502682403434,
+              "w": 0.6318313953488373,
+              "h": 0.09623122317596566
+            },
+            {
+              "x": 0.47492732558139533,
+              "y": 0.15232698497854077,
+              "w": 0.2288517441860465,
+              "h": 0.04291845493562232
+            },
+            {
+              "x": 0.1813953488372093,
+              "y": 0.44420600858369097,
+              "w": 0.6348837209302326,
+              "h": 0.2317596566523605
+            },
+            {
+              "x": 0.18372093023255814,
+              "y": 0.7886266094420601,
+              "w": 0.6348837209302326,
+              "h": 0.05793991416309013
+            }
+          ],
+          "functionGuide": {
+            "title": "刪除、還原及永久刪除",
+            "topicGroup": "logbook-mobile-06-trash",
+            "marks": [
+              {
+                "text": "核對已刪除的原紀錄",
+                "rect": {
+                  "x": 0.1840843023255814,
+                  "y": 0.34517502682403434,
+                  "w": 0.6318313953488373,
+                  "h": 0.09623122317596566
+                },
+                "instruction": "進入已刪除區時，核對被移除的設備、內容及狀態；原記錄仍在。",
+                "kind": "status"
+              },
+              {
+                "text": "回到一般紀錄",
+                "rect": {
+                  "x": 0.47492732558139533,
+                  "y": 0.15232698497854077,
+                  "w": 0.2288517441860465,
+                  "h": 0.04291845493562232
+                },
+                "instruction": "還原後按「回到一般紀錄」可再次查找原紀錄。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.1840843023255814,
+                "y": 0.34517502682403434,
+                "w": 0.6318313953488373,
+                "h": 0.09623122317596566
+              },
+              {
+                "x": 0.47492732558139533,
+                "y": 0.15232698497854077,
+                "w": 0.2288517441860465,
+                "h": 0.04291845493562232
+              },
+              {
+                "x": 0.1813953488372093,
+                "y": 0.44420600858369097,
+                "w": 0.6348837209302326,
+                "h": 0.2317596566523605
+              },
+              {
+                "x": 0.18372093023255814,
+                "y": 0.7886266094420601,
+                "w": 0.6348837209302326,
+                "h": 0.05793991416309013
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "7cbbfb212cc9cbce1f6dfc59db0f7337410318d53f3ca15156ce770d355ddcda",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.1813953488372093,
+                "y": 0.44420600858369097,
+                "w": 0.6348837209302326,
+                "h": 0.2317596566523605
+              },
+              {
+                "x": 0.18372093023255814,
+                "y": 0.7886266094420601,
+                "w": 0.6348837209302326,
+                "h": 0.05793991416309013
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-023",
+          "rawFrames": [
+            {
+              "sha": "a6e0adec1e3fea20a312855e1deef6a410d66b3f9a22bd6cd2aedbe51af79c29",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.1840843023255814,
+              "y": 0.45139820278969955,
+              "w": 0.6318313953488373,
+              "h": 0.09623122317596566
+            },
+            {
+              "x": 0.1813953488372093,
+              "y": 0.5579399141630901,
+              "w": 0.6372093023255814,
+              "h": 0.23068669527896996
+            },
+            {
+              "x": 0.18372093023255814,
+              "y": 0.8927038626609443,
+              "w": 0.6325581395348837,
+              "h": 0.05472103004291846
+            }
+          ],
+          "functionGuide": {
+            "title": "刪除、還原及永久刪除",
+            "topicGroup": "logbook-mobile-06-trash",
+            "marks": [
+              {
+                "text": "已還原原紀錄",
+                "rect": {
+                  "x": 0.1840843023255814,
+                  "y": 0.45139820278969955,
+                  "w": 0.6318313953488373,
+                  "h": 0.09623122317596566
+                },
+                "instruction": "已回一般紀錄；核對同一機台、Chamber、狀態及原動作／料號，原交接也保留。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.1840843023255814,
+                "y": 0.45139820278969955,
+                "w": 0.6318313953488373,
+                "h": 0.09623122317596566
+              },
+              {
+                "x": 0.1813953488372093,
+                "y": 0.5579399141630901,
+                "w": 0.6372093023255814,
+                "h": 0.23068669527896996
+              },
+              {
+                "x": 0.18372093023255814,
+                "y": 0.8927038626609443,
+                "w": 0.6325581395348837,
+                "h": 0.05472103004291846
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "a6e0adec1e3fea20a312855e1deef6a410d66b3f9a22bd6cd2aedbe51af79c29",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.1813953488372093,
+                "y": 0.5579399141630901,
+                "w": 0.6372093023255814,
+                "h": 0.23068669527896996
+              },
+              {
+                "x": 0.18372093023255814,
+                "y": 0.8927038626609443,
+                "w": 0.6325581395348837,
+                "h": 0.05472103004291846
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-024",
+          "rawFrames": [
+            {
+              "sha": "8aa6c61ace548b348015c615f896f72a7d1adc0a7bcd4c42aa90564e587b337c",
+              "width": 430,
+              "height": 932
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.10087209302325581,
+              "y": 0.8121982296137339,
+              "w": 0.7982558139534883,
+              "h": 0.027461105150214594
+            },
+            {
+              "x": 0.1,
+              "y": 0.7575107296137339,
+              "w": 0.14186046511627906,
+              "h": 0.033261802575107295
+            }
+          ],
+          "functionGuide": {
+            "title": "刪除、還原及永久刪除",
+            "topicGroup": "logbook-mobile-06-trash",
+            "marks": [
+              {
+                "text": "已永久刪除",
+                "rect": {
+                  "x": 0.10087209302325581,
+                  "y": 0.8121982296137339,
+                  "w": 0.7982558139534883,
+                  "h": 0.027461105150214594
+                },
+                "instruction": "兩次確認後實際回收區找不到本筆；此操作不能還原。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "captureAppHash": "8ff8c6ca80de68a5c5271b8b0d81210093d15e436d8e5405339f2f9759d22509",
+          "sourceProvenance": "current-local-demo",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "essentialRegions": [
+              {
+                "x": 0.10087209302325581,
+                "y": 0.8121982296137339,
+                "w": 0.7982558139534883,
+                "h": 0.027461105150214594
+              },
+              {
+                "x": 0.1,
+                "y": 0.7575107296137339,
+                "w": 0.14186046511627906,
+                "h": 0.033261802575107295
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "8aa6c61ace548b348015c615f896f72a7d1adc0a7bcd4c42aa90564e587b337c",
+            "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.1,
+                "y": 0.7575107296137339,
+                "w": 0.14186046511627906,
+                "h": 0.033261802575107295
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "machine-logbook-full-mobile-verified-shared-popupoperations",
+      "sourceCommit": "2ce7f4711435bd9523bee40eab99546d1159434a",
+      "sourceSHA": "2e361b192f4897daa89eb374886d0f3bcf794702a63e8e5637d6542484471135",
+      "sourceMode": "verified-shared-popupOperations",
+      "formalSourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "logbook-mobile-003",
+          "rawFrames": [
+            {
+              "sha": "5f78545fb6f8f9cb02791e9dfed9dc746288bf5e1950b2caf488385385e617c7",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.10304487179487179,
+              "y": 0.4164136552132701,
+              "w": 0.38361378205128205,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.513301282051282,
+              "y": 0.4164136552132701,
+              "w": 0.3836538461538462,
+              "h": 0.052132701421800945
+            }
+          ],
+          "functionGuide": {
+            "title": "新增紀錄及填寫基本欄位",
+            "topicGroup": "logbook-mobile-01-entry",
+            "marks": [
+              {
+                "text": "機型",
+                "rect": {
+                  "x": 0.10304487179487179,
+                  "y": 0.4164136552132701,
+                  "w": 0.38361378205128205,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "填設備的機型；既有機型會提供可選建議，也能自行輸入。",
+                "kind": "input"
+              },
+              {
+                "text": "Tool ID",
+                "rect": {
+                  "x": 0.513301282051282,
+                  "y": 0.4164136552132701,
+                  "w": 0.3836538461538462,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "輸入實際機台 Tool ID，確認選到正確設備。",
+                "kind": "input"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "2e361b192f4897daa89eb374886d0f3bcf794702a63e8e5637d6542484471135",
+          "sourceProvenance": "verified-shared-popupOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.10304487179487179,
+                "y": 0.4164136552132701,
+                "w": 0.38361378205128205,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.513301282051282,
+                "y": 0.4164136552132701,
+                "w": 0.3836538461538462,
+                "h": 0.052132701421800945
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-004",
+          "rawFrames": [
+            {
+              "sha": "e6e241ad4216cef05861b8f0391f3f2cd78daeec9456744acc9cea66d79d6a92",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.10304487179487179,
+              "y": 0.4686204087677725,
+              "w": 0.38361378205128205,
+              "h": 0.06031546208530806
+            },
+            {
+              "x": 0.513301282051282,
+              "y": 0.5965454680094787,
+              "w": 0.3836538461538462,
+              "h": 0.052132701421800945
+            }
+          ],
+          "functionGuide": {
+            "title": "新增紀錄及填寫基本欄位",
+            "topicGroup": "logbook-mobile-01-entry",
+            "marks": [
+              {
+                "text": "新增 Chamber",
+                "rect": {
+                  "x": 0.10304487179487179,
+                  "y": 0.4686204087677725,
+                  "w": 0.38361378205128205,
+                  "h": 0.06031546208530806
+                },
+                "instruction": "若清單無所需腔室，選「＋ 新增 Chamber」。",
+                "kind": "control"
+              },
+              {
+                "text": "Chamber 名稱",
+                "rect": {
+                  "x": 0.513301282051282,
+                  "y": 0.5965454680094787,
+                  "w": 0.3836538461538462,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "輸入正確的腔室名稱；紀錄儲存後出現在填寫及查詢選單。",
+                "kind": "input"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "2e361b192f4897daa89eb374886d0f3bcf794702a63e8e5637d6542484471135",
+          "sourceProvenance": "verified-shared-popupOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.10304487179487179,
+                "y": 0.4686204087677725,
+                "w": 0.38361378205128205,
+                "h": 0.06031546208530806
+              },
+              {
+                "x": 0.513301282051282,
+                "y": 0.5965454680094787,
+                "w": 0.3836538461538462,
+                "h": 0.052132701421800945
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-018",
+          "rawFrames": [
+            {
+              "sha": "516fb2f7bf3cc3f8ea56baf680b4bf6813cdba3781bad18255d2c91ef3dcc201",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.10304487179487179,
+              "y": 0.7380405805687204,
+              "w": 0.27692307692307694,
+              "h": 0.04739336492890995
+            }
+          ],
+          "functionGuide": {
+            "title": "補驗證／交接及核對結果",
+            "topicGroup": "logbook-mobile-05-handoff",
+            "marks": [
+              {
+                "text": "補驗證／交接",
+                "rect": {
+                  "x": 0.10304487179487179,
+                  "y": 0.7380405805687204,
+                  "w": 0.27692307692307694,
+                  "h": 0.04739336492890995
+                },
+                "instruction": "共用紀錄若顯示「查看完整紀錄」，可先展開；按本筆「補驗證／交接」填後續結果。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "2e361b192f4897daa89eb374886d0f3bcf794702a63e8e5637d6542484471135",
+          "sourceProvenance": "verified-shared-popupOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.10304487179487179,
+                "y": 0.7380405805687204,
+                "w": 0.27692307692307694,
+                "h": 0.04739336492890995
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-019",
+          "rawFrames": [
+            {
+              "sha": "c69f73c9737884597261da2ad15ad2c3e14e65f7e45aade09108dc47afb3aabe",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.14559294871794873,
+              "y": 0.46969416469194314,
+              "w": 0.7088141025641026,
+              "h": 0.06031546208530806
+            },
+            {
+              "x": 0.14559294871794873,
+              "y": 0.5673133886255924,
+              "w": 0.7088141025641026,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.15584935897435898,
+              "y": 0.6289247630331753,
+              "w": 0.20512820512820512,
+              "h": 0.04098785545023697
+            }
+          ],
+          "functionGuide": {
+            "title": "補驗證／交接及核對結果",
+            "topicGroup": "logbook-mobile-05-handoff",
+            "marks": [
+              {
+                "text": "結果",
+                "rect": {
+                  "x": 0.14559294871794873,
+                  "y": 0.46969416469194314,
+                  "w": 0.7088141025641026,
+                  "h": 0.06031546208530806
+                },
+                "instruction": "依真實狀況選待驗證、已復機或未排除，不要因儲存而預設已復機。",
+                "kind": "input"
+              },
+              {
+                "text": "補充內容",
+                "rect": {
+                  "x": 0.14559294871794873,
+                  "y": 0.5673133886255924,
+                  "w": 0.7088141025641026,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "填入接班需知道的結果、未完成事項或核對說明。",
+                "kind": "input"
+              },
+              {
+                "text": "加到紀錄",
+                "rect": {
+                  "x": 0.15584935897435898,
+                  "y": 0.6289247630331753,
+                  "w": 0.20512820512820512,
+                  "h": 0.04098785545023697
+                },
+                "instruction": "按「加到紀錄」，把後續驗證／交接追加至原紀錄，而非覆蓋原動作。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "2e361b192f4897daa89eb374886d0f3bcf794702a63e8e5637d6542484471135",
+          "sourceProvenance": "verified-shared-popupOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.14559294871794873,
+                "y": 0.46969416469194314,
+                "w": 0.7088141025641026,
+                "h": 0.06031546208530806
+              },
+              {
+                "x": 0.14559294871794873,
+                "y": 0.5673133886255924,
+                "w": 0.7088141025641026,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.15584935897435898,
+                "y": 0.6289247630331753,
+                "w": 0.20512820512820512,
+                "h": 0.04098785545023697
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-026",
+          "rawFrames": [
+            {
+              "sha": "c0900ca60a6e01c990f69686d45cea3fc21a432f7bc50dde93566a182e248c33",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.10304487179487179,
+              "y": 0.47343379739336494,
+              "w": 0.7939102564102564,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.10304487179487179,
+              "y": 0.5694979265402843,
+              "w": 0.7939102564102564,
+              "h": 0.06031546208530806
+            },
+            {
+              "x": 0.10304487179487179,
+              "y": 0.6737448163507109,
+              "w": 0.7939102564102564,
+              "h": 0.06031546208530806
+            },
+            {
+              "x": 0.10304487179487179,
+              "y": 0.7454272808056872,
+              "w": 0.32916666666666666,
+              "h": 0.055428021327014215
+            }
+          ],
+          "functionGuide": {
+            "title": "共用權限及邀請連結",
+            "topicGroup": "logbook-mobile-07-share",
+            "marks": [
+              {
+                "text": "對象或用途",
+                "rect": {
+                  "x": 0.10304487179487179,
+                  "y": 0.47343379739336494,
+                  "w": 0.7939102564102564,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "管理者展開管理邀請連結，輸入對象或用途；不要公開連結。",
+                "kind": "input"
+              },
+              {
+                "text": "權限",
+                "rect": {
+                  "x": 0.10304487179487179,
+                  "y": 0.5694979265402843,
+                  "w": 0.7939102564102564,
+                  "h": 0.06031546208530806
+                },
+                "instruction": "選可填寫或唯讀；唯讀不能新增或編輯。",
+                "kind": "input"
+              },
+              {
+                "text": "有效時間",
+                "rect": {
+                  "x": 0.10304487179487179,
+                  "y": 0.6737448163507109,
+                  "w": 0.7939102564102564,
+                  "h": 0.06031546208530806
+                },
+                "instruction": "按需選 7、30、90 天或不限期；不限期仍可單獨停用，瀏覽器登入最多保留7天。",
+                "kind": "input"
+              },
+              {
+                "text": "產生邀請連結",
+                "rect": {
+                  "x": 0.10304487179487179,
+                  "y": 0.7454272808056872,
+                  "w": 0.32916666666666666,
+                  "h": 0.055428021327014215
+                },
+                "instruction": "確認對象、權限及有效時間後產生邀請；頁面只顯示一次完整連結，按複製後私下交給對方，不能公開截圖。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "2e361b192f4897daa89eb374886d0f3bcf794702a63e8e5637d6542484471135",
+          "sourceProvenance": "verified-shared-popupOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.10304487179487179,
+                "y": 0.47343379739336494,
+                "w": 0.7939102564102564,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.10304487179487179,
+                "y": 0.5694979265402843,
+                "w": 0.7939102564102564,
+                "h": 0.06031546208530806
+              },
+              {
+                "x": 0.10304487179487179,
+                "y": 0.6737448163507109,
+                "w": 0.7939102564102564,
+                "h": 0.06031546208530806
+              },
+              {
+                "x": 0.10304487179487179,
+                "y": 0.7454272808056872,
+                "w": 0.32916666666666666,
+                "h": 0.055428021327014215
+              }
+            ]
+          }
+        },
+        {
+          "id": "logbook-mobile-027",
+          "rawFrames": [
+            {
+              "sha": "5a044820b1ce7fd164216118a34f78507a71cb5bfe69141b746e3d0f1ada815f",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.6661057692307693,
+              "y": 0.6811870556872038,
+              "w": 0.11282051282051282,
+              "h": 0.04739336492890995
+            },
+            {
+              "x": 0.15384615384615385,
+              "y": 0.7285804206161138,
+              "w": 0.7410256410256411,
+              "h": 0.14464232819905198
+            },
+            {
+              "x": 0.15384615384615385,
+              "y": 0.6872037914691943,
+              "w": 0.5122596153846154,
+              "h": 0.04137662914691953
+            },
+            {
+              "x": 0.7789262820512821,
+              "y": 0.6872037914691943,
+              "w": 0.1159455128205128,
+              "h": 0.04137662914691953
+            }
+          ],
+          "functionGuide": {
+            "title": "共用權限及邀請連結",
+            "topicGroup": "logbook-mobile-07-share",
+            "marks": [
+              {
+                "text": "停用指定邀請",
+                "rect": {
+                  "x": 0.6661057692307693,
+                  "y": 0.6811870556872038,
+                  "w": 0.11282051282051282,
+                  "h": 0.04739336492890995
+                },
+                "instruction": "核對清單中的對象、權限及有效時間；只停用指定連結，原登入即失去該連結權限，其他連結不受影響。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "2e361b192f4897daa89eb374886d0f3bcf794702a63e8e5637d6542484471135",
+          "sourceProvenance": "verified-shared-popupOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.6661057692307693,
+                "y": 0.6811870556872038,
+                "w": 0.11282051282051282,
+                "h": 0.04739336492890995
+              },
+              {
+                "x": 0.15384615384615385,
+                "y": 0.7285804206161138,
+                "w": 0.7410256410256411,
+                "h": 0.14464232819905198
+              },
+              {
+                "x": 0.15384615384615385,
+                "y": 0.6872037914691943,
+                "w": 0.5122596153846154,
+                "h": 0.04137662914691953
+              },
+              {
+                "x": 0.7789262820512821,
+                "y": 0.6872037914691943,
+                "w": 0.1159455128205128,
+                "h": 0.04137662914691953
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "5a044820b1ce7fd164216118a34f78507a71cb5bfe69141b746e3d0f1ada815f",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "sourceReviewSHA": "830912bce21fa58e10c88a922b8e69f93f4e2ddb8e472a89e085fe4c85208867",
+            "rects": [
+              {
+                "x": 0.15384615384615385,
+                "y": 0.6872037914691943,
+                "w": 0.7410256410256411,
+                "h": 0.18601895734597157
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "machine-logbook-full-mobile-verified-shared-recycleoperations",
+      "sourceCommit": "eb174c1cb9753c7485d101a4993f7d7bccaff7ea",
+      "sourceSHA": "68b02c5deb41822dc18ab37cd6e1ea639e7cb58bee7a76e98013f2fe99bc9edb",
+      "sourceMode": "verified-shared-recycleOperations",
+      "formalSourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "logbook-mobile-022",
+          "rawFrames": [
+            {
+              "sha": "1578364d6856aa9d7cc844092e058d5e58692ec6c5505e025daeecb0dae8c4bd",
+              "width": 390,
+              "height": 664
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.15584935897435898,
+              "y": 0.4721856174698795,
+              "w": 0.12307692307692308,
+              "h": 0.05209902108433735
+            },
+            {
+              "x": 0.29943910256410255,
+              "y": 0.4721856174698795,
+              "w": 0.20512820512820512,
+              "h": 0.05209902108433735
+            }
+          ],
+          "functionGuide": {
+            "title": "刪除、還原及永久刪除",
+            "topicGroup": "logbook-mobile-06-trash",
+            "marks": [
+              {
+                "text": "還原原紀錄",
+                "rect": {
+                  "x": 0.15584935897435898,
+                  "y": 0.4721856174698795,
+                  "w": 0.12307692307692308,
+                  "h": 0.05209902108433735
+                },
+                "instruction": "正式共用版只有管理者可還原。核對正確紀錄，按還原後回到一般紀錄。",
+                "kind": "control"
+              },
+              {
+                "text": "永久刪除（慎用）",
+                "rect": {
+                  "x": 0.29943910256410255,
+                  "y": 0.4721856174698795,
+                  "w": 0.20512820512820512,
+                  "h": 0.05209902108433735
+                },
+                "instruction": "正式共用版只有管理者可永久刪除。必須兩次確認；第二次取消仍保留，完成永久刪除就無法復原。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "68b02c5deb41822dc18ab37cd6e1ea639e7cb58bee7a76e98013f2fe99bc9edb",
+          "sourceProvenance": "verified-shared-recycleOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.15584935897435898,
+                "y": 0.4721856174698795,
+                "w": 0.12307692307692308,
+                "h": 0.05209902108433735
+              },
+              {
+                "x": 0.29943910256410255,
+                "y": 0.4721856174698795,
+                "w": 0.20512820512820512,
+                "h": 0.05209902108433735
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "machine-logbook-full-mobile-verified-shared-currentoperations",
+      "sourceCommit": "930e446796e62d98ad9299b905f5bd098f953e00",
+      "sourceSHA": "1068bc8a2ed00782291f26779ce4a93d1ead1bb338512b7b6238fe18911d1522",
+      "sourceMode": "verified-shared-currentOperations",
+      "formalSourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "logbook-mobile-025",
+          "rawFrames": [
+            {
+              "sha": "d8ac81eca2776e65955cf1bce77446ddad3f433b292a86c548309ad8413391b9",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.10304487179487179,
+              "y": 0.4863188684834123,
+              "w": 0.14759615384615385,
+              "h": 0.02726969786729858
+            }
+          ],
+          "functionGuide": {
+            "title": "共用權限及邀請連結",
+            "topicGroup": "logbook-mobile-07-share",
+            "marks": [
+              {
+                "text": "唯讀紀錄",
+                "rect": {
+                  "x": 0.10304487179487179,
+                  "y": 0.4863188684834123,
+                  "w": 0.14759615384615385,
+                  "h": 0.02726969786729858
+                },
+                "instruction": "共用唯讀連結只能查閱，不會顯示新增／編輯操作；請由管理者提供適當權限。此畫面為先前已驗證的合成唯讀示範。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "captureAppHash": "1068bc8a2ed00782291f26779ce4a93d1ead1bb338512b7b6238fe18911d1522",
+          "sourceProvenance": "verified-shared-currentOperations",
+          "sourceFormalRelease": "4b02014d3da0c648affc0c02942c96b785ed9957",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+            "essentialRegions": [
+              {
+                "x": 0.10304487179487179,
+                "y": 0.4863188684834123,
+                "w": 0.14759615384615385,
+                "h": 0.02726969786729858
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
     }
   ]
 }

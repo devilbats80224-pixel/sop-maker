@@ -1,0 +1,972 @@
+[
+  {
+    "source": {
+      "sha": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3",
+      "w": 1440,
+      "h": 960,
+      "marks": [
+        {
+          "id": "0da4ca89-00a4-4b97-a0ca-9f047d7bf215",
+          "rect": {
+            "x": 0.20625,
+            "y": 0.24529622395833334,
+            "w": 0.5875,
+            "h": 0.04583333333333333
+          },
+          "text": "輸入關鍵字",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.3638888888888889,
+            "y": 0.156112890625,
+            "w": 0.27222222222222225,
+            "h": 0.07920833333333334,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "輸入關鍵字",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3:ui-function-v1:machine-logbook-full-desktop-current-local-demo:logbook-desktop-012:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "machine-logbook-full-desktop-current-local-demo/logbook-desktop-012",
+            "sourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+            "functionInstruction": "輸入設備、動作、料號、耗材或交接文字；例如真空也能找到抽氣速度偏慢。",
+            "functionOriginal": "輸入關鍵字",
+            "functionImageSHA": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3",
+            "functionGeometry": "{\"text\":\"輸入關鍵字\",\"rect\":{\"x\":0.20625,\"y\":0.24529622395833334,\"w\":0.5875,\"h\":0.04583333333333333},\"label\":{\"x\":0.3638888888888889,\"y\":0.156112890625,\"w\":0.27222222222222225,\"h\":0.07920833333333334,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "7eeaa2df-3a36-4a1e-9c9a-361d069cc617",
+          "rect": {
+            "x": 0.20625,
+            "y": 0.334765625,
+            "w": 0.14146050347222222,
+            "h": 0.04583333333333333
+          },
+          "text": "日期方式",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.058139496527777765,
+            "y": 0.17470729166666665,
+            "w": 0.14146050347222222,
+            "h": 0.15008333333333335,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.20625,
+                "y": 0.334765625
+              },
+              {
+                "x": 0.1996,
+                "y": 0.324790625
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "日期方式",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3:ui-function-v1:machine-logbook-full-desktop-current-local-demo:logbook-desktop-012:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "machine-logbook-full-desktop-current-local-demo/logbook-desktop-012",
+            "sourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+            "functionInstruction": "可選單日或日期區間。",
+            "functionOriginal": "日期方式",
+            "functionImageSHA": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3",
+            "functionGeometry": "{\"text\":\"日期方式\",\"rect\":{\"x\":0.20625,\"y\":0.334765625,\"w\":0.14146050347222222,\"h\":0.04583333333333333},\"label\":{\"x\":0.058139496527777765,\"y\":0.17470729166666665,\"w\":0.14146050347222222,\"h\":0.15008333333333335,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.20625,\"y\":0.334765625},{\"x\":0.1996,\"y\":0.324790625}]},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "b61c06f9-f52f-49b0-a4d1-d6e28abea5fb",
+          "rect": {
+            "x": 0.3549262152777778,
+            "y": 0.334765625,
+            "w": 0.29013671875,
+            "h": 0.04583333333333334
+          },
+          "text": "起始／結束日期",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.4924030381944445,
+            "y": 0.39057395833333336,
+            "w": 0.34222222222222226,
+            "h": 0.07920833333333334,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.5687329861111111,
+                "y": 0.38059895833333335
+              },
+              {
+                "x": 0.5687329861111111,
+                "y": 0.39057395833333336
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "起始／結束日期",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3:ui-function-v1:machine-logbook-full-desktop-current-local-demo:logbook-desktop-012:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "machine-logbook-full-desktop-current-local-demo/logbook-desktop-012",
+            "sourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+            "functionInstruction": "選實際查詢的起訖日期，兩端均計入。",
+            "functionOriginal": "起始／結束日期",
+            "functionImageSHA": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3",
+            "functionGeometry": "{\"text\":\"起始／結束日期\",\"rect\":{\"x\":0.3549262152777778,\"y\":0.334765625,\"w\":0.29013671875,\"h\":0.04583333333333334},\"label\":{\"x\":0.4924030381944445,\"y\":0.39057395833333336,\"w\":0.34222222222222226,\"h\":0.07920833333333334,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.5687329861111111,\"y\":0.38059895833333335},{\"x\":0.5687329861111111,\"y\":0.39057395833333336}]},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "30f9eb08-f840-4441-b829-0aee13281866",
+          "rect": {
+            "x": 0.39812282986111114,
+            "y": 0.39474283854166664,
+            "w": 0.08763020833333333,
+            "h": 0.041666666666666664
+          },
+          "text": "選擇機型",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.1542506076388889,
+            "y": 0.38752565104166664,
+            "w": 0.23722222222222225,
+            "h": 0.07920833333333334,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.39812282986111114,
+                "y": 0.41557617187499996
+              },
+              {
+                "x": 0.39147282986111115,
+                "y": 0.41557617187499996
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "選擇機型",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3:ui-function-v1:machine-logbook-full-desktop-current-local-demo:logbook-desktop-012:3",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "machine-logbook-full-desktop-current-local-demo/logbook-desktop-012",
+            "sourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+            "functionInstruction": "點機型標籤縮小範圍，或回全部機型。",
+            "functionOriginal": "選擇機型",
+            "functionImageSHA": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3",
+            "functionGeometry": "{\"text\":\"選擇機型\",\"rect\":{\"x\":0.39812282986111114,\"y\":0.39474283854166664,\"w\":0.08763020833333333,\"h\":0.041666666666666664},\"label\":{\"x\":0.1542506076388889,\"y\":0.38752565104166664,\"w\":0.23722222222222225,\"h\":0.07920833333333334,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.39812282986111114,\"y\":0.41557617187499996},{\"x\":0.39147282986111115,\"y\":0.41557617187499996}]},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "fef75bb8-b44f-4f6f-b53c-a2a13ab57d2c",
+          "rect": {
+            "x": 0.20625,
+            "y": 0.476708984375,
+            "w": 0.5874999999999999,
+            "h": 0.13613281249999998
+          },
+          "text": "Tool ID、Chamber 等條件",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.13638888888888884,
+            "y": 0.7573289062499999,
+            "w": 0.7272222222222222,
+            "h": 0.07920833333333334,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.5,
+                "y": 0.612841796875
+              },
+              {
+                "x": 0.5,
+                "y": 0.7573289062499999
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "Tool ID、Chamber 等條件",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3:ui-function-v1:machine-logbook-full-desktop-current-local-demo:logbook-desktop-012:4",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "machine-logbook-full-desktop-current-local-demo/logbook-desktop-012",
+            "sourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+            "functionInstruction": "依需求合併選 Tool ID、Chamber、事件類型、班別、狀態；不需要的項目保留全部。",
+            "functionOriginal": "Tool ID、Chamber 等條件",
+            "functionImageSHA": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3",
+            "functionGeometry": "{\"text\":\"Tool ID、Chamber 等條件\",\"rect\":{\"x\":0.20625,\"y\":0.476708984375,\"w\":0.5874999999999999,\"h\":0.13613281249999998},\"label\":{\"x\":0.13638888888888884,\"y\":0.7573289062499999,\"w\":0.7272222222222222,\"h\":0.07920833333333334,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.5,\"y\":0.612841796875},{\"x\":0.5,\"y\":0.7573289062499999}]},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "210d35dd-a250-440e-83a8-a620cdb18f86",
+          "rect": {
+            "x": 0.20625,
+            "y": 0.6341634114583333,
+            "w": 0.039887152777777775,
+            "h": 0.024007161458333332
+          },
+          "text": "核對查詢結果",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.07258246527777776,
+            "y": 0.6681455729166667,
+            "w": 0.30722222222222223,
+            "h": 0.07920833333333334,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "核對查詢結果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3:ui-function-v1:machine-logbook-full-desktop-current-local-demo:logbook-desktop-012:5",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "machine-logbook-full-desktop-current-local-demo/logbook-desktop-012",
+            "sourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+            "functionInstruction": "本例實際找到一筆；清除篩選可回一般查詢。",
+            "functionOriginal": "核對查詢結果",
+            "functionImageSHA": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3",
+            "functionGeometry": "{\"text\":\"核對查詢結果\",\"rect\":{\"x\":0.20625,\"y\":0.6341634114583333,\"w\":0.039887152777777775,\"h\":0.024007161458333332},\"label\":{\"x\":0.07258246527777776,\"y\":0.6681455729166667,\"w\":0.30722222222222223,\"h\":0.07920833333333334,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "machine-logbook-full-desktop-current-local-demo/logbook-desktop-012",
+        "sourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+        "title": "查詢、日期與條件篩選",
+        "imageSHA": "e3480ae4a8852cfe3c3d588f88bca1391b7aabc969cbe41f47eaffd25fec7fb3",
+        "protectedRegions": [
+          {
+            "x": 0.20625,
+            "y": 0.24529622395833334,
+            "w": 0.5875,
+            "h": 0.04583333333333333
+          },
+          {
+            "x": 0.20625,
+            "y": 0.334765625,
+            "w": 0.14146050347222222,
+            "h": 0.04583333333333333
+          },
+          {
+            "x": 0.3549262152777778,
+            "y": 0.334765625,
+            "w": 0.29013671875,
+            "h": 0.04583333333333334
+          },
+          {
+            "x": 0.39812282986111114,
+            "y": 0.39474283854166664,
+            "w": 0.08763020833333333,
+            "h": 0.041666666666666664
+          },
+          {
+            "x": 0.20625,
+            "y": 0.476708984375,
+            "w": 0.5874999999999999,
+            "h": 0.13613281249999998
+          },
+          {
+            "x": 0.20625,
+            "y": 0.6341634114583333,
+            "w": 0.039887152777777775,
+            "h": 0.024007161458333332
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "essentialRegions": [
+            {
+              "x": 0.20625,
+              "y": 0.24529622395833334,
+              "w": 0.5875,
+              "h": 0.04583333333333333
+            },
+            {
+              "x": 0.20625,
+              "y": 0.334765625,
+              "w": 0.14146050347222222,
+              "h": 0.04583333333333333
+            },
+            {
+              "x": 0.3549262152777778,
+              "y": 0.334765625,
+              "w": 0.29013671875,
+              "h": 0.04583333333333334
+            },
+            {
+              "x": 0.39812282986111114,
+              "y": 0.39474283854166664,
+              "w": 0.08763020833333333,
+              "h": 0.041666666666666664
+            },
+            {
+              "x": 0.20625,
+              "y": 0.476708984375,
+              "w": 0.5874999999999999,
+              "h": 0.13613281249999998
+            },
+            {
+              "x": 0.20625,
+              "y": 0.6341634114583333,
+              "w": 0.039887152777777775,
+              "h": 0.024007161458333332
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "輸入關鍵字",
+            "rect": {
+              "x": 0.20625,
+              "y": 0.24529622395833334,
+              "w": 0.5875,
+              "h": 0.04583333333333333
+            },
+            "instruction": "輸入設備、動作、料號、耗材或交接文字；例如真空也能找到抽氣速度偏慢。"
+          },
+          {
+            "text": "日期方式",
+            "rect": {
+              "x": 0.20625,
+              "y": 0.334765625,
+              "w": 0.14146050347222222,
+              "h": 0.04583333333333333
+            },
+            "instruction": "可選單日或日期區間。"
+          },
+          {
+            "text": "起始／結束日期",
+            "rect": {
+              "x": 0.3549262152777778,
+              "y": 0.334765625,
+              "w": 0.29013671875,
+              "h": 0.04583333333333334
+            },
+            "instruction": "選實際查詢的起訖日期，兩端均計入。"
+          },
+          {
+            "text": "選擇機型",
+            "rect": {
+              "x": 0.39812282986111114,
+              "y": 0.39474283854166664,
+              "w": 0.08763020833333333,
+              "h": 0.041666666666666664
+            },
+            "instruction": "點機型標籤縮小範圍，或回全部機型。"
+          },
+          {
+            "text": "Tool ID、Chamber 等條件",
+            "rect": {
+              "x": 0.20625,
+              "y": 0.476708984375,
+              "w": 0.5874999999999999,
+              "h": 0.13613281249999998
+            },
+            "instruction": "依需求合併選 Tool ID、Chamber、事件類型、班別、狀態；不需要的項目保留全部。"
+          },
+          {
+            "text": "核對查詢結果",
+            "rect": {
+              "x": 0.20625,
+              "y": 0.6341634114583333,
+              "w": 0.039887152777777775,
+              "h": 0.024007161458333332
+            },
+            "instruction": "本例實際找到一筆；清除篩選可回一般查詢。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "logbook-desktop-03-lookup"
+      }
+    },
+    "oldConflicts": [
+      "起始／結束日期",
+      "選擇機型",
+      "Tool ID、Chamber 等條件",
+      "核對查詢結果"
+    ],
+    "side": [
+      "2. 日期方式",
+      "4. 選擇機型",
+      "5. 篩選條件",
+      "6. 查詢結果"
+    ]
+  },
+  {
+    "source": {
+      "sha": "bb9d37daad63d34aa05c0d8eb6d438fc2f4c251e0a71d076defc2f3bcd657cd6",
+      "w": 1280,
+      "h": 844,
+      "marks": [
+        {
+          "id": "00b5499c-767c-4676-a433-a5c0f56ebd92",
+          "rect": {
+            "x": 0.37890625,
+            "y": 0.9136552132701422,
+            "w": 0.084375,
+            "h": 0.04739336492890995
+          },
+          "text": "補驗證／交接",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.266875,
+            "y": 0.8224324644549763,
+            "w": 0.30843750000000003,
+            "h": 0.08113744075829386,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "補驗證／交接",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "bb9d37daad63d34aa05c0d8eb6d438fc2f4c251e0a71d076defc2f3bcd657cd6:ui-function-v1:machine-logbook-full-desktop-verified-shared-popupoperations:logbook-desktop-017:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "machine-logbook-full-desktop-verified-shared-popupoperations/logbook-desktop-017",
+            "sourceCommit": "2ce7f4711435bd9523bee40eab99546d1159434a",
+            "functionInstruction": "共用紀錄若顯示「查看完整紀錄」，可先展開；按本筆「補驗證／交接」填後續結果。",
+            "functionOriginal": "補驗證／交接",
+            "functionImageSHA": "bb9d37daad63d34aa05c0d8eb6d438fc2f4c251e0a71d076defc2f3bcd657cd6",
+            "functionGeometry": "{\"text\":\"補驗證／交接\",\"rect\":{\"x\":0.37890625,\"y\":0.9136552132701422,\"w\":0.084375,\"h\":0.04739336492890995},\"label\":{\"x\":0.266875,\"y\":0.8224324644549763,\"w\":0.30843750000000003,\"h\":0.08113744075829386,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "machine-logbook-full-desktop-verified-shared-popupoperations/logbook-desktop-017",
+        "sourceCommit": "2ce7f4711435bd9523bee40eab99546d1159434a",
+        "title": "補驗證／交接及核對結果",
+        "imageSHA": "bb9d37daad63d34aa05c0d8eb6d438fc2f4c251e0a71d076defc2f3bcd657cd6",
+        "protectedRegions": [
+          {
+            "x": 0.37890625,
+            "y": 0.9136552132701422,
+            "w": 0.084375,
+            "h": 0.04739336492890995
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "essentialRegions": [
+            {
+              "x": 0.37890625,
+              "y": 0.9136552132701422,
+              "w": 0.084375,
+              "h": 0.04739336492890995
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "補驗證／交接",
+            "rect": {
+              "x": 0.37890625,
+              "y": 0.9136552132701422,
+              "w": 0.084375,
+              "h": 0.04739336492890995
+            },
+            "instruction": "共用紀錄若顯示「查看完整紀錄」，可先展開；按本筆「補驗證／交接」填後續結果。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "logbook-desktop-05-handoff"
+      }
+    },
+    "oldConflicts": [
+      "補驗證／交接"
+    ],
+    "side": []
+  },
+  {
+    "source": {
+      "sha": "4f76ea6c07cb3d0d98d7f5085cccb22ad316b3a842da1eac40e2385d62a7c7a7",
+      "w": 1280,
+      "h": 840,
+      "marks": [
+        {
+          "id": "cc19e561-d9ac-416f-8e65-cc1617760099",
+          "rect": {
+            "x": 0.19375,
+            "y": 0.4806547619047619,
+            "w": 0.0375,
+            "h": 0.03761160714285714
+          },
+          "text": "還原原紀錄",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.19375,
+            "y": 0.521266369047619,
+            "w": 0.27343750000000006,
+            "h": 0.08152380952380954,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.21250000000000002,
+                "y": 0.518266369047619
+              },
+              {
+                "x": 0.21250000000000002,
+                "y": 0.521266369047619
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "還原原紀錄",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "4f76ea6c07cb3d0d98d7f5085cccb22ad316b3a842da1eac40e2385d62a7c7a7:ui-function-v1:machine-logbook-full-desktop-verified-shared-recycleoperations:logbook-desktop-021:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "machine-logbook-full-desktop-verified-shared-recycleoperations/logbook-desktop-021",
+            "sourceCommit": "eb174c1cb9753c7485d101a4993f7d7bccaff7ea",
+            "functionInstruction": "正式共用版只有管理者可還原。核對正確紀錄，按還原後回到一般紀錄。",
+            "functionOriginal": "還原原紀錄",
+            "functionImageSHA": "4f76ea6c07cb3d0d98d7f5085cccb22ad316b3a842da1eac40e2385d62a7c7a7",
+            "functionGeometry": "{\"text\":\"還原原紀錄\",\"rect\":{\"x\":0.19375,\"y\":0.4806547619047619,\"w\":0.0375,\"h\":0.03761160714285714},\"label\":{\"x\":0.19375,\"y\":0.521266369047619,\"w\":0.27343750000000006,\"h\":0.08152380952380954,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.21250000000000002,\"y\":0.518266369047619},{\"x\":0.21250000000000002,\"y\":0.521266369047619}]},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "387e7287-9568-425a-9ede-3f2c16f0b75f",
+          "rect": {
+            "x": 0.2375,
+            "y": 0.4806547619047619,
+            "w": 0.0625,
+            "h": 0.03761160714285714
+          },
+          "text": "永久刪除（慎用）",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2375,
+            "y": 0.38899761904761904,
+            "w": 0.37843750000000004,
+            "h": 0.08152380952380954,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "永久刪除（慎用）",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "4f76ea6c07cb3d0d98d7f5085cccb22ad316b3a842da1eac40e2385d62a7c7a7:ui-function-v1:machine-logbook-full-desktop-verified-shared-recycleoperations:logbook-desktop-021:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "machine-logbook-full-desktop-verified-shared-recycleoperations/logbook-desktop-021",
+            "sourceCommit": "eb174c1cb9753c7485d101a4993f7d7bccaff7ea",
+            "functionInstruction": "正式共用版只有管理者可永久刪除。必須兩次確認；第二次取消仍保留，完成永久刪除就無法復原。",
+            "functionOriginal": "永久刪除（慎用）",
+            "functionImageSHA": "4f76ea6c07cb3d0d98d7f5085cccb22ad316b3a842da1eac40e2385d62a7c7a7",
+            "functionGeometry": "{\"text\":\"永久刪除（慎用）\",\"rect\":{\"x\":0.2375,\"y\":0.4806547619047619,\"w\":0.0625,\"h\":0.03761160714285714},\"label\":{\"x\":0.2375,\"y\":0.38899761904761904,\"w\":0.37843750000000004,\"h\":0.08152380952380954,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "machine-logbook-full-desktop-verified-shared-recycleoperations/logbook-desktop-021",
+        "sourceCommit": "eb174c1cb9753c7485d101a4993f7d7bccaff7ea",
+        "title": "刪除、還原及永久刪除",
+        "imageSHA": "4f76ea6c07cb3d0d98d7f5085cccb22ad316b3a842da1eac40e2385d62a7c7a7",
+        "protectedRegions": [
+          {
+            "x": 0.19375,
+            "y": 0.4806547619047619,
+            "w": 0.0375,
+            "h": 0.03761160714285714
+          },
+          {
+            "x": 0.2375,
+            "y": 0.4806547619047619,
+            "w": 0.0625,
+            "h": 0.03761160714285714
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "essentialRegions": [
+            {
+              "x": 0.19375,
+              "y": 0.4806547619047619,
+              "w": 0.0375,
+              "h": 0.03761160714285714
+            },
+            {
+              "x": 0.2375,
+              "y": 0.4806547619047619,
+              "w": 0.0625,
+              "h": 0.03761160714285714
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "還原原紀錄",
+            "rect": {
+              "x": 0.19375,
+              "y": 0.4806547619047619,
+              "w": 0.0375,
+              "h": 0.03761160714285714
+            },
+            "instruction": "正式共用版只有管理者可還原。核對正確紀錄，按還原後回到一般紀錄。"
+          },
+          {
+            "text": "永久刪除（慎用）",
+            "rect": {
+              "x": 0.2375,
+              "y": 0.4806547619047619,
+              "w": 0.0625,
+              "h": 0.03761160714285714
+            },
+            "instruction": "正式共用版只有管理者可永久刪除。必須兩次確認；第二次取消仍保留，完成永久刪除就無法復原。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "logbook-desktop-06-trash"
+      }
+    },
+    "oldConflicts": [
+      "永久刪除（慎用）"
+    ],
+    "side": []
+  },
+  {
+    "source": {
+      "sha": "fdb186099472255f1f1783bc8619e149a6a8836222141f2e880d99e3b64d1d5d",
+      "w": 430,
+      "h": 932,
+      "marks": [
+        {
+          "id": "7627c67c-df47-4f94-9e17-0d596ea0bd80",
+          "rect": {
+            "x": 0.6062136627906977,
+            "y": 0.3922679721030043,
+            "w": 0.2934593023255814,
+            "h": 0.04291845493562232
+          },
+          "text": "選擇機型",
+          "fontSize": 0.05116279069767442,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.5703851744186046,
+            "y": 0.3473323497854077,
+            "w": 0.36511627906976746,
+            "h": 0.04045064377682404,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "選擇機型",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "fdb186099472255f1f1783bc8619e149a6a8836222141f2e880d99e3b64d1d5d:ui-function-v1:machine-logbook-full-mobile-current-local-demo:logbook-mobile-013:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "machine-logbook-full-mobile-current-local-demo/logbook-mobile-013",
+            "sourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+            "functionInstruction": "點機型標籤縮小範圍，或回全部機型。",
+            "functionOriginal": "選擇機型",
+            "functionImageSHA": "fdb186099472255f1f1783bc8619e149a6a8836222141f2e880d99e3b64d1d5d",
+            "functionGeometry": "{\"text\":\"選擇機型\",\"rect\":{\"x\":0.6062136627906977,\"y\":0.3922679721030043,\"w\":0.2934593023255814,\"h\":0.04291845493562232},\"label\":{\"x\":0.5703851744186046,\"y\":0.3473323497854077,\"w\":0.36511627906976746,\"h\":0.04045064377682404,\"safe\":true,\"overlay\":true},\"fontSize\":0.05116279069767442}"
+          }
+        },
+        {
+          "id": "6d72e9c1-c677-4384-8a52-89b62d790d83",
+          "rect": {
+            "x": 0.10087209302325581,
+            "y": 0.4766966201716738,
+            "w": 0.7982558139534883,
+            "h": 0.23323497854077246
+          },
+          "text": "Tool ID、Chamber 等條件",
+          "fontSize": 0.05116279069767442,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.3998940450643777,
+            "w": 0.5697674418604651,
+            "h": 0.07231759656652362,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "Tool ID、Chamber 等條件",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "fdb186099472255f1f1783bc8619e149a6a8836222141f2e880d99e3b64d1d5d:ui-function-v1:machine-logbook-full-mobile-current-local-demo:logbook-mobile-013:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "machine-logbook-full-mobile-current-local-demo/logbook-mobile-013",
+            "sourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+            "functionInstruction": "依需求合併選 Tool ID、Chamber、事件類型、班別、狀態；不需要的項目保留全部。",
+            "functionOriginal": "Tool ID、Chamber 等條件",
+            "functionImageSHA": "fdb186099472255f1f1783bc8619e149a6a8836222141f2e880d99e3b64d1d5d",
+            "functionGeometry": "{\"text\":\"Tool ID、Chamber 等條件\",\"rect\":{\"x\":0.10087209302325581,\"y\":0.4766966201716738,\"w\":0.7982558139534883,\"h\":0.23323497854077246},\"label\":{\"x\":0,\"y\":0.3998940450643777,\"w\":0.5697674418604651,\"h\":0.07231759656652362,\"safe\":true,\"overlay\":true},\"fontSize\":0.05116279069767442}"
+          }
+        },
+        {
+          "id": "84e5cdf6-3805-4fce-8672-8e9ca0cd693f",
+          "rect": {
+            "x": 0.10087209302325581,
+            "y": 0.7318937768240343,
+            "w": 0.13357558139534884,
+            "h": 0.024728406652360514
+          },
+          "text": "核對查詢結果",
+          "fontSize": 0.05116279069767442,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.23744767441860465,
+            "y": 0.7435101931330472,
+            "w": 0.46744186046511627,
+            "h": 0.04045064377682404,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "核對查詢結果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "fdb186099472255f1f1783bc8619e149a6a8836222141f2e880d99e3b64d1d5d:ui-function-v1:machine-logbook-full-mobile-current-local-demo:logbook-mobile-013:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "machine-logbook-full-mobile-current-local-demo/logbook-mobile-013",
+            "sourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+            "functionInstruction": "本例實際找到一筆；清除篩選可回一般查詢。",
+            "functionOriginal": "核對查詢結果",
+            "functionImageSHA": "fdb186099472255f1f1783bc8619e149a6a8836222141f2e880d99e3b64d1d5d",
+            "functionGeometry": "{\"text\":\"核對查詢結果\",\"rect\":{\"x\":0.10087209302325581,\"y\":0.7318937768240343,\"w\":0.13357558139534884,\"h\":0.024728406652360514},\"label\":{\"x\":0.23744767441860465,\"y\":0.7435101931330472,\"w\":0.46744186046511627,\"h\":0.04045064377682404,\"safe\":true,\"overlay\":true},\"fontSize\":0.05116279069767442}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "machine-logbook-full-mobile-current-local-demo/logbook-mobile-013",
+        "sourceCommit": "4b02014d3da0c648affc0c02942c96b785ed9957",
+        "title": "查詢、日期與條件篩選",
+        "imageSHA": "fdb186099472255f1f1783bc8619e149a6a8836222141f2e880d99e3b64d1d5d",
+        "protectedRegions": [
+          {
+            "x": 0.6062136627906977,
+            "y": 0.3922679721030043,
+            "w": 0.2934593023255814,
+            "h": 0.04291845493562232
+          },
+          {
+            "x": 0.10087209302325581,
+            "y": 0.4766966201716738,
+            "w": 0.7982558139534883,
+            "h": 0.23323497854077246
+          },
+          {
+            "x": 0.10087209302325581,
+            "y": 0.7318937768240343,
+            "w": 0.13357558139534884,
+            "h": 0.024728406652360514
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "582056041345aed46fcb22492adfe34c2a7a93ca6fb562ea30ca6200facd8b5f",
+          "essentialRegions": [
+            {
+              "x": 0.6062136627906977,
+              "y": 0.3922679721030043,
+              "w": 0.2934593023255814,
+              "h": 0.04291845493562232
+            },
+            {
+              "x": 0.10087209302325581,
+              "y": 0.4766966201716738,
+              "w": 0.7982558139534883,
+              "h": 0.23323497854077246
+            },
+            {
+              "x": 0.10087209302325581,
+              "y": 0.7318937768240343,
+              "w": 0.13357558139534884,
+              "h": 0.024728406652360514
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "選擇機型",
+            "rect": {
+              "x": 0.6062136627906977,
+              "y": 0.3922679721030043,
+              "w": 0.2934593023255814,
+              "h": 0.04291845493562232
+            },
+            "instruction": "點機型標籤縮小範圍，或回全部機型。"
+          },
+          {
+            "text": "Tool ID、Chamber 等條件",
+            "rect": {
+              "x": 0.10087209302325581,
+              "y": 0.4766966201716738,
+              "w": 0.7982558139534883,
+              "h": 0.23323497854077246
+            },
+            "instruction": "依需求合併選 Tool ID、Chamber、事件類型、班別、狀態；不需要的項目保留全部。"
+          },
+          {
+            "text": "核對查詢結果",
+            "rect": {
+              "x": 0.10087209302325581,
+              "y": 0.7318937768240343,
+              "w": 0.13357558139534884,
+              "h": 0.024728406652360514
+            },
+            "instruction": "本例實際找到一筆；清除篩選可回一般查詢。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "logbook-mobile-03-lookup"
+      }
+    },
+    "oldConflicts": [
+      "Tool ID、Chamber 等條件",
+      "核對查詢結果"
+    ],
+    "side": [
+      "3. 查詢結果"
+    ]
+  },
+  {
+    "source": {
+      "sha": "5a044820b1ce7fd164216118a34f78507a71cb5bfe69141b746e3d0f1ada815f",
+      "w": 390,
+      "h": 844,
+      "marks": [
+        {
+          "id": "46a73213-5ec3-4271-9afc-78ddfbd69051",
+          "rect": {
+            "x": 0.6661057692307693,
+            "y": 0.6811870556872038,
+            "w": 0.11282051282051282,
+            "h": 0.04739336492890995
+          },
+          "text": "停用指定邀請",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.14000320512820522,
+            "y": 0.68254961492891,
+            "w": 0.5153846153846153,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "停用指定邀請",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "5a044820b1ce7fd164216118a34f78507a71cb5bfe69141b746e3d0f1ada815f:ui-function-v1:machine-logbook-full-mobile-verified-shared-popupoperations:logbook-mobile-027:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "machine-logbook-full-mobile-verified-shared-popupoperations/logbook-mobile-027",
+            "sourceCommit": "2ce7f4711435bd9523bee40eab99546d1159434a",
+            "functionInstruction": "核對清單中的對象、權限及有效時間；只停用指定連結，原登入即失去該連結權限，其他連結不受影響。",
+            "functionOriginal": "停用指定邀請",
+            "functionImageSHA": "5a044820b1ce7fd164216118a34f78507a71cb5bfe69141b746e3d0f1ada815f",
+            "functionGeometry": "{\"text\":\"停用指定邀請\",\"rect\":{\"x\":0.6661057692307693,\"y\":0.6811870556872038,\"w\":0.11282051282051282,\"h\":0.04739336492890995},\"label\":{\"x\":0.14000320512820522,\"y\":0.68254961492891,\"w\":0.5153846153846153,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "machine-logbook-full-mobile-verified-shared-popupoperations/logbook-mobile-027",
+        "sourceCommit": "2ce7f4711435bd9523bee40eab99546d1159434a",
+        "title": "共用權限及邀請連結",
+        "imageSHA": "5a044820b1ce7fd164216118a34f78507a71cb5bfe69141b746e3d0f1ada815f",
+        "protectedRegions": [
+          {
+            "x": 0.6661057692307693,
+            "y": 0.6811870556872038,
+            "w": 0.11282051282051282,
+            "h": 0.04739336492890995
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "cd0cee123a085c1822ae1b8d2d7f560871e582f29e1dd2074b167c7b5fbe327f",
+          "essentialRegions": [
+            {
+              "x": 0.6661057692307693,
+              "y": 0.6811870556872038,
+              "w": 0.11282051282051282,
+              "h": 0.04739336492890995
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "停用指定邀請",
+            "rect": {
+              "x": 0.6661057692307693,
+              "y": 0.6811870556872038,
+              "w": 0.11282051282051282,
+              "h": 0.04739336492890995
+            },
+            "instruction": "核對清單中的對象、權限及有效時間；只停用指定連結，原登入即失去該連結權限，其他連結不受影響。"
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "logbook-mobile-07-share"
+      }
+    },
+    "oldConflicts": [
+      "停用指定邀請"
+    ],
+    "side": []
+  }
+]
