@@ -67,3 +67,13 @@ test('Fo13 current selected page 378 teaches exact 1, 2, 3, individual original 
  const wrong=structuredClone(I);wrong.referenceCurrent378VerifiedFo13.groups[0].photos[0].captionText='未核准猜測';A.throws(()=>M.readCatalog(wrong,H),/378來源圖文證據不符/);
  const q=cat.page(d,5);A.deepEqual(q, M.readCatalog((({referenceCurrent378VerifiedFo13,...base})=>base)(I),H).page(d,5),'unqualified p5 is untouched');
 });
+test('existing verified frame-only source photographs are bound to the exact current action and caption, without an invented native object or page screenshot',async()=>{
+ const id='tel-lithius-pm',n=3,d=I.documents.find(d=>d.id===id),p=cat.page(d,n),draft=M.pageDraft(n,p);
+ for(const [number,figure,caption] of [[1,'6','沖洗噴嘴頭'],[2,'7','沾濕 MiraWIPE']]){
+  const g=draft.procedures.find(g=>g.number===number);A.ok(!g.held);A.deepEqual(g.photos.map(f=>f.figure),[figure]);const f=g.photos[0];A.match(f.sourceCaption,new RegExp(caption));A.equal(f.teachingPhotoRects.length,1);A.equal(f.teachingAssets,undefined,'verified original frame crop is not a fictional embedded object');A.equal(f.teachingPartLabels[0].text,caption);
+  const {projected}=fixture(id,n,number),t=await M.teachingProjection(projected,C,{crop}),pic=t.steps.find(s=>s.sourceManual?.kind==='procedure-photo'),body=t.steps.find(s=>s.sourceManual?.kind==='procedure');A.equal(body.kind,'text');A.equal(pic.kind,'image');A.equal(t.steps.filter(s=>s.kind==='image').length,1);A.match(pic.note,new RegExp(caption));A.match(body.note,/丙酮/);
+  if(number===2)A.match(body.note,/耐酸手套/);
+  const foreign={...p,rows:p.rows.map(r=>r.ordinal===f.captionMemberOrdinals[0]?{...r,targetSHA:'f'.repeat(64)}:r)};A.equal(M.pageDraft(n,foreign).procedures.find(g=>g.number===number).photos.length,0,'changed caption cannot claim a photo');
+  const z=await Zip.loadAsync(await O.generate('pptx',t,opts)),slides=await Promise.all(Object.keys(z.files).filter(k=>/^ppt\/slides\/slide\d+\.xml$/u.test(k)).map(k=>z.file(k).async('string'))),slide=slides.find(x=>x.includes(caption)&&x.includes('<p:pic>'));A.ok(slide);A.equal((slide.match(/<p:pic>/gu)||[]).length,1);A.ok(slide.includes('Source physical part connector'));A.ok(!slide.includes('Rinsing Nozzle Head')&&!slide.includes('Dampen MiraWIPE with Acetone'));
+ }
+});

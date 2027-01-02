@@ -16612,5 +16612,149 @@
       "teachingIcon": true,
       "evidenceSHA": "e21e4827547b8fe7776aaddf2100eb02d7c0cbdfdff815f40c3df13f13bf5f78"
     }
+  ],
+  "framePhotoScopes": [
+    {
+      "schema": "exact-current-original-frame-photo-scope-v1",
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 3,
+      "nativeSourceSHA": "051322c908ea75d42080a8ce29a69d65534f4627e9ad78e50726d0b43913df92",
+      "sourceReceiptSHA": "994739441b4d25791365649cb807f3b98725765a302e9bb7f7b8edc4533f988c",
+      "sourceFrameAssetSHA": "05edbe8955e38b46c0fa81ce52e6399366fac1d1cab31afd73e41168f9172e8f",
+      "originalSHA": "34aa78265ebfde43562d232a227f909dec82f973cc76cbee86fbd6125fce9c9e",
+      "translatedSHA": "5c8e8e57f0245f8e991060845a163cae920cf6fccaa0955921aab5dbf98ecbbf",
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "ownerSourceSHA": "e21f0c2d445ca8dbe770b14cac70617d3f0697f36f9bb7bcee8ef3a048e278df",
+      "number": 1,
+      "priorRows": [
+        5,
+        6
+      ],
+      "sourceNativeOwnerProofSHA": "4997cc4595615ce65ab5ff9dd023719016a11ee3c06a931c529885eac4fe2cfe",
+      "marker": {
+        "ordinal": 5,
+        "sourceSHA": "e21f0c2d445ca8dbe770b14cac70617d3f0697f36f9bb7bcee8ef3a048e278df",
+        "targetSHA": "8447476647eb49c1402ee9db416d02b4324eb02bf4087afecba9417fe1dd749c",
+        "evidenceSHA": "5c8e8e57f0245f8e991060845a163cae920cf6fccaa0955921aab5dbf98ecbbf"
+      },
+      "action": {
+        "ordinal": 6,
+        "sourceSHA": "a0c2b2648291ab95cb7c39e425b1be7268d7b288a148b8c2b68022154e33a466",
+        "targetSHA": "61d378d13da38f228cb304803112da0cb3d1d417631b94779e8b4975770f8c41",
+        "evidenceSHA": "5c8e8e57f0245f8e991060845a163cae920cf6fccaa0955921aab5dbf98ecbbf"
+      },
+      "caption": {
+        "ordinal": 11,
+        "sourceSHA": "184e15efa2d57fc9c340c1199774bf6922732add78fdd45bb44d4fa1c8bb5e5d",
+        "targetSHA": "b8110f93a632972b3583077dc3e2e18cc1f56d916c7794d257c38cca472edaf7",
+        "evidenceSHA": "5c8e8e57f0245f8e991060845a163cae920cf6fccaa0955921aab5dbf98ecbbf"
+      },
+      "figure": "6",
+      "box": [
+        223,
+        637,
+        465,
+        823
+      ],
+      "rect": [
+        0.24030172413793102,
+        0.5308333333333334,
+        0.2607758620689655,
+        0.155
+      ],
+      "beforeRGBSHA": "3b409488ef44dca28b91fecec18ae7e505373616a791245adea1fc13471b1b26",
+      "afterRGBSHA": "3b409488ef44dca28b91fecec18ae7e505373616a791245adea1fc13471b1b26",
+      "partLabels": [
+        {
+          "text": "沖洗噴嘴頭",
+          "sourcePixel": [
+            464,
+            746,
+            465,
+            748
+          ],
+          "edgeY": 0.5913978494623656
+        }
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "evidenceSHA": "0015e21555afecd35a9fb01a3ffb420e9690ec75930ff173b16a19b48f888b0b"
+    },
+    {
+      "schema": "exact-current-original-frame-photo-scope-v1",
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 3,
+      "nativeSourceSHA": "051322c908ea75d42080a8ce29a69d65534f4627e9ad78e50726d0b43913df92",
+      "sourceReceiptSHA": "994739441b4d25791365649cb807f3b98725765a302e9bb7f7b8edc4533f988c",
+      "sourceFrameAssetSHA": "05edbe8955e38b46c0fa81ce52e6399366fac1d1cab31afd73e41168f9172e8f",
+      "originalSHA": "34aa78265ebfde43562d232a227f909dec82f973cc76cbee86fbd6125fce9c9e",
+      "translatedSHA": "5c8e8e57f0245f8e991060845a163cae920cf6fccaa0955921aab5dbf98ecbbf",
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "ownerSourceSHA": "e1005ce6127453db997d913f3c972acce0e8e747db681704b56e2419f236dc1f",
+      "number": 2,
+      "priorRows": [
+        7,
+        8
+      ],
+      "sourceNativeOwnerProofSHA": "4997cc4595615ce65ab5ff9dd023719016a11ee3c06a931c529885eac4fe2cfe",
+      "marker": {
+        "ordinal": 7,
+        "sourceSHA": "e1005ce6127453db997d913f3c972acce0e8e747db681704b56e2419f236dc1f",
+        "targetSHA": "c3cd6b43aaffa334dc271fe5ab6820e1beaae870acfa1449420b7f1a4980c421",
+        "evidenceSHA": "5c8e8e57f0245f8e991060845a163cae920cf6fccaa0955921aab5dbf98ecbbf"
+      },
+      "action": {
+        "ordinal": 8,
+        "sourceSHA": "c25faefc4ff5eb6cd1689182aa1dd987ffe8bc0663503d767a447cddad21d5dd",
+        "targetSHA": "6709263a4f7cddd33b833d03f4ab5372e93202214078a2df3181cbded22cb8a7",
+        "evidenceSHA": "5c8e8e57f0245f8e991060845a163cae920cf6fccaa0955921aab5dbf98ecbbf"
+      },
+      "caption": {
+        "ordinal": 9,
+        "sourceSHA": "31eabb68abf766f820095465f4e33b8f8576bf0b0d977f885eefa7fe8f47abe3",
+        "targetSHA": "c3148fab528a943cad9e213dd148cd7ec0fd8a64f9daf9a094d2f5de180133fc",
+        "evidenceSHA": "5c8e8e57f0245f8e991060845a163cae920cf6fccaa0955921aab5dbf98ecbbf"
+      },
+      "figure": "7",
+      "box": [
+        223,
+        923,
+        465,
+        1105
+      ],
+      "rect": [
+        0.24030172413793102,
+        0.7691666666666667,
+        0.2607758620689655,
+        0.15166666666666667
+      ],
+      "beforeRGBSHA": "b4958283c5c2944f84c0cf37e886ff45fbbacf248d2cd5817d585dc47094977e",
+      "afterRGBSHA": "b4958283c5c2944f84c0cf37e886ff45fbbacf248d2cd5817d585dc47094977e",
+      "partLabels": [
+        {
+          "text": "沾濕 MiraWIPE",
+          "sourcePixel": [
+            464,
+            1028,
+            465,
+            1030
+          ],
+          "edgeY": 0.5824175824175825
+        }
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "evidenceSHA": "1956ac1f3332d1e3fac9ee50d28c9f07fe34d3db964bbcff25768c3d00522506"
+    }
   ]
 }
