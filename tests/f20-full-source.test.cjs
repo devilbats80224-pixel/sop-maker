@@ -83,3 +83,23 @@ test('the actual embed check source URL is relevant alongside its button and res
  const proof=manifest.sourceSemanticSupplements.filter(x=>x.text==='目前輸入的網址（本次內嵌檢查依據）');assert.equal(proof.length,manifest.devices.length);
  for(const v of proof){const s=profiles.flatMap(p=>p.states||[]).find(s=>s.rawFrames?.some(r=>r.sha===v.sourceFrameSHA));assert.ok(s.sourceAdditionalContextProof.rects.some(r=>JSON.stringify(r)===JSON.stringify(v.rect)));assert.equal(s.sourceAdditionalContextProof.sourceReceiptSHA,v.sourceReceiptSHA);assert.match(v.visibleSourceCropSHA,/^[0-9a-f]{64}$/);}
 });
+test('a genuine user-dismissed old source owner stays dismissed, while unrelated newly verified control is not lost',()=>{
+ const cases=require('./fixtures/f20-retained-source-key-migration.json');
+ for(const c of cases){
+  const old=C.copy(c.step),p=profiles.find(p=>p.states?.some(s=>s.rawFrames?.some(f=>f.sha===old.sha))),q=U.standalone(p,old,{knownBytes:new Set([old.sha])}),before=old.marks[0];
+  const oldKey=before.observed.autoDraftKey,newKey=q.marks.find(m=>m.text===before.text).key;assert.notEqual(oldKey,newKey);assert.equal(q.legacyDraftKeyMigrations.length,1);
+  C.dismissAutoDraft(old,before);old.marks=[];assert.deepEqual(old.dismissedAutoDraftKeys,[oldKey]);
+  const beforeFresh=q.marks.filter(m=>!old.dismissedAutoDraftKeys.includes(m.key));assert.deepEqual(beforeFresh.map(m=>m.text),['核對內嵌檢查提示'],'old exact ordinal would resurrect dismissed result and hide new action');
+  let history=0;assert.deepEqual(C.rebindVerifiedSourceFunctionDraftKeys(old,q,()=>history++),{rebound:1,sourceOrder:false});assert.equal(history,1);assert.deepEqual(old.dismissedAutoDraftKeys,[newKey]);
+  const fresh=q.marks.filter(t=>!old.dismissedAutoDraftKeys.includes(t.key));assert.deepEqual(fresh.map(m=>m.text),['按內嵌檢查']);assert.equal(C.applyAutomaticDrafts(old,fresh,()=>false).length,1);assert.deepEqual(old.marks.map(m=>m.text),['按內嵌檢查']);
+  // Current persisted source owners work for future revisions independently
+  // of this particular F20 legacy proof.
+  const future=C.copy(c.step);future.sourceFunction.sourceDraftOwners=[{key:oldKey,text:before.text,rect:before.rect}];C.dismissAutoDraft(future,future.marks[0]);future.marks=[];
+  const current=C.copy(q);delete current.legacyDraftKeyMigrations;assert.equal(C.rebindVerifiedSourceFunctionDraftKeys(future,current).rebound,1);assert.deepEqual(future.dismissedAutoDraftKeys,[newKey]);
+  // No reconstruction of an unkeyed historical dismissal without proof.
+  const negative=C.copy(c.step);C.dismissAutoDraft(negative,negative.marks[0]);negative.marks=[];const unknown=C.copy(q);delete unknown.legacyDraftKeyMigrations;assert.equal(C.rebindVerifiedSourceFunctionDraftKeys(negative,unknown).rebound,0);assert.deepEqual(negative.dismissedAutoDraftKeys,[oldKey]);
+  const invalid=C.copy(q);invalid.legacyDraftKeyMigrations[0].priorSourceReceiptSHA='0'.repeat(64);assert.equal(C.rebindVerifiedSourceFunctionDraftKeys(negative,invalid).rebound,0);assert.deepEqual(negative.dismissedAutoDraftKeys,[oldKey]);
+  const collision=C.copy(negative);collision.marks=[{...C.copy(before),id:'manual-current-owner',text:'自訂標記',observed:{source:'manual',autoDraftKey:newKey}}];const unchanged=JSON.stringify(collision);assert.equal(C.rebindVerifiedSourceFunctionDraftKeys(collision,q).rebound,0);assert.equal(JSON.stringify(collision),unchanged);
+  negative.dismissedAutoDraftKeys.push('foreign-key');assert.equal(C.rebindVerifiedSourceFunctionDraftKeys(negative,q).rebound,1);assert.deepEqual(negative.dismissedAutoDraftKeys,[newKey,'foreign-key']);
+ }
+});

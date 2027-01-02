@@ -682,15 +682,29 @@
     const slash=q.source.lastIndexOf('/');if(slash<=0)return empty;
     const prefix=[step.sha,'ui-function-v1',q.source.slice(0,slash),q.source.slice(slash+1),''].join(':'),validKey=k=>typeof k==='string'&&k.startsWith(prefix)&&/^\d+$/u.test(k.slice(prefix.length));
     if(q.marks.some(t=>t.imageSHA!==step.sha||!validKey(t.key)||!validRect(t.rect))||new Set(q.marks.map(t=>t.key)).size!==q.marks.length)return empty;
-    if(step.dismissedAutoDraftKeys!==undefined&&!Array.isArray(step.dismissedAutoDraftKeys))return empty;const dismissed=new Set(step.dismissedAutoDraftKeys||[]),eligible=new Map();
-    for(const m of step.marks){const o=m.observed,old=f.placementTargets.filter(t=>matches(m,t)),next=q.marks.filter(t=>matches(m,t));if(m.autoFontSize!==true||markNumberMode(m)!=='auto'||o?.draft!==true||o.source!=='source-scoped-ui-function'||o.contextStale||o.sourceId!==q.source||o.sourceCommit!==q.sourceCommit||o.functionImageSHA!==step.sha||o.functionOriginal!==m.text||o.functionGeometry!==teachingSnapshot(m)||!validKey(o.autoDraftKey)||old.length!==1||next.length!==1||dismissed.has(o.autoDraftKey)||dismissed.has(next[0].key))continue;eligible.set(m,{old:old[0],next:next[0]});}
+    if(step.dismissedAutoDraftKeys!==undefined&&!Array.isArray(step.dismissedAutoDraftKeys))return empty;const dismissed=new Set(step.dismissedAutoDraftKeys||[]),eligible=new Map(),dismissMoves=new Map();
+    // New source-owned project records retain the actual named source keys.
+    // Historical projects without this receipt may use only an explicit
+    // independently reviewed legacy owner for this exact original frame.
+    const oldOwners=Array.isArray(f.sourceDraftOwners)?f.sourceDraftOwners.filter(v=>validKey(v?.key)&&f.placementTargets.filter(t=>matches(v,t)).length===1):[];
+    for(const k of dismissed){if(!validKey(k)||step.marks.some(m=>m.observed?.autoDraftKey===k))continue;
+      let prior=oldOwners.filter(v=>v.key===k);
+      if(!Array.isArray(f.sourceDraftOwners))prior=(Array.isArray(q.legacyDraftKeyMigrations)?q.legacyDraftKeyMigrations:[]).filter(v=>v?.sourceFrameSHA===step.sha&&v.priorSourceReceiptSHA===f.placementContext.sourceReceiptSHA&&v.priorKey===k&&f.placementTargets.filter(t=>matches(v,t)).length===1);
+      if(prior.length!==1)continue;const next=q.marks.filter(t=>matches(prior[0],t));if(next.length===1&&next[0].key!==k)dismissMoves.set(k,next[0].key);
+    }
+    for(const m of step.marks){const o=m.observed,old=f.placementTargets.filter(t=>matches(m,t)),next=q.marks.filter(t=>matches(m,t));if(m.autoFontSize!==true||markNumberMode(m)!=='auto'||o?.draft!==true||o.source!=='source-scoped-ui-function'||o.contextStale||o.sourceId!==q.source||o.sourceCommit!==q.sourceCommit||o.functionImageSHA!==step.sha||o.functionOriginal!==m.text||o.functionGeometry!==teachingSnapshot(m)||!validKey(o.autoDraftKey)||old.length!==1||next.length!==1||dismissed.has(o.autoDraftKey)||dismissed.has(next[0].key)&&!dismissMoves.has(next[0].key))continue;eligible.set(m,{old:old[0],next:next[0]});}
     const movers=new Map([...eligible].filter(([m,t])=>m.observed.autoDraftKey!==t.next.key));
-    // Simultaneous swaps are legal only when every displaced key owner also
-    // has independent exact provenance. A nonmoving/manual key blocks it.
-    let changed=true;while(changed){changed=false;for(const [m,t]of movers){if(step.marks.some(other=>other!==m&&other.observed?.autoDraftKey===t.next.key&&!movers.has(other))||[...movers].some(([other,v])=>other!==m&&v.next.key===t.next.key)){movers.delete(m);changed=true;}}}
-    if(!movers.size)return empty;
-    const oldOrder=f.placementTargets.filter(t=>[...eligible].some(([m])=>matches(m,t))),sourceOrder=eligible.size===step.marks.length&&oldOrder.length===step.marks.length&&step.marks.every((m,i)=>matches(m,oldOrder[i]))&&[...eligible].every(([m,t])=>m.observed.autoDraftKey===t.next.key||movers.has(m));
-    beforeChange();for(const [m,t]of movers)m.observed.autoDraftKey=t.next.key;return {rebound:movers.size,sourceOrder};
+    // Simultaneous moves may displace another key only if every old owner
+    // (including a user dismissal) has independently authenticated custody.
+    // A nonmoving/manual/unknown key must remain untouched.
+    let changed=true;while(changed){changed=false;const destinations=[...movers.values()].map(t=>t.next.key).concat([...dismissMoves.values()]);
+      const blocked=(key)=>destinations.filter(v=>v===key).length!==1||step.marks.some(m=>m.observed?.autoDraftKey===key&&!movers.has(m))||dismissed.has(key)&&!dismissMoves.has(key);
+      for(const [m,t]of movers){if(blocked(t.next.key)||step.marks.filter(v=>v.observed?.autoDraftKey===m.observed.autoDraftKey).length!==1){movers.delete(m);changed=true;}}
+      for(const [k,to]of dismissMoves){if(blocked(to)){dismissMoves.delete(k);changed=true;}}
+    }
+    if(!movers.size&&!dismissMoves.size)return empty;
+    const oldOrder=f.placementTargets.filter(t=>[...eligible].some(([m])=>matches(m,t))),sourceOrder=movers.size>0&&!dismissed.size&&eligible.size===step.marks.length&&oldOrder.length===step.marks.length&&step.marks.every((m,i)=>matches(m,oldOrder[i]))&&[...eligible].every(([m,t])=>m.observed.autoDraftKey===t.next.key||movers.has(m));
+    beforeChange();for(const [m,t]of movers)m.observed.autoDraftKey=t.next.key;if(dismissMoves.size)step.dismissedAutoDraftKeys=[...new Set([...dismissed].map(k=>dismissMoves.get(k)||k))];return {rebound:movers.size+dismissMoves.size,sourceOrder};
   }
   function orderReboundVerifiedSourceFunctionDrafts(step,q){const f=step?.sourceFunction,same=(a,b)=>validRect(a)&&validRect(b)&&['x','y','w','h'].every(k=>a[k]===b[k]),rank=new Map(q?.marks?.map((p,i)=>[p.key,{p,i}])||[]);
     if(!f||!q||typeof q.source!=='string'||f.source!==q.source||f.sourceCommit!==q.sourceCommit||f.imageSHA!==step.sha||!sourcePlacementContext(step)||!Array.isArray(step.marks)||step.marks.length!==rank.size)return false;

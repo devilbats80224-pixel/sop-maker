@@ -90893,7 +90893,21 @@
                 "h": 0.03888888888888889
               }
             ]
-          }
+          },
+          "sourceDraftKeyMigrations": [
+            {
+              "sourceFrameSHA": "4f2f8691807615cc85f85b874d492205c9fd7f818b16a15d3b3e2a7def82aeb4",
+              "priorSourceReceiptSHA": "fdf276ea902e41ba56de87461ee9ec6d519a4db2c797e94b6d6c615cb73a1583",
+              "priorKey": "4f2f8691807615cc85f85b874d492205c9fd7f818b16a15d3b3e2a7def82aeb4:ui-function-v1:f20-full-desktop-current-verified-source:f20-desktop-embed-result-existing:0",
+              "text": "核對內嵌檢查提示",
+              "rect": {
+                "x": 0.04181818181818182,
+                "y": 0.4388888888888889,
+                "w": 0.6945454545454546,
+                "h": 0.03710069444444444
+              }
+            }
+          ]
         },
         {
           "id": "f20-desktop-iframe-visible",
@@ -92209,7 +92223,21 @@
                 "h": 0.05421686746987952
               }
             ]
-          }
+          },
+          "sourceDraftKeyMigrations": [
+            {
+              "sourceFrameSHA": "161eba6ce23d8f4e9fe1bb49243304c6c0941be68c3fcb3a30b5b389a5e999d0",
+              "priorSourceReceiptSHA": "fdf276ea902e41ba56de87461ee9ec6d519a4db2c797e94b6d6c615cb73a1583",
+              "priorKey": "161eba6ce23d8f4e9fe1bb49243304c6c0941be68c3fcb3a30b5b389a5e999d0:ui-function-v1:f20-full-mobile-current-verified-source:f20-mobile-embed-result-existing:0",
+              "text": "核對內嵌檢查提示",
+              "rect": {
+                "x": 0.09743589743589744,
+                "y": 0.577113140060241,
+                "w": 0.8051282051282052,
+                "h": 0.10266848644578314
+              }
+            }
+          ]
         },
         {
           "id": "f20-mobile-iframe-visible",
