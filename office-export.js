@@ -399,8 +399,8 @@
    // photograph need not share the same narrow media column. Keep the
    // original command fully wide above the photo and align its actual
    // visible-control label with that control in the adjacent panel.
-   const uiLayouts=[],uiFrame=frames.find(v=>v.q.sourceManual?.uiContext===true&&v.q.marks?.length===1),bodyFrame=frames.find(v=>v.q.id===s.id);
-   if(s.sourceManual.kind==='procedure'&&(frames.length===2&&bodyFrame||frames.length===1&&s.sourceManual.teachingOnly)&&uiFrame){
+   const uiLayouts=[],uiFrame=frames.find(v=>v.q.sourceManual?.uiContext===true&&v.q.marks?.length>0),bodyFrame=frames.find(v=>v.q.id===s.id);
+   if(s.sourceManual.kind==='procedure'&&(frames.length===2&&bodyFrame||frames.length===1&&s.sourceManual.teachingOnly)&&uiFrame&&uiFrame.q.marks.length===1){
     const m=uiFrame.q.marks[0],uiLabel=actionLines(uiFrame.q,C)[0],bodyFit=bodyFrame?big(bodyFrame.im.w,bodyFrame.im.h,total.w,total.h):null,bodyPlaced=bodyFrame?{...bodyFrame,f:bodyFit,x:total.x+(total.w-bodyFit.w)/2,y:total.y}:null,below=bodyPlaced?total.y+bodyFit.h+gap:total.y,belowHeight=total.y+total.h-below;
     const uiText=sourceBlocks(texts.filter(t=>t!==uiLabel).join('\n'));
     if(uiLabel&&belowHeight>0)for(let tw=em*10;tw<=total.w-gap-em*12;tw+=em){
@@ -416,6 +416,16 @@
    // arrows. Keep the translated captions immediately beneath their actual
    // corresponding photos, in independent editable Chinese labels. Their
    // figure IDs are source evidence, never independently numbered actions.
+   // Several source-confirmed controls can belong to one sequence on the
+   // same original screen. Lay their named Chinese callouts in source x
+   // order and connect directly to their actual native boxes; never repeat
+   // the screenshot or turn the pictured setting into an observed result.
+   if(s.sourceManual.teachingOnly&&frames.length===1&&uiFrame&&uiFrame.q.marks.length>1){
+    const ordered=uiFrame.q.marks.map((m,i)=>({m,text:C.annotationActionText(uiFrame.q.marks,i,effectiveNumbers(uiFrame.q,C))})).sort((a,b)=>a.m.rect.x+a.m.rect.w/2-b.m.rect.x-b.m.rect.w/2),labels=new Set(ordered.map(q=>q.text)),narrative=sourceBlocks(texts.filter(t=>!labels.has(t)).join('\n')),rows=wrappedBlocks(narrative,total.w),pitch=sourcePitch(rows),narrativeH=rows.length*pitch/72,top=total.y+narrativeH+gap/2,slot=(total.w-gap*(ordered.length-1))/ordered.length;
+    if(slot>0){const prepared=ordered.map((q,i)=>{const x=total.x+i*(slot+gap),rs=sourceLines(q.text,slot),lp=sourcePitch(rs);return {...q,rows:rs,pitch:lp,box:{x,y:top,w:slot,h:rs.length*lp/72}};}),labelBottom=Math.max(...prepared.map(q=>q.box.y+q.box.h)),imageY=labelBottom+gap/2,remaining=total.y+total.h-imageY;
+     if(remaining>0&&prepared.every(q=>q.rows.length)){const f=big(uiFrame.im.w,uiFrame.im.h,total.w,remaining),picture={...uiFrame,f,x:total.x+(total.w-f.w)/2,y:imageY,captionY:imageY+f.h},callouts=prepared.map(q=>{const control={x:picture.x+(q.m.rect.x+q.m.rect.w/2)*f.w,y:picture.y+q.m.rect.y*f.h},align=control.x<q.box.x?'left':control.x>q.box.x+q.box.w?'right':'center';return {...q,control,align,anchor:{x:align==='left'?q.box.x:align==='right'?q.box.x+q.box.w:q.box.x+q.box.w/2,y:q.box.y+q.box.h}};});uiLayouts.push({placed:[picture],textBox:{x:total.x,y:total.y,w:total.w,h:narrativeH},rows,pitch,blocks:narrative,continuations:[],overflow:0,area:f.w*f.h,primaryActionComplete:true,uiMultiCallouts:callouts,captionFrames:[uiFrame.q.id]});}
+    }
+   }
    const compositeLayouts=[],composite=frames.find(v=>Array.isArray(v.q.sourceManual?.captionAnchors)&&v.q.sourceManual.captionAnchors.length>1&&v.q.note===v.q.sourceManual.originalNote);
    if(s.sourceManual.kind==='procedure'&&frames.length===2&&bodyFrame&&composite){
     const refs=composite.q.sourceManual.captionAnchors,bodyFit=big(bodyFrame.im.w,bodyFrame.im.h,total.w,total.h),bodyPlaced={...bodyFrame,f:bodyFit,x:total.x+(total.w-bodyFit.w)/2,y:total.y},below=total.y+bodyFit.h+gap/2;
@@ -465,6 +475,7 @@
    for(const p of chosen.placed){slide.addImage({data:p.im.data,x:p.x,y:p.y,w:p.f.w,h:p.f.h});nativeMarks(ppt,slide,p.q,C,p.x,p.y,p.f,fontFace,null,undefined,undefined,true);if(p.q.sourceManual?.kind==='procedure-photo'&&p.q.id!==chosen.captionFrame&&!chosen.captionFrames?.includes(p.q.id))slide.addText(p.q.title,{x:p.x,y:p.captionY,w:p.f.w,h:.2,fontFace,fontSize:12,color:'172B40',align:'center',margin:0});}
    if(chosen.captionCallouts)for(const [i,q] of chosen.captionCallouts.entries())slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source figure attached caption '+i,fontFace,fontSize:sourceFont,bold:true,color:'C00013',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});
    if(chosen.rows.length)sourceText(slide,chosen.rows,chosen.textBox,s.sourceManual.kind==='procedure',chosen.pitch);
+   if(chosen.uiMultiCallouts)for(const q of chosen.uiMultiCallouts){slide.addShape(ppt.ShapeType.line,{objectName:'Source UI label connector '+q.m.id,x:Math.min(q.control.x,q.anchor.x),y:Math.min(q.control.y,q.anchor.y),w:Math.abs(q.control.x-q.anchor.x),h:Math.abs(q.control.y-q.anchor.y),flipH:q.anchor.x>q.control.x,flipV:q.anchor.y>q.control.y,line:{color:'D00019',width:1.4}});slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source UI visible label '+q.m.id,fontFace,fontSize:sourceFont,bold:true,color:'C00013',align:q.align,breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});}
    if(chosen.uiCallout){const q=chosen.uiCallout,anchor={x:q.box.x-gap/3,y:q.box.y+q.box.h/2};slide.addShape(ppt.ShapeType.line,{objectName:'Source UI label connector '+q.m.id,x:Math.min(q.control.x,anchor.x),y:Math.min(q.control.y,anchor.y),w:Math.abs(q.control.x-anchor.x),h:Math.abs(q.control.y-anchor.y),flipH:q.control.x>anchor.x,flipV:q.control.y>anchor.y,line:{color:'D00019',width:1.4}});
     slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source UI visible label '+q.m.id,fontFace,fontSize:sourceFont,bold:true,color:'C00013',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});
    }

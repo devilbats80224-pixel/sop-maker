@@ -15077,6 +15077,217 @@
       ],
       "cropRGBSHA": "c96b0392ae3b51de2615825da0738bb171e47687c525e3274588b11a1ed2ebba",
       "evidenceSHA": "76aeec92de0ab254a8b17fec76fc5787822aff3d84d631519f451f6fdd36368d"
+    },
+    {
+      "schema": "exact-current-original-ui-context-v1",
+      "sourceId": "amat-p5000-arizona-pecvd",
+      "edition": "817bba0448a2bbb7a20093f96de575a743fc02c0f862f9fad0420417475dbbbc",
+      "page": 2,
+      "nativeSourceSHA": "7c93f85620496b598196a864dc5a15e481af168c4fb94de81ee009b9110c15c9",
+      "originalPageSHA": "f7193fe2f6c63a199277bad0c1e65cf408111504af6a4fb8f223efb7e9b046e1",
+      "sourceInventorySHA": "c1e80d307e8a9f8bed8ec2604452910ce8270c417459c75d8fa3df65084e1674",
+      "sourceGeometrySHA": "f55c8311146697a1e08b687a850e80225b830080637622d9fa54f01b2bb5e2b0",
+      "ownerSourceSHA": "f79c9ac38dabb50290dfbaed3b24e9f374fa7cd0e7d9166bef06ca48d1b3ce7b",
+      "number": "8.",
+      "action": {
+        "ordinal": 2,
+        "sourceSHA": "f79c9ac38dabb50290dfbaed3b24e9f374fa7cd0e7d9166bef06ca48d1b3ce7b",
+        "targetSHA": "1532131c5da65ac0a1c258c8532a05c17a4075406af30ed9670a2aee139d9d38",
+        "evidenceSHA": "69d98e04e0580c56c6c9c8b55bec8ca17c44c0194510b8c5d31553719193a08c"
+      },
+      "sourceCaption": "原圖顯示時間與正文指定值不同，依正文設定。",
+      "teachingWarning": "原圖時間與正文指定值不同；依上方 15 s／30 s 設定。",
+      "operatorIndex": 154,
+      "assetSHA": "54f09b3cd776b7d3220affb2f1997778bf501ac58bc31204d4be311b4cb346dc",
+      "decodedRGBASHA": "1fed709cc9892b7c5ca19ac9c288fff96eaf81e8eb4792ada250c575563664f9",
+      "sourceAssetDimensions": [
+        1331,
+        749
+      ],
+      "rect": [
+        0.09264705882352942,
+        0.6286616161616161,
+        0.5223856209150326,
+        0.2272727272727273
+      ],
+      "observationSHA": "0efb936e4ab741f74e9f4f5ffa11a6c54646c78809c5b226ae75db080a1a53fb",
+      "visibleLabels": [
+        {
+          "source": "2,OUT CLEAN",
+          "target": "2,OUT CLEAN（外部清潔）",
+          "sourceBox": [
+            699,
+            149,
+            842,
+            177
+          ],
+          "sourceCropSHA": "bdb2f62ee297f3958dcf142c80f0baea324b66c518ad657b015009a5b839098e",
+          "rect": [
+            0.3669878169148951,
+            0.6738734137098622,
+            0.056124074974342346,
+            0.008496176720475786
+          ],
+          "sourceSHA": "ddcaa552ced384346b2e31ecc2b967caf268e6a3c07f7141042bc6a47093531b",
+          "targetSHA": "0b2adcc26a917aa237c49122786d434211552fac14ecebbe2b81b0cef931f23b",
+          "sourcePagePixelBox": [
+            340,
+            808,
+            393,
+            819
+          ],
+          "sourcePageCropRGBSHA": "feb2c2c8a4371a6a10c803f1142367d02deeb479de0198f679faee45012032d1",
+          "instructionText": "OUT CLEAN 設為 15 s",
+          "instructionSHA": "7503538e2a62eff87a6f7511d9969024c973059726cd75a011b32e5739baaca4",
+          "targetRegion": {
+            "role": "source-maximum-step-time-cell",
+            "observedValue": "10.0 seconds",
+            "sourceAssetSHA": "54f09b3cd776b7d3220affb2f1997778bf501ac58bc31204d4be311b4cb346dc",
+            "rowHeaderSource": "Maximum step time",
+            "rowHeaderSourceCropSHA": "333f1b5a16caf5e60480a3038a6b8b9d2f25d876601bc583673b70f0bea7f653",
+            "rowHeaderSourceBox": [
+              189,
+              225,
+              422,
+              251
+            ],
+            "sourceBox": [
+              751,
+              226,
+              903,
+              255
+            ],
+            "sourceCropRGBSHA": "ad89189eb1f61f2dd2bd135e8199cf2d089d2da68d6cf4c3a1f333ebf9145f74",
+            "rect": [
+              0.38739657145101963,
+              0.6972378996911707,
+              0.05965635941328697,
+              0.008799611603349921
+            ],
+            "sourcePagePixelBox": [
+              359,
+              836,
+              415,
+              848
+            ],
+            "sourcePageCropRGBSHA": "3a6c7fc93bec3eb0f06fc1ed540cdad38db79bf1515525a23c1e269e92b2dd8e"
+          }
+        },
+        {
+          "source": "3,IN CLEAN",
+          "target": "3,IN CLEAN（內部清潔）",
+          "sourceBox": [
+            951,
+            144,
+            1076,
+            174
+          ],
+          "sourceCropSHA": "0d17b8dc6a1245a9becaa80aeca8732c1d1d9651b3d2c8ae30278c66b1af466d",
+          "rect": [
+            0.4658917812053446,
+            0.6723562392954916,
+            0.0490595060964531,
+            0.009103046486224058
+          ],
+          "sourceSHA": "6e71a2bb9dc49e94d59512681b64207b9b26cf2d8d30f29af5ddcda821eaf8bc",
+          "targetSHA": "e63dbc328f67081db506922337340bbec8a27e11fdb799f483a165272b459bb6",
+          "sourcePagePixelBox": [
+            432,
+            806,
+            478,
+            818
+          ],
+          "sourcePageCropRGBSHA": "8de7f180712ca5de9252ee5048f56be5aa71fd8ccce663dae7883ecd2e839cee",
+          "instructionText": "IN CLEAN 設為 30 s",
+          "instructionSHA": "5b522aca3b3d6b05ddd67f0e40301282eb692732503a84a0ad36fc4bfab2abf6",
+          "targetRegion": {
+            "role": "source-maximum-step-time-cell",
+            "observedValue": "20.0 seconds",
+            "sourceAssetSHA": "54f09b3cd776b7d3220affb2f1997778bf501ac58bc31204d4be311b4cb346dc",
+            "rowHeaderSource": "Maximum step time",
+            "rowHeaderSourceCropSHA": "333f1b5a16caf5e60480a3038a6b8b9d2f25d876601bc583673b70f0bea7f653",
+            "rowHeaderSourceBox": [
+              189,
+              225,
+              422,
+              251
+            ],
+            "sourceBox": [
+              989,
+              216,
+              1127,
+              244
+            ],
+            "sourceCropRGBSHA": "d2911223c5dc004b59e2511b5cffde02fae2f8dc6c77292e233eb38d76c4ab83",
+            "rect": [
+              0.48080587105866635,
+              0.6942035508624294,
+              0.05416169473048422,
+              0.008496176720475786
+            ],
+            "sourcePagePixelBox": [
+              446,
+              833,
+              497,
+              844
+            ],
+            "sourcePageCropRGBSHA": "afc07c3469eb53c5713514755b92b9b77c7e912b82b88131c2b49ca98897f433"
+          }
+        }
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        85,
+        754,
+        571,
+        1028
+      ],
+      "cropRGBSHA": "b412265f89f22d8ae40bb38a0de7a66e6d1ecc12af589b4fcbf8adb88b54e025",
+      "precedingAction": {
+        "ownerSourceSHA": "c006b595d4e144d6368eabb5cd07888591db50b0c7ce905b9d08917cb4b1fc3e",
+        "number": "7.",
+        "action": {
+          "ordinal": 1,
+          "sourceSHA": "c006b595d4e144d6368eabb5cd07888591db50b0c7ce905b9d08917cb4b1fc3e",
+          "targetSHA": "9748ede9129c898819cb37da5c90ded25db63f273059a4f489bdf9942aa33d57",
+          "evidenceSHA": "69d98e04e0580c56c6c9c8b55bec8ca17c44c0194510b8c5d31553719193a08c"
+        },
+        "observedExampleLabel": {
+          "source": "Steps for CVD process recipe SI O2 CLEAN",
+          "target": "CVD 製程配方步驟（SI O2 CLEAN）",
+          "sourceBox": [
+            269,
+            64,
+            899,
+            98
+          ],
+          "sourceCropSHA": "e19a452a0f94be8036f0337a1bd304ef16feb450916c2bbe350d8d73a7c1242e",
+          "rect": [
+            0.1982231159430965,
+            0.6480814486655607,
+            0.24725991072612363,
+            0.010316786017720599
+          ],
+          "sourceSHA": "558169ac147be6a0175d3484849b2c222cdbd2056fc5700c001bd65da936bec0",
+          "targetSHA": "f72131a75bfcb4d806d5364e9b98f9f387640762710bb987b83998879778355b",
+          "sourcePagePixelBox": [
+            183,
+            777,
+            414,
+            791
+          ],
+          "sourcePageCropRGBSHA": "f3da8539f402c2f0ec35f86d9878b91a2feb710b3c221fdb82fb6c2a638a6d2f",
+          "instructionText": "例如 Si O2 CLEAN",
+          "instructionSHA": "b1f17a8d20300c234a57465512cc4cccdf9b97e122b6963918b78391229d3da9"
+        }
+      },
+      "evidenceSHA": "1984239b89dcf2cb3a87145ee4aaf8e1224077fe6f85ce8cc4664b910cbcdd24"
     }
   ]
 }
