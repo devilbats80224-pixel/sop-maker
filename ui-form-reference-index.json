@@ -97486,6 +97486,5501 @@
         }
       ],
       "transitions": []
+    },
+    {
+      "id": "sop-maker-full-desktop-formal-current-browser",
+      "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+      "sourceSHA": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+      "sourceMode": "formal-current-browser",
+      "formalSourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "sop-maker-desktop-001",
+          "rawFrames": [
+            {
+              "sha": "399c3b6d43a56a54a858f7d4ebdef66d5124bf7670e55876aade16fc9fadef10",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.08515625,
+              "y": 0.12666666666666668,
+              "w": 0.8079345703125,
+              "h": 0.044444444444444446
+            },
+            {
+              "x": 0.0171875,
+              "y": 0.1988888888888889,
+              "w": 0.19130859375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.6817138671875,
+              "y": 0.03611111111111111,
+              "w": 0.0484375,
+              "h": 0.04888888888888889
+            }
+          ],
+          "functionGuide": {
+            "title": "建立手冊與匯入素材",
+            "topicGroup": "sop-maker-desktop-start",
+            "marks": [
+              {
+                "text": "輸入手冊名稱",
+                "instruction": "先輸入能辨認這份 SOP 的名稱。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.08515625,
+                  "y": 0.12666666666666668,
+                  "w": 0.8079345703125,
+                  "h": 0.044444444444444446
+                }
+              },
+              {
+                "text": "批次加入素材",
+                "instruction": "一次選入照片、截圖或 PDF；選檔視窗依裝置而異。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.0171875,
+                  "y": 0.1988888888888889,
+                  "w": 0.19130859375,
+                  "h": 0.04888888888888889
+                }
+              },
+              {
+                "text": "預覽成品",
+                "instruction": "編輯後按預覽，先檢查畫面與說明。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.6817138671875,
+                  "y": 0.03611111111111111,
+                  "w": 0.0484375,
+                  "h": 0.04888888888888889
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e7aa44e4720d86f3e86cea75a04050ddaa9eea952ec5672ce68921f9a6cc7c20",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e7aa44e4720d86f3e86cea75a04050ddaa9eea952ec5672ce68921f9a6cc7c20",
+            "essentialRegions": [
+              {
+                "x": 0.08515625,
+                "y": 0.12666666666666668,
+                "w": 0.8079345703125,
+                "h": 0.044444444444444446
+              },
+              {
+                "x": 0.0171875,
+                "y": 0.1988888888888889,
+                "w": 0.19130859375,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.6817138671875,
+                "y": 0.03611111111111111,
+                "w": 0.0484375,
+                "h": 0.04888888888888889
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-002",
+          "rawFrames": [
+            {
+              "sha": "0ae3efae9bdbc83d4043ea2146f0803080014d271cb9192016d2bf5148fa266d",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.21630859375,
+              "y": 0.1988888888888889,
+              "w": 0.13026123046875,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.02734375,
+              "y": 0.3977777777777778,
+              "w": 0.221875,
+              "h": 0.22777777777777777
+            }
+          ],
+          "functionGuide": {
+            "title": "自動產生與核對草稿",
+            "topicGroup": "sop-maker-desktop-auto",
+            "marks": [
+              {
+                "text": "自動產生 SOP 草稿",
+                "instruction": "素材進來後按此鍵，自動整理已知關聯或候選；未核對的結果不要直接當已確認。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.21630859375,
+                  "y": 0.1988888888888889,
+                  "w": 0.13026123046875,
+                  "h": 0.04888888888888889
+                }
+              },
+              {
+                "text": "已加入素材",
+                "instruction": "左側或橫向步驟列可看到已加入的原圖。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.02734375,
+                  "y": 0.3977777777777778,
+                  "w": 0.221875,
+                  "h": 0.22777777777777777
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e7aa44e4720d86f3e86cea75a04050ddaa9eea952ec5672ce68921f9a6cc7c20",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e7aa44e4720d86f3e86cea75a04050ddaa9eea952ec5672ce68921f9a6cc7c20",
+            "essentialRegions": [
+              {
+                "x": 0.21630859375,
+                "y": 0.1988888888888889,
+                "w": 0.13026123046875,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.02734375,
+                "y": 0.3977777777777778,
+                "w": 0.221875,
+                "h": 0.22777777777777777
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-003",
+          "rawFrames": [
+            {
+              "sha": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.02734375,
+              "y": 0.27111111111111114,
+              "w": 0.9453125,
+              "h": 0.024444444444444446
+            },
+            {
+              "x": 0.92421875,
+              "y": 0.30333333333333334,
+              "w": 0.0484375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.02734375,
+              "y": 0.3055555555555556,
+              "w": 0.88828125,
+              "h": 0.04666666666666667
+            },
+            {
+              "x": 0.02734375,
+              "y": 0.36666666666666664,
+              "w": 0.88828125,
+              "h": 0.04777777777777778
+            },
+            {
+              "x": 0.92421875,
+              "y": 0.3655555555555556,
+              "w": 0.0484375,
+              "h": 0.04888888888888889
+            }
+          ],
+          "functionGuide": {
+            "title": "核對操作與結果",
+            "topicGroup": "sop-maker-desktop-auto",
+            "marks": [
+              {
+                "text": "展開批次核對",
+                "instruction": "確認前後畫面和操作結果相符。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.02734375,
+                  "y": 0.27111111111111114,
+                  "w": 0.9453125,
+                  "h": 0.024444444444444446
+                }
+              },
+              {
+                "text": "查看原圖",
+                "instruction": "逐組按查看，核對原圖與實際結果。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.92421875,
+                  "y": 0.30333333333333334,
+                  "w": 0.0484375,
+                  "h": 0.04888888888888889
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e7aa44e4720d86f3e86cea75a04050ddaa9eea952ec5672ce68921f9a6cc7c20",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e7aa44e4720d86f3e86cea75a04050ddaa9eea952ec5672ce68921f9a6cc7c20",
+            "essentialRegions": [
+              {
+                "x": 0.02734375,
+                "y": 0.27111111111111114,
+                "w": 0.9453125,
+                "h": 0.024444444444444446
+              },
+              {
+                "x": 0.92421875,
+                "y": 0.30333333333333334,
+                "w": 0.0484375,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.02734375,
+                "y": 0.3055555555555556,
+                "w": 0.88828125,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.02734375,
+                "y": 0.36666666666666664,
+                "w": 0.88828125,
+                "h": 0.04777777777777778
+              },
+              {
+                "x": 0.92421875,
+                "y": 0.3655555555555556,
+                "w": 0.0484375,
+                "h": 0.04888888888888889
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932",
+            "sourceReceiptSHA": "e7aa44e4720d86f3e86cea75a04050ddaa9eea952ec5672ce68921f9a6cc7c20",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.02734375,
+                "y": 0.3055555555555556,
+                "w": 0.88828125,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.02734375,
+                "y": 0.36666666666666664,
+                "w": 0.88828125,
+                "h": 0.04777777777777778
+              },
+              {
+                "x": 0.92421875,
+                "y": 0.3655555555555556,
+                "w": 0.0484375,
+                "h": 0.04888888888888889
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-004",
+          "rawFrames": [
+            {
+              "sha": "db1a6883196f54b781c012d682788145c9174cb5498ca94ca9e4295b4767b822",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.0171875,
+              "y": 0.43930555555555556,
+              "w": 0.965625,
+              "h": 0.024444444444444446
+            }
+          ],
+          "functionGuide": {
+            "title": "核對與編輯主題",
+            "topicGroup": "sop-maker-desktop-auto",
+            "marks": [
+              {
+                "text": "展開 SOP 主題",
+                "instruction": "可編輯已整理主題與圖文說明，再檢查原圖。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.0171875,
+                  "y": 0.43930555555555556,
+                  "w": 0.965625,
+                  "h": 0.024444444444444446
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e7aa44e4720d86f3e86cea75a04050ddaa9eea952ec5672ce68921f9a6cc7c20",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e7aa44e4720d86f3e86cea75a04050ddaa9eea952ec5672ce68921f9a6cc7c20",
+            "essentialRegions": [
+              {
+                "x": 0.0171875,
+                "y": 0.43930555555555556,
+                "w": 0.965625,
+                "h": 0.024444444444444446
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-009",
+          "rawFrames": [
+            {
+              "sha": "afd7ba533c6294c2f5aad04a055ab99a0ff07c4cd8630df2df5c6f3608ca4a47",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.02734375,
+              "y": 0.3977777777777778,
+              "w": 0.108984375,
+              "h": 0.051111111111111114
+            },
+            {
+              "x": 0.140234375,
+              "y": 0.40444444444444444,
+              "w": 0.108984375,
+              "h": 0.03777777777777778
+            },
+            {
+              "x": 0.1095703125,
+              "y": 0.3488888888888889,
+              "w": 0.05550537109375,
+              "h": 0.03777777777777778
+            }
+          ],
+          "functionGuide": {
+            "title": "合併或刪除多個步驟",
+            "topicGroup": "sop-maker-desktop-organize",
+            "marks": [
+              {
+                "text": "合併所選",
+                "instruction": "多選相關圖片後按合併成一步；各張原有紅框仍保留。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.02734375,
+                  "y": 0.3977777777777778,
+                  "w": 0.108984375,
+                  "h": 0.051111111111111114
+                }
+              },
+              {
+                "text": "批次刪除",
+                "instruction": "可一次刪除所選步驟。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.140234375,
+                  "y": 0.40444444444444444,
+                  "w": 0.108984375,
+                  "h": 0.03777777777777778
+                }
+              },
+              {
+                "text": "完成選取",
+                "instruction": "完成操作後退出多選。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.1095703125,
+                  "y": 0.3488888888888889,
+                  "w": 0.05550537109375,
+                  "h": 0.03777777777777778
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+            "essentialRegions": [
+              {
+                "x": 0.02734375,
+                "y": 0.3977777777777778,
+                "w": 0.108984375,
+                "h": 0.051111111111111114
+              },
+              {
+                "x": 0.140234375,
+                "y": 0.40444444444444444,
+                "w": 0.108984375,
+                "h": 0.03777777777777778
+              },
+              {
+                "x": 0.1095703125,
+                "y": 0.3488888888888889,
+                "w": 0.05550537109375,
+                "h": 0.03777777777777778
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-010",
+          "rawFrames": [
+            {
+              "sha": "bbf33862bfc2a74cb4ac2788226c24dc6383bdc7851d7d4f386abd11df3b5290",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.7453857421875,
+              "y": 0.3522222222222222,
+              "w": 0.081689453125,
+              "h": 0.03777777777777778
+            }
+          ],
+          "functionGuide": {
+            "title": "拆分已合併的圖片",
+            "topicGroup": "sop-maker-desktop-organize",
+            "marks": [
+              {
+                "text": "拆分圖片步驟",
+                "instruction": "若要分開操作，按拆分圖片步驟。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.7453857421875,
+                  "y": 0.3522222222222222,
+                  "w": 0.081689453125,
+                  "h": 0.03777777777777778
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+            "essentialRegions": [
+              {
+                "x": 0.7453857421875,
+                "y": 0.3522222222222222,
+                "w": 0.081689453125,
+                "h": 0.03777777777777778
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-011",
+          "rawFrames": [
+            {
+              "sha": "39c1062b41e8ecf333f54989cff557149dec4ec9f10df2b0a548dc117e537083",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.02734375,
+              "y": 0.3977777777777778,
+              "w": 0.221875,
+              "h": 0.21666666666666667
+            }
+          ],
+          "functionGuide": {
+            "title": "檢查拆分結果",
+            "topicGroup": "sop-maker-desktop-organize",
+            "marks": [
+              {
+                "text": "已拆為獨立步驟",
+                "instruction": "核對圖片已分成各自步驟，原圖仍保留。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.02734375,
+                  "y": 0.3977777777777778,
+                  "w": 0.221875,
+                  "h": 0.21666666666666667
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+            "essentialRegions": [
+              {
+                "x": 0.02734375,
+                "y": 0.3977777777777778,
+                "w": 0.221875,
+                "h": 0.21666666666666667
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-012",
+          "rawFrames": [
+            {
+              "sha": "7d69f5cd81a86cf9ef9dc44daa90c6ef8947c9d55c0451877b5e78c4a310294f",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.03359375,
+              "y": 0.43555555555555553,
+              "w": 0.01875,
+              "h": 0.03333333333333333
+            }
+          ],
+          "functionGuide": {
+            "title": "拖曳調整步驟順序",
+            "topicGroup": "sop-maker-desktop-organize",
+            "marks": [
+              {
+                "text": "拖曳步驟",
+                "instruction": "拖曳步驟前方的把手至需要的位置，確認排序與編號。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.03359375,
+                  "y": 0.43555555555555553,
+                  "w": 0.01875,
+                  "h": 0.03333333333333333
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+            "essentialRegions": [
+              {
+                "x": 0.03359375,
+                "y": 0.43555555555555553,
+                "w": 0.01875,
+                "h": 0.03333333333333333
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-013",
+          "rawFrames": [
+            {
+              "sha": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.30234375,
+              "y": 0.5172222222222222,
+              "w": 0.0734375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.38359375,
+              "y": 0.5172222222222222,
+              "w": 0.0734375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.3015625,
+              "y": 0.42333333333333334,
+              "w": 0.39609375,
+              "h": 0.08555555555555555
+            }
+          ],
+          "functionGuide": {
+            "title": "在指定處插入步驟",
+            "topicGroup": "sop-maker-desktop-organize",
+            "marks": [
+              {
+                "text": "插入圖片",
+                "instruction": "選擇插入圖片，放入真實操作照片或截圖。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.30234375,
+                  "y": 0.5172222222222222,
+                  "w": 0.0734375,
+                  "h": 0.04888888888888889
+                }
+              },
+              {
+                "text": "插入文字",
+                "instruction": "若只需提醒或補充文字，選插入文字。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.38359375,
+                  "y": 0.5172222222222222,
+                  "w": 0.0734375,
+                  "h": 0.04888888888888889
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+            "essentialRegions": [
+              {
+                "x": 0.30234375,
+                "y": 0.5172222222222222,
+                "w": 0.0734375,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.38359375,
+                "y": 0.5172222222222222,
+                "w": 0.0734375,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.3015625,
+                "y": 0.42333333333333334,
+                "w": 0.39609375,
+                "h": 0.08555555555555555
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8",
+            "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.3015625,
+                "y": 0.42333333333333334,
+                "w": 0.39609375,
+                "h": 0.08555555555555555
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-014",
+          "rawFrames": [
+            {
+              "sha": "04206e64bcad8c907a5087ed1fe12f06ce741ca09e1986b398d716b2d1592735",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.33515625,
+              "y": 0.34555555555555556,
+              "w": 0.5925537109375,
+              "h": 0.044444444444444446
+            },
+            {
+              "x": 0.27890625,
+              "y": 0.43222222222222223,
+              "w": 0.69375,
+              "h": 0.17777777777777778
+            }
+          ],
+          "functionGuide": {
+            "title": "編輯文字步驟",
+            "topicGroup": "sop-maker-desktop-organize",
+            "marks": [
+              {
+                "text": "步驟標題",
+                "instruction": "輸入簡短操作或結果標題。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.33515625,
+                  "y": 0.34555555555555556,
+                  "w": 0.5925537109375,
+                  "h": 0.044444444444444446
+                }
+              },
+              {
+                "text": "補充文字",
+                "instruction": "輸入必要的文字說明。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.27890625,
+                  "y": 0.43222222222222223,
+                  "w": 0.69375,
+                  "h": 0.17777777777777778
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+            "essentialRegions": [
+              {
+                "x": 0.33515625,
+                "y": 0.34555555555555556,
+                "w": 0.5925537109375,
+                "h": 0.044444444444444446
+              },
+              {
+                "x": 0.27890625,
+                "y": 0.43222222222222223,
+                "w": 0.69375,
+                "h": 0.17777777777777778
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-015",
+          "rawFrames": [
+            {
+              "sha": "3e9a43c167302c355a5d36f0ecb95a85877df6dca9a371831009eb26bbd10073",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.56328125,
+              "y": 0.49944444444444447,
+              "w": 0.0484375,
+              "h": 0.04888888888888889
+            }
+          ],
+          "functionGuide": {
+            "title": "還原誤刪的步驟",
+            "topicGroup": "sop-maker-desktop-organize",
+            "marks": [
+              {
+                "text": "還原步驟",
+                "instruction": "在已刪除列表選擇還原；永久刪除前先確認。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.56328125,
+                  "y": 0.49944444444444447,
+                  "w": 0.0484375,
+                  "h": 0.04888888888888889
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+            "essentialRegions": [
+              {
+                "x": 0.56328125,
+                "y": 0.49944444444444447,
+                "w": 0.0484375,
+                "h": 0.04888888888888889
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-016",
+          "rawFrames": [
+            {
+              "sha": "7f29dbce2ea99de706ecbfe2525b3f44ca2ed266084a41342c672916535efe1a",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.19730224609375,
+              "y": 0.34555555555555556,
+              "w": 0.05191650390625,
+              "h": 0.03777777777777778
+            }
+          ],
+          "functionGuide": {
+            "title": "確認還原結果",
+            "topicGroup": "sop-maker-desktop-organize",
+            "marks": [
+              {
+                "text": "已刪除數量",
+                "instruction": "還原後確認已刪除數量與步驟清單。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.19730224609375,
+                  "y": 0.34555555555555556,
+                  "w": 0.05191650390625,
+                  "h": 0.03777777777777778
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+            "essentialRegions": [
+              {
+                "x": 0.19730224609375,
+                "y": 0.34555555555555556,
+                "w": 0.05191650390625,
+                "h": 0.03777777777777778
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-017",
+          "rawFrames": [
+            {
+              "sha": "0950e743e18b91d1e8a71bacac8a4bbcc838daeb7d6cd87b843cebe5fe94a2fa",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.27890625,
+              "y": 0.8354513888888889,
+              "w": 0.69375,
+              "h": 0.06444444444444444
+            }
+          ],
+          "functionGuide": {
+            "title": "核對 PDF 原始文件",
+            "topicGroup": "sop-maker-desktop-pdf",
+            "marks": [
+              {
+                "text": "未核對 PDF 僅供參考",
+                "instruction": "尚未建立來源關聯的原文只保留為附錄，不當成已確認操作。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.27890625,
+                  "y": 0.8354513888888889,
+                  "w": 0.69375,
+                  "h": 0.06444444444444444
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "96757cb12ab8fe9508cbd25aed70fe5892014a11c0398a91e75d75afa3af5c59",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "96757cb12ab8fe9508cbd25aed70fe5892014a11c0398a91e75d75afa3af5c59",
+            "essentialRegions": [
+              {
+                "x": 0.27890625,
+                "y": 0.8354513888888889,
+                "w": 0.69375,
+                "h": 0.06444444444444444
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-018",
+          "rawFrames": [
+            {
+              "sha": "667f2fc742a8a8812856a48e447d511438969f4462e6be448da6b46f29a8775a",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.47396240234375,
+              "y": 0.03722222222222222,
+              "w": 0.15,
+              "h": 0.04666666666666667
+            },
+            {
+              "x": 0.8171875,
+              "y": 0.04833333333333333,
+              "w": 0.165625,
+              "h": 0.024444444444444446
+            },
+            {
+              "x": 0.63177490234375,
+              "y": 0.03611111111111111,
+              "w": 0.17760009765625,
+              "h": 0.04888888888888889
+            }
+          ],
+          "functionGuide": {
+            "title": "匯出可再編輯的 PowerPoint",
+            "topicGroup": "sop-maker-desktop-export",
+            "marks": [
+              {
+                "text": "選輸出格式",
+                "instruction": "使用下拉切換 PDF、HTML、Markdown ZIP、PowerPoint 或 Word。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.47396240234375,
+                  "y": 0.03722222222222222,
+                  "w": 0.15,
+                  "h": 0.04666666666666667
+                }
+              },
+              {
+                "text": "完整來源版",
+                "instruction": "勾選可回匯學習，保留可辨識的原圖與來源物件。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.8171875,
+                  "y": 0.04833333333333333,
+                  "w": 0.165625,
+                  "h": 0.024444444444444446
+                }
+              },
+              {
+                "text": "匯出 PowerPoint",
+                "instruction": "下載原生 PPTX，可在 PowerPoint 再編輯。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.63177490234375,
+                  "y": 0.03611111111111111,
+                  "w": 0.17760009765625,
+                  "h": 0.04888888888888889
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e97a63634673311dc6a402d7235501851e0770f2075af17b00b3c9a7b2667e0e",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e97a63634673311dc6a402d7235501851e0770f2075af17b00b3c9a7b2667e0e",
+            "essentialRegions": [
+              {
+                "x": 0.47396240234375,
+                "y": 0.03722222222222222,
+                "w": 0.15,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.8171875,
+                "y": 0.04833333333333333,
+                "w": 0.165625,
+                "h": 0.024444444444444446
+              },
+              {
+                "x": 0.63177490234375,
+                "y": 0.03611111111111111,
+                "w": 0.17760009765625,
+                "h": 0.04888888888888889
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-019",
+          "rawFrames": [
+            {
+              "sha": "2a85229f5f5c8b7ce61ee17bae91ccb0765ef2460fed19939c4c31f635162e28",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.5072265625,
+              "y": 0.03722222222222222,
+              "w": 0.15,
+              "h": 0.04666666666666667
+            },
+            {
+              "x": 0.6650390625,
+              "y": 0.03611111111111111,
+              "w": 0.1443359375,
+              "h": 0.04888888888888889
+            }
+          ],
+          "functionGuide": {
+            "title": "匯出可再編輯的 Word",
+            "topicGroup": "sop-maker-desktop-export",
+            "marks": [
+              {
+                "text": "選 Word",
+                "instruction": "若要使用 Word 編輯，切換 Word（DOCX）。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.5072265625,
+                  "y": 0.03722222222222222,
+                  "w": 0.15,
+                  "h": 0.04666666666666667
+                }
+              },
+              {
+                "text": "匯出 Word",
+                "instruction": "下載原生 DOCX；若要回匯修訂仍勾選完整來源版。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.6650390625,
+                  "y": 0.03611111111111111,
+                  "w": 0.1443359375,
+                  "h": 0.04888888888888889
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e97a63634673311dc6a402d7235501851e0770f2075af17b00b3c9a7b2667e0e",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e97a63634673311dc6a402d7235501851e0770f2075af17b00b3c9a7b2667e0e",
+            "essentialRegions": [
+              {
+                "x": 0.5072265625,
+                "y": 0.03722222222222222,
+                "w": 0.15,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.6650390625,
+                "y": 0.03611111111111111,
+                "w": 0.1443359375,
+                "h": 0.04888888888888889
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-020",
+          "rawFrames": [
+            {
+              "sha": "b3012d07227fd38a4e02bdf13db9f1f5e0286608119a7d44cb8a4f6de6009bc9",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.0296875,
+              "y": 0.71546875,
+              "w": 0.20875244140625,
+              "h": 0.04888888888888889
+            }
+          ],
+          "functionGuide": {
+            "title": "匯回修訂的 Office 檔",
+            "topicGroup": "sop-maker-desktop-reimport",
+            "marks": [
+              {
+                "text": "匯回修訂 SOP",
+                "instruction": "從頁面下方選匯回修訂 SOP，選擇完整來源版 PPTX 或 DOCX。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.0296875,
+                  "y": 0.71546875,
+                  "w": 0.20875244140625,
+                  "h": 0.04888888888888889
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e97a63634673311dc6a402d7235501851e0770f2075af17b00b3c9a7b2667e0e",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e97a63634673311dc6a402d7235501851e0770f2075af17b00b3c9a7b2667e0e",
+            "essentialRegions": [
+              {
+                "x": 0.0296875,
+                "y": 0.71546875,
+                "w": 0.20875244140625,
+                "h": 0.04888888888888889
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-021",
+          "rawFrames": [
+            {
+              "sha": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.303125,
+              "y": 0.5611111111111111,
+              "w": 0.39453125,
+              "h": 0.11222222222222222
+            },
+            {
+              "x": 0.3890625,
+              "y": 0.495,
+              "w": 0.1109375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.3015625,
+              "y": 0.29555555555555557,
+              "w": 0.396875,
+              "h": 0.19555555555555557
+            }
+          ],
+          "functionGuide": {
+            "title": "核對修訂並確認學習",
+            "topicGroup": "sop-maker-desktop-reimport",
+            "marks": [
+              {
+                "text": "核對修訂內容",
+                "instruction": "先閱讀修訂前後與來源是否相符。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.303125,
+                  "y": 0.5611111111111111,
+                  "w": 0.39453125,
+                  "h": 0.11222222222222222
+                }
+              },
+              {
+                "text": "確認套用並記住",
+                "instruction": "核對來源相同的可確認修訂後，才按確認套用並記住；不確定就不要套用。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.3890625,
+                  "y": 0.495,
+                  "w": 0.1109375,
+                  "h": 0.04888888888888889
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e97a63634673311dc6a402d7235501851e0770f2075af17b00b3c9a7b2667e0e",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e97a63634673311dc6a402d7235501851e0770f2075af17b00b3c9a7b2667e0e",
+            "essentialRegions": [
+              {
+                "x": 0.303125,
+                "y": 0.5611111111111111,
+                "w": 0.39453125,
+                "h": 0.11222222222222222
+              },
+              {
+                "x": 0.3890625,
+                "y": 0.495,
+                "w": 0.1109375,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.3015625,
+                "y": 0.29555555555555557,
+                "w": 0.396875,
+                "h": 0.19555555555555557
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef",
+            "sourceReceiptSHA": "e97a63634673311dc6a402d7235501851e0770f2075af17b00b3c9a7b2667e0e",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.3015625,
+                "y": 0.29555555555555557,
+                "w": 0.396875,
+                "h": 0.19555555555555557
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-022",
+          "rawFrames": [
+            {
+              "sha": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.2921875,
+              "y": 0.4771875,
+              "w": 0.6671875,
+              "h": 0.06444444444444444
+            },
+            {
+              "x": 0.2921875,
+              "y": 0.5907291666666666,
+              "w": 0.6671875,
+              "h": 0.06444444444444444
+            },
+            {
+              "x": 0.2921875,
+              "y": 0.6673958333333333,
+              "w": 0.0859375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.2921875,
+              "y": 0.3888888888888889,
+              "w": 0.6671875,
+              "h": 0.08
+            },
+            {
+              "x": 0.2921875,
+              "y": 0.5433333333333333,
+              "w": 0.6671875,
+              "h": 0.03777777777777778
+            }
+          ],
+          "functionGuide": {
+            "title": "確認操作與實際結果",
+            "topicGroup": "sop-maker-desktop-memory",
+            "marks": [
+              {
+                "text": "填寫操作／用途",
+                "instruction": "輸入前張圖真實發生的操作。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.2921875,
+                  "y": 0.4771875,
+                  "w": 0.6671875,
+                  "h": 0.06444444444444444
+                }
+              },
+              {
+                "text": "填寫實際結果",
+                "instruction": "輸入後張圖真正顯示的結果或注意事項。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.2921875,
+                  "y": 0.5907291666666666,
+                  "w": 0.6671875,
+                  "h": 0.06444444444444444
+                }
+              },
+              {
+                "text": "確認並記住",
+                "instruction": "核對操作與結果都正確才確認；保留本機案例。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.2921875,
+                  "y": 0.6673958333333333,
+                  "w": 0.0859375,
+                  "h": 0.04888888888888889
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+            "essentialRegions": [
+              {
+                "x": 0.2921875,
+                "y": 0.4771875,
+                "w": 0.6671875,
+                "h": 0.06444444444444444
+              },
+              {
+                "x": 0.2921875,
+                "y": 0.5907291666666666,
+                "w": 0.6671875,
+                "h": 0.06444444444444444
+              },
+              {
+                "x": 0.2921875,
+                "y": 0.6673958333333333,
+                "w": 0.0859375,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.2921875,
+                "y": 0.3888888888888889,
+                "w": 0.6671875,
+                "h": 0.08
+              },
+              {
+                "x": 0.2921875,
+                "y": 0.5433333333333333,
+                "w": 0.6671875,
+                "h": 0.03777777777777778
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0",
+            "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.2921875,
+                "y": 0.3888888888888889,
+                "w": 0.6671875,
+                "h": 0.08
+              },
+              {
+                "x": 0.2921875,
+                "y": 0.5433333333333333,
+                "w": 0.6671875,
+                "h": 0.03777777777777778
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-023",
+          "rawFrames": [
+            {
+              "sha": "65172330552879de0c67d9220a0818e2ac2f148d69f874f520be1c24aefb5ac3",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.2921875,
+              "y": 0.41586805555555556,
+              "w": 0.6671875,
+              "h": 0.024444444444444446
+            }
+          ],
+          "functionGuide": {
+            "title": "確認本機已記住",
+            "topicGroup": "sop-maker-desktop-memory",
+            "marks": [
+              {
+                "text": "已記住的版本",
+                "instruction": "核對本機已記住及版本；錯誤案例可日後撤銷。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.2921875,
+                  "y": 0.41586805555555556,
+                  "w": 0.6671875,
+                  "h": 0.024444444444444446
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+            "essentialRegions": [
+              {
+                "x": 0.2921875,
+                "y": 0.41586805555555556,
+                "w": 0.6671875,
+                "h": 0.024444444444444446
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-024",
+          "rawFrames": [
+            {
+              "sha": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.03046875,
+              "y": 0.5873958333333333,
+              "w": 0.081689453125,
+              "h": 0.03777777777777778
+            },
+            {
+              "x": 0.118408203125,
+              "y": 0.5873958333333333,
+              "w": 0.081689453125,
+              "h": 0.03777777777777778
+            },
+            {
+              "x": 0.03046875,
+              "y": 0.5344444444444445,
+              "w": 0.34375,
+              "h": 0.044444444444444446
+            },
+            {
+              "x": 0.03046875,
+              "y": 0.64,
+              "w": 0.62890625,
+              "h": 0.12666666666666668
+            }
+          ],
+          "functionGuide": {
+            "title": "管理本機與內建知識",
+            "topicGroup": "sop-maker-desktop-library",
+            "marks": [
+              {
+                "text": "本機個人案例",
+                "instruction": "查找自己確認的案例，可檢查來源與版本。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.03046875,
+                  "y": 0.5873958333333333,
+                  "w": 0.081689453125,
+                  "h": 0.03777777777777778
+                }
+              },
+              {
+                "text": "內建共用知識",
+                "instruction": "切換查閱內建已確認的共用知識。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.118408203125,
+                  "y": 0.5873958333333333,
+                  "w": 0.081689453125,
+                  "h": 0.03777777777777778
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+            "essentialRegions": [
+              {
+                "x": 0.03046875,
+                "y": 0.5873958333333333,
+                "w": 0.081689453125,
+                "h": 0.03777777777777778
+              },
+              {
+                "x": 0.118408203125,
+                "y": 0.5873958333333333,
+                "w": 0.081689453125,
+                "h": 0.03777777777777778
+              },
+              {
+                "x": 0.03046875,
+                "y": 0.5344444444444445,
+                "w": 0.34375,
+                "h": 0.044444444444444446
+              },
+              {
+                "x": 0.03046875,
+                "y": 0.64,
+                "w": 0.62890625,
+                "h": 0.12666666666666668
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77",
+            "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.03046875,
+                "y": 0.5344444444444445,
+                "w": 0.34375,
+                "h": 0.044444444444444446
+              },
+              {
+                "x": 0.03046875,
+                "y": 0.64,
+                "w": 0.62890625,
+                "h": 0.12666666666666668
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-025",
+          "rawFrames": [
+            {
+              "sha": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.0296875,
+              "y": 0.9067013888888888,
+              "w": 0.11361083984375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.14798583984375,
+              "y": 0.9067013888888888,
+              "w": 0.08558349609375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.02734375,
+              "y": 0.82,
+              "w": 0.94140625,
+              "h": 0.07222222222222222
+            }
+          ],
+          "functionGuide": {
+            "title": "備份與還原本機資料",
+            "topicGroup": "sop-maker-desktop-backup",
+            "marks": [
+              {
+                "text": "下載完整 JSON",
+                "instruction": "下載本機完整備份，方便日後或另一裝置匯入。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.0296875,
+                  "y": 0.9067013888888888,
+                  "w": 0.11361083984375,
+                  "h": 0.04888888888888889
+                }
+              },
+              {
+                "text": "匯入 JSON",
+                "instruction": "選擇原先下載的 JSON 完整備份。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.14798583984375,
+                  "y": 0.9067013888888888,
+                  "w": 0.08558349609375,
+                  "h": 0.04888888888888889
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+            "essentialRegions": [
+              {
+                "x": 0.0296875,
+                "y": 0.9067013888888888,
+                "w": 0.11361083984375,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.14798583984375,
+                "y": 0.9067013888888888,
+                "w": 0.08558349609375,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.02734375,
+                "y": 0.82,
+                "w": 0.94140625,
+                "h": 0.07222222222222222
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b",
+            "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.02734375,
+                "y": 0.82,
+                "w": 0.94140625,
+                "h": 0.07222222222222222
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-026",
+          "rawFrames": [
+            {
+              "sha": "cd06827c525ed5bdd320792efa8b3b3d60bdb208eebb570892dca52673fa63c4",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.03046875,
+              "y": 0.41739583333333335,
+              "w": 0.9390625,
+              "h": 0.024444444444444446
+            }
+          ],
+          "functionGuide": {
+            "title": "核對已還原的資料",
+            "topicGroup": "sop-maker-desktop-backup",
+            "marks": [
+              {
+                "text": "核對本機案例",
+                "instruction": "匯入後查看知識庫及原有資料是否已還原。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.03046875,
+                  "y": 0.41739583333333335,
+                  "w": 0.9390625,
+                  "h": 0.024444444444444446
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+            "essentialRegions": [
+              {
+                "x": 0.03046875,
+                "y": 0.41739583333333335,
+                "w": 0.9390625,
+                "h": 0.024444444444444446
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-027",
+          "rawFrames": [
+            {
+              "sha": "de16239bf367daa4dc24efa0062e7bdc65bc67cd75c84ad974735e82e9212972",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.26328125,
+              "y": 0.15777777777777777,
+              "w": 0.328125,
+              "h": 0.044444444444444446
+            },
+            {
+              "x": 0.66328125,
+              "y": 0.15555555555555556,
+              "w": 0.0734375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.26328125,
+              "y": 0.2677777777777778,
+              "w": 0.4734375,
+              "h": 0.09444444444444444
+            }
+          ],
+          "functionGuide": {
+            "title": "查詢或匯入詞庫",
+            "topicGroup": "sop-maker-desktop-lexicon",
+            "marks": [
+              {
+                "text": "輸入關鍵詞",
+                "instruction": "開啟詞庫後搜尋術語，例如 Wafer。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.26328125,
+                  "y": 0.15777777777777777,
+                  "w": 0.328125,
+                  "h": 0.044444444444444446
+                }
+              },
+              {
+                "text": "匯入詞庫",
+                "instruction": "有已核對的自訂詞庫可從此匯入。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.66328125,
+                  "y": 0.15555555555555556,
+                  "w": 0.0734375,
+                  "h": 0.04888888888888889
+                }
+              },
+              {
+                "text": "查閱實際詞義",
+                "instruction": "確認 wafer 對應晶圓及適用範圍。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.26328125,
+                  "y": 0.2677777777777778,
+                  "w": 0.4734375,
+                  "h": 0.09444444444444444
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "96757cb12ab8fe9508cbd25aed70fe5892014a11c0398a91e75d75afa3af5c59",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "96757cb12ab8fe9508cbd25aed70fe5892014a11c0398a91e75d75afa3af5c59",
+            "essentialRegions": [
+              {
+                "x": 0.26328125,
+                "y": 0.15777777777777777,
+                "w": 0.328125,
+                "h": 0.044444444444444446
+              },
+              {
+                "x": 0.66328125,
+                "y": 0.15555555555555556,
+                "w": 0.0734375,
+                "h": 0.04888888888888889
+              },
+              {
+                "x": 0.26328125,
+                "y": 0.2677777777777778,
+                "w": 0.4734375,
+                "h": 0.09444444444444444
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-028",
+          "rawFrames": [
+            {
+              "sha": "ee7745dbdaa226441f4cd2a4d1693ae30046b421b9e4b51b80a97c28036f3680",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.0203125,
+              "y": 0.32555555555555554,
+              "w": 0.9625,
+              "h": 0.022222222222222223
+            },
+            {
+              "x": 0.46258544921875,
+              "y": 0.37333333333333335,
+              "w": 0.0800537109375,
+              "h": 0.04666666666666667
+            },
+            {
+              "x": 0.0203125,
+              "y": 0.42333333333333334,
+              "w": 0.17763671875,
+              "h": 0.04666666666666667
+            }
+          ],
+          "functionGuide": {
+            "title": "選用 AI 與已核對來源",
+            "topicGroup": "sop-maker-desktop-optional",
+            "marks": [
+              {
+                "text": "確認本機能力",
+                "instruction": "頁面會顯示本機視覺模型實際狀態，未合格不自動下載。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.0203125,
+                  "y": 0.32555555555555554,
+                  "w": 0.9625,
+                  "h": 0.022222222222222223
+                }
+              },
+              {
+                "text": "選用自有私有 AI",
+                "instruction": "只有自己已有可用私有 AI 主機時才填地址並連接，非必做。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.46258544921875,
+                  "y": 0.37333333333333335,
+                  "w": 0.0800537109375,
+                  "h": 0.04666666666666667
+                }
+              },
+              {
+                "text": "匯入已核對圖文關聯",
+                "instruction": "已有核對過的原廠或 SOP 圖片關聯才匯入。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.0203125,
+                  "y": 0.42333333333333334,
+                  "w": 0.17763671875,
+                  "h": 0.04666666666666667
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "96757cb12ab8fe9508cbd25aed70fe5892014a11c0398a91e75d75afa3af5c59",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "96757cb12ab8fe9508cbd25aed70fe5892014a11c0398a91e75d75afa3af5c59",
+            "essentialRegions": [
+              {
+                "x": 0.0203125,
+                "y": 0.32555555555555554,
+                "w": 0.9625,
+                "h": 0.022222222222222223
+              },
+              {
+                "x": 0.46258544921875,
+                "y": 0.37333333333333335,
+                "w": 0.0800537109375,
+                "h": 0.04666666666666667
+              },
+              {
+                "x": 0.0203125,
+                "y": 0.42333333333333334,
+                "w": 0.17763671875,
+                "h": 0.04666666666666667
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-desktop-029",
+          "rawFrames": [
+            {
+              "sha": "1b64682368d3bcc82bc15a2427eec6866369b09c51dd9852fa980958f04938fb",
+              "width": 1280,
+              "height": 900
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.02265625,
+              "y": 0.2922222222222222,
+              "w": 0.09869384765625,
+              "h": 0.04666666666666667
+            }
+          ],
+          "functionGuide": {
+            "title": "選用補拍截圖",
+            "topicGroup": "sop-maker-desktop-optional",
+            "marks": [
+              {
+                "text": "選取螢幕／視窗",
+                "instruction": "可用時選取畫面或視窗補拍；手機若不支援，直接使用手機截圖後匯入。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.02265625,
+                  "y": 0.2922222222222222,
+                  "w": 0.09869384765625,
+                  "h": 0.04666666666666667
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "96757cb12ab8fe9508cbd25aed70fe5892014a11c0398a91e75d75afa3af5c59",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "96757cb12ab8fe9508cbd25aed70fe5892014a11c0398a91e75d75afa3af5c59",
+            "essentialRegions": [
+              {
+                "x": 0.02265625,
+                "y": 0.2922222222222222,
+                "w": 0.09869384765625,
+                "h": 0.04666666666666667
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "sop-maker-full-desktop-formal-current-ui-artifact",
+      "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+      "sourceSHA": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+      "sourceMode": "formal-current-ui-artifact",
+      "formalSourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "sop-maker-desktop-005",
+          "rawFrames": [
+            {
+              "sha": "c63faf26f69fb4d529a4e7ce00f0a3946cd784bad67c6a39da4a44763fe8a612",
+              "width": 914,
+              "height": 1040
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.014223194748358862,
+              "y": 0.0625,
+              "w": 0.06783369803063458,
+              "h": 0.041346153846153845
+            },
+            {
+              "x": 0.06345733041575492,
+              "y": 0.7807692307692308,
+              "w": 0.7275711159737418,
+              "h": 0.038461538461538464
+            },
+            {
+              "x": 0.014223194748358862,
+              "y": 0.9192307692307692,
+              "w": 0.9715536105032823,
+              "h": 0.06153846153846154
+            },
+            {
+              "x": 0.03282275711159737,
+              "y": 0.17884615384615385,
+              "w": 0.850109409190372,
+              "h": 0.08653846153846154
+            },
+            {
+              "x": 0.03282275711159737,
+              "y": 0.225,
+              "w": 0.18490153172866522,
+              "h": 0.04038461538461539
+            }
+          ],
+          "functionGuide": {
+            "title": "手動紅框與圖內說明",
+            "topicGroup": "sop-maker-desktop-manual-marks",
+            "marks": [
+              {
+                "text": "選紅框",
+                "instruction": "選紅框，在原圖對準要記錄的操作目標拖曳框選。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.014223194748358862,
+                  "y": 0.0625,
+                  "w": 0.06783369803063458,
+                  "h": 0.041346153846153845
+                }
+              },
+              {
+                "text": "各別輸入註解",
+                "instruction": "每個紅框有獨立文字；在對應的圖內註解輸入簡短操作。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.06345733041575492,
+                  "y": 0.7807692307692308,
+                  "w": 0.7275711159737418,
+                  "h": 0.038461538461538464
+                }
+              },
+              {
+                "text": "原補充說明",
+                "instruction": "同一張圖若還有必要條件或注意事項，可在原補充說明輸入。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.014223194748358862,
+                  "y": 0.9192307692307692,
+                  "w": 0.9715536105032823,
+                  "h": 0.06153846153846154
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-ui-artifact",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "essentialRegions": [
+              {
+                "x": 0.014223194748358862,
+                "y": 0.0625,
+                "w": 0.06783369803063458,
+                "h": 0.041346153846153845
+              },
+              {
+                "x": 0.06345733041575492,
+                "y": 0.7807692307692308,
+                "w": 0.7275711159737418,
+                "h": 0.038461538461538464
+              },
+              {
+                "x": 0.014223194748358862,
+                "y": 0.9192307692307692,
+                "w": 0.9715536105032823,
+                "h": 0.06153846153846154
+              },
+              {
+                "x": 0.03282275711159737,
+                "y": 0.17884615384615385,
+                "w": 0.850109409190372,
+                "h": 0.08653846153846154
+              },
+              {
+                "x": 0.03282275711159737,
+                "y": 0.225,
+                "w": 0.18490153172866522,
+                "h": 0.04038461538461539
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "c63faf26f69fb4d529a4e7ce00f0a3946cd784bad67c6a39da4a44763fe8a612",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.03282275711159737,
+                "y": 0.17884615384615385,
+                "w": 0.850109409190372,
+                "h": 0.08653846153846154
+              },
+              {
+                "x": 0.03282275711159737,
+                "y": 0.225,
+                "w": 0.18490153172866522,
+                "h": 0.04038461538461539
+              }
+            ]
+          },
+          "sourceCropProof": {
+            "originalSHA": "aea9bc6d273901b0961542b0f7a5befa0d18e06e9a41b3a6e1e442518526b160",
+            "derivedSHA": "c63faf26f69fb4d529a4e7ce00f0a3946cd784bad67c6a39da4a44763fe8a612",
+            "rect": {
+              "x": 344,
+              "y": 298,
+              "w": 914,
+              "h": 1040
+            },
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633"
+          }
+        },
+        {
+          "id": "sop-maker-desktop-006",
+          "rawFrames": [
+            {
+              "sha": "b19a6a90f6ef40ea9aca7d27a779968cd67c39949208d11e40db57d17428d814",
+              "width": 914,
+              "height": 1116
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09299781181619256,
+              "y": 0.05824372759856631,
+              "w": 0.06783369803063458,
+              "h": 0.03853046594982079
+            },
+            {
+              "x": 0.17177242888402625,
+              "y": 0.05824372759856631,
+              "w": 0.06783369803063458,
+              "h": 0.03853046594982079
+            },
+            {
+              "x": 0.43544857768052514,
+              "y": 0.757168458781362,
+              "w": 0.2275711159737418,
+              "h": 0.027777777777777776
+            },
+            {
+              "x": 0.01312910284463895,
+              "y": 0.7974910394265233,
+              "w": 0.25601750547045954,
+              "h": 0.02867383512544803
+            },
+            {
+              "x": 0.2013129102844639,
+              "y": 0.2589605734767025,
+              "w": 0.6017505470459519,
+              "h": 0.20878136200716846
+            },
+            {
+              "x": 0.6706783369803063,
+              "y": 0.7562724014336918,
+              "w": 0.2100656455142232,
+              "h": 0.03225806451612903
+            }
+          ],
+          "functionGuide": {
+            "title": "圓框、箭頭與標記大小",
+            "topicGroup": "sop-maker-desktop-manual-marks",
+            "marks": [
+              {
+                "text": "圓框",
+                "instruction": "需要圈出區域時選圓框，再拖曳範例區域。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.09299781181619256,
+                  "y": 0.05824372759856631,
+                  "w": 0.06783369803063458,
+                  "h": 0.03853046594982079
+                }
+              },
+              {
+                "text": "箭頭",
+                "instruction": "選箭頭後拖曳起終點，方向對準要指出的目標。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.17177242888402625,
+                  "y": 0.05824372759856631,
+                  "w": 0.06783369803063458,
+                  "h": 0.03853046594982079
+                }
+              },
+              {
+                "text": "線條粗細",
+                "instruction": "選中一筆標記後可獨立調整線條粗細；範例圓框為 8。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.43544857768052514,
+                  "y": 0.757168458781362,
+                  "w": 0.2275711159737418,
+                  "h": 0.027777777777777776
+                }
+              },
+              {
+                "text": "文字大小",
+                "instruction": "選中有文字的註解就可調整其文字大小；依原圖實際閱讀調整。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.01312910284463895,
+                  "y": 0.7974910394265233,
+                  "w": 0.25601750547045954,
+                  "h": 0.02867383512544803
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-ui-artifact",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "essentialRegions": [
+              {
+                "x": 0.09299781181619256,
+                "y": 0.05824372759856631,
+                "w": 0.06783369803063458,
+                "h": 0.03853046594982079
+              },
+              {
+                "x": 0.17177242888402625,
+                "y": 0.05824372759856631,
+                "w": 0.06783369803063458,
+                "h": 0.03853046594982079
+              },
+              {
+                "x": 0.43544857768052514,
+                "y": 0.757168458781362,
+                "w": 0.2275711159737418,
+                "h": 0.027777777777777776
+              },
+              {
+                "x": 0.01312910284463895,
+                "y": 0.7974910394265233,
+                "w": 0.25601750547045954,
+                "h": 0.02867383512544803
+              },
+              {
+                "x": 0.2013129102844639,
+                "y": 0.2589605734767025,
+                "w": 0.6017505470459519,
+                "h": 0.20878136200716846
+              },
+              {
+                "x": 0.6706783369803063,
+                "y": 0.7562724014336918,
+                "w": 0.2100656455142232,
+                "h": 0.03225806451612903
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "b19a6a90f6ef40ea9aca7d27a779968cd67c39949208d11e40db57d17428d814",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.2013129102844639,
+                "y": 0.2589605734767025,
+                "w": 0.6017505470459519,
+                "h": 0.20878136200716846
+              },
+              {
+                "x": 0.6706783369803063,
+                "y": 0.7562724014336918,
+                "w": 0.2100656455142232,
+                "h": 0.03225806451612903
+              }
+            ]
+          },
+          "sourceCropProof": {
+            "originalSHA": "0ebd5c6226d38e1f6b647f784c0996eb8ff332f379aecec0ccbc9d60cbe5db41",
+            "derivedSHA": "b19a6a90f6ef40ea9aca7d27a779968cd67c39949208d11e40db57d17428d814",
+            "rect": {
+              "x": 344,
+              "y": 298,
+              "w": 914,
+              "h": 1116
+            },
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633"
+          }
+        },
+        {
+          "id": "sop-maker-desktop-007",
+          "rawFrames": [
+            {
+              "sha": "7cbdb7fb63d6c5721f96cfb96d9fcbcd55afbe76166744ebaf7b9b4a3acd51d0",
+              "width": 914,
+              "height": 357
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.19693654266958424,
+              "y": 0.022408963585434174,
+              "w": 0.09846827133479212,
+              "h": 0.09243697478991597
+            },
+            {
+              "x": 0.3074398249452954,
+              "y": 0.025210084033613446,
+              "w": 0.11597374179431072,
+              "h": 0.08683473389355742
+            },
+            {
+              "x": 0.4387308533916849,
+              "y": 0.025210084033613446,
+              "w": 0.20350109409190373,
+              "h": 0.08683473389355742
+            },
+            {
+              "x": 0.799781181619256,
+              "y": 0.3277310924369748,
+              "w": 0.08424507658643327,
+              "h": 0.09803921568627451
+            },
+            {
+              "x": 0.012035010940919038,
+              "y": 0.12605042016806722,
+              "w": 0.6673960612691466,
+              "h": 0.08683473389355742
+            },
+            {
+              "x": 0.016411378555798686,
+              "y": 0.4649859943977591,
+              "w": 0.7647702407002188,
+              "h": 0.4649859943977591
+            }
+          ],
+          "functionGuide": {
+            "title": "調整標記順序、編號與顯示",
+            "topicGroup": "sop-maker-desktop-manual-marks",
+            "marks": [
+              {
+                "text": "註解順序",
+                "instruction": "選中一筆註解後可改順序；自動編號隨目前順序。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.19693654266958424,
+                  "y": 0.022408963585434174,
+                  "w": 0.09846827133479212,
+                  "h": 0.09243697478991597
+                }
+              },
+              {
+                "text": "編號方式",
+                "instruction": "可用自動、自訂編號或不顯示編號；不影響其他各筆。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.3074398249452954,
+                  "y": 0.025210084033613446,
+                  "w": 0.11597374179431072,
+                  "h": 0.08683473389355742
+                }
+              },
+              {
+                "text": "個別顯示",
+                "instruction": "圖形、註解可分開顯示；範例保留文字但隱藏選中圖形。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.4387308533916849,
+                  "y": 0.025210084033613446,
+                  "w": 0.20350109409190373,
+                  "h": 0.08683473389355742
+                }
+              },
+              {
+                "text": "自動移位",
+                "instruction": "若紅字遮住重要內容，拖移至易讀位置或按自動移位，再核對。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.799781181619256,
+                  "y": 0.3277310924369748,
+                  "w": 0.08424507658643327,
+                  "h": 0.09803921568627451
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-ui-artifact",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "essentialRegions": [
+              {
+                "x": 0.19693654266958424,
+                "y": 0.022408963585434174,
+                "w": 0.09846827133479212,
+                "h": 0.09243697478991597
+              },
+              {
+                "x": 0.3074398249452954,
+                "y": 0.025210084033613446,
+                "w": 0.11597374179431072,
+                "h": 0.08683473389355742
+              },
+              {
+                "x": 0.4387308533916849,
+                "y": 0.025210084033613446,
+                "w": 0.20350109409190373,
+                "h": 0.08683473389355742
+              },
+              {
+                "x": 0.799781181619256,
+                "y": 0.3277310924369748,
+                "w": 0.08424507658643327,
+                "h": 0.09803921568627451
+              },
+              {
+                "x": 0.012035010940919038,
+                "y": 0.12605042016806722,
+                "w": 0.6673960612691466,
+                "h": 0.08683473389355742
+              },
+              {
+                "x": 0.016411378555798686,
+                "y": 0.4649859943977591,
+                "w": 0.7647702407002188,
+                "h": 0.4649859943977591
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "7cbdb7fb63d6c5721f96cfb96d9fcbcd55afbe76166744ebaf7b9b4a3acd51d0",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.012035010940919038,
+                "y": 0.12605042016806722,
+                "w": 0.6673960612691466,
+                "h": 0.08683473389355742
+              },
+              {
+                "x": 0.016411378555798686,
+                "y": 0.4649859943977591,
+                "w": 0.7647702407002188,
+                "h": 0.4649859943977591
+              }
+            ]
+          },
+          "sourceCropProof": {
+            "originalSHA": "cdc1a86728ea4d3d4df763630cb7238bb308406f8dcf604ff0a0ad7af4c3ddb5",
+            "derivedSHA": "7cbdb7fb63d6c5721f96cfb96d9fcbcd55afbe76166744ebaf7b9b4a3acd51d0",
+            "rect": {
+              "x": 344,
+              "y": 1135,
+              "w": 914,
+              "h": 357
+            },
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633"
+          }
+        },
+        {
+          "id": "sop-maker-desktop-corrected-9294f4cc8263cdbf",
+          "rawFrames": [
+            {
+              "sha": "9294f4cc8263cdbfde593c2d9648c5995a4930b3b02401bd8d73fc0d65125fb6",
+              "width": 534,
+              "height": 300
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.4307116104868914,
+              "y": 0.23333333333333334,
+              "w": 0.1404494382022472,
+              "h": 0.11333333333333333
+            },
+            {
+              "x": 0.04868913857677903,
+              "y": 0.5466666666666666,
+              "w": 0.6647940074906367,
+              "h": 0.14333333333333334
+            }
+          ],
+          "functionGuide": {
+            "title": "辨識截圖與原圖的候選標記",
+            "topicGroup": "sop-maker-desktop-ocr",
+            "marks": [
+              {
+                "text": "辨識截圖",
+                "instruction": "需要辨識畫面文字時按辨識截圖；辨識結果是待核對候選。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.4307116104868914,
+                  "y": 0.23333333333333334,
+                  "w": 0.1404494382022472,
+                  "h": 0.11333333333333333
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-ui-artifact",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "essentialRegions": [
+              {
+                "x": 0.4307116104868914,
+                "y": 0.23333333333333334,
+                "w": 0.1404494382022472,
+                "h": 0.11333333333333333
+              },
+              {
+                "x": 0.04868913857677903,
+                "y": 0.5466666666666666,
+                "w": 0.6647940074906367,
+                "h": 0.14333333333333334
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "9294f4cc8263cdbfde593c2d9648c5995a4930b3b02401bd8d73fc0d65125fb6",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.04868913857677903,
+                "y": 0.5466666666666666,
+                "w": 0.6647940074906367,
+                "h": 0.14333333333333334
+              }
+            ]
+          },
+          "sourceCropProof": {
+            "originalSHA": "860690d26f21351eebd2a4c0409e4bb3286571cf2538a99f48aafc1ad7ca6c64",
+            "derivedSHA": "9294f4cc8263cdbfde593c2d9648c5995a4930b3b02401bd8d73fc0d65125fb6",
+            "rect": {
+              "x": 344,
+              "y": 290,
+              "w": 534,
+              "h": 300
+            },
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633"
+          }
+        },
+        {
+          "id": "sop-maker-desktop-corrected-3860d6728f7b2e8e",
+          "rawFrames": [
+            {
+              "sha": "3860d6728f7b2e8ea8930e4c23ade5d3d9158c55c7afa0a5bf6ac0977e0979a4",
+              "width": 534,
+              "height": 362
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.6666666666666666,
+              "y": 0.20718232044198895,
+              "w": 0.1441947565543071,
+              "h": 0.09392265193370165
+            },
+            {
+              "x": 0.10861423220973783,
+              "y": 0.8121546961325967,
+              "w": 0.5337078651685393,
+              "h": 0.11049723756906077
+            },
+            {
+              "x": 0.0449438202247191,
+              "y": 0.06353591160220995,
+              "w": 0.8726591760299626,
+              "h": 0.1132596685082873
+            }
+          ],
+          "functionGuide": {
+            "title": "核對候選與草稿註解",
+            "topicGroup": "sop-maker-desktop-ocr",
+            "marks": [
+              {
+                "text": "選擇候選",
+                "instruction": "從已辨識文字選實際目標，例如 Apply 套用；不要把誤辨識當真。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.6666666666666666,
+                  "y": 0.20718232044198895,
+                  "w": 0.1441947565543071,
+                  "h": 0.09392265193370165
+                }
+              },
+              {
+                "text": "草稿註解",
+                "instruction": "選取候選後會加入圖內紅框與文字，可再修正；不代表已執行操作。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.10861423220973783,
+                  "y": 0.8121546961325967,
+                  "w": 0.5337078651685393,
+                  "h": 0.11049723756906077
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-ui-artifact",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "essentialRegions": [
+              {
+                "x": 0.6666666666666666,
+                "y": 0.20718232044198895,
+                "w": 0.1441947565543071,
+                "h": 0.09392265193370165
+              },
+              {
+                "x": 0.10861423220973783,
+                "y": 0.8121546961325967,
+                "w": 0.5337078651685393,
+                "h": 0.11049723756906077
+              },
+              {
+                "x": 0.0449438202247191,
+                "y": 0.06353591160220995,
+                "w": 0.8726591760299626,
+                "h": 0.1132596685082873
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "3860d6728f7b2e8ea8930e4c23ade5d3d9158c55c7afa0a5bf6ac0977e0979a4",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.0449438202247191,
+                "y": 0.06353591160220995,
+                "w": 0.8726591760299626,
+                "h": 0.1132596685082873
+              }
+            ]
+          },
+          "sourceCropProof": {
+            "originalSHA": "860690d26f21351eebd2a4c0409e4bb3286571cf2538a99f48aafc1ad7ca6c64",
+            "derivedSHA": "3860d6728f7b2e8ea8930e4c23ade5d3d9158c55c7afa0a5bf6ac0977e0979a4",
+            "rect": {
+              "x": 344,
+              "y": 935,
+              "w": 534,
+              "h": 362
+            },
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633"
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "sop-maker-full-mobile-formal-current-browser",
+      "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+      "sourceSHA": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+      "sourceMode": "formal-current-browser",
+      "formalSourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "sop-maker-mobile-001",
+          "rawFrames": [
+            {
+              "sha": "408174c88008378a3748ef8e003aa655d2ea86e18e12dc2a382b44c8047bca48",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.24871794871794872,
+              "y": 0.20260663507109006,
+              "w": 0.6923076923076923,
+              "h": 0.04739336492890995
+            },
+            {
+              "x": 0.02564102564102564,
+              "y": 0.3127962085308057,
+              "w": 0.6278846153846154,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.02564102564102564,
+              "y": 0.11848341232227488,
+              "w": 0.15897435897435896,
+              "h": 0.052132701421800945
+            }
+          ],
+          "functionGuide": {
+            "title": "建立手冊與匯入素材",
+            "topicGroup": "sop-maker-mobile-start",
+            "marks": [
+              {
+                "text": "輸入手冊名稱",
+                "instruction": "先輸入能辨認這份 SOP 的名稱。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.24871794871794872,
+                  "y": 0.20260663507109006,
+                  "w": 0.6923076923076923,
+                  "h": 0.04739336492890995
+                }
+              },
+              {
+                "text": "批次加入素材",
+                "instruction": "一次選入照片、截圖或 PDF；選檔視窗依裝置而異。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.02564102564102564,
+                  "y": 0.3127962085308057,
+                  "w": 0.6278846153846154,
+                  "h": 0.052132701421800945
+                }
+              },
+              {
+                "text": "預覽成品",
+                "instruction": "編輯後按預覽，先檢查畫面與說明。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.02564102564102564,
+                  "y": 0.11848341232227488,
+                  "w": 0.15897435897435896,
+                  "h": 0.052132701421800945
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "646161f1042880a1ca20f0b590023856142c456cae723a15f3567b7a0b935c7b",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "646161f1042880a1ca20f0b590023856142c456cae723a15f3567b7a0b935c7b",
+            "essentialRegions": [
+              {
+                "x": 0.24871794871794872,
+                "y": 0.20260663507109006,
+                "w": 0.6923076923076923,
+                "h": 0.04739336492890995
+              },
+              {
+                "x": 0.02564102564102564,
+                "y": 0.3127962085308057,
+                "w": 0.6278846153846154,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.02564102564102564,
+                "y": 0.11848341232227488,
+                "w": 0.15897435897435896,
+                "h": 0.052132701421800945
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-002",
+          "rawFrames": [
+            {
+              "sha": "e5d78d6dfca640e63e514ad55483d562f11c778ff218af3826d88c4369932920",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.02564102564102564,
+              "y": 0.3767772511848341,
+              "w": 0.46153846153846156,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.04871794871794872,
+              "y": 0.6184834123222749,
+              "w": 0.9025641025641026,
+              "h": 0.0924170616113744
+            }
+          ],
+          "functionGuide": {
+            "title": "自動產生與核對草稿",
+            "topicGroup": "sop-maker-mobile-auto",
+            "marks": [
+              {
+                "text": "自動產生 SOP 草稿",
+                "instruction": "素材進來後按此鍵，自動整理已知關聯或候選；未核對的結果不要直接當已確認。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.02564102564102564,
+                  "y": 0.3767772511848341,
+                  "w": 0.46153846153846156,
+                  "h": 0.052132701421800945
+                }
+              },
+              {
+                "text": "已加入素材",
+                "instruction": "左側或橫向步驟列可看到已加入的原圖。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.04871794871794872,
+                  "y": 0.6184834123222749,
+                  "w": 0.9025641025641026,
+                  "h": 0.0924170616113744
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "646161f1042880a1ca20f0b590023856142c456cae723a15f3567b7a0b935c7b",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "646161f1042880a1ca20f0b590023856142c456cae723a15f3567b7a0b935c7b",
+            "essentialRegions": [
+              {
+                "x": 0.02564102564102564,
+                "y": 0.3767772511848341,
+                "w": 0.46153846153846156,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.04871794871794872,
+                "y": 0.6184834123222749,
+                "w": 0.9025641025641026,
+                "h": 0.0924170616113744
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-corrected-5d63eaea31ee8d1c",
+          "rawFrames": [
+            {
+              "sha": "5d63eaea31ee8d1c8e18ace41aacbfa23e7edd1cc95bf2d527217beff16a8536",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.05897435897435897,
+              "y": 0.4881516587677725,
+              "w": 0.882051282051282,
+              "h": 0.026066350710900472
+            },
+            {
+              "x": 0.782051282051282,
+              "y": 0.5350636848341233,
+              "w": 0.15897435897435896,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.05897435897435897,
+              "y": 0.514218009478673,
+              "w": 0.7128205128205128,
+              "h": 0.15876777251184834
+            },
+            {
+              "x": 0.782051282051282,
+              "y": 0.6149289099526066,
+              "w": 0.15897435897435896,
+              "h": 0.052132701421800945
+            }
+          ],
+          "functionGuide": {
+            "title": "核對操作與結果",
+            "topicGroup": "sop-maker-mobile-auto",
+            "marks": [
+              {
+                "text": "展開批次核對",
+                "instruction": "確認前後畫面和操作結果相符。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.05897435897435897,
+                  "y": 0.4881516587677725,
+                  "w": 0.882051282051282,
+                  "h": 0.026066350710900472
+                }
+              },
+              {
+                "text": "查看原圖",
+                "instruction": "逐組按查看，核對原圖與實際結果。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.782051282051282,
+                  "y": 0.5350636848341233,
+                  "w": 0.15897435897435896,
+                  "h": 0.052132701421800945
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "1335d8b282b33b9589b41e72680ae1b4340dbc1efcc303662d7a10cec3fa6cdd",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "1335d8b282b33b9589b41e72680ae1b4340dbc1efcc303662d7a10cec3fa6cdd",
+            "essentialRegions": [
+              {
+                "x": 0.05897435897435897,
+                "y": 0.4881516587677725,
+                "w": 0.882051282051282,
+                "h": 0.026066350710900472
+              },
+              {
+                "x": 0.782051282051282,
+                "y": 0.5350636848341233,
+                "w": 0.15897435897435896,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.05897435897435897,
+                "y": 0.514218009478673,
+                "w": 0.7128205128205128,
+                "h": 0.15876777251184834
+              },
+              {
+                "x": 0.782051282051282,
+                "y": 0.6149289099526066,
+                "w": 0.15897435897435896,
+                "h": 0.052132701421800945
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "5d63eaea31ee8d1c8e18ace41aacbfa23e7edd1cc95bf2d527217beff16a8536",
+            "sourceReceiptSHA": "1335d8b282b33b9589b41e72680ae1b4340dbc1efcc303662d7a10cec3fa6cdd",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.05897435897435897,
+                "y": 0.514218009478673,
+                "w": 0.7128205128205128,
+                "h": 0.15876777251184834
+              },
+              {
+                "x": 0.782051282051282,
+                "y": 0.6149289099526066,
+                "w": 0.15897435897435896,
+                "h": 0.052132701421800945
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-corrected-ac5abdc66ab2ecdd",
+          "rawFrames": [
+            {
+              "sha": "ac5abdc66ab2ecdda7e9519181cb71f93d8d92a4c1297f7c7c06c7180539c24b",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.02564102564102564,
+              "y": 0.6935722748815166,
+              "w": 0.9487179487179487,
+              "h": 0.026066350710900472
+            },
+            {
+              "x": 0.02564102564102564,
+              "y": 0.7196386255924171,
+              "w": 0.9487179487179487,
+              "h": 0.2744372037914692
+            }
+          ],
+          "functionGuide": {
+            "title": "核對與編輯主題",
+            "topicGroup": "sop-maker-mobile-auto",
+            "marks": [
+              {
+                "text": "展開 SOP 主題",
+                "instruction": "可編輯已整理主題與圖文說明，再檢查原圖。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.02564102564102564,
+                  "y": 0.6935722748815166,
+                  "w": 0.9487179487179487,
+                  "h": 0.026066350710900472
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "1335d8b282b33b9589b41e72680ae1b4340dbc1efcc303662d7a10cec3fa6cdd",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "1335d8b282b33b9589b41e72680ae1b4340dbc1efcc303662d7a10cec3fa6cdd",
+            "essentialRegions": [
+              {
+                "x": 0.02564102564102564,
+                "y": 0.6935722748815166,
+                "w": 0.9487179487179487,
+                "h": 0.026066350710900472
+              },
+              {
+                "x": 0.02564102564102564,
+                "y": 0.7196386255924171,
+                "w": 0.9487179487179487,
+                "h": 0.2744372037914692
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "ac5abdc66ab2ecdda7e9519181cb71f93d8d92a4c1297f7c7c06c7180539c24b",
+            "sourceReceiptSHA": "1335d8b282b33b9589b41e72680ae1b4340dbc1efcc303662d7a10cec3fa6cdd",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.02564102564102564,
+                "y": 0.7191943127962085,
+                "w": 0.9487179487179487,
+                "h": 0.27488151658767773
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-009",
+          "rawFrames": [
+            {
+              "sha": "78280692307990fa46e024e1cc09c62c8d97c34c90ebd7e1c2dd4c9b3ecd1746",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.04871794871794872,
+              "y": 0.6184834123222749,
+              "w": 0.44487179487179485,
+              "h": 0.054502369668246446
+            },
+            {
+              "x": 0.5064102564102564,
+              "y": 0.6255924170616114,
+              "w": 0.44487179487179485,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.40576923076923077,
+              "y": 0.566350710900474,
+              "w": 0.18217147435897435,
+              "h": 0.04028436018957346
+            }
+          ],
+          "functionGuide": {
+            "title": "合併或刪除多個步驟",
+            "topicGroup": "sop-maker-mobile-organize",
+            "marks": [
+              {
+                "text": "合併所選",
+                "instruction": "多選相關圖片後按合併成一步；各張原有紅框仍保留。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.04871794871794872,
+                  "y": 0.6184834123222749,
+                  "w": 0.44487179487179485,
+                  "h": 0.054502369668246446
+                }
+              },
+              {
+                "text": "批次刪除",
+                "instruction": "可一次刪除所選步驟。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.5064102564102564,
+                  "y": 0.6255924170616114,
+                  "w": 0.44487179487179485,
+                  "h": 0.04028436018957346
+                }
+              },
+              {
+                "text": "完成選取",
+                "instruction": "完成操作後退出多選。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.40576923076923077,
+                  "y": 0.566350710900474,
+                  "w": 0.18217147435897435,
+                  "h": 0.04028436018957346
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+            "essentialRegions": [
+              {
+                "x": 0.04871794871794872,
+                "y": 0.6184834123222749,
+                "w": 0.44487179487179485,
+                "h": 0.054502369668246446
+              },
+              {
+                "x": 0.5064102564102564,
+                "y": 0.6255924170616114,
+                "w": 0.44487179487179485,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.40576923076923077,
+                "y": 0.566350710900474,
+                "w": 0.18217147435897435,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-010",
+          "rawFrames": [
+            {
+              "sha": "fab08ffa4e4292248f7b348c44254764a4ab2dc4a284c7cc3ff85977735ed59e",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.20536858974358974,
+              "y": 0.7855450236966824,
+              "w": 0.26810897435897435,
+              "h": 0.04028436018957346
+            }
+          ],
+          "functionGuide": {
+            "title": "拆分已合併的圖片",
+            "topicGroup": "sop-maker-mobile-organize",
+            "marks": [
+              {
+                "text": "拆分圖片步驟",
+                "instruction": "若要分開操作，按拆分圖片步驟。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.20536858974358974,
+                  "y": 0.7855450236966824,
+                  "w": 0.26810897435897435,
+                  "h": 0.04028436018957346
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+            "essentialRegions": [
+              {
+                "x": 0.20536858974358974,
+                "y": 0.7855450236966824,
+                "w": 0.26810897435897435,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-011",
+          "rawFrames": [
+            {
+              "sha": "e0e53f6aff1b5533b1c93537f5b32b666567b1b652807ff5a627f9bb0ff53fa9",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.04871794871794872,
+              "y": 0.6184834123222749,
+              "w": 0.9025641025641026,
+              "h": 0.0924170616113744
+            }
+          ],
+          "functionGuide": {
+            "title": "檢查拆分結果",
+            "topicGroup": "sop-maker-mobile-organize",
+            "marks": [
+              {
+                "text": "已拆為獨立步驟",
+                "instruction": "核對圖片已分成各自步驟，原圖仍保留。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.04871794871794872,
+                  "y": 0.6184834123222749,
+                  "w": 0.9025641025641026,
+                  "h": 0.0924170616113744
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+            "essentialRegions": [
+              {
+                "x": 0.04871794871794872,
+                "y": 0.6184834123222749,
+                "w": 0.9025641025641026,
+                "h": 0.0924170616113744
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-012",
+          "rawFrames": [
+            {
+              "sha": "ce8aa4bcfb0fe44c2f3fdddc3a82ed6cc1e6b85bc8c7c30fdeb780d71379836c",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.06923076923076923,
+              "y": 0.6469194312796208,
+              "w": 0.06153846153846154,
+              "h": 0.035545023696682464
+            }
+          ],
+          "functionGuide": {
+            "title": "拖曳調整步驟順序",
+            "topicGroup": "sop-maker-mobile-organize",
+            "marks": [
+              {
+                "text": "拖曳步驟",
+                "instruction": "拖曳步驟前方的把手至需要的位置，確認排序與編號。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.06923076923076923,
+                  "y": 0.6469194312796208,
+                  "w": 0.06153846153846154,
+                  "h": 0.035545023696682464
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+            "essentialRegions": [
+              {
+                "x": 0.06923076923076923,
+                "y": 0.6469194312796208,
+                "w": 0.06153846153846154,
+                "h": 0.035545023696682464
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-013",
+          "rawFrames": [
+            {
+              "sha": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09230769230769231,
+              "y": 0.5183649289099526,
+              "w": 0.24102564102564103,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.358974358974359,
+              "y": 0.5183649289099526,
+              "w": 0.24102564102564103,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.08717948717948718,
+              "y": 0.41706161137440756,
+              "w": 0.8205128205128205,
+              "h": 0.09360189573459715
+            }
+          ],
+          "functionGuide": {
+            "title": "在指定處插入步驟",
+            "topicGroup": "sop-maker-mobile-organize",
+            "marks": [
+              {
+                "text": "插入圖片",
+                "instruction": "選擇插入圖片，放入真實操作照片或截圖。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.09230769230769231,
+                  "y": 0.5183649289099526,
+                  "w": 0.24102564102564103,
+                  "h": 0.052132701421800945
+                }
+              },
+              {
+                "text": "插入文字",
+                "instruction": "若只需提醒或補充文字，選插入文字。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.358974358974359,
+                  "y": 0.5183649289099526,
+                  "w": 0.24102564102564103,
+                  "h": 0.052132701421800945
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+            "essentialRegions": [
+              {
+                "x": 0.09230769230769231,
+                "y": 0.5183649289099526,
+                "w": 0.24102564102564103,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.358974358974359,
+                "y": 0.5183649289099526,
+                "w": 0.24102564102564103,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.08717948717948718,
+                "y": 0.41706161137440756,
+                "w": 0.8205128205128205,
+                "h": 0.09360189573459715
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34",
+            "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.08717948717948718,
+                "y": 0.41706161137440756,
+                "w": 0.8205128205128205,
+                "h": 0.09360189573459715
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-014",
+          "rawFrames": [
+            {
+              "sha": "9fc87a6ae977e0b8aa37523737d7751a30025e4425585b97a1d446af043245e8",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.04871794871794872,
+              "y": 0.35071090047393366,
+              "w": 0.755048076923077,
+              "h": 0.04739336492890995
+            },
+            {
+              "x": 0.04871794871794872,
+              "y": 0.4431279620853081,
+              "w": 0.9025641025641026,
+              "h": 0.1895734597156398
+            }
+          ],
+          "functionGuide": {
+            "title": "編輯文字步驟",
+            "topicGroup": "sop-maker-mobile-organize",
+            "marks": [
+              {
+                "text": "步驟標題",
+                "instruction": "輸入簡短操作或結果標題。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.04871794871794872,
+                  "y": 0.35071090047393366,
+                  "w": 0.755048076923077,
+                  "h": 0.04739336492890995
+                }
+              },
+              {
+                "text": "補充文字",
+                "instruction": "輸入必要的文字說明。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.04871794871794872,
+                  "y": 0.4431279620853081,
+                  "w": 0.9025641025641026,
+                  "h": 0.1895734597156398
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+            "essentialRegions": [
+              {
+                "x": 0.04871794871794872,
+                "y": 0.35071090047393366,
+                "w": 0.755048076923077,
+                "h": 0.04739336492890995
+              },
+              {
+                "x": 0.04871794871794872,
+                "y": 0.4431279620853081,
+                "w": 0.9025641025641026,
+                "h": 0.1895734597156398
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-015",
+          "rawFrames": [
+            {
+              "sha": "a62fe1ec524c1327d6c75d1c8732baa9d1991f6daaedecd572267708bf362962",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.4666666666666667,
+              "y": 0.4994075829383886,
+              "w": 0.15897435897435896,
+              "h": 0.052132701421800945
+            }
+          ],
+          "functionGuide": {
+            "title": "還原誤刪的步驟",
+            "topicGroup": "sop-maker-mobile-organize",
+            "marks": [
+              {
+                "text": "還原步驟",
+                "instruction": "在已刪除列表選擇還原；永久刪除前先確認。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.4666666666666667,
+                  "y": 0.4994075829383886,
+                  "w": 0.15897435897435896,
+                  "h": 0.052132701421800945
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+            "essentialRegions": [
+              {
+                "x": 0.4666666666666667,
+                "y": 0.4994075829383886,
+                "w": 0.15897435897435896,
+                "h": 0.052132701421800945
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-016",
+          "rawFrames": [
+            {
+              "sha": "66a32e0cf02198267d7a834bae5c108a53a1e785577cb72d8b98c4146506b805",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.7808894230769231,
+              "y": 0.13507109004739337,
+              "w": 0.1703926282051282,
+              "h": 0.04028436018957346
+            }
+          ],
+          "functionGuide": {
+            "title": "確認還原結果",
+            "topicGroup": "sop-maker-mobile-organize",
+            "marks": [
+              {
+                "text": "已刪除數量",
+                "instruction": "還原後確認已刪除數量與步驟清單。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.7808894230769231,
+                  "y": 0.13507109004739337,
+                  "w": 0.1703926282051282,
+                  "h": 0.04028436018957346
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+            "essentialRegions": [
+              {
+                "x": 0.7808894230769231,
+                "y": 0.13507109004739337,
+                "w": 0.1703926282051282,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-017",
+          "rawFrames": [
+            {
+              "sha": "8e8850fafaf6f2dee6c2225082048022a9fb29c33144e7042f55e7e280f2758f",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.04871794871794872,
+              "y": 0.5638699644549763,
+              "w": 0.9025641025641026,
+              "h": 0.06872037914691943
+            }
+          ],
+          "functionGuide": {
+            "title": "核對 PDF 原始文件",
+            "topicGroup": "sop-maker-mobile-pdf",
+            "marks": [
+              {
+                "text": "未核對 PDF 僅供參考",
+                "instruction": "尚未建立來源關聯的原文只保留為附錄，不當成已確認操作。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.04871794871794872,
+                  "y": 0.5638699644549763,
+                  "w": 0.9025641025641026,
+                  "h": 0.06872037914691943
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "7c855d0c300ea1f4045905ddb44acee030ae9cc23d4b7683ee41b97ff5c3f285",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "7c855d0c300ea1f4045905ddb44acee030ae9cc23d4b7683ee41b97ff5c3f285",
+            "essentialRegions": [
+              {
+                "x": 0.04871794871794872,
+                "y": 0.5638699644549763,
+                "w": 0.9025641025641026,
+                "h": 0.06872037914691943
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-018",
+          "rawFrames": [
+            {
+              "sha": "4d767f874f2bcaf008eeeed696ffbd51b33de5bea9b14a67c1b61e38bc7c91f8",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.21025641025641026,
+              "y": 0.11966824644549763,
+              "w": 0.45,
+              "h": 0.04976303317535545
+            },
+            {
+              "x": 0.02564102564102564,
+              "y": 0.24644549763033174,
+              "w": 0.5435897435897435,
+              "h": 0.026066350710900472
+            },
+            {
+              "x": 0.02564102564102564,
+              "y": 0.18246445497630331,
+              "w": 0.5828926282051282,
+              "h": 0.052132701421800945
+            }
+          ],
+          "functionGuide": {
+            "title": "匯出可再編輯的 PowerPoint",
+            "topicGroup": "sop-maker-mobile-export",
+            "marks": [
+              {
+                "text": "選輸出格式",
+                "instruction": "使用下拉切換 PDF、HTML、Markdown ZIP、PowerPoint 或 Word。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.21025641025641026,
+                  "y": 0.11966824644549763,
+                  "w": 0.45,
+                  "h": 0.04976303317535545
+                }
+              },
+              {
+                "text": "完整來源版",
+                "instruction": "勾選可回匯學習，保留可辨識的原圖與來源物件。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.02564102564102564,
+                  "y": 0.24644549763033174,
+                  "w": 0.5435897435897435,
+                  "h": 0.026066350710900472
+                }
+              },
+              {
+                "text": "匯出 PowerPoint",
+                "instruction": "下載原生 PPTX，可在 PowerPoint 再編輯。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.02564102564102564,
+                  "y": 0.18246445497630331,
+                  "w": 0.5828926282051282,
+                  "h": 0.052132701421800945
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8b3efc79964636e5132928754a05cf907c0ad6fb480288815e7998be438f135a",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8b3efc79964636e5132928754a05cf907c0ad6fb480288815e7998be438f135a",
+            "essentialRegions": [
+              {
+                "x": 0.21025641025641026,
+                "y": 0.11966824644549763,
+                "w": 0.45,
+                "h": 0.04976303317535545
+              },
+              {
+                "x": 0.02564102564102564,
+                "y": 0.24644549763033174,
+                "w": 0.5435897435897435,
+                "h": 0.026066350710900472
+              },
+              {
+                "x": 0.02564102564102564,
+                "y": 0.18246445497630331,
+                "w": 0.5828926282051282,
+                "h": 0.052132701421800945
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-019",
+          "rawFrames": [
+            {
+              "sha": "0101153271374cd7bd12654acae27a28f0fab3d629961bf4efd7b506d8e1fb5c",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.21025641025641026,
+              "y": 0.11966824644549763,
+              "w": 0.45,
+              "h": 0.04976303317535545
+            },
+            {
+              "x": 0.02564102564102564,
+              "y": 0.18246445497630331,
+              "w": 0.4737179487179487,
+              "h": 0.052132701421800945
+            }
+          ],
+          "functionGuide": {
+            "title": "匯出可再編輯的 Word",
+            "topicGroup": "sop-maker-mobile-export",
+            "marks": [
+              {
+                "text": "選 Word",
+                "instruction": "若要使用 Word 編輯，切換 Word（DOCX）。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.21025641025641026,
+                  "y": 0.11966824644549763,
+                  "w": 0.45,
+                  "h": 0.04976303317535545
+                }
+              },
+              {
+                "text": "匯出 Word",
+                "instruction": "下載原生 DOCX；若要回匯修訂仍勾選完整來源版。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.02564102564102564,
+                  "y": 0.18246445497630331,
+                  "w": 0.4737179487179487,
+                  "h": 0.052132701421800945
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8b3efc79964636e5132928754a05cf907c0ad6fb480288815e7998be438f135a",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8b3efc79964636e5132928754a05cf907c0ad6fb480288815e7998be438f135a",
+            "essentialRegions": [
+              {
+                "x": 0.21025641025641026,
+                "y": 0.11966824644549763,
+                "w": 0.45,
+                "h": 0.04976303317535545
+              },
+              {
+                "x": 0.02564102564102564,
+                "y": 0.18246445497630331,
+                "w": 0.4737179487179487,
+                "h": 0.052132701421800945
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-020",
+          "rawFrames": [
+            {
+              "sha": "034a994fda5142bbd5a0764a393a889730cbea6b98aba4afaeb73a851902babc",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.06666666666666667,
+              "y": 0.6803724822274881,
+              "w": 0.6851362179487179,
+              "h": 0.052132701421800945
+            }
+          ],
+          "functionGuide": {
+            "title": "匯回修訂的 Office 檔",
+            "topicGroup": "sop-maker-mobile-reimport",
+            "marks": [
+              {
+                "text": "匯回修訂 SOP",
+                "instruction": "從頁面下方選匯回修訂 SOP，選擇完整來源版 PPTX 或 DOCX。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.06666666666666667,
+                  "y": 0.6803724822274881,
+                  "w": 0.6851362179487179,
+                  "h": 0.052132701421800945
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8b3efc79964636e5132928754a05cf907c0ad6fb480288815e7998be438f135a",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8b3efc79964636e5132928754a05cf907c0ad6fb480288815e7998be438f135a",
+            "essentialRegions": [
+              {
+                "x": 0.06666666666666667,
+                "y": 0.6803724822274881,
+                "w": 0.6851362179487179,
+                "h": 0.052132701421800945
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-021",
+          "rawFrames": [
+            {
+              "sha": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09230769230769231,
+              "y": 0.5829383886255924,
+              "w": 0.8153846153846154,
+              "h": 0.16824644549763032
+            },
+            {
+              "x": 0.1,
+              "y": 0.5124407582938388,
+              "w": 0.3641025641025641,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.21800947867298578,
+              "w": 0.8153846153846154,
+              "h": 0.09360189573459715
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.3424170616113744,
+              "w": 0.8153846153846154,
+              "h": 0.0947867298578199
+            }
+          ],
+          "functionGuide": {
+            "title": "核對修訂並確認學習",
+            "topicGroup": "sop-maker-mobile-reimport",
+            "marks": [
+              {
+                "text": "核對修訂內容",
+                "instruction": "先閱讀修訂前後與來源是否相符。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.09230769230769231,
+                  "y": 0.5829383886255924,
+                  "w": 0.8153846153846154,
+                  "h": 0.16824644549763032
+                }
+              },
+              {
+                "text": "確認套用並記住",
+                "instruction": "核對來源相同的可確認修訂後，才按確認套用並記住；不確定就不要套用。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.1,
+                  "y": 0.5124407582938388,
+                  "w": 0.3641025641025641,
+                  "h": 0.052132701421800945
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "8b3efc79964636e5132928754a05cf907c0ad6fb480288815e7998be438f135a",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "8b3efc79964636e5132928754a05cf907c0ad6fb480288815e7998be438f135a",
+            "essentialRegions": [
+              {
+                "x": 0.09230769230769231,
+                "y": 0.5829383886255924,
+                "w": 0.8153846153846154,
+                "h": 0.16824644549763032
+              },
+              {
+                "x": 0.1,
+                "y": 0.5124407582938388,
+                "w": 0.3641025641025641,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.09230769230769231,
+                "y": 0.21800947867298578,
+                "w": 0.8153846153846154,
+                "h": 0.09360189573459715
+              },
+              {
+                "x": 0.09230769230769231,
+                "y": 0.3424170616113744,
+                "w": 0.8153846153846154,
+                "h": 0.0947867298578199
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e",
+            "sourceReceiptSHA": "8b3efc79964636e5132928754a05cf907c0ad6fb480288815e7998be438f135a",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.09230769230769231,
+                "y": 0.21800947867298578,
+                "w": 0.8153846153846154,
+                "h": 0.09360189573459715
+              },
+              {
+                "x": 0.09230769230769231,
+                "y": 0.3424170616113744,
+                "w": 0.8153846153846154,
+                "h": 0.0947867298578199
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-022",
+          "rawFrames": [
+            {
+              "sha": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09230769230769231,
+              "y": 0.4759700829383886,
+              "w": 0.8153846153846154,
+              "h": 0.06872037914691943
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.5970453199052133,
+              "w": 0.8153846153846154,
+              "h": 0.06872037914691943
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.6787988744075829,
+              "w": 0.28205128205128205,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.3981042654028436,
+              "w": 0.8153846153846154,
+              "h": 0.07227488151658767
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.54739336492891,
+              "w": 0.8153846153846154,
+              "h": 0.04028436018957346
+            }
+          ],
+          "functionGuide": {
+            "title": "確認操作與實際結果",
+            "topicGroup": "sop-maker-mobile-memory",
+            "marks": [
+              {
+                "text": "填寫操作／用途",
+                "instruction": "輸入前張圖真實發生的操作。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.09230769230769231,
+                  "y": 0.4759700829383886,
+                  "w": 0.8153846153846154,
+                  "h": 0.06872037914691943
+                }
+              },
+              {
+                "text": "填寫實際結果",
+                "instruction": "輸入後張圖真正顯示的結果或注意事項。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.09230769230769231,
+                  "y": 0.5970453199052133,
+                  "w": 0.8153846153846154,
+                  "h": 0.06872037914691943
+                }
+              },
+              {
+                "text": "確認並記住",
+                "instruction": "核對操作與結果都正確才確認；保留本機案例。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.09230769230769231,
+                  "y": 0.6787988744075829,
+                  "w": 0.28205128205128205,
+                  "h": 0.052132701421800945
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "7d9529d7d9e4c8692b7a25c2c99c87581724a0c65eeb13a776c00fe3bf331359",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "7d9529d7d9e4c8692b7a25c2c99c87581724a0c65eeb13a776c00fe3bf331359",
+            "essentialRegions": [
+              {
+                "x": 0.09230769230769231,
+                "y": 0.4759700829383886,
+                "w": 0.8153846153846154,
+                "h": 0.06872037914691943
+              },
+              {
+                "x": 0.09230769230769231,
+                "y": 0.5970453199052133,
+                "w": 0.8153846153846154,
+                "h": 0.06872037914691943
+              },
+              {
+                "x": 0.09230769230769231,
+                "y": 0.6787988744075829,
+                "w": 0.28205128205128205,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.09230769230769231,
+                "y": 0.3981042654028436,
+                "w": 0.8153846153846154,
+                "h": 0.07227488151658767
+              },
+              {
+                "x": 0.09230769230769231,
+                "y": 0.54739336492891,
+                "w": 0.8153846153846154,
+                "h": 0.04028436018957346
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed",
+            "sourceReceiptSHA": "7d9529d7d9e4c8692b7a25c2c99c87581724a0c65eeb13a776c00fe3bf331359",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.09230769230769231,
+                "y": 0.3981042654028436,
+                "w": 0.8153846153846154,
+                "h": 0.07227488151658767
+              },
+              {
+                "x": 0.09230769230769231,
+                "y": 0.54739336492891,
+                "w": 0.8153846153846154,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-023",
+          "rawFrames": [
+            {
+              "sha": "243b2da013978699c4a48dd8382bb437b26c418f359e7a25098c6675deb224c4",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09230769230769231,
+              "y": 0.3845156990521327,
+              "w": 0.8153846153846154,
+              "h": 0.026066350710900472
+            }
+          ],
+          "functionGuide": {
+            "title": "確認本機已記住",
+            "topicGroup": "sop-maker-mobile-memory",
+            "marks": [
+              {
+                "text": "已記住的版本",
+                "instruction": "核對本機已記住及版本；錯誤案例可日後撤銷。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.09230769230769231,
+                  "y": 0.3845156990521327,
+                  "w": 0.8153846153846154,
+                  "h": 0.026066350710900472
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "7d9529d7d9e4c8692b7a25c2c99c87581724a0c65eeb13a776c00fe3bf331359",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "7d9529d7d9e4c8692b7a25c2c99c87581724a0c65eeb13a776c00fe3bf331359",
+            "essentialRegions": [
+              {
+                "x": 0.09230769230769231,
+                "y": 0.3845156990521327,
+                "w": 0.8153846153846154,
+                "h": 0.026066350710900472
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-024",
+          "rawFrames": [
+            {
+              "sha": "07f97b5c55f90291d80306b93fc636425aea2cb701744197aef76ddea9673fcd",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.06923076923076923,
+              "y": 0.4611781694312796,
+              "w": 0.26810897435897435,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.3578525641025641,
+              "y": 0.4611781694312796,
+              "w": 0.26810897435897435,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.06923076923076923,
+              "y": 0.7872297097156398,
+              "w": 0.2328525641025641,
+              "h": 0.04028436018957346
+            }
+          ],
+          "functionGuide": {
+            "title": "管理本機與內建知識",
+            "topicGroup": "sop-maker-mobile-library",
+            "marks": [
+              {
+                "text": "本機個人案例",
+                "instruction": "查找自己確認的案例，保留來源與版本。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.06923076923076923,
+                  "y": 0.4611781694312796,
+                  "w": 0.26810897435897435,
+                  "h": 0.04028436018957346
+                }
+              },
+              {
+                "text": "內建共用知識",
+                "instruction": "切換查閱內建共用知識。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.3578525641025641,
+                  "y": 0.4611781694312796,
+                  "w": 0.26810897435897435,
+                  "h": 0.04028436018957346
+                }
+              },
+              {
+                "text": "撤銷案例",
+                "instruction": "若案例不再正確，可以撤銷。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.06923076923076923,
+                  "y": 0.7872297097156398,
+                  "w": 0.2328525641025641,
+                  "h": 0.04028436018957346
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e4f30c8b1df42d127c7367eef1d419042fa9596a69d1860d04009263e6e07c2b",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e4f30c8b1df42d127c7367eef1d419042fa9596a69d1860d04009263e6e07c2b",
+            "essentialRegions": [
+              {
+                "x": 0.06923076923076923,
+                "y": 0.4611781694312796,
+                "w": 0.26810897435897435,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.3578525641025641,
+                "y": 0.4611781694312796,
+                "w": 0.26810897435897435,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.06923076923076923,
+                "y": 0.7872297097156398,
+                "w": 0.2328525641025641,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-corrected-78f8603fac750d12",
+          "rawFrames": [
+            {
+              "sha": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.06666666666666667,
+              "y": 0.9071201125592417,
+              "w": 0.37287660256410254,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.45492788461538464,
+              "y": 0.9071201125592417,
+              "w": 0.28088942307692305,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.05897435897435897,
+              "y": 0.7665876777251185,
+              "w": 0.882051282051282,
+              "h": 0.12203791469194313
+            }
+          ],
+          "functionGuide": {
+            "title": "備份與還原本機資料",
+            "topicGroup": "sop-maker-mobile-backup",
+            "marks": [
+              {
+                "text": "下載完整 JSON",
+                "instruction": "下載本機完整備份，方便日後或另一裝置匯入。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.06666666666666667,
+                  "y": 0.9071201125592417,
+                  "w": 0.37287660256410254,
+                  "h": 0.052132701421800945
+                }
+              },
+              {
+                "text": "匯入 JSON",
+                "instruction": "選擇原先下載的 JSON 完整備份。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.45492788461538464,
+                  "y": 0.9071201125592417,
+                  "w": 0.28088942307692305,
+                  "h": 0.052132701421800945
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "1335d8b282b33b9589b41e72680ae1b4340dbc1efcc303662d7a10cec3fa6cdd",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "1335d8b282b33b9589b41e72680ae1b4340dbc1efcc303662d7a10cec3fa6cdd",
+            "essentialRegions": [
+              {
+                "x": 0.06666666666666667,
+                "y": 0.9071201125592417,
+                "w": 0.37287660256410254,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.45492788461538464,
+                "y": 0.9071201125592417,
+                "w": 0.28088942307692305,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.05897435897435897,
+                "y": 0.7665876777251185,
+                "w": 0.882051282051282,
+                "h": 0.12203791469194313
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b",
+            "sourceReceiptSHA": "1335d8b282b33b9589b41e72680ae1b4340dbc1efcc303662d7a10cec3fa6cdd",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.05897435897435897,
+                "y": 0.7665876777251185,
+                "w": 0.882051282051282,
+                "h": 0.12203791469194313
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-026",
+          "rawFrames": [
+            {
+              "sha": "daa8e0629a5acfcac701be177126408239051dccbf2f1d7f16b9c887193b8060",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.06923076923076923,
+              "y": 0.20723489336492892,
+              "w": 0.8615384615384616,
+              "h": 0.026066350710900472
+            }
+          ],
+          "functionGuide": {
+            "title": "核對已還原的資料",
+            "topicGroup": "sop-maker-mobile-backup",
+            "marks": [
+              {
+                "text": "核對本機案例",
+                "instruction": "匯入後查看知識庫及原有資料是否已還原。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.06923076923076923,
+                  "y": 0.20723489336492892,
+                  "w": 0.8615384615384616,
+                  "h": 0.026066350710900472
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "7d9529d7d9e4c8692b7a25c2c99c87581724a0c65eeb13a776c00fe3bf331359",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "7d9529d7d9e4c8692b7a25c2c99c87581724a0c65eeb13a776c00fe3bf331359",
+            "essentialRegions": [
+              {
+                "x": 0.06923076923076923,
+                "y": 0.20723489336492892,
+                "w": 0.8615384615384616,
+                "h": 0.026066350710900472
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-027",
+          "rawFrames": [
+            {
+              "sha": "9c7e94ceb773f0c6dcf22660ee2ced38d7f9a133c57ab828e02a01c0277c976e",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09230769230769231,
+              "y": 0.18862929502369669,
+              "w": 0.6,
+              "h": 0.04739336492890995
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.24550133293838863,
+              "w": 0.24102564102564103,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.38744075829383884,
+              "w": 0.8153846153846154,
+              "h": 0.08886255924170616
+            }
+          ],
+          "functionGuide": {
+            "title": "查詢或匯入詞庫",
+            "topicGroup": "sop-maker-mobile-lexicon",
+            "marks": [
+              {
+                "text": "輸入關鍵詞",
+                "instruction": "開啟詞庫後搜尋術語，例如 Wafer。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.09230769230769231,
+                  "y": 0.18862929502369669,
+                  "w": 0.6,
+                  "h": 0.04739336492890995
+                }
+              },
+              {
+                "text": "匯入詞庫",
+                "instruction": "有已核對的自訂詞庫可從此匯入。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.09230769230769231,
+                  "y": 0.24550133293838863,
+                  "w": 0.24102564102564103,
+                  "h": 0.052132701421800945
+                }
+              },
+              {
+                "text": "查閱實際詞義",
+                "instruction": "確認 wafer 對應晶圓及適用範圍。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.09230769230769231,
+                  "y": 0.38744075829383884,
+                  "w": 0.8153846153846154,
+                  "h": 0.08886255924170616
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "7c855d0c300ea1f4045905ddb44acee030ae9cc23d4b7683ee41b97ff5c3f285",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "7c855d0c300ea1f4045905ddb44acee030ae9cc23d4b7683ee41b97ff5c3f285",
+            "essentialRegions": [
+              {
+                "x": 0.09230769230769231,
+                "y": 0.18862929502369669,
+                "w": 0.6,
+                "h": 0.04739336492890995
+              },
+              {
+                "x": 0.09230769230769231,
+                "y": 0.24550133293838863,
+                "w": 0.24102564102564103,
+                "h": 0.052132701421800945
+              },
+              {
+                "x": 0.09230769230769231,
+                "y": 0.38744075829383884,
+                "w": 0.8153846153846154,
+                "h": 0.08886255924170616
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-028",
+          "rawFrames": [
+            {
+              "sha": "1d77162708863650e4ae3fb3fcbf6a563a6582b558230f97bb1c0aa2df4cbdc7",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.035897435897435895,
+              "y": 0.5201421800947867,
+              "w": 0.9384615384615385,
+              "h": 0.04739336492890995
+            },
+            {
+              "x": 0.5577724358974359,
+              "y": 0.6635071090047393,
+              "w": 0.2627403846153846,
+              "h": 0.04976303317535545
+            },
+            {
+              "x": 0.035897435897435895,
+              "y": 0.716824644549763,
+              "w": 0.5830128205128206,
+              "h": 0.04976303317535545
+            }
+          ],
+          "functionGuide": {
+            "title": "選用 AI 與已核對來源",
+            "topicGroup": "sop-maker-mobile-optional",
+            "marks": [
+              {
+                "text": "確認本機能力",
+                "instruction": "頁面會顯示本機視覺模型實際狀態，未合格不自動下載。",
+                "kind": "status",
+                "rect": {
+                  "x": 0.035897435897435895,
+                  "y": 0.5201421800947867,
+                  "w": 0.9384615384615385,
+                  "h": 0.04739336492890995
+                }
+              },
+              {
+                "text": "選用自有私有 AI",
+                "instruction": "只有自己已有可用私有 AI 主機時才填地址並連接，非必做。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.5577724358974359,
+                  "y": 0.6635071090047393,
+                  "w": 0.2627403846153846,
+                  "h": 0.04976303317535545
+                }
+              },
+              {
+                "text": "匯入已核對圖文關聯",
+                "instruction": "已有核對過的原廠或 SOP 圖片關聯才匯入。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.035897435897435895,
+                  "y": 0.716824644549763,
+                  "w": 0.5830128205128206,
+                  "h": 0.04976303317535545
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "7c855d0c300ea1f4045905ddb44acee030ae9cc23d4b7683ee41b97ff5c3f285",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "7c855d0c300ea1f4045905ddb44acee030ae9cc23d4b7683ee41b97ff5c3f285",
+            "essentialRegions": [
+              {
+                "x": 0.035897435897435895,
+                "y": 0.5201421800947867,
+                "w": 0.9384615384615385,
+                "h": 0.04739336492890995
+              },
+              {
+                "x": 0.5577724358974359,
+                "y": 0.6635071090047393,
+                "w": 0.2627403846153846,
+                "h": 0.04976303317535545
+              },
+              {
+                "x": 0.035897435897435895,
+                "y": 0.716824644549763,
+                "w": 0.5830128205128206,
+                "h": 0.04976303317535545
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-maker-mobile-029",
+          "rawFrames": [
+            {
+              "sha": "b4efa3f0a439ac3e7b0cfedbf862dc4721ce113b7e19a0673c0fcb7cd1145ada",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.04358974358974359,
+              "y": 0.48459715639810425,
+              "w": 0.3239182692307692,
+              "h": 0.04976303317535545
+            }
+          ],
+          "functionGuide": {
+            "title": "選用補拍截圖",
+            "topicGroup": "sop-maker-mobile-optional",
+            "marks": [
+              {
+                "text": "選取螢幕／視窗",
+                "instruction": "可用時選取畫面或視窗補拍；手機若不支援，直接使用手機截圖後匯入。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.04358974358974359,
+                  "y": 0.48459715639810425,
+                  "w": 0.3239182692307692,
+                  "h": 0.04976303317535545
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "7c855d0c300ea1f4045905ddb44acee030ae9cc23d4b7683ee41b97ff5c3f285",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-browser",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "7c855d0c300ea1f4045905ddb44acee030ae9cc23d4b7683ee41b97ff5c3f285",
+            "essentialRegions": [
+              {
+                "x": 0.04358974358974359,
+                "y": 0.48459715639810425,
+                "w": 0.3239182692307692,
+                "h": 0.04976303317535545
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "sop-maker-full-mobile-formal-current-ui-artifact",
+      "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+      "sourceSHA": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+      "sourceMode": "formal-current-ui-artifact",
+      "formalSourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "sop-maker-mobile-corrected-77f83b608b3ee2fa",
+          "rawFrames": [
+            {
+              "sha": "77f83b608b3ee2facd95f07446efff1386773cb5c5b47123aa2ecf2e2264c971",
+              "width": 372,
+              "height": 540
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.026881720430107527,
+              "y": 0.1685185185185185,
+              "w": 0.16666666666666666,
+              "h": 0.07777777777777778
+            },
+            {
+              "x": 0.6048387096774194,
+              "y": 0.16666666666666666,
+              "w": 0.20967741935483872,
+              "h": 0.07962962962962963
+            },
+            {
+              "x": 0.051075268817204304,
+              "y": 0.5907407407407407,
+              "w": 0.8655913978494624,
+              "h": 0.1740740740740742
+            },
+            {
+              "x": 0.053763440860215055,
+              "y": 0.7648148148148148,
+              "w": 0.5752688172043011,
+              "h": 0.07777777777777778
+            }
+          ],
+          "functionGuide": {
+            "title": "選紅框與實際拖曳目標",
+            "topicGroup": "sop-maker-mobile-manual-marks",
+            "marks": [
+              {
+                "text": "選紅框",
+                "instruction": "手機點紅框，再用手指在原圖操作目標旁拖曳畫框。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.026881720430107527,
+                  "y": 0.1685185185185185,
+                  "w": 0.16666666666666666,
+                  "h": 0.07777777777777778
+                }
+              },
+              {
+                "text": "辨識截圖",
+                "instruction": "如需辨識候選文字，可點辨識截圖；下一節說明候選與核對。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.6048387096774194,
+                  "y": 0.16666666666666666,
+                  "w": 0.20967741935483872,
+                  "h": 0.07962962962962963
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-ui-artifact",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "essentialRegions": [
+              {
+                "x": 0.026881720430107527,
+                "y": 0.1685185185185185,
+                "w": 0.16666666666666666,
+                "h": 0.07777777777777778
+              },
+              {
+                "x": 0.6048387096774194,
+                "y": 0.16666666666666666,
+                "w": 0.20967741935483872,
+                "h": 0.07962962962962963
+              },
+              {
+                "x": 0.051075268817204304,
+                "y": 0.5907407407407407,
+                "w": 0.8655913978494624,
+                "h": 0.1740740740740742
+              },
+              {
+                "x": 0.053763440860215055,
+                "y": 0.7648148148148148,
+                "w": 0.5752688172043011,
+                "h": 0.07777777777777778
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "77f83b608b3ee2facd95f07446efff1386773cb5c5b47123aa2ecf2e2264c971",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.051075268817204304,
+                "y": 0.5907407407407407,
+                "w": 0.8655913978494624,
+                "h": 0.1740740740740742
+              },
+              {
+                "x": 0.053763440860215055,
+                "y": 0.7648148148148148,
+                "w": 0.5752688172043011,
+                "h": 0.07777777777777778
+              }
+            ]
+          },
+          "sourceCropProof": {
+            "originalSHA": "15dd351172632e6f3c566e667750cf55aa890f16eb395a1c31c77a441dc3e570",
+            "derivedSHA": "77f83b608b3ee2facd95f07446efff1386773cb5c5b47123aa2ecf2e2264c971",
+            "rect": {
+              "x": 9,
+              "y": 620,
+              "w": 372,
+              "h": 540
+            },
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633"
+          }
+        },
+        {
+          "id": "sop-maker-mobile-corrected-d69b93bc57750105",
+          "rawFrames": [
+            {
+              "sha": "d69b93bc57750105aec0ce48ddf301c2a63a7dbec3e8d2803306e7b57cd34289",
+              "width": 372,
+              "height": 367
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.12903225806451613,
+              "y": 0.16621253405994552,
+              "w": 0.6048387096774194,
+              "h": 0.10626702997275204
+            },
+            {
+              "x": 0.02956989247311828,
+              "y": 0.7874659400544959,
+              "w": 0.9408602150537635,
+              "h": 0.17166212534059946
+            }
+          ],
+          "functionGuide": {
+            "title": "各筆編輯個別註解與補充",
+            "topicGroup": "sop-maker-mobile-manual-marks",
+            "marks": [
+              {
+                "text": "各別輸入註解",
+                "instruction": "在圖內註解編輯對應文字，不把多個紅框共用一筆說明。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.12903225806451613,
+                  "y": 0.16621253405994552,
+                  "w": 0.6048387096774194,
+                  "h": 0.10626702997275204
+                }
+              },
+              {
+                "text": "原補充說明",
+                "instruction": "向下滑，可補上當張重要的條件、結果或注意事項。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.02956989247311828,
+                  "y": 0.7874659400544959,
+                  "w": 0.9408602150537635,
+                  "h": 0.17166212534059946
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-ui-artifact",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "essentialRegions": [
+              {
+                "x": 0.12903225806451613,
+                "y": 0.16621253405994552,
+                "w": 0.6048387096774194,
+                "h": 0.10626702997275204
+              },
+              {
+                "x": 0.02956989247311828,
+                "y": 0.7874659400544959,
+                "w": 0.9408602150537635,
+                "h": 0.17166212534059946
+              }
+            ]
+          },
+          "sourceCropProof": {
+            "originalSHA": "15dd351172632e6f3c566e667750cf55aa890f16eb395a1c31c77a441dc3e570",
+            "derivedSHA": "d69b93bc57750105aec0ce48ddf301c2a63a7dbec3e8d2803306e7b57cd34289",
+            "rect": {
+              "x": 9,
+              "y": 1398,
+              "w": 372,
+              "h": 367
+            },
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633"
+          }
+        },
+        {
+          "id": "sop-maker-mobile-corrected-571cee759235d5fa",
+          "rawFrames": [
+            {
+              "sha": "571cee759235d5faccc128ab835cd8a544c7f5fed241f8111344423017aa82b4",
+              "width": 1110,
+              "height": 1130
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.21891891891891893,
+              "y": 0.14601769911504425,
+              "w": 0.16756756756756758,
+              "h": 0.11415929203539824
+            },
+            {
+              "x": 0.4135135135135135,
+              "y": 0.14601769911504425,
+              "w": 0.16756756756756758,
+              "h": 0.11415929203539824
+            },
+            {
+              "x": 0.20810810810810812,
+              "y": 0.5203539823008849,
+              "w": 0.6081081081081081,
+              "h": 0.39823008849557523
+            }
+          ],
+          "functionGuide": {
+            "title": "圓框與箭頭的真實標記",
+            "topicGroup": "sop-maker-mobile-manual-marks",
+            "marks": [
+              {
+                "text": "圓框",
+                "instruction": "點圓框，在實際目標區域用手指拖曳圈選。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.21891891891891893,
+                  "y": 0.14601769911504425,
+                  "w": 0.16756756756756758,
+                  "h": 0.11415929203539824
+                }
+              },
+              {
+                "text": "箭頭",
+                "instruction": "點箭頭，拖曳箭頭起點與終點，讓方向對準目標。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.4135135135135135,
+                  "y": 0.14601769911504425,
+                  "w": 0.16756756756756758,
+                  "h": 0.11415929203539824
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-ui-artifact",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "essentialRegions": [
+              {
+                "x": 0.21891891891891893,
+                "y": 0.14601769911504425,
+                "w": 0.16756756756756758,
+                "h": 0.11415929203539824
+              },
+              {
+                "x": 0.4135135135135135,
+                "y": 0.14601769911504425,
+                "w": 0.16756756756756758,
+                "h": 0.11415929203539824
+              },
+              {
+                "x": 0.20810810810810812,
+                "y": 0.5203539823008849,
+                "w": 0.6081081081081081,
+                "h": 0.39823008849557523
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "571cee759235d5faccc128ab835cd8a544c7f5fed241f8111344423017aa82b4",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.20810810810810812,
+                "y": 0.5203539823008849,
+                "w": 0.6081081081081081,
+                "h": 0.39823008849557523
+              }
+            ]
+          },
+          "sourceCropProof": {
+            "originalSHA": "ed624eb0c93e6d2b3a8608c3886ae8c49173806e3be30578d175da1f91afb54d",
+            "derivedSHA": "571cee759235d5faccc128ab835cd8a544c7f5fed241f8111344423017aa82b4",
+            "rect": {
+              "x": 30,
+              "y": 1965,
+              "w": 1110,
+              "h": 1130
+            },
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633"
+          }
+        },
+        {
+          "id": "sop-maker-mobile-corrected-f1ba470f78bf6254",
+          "rawFrames": [
+            {
+              "sha": "f1ba470f78bf6254df183b1d9ea49567350122f9c4ce7a71c9a0fbb0335247a4",
+              "width": 1110,
+              "height": 630
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.327027027027027,
+              "y": 0.25555555555555554,
+              "w": 0.5162162162162162,
+              "h": 0.1619047619047619
+            },
+            {
+              "x": 0.021621621621621623,
+              "y": 0.5984126984126984,
+              "w": 0.5918918918918918,
+              "h": 0.16190476190476227
+            },
+            {
+              "x": 0.02972972972972973,
+              "y": 0.7888888888888889,
+              "w": 0.9459459459459459,
+              "h": 0.18571428571428608
+            }
+          ],
+          "functionGuide": {
+            "title": "調整線條粗細與文字大小",
+            "topicGroup": "sop-maker-mobile-manual-marks",
+            "marks": [
+              {
+                "text": "線條粗細",
+                "instruction": "選中該筆標記後可單獨調整線條粗細。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.327027027027027,
+                  "y": 0.25555555555555554,
+                  "w": 0.5162162162162162,
+                  "h": 0.1619047619047619
+                }
+              },
+              {
+                "text": "文字大小",
+                "instruction": "依原圖實際閱讀調整該筆註解文字大小，不必和其他標記相同。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.021621621621621623,
+                  "y": 0.5984126984126984,
+                  "w": 0.5918918918918918,
+                  "h": 0.16190476190476227
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-ui-artifact",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "essentialRegions": [
+              {
+                "x": 0.327027027027027,
+                "y": 0.25555555555555554,
+                "w": 0.5162162162162162,
+                "h": 0.1619047619047619
+              },
+              {
+                "x": 0.021621621621621623,
+                "y": 0.5984126984126984,
+                "w": 0.5918918918918918,
+                "h": 0.16190476190476227
+              },
+              {
+                "x": 0.02972972972972973,
+                "y": 0.7888888888888889,
+                "w": 0.9459459459459459,
+                "h": 0.18571428571428608
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "f1ba470f78bf6254df183b1d9ea49567350122f9c4ce7a71c9a0fbb0335247a4",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.02972972972972973,
+                "y": 0.7888888888888889,
+                "w": 0.9459459459459459,
+                "h": 0.18571428571428608
+              }
+            ]
+          },
+          "sourceCropProof": {
+            "originalSHA": "ed624eb0c93e6d2b3a8608c3886ae8c49173806e3be30578d175da1f91afb54d",
+            "derivedSHA": "f1ba470f78bf6254df183b1d9ea49567350122f9c4ce7a71c9a0fbb0335247a4",
+            "rect": {
+              "x": 30,
+              "y": 3235,
+              "w": 1110,
+              "h": 630
+            },
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633"
+          }
+        },
+        {
+          "id": "sop-maker-mobile-007",
+          "rawFrames": [
+            {
+              "sha": "61594f618ad64d16a664d350923aa9bc994d0a276a7b22047ee9fa7c03ae23e6",
+              "width": 1110,
+              "height": 1782
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.45675675675675675,
+              "y": 0,
+              "w": 0.24864864864864866,
+              "h": 0.06734006734006734
+            },
+            {
+              "x": 0.021621621621621623,
+              "y": 0.08080808080808081,
+              "w": 0.2972972972972973,
+              "h": 0.0707070707070707
+            },
+            {
+              "x": 0.33513513513513515,
+              "y": 0.09595959595959595,
+              "w": 0.46216216216216216,
+              "h": 0.04208754208754209
+            },
+            {
+              "x": 0.12702702702702703,
+              "y": 0.4377104377104377,
+              "w": 0.6081081081081081,
+              "h": 0.058922558922558925
+            },
+            {
+              "x": 0.024324324324324326,
+              "y": 0.2037037037037037,
+              "w": 0.9513513513513514,
+              "h": 0.0707070707070707
+            },
+            {
+              "x": 0.02702702702702703,
+              "y": 0.5218855218855218,
+              "w": 0.9486486486486486,
+              "h": 0.42592592592592593
+            }
+          ],
+          "functionGuide": {
+            "title": "調整標記順序、編號與顯示",
+            "topicGroup": "sop-maker-mobile-manual-marks",
+            "marks": [
+              {
+                "text": "註解順序",
+                "instruction": "選中一筆註解調整順序，自動編號會跟著更新。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.45675675675675675,
+                  "y": 0,
+                  "w": 0.24864864864864866,
+                  "h": 0.06734006734006734
+                }
+              },
+              {
+                "text": "編號方式",
+                "instruction": "可選自動、自訂或無；範例有不編號文字，也有自訂 17。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.021621621621621623,
+                  "y": 0.08080808080808081,
+                  "w": 0.2972972972972973,
+                  "h": 0.0707070707070707
+                }
+              },
+              {
+                "text": "個別顯示",
+                "instruction": "逐筆選擇顯示圖形或註解，不改動其他標記。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.33513513513513515,
+                  "y": 0.09595959595959595,
+                  "w": 0.46216216216216216,
+                  "h": 0.04208754208754209
+                }
+              },
+              {
+                "text": "自動移位",
+                "instruction": "按自動移位或手動拖移，確認紅字不蓋住重要內容。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.12702702702702703,
+                  "y": 0.4377104377104377,
+                  "w": 0.6081081081081081,
+                  "h": 0.058922558922558925
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-ui-artifact",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "essentialRegions": [
+              {
+                "x": 0.45675675675675675,
+                "y": 0,
+                "w": 0.24864864864864866,
+                "h": 0.06734006734006734
+              },
+              {
+                "x": 0.021621621621621623,
+                "y": 0.08080808080808081,
+                "w": 0.2972972972972973,
+                "h": 0.0707070707070707
+              },
+              {
+                "x": 0.33513513513513515,
+                "y": 0.09595959595959595,
+                "w": 0.46216216216216216,
+                "h": 0.04208754208754209
+              },
+              {
+                "x": 0.12702702702702703,
+                "y": 0.4377104377104377,
+                "w": 0.6081081081081081,
+                "h": 0.058922558922558925
+              },
+              {
+                "x": 0.024324324324324326,
+                "y": 0.2037037037037037,
+                "w": 0.9513513513513514,
+                "h": 0.0707070707070707
+              },
+              {
+                "x": 0.02702702702702703,
+                "y": 0.5218855218855218,
+                "w": 0.9486486486486486,
+                "h": 0.42592592592592593
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "61594f618ad64d16a664d350923aa9bc994d0a276a7b22047ee9fa7c03ae23e6",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.024324324324324326,
+                "y": 0.2037037037037037,
+                "w": 0.9513513513513514,
+                "h": 0.0707070707070707
+              },
+              {
+                "x": 0.02702702702702703,
+                "y": 0.5218855218855218,
+                "w": 0.9486486486486486,
+                "h": 0.42592592592592593
+              }
+            ]
+          },
+          "sourceCropProof": {
+            "originalSHA": "6583c801d340b304a3c2c02c41b76718439956239f1a62690dde6cd43d0bb357",
+            "derivedSHA": "61594f618ad64d16a664d350923aa9bc994d0a276a7b22047ee9fa7c03ae23e6",
+            "rect": {
+              "x": 30,
+              "y": 3240,
+              "w": 1110,
+              "h": 1782
+            },
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633"
+          }
+        },
+        {
+          "id": "sop-maker-mobile-008",
+          "rawFrames": [
+            {
+              "sha": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92",
+              "width": 370,
+              "height": 420
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.42702702702702705,
+              "y": 0.2357142857142857,
+              "w": 0.22162162162162163,
+              "h": 0.08095238095238096
+            },
+            {
+              "x": 0.12702702702702703,
+              "y": 0.7547619047619047,
+              "w": 0.6081081081081081,
+              "h": 0.09047619047619047
+            },
+            {
+              "x": 0.051351351351351354,
+              "y": 0.06428571428571428,
+              "w": 0.9027027027027027,
+              "h": 0.14761904761904762
+            },
+            {
+              "x": 0.021621621621621623,
+              "y": 0.6619047619047619,
+              "w": 0.2,
+              "h": 0.06190476190476191
+            },
+            {
+              "x": 0.23513513513513515,
+              "y": 0.5357142857142857,
+              "w": 0.5297297297297298,
+              "h": 0.1380952380952381
+            }
+          ],
+          "functionGuide": {
+            "title": "辨識截圖與選取候選文字",
+            "topicGroup": "sop-maker-mobile-ocr",
+            "marks": [
+              {
+                "text": "選擇候選",
+                "instruction": "按辨識截圖後向下滑，在辨識到的畫面文字選真正操作目標，例如 Apply 套用。",
+                "kind": "control",
+                "rect": {
+                  "x": 0.42702702702702705,
+                  "y": 0.2357142857142857,
+                  "w": 0.22162162162162163,
+                  "h": 0.08095238095238096
+                }
+              },
+              {
+                "text": "草稿註解",
+                "instruction": "確認對應的圖內註解，必要時修改。辨識候選不代表已執行操作。",
+                "kind": "input",
+                "rect": {
+                  "x": 0.12702702702702703,
+                  "y": 0.7547619047619047,
+                  "w": 0.6081081081081081,
+                  "h": 0.09047619047619047
+                }
+              }
+            ]
+          },
+          "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+          "captureAppHash": "ce77ab4cc4a258b7c49274b4f29efeed3ca3c893a64cdae8e3f0a1a92afb518d",
+          "sourceProvenance": "formal-current-ui-artifact",
+          "sourceFormalRelease": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "essentialRegions": [
+              {
+                "x": 0.42702702702702705,
+                "y": 0.2357142857142857,
+                "w": 0.22162162162162163,
+                "h": 0.08095238095238096
+              },
+              {
+                "x": 0.12702702702702703,
+                "y": 0.7547619047619047,
+                "w": 0.6081081081081081,
+                "h": 0.09047619047619047
+              },
+              {
+                "x": 0.051351351351351354,
+                "y": 0.06428571428571428,
+                "w": 0.9027027027027027,
+                "h": 0.14761904761904762
+              },
+              {
+                "x": 0.021621621621621623,
+                "y": 0.6619047619047619,
+                "w": 0.2,
+                "h": 0.06190476190476191
+              },
+              {
+                "x": 0.23513513513513515,
+                "y": 0.5357142857142857,
+                "w": 0.5297297297297298,
+                "h": 0.1380952380952381
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92",
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+            "sourceReviewSHA": "d5508b9c3f1dd2fbb0603243179ab964df525d2c527f440ba98c168c156856ef",
+            "rects": [
+              {
+                "x": 0.051351351351351354,
+                "y": 0.06428571428571428,
+                "w": 0.9027027027027027,
+                "h": 0.14761904761904762
+              },
+              {
+                "x": 0.021621621621621623,
+                "y": 0.6619047619047619,
+                "w": 0.2,
+                "h": 0.06190476190476191
+              },
+              {
+                "x": 0.23513513513513515,
+                "y": 0.5357142857142857,
+                "w": 0.5297297297297298,
+                "h": 0.1380952380952381
+              }
+            ]
+          },
+          "sourceCropProof": {
+            "originalSHA": "ccb6ed7718af4722b8c63559858eee0a86994a602ecbf584339f6c94e5c3494c",
+            "derivedSHA": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92",
+            "rect": {
+              "x": 10,
+              "y": 1540,
+              "w": 370,
+              "h": 420
+            },
+            "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633"
+          }
+        }
+      ],
+      "transitions": []
     }
   ]
 }
