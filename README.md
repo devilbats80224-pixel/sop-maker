@@ -67,3 +67,13 @@ SOP 製作器只消費翻譯專案的核准原生關聯來源；已核准的完�
 ### 同一裝置的翻譯器已核准關聯
 
 正式翻譯器與 SOP Maker 為同一 HTTPS origin（不同路徑），可使用同一瀏覽器的本機資料庫。相容翻譯器版本在原有核准記錄的交易內同步維護唯讀索引（僅來源/譯文指紋與適用範圍，不另存原文或譯文）；Maker 同一唯讀交易核對記錄版本與指紋。新的本機術語可參與新 SOP 標註，原文件修正僅在有確切來源識別時參考，不單靠文字建立機台動作或安全指令。修正、撤銷、清除會使舊索引失效；已編輯的 SOP 不被悄悄改寫。無自動上傳，不會跨瀏覽器、不同 origin、裝置或私人資料檔同步；跨裝置仍沿用手動完整備份。正式驗收需兩站相容版本及實際瀏覽器核對。
+
+同源整合回歸（只使用合成資料、隔離瀏覽器；不下載原始手冊、不載入模型）：已取得相容且確切的翻譯器候選原始碼和其 manifest 指定的 native index 時，執行：
+
+```sh
+TRANSLATOR_SOURCE=/absolute/verified/translator/checkout \
+TRANSLATOR_NATIVE_INDEX=/absolute/verified/native-index.json \
+npm run test:local-approved-browser
+```
+
+以翻譯器既有 esbuild / Playwright 依賴與正式公開衍生資產規則執行（選用環境變數 `BROWSER_EXECUTABLE` 指定已核對可執行瀏覽器），驗證 native index 的 manifest SHA/bytes。測試在新瀏覽器 context 攔截兩個正式路徑，僅供合成頁面使用，其他請求全部阻擋；不接觸個人瀏覽器的 IndexedDB。正式跨站 CI 應提供同次可追溯的翻譯器候選及 native index，而非重新抓取任意最新版。
