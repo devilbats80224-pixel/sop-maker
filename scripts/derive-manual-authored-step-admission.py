@@ -169,6 +169,15 @@ def current_rows(selected,doc,page):
    if not isinstance(ordinal,int) or r.get('searchable') is False or not r.get('sourceSHA') or not targetSHA:continue
    if r.get('memberOrdinals') and len(r['memberOrdinals'])>1:grouped[ordinal]=(r['sourceSHA'],targetSHA,r['memberOrdinals'])
    else:exact[ordinal]=(r['sourceSHA'],targetSHA)
+  if x.get('sourceProofPath') and x.get('sourceProofSHA') and exact:
+   raw=Path(x['sourceProofPath']).read_bytes()
+   if H(raw)!=x['sourceProofSHA']:raise ValueError('actual native source membership proof changed')
+   bodyProof=json.loads(raw);bodyProof=bodyProof.get(selected['key'],bodyProof)
+   if bodyProof.get('edition')==doc['sourceSHA']:
+    for r in bodyProof.get('rows',[]):
+     ord=r.get('rowId');m=r.get('memberOrdinals',[])
+     if len(m)>1 and isinstance(ord,int) and exact.get(ord)==(H(r['source']),H(r['translation'])):
+      grouped[ord]=(H(r['source']),H(r['translation']),m)
   if exact or grouped:return exact,grouped,expected
  return {},{},None
 def target_proof(g,page,exact,grouped):
