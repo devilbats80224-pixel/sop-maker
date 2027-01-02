@@ -8116,5 +8116,5841 @@
       "operationAuthority": false,
       "evidenceSHA": "e2b46894ae17003d17d68d1ad7303e8ae1c64b0074c35e25c3f180420d02f49e"
     }
+  ],
+  "figureCropScopes": [
+    {
+      "sourceId": "foamtec-08",
+      "edition": "bff1e8332c9d8b8d0adb7d3edeb743a56c362498d70a094d9d7c8c846f9b6b67",
+      "page": 2,
+      "nativeSourceSHA": "8c184e1559e1696278dde5eb2ae0f0ec09feb9417b81b11fccc4b51cb9c341e9",
+      "originalSHA": "68265d6d0eacdbbce0cf02d18d535894f6c299820a238659d0eb2c904be2def0",
+      "sourceInventorySHA": "adc0b9befb2d5ae89183ede663b46c642305a70514387b242adfe5d442f9db9c",
+      "kind": "cross",
+      "key": "ab2e8e5413e2f1d7541181a7dede81ffe5937f91f3d7227abb8ec243f66e510e",
+      "number": "3",
+      "previousRect": [
+        0.13362744901960785,
+        0.6387121219696971,
+        0.636144256862745,
+        0.22537878787878785
+      ],
+      "rect": [
+        0.13038793103448276,
+        0.6366666666666667,
+        0.65625,
+        0.23
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "2f867a0b547236d4931feaf7e14d00ffb725cec6521890b21e5bcfa7655f9cd4",
+          "targetSHA": "5e7f6128757e9a5b414fd07279f07db345780e3ff9a2ecb04cc693804046145e",
+          "evidenceSHA": "145925b7f1adedc4f20dae7b4d8fd6e50ef8f8fa96239b13504a1ec4484ec3ee",
+          "rect": [
+            0.5780392156862745,
+            0.707802904040404,
+            0.1917324901960784,
+            0.04334409090909086
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.13362744901960785,
+          0.6387121219696971,
+          0.3312336540849673,
+          0.22537878787878785
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        121,
+        764,
+        730,
+        1040
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            431,
+            842,
+            730,
+            915
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            121,
+            764,
+            433,
+            1040
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "ebfdc0d94992224f2a3ca4f96f10a81f7c959cce4ca7dd2564cf86893316665d",
+      "evidenceSHA": "d0498629ebce0bf6d333e58a18b76ca3229a88cff67a604c743a1eb54ba367e3"
+    },
+    {
+      "sourceId": "foamtec-08",
+      "edition": "bff1e8332c9d8b8d0adb7d3edeb743a56c362498d70a094d9d7c8c846f9b6b67",
+      "page": 3,
+      "nativeSourceSHA": "f14908a1f4db0af3479fbb76ed7b398da2f3fd02d4e42072f99e3e4d08fda735",
+      "originalSHA": "af1896e3f43ba0701d3f8ae3fe4b5df27ad4c12bdc3e1b2995e0f3f6a174ee46",
+      "sourceInventorySHA": "e03a28441a4a29eca20eec15d071a5998e9f9d8c6a83eb0c768b3d68a36e96fd",
+      "kind": "cross",
+      "key": "12920c6863a346c7cffbecb324205b7846e1d116925d592bcdeeb20261422f37",
+      "number": "4",
+      "previousRect": [
+        0.16205107843137254,
+        0.14310607525252528,
+        0.697386826633987,
+        0.21848484002525254
+      ],
+      "rect": [
+        0.14870689655172414,
+        0.14083333333333334,
+        0.7122844827586207,
+        0.22333333333333333
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "2a3eaa99e8f54be4032a25b602038843a45bb283cbe89d29a8803b7b5765a857",
+          "targetSHA": "d53b2e35c082591f0c28069c367e9393290d55243f8f71a079052f59937fd220",
+          "evidenceSHA": "442fd3437adf631da276a2803e3815c0d28b45c4f562cf8bc25742c2bb203373",
+          "rect": [
+            0.16205107843137254,
+            0.20151515151515154,
+            0.17033017647058815,
+            0.05865242424242412
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.5262745127450981,
+          0.14310607525252528,
+          0.3331633923202615,
+          0.21848484002525254
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        138,
+        169,
+        799,
+        437
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            138,
+            235,
+            489,
+            357
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            485,
+            169,
+            799,
+            437
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "80d6ea533faa8cb67d6a2c0e6400408872fdffdfc93d75aa25f2379da342c2d5",
+      "evidenceSHA": "1c81ca66de648e99a098b3ad66ba1883111b2d38c79b09337adec95c81846aa6"
+    },
+    {
+      "sourceId": "foamtec-08",
+      "edition": "bff1e8332c9d8b8d0adb7d3edeb743a56c362498d70a094d9d7c8c846f9b6b67",
+      "page": 3,
+      "nativeSourceSHA": "f14908a1f4db0af3479fbb76ed7b398da2f3fd02d4e42072f99e3e4d08fda735",
+      "originalSHA": "af1896e3f43ba0701d3f8ae3fe4b5df27ad4c12bdc3e1b2995e0f3f6a174ee46",
+      "sourceInventorySHA": "e03a28441a4a29eca20eec15d071a5998e9f9d8c6a83eb0c768b3d68a36e96fd",
+      "kind": "cross",
+      "key": "ea1a2545ded96dd2ce9a53ff16880dbecd7f3b1661e9f94d8f0b8b3d43453183",
+      "number": "6",
+      "previousRect": [
+        0.5998039245098039,
+        0.7566666651515153,
+        0.26941177271241834,
+        0.17560606287878777
+      ],
+      "rect": [
+        0.25538793103448276,
+        0.7541666666666667,
+        0.6163793103448276,
+        0.18
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 14,
+          "sourceSHA": "4cb7f1664b9e128e44055d4befc928f2368bf0ac22dc829eed992ad45bff54ad",
+          "targetSHA": "f892dac43c28f59d7ff95a0a111e1bd117f922c64228748b17f29c9e84bcb32b",
+          "evidenceSHA": "442fd3437adf631da276a2803e3815c0d28b45c4f562cf8bc25742c2bb203373",
+          "rect": [
+            0.2692079411764706,
+            0.8411363636363637,
+            0.19050115686274516,
+            0.04326260101010093
+          ]
+        },
+        {
+          "ordinal": 12,
+          "sourceSHA": "7672bad40f05c3360419f2d364c080d5e47918fc5b10c7f902f161c4f6db5976",
+          "targetSHA": "86cae7c9fdff23a4a55d4dee13cbbbafe082d3c16bb0ed83fc3c4633b77518af",
+          "evidenceSHA": "442fd3437adf631da276a2803e3815c0d28b45c4f562cf8bc25742c2bb203373",
+          "rect": [
+            0.30598039215686273,
+            0.7729545454545453,
+            0.2016295784313728,
+            0.012651515151515302
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.5998039245098039,
+          0.7566666651515153,
+          0.26941177271241834,
+          0.17560606287878777
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        237,
+        905,
+        809,
+        1121
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            237,
+            1002,
+            555,
+            1075
+          ]
+        ],
+        [
+          "red-caption-arrow",
+          [
+            271,
+            920,
+            554,
+            964
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            553,
+            905,
+            809,
+            1121
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "827b1edb14cbc40cdc45033b03f0269b502625ef4eb7178b9c9b46a4aac32c25",
+      "evidenceSHA": "1ac4ad0c1a69994feeaa02ecef6d6a7b0abbe00b20f0fff6cd638914b4333c95"
+    },
+    {
+      "sourceId": "foamtec-08",
+      "edition": "bff1e8332c9d8b8d0adb7d3edeb743a56c362498d70a094d9d7c8c846f9b6b67",
+      "page": 4,
+      "nativeSourceSHA": "7569364c461b51dad6481429453f9f673d997bedc6d8da4c0790ac7b6a99a15c",
+      "originalSHA": "0e239248ecfc1d2952322b3b708fee938b262a8b1132973f4de12a31eaef6568",
+      "sourceInventorySHA": "6ca9bb60e07e685e0cd72017f997993e5c4f564e70498f21593caa9095301dd7",
+      "kind": "cross",
+      "key": "c1791f69501fbbc75e530a8c60131076f22fa1d4fb8a92fc671a930e42334366",
+      "number": "7",
+      "previousRect": [
+        0.26274510310457516,
+        0.12984848030303034,
+        0.5510010733660125,
+        0.1828787832070706
+      ],
+      "rect": [
+        0.25969827586206895,
+        0.1275,
+        0.5851293103448276,
+        0.1875
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 9,
+          "sourceSHA": "16b0a06461419c194b9b0202ffa9d6324c6222363918bd86b417703ec6c86801",
+          "targetSHA": "f88e9db34afcb162109c5b5a63d961e858d667657bbfe996148099b0f04311a3",
+          "evidenceSHA": "2b98c9d4ae538d2ec7b0352caa803481e1f11ca816a8bcb4e0d3cb4bc86c7439",
+          "rect": [
+            0.6368571568627451,
+            0.21803030303030296,
+            0.17688901960784242,
+            0.04455621212121208
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.26274510310457516,
+          0.12984848030303034,
+          0.29411764705882354,
+          0.1828787832070706
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        241,
+        153,
+        784,
+        378
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            519,
+            256,
+            784,
+            330
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            241,
+            153,
+            519,
+            378
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "8eb3c0869941cf913755f56b7d341452363ca5d16d2e13ad094af5373992ed89",
+      "evidenceSHA": "0ab0ce1521d05a6e0463b7af1c447b1561eb77198a729759a8239689a2dabc10"
+    },
+    {
+      "sourceId": "foamtec-08",
+      "edition": "bff1e8332c9d8b8d0adb7d3edeb743a56c362498d70a094d9d7c8c846f9b6b67",
+      "page": 5,
+      "nativeSourceSHA": "acee926457d1f06456ef43863e38514bff7bb43a11bdb683d2de69cc9394ea2f",
+      "originalSHA": "b970234da1a9ce722eac6e306af719491e0ac808b65d8790206a95907852503d",
+      "sourceInventorySHA": "dabeb7c1f943ee23103f8e44a3622a78fd96c13c1d43a8111ed299dbc8810418",
+      "kind": "cross",
+      "key": "bda7ad8677a3eb55a5af97074c76771436f782048844327c831b8e73a88e3242",
+      "number": "13",
+      "previousRect": [
+        0.22509803921568625,
+        0.42931816792929295,
+        0.5719133923202615,
+        0.17886364103535352
+      ],
+      "rect": [
+        0.21120689655172414,
+        0.4266666666666667,
+        0.5872844827586207,
+        0.18416666666666667
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "c1c8eaf17a7b3ff1159c3c845cb7a4fdd23fd46991ea3f4fa0f7487b467fb99a",
+          "targetSHA": "5bd3750439e064fc176d17a87f874c910efc09a31175296066ad09326389e26c",
+          "evidenceSHA": "3e6ff948edc69a5d7e47bf21ac54c34d5fd1548ec87ecbe72776392a247eaf1c",
+          "rect": [
+            0.22509803921568625,
+            0.4531818181818182,
+            0.21099634313725504,
+            0.04334409090909086
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.5200980442810458,
+          0.42931816792929295,
+          0.276913387254902,
+          0.17886364103535352
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        196,
+        512,
+        741,
+        733
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            196,
+            536,
+            479,
+            610
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            479,
+            512,
+            741,
+            733
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "76fe0bc298f3d92354390c9e17e55ce7b7f07424ca0fa3c4025020f180efa8db",
+      "evidenceSHA": "167e3c8c55cdf93de4476648013e63803064499d253ca6698996921a4a3d3487"
+    },
+    {
+      "sourceId": "foamtec-08",
+      "edition": "bff1e8332c9d8b8d0adb7d3edeb743a56c362498d70a094d9d7c8c846f9b6b67",
+      "page": 5,
+      "nativeSourceSHA": "acee926457d1f06456ef43863e38514bff7bb43a11bdb683d2de69cc9394ea2f",
+      "originalSHA": "b970234da1a9ce722eac6e306af719491e0ac808b65d8790206a95907852503d",
+      "sourceInventorySHA": "dabeb7c1f943ee23103f8e44a3622a78fd96c13c1d43a8111ed299dbc8810418",
+      "kind": "cross",
+      "key": "2d917a8d511b5892b618aeeadfe3d76b497e93844232e81b0f90a07c0c3c7f44",
+      "number": "14",
+      "previousRect": [
+        0.07529412058823529,
+        0.6990908998737373,
+        0.2647058823529411,
+        0.20962637285353536
+      ],
+      "rect": [
+        0.07219827586206896,
+        0.6966666666666667,
+        0.2704741379310345,
+        0.225
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 9,
+          "sourceSHA": "be95c51dc8690c8a455094e67e6fcb75cae2146d23ffd7bdc95fada549585877",
+          "targetSHA": "48e7392317d8418d655e68a967055474d10bf25e6fd613e409786190d05fcf94",
+          "evidenceSHA": "3e6ff948edc69a5d7e47bf21ac54c34d5fd1548ec87ecbe72776392a247eaf1c",
+          "rect": [
+            0.1118627450980392,
+            0.8808333333333334,
+            0.18470857843137264,
+            0.027883939393939294
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.07529412058823529,
+          0.6990908998737373,
+          0.2647058823529411,
+          0.16363637133838393
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        67,
+        836,
+        318,
+        1106
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            91,
+            1035,
+            298,
+            1106
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            67,
+            836,
+            318,
+            1038
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "f7889f55d1257651f2099d2bf774a8fe712f0a895fbb3524392ce43f17111d1d",
+      "evidenceSHA": "72eecfb42442deeb1ddf9d4351da99121f1169b7bd2de9b1c934a251a57e6cb1"
+    },
+    {
+      "sourceId": "foamtec-08",
+      "edition": "bff1e8332c9d8b8d0adb7d3edeb743a56c362498d70a094d9d7c8c846f9b6b67",
+      "page": 5,
+      "nativeSourceSHA": "acee926457d1f06456ef43863e38514bff7bb43a11bdb683d2de69cc9394ea2f",
+      "originalSHA": "b970234da1a9ce722eac6e306af719491e0ac808b65d8790206a95907852503d",
+      "sourceInventorySHA": "dabeb7c1f943ee23103f8e44a3622a78fd96c13c1d43a8111ed299dbc8810418",
+      "kind": "cross",
+      "key": "8c6fa1b2fd083a8a43d4c95af1df1488a381624260ac6bec9ef19764107c68da",
+      "number": "16",
+      "previousRect": [
+        0.668431375490196,
+        0.6990908998737373,
+        0.26470588235294124,
+        0.21333864558080806
+      ],
+      "rect": [
+        0.6648706896551724,
+        0.6966666666666667,
+        0.2704741379310345,
+        0.22916666666666666
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 13,
+          "sourceSHA": "c83a4345f6530385c94fbfeada136fb83551ceb911a3e0060f981dc8c154f7ab",
+          "targetSHA": "aecd0ac9745325331c42adfd4d418d31ed59c0a8a8aabb9c12f2f452c3a584c7",
+          "evidenceSHA": "3e6ff948edc69a5d7e47bf21ac54c34d5fd1548ec87ecbe72776392a247eaf1c",
+          "rect": [
+            0.7079264705882352,
+            0.884469696969697,
+            0.14522942156862706,
+            0.027959848484848338
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.668431375490196,
+          0.6990908998737373,
+          0.26470588235294124,
+          0.16363637133838393
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        617,
+        836,
+        868,
+        1111
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            644,
+            1054,
+            850,
+            1111
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            617,
+            836,
+            868,
+            1038
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "a8c3b078fe7203e41ccd287cfbc9670f97cd599f6d1924885dbb9def08a23398",
+      "evidenceSHA": "d539ff57f476d84e9e37795464f8e6ceb93d5f91fa45c9c9b7efa986003a68c9"
+    },
+    {
+      "sourceId": "foamtec-08",
+      "edition": "bff1e8332c9d8b8d0adb7d3edeb743a56c362498d70a094d9d7c8c846f9b6b67",
+      "page": 5,
+      "nativeSourceSHA": "acee926457d1f06456ef43863e38514bff7bb43a11bdb683d2de69cc9394ea2f",
+      "originalSHA": "b970234da1a9ce722eac6e306af719491e0ac808b65d8790206a95907852503d",
+      "sourceInventorySHA": "dabeb7c1f943ee23103f8e44a3622a78fd96c13c1d43a8111ed299dbc8810418",
+      "kind": "cross",
+      "key": "53b94b21c3f5b1710b5578a79367f09f2c7047bccea6a8bad611b6ea9b25e711",
+      "number": "15",
+      "previousRect": [
+        0.37431372843137256,
+        0.6990908998737373,
+        0.2647058823529411,
+        0.20962637285353536
+      ],
+      "rect": [
+        0.3706896551724138,
+        0.6966666666666667,
+        0.2704741379310345,
+        0.22916666666666666
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 14,
+          "sourceSHA": "e04e621eda028f7160a448b0b59ef6e3a451878100969abd73cf76315b0c611b",
+          "targetSHA": "6c77636fedcd3a73114d30139cd602af8ef3c9b9d0d4e0e7722a23efdf0d0206",
+          "evidenceSHA": "3e6ff948edc69a5d7e47bf21ac54c34d5fd1548ec87ecbe72776392a247eaf1c",
+          "rect": [
+            0.38684441176470585,
+            0.8808333333333334,
+            0.21998459803921577,
+            0.027883939393939294
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.37431372843137256,
+          0.6990908998737373,
+          0.2647058823529411,
+          0.16363637133838393
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        344,
+        836,
+        595,
+        1111
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            346,
+            1035,
+            594,
+            1111
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            344,
+            836,
+            595,
+            1038
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "42cee6ceb8694a6eae362c4dc7de6167e893ada8d8e831d3729c8b4d17068cb9",
+      "evidenceSHA": "6bc966508a321199d53539085ee8c120bac6b2c99a80ad5358a619de78790b8a"
+    },
+    {
+      "sourceId": "foamtec-08",
+      "edition": "bff1e8332c9d8b8d0adb7d3edeb743a56c362498d70a094d9d7c8c846f9b6b67",
+      "page": 7,
+      "nativeSourceSHA": "47ad49f0c053ccf530c20292bfb3e460c7be0388495444e93fc04c17e82b1c46",
+      "originalSHA": "56ffa44bac4042c176bf292ca8bb9c3a0f85791d1fb71d3dfd21e8b9e4a93827",
+      "sourceInventorySHA": "8d5b21f08bde124268a66a6c8d85afb4330fb73932e7910cc364591ce260ebdc",
+      "kind": "cross",
+      "key": "d1f4939750509ad1d6609760f0d070a942fff9474effbbe00f38b09eb5c336da",
+      "number": "22",
+      "previousRect": [
+        0.3890196107843137,
+        0.5123484832070707,
+        0.27529411062091513,
+        0.237580784469697
+      ],
+      "rect": [
+        0.3857758620689655,
+        0.51,
+        0.28125,
+        0.25666666666666665
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 7,
+          "sourceSHA": "3a753b2b3505ec4c5c62540c73484843c491210c3e67983d5611d67273edad75",
+          "targetSHA": "e0aca5a748e357505725e6a1d51dbc116156abd8348248b8ac036874a17f4b97",
+          "evidenceSHA": "e32f195682467032fe8084a49e6c9d6ccecee6bc14c16c610678dd70687fa459",
+          "rect": [
+            0.4015686274509804,
+            0.7220453282828282,
+            0.20610095098039188,
+            0.027883939393939516
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.3890196107843137,
+          0.5123484832070707,
+          0.27529411062091513,
+          0.18613636136363632
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        358,
+        612,
+        619,
+        920
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            360,
+            838,
+            580,
+            920
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            358,
+            612,
+            619,
+            841
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "d9967a391727a9e282079002147212d662efdc08460b8d2a787a6083da478000",
+      "evidenceSHA": "6a740827bce3cdd3a85ec8c4546e9c661dcc6c90cb6df2076bc3a7433c8dd054"
+    },
+    {
+      "sourceId": "foamtec-08",
+      "edition": "bff1e8332c9d8b8d0adb7d3edeb743a56c362498d70a094d9d7c8c846f9b6b67",
+      "page": 7,
+      "nativeSourceSHA": "47ad49f0c053ccf530c20292bfb3e460c7be0388495444e93fc04c17e82b1c46",
+      "originalSHA": "56ffa44bac4042c176bf292ca8bb9c3a0f85791d1fb71d3dfd21e8b9e4a93827",
+      "sourceInventorySHA": "8d5b21f08bde124268a66a6c8d85afb4330fb73932e7910cc364591ce260ebdc",
+      "kind": "cross",
+      "key": "b4b88df39c5fbfc0d2f5674bb3cb4affb6e8529c03ee5be88144b8a56d581c1a",
+      "number": "23",
+      "previousRect": [
+        0.6830392227124182,
+        0.5123484832070707,
+        0.2756683,
+        0.237580784469697
+      ],
+      "rect": [
+        0.6788793103448276,
+        0.51,
+        0.2823275862068966,
+        0.25333333333333335
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 8,
+          "sourceSHA": "aefcd4ff2c27cc147ab931015bd8850aee7c952e12cc2ff7c9fdabb790c4e90b",
+          "targetSHA": "82bc613606f178d9b21181e4c1cb98cc931448da5b3a3f9fe92023f0e730a605",
+          "evidenceSHA": "e32f195682467032fe8084a49e6c9d6ccecee6bc14c16c610678dd70687fa459",
+          "rect": [
+            0.7103774509803921,
+            0.7220453282828282,
+            0.18117044117647063,
+            0.027883939393939516
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.6830392227124182,
+          0.5123484832070707,
+          0.2756683,
+          0.18613636136363632
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        630,
+        612,
+        892,
+        916
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            646,
+            838,
+            853,
+            916
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            630,
+            612,
+            892,
+            841
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "4c2e8d5a5264ff003ec07328a87e6b264aeee87c7e6264f4d1df897c903ef0a1",
+      "evidenceSHA": "752f41fd2fe1e3853df3f8bb478c48e09842c17670c67ec7f061333c43de7674"
+    },
+    {
+      "sourceId": "foamtec-08",
+      "edition": "bff1e8332c9d8b8d0adb7d3edeb743a56c362498d70a094d9d7c8c846f9b6b67",
+      "page": 7,
+      "nativeSourceSHA": "47ad49f0c053ccf530c20292bfb3e460c7be0388495444e93fc04c17e82b1c46",
+      "originalSHA": "56ffa44bac4042c176bf292ca8bb9c3a0f85791d1fb71d3dfd21e8b9e4a93827",
+      "sourceInventorySHA": "8d5b21f08bde124268a66a6c8d85afb4330fb73932e7910cc364591ce260ebdc",
+      "kind": "cross",
+      "key": "600e77dd9b78e81b5c54f2c7aadcd0c89fb5a81f1dc79773ad15e93acf327c06",
+      "number": "21",
+      "previousRect": [
+        0.08019608137254902,
+        0.5123484833333333,
+        0.278142168627451,
+        0.23758078434343444
+      ],
+      "rect": [
+        0.07650862068965517,
+        0.51,
+        0.28448275862068967,
+        0.25333333333333335
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 9,
+          "sourceSHA": "795f038b3376bda219cac57e42214e93a50600e87b9fb1abbbc9501c6635c0da",
+          "targetSHA": "e0667746915317a32ff8811ccb74b9b509a19ae591a4d0ae0df4c1e70dc8a867",
+          "evidenceSHA": "e32f195682467032fe8084a49e6c9d6ccecee6bc14c16c610678dd70687fa459",
+          "rect": [
+            0.09274509803921568,
+            0.7220453282828282,
+            0.18220194117647057,
+            0.027883939393939516
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.08019608137254902,
+          0.5123484833333333,
+          0.278142168627451,
+          0.18606060681818182
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        71,
+        612,
+        335,
+        916
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            73,
+            838,
+            280,
+            916
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            71,
+            612,
+            335,
+            841
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "be1ef04e4546e62a6ac17972ff1bde4a51ac86eb1af3c183ccd825cb052d7b53",
+      "evidenceSHA": "db59c8f8f75a08eaa8f05bf5cf1a0217c7749de9b18c37c19e799a4b613c7c26"
+    },
+    {
+      "sourceId": "foamtec-08",
+      "edition": "bff1e8332c9d8b8d0adb7d3edeb743a56c362498d70a094d9d7c8c846f9b6b67",
+      "page": 8,
+      "nativeSourceSHA": "e194e8eab3a8321e793abdc1101990eefab622f7204e08cc0ea8b89de32f8b6c",
+      "originalSHA": "8927f9626f7b36384bf26ea3957ab4b6da46b3aff535ba34ab8a917576bc0aaf",
+      "sourceInventorySHA": "897f9181c648dea0bf88adf897c231a132cc4c36e62d73a24d204197bade0655",
+      "kind": "cross",
+      "key": "5937c75ad8d7950084e3a08e9b177a440b574d7fcf3abd2d20d43f492d1bf128",
+      "number": "28",
+      "previousRect": [
+        0.17478921568627448,
+        0.72181817260101,
+        0.7151013179738563,
+        0.21386364255050516
+      ],
+      "rect": [
+        0.16056034482758622,
+        0.7191666666666666,
+        0.7306034482758621,
+        0.21833333333333332
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "0fda270c922e744373ad451b549d131ef81c1720c9805e87a2bba8c53583e4f9",
+          "targetSHA": "8a6be29fb3edc090dfa8dd6c4f86bda0d1ba5178d8e4d0e203149ac9838566be",
+          "evidenceSHA": "1f3f86df44604d7473f9064dcae54b5c0524199e2c89b958143833681324d8eb",
+          "rect": [
+            0.17478921568627448,
+            0.7789393939393939,
+            0.2195362352941176,
+            0.05872833333333338
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.49264705882352944,
+          0.72181817260101,
+          0.3972434748366014,
+          0.21386364255050516
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        149,
+        863,
+        827,
+        1125
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            149,
+            927,
+            458,
+            1015
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            454,
+            863,
+            827,
+            1125
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "88e4899cccc54e269013237194546dc88967ab0bbe1b41a2a464fcf1c3882d44",
+      "evidenceSHA": "603447ac13a7c2dbc474293b173b5c575e12718e3e95d0186e5531a9f7f15626"
+    },
+    {
+      "sourceId": "foamtec-08",
+      "edition": "bff1e8332c9d8b8d0adb7d3edeb743a56c362498d70a094d9d7c8c846f9b6b67",
+      "page": 14,
+      "nativeSourceSHA": "e5522da9e759b1d5eb9e6fc62c6f093a5bce5dada081461c58ac753237f8000f",
+      "originalSHA": "4035c5305c6eb1db7c0e64a93c4673a4e5477356b239e6bcb4b1c7b216853285",
+      "sourceInventorySHA": "a5b9368963237134189ec625c8e370ae0f643d4a5e6b4fc07b7226d7580027f5",
+      "kind": "cross",
+      "key": "a98397bb94d713e17b30d53f0ffbcc96baa3b4c12bd6310bfd3e8a56f3e0ed91",
+      "number": "54",
+      "previousRect": [
+        0.2250833333333333,
+        0.2862878857323233,
+        0.628861108496732,
+        0.2165909006313131
+      ],
+      "rect": [
+        0.21120689655172414,
+        0.2841666666666667,
+        0.6443965517241379,
+        0.22083333333333333
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 9,
+          "sourceSHA": "8b86eb873756d0d5f80d51cc5199a5d45343535dceb0c5e45f46ea216edfb54d",
+          "targetSHA": "2905cdc36b60b79b83665dbd721fe5832eea6b2e4752e6381b618e018951b8b7",
+          "evidenceSHA": "b5a30692e02048c16ed94d99308ddb06d76d83852f6d1a6a3dc178b3f911c324",
+          "rect": [
+            0.2250833333333333,
+            0.36916666666666664,
+            0.22095409803921556,
+            0.04326818181818182
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.5360784343137255,
+          0.2862878857323233,
+          0.31786600751633987,
+          0.2165909006313131
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        196,
+        341,
+        794,
+        606
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            196,
+            436,
+            498,
+            511
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            494,
+            341,
+            794,
+            606
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "5d1864f45864a9bc77034201347d20af1e4354959e4dd94fa3ab500304d04602",
+      "evidenceSHA": "2547da1910d7b5f76afe700bec9a46a55be3ce7adf130ff81a33944509d7109b"
+    },
+    {
+      "sourceId": "foamtec-01",
+      "edition": "4431086f75505db82509604209c2d959cff6cc6fc897aa3b67170e91cb85fc61",
+      "page": 5,
+      "nativeSourceSHA": "08fc554fe89d38f2e5872ce433212f4d9a50085fa0c5d8151d03853c95b40a86",
+      "originalSHA": "7c48f6e2faac0764cf18776d90f50443e56ca25c6292abf05c0474fe01b3a1c1",
+      "sourceInventorySHA": "18726edc136c97e2f8cfacbeb4ad920b2526e143ba3a215e62151758f6b90659",
+      "kind": "cross",
+      "key": "c992fc2f0ded28fba6cda64ab61d1ded881810c2b35e2a381f929dcb5cf836e7",
+      "number": "15",
+      "previousRect": [
+        0.21754901960784312,
+        0.7857575851010101,
+        0.6112745187908497,
+        0.14545454154040405
+      ],
+      "rect": [
+        0.2036637931034483,
+        0.785,
+        0.6260775862068966,
+        0.14666666666666667
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 13,
+          "sourceSHA": "46fc6d2d597a74c6d2952bba26ac2dfaea9f2449874c74ff828ab24ec5cbd1dd",
+          "targetSHA": "64f706badbe369c00abec997463be9818f67296d0698a1d1a3d8e2e9c429b01a",
+          "evidenceSHA": "770aca8f9a8f0eb0051e5cbb0bf11a1cc679630886b1a5f7ebc0930da0ce5f57",
+          "rect": [
+            0.21754901960784312,
+            0.8562121212121212,
+            0.17209029382352936,
+            0.04341919191919197
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.5686274509803921,
+          0.7857575851010101,
+          0.2601960874183007,
+          0.14545454154040405
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        189,
+        942,
+        770,
+        1118
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            189,
+            1020,
+            526,
+            1097
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "f67853a179ce97997ed41b12023e7f652aa7cb26335498e726ff5e8432a3c377",
+      "evidenceSHA": "411f969ffe03d985d192fc9d65f50858825370e0b0558b46982b36cb084bf1c4"
+    },
+    {
+      "sourceId": "foamtec-01",
+      "edition": "4431086f75505db82509604209c2d959cff6cc6fc897aa3b67170e91cb85fc61",
+      "page": 6,
+      "nativeSourceSHA": "7a29d52876f646bd53bee7230aa4ec6c6c6fae7fb1f658d5c7163212b75ff2d0",
+      "originalSHA": "094cf789bda009342bb147df61b4fbc684d0fb269955c8e5078919ce96d3c344",
+      "sourceInventorySHA": "df8289e3df573b7086c8751305288d13df2803b78d25b4eda8b819e90020156b",
+      "kind": "cross",
+      "key": "f585882f9dfa0768d889525cd7e92f3b59b39a2d9b91fc8f8201d5f2c3e83e9d",
+      "number": "16",
+      "previousRect": [
+        0.1954624183006536,
+        0.19848486388888897,
+        0.5925767954248365,
+        0.14787878169191915
+      ],
+      "rect": [
+        0.1810344827586207,
+        0.19833333333333333,
+        0.6077586206896551,
+        0.14833333333333334
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "c3fe5a9344145e0c216485de881b759b0105060c5c8082dad0d734c1f61b1dfa",
+          "targetSHA": "e105f48a1e0074a2d77dd6295e4339d62590d3d0510efa688fe0de89b07e2659",
+          "evidenceSHA": "406472ba136161b22bce3483d208a1c913d9e876c2b391b63eace3b121cf2c84",
+          "rect": [
+            0.1954624183006536,
+            0.21113383838383848,
+            0.21153218924836584,
+            0.073959595959596
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.5208823509803922,
+          0.19848486388888897,
+          0.267156862745098,
+          0.14787878169191915
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        168,
+        238,
+        732,
+        416
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            168,
+            246,
+            484,
+            355
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "a905bd8aee45ea28fa6590cc50e0b88ab18cb05fe5d3dc65f9f9eb68d65ef5c9",
+      "evidenceSHA": "c4377a2ebd6488438d25840a215e76e968f61d4cfbf80f716b1b531a9c9071e1"
+    },
+    {
+      "sourceId": "foamtec-01",
+      "edition": "4431086f75505db82509604209c2d959cff6cc6fc897aa3b67170e91cb85fc61",
+      "page": 6,
+      "nativeSourceSHA": "7a29d52876f646bd53bee7230aa4ec6c6c6fae7fb1f658d5c7163212b75ff2d0",
+      "originalSHA": "094cf789bda009342bb147df61b4fbc684d0fb269955c8e5078919ce96d3c344",
+      "sourceInventorySHA": "df8289e3df573b7086c8751305288d13df2803b78d25b4eda8b819e90020156b",
+      "kind": "cross",
+      "key": "104fcee0cc51fa6881cfc781b64fbd27db7f69cdc7332987bcd56d51485815c2",
+      "number": "17",
+      "previousRect": [
+        0.15568627254901962,
+        0.45863635138888886,
+        0.6213162437908499,
+        0.14939394861111105
+      ],
+      "rect": [
+        0.15517241379310345,
+        0.4583333333333333,
+        0.6422413793103449,
+        0.15083333333333335
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 12,
+          "sourceSHA": "015245bd50b9f6e18b5641e0683857176d6ff4c3ad0067d3ad01bb419449214e",
+          "targetSHA": "43ccd101a447156a29b6cb8d27ce5f13c6554307b828805721a8cfe1fbe2a8a3",
+          "evidenceSHA": "406472ba136161b22bce3483d208a1c913d9e876c2b391b63eace3b121cf2c84",
+          "rect": [
+            0.580875816993464,
+            0.5238459595959596,
+            0.19612669934640548,
+            0.07545454545454544
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.15568627254901962,
+          0.45863635138888886,
+          0.24382353137254903,
+          0.14939394861111105
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        144,
+        550,
+        740,
+        731
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            370,
+            622,
+            740,
+            731
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "03a18fc9fc2b743fd434ad079b886e84736c8b92ec32f5e4d09c3005ebe4f1ef",
+      "evidenceSHA": "f147d5e1f49766c9276d595f75fc2c35d498b33ba59b1b94c34f0fe4e9f7df06"
+    },
+    {
+      "sourceId": "foamtec-01",
+      "edition": "4431086f75505db82509604209c2d959cff6cc6fc897aa3b67170e91cb85fc61",
+      "page": 8,
+      "nativeSourceSHA": "79567a408eba1c572e21d6f4f1f0b03fd8e04ec1c89e6f09e87f0fc3c0ca5237",
+      "originalSHA": "6c39ea4c653b5164b012a83b443c0b9fd42340e1c83da5a3d26e90f5f574c92b",
+      "sourceInventorySHA": "d5810c52a172ed80cdc2f537f78bb11d79193abba319f8adbbe6d732d2de37b4",
+      "kind": "cross",
+      "key": "46e36c74d2191487e38392a035920226764961b06eaa371e01827bc641373b0c",
+      "number": "21",
+      "previousRect": [
+        0.24245098039215685,
+        0.16765151363636355,
+        0.6031372549019608,
+        0.13984847790404048
+      ],
+      "rect": [
+        0.22844827586206898,
+        0.1675,
+        0.6174568965517241,
+        0.14
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 5,
+          "sourceSHA": "711e6aa7cd7cc7756c4c289ccf26c68e2a072823aca1a469de7c382560ce13f0",
+          "targetSHA": "73294e9a2b5ee07109d1f0da7868d9587ae53165563f9383fda5d3021563a27d",
+          "evidenceSHA": "521e9265d9075ca8ece5313713c3d288265d63ddb86a8583cccdbe04dadb968a",
+          "rect": [
+            0.24245098039215685,
+            0.23677146464646467,
+            0.18264797385620912,
+            0.04481944444444455
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.5759803921568627,
+          0.16765151363636355,
+          0.26960784313725494,
+          0.13984847790404048
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        212,
+        201,
+        785,
+        369
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            212,
+            277,
+            531,
+            355
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "ee41212e39192d82fcf5d1f7b713bba81cf574ab283cfd67ed8813667dd5043a",
+      "evidenceSHA": "0b8cd78d4ffafccb28954c8ddb2b15c429521726bbbbed8f6a0452ab0f0defca"
+    },
+    {
+      "sourceId": "foamtec-02",
+      "edition": "0aa5585ccffa3e70552d4dbcc369b586236a35f64cf7c2db72a8575f43b1ff5a",
+      "page": 2,
+      "nativeSourceSHA": "11e83d974b62e899c03189a2b292ca67581a83a2318b06eacfc56193b82f9a9c",
+      "originalSHA": "1cf7570f6e8c9949c3c44c6ccfa36ae1f6efd687197d574653fba692e3d6d96a",
+      "sourceInventorySHA": "ddeb8e07594d12e35b6bcd8762554bb5d110717b2ac8ecc62564c720188b9f5e",
+      "kind": "cross",
+      "key": "bf5044017525b34c8d1435d51d0ec1cfbcf065e610844e68ada23b1ef9c968f0",
+      "number": "1",
+      "previousRect": [
+        0.1096078431372549,
+        0.5967424242424243,
+        0.24836764705882353,
+        0.22356590909090912
+      ],
+      "rect": [
+        0.10668103448275862,
+        0.5941666666666666,
+        0.2543103448275862,
+        0.23916666666666667
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 16,
+          "sourceSHA": "3bf083c5722a4f9857aeb7ba244a84943c08e8c4d206f0b2c8f8a6774c5516df",
+          "targetSHA": "6f6eb264791d0b604371da71a2bf50f5d16a2e0e0880d0af64c2e44aba988c4b",
+          "evidenceSHA": "8613d1fbbf86031adf5a9ebf867d2de2b6dc264114c4607265c8b4d453441df9",
+          "rect": [
+            0.12901166666666666,
+            0.7923484848484849,
+            0.18470691176470597,
+            0.02795984848484856
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.1096078431372549,
+          0.5967424242424243,
+          0.24836764705882353,
+          0.16621212121212114
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        99,
+        713,
+        335,
+        1000
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            107,
+            918,
+            314,
+            1000
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            99,
+            713,
+            335,
+            918
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "ae656fd2734d5e7815782263416f9dda1d63303dfb28c60b803fab1a7574dac4",
+      "evidenceSHA": "01bff58c037396b35265ff354b11e6bd602a68452a5082433bd3bb9ab3955a59"
+    },
+    {
+      "sourceId": "foamtec-02",
+      "edition": "0aa5585ccffa3e70552d4dbcc369b586236a35f64cf7c2db72a8575f43b1ff5a",
+      "page": 2,
+      "nativeSourceSHA": "11e83d974b62e899c03189a2b292ca67581a83a2318b06eacfc56193b82f9a9c",
+      "originalSHA": "1cf7570f6e8c9949c3c44c6ccfa36ae1f6efd687197d574653fba692e3d6d96a",
+      "sourceInventorySHA": "ddeb8e07594d12e35b6bcd8762554bb5d110717b2ac8ecc62564c720188b9f5e",
+      "kind": "cross",
+      "key": "d539209a8cbbdd32358a4f215069718523b02a81a5e76415d957f3719cede5c9",
+      "number": "2",
+      "previousRect": [
+        0.3743137254901961,
+        0.5967424242424243,
+        0.24836764705882358,
+        0.2315963636363636
+      ],
+      "rect": [
+        0.3706896551724138,
+        0.5941666666666666,
+        0.2543103448275862,
+        0.255
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 17,
+          "sourceSHA": "d3d119c97b948f03aa38277a1500a27608c6e974f341ef360a87041c34657844",
+          "targetSHA": "bbbf692744be2b8732f0c537c9ff6068d0191becbb5f4879466282d5c46f4197",
+          "evidenceSHA": "8613d1fbbf86031adf5a9ebf867d2de2b6dc264114c4607265c8b4d453441df9",
+          "rect": [
+            0.4076391176470588,
+            0.7849998737373738,
+            0.1737962450980391,
+            0.04333891414141411
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.3743137254901961,
+          0.5967424242424243,
+          0.24836764705882358,
+          0.16621212121212114
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        344,
+        713,
+        580,
+        1019
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            365,
+            915,
+            572,
+            1019
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            344,
+            713,
+            580,
+            918
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "69b4353552d06e94d948987a821c68e0331a6f25503f9710c566212b8377d6d6",
+      "evidenceSHA": "580e4c8bb3e14cb66067c5318f0176b90002aadc6cec6c0595b9fac12c5a0143"
+    },
+    {
+      "sourceId": "foamtec-02",
+      "edition": "0aa5585ccffa3e70552d4dbcc369b586236a35f64cf7c2db72a8575f43b1ff5a",
+      "page": 2,
+      "nativeSourceSHA": "11e83d974b62e899c03189a2b292ca67581a83a2318b06eacfc56193b82f9a9c",
+      "originalSHA": "1cf7570f6e8c9949c3c44c6ccfa36ae1f6efd687197d574653fba692e3d6d96a",
+      "sourceInventorySHA": "ddeb8e07594d12e35b6bcd8762554bb5d110717b2ac8ecc62564c720188b9f5e",
+      "kind": "cross",
+      "key": "df6da5b33b00ddb55ad741c97ff1284bc1213b252b41e673e60b765f351f9de2",
+      "number": "3",
+      "previousRect": [
+        0.6390196078431373,
+        0.5967424242424243,
+        0.24836764705882353,
+        0.21500515151515154
+      ],
+      "rect": [
+        0.6357758620689655,
+        0.5941666666666666,
+        0.25323275862068967,
+        0.23083333333333333
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 18,
+          "sourceSHA": "b40bcab4ec7f41e3f5fd6136a4876488f5e3bda165740b6cea18f31ea5093d7a",
+          "targetSHA": "39f0f59b9754edb2178ef7be53e6c87ea3228a5000ad8bbe30cd0483f7010922",
+          "evidenceSHA": "8613d1fbbf86031adf5a9ebf867d2de2b6dc264114c4607265c8b4d453441df9",
+          "rect": [
+            0.6706783333333334,
+            0.7838636363636363,
+            0.1336540294117643,
+            0.027883939393939516
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.6390196078431373,
+          0.5967424242424243,
+          0.24836764705882353,
+          0.16621212121212114
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        590,
+        713,
+        825,
+        990
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            609,
+            915,
+            816,
+            990
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            590,
+            713,
+            825,
+            918
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "4f68745ebc5827d06a75b62395babd43509e564619299d8c02b68b134d4e7de6",
+      "evidenceSHA": "ca26c73ef29bcc2666a4edaf61a5fc0772984798e8dc9961f59fcee4435d8189"
+    },
+    {
+      "sourceId": "foamtec-03",
+      "edition": "7aa52f4996f7c78b6d61d3768cba3408fa5bb1f2b7af23d18c473ad967b6c451",
+      "page": 2,
+      "nativeSourceSHA": "b3d72959e6c6d62328c3a6009479db8ec6c1b6d898a2c1fa715dac1e77592f62",
+      "originalSHA": "bc365c035689149aceb17b7dc968db76ec0684370949eeadfe53f84478a6c3b6",
+      "sourceInventorySHA": "6f808dce10d0107f04916caef947409a28977a64c3819688900ed65fbe725014",
+      "kind": "cross",
+      "key": "3882f927a1a263f70d3449e287ac36126319b72c36e1d47e33a2dc5e2d77f292",
+      "number": "2",
+      "previousRect": [
+        0.15656863937908497,
+        0.7079545415404042,
+        0.3546078501633988,
+        0.21689393787878775
+      ],
+      "rect": [
+        0.15301724137931033,
+        0.7058333333333333,
+        0.6594827586206896,
+        0.22083333333333333
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 12,
+          "sourceSHA": "b6cb500c1c0167d0110c89ee9fdfdadcf778d58f17c4ef67efcf140d166eb866",
+          "targetSHA": "57ec2ca25ab8ddc857a90d793db3feabb3aa97cfd02be9f73496e1d5e466034d",
+          "evidenceSHA": "8e24ea0f684590d01dc38b8e1890a34cdc3a6d13d9c5eb8b73546d1cd5b13601",
+          "rect": [
+            0.6035216666666666,
+            0.8006059343434343,
+            0.18583825490196026,
+            0.05872833333333349
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.15656863937908497,
+          0.7079545415404042,
+          0.3546078501633988,
+          0.21689393787878775
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        142,
+        847,
+        754,
+        1112
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            475,
+            953,
+            754,
+            1046
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            142,
+            847,
+            476,
+            1112
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "3b05643c39312c8bb2c8550e4b1514782e69e470d5b460f1f55de55d36c8846b",
+      "evidenceSHA": "14c05239cd224a1fc6398cf3e9a799764deac947add0f8faf893ddcd87f42d83"
+    },
+    {
+      "sourceId": "foamtec-03",
+      "edition": "7aa52f4996f7c78b6d61d3768cba3408fa5bb1f2b7af23d18c473ad967b6c451",
+      "page": 3,
+      "nativeSourceSHA": "6c0ede77acbdb709e57fd3d8de6fd3885d4f0cb10501ee99993ba010c0ca5322",
+      "originalSHA": "facead4560c340f9b22f62c1f627d5d75c29553a6880ea4ef4cb87fe27d840bb",
+      "sourceInventorySHA": "74be1ebe2a51a5c2b7f6323f5efb24db163b9aa56510c3e6bad61dc3b64330dd",
+      "kind": "cross",
+      "key": "4dec06b10e849b93015e13c233ab9700b2a723543fdda391b6e96a9792d3b3d4",
+      "number": "3",
+      "previousRect": [
+        0.32931371454248365,
+        0.17295454002525254,
+        0.3034313674836601,
+        0.23007575909090902
+      ],
+      "rect": [
+        0.10021551724137931,
+        0.1725,
+        0.8103448275862069,
+        0.23083333333333333
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 15,
+          "sourceSHA": "5c5bca831e2605530e42daf23e24a3bbd5d0c25cf6508ffdf7b14c7087ec56a3",
+          "targetSHA": "4bc568bb681b969748cdcd4b5d78413d5fcd059ec4bf028c4b1bb7d4dc52fc06",
+          "evidenceSHA": "b909cc9cf9de118dc6b4aa47705dbfa7c07f9c0df53e796ab9c959b6b753c36c",
+          "rect": [
+            0.1138157843137255,
+            0.2383333333333333,
+            0.15196508823529406,
+            0.0740366666666665
+          ]
+        },
+        {
+          "ordinal": 12,
+          "sourceSHA": "1c298bcd53ada50f2c09be24d86071ddb4d57193de3f062241fc7165c0e40915",
+          "targetSHA": "f86537022d968ccadd5bcdec4c0f14b95a257edf3020fe66586796e1d06291df",
+          "evidenceSHA": "b909cc9cf9de118dc6b4aa47705dbfa7c07f9c0df53e796ab9c959b6b753c36c",
+          "rect": [
+            0.6869607843137255,
+            0.2383333333333333,
+            0.057533137254901945,
+            0.012651515151515164
+          ]
+        },
+        {
+          "ordinal": 13,
+          "sourceSHA": "245f252615ed7a985446e399c89f087bfc506377d7907e80eafa71ffc6b4abce",
+          "targetSHA": "a1f7a7bdc0f3fd92b742b409e7a0786d693ee4d11d30acbc7d29b5dfa9488961",
+          "evidenceSHA": "b909cc9cf9de118dc6b4aa47705dbfa7c07f9c0df53e796ab9c959b6b753c36c",
+          "rect": [
+            0.7558843039215687,
+            0.23712121212121207,
+            0.13168821895424832,
+            0.013863636363636411
+          ]
+        },
+        {
+          "ordinal": 14,
+          "sourceSHA": "d75fb29ed5c829df6a1169b1c4e59c3a1276a2087ee8f50c96e1f93a21390fa8",
+          "targetSHA": "4f0505c3f0e6beae16224a7ac0e392a99fefdd002ab1c45376a3e6ec63ec2b25",
+          "evidenceSHA": "b909cc9cf9de118dc6b4aa47705dbfa7c07f9c0df53e796ab9c959b6b753c36c",
+          "rect": [
+            0.6869564052287582,
+            0.2524242424242424,
+            0.16667398692810442,
+            0.029247878787878767
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.32931371454248365,
+          0.17295454002525254,
+          0.3034313674836601,
+          0.23007575909090902
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        93,
+        207,
+        845,
+        484
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            93,
+            279,
+            304,
+            404
+          ]
+        ],
+        [
+          "red-caption-arrow",
+          [
+            587,
+            279,
+            845,
+            374
+          ]
+        ],
+        [
+          "red-caption-arrow",
+          [
+            587,
+            279,
+            845,
+            374
+          ]
+        ],
+        [
+          "red-caption-arrow",
+          [
+            587,
+            279,
+            845,
+            374
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "606228d493b7d02091c7a38f61dbddcf9b15dc106ed1b13bb5e359a4f899ef4d",
+      "evidenceSHA": "88e10703a77a820a7e844ae6d2b29548a95cfc594a442f6df21855c597490cb6"
+    },
+    {
+      "sourceId": "foamtec-03",
+      "edition": "7aa52f4996f7c78b6d61d3768cba3408fa5bb1f2b7af23d18c473ad967b6c451",
+      "page": 3,
+      "nativeSourceSHA": "6c0ede77acbdb709e57fd3d8de6fd3885d4f0cb10501ee99993ba010c0ca5322",
+      "originalSHA": "facead4560c340f9b22f62c1f627d5d75c29553a6880ea4ef4cb87fe27d840bb",
+      "sourceInventorySHA": "74be1ebe2a51a5c2b7f6323f5efb24db163b9aa56510c3e6bad61dc3b64330dd",
+      "kind": "cross",
+      "key": "95e8d1439b4e7a2116dca99a78d29f32a6a6b9655c1ce5c93b022e73aee9b58b",
+      "number": "4",
+      "previousRect": [
+        0.24176471683006537,
+        0.6525757722222223,
+        0.2820588155228758,
+        0.2108333279040404
+      ],
+      "rect": [
+        0.23814655172413793,
+        0.65,
+        0.5711206896551724,
+        0.215
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "2a7b671d3b515960864b3e161c5446226a6e6fdecdf26951d31fe47c049c6458",
+          "targetSHA": "06e4f43b2e94b77669bdc6fdba403bf7c429e8e7ca1b68bc8b71e08fee0a6b9e",
+          "evidenceSHA": "b909cc9cf9de118dc6b4aa47705dbfa7c07f9c0df53e796ab9c959b6b753c36c",
+          "rect": [
+            0.6301883333333334,
+            0.7618939393939393,
+            0.1389096176470589,
+            0.05857121212121219
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.24176471683006537,
+          0.6525757722222223,
+          0.2820588155228758,
+          0.2108333279040404
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        221,
+        780,
+        751,
+        1038
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            488,
+            907,
+            751,
+            995
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            221,
+            780,
+            488,
+            1038
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "c7bebab615376b626cae7af13ccc4dbd82ef6dbc797a0d1d7516b4b73295fc4e",
+      "evidenceSHA": "34335ed34c2d7bf8d42fc023ecd930673df0cb0753100d144a2cd67554d22209"
+    },
+    {
+      "sourceId": "foamtec-03",
+      "edition": "7aa52f4996f7c78b6d61d3768cba3408fa5bb1f2b7af23d18c473ad967b6c451",
+      "page": 4,
+      "nativeSourceSHA": "efd490d1a94ae348c672e3a696eb6b439a774449b44fd20fcf6e021c0a44899e",
+      "originalSHA": "73310ff2dcfc0e6287b5c00f9fc45311ad8306a0a63829fd9cce19fcf84c2bd8",
+      "sourceInventorySHA": "bb8f8455f1c4b873d90a86f50acc69c0170e407472856f05d25a6376a63c61f5",
+      "kind": "cross",
+      "key": "0becb0748d97c910d20e091a391813156b4581ed92bdd873690afea23ce19337",
+      "number": "5",
+      "previousRect": [
+        0.05715685571895426,
+        0.19068182361111108,
+        0.27333333137254906,
+        0.25894484305555565
+      ],
+      "rect": [
+        0.05387931034482758,
+        0.18833333333333332,
+        0.27801724137931033,
+        0.27
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 5,
+          "sourceSHA": "4c39c322ff9158c1515908e4ca3d57bef387e089bdf08ed0cdbb7745e08cb7b4",
+          "targetSHA": "1808ad828bf2a2e407deb8ebb4450340766094b249d033091da43c94f4841686",
+          "evidenceSHA": "ea56d2b72cb14e78d34fc75a62130aec04e5b231422697cd95bf4f83d6ea480c",
+          "rect": [
+            0.0826393137254902,
+            0.4215909090909091,
+            0.1989755882352941,
+            0.028035757575757603
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.05715685571895426,
+          0.19068182361111108,
+          0.27333333137254906,
+          0.17984848787878793
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        50,
+        226,
+        308,
+        550
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            64,
+            444,
+            298,
+            550
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            50,
+            226,
+            308,
+            447
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "9c7fa613b66420d8bd2d080f7ca8049d91416df3b8ca3b193e930dc73d952500",
+      "evidenceSHA": "55eae81e86ba380c87a69a8285be4d13e0b99989917a8b397d12f2f1a55303e9"
+    },
+    {
+      "sourceId": "foamtec-03",
+      "edition": "7aa52f4996f7c78b6d61d3768cba3408fa5bb1f2b7af23d18c473ad967b6c451",
+      "page": 4,
+      "nativeSourceSHA": "efd490d1a94ae348c672e3a696eb6b439a774449b44fd20fcf6e021c0a44899e",
+      "originalSHA": "73310ff2dcfc0e6287b5c00f9fc45311ad8306a0a63829fd9cce19fcf84c2bd8",
+      "sourceInventorySHA": "bb8f8455f1c4b873d90a86f50acc69c0170e407472856f05d25a6376a63c61f5",
+      "kind": "cross",
+      "key": "3a947c85d63e693a12c0a444cb98d467be8e8cda460a9984b81fe1f41414e2fc",
+      "number": "7",
+      "previousRect": [
+        0.6610784343137255,
+        0.19295455479797982,
+        0.27960783513071896,
+        0.2566721118686869
+      ],
+      "rect": [
+        0.6573275862068966,
+        0.19083333333333333,
+        0.28448275862068967,
+        0.2675
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 6,
+          "sourceSHA": "d8cccb3d0a218dbb7702728e6c55049cf1d5278178776036abac088cbfd62d2d",
+          "targetSHA": "97d3859d0f98ad4d958a3815b15d997c03d0c7614b03756c4fec44dea8d36e2d",
+          "evidenceSHA": "ea56d2b72cb14e78d34fc75a62130aec04e5b231422697cd95bf4f83d6ea480c",
+          "rect": [
+            0.7032275490196079,
+            0.4215909090909091,
+            0.13920923529411722,
+            0.028035757575757603
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.6610784343137255,
+          0.19295455479797982,
+          0.27960783513071896,
+          0.17954545063131308
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        610,
+        229,
+        874,
+        550
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            639,
+            449,
+            860,
+            550
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            610,
+            229,
+            874,
+            449
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "dd71256dd3d4b7acebfc0a8bb2f98f092725ef682cc2661a7ed599195873633c",
+      "evidenceSHA": "f87dfb6f34a2f2161e5eef4759812f19b4d5421a43f223f45c6d6fe948086dd8"
+    },
+    {
+      "sourceId": "foamtec-03",
+      "edition": "7aa52f4996f7c78b6d61d3768cba3408fa5bb1f2b7af23d18c473ad967b6c451",
+      "page": 4,
+      "nativeSourceSHA": "efd490d1a94ae348c672e3a696eb6b439a774449b44fd20fcf6e021c0a44899e",
+      "originalSHA": "73310ff2dcfc0e6287b5c00f9fc45311ad8306a0a63829fd9cce19fcf84c2bd8",
+      "sourceInventorySHA": "bb8f8455f1c4b873d90a86f50acc69c0170e407472856f05d25a6376a63c61f5",
+      "kind": "cross",
+      "key": "4180583c0604b89f20a53f4199f3f414733cb8ac3503b83968829967e4e6785b",
+      "number": "6",
+      "previousRect": [
+        0.3737254921568628,
+        0.19068182361111108,
+        0.25764704689542484,
+        0.2664445400252526
+      ],
+      "rect": [
+        0.3706896551724138,
+        0.18833333333333332,
+        0.26185344827586204,
+        0.2775
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 7,
+          "sourceSHA": "3871ead7117b28eae18794cf9cc1a46b191564aa21a9b713f6bba3fb3e39d454",
+          "targetSHA": "690b236e0e2e1842ad65e82c6db0797fd6eec7bbc89cb7a64a4a9516a131f85f",
+          "evidenceSHA": "ea56d2b72cb14e78d34fc75a62130aec04e5b231422697cd95bf4f83d6ea480c",
+          "rect": [
+            0.41685500000000003,
+            0.4138636363636364,
+            0.1737978823529412,
+            0.043262727272727286
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.3737254921568628,
+          0.19068182361111108,
+          0.25764704689542484,
+          0.17939394166666667
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        344,
+        226,
+        587,
+        559
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            374,
+            444,
+            567,
+            559
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            344,
+            226,
+            587,
+            446
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "43924f855e9d664c9fc11e09e52e9260574714daf89d113e33018ab0aa3c5598",
+      "evidenceSHA": "769c65704c6ba431d08f1f121d2633bca3a6c4f476243166540cf76045f8cb91"
+    },
+    {
+      "sourceId": "foamtec-07",
+      "edition": "47ebfb3224f0748255fbe6187fd5daa26be55b5535c892d8fcaee0adb8b9abef",
+      "page": 2,
+      "nativeSourceSHA": "0e43b38f9881e97a2685b69a85b4ae44ed25fd829a129b0a20c35617b76f34cb",
+      "originalSHA": "09438f06b8a75f55a028b5b3b8363a45b9dea307f45cbb25454a0dc9b2dc0615",
+      "sourceInventorySHA": "36ce812279b021fdad9a5342bd4fe35a583633d5e18d2e8c02c11c90178f4f3f",
+      "kind": "cross",
+      "key": "c61cb895a3eee9336553de630a050df4b8b7cb0a5a0af7766962f653e5308a6e",
+      "number": "5",
+      "previousRect": [
+        0.18019607647058825,
+        0.7472727226010101,
+        0.5953306882352942,
+        0.18893939318181818
+      ],
+      "rect": [
+        0.17672413793103448,
+        0.745,
+        0.6099137931034483,
+        0.19333333333333333
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 10,
+          "sourceSHA": "6dfa69a44484e34bb10e9a74639b5fff78e8776cc6be0fb4c96a86f407b91eb4",
+          "targetSHA": "65dca762c67f22f27d0259c9629e43d2a20b6207e7b58b82f6303b3ff69d87e8",
+          "evidenceSHA": "fa9fbc83a4a2481848ed72aac377854c633c9bde5e583ff09ff0975aa117499f",
+          "rect": [
+            0.5634183006535948,
+            0.8388863636363637,
+            0.21210846405228767,
+            0.04331818181818181
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.18019607647058825,
+          0.7472727226010101,
+          0.278142168627451,
+          0.18893939318181818
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        164,
+        894,
+        730,
+        1126
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            427,
+            992,
+            730,
+            1084
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            164,
+            894,
+            427,
+            1126
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "2eeececbc46d1eee9bc9c2bf1c773e15db80766584550c8b752c5c5f427020cb",
+      "evidenceSHA": "26b904ee46c8478e7e5ca256d4d7b45280d38f43d48b792d3d8c378890545b09"
+    },
+    {
+      "sourceId": "foamtec-07",
+      "edition": "47ebfb3224f0748255fbe6187fd5daa26be55b5535c892d8fcaee0adb8b9abef",
+      "page": 3,
+      "nativeSourceSHA": "f431a60cec709b9f6a52e7fad63533b8e934e99f97a4d4ef1bdc052adfe3e4d6",
+      "originalSHA": "f216c7124e66de1aa105970602d590d68322fd2e2a5ad5c5e5441cc5515a98ed",
+      "sourceInventorySHA": "4c842e5264ee3d273b0bcd3442e3f2154fc8ac85c291b3d365a013ec0eb3374f",
+      "kind": "cross",
+      "key": "07a866241f46c8dd51b3fc92cab38ea63bb22312e384d3a30c89984fde503b20",
+      "number": "6",
+      "previousRect": [
+        0.6096078460784313,
+        0.30522727967171726,
+        0.283431383496732,
+        0.18469696818181808
+      ],
+      "rect": [
+        0.25538793103448276,
+        0.30333333333333334,
+        0.6400862068965517,
+        0.18916666666666668
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 10,
+          "sourceSHA": "4cb7f1664b9e128e44055d4befc928f2368bf0ac22dc829eed992ad45bff54ad",
+          "targetSHA": "f892dac43c28f59d7ff95a0a111e1bd117f922c64228748b17f29c9e84bcb32b",
+          "evidenceSHA": "4eb4e31d0fb3ecee8c1b036525f40eb50e8f6bda8f8edba4273aba350377dbbd",
+          "rect": [
+            0.2692079411764706,
+            0.4188636363636364,
+            0.1846725294117647,
+            0.04333863636363633
+          ]
+        },
+        {
+          "ordinal": 11,
+          "sourceSHA": "7672bad40f05c3360419f2d364c080d5e47918fc5b10c7f902f161c4f6db5976",
+          "targetSHA": "86cae7c9fdff23a4a55d4dee13cbbbafe082d3c16bb0ed83fc3c4633b77518af",
+          "evidenceSHA": "4eb4e31d0fb3ecee8c1b036525f40eb50e8f6bda8f8edba4273aba350377dbbd",
+          "rect": [
+            0.3822549019607843,
+            0.32098484848484854,
+            0.17599630392156823,
+            0.012651515151515136
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.6096078460784313,
+          0.30522727967171726,
+          0.283431383496732,
+          0.18469696818181808
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        237,
+        364,
+        831,
+        591
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            237,
+            484,
+            564,
+            564
+          ]
+        ],
+        [
+          "red-caption-arrow",
+          [
+            342,
+            378,
+            563,
+            421
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            562,
+            364,
+            831,
+            591
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "4c93b372bed718ec70e2d0512bc4424f1484a4644726a1bf94beed070e3d1eff",
+      "evidenceSHA": "61c7c796668627852ef9b078111706dc55bd397d00ca4e2546ee62fb2438da57"
+    },
+    {
+      "sourceId": "foamtec-07",
+      "edition": "47ebfb3224f0748255fbe6187fd5daa26be55b5535c892d8fcaee0adb8b9abef",
+      "page": 4,
+      "nativeSourceSHA": "18fb150bc406941eec2da07a3d392526fb238fc970033e7559685833fc5ce37e",
+      "originalSHA": "ad7e343f11b6c4bb9b48736e98e0b334775f2f0351040e187379b41f80ad9202",
+      "sourceInventorySHA": "672f73c6edfdf0ed92be4ab66fa980103fc36f1ebcc0c3341935dd06733e58a4",
+      "kind": "cross",
+      "key": "12313c8a3bffc9925d730cde6562980c22388659baa1e77c26ed12acd31bc6eb",
+      "number": "8",
+      "previousRect": [
+        0.2839138235294118,
+        0.1884848469696969,
+        0.5785044821895424,
+        0.18492425088383843
+      ],
+      "rect": [
+        0.26939655172413796,
+        0.18583333333333332,
+        0.5948275862068966,
+        0.19
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 9,
+          "sourceSHA": "69f92f78208b6f50c2beacce0022a5b439e50f684d4b45786b23a2e0180263b8",
+          "targetSHA": "dc766a959e957e442ac0b3d11e176fa79f0f67216af7a6a9a8d34004aa04667f",
+          "evidenceSHA": "5fc4ab2807747b2018466af5ee2aa052dd6ab66463af858a3e106152dac039b9",
+          "rect": [
+            0.2839138235294118,
+            0.19606060606060602,
+            0.1851948137254903,
+            0.05865242424242409
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.5691176521241831,
+          0.1884848469696969,
+          0.2933006535947712,
+          0.18492425088383843
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        250,
+        223,
+        802,
+        451
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            250,
+            228,
+            527,
+            316
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            525,
+            223,
+            802,
+            451
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "69264048b501161f01744412390ce4650da3ee80c53cf672958a53abef8f2fba",
+      "evidenceSHA": "e123ff60ce9b0bf56ab55133730932ce0a6ab0913a9bb37f42c69bf11cd575f7"
+    },
+    {
+      "sourceId": "foamtec-07",
+      "edition": "47ebfb3224f0748255fbe6187fd5daa26be55b5535c892d8fcaee0adb8b9abef",
+      "page": 6,
+      "nativeSourceSHA": "52f902b72fc9110c8095c7395e98fd8afd03ab0d9b471cd324ef986c7c9d9b13",
+      "originalSHA": "3db45c46e230ad41d024a5d1fd3d3fed178e357ba2c80d8ed80a3da389a536c0",
+      "sourceInventorySHA": "251e269808b59e5c665068a6dac5b9a70537d9bcc838d06c86fdcf02187b8ec0",
+      "kind": "cross",
+      "key": "7e3744a1549c26cfd88aedf866eb8907679c434bcb65b61c3586797c4be074c7",
+      "number": "17",
+      "previousRect": [
+        0.06421569133986928,
+        0.6616666580808082,
+        0.2757924897058824,
+        0.18454545921717158
+      ],
+      "rect": [
+        0.061422413793103446,
+        0.6591666666666667,
+        0.28125,
+        0.255
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 13,
+          "sourceSHA": "b1b448cfe0ab9a10c143d4589aa566fc19a711cbbf94afa749c2b7c9ece0aaf4",
+          "targetSHA": "26cab61f64c8193089ec94edcec14f76460e5ea3870b0090108759e628136ebf",
+          "evidenceSHA": "d41daac2ddde9998239a01a2f836e4cdd80a05d17b4857ffa1eb882155390856",
+          "rect": [
+            0.0988235294117647,
+            0.8765150252525252,
+            0.18133419607843138,
+            0.028035757575757603
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.06421569133986928,
+          0.6616666580808082,
+          0.2757924897058824,
+          0.18454545921717158
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        57,
+        791,
+        318,
+        1097
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            79,
+            1018,
+            286,
+            1097
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            57,
+            791,
+            318,
+            1018
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "1d77076ce9574ebd27c0dea35efc14da31d875374770ecbcc45dffec91706614",
+      "evidenceSHA": "e92852219daa007fc6cab01658b936977c8d1ae163cbf0befe66e1c0be240818"
+    },
+    {
+      "sourceId": "foamtec-07",
+      "edition": "47ebfb3224f0748255fbe6187fd5daa26be55b5535c892d8fcaee0adb8b9abef",
+      "page": 6,
+      "nativeSourceSHA": "52f902b72fc9110c8095c7395e98fd8afd03ab0d9b471cd324ef986c7c9d9b13",
+      "originalSHA": "3db45c46e230ad41d024a5d1fd3d3fed178e357ba2c80d8ed80a3da389a536c0",
+      "sourceInventorySHA": "251e269808b59e5c665068a6dac5b9a70537d9bcc838d06c86fdcf02187b8ec0",
+      "kind": "cross",
+      "key": "78a2a674bc6c32084e3a4c2189178bd65dfd6ac281f2d5dbab6974a71746eb63",
+      "number": "18",
+      "previousRect": [
+        0.3681372599673203,
+        0.6616666775252524,
+        0.275294110620915,
+        0.18621211578282837
+      ],
+      "rect": [
+        0.36530172413793105,
+        0.6591666666666667,
+        0.2801724137931034,
+        0.255
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 12,
+          "sourceSHA": "45a8dc6c52c235bf924470057ee9fee7120675f102449aee49e82c31478e7495",
+          "targetSHA": "13549b184e1d2302554a7007023998085684c9be59dfa55335100a9ba1112929",
+          "evidenceSHA": "d41daac2ddde9998239a01a2f836e4cdd80a05d17b4857ffa1eb882155390856",
+          "rect": [
+            0.4015686274509804,
+            0.8765150252525252,
+            0.20325212745098015,
+            0.028035757575757603
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.3681372599673203,
+          0.6616666775252524,
+          0.275294110620915,
+          0.18621211578282837
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        339,
+        791,
+        599,
+        1097
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            359,
+            1020,
+            580,
+            1097
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            339,
+            791,
+            599,
+            1020
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "77d68af136e41c5b0775297404de450b72749f729a6a922ad9c98b477d195026",
+      "evidenceSHA": "0022793eba35a1b66edddacc810bef0d490d3181caf235f2c12bef3f3355ecde"
+    },
+    {
+      "sourceId": "foamtec-07",
+      "edition": "47ebfb3224f0748255fbe6187fd5daa26be55b5535c892d8fcaee0adb8b9abef",
+      "page": 6,
+      "nativeSourceSHA": "52f902b72fc9110c8095c7395e98fd8afd03ab0d9b471cd324ef986c7c9d9b13",
+      "originalSHA": "3db45c46e230ad41d024a5d1fd3d3fed178e357ba2c80d8ed80a3da389a536c0",
+      "sourceInventorySHA": "251e269808b59e5c665068a6dac5b9a70537d9bcc838d06c86fdcf02187b8ec0",
+      "kind": "cross",
+      "key": "c1ef131023acaa3cb4e4b1df7bd63611eb90161cc91439efd64777fa74386ff0",
+      "number": "19",
+      "previousRect": [
+        0.6658823599673203,
+        0.6616666775252524,
+        0.2756683,
+        0.18621211578282837
+      ],
+      "rect": [
+        0.6627155172413793,
+        0.6591666666666667,
+        0.28125,
+        0.255
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "0040056ffcbca4f3cdb64286d8fc974b9d02774da6267a138131ebd307dd0493",
+          "targetSHA": "83b09724db8f72faf44a281dece3073704e33035896dca0612e304be3d9c46ea",
+          "evidenceSHA": "d41daac2ddde9998239a01a2f836e4cdd80a05d17b4857ffa1eb882155390856",
+          "rect": [
+            0.7103774509803921,
+            0.8765150252525252,
+            0.18117044117647063,
+            0.028035757575757603
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.6658823599673203,
+          0.6616666775252524,
+          0.2756683,
+          0.18621211578282837
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        615,
+        791,
+        876,
+        1097
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            646,
+            1020,
+            853,
+            1097
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            615,
+            791,
+            876,
+            1020
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "c02bf30577d24e50355db4de1220fae2292ebf813e89b761ae558983f3733728",
+      "evidenceSHA": "b629d55de0c71dd03649d59116c00d2cd223af235de7151bde82b27d23a05a22"
+    },
+    {
+      "sourceId": "foamtec-07",
+      "edition": "47ebfb3224f0748255fbe6187fd5daa26be55b5535c892d8fcaee0adb8b9abef",
+      "page": 14,
+      "nativeSourceSHA": "4cd4b6e1adb83c50a804d92ad0229aaa0bf8fe95a890fe7934fca3a036df1472",
+      "originalSHA": "db053c8359aee41937137663d71524736f60d3faa120dfabc6742633a74b045e",
+      "sourceInventorySHA": "1e32e46b621daea8f8a958c84e0d321afa6189b86797a7e786f2ad292ff43cab",
+      "kind": "cross",
+      "key": "fd341f3c095d6170000cbec71685bb8d6b5bb077c0a42b9d9c9636039498f77f",
+      "number": "44",
+      "previousRect": [
+        0.13715686666666665,
+        0.5329545531565656,
+        0.31092647483660124,
+        0.18666666199494963
+      ],
+      "rect": [
+        0.1336206896551724,
+        0.5308333333333334,
+        0.3168103448275862,
+        0.2608333333333333
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 9,
+          "sourceSHA": "f372a18dc68f518215329e28510386e6405efba7e0e10047f5c74544b4976e41",
+          "targetSHA": "e7f01414a391bf25b48da4f98cb9d399334692be68d1c8de85fa517eaefa2b1a",
+          "evidenceSHA": "6c523a7b1922c63615942977d5c043cde6e817c9e9c7a51c19a6e779851a35a2",
+          "rect": [
+            0.18165196078431373,
+            0.7503786616161616,
+            0.1629778529411764,
+            0.02795984848484845
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.13715686666666665,
+          0.5329545531565656,
+          0.31092647483660124,
+          0.18666666199494963
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        124,
+        637,
+        418,
+        950
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            156,
+            863,
+            390,
+            950
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            124,
+            637,
+            418,
+            866
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "96ec26324ebbacfdb9500468de63be68bbe7f9e64df2491432d4b5d667d64085",
+      "evidenceSHA": "34e375d3d189dbcccf4bb87eefe354cd51296cd738a1a31dae03f94ddf1c0c02"
+    },
+    {
+      "sourceId": "foamtec-07",
+      "edition": "47ebfb3224f0748255fbe6187fd5daa26be55b5535c892d8fcaee0adb8b9abef",
+      "page": 14,
+      "nativeSourceSHA": "4cd4b6e1adb83c50a804d92ad0229aaa0bf8fe95a890fe7934fca3a036df1472",
+      "originalSHA": "db053c8359aee41937137663d71524736f60d3faa120dfabc6742633a74b045e",
+      "sourceInventorySHA": "1e32e46b621daea8f8a958c84e0d321afa6189b86797a7e786f2ad292ff43cab",
+      "kind": "cross",
+      "key": "36fdbe717bf96c5459d63b747cc7039ac56d92b53e9b7f910f27bef7243c0509",
+      "number": "45",
+      "previousRect": [
+        0.5575490215686275,
+        0.5329545531565656,
+        0.3108284395424836,
+        0.18666666199494963
+      ],
+      "rect": [
+        0.5538793103448276,
+        0.5308333333333334,
+        0.3168103448275862,
+        0.2608333333333333
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 10,
+          "sourceSHA": "644021ab46c75381a054873d16a8f2cbcba9307bf0f9e5d0d05fa1a8004368ad",
+          "targetSHA": "11ef64df3b3dac82affc7f036425104145338465acd4db93d9b2109f7fa799c4",
+          "evidenceSHA": "6c523a7b1922c63615942977d5c043cde6e817c9e9c7a51c19a6e779851a35a2",
+          "rect": [
+            0.6055735294117647,
+            0.7503786616161616,
+            0.17408276470588202,
+            0.02795984848484845
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.5575490215686275,
+          0.5329545531565656,
+          0.3108284395424836,
+          0.18666666199494963
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        514,
+        637,
+        808,
+        950
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            549,
+            863,
+            783,
+            950
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            514,
+            637,
+            808,
+            866
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "604275d39daaa425616b89bdb6fdac77bc94aa94892964df428855a6920cb823",
+      "evidenceSHA": "cacabf20f27dcca4872350ef6870cc1a65e4a8c10acc37b2dec12359b81493d1"
+    },
+    {
+      "sourceId": "foamtec-07",
+      "edition": "47ebfb3224f0748255fbe6187fd5daa26be55b5535c892d8fcaee0adb8b9abef",
+      "page": 16,
+      "nativeSourceSHA": "fae9d03f0dcc72526f46691e28457785651e4ac5f44745e6d8bb82e907549a80",
+      "originalSHA": "363245f534f80132d0c126e5748db9f0cdf522891e24fa322afda9a9b8068364",
+      "sourceInventorySHA": "5a70e5f86d5d26e5e63bf10661826666538a33830db0594bd41f8ee3050b514f",
+      "kind": "cross",
+      "key": "1acfd7fe3b09e84345fa35e2fb7d7b94f6fcb0d7b33d1780c33099934b52c57d",
+      "number": "53",
+      "previousRect": [
+        0.19774510506535947,
+        0.5700000031565656,
+        0.6249802478758161,
+        0.20749999532828278
+      ],
+      "rect": [
+        0.19504310344827586,
+        0.5675,
+        0.6508620689655172,
+        0.2125
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 8,
+          "sourceSHA": "bb13c19937812d33f16872e084b834a591db3f3bc1585f73cb37992c0ac0c7f2",
+          "targetSHA": "e9d2be2cdd40c4422d7e82e7510fa04c25503ecf1e24ced7a9ecac301c353429",
+          "evidenceSHA": "243db9162836b8addd119925d74847fdcf7f78c4130522f1fb862648c4aaf216",
+          "rect": [
+            0.5780245098039215,
+            0.6661362373737373,
+            0.24470084313725404,
+            0.027883939393939516
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.19774510506535947,
+          0.5700000031565656,
+          0.34009803823529416,
+          0.20749999532828278
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        181,
+        681,
+        785,
+        936
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            499,
+            792,
+            785,
+            849
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            181,
+            681,
+            501,
+            936
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "d03139ed7f756095e72e06652e5ca6219e0973469417710b2be4ec1fac7a0a41",
+      "evidenceSHA": "f014a33246acc14f83259b4a1a267d238433908477f4bab8602c480991c68c4e"
+    },
+    {
+      "sourceId": "foamtec-10",
+      "edition": "e0d1ddd1ce70631d6b9eec37859238098472c962a8028444de849a10c5d07acf",
+      "page": 2,
+      "nativeSourceSHA": "2c616c69903508778d8c1f1ef16a2760c4d52cf1dbb7eade19e5cb7e2c3faba2",
+      "originalSHA": "f314fad2a39fdae2041f0eae76adcb470020b4b13c80cd8e07e409ff946ec684",
+      "sourceInventorySHA": "b2483224a2376d1c8baf4666dce3b0a3d29d350955cc786e73fdf20a9325c641",
+      "kind": "cross",
+      "key": "797d5ed69b4afbc2e4ae64e045ade9953d34703d86e0a5fa97e0961c6855b0cc",
+      "number": "1",
+      "previousRect": [
+        0.17166666666666666,
+        0.38659090909090904,
+        0.6395420882352943,
+        0.2
+      ],
+      "rect": [
+        0.16810344827586207,
+        0.38416666666666666,
+        0.6594827586206896,
+        0.205
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 13,
+          "sourceSHA": "f0664932f922ec0ff3b179a24ca6aae86d07515d693e8b5e8dee54fb9664fd63",
+          "targetSHA": "a8ee8b072dcaf6d260fb0785066458acc44ff1dca669a105967b153c355263b4",
+          "evidenceSHA": "929d370d24ca820ca6a73e710c8b379c7ce0d0d866e77c722190ab3fb3ad4c08",
+          "rect": [
+            0.6183253921568627,
+            0.44181818181818183,
+            0.19288336274509832,
+            0.058652424242424284
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.17166666666666666,
+          0.38659090909090904,
+          0.37441176470588233,
+          0.2
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        156,
+        461,
+        768,
+        707
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            506,
+            523,
+            768,
+            621
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            156,
+            461,
+            509,
+            707
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "38ca544c4c4e2cb188aa9f33c564806d01468e34f344467487064e9cf207075e",
+      "evidenceSHA": "dc9ea5c95921d50fe38d3ba07f75668a79f4281d599cc3c66ab76b11520b2eb4"
+    },
+    {
+      "sourceId": "foamtec-10",
+      "edition": "e0d1ddd1ce70631d6b9eec37859238098472c962a8028444de849a10c5d07acf",
+      "page": 5,
+      "nativeSourceSHA": "c3f60d54e08197f5d6306b8603dd890cdf65346e8706e8cb851850a39844a310",
+      "originalSHA": "8ecab63d390fdf768f593f5fac0dabd4b81d0e74fc331374dbb5913b1f5a75d2",
+      "sourceInventorySHA": "1b7dd9a72c7ba80f09c6135d506da0d464505ca7195b5a3dabf5cc9a63a991a2",
+      "kind": "cross",
+      "key": "221c7f82b40aae39a141f1744368c4db89dfc492456bb896da54224167eb2539",
+      "number": "11",
+      "previousRect": [
+        0.1684313725490196,
+        0.21022727272727273,
+        0.6598229117647054,
+        0.21818181818181817
+      ],
+      "rect": [
+        0.16594827586206898,
+        0.20833333333333334,
+        0.6788793103448276,
+        0.2225
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 7,
+          "sourceSHA": "7da3567aa3801617eaf85eabef1f0abf77edcb24b39c14f61b645501365b7d71",
+          "targetSHA": "aed7329663260b62326e2604cd8a2d83edf1679edb7c93566adff2640a4efebe",
+          "evidenceSHA": "76552cc7b64eb0a820ca2260dfc7c33c2f7fd2e0af939881fb50dc775a6b371f",
+          "rect": [
+            0.6074509803921568,
+            0.3176515151515152,
+            0.22080330392156822,
+            0.04326818181818176
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.1684313725490196,
+          0.21022727272727273,
+          0.4035294117647059,
+          0.21818181818181817
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        154,
+        250,
+        784,
+        517
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            533,
+            374,
+            784,
+            458
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            154,
+            250,
+            533,
+            517
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "00a6fef39eb82b301059e314d09a9f87688bdcd90fdbf90d306ccd50ac46e53a",
+      "evidenceSHA": "a3a97fb074c1dbe0fc02ce3018f3489c86446a260c57ae861f74811592109840"
+    },
+    {
+      "sourceId": "foamtec-12",
+      "edition": "1d868d583cf795292b20658601aab07d0e36960c072ca77d3ed3755e3b4338f4",
+      "page": 3,
+      "nativeSourceSHA": "d1d4415d7688fe50113d313f8729db75f555fdf466c294ad36e501b7ea80bfc4",
+      "originalSHA": "2a3a1c4e38178306f1e2aad16666063e645acb3ebeb7a5925f501203bab6a316",
+      "sourceInventorySHA": "629890e4f615ea2d6cc111ce886b180e3b520807dcd5bf1365285ba03f278436",
+      "kind": "cross",
+      "key": "9629bb164487ecc1b6df8f911d0999279f64103b9c89106fd2f4b6f91905e265",
+      "number": "6",
+      "previousRect": [
+        0.4890196078431372,
+        0.7208333333333333,
+        0.2658823529411765,
+        0.1752272727272728
+      ],
+      "rect": [
+        0.16594827586206898,
+        0.7208333333333333,
+        0.5894396551724138,
+        0.17583333333333334
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 12,
+          "sourceSHA": "3d5884f22eecaf5d2c635e6f3d9c9d4dfac2a866273c40150dc37eade5ee5756",
+          "targetSHA": "3b29d0141768437be0fdbff9c5779595df7fb8a06dbbce53495290f9e48876ff",
+          "evidenceSHA": "fde31064eee927a19ad0aa00dc9d83ac6c29cfd0b73f747e10b996a1a602466c",
+          "rect": [
+            0.18137254901960784,
+            0.7381816919191919,
+            0.18183921568627462,
+            0.06931830808080808
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.4890196078431372,
+          0.7208333333333333,
+          0.2658823529411765,
+          0.1752272727272728
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        154,
+        865,
+        701,
+        1076
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            154,
+            881,
+            454,
+            980
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "81e58d03bb17181cc5db8022301bf69d89e1490fde029532afa6d118f599033a",
+      "evidenceSHA": "4ec0e089a16c55f82d90dffd2f83f8cf303b5156ab3a05131dc10053a8940896"
+    },
+    {
+      "sourceId": "foamtec-12",
+      "edition": "1d868d583cf795292b20658601aab07d0e36960c072ca77d3ed3755e3b4338f4",
+      "page": 5,
+      "nativeSourceSHA": "741195997bb349d8fb6a44e4ed2e3ea7fcf677a0bb37bde53b91b122c54a2d4d",
+      "originalSHA": "bfcc3772027e33b6e7b49e8b1c49a58b9891c2cca5e1202c20617abeb36ad7c4",
+      "sourceInventorySHA": "1d135f082bae34e09dfe01e40103162e7bb9a71fd39fa0f56bed5c1d247f0f5c",
+      "kind": "cross",
+      "key": "8a693b39c20f3620e69377a6ce50d75af0f48c702642e07f100ffb5be42f45b8",
+      "number": "12",
+      "previousRect": [
+        0.20833333333333334,
+        0.7437878787878787,
+        0.2806862745098039,
+        0.1685606060606062
+      ],
+      "rect": [
+        0.20797413793103448,
+        0.7433333333333333,
+        0.59375,
+        0.16916666666666666
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 18,
+          "sourceSHA": "bce9e56607e2ed905d2d454a55138c234dc0e7a51c6836959f6e4d77dc175b2c",
+          "targetSHA": "7ed2f2f22eaeece431807807ea53569bbfec1fe92251adb767a02c4736f88aeb",
+          "evidenceSHA": "fd7dcc6393111d1d42f0ae1bff557503c4ddedf7af2dd53df530caa36dc6990d",
+          "rect": [
+            0.5931372549019608,
+            0.8049999999999999,
+            0.18352549019607878,
+            0.0674242424242425
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.20833333333333334,
+          0.7437878787878787,
+          0.2806862745098039,
+          0.1685606060606062
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        193,
+        892,
+        744,
+        1095
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            453,
+            959,
+            744,
+            1058
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "4146ae168b3f6a900ab2df72d4e638ca3a25282dc7389a29dcb67c87afec1445",
+      "evidenceSHA": "16f9279610eb528db8b4d7d35d638ace9e2245eea47530ede9115bde329598cd"
+    },
+    {
+      "sourceId": "foamtec-12",
+      "edition": "1d868d583cf795292b20658601aab07d0e36960c072ca77d3ed3755e3b4338f4",
+      "page": 6,
+      "nativeSourceSHA": "2c4d21a6e6881c84287b2d57aae8b8e4718abac765d7b916a3b78fd94cb10d96",
+      "originalSHA": "7c1d2640728ece0de99e7ebbe14234df120ed10112b0148ffc0ce548a827aeed",
+      "sourceInventorySHA": "86a23ce6ffd00cdf9fb00eb809365703428eb750f3d5ed01924098978e45ff87",
+      "kind": "cross",
+      "key": "e5eaef14ce091115f934c93696d3cbaf147aedd2e1b155976d607fb0c8760ecb",
+      "number": "13",
+      "previousRect": [
+        0.19362745098039216,
+        0.3293939393939394,
+        0.5625117647058827,
+        0.17424242424242425
+      ],
+      "rect": [
+        0.19288793103448276,
+        0.32916666666666666,
+        0.59375,
+        0.175
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 17,
+          "sourceSHA": "48dc8c0bfac083b23ec7dfaf752ff6a616fdde48c55282fec71216c64ca9ce8d",
+          "targetSHA": "1fb9b012ac449b74ea86c936a71b4e8c8bb70f2597c2f20a8fd3cfb8cf9fde89",
+          "evidenceSHA": "43b7ec23d45cbf8f20e3d34d47ce38cbf2d0f3a91bbf3bcd7a70b919d360e7d9",
+          "rect": [
+            0.5784313725490197,
+            0.37037878787878786,
+            0.17770784313725518,
+            0.03257575757575759
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.19362745098039216,
+          0.3293939393939394,
+          0.278235294117647,
+          0.17424242424242425
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        179,
+        395,
+        730,
+        605
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            437,
+            438,
+            730,
+            495
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "6200fac8d83a8a61c1c057e35c97a3f88d9fe5a9de9ce5a837a60da8353e657f",
+      "evidenceSHA": "421f5dbf6707f891c54affcf58f53e3831c7ffecca657521db4c41d19d404f89"
+    },
+    {
+      "sourceId": "foamtec-13",
+      "edition": "fb13fa4bc3db01823fa9c11b8425efb7b217bf77f2fb5c4f4c368acbede93899",
+      "page": 4,
+      "nativeSourceSHA": "28cde9fed66430928a25a4dff6023434ba19ad5cae4b870aeb4c40b71b5c3c88",
+      "originalSHA": "4671c1be189353c5dff89dd06efa6301ad2ec5b2297708af9565d35e7ede8b9d",
+      "sourceInventorySHA": "2e1fb67979a1a087a11b7472c0ec895744cf4103a6d04d5520ab61a00ac5458e",
+      "kind": "cross",
+      "key": "5fc2598b52e53583a559669764ff215716889e3f266120558e9d3008b36bac59",
+      "number": "7",
+      "previousRect": [
+        0.1851308361111111,
+        0.20972172904040398,
+        0.2940902323529412,
+        0.11300504053030302
+      ],
+      "rect": [
+        0.18426724137931033,
+        0.20916666666666667,
+        0.625,
+        0.11416666666666667
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 14,
+          "sourceSHA": "9cee4284d0c87f646d3b36d3da8116ea8db3b4641b940ccfacfea06546f854d7",
+          "targetSHA": "45402a8676b2fa27315c36d12c2c351e46c24a2ead4affdf98f40b0824ac56a7",
+          "evidenceSHA": "7292e9dec8f0a206f765d65c21916922acf57ca2282a28f10e44ea4af827a147",
+          "rect": [
+            0.5831209803921568,
+            0.23560606060606049,
+            0.19242003921568618,
+            0.04167136363636387
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.1851308361111111,
+          0.20972172904040398,
+          0.2940902323529412,
+          0.11300504053030302
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        171,
+        251,
+        751,
+        388
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            444,
+            276,
+            751,
+            349
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "9e10dca7c0845081ee695400a7a267b87013b18315c3297d04f00b7f3774b01e",
+      "evidenceSHA": "4418b4c55a93832943600d688334973dd6e5a5c9365da50b6b916c9e365b45e2"
+    },
+    {
+      "sourceId": "foamtec-13",
+      "edition": "fb13fa4bc3db01823fa9c11b8425efb7b217bf77f2fb5c4f4c368acbede93899",
+      "page": 4,
+      "nativeSourceSHA": "28cde9fed66430928a25a4dff6023434ba19ad5cae4b870aeb4c40b71b5c3c88",
+      "originalSHA": "4671c1be189353c5dff89dd06efa6301ad2ec5b2297708af9565d35e7ede8b9d",
+      "sourceInventorySHA": "2e1fb67979a1a087a11b7472c0ec895744cf4103a6d04d5520ab61a00ac5458e",
+      "kind": "cross",
+      "key": "39d0735c6688c271bcc1971985fef2927e53ae308a63a854e8f28151b326aa70",
+      "number": "8",
+      "previousRect": [
+        0.18921580343137256,
+        0.4249986204545455,
+        0.29665032140522873,
+        0.1253122738636363
+      ],
+      "rect": [
+        0.18857758620689655,
+        0.4241666666666667,
+        0.6163793103448276,
+        0.12666666666666668
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 12,
+          "sourceSHA": "da8173e4fe92adb5bbea8d553a1c9ac14558fe4b467a4d7fb88c72e406d7f798",
+          "targetSHA": "46e0e2c1187dc393c93b01dbf36e22905ab2919117f388836952446f3a3e117a",
+          "evidenceSHA": "7292e9dec8f0a206f765d65c21916922acf57ca2282a28f10e44ea4af827a147",
+          "rect": [
+            0.5813725490196078,
+            0.438939393939394,
+            0.20903956862745088,
+            0.07062075757575753
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.18921580343137256,
+          0.4249986204545455,
+          0.29665032140522873,
+          0.1253122738636363
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        175,
+        509,
+        747,
+        661
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            526,
+            520,
+            747,
+            628
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "d61cbf9a1a24a1bb52a46eedee03a6ad40844339229eee867eeeb7776205f1bc",
+      "evidenceSHA": "465670c04413136108d1e9e768e0de8f685b4279f4ab5083cfc96fdafe1d5804"
+    },
+    {
+      "sourceId": "foamtec-13",
+      "edition": "fb13fa4bc3db01823fa9c11b8425efb7b217bf77f2fb5c4f4c368acbede93899",
+      "page": 6,
+      "nativeSourceSHA": "d3823f9773789582af7e4ca8f734b5f7055a8118207faf828f1571a34c0d2d57",
+      "originalSHA": "30b486feab5b924ac425a3723b88306bc64702a5f31ab1764ba85d6541a4e375",
+      "sourceInventorySHA": "d9eaf75e6d665b7337b57ce1b48d14243eacae39e5a281e0385dd2ececc5238a",
+      "kind": "cross",
+      "key": "6e61e663775a5f7237e81cccdec186c5e89d4a4f68f4afdb1ae7f590c1045485",
+      "number": "12",
+      "previousRect": [
+        0.19436260294117647,
+        0.2609012488636364,
+        0.2704828609477124,
+        0.14513887297979794
+      ],
+      "rect": [
+        0.1939655172413793,
+        0.2608333333333333,
+        0.6239224137931034,
+        0.14583333333333334
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 12,
+          "sourceSHA": "05328b30d5c997e1f8b71bc719dae6b0ba0c9651b7f08d50ba8836d476f08345",
+          "targetSHA": "35fbdf77da51d711acc0cce61bf52df63277308d2aeb771e6cbf4b26f33228b0",
+          "evidenceSHA": "34a70db6914e4d693fb6117d1f505611a95a8df83a13b0773d46b7a3d4f98c91",
+          "rect": [
+            0.5729411764705882,
+            0.28015151515151515,
+            0.22158045098039192,
+            0.027121212121212157
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.19436260294117647,
+          0.2609012488636364,
+          0.2704828609477124,
+          0.14513887297979794
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        180,
+        313,
+        759,
+        488
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            431,
+            330,
+            759,
+            399
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "06f545956f600d29f38586adc44f0b8fc3746bd277efdc4c25830b25399636ae",
+      "evidenceSHA": "1fa3dd45c48da79b21aecdbd04562d9efa39b047fb1e0c6e759b8fd54255d8f8"
+    },
+    {
+      "sourceId": "foamtec-19",
+      "edition": "8fa2fec27191a146a9feb853a75358577f2d98c53d8b8761e81326b3e7785869",
+      "page": 2,
+      "nativeSourceSHA": "2129bc3e64c927604bfc80dc0c97b87cba785795d19d46fefe652101677df8a3",
+      "originalSHA": "fb6a848b7996696754373dc160dd59adcb6da0d7cd308f3da600c430bd96f415",
+      "sourceInventorySHA": "20c626ba647bc78a396876669cd831c3d1131f3a300e1661bdd6adedfcf29c38",
+      "kind": "cross",
+      "key": "850e7a58d02c3471264ac87ac60f9b02c135e642a0442da2d59ba825f0c65b66",
+      "number": "2",
+      "previousRect": [
+        0.22999225490196082,
+        0.7236628869949495,
+        0.5804554629084967,
+        0.212218429040404
+      ],
+      "rect": [
+        0.21551724137931033,
+        0.7233333333333334,
+        0.5959051724137931,
+        0.21333333333333335
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 16,
+          "sourceSHA": "45d69220bb4a6171cdc523b953a3293307da01cb8565f2769cd963e78a85644a",
+          "targetSHA": "7ef6bb58984cbb79a87d1ac45d670b397beb79102582d7cc3939438b15d9a4c5",
+          "evidenceSHA": "653f77f4c564888c73bbc423d7a05600ce615c4d309e2dce40fabcf66e3cc9d2",
+          "rect": [
+            0.22999225490196082,
+            0.7865909090909091,
+            0.1960874705882353,
+            0.028035757575757603
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.4909509895424837,
+          0.7236628869949495,
+          0.3194967282679739,
+          0.212218429040404
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        200,
+        868,
+        753,
+        1124
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            200,
+            937,
+            413,
+            988
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "67c7e7d3b591fe3cd2053dae5b44fd0fbf93d3f69abe554ee482dff1ae5cded9",
+      "evidenceSHA": "1e2d5912d87c366dbad72e9fd2349d8ffe8de1bb5e67dee9075de00ecc5eac57"
+    },
+    {
+      "sourceId": "foamtec-22",
+      "edition": "f0d40bf22a3232151c25116b5c7320b775e0e84d4df0f60b9272a90547036c04",
+      "page": 2,
+      "nativeSourceSHA": "4732d646c83345524debb059bd8a09e795f06ab932bad8df6946150a45619297",
+      "originalSHA": "e99fb03091dd37d3c87f63c2351c2c4117faa7766fca24d35dd85c1b0cb00f17",
+      "sourceInventorySHA": "d2b099e80834c8a178ea7217e934b43b12ac8277cea635dfe2e1bcfe3db2d63c",
+      "kind": "cross",
+      "key": "a4fd7f5550f5bd064f7df156e3bcef3e1e3152bf6372365495bf060a33710456",
+      "number": "1",
+      "previousRect": [
+        0.21254901960784317,
+        0.31560606060606067,
+        0.5837136274509811,
+        0.19999999999999996
+      ],
+      "rect": [
+        0.20905172413793102,
+        0.31333333333333335,
+        0.6012931034482759,
+        0.20416666666666666
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "9ea3c3e9ae188fa9c2004a3389f5feb30c5b692eda53756c37761eed82c11bef",
+          "targetSHA": "5b1ef762a2a5e3b02cd6367130fc5b14d8621f0bf38b345f3333e8df650f6e33",
+          "evidenceSHA": "b152aabdbb743ab5f98298bdd161499dbb190da3787944de5cf47b84a267f8b5",
+          "rect": [
+            0.6012737745098039,
+            0.36537878787878786,
+            0.1949888725490203,
+            0.05871275757575756
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.21254901960784317,
+          0.31560606060606067,
+          0.33274509803921565,
+          0.19999999999999996
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        194,
+        376,
+        752,
+        621
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            506,
+            431,
+            752,
+            518
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            194,
+            376,
+            508,
+            621
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "b1c6e7c34e5abd8d1ea645d6867b49f3dd7deeed8cd897ecf20b229327abb41d",
+      "evidenceSHA": "b070782734d798bdd49d6b73045927113b0404748278e7d81ee1ebf2046f743f"
+    },
+    {
+      "sourceId": "foamtec-25",
+      "edition": "b77de5a6d48c50b209f2e2e325d121d181bf1f6c906e74eb5fbce2162891e7a3",
+      "page": 3,
+      "nativeSourceSHA": "f9d0f1b9fa399aabebf451a32722e2d57a4ded4a1fe5251538e84984f506d70f",
+      "originalSHA": "6094b04d2ea3afce3ddefc06bb29b0b6bedb2c474b2b5d695f1dbecb4f98443d",
+      "sourceInventorySHA": "6a2a5d83d48060870372bbf3372226e6b95120bd5915b75d3fe98f072bd6f547",
+      "kind": "cross",
+      "key": "afe9dfa08b1dcef8e1374ddf153766ef734ea6e9fdc2a72ce639cf8e12277e42",
+      "number": "4",
+      "previousRect": [
+        0.22264225490196077,
+        0.42106060075757573,
+        0.6172515349673202,
+        0.19090908699494952
+      ],
+      "rect": [
+        0.20797413793103448,
+        0.4191666666666667,
+        0.6336206896551724,
+        0.195
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 10,
+          "sourceSHA": "6e8d67394df198615078c6309abe5c361e90deff928e994dca87acae34be8720",
+          "targetSHA": "bf48757281b12aa8594cd6d8f3b748afea5e1844f5e38a174ad3923461a40bd6",
+          "evidenceSHA": "6bd55079d4f551c4719607475bd8edafe402a2c15cb5ce97c10d6eba9c633888",
+          "rect": [
+            0.22264225490196077,
+            0.43659090909090903,
+            0.18696141176470593,
+            0.04448030303030309
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.5167646968954248,
+          0.42106060075757573,
+          0.32312909297385617,
+          0.19090908699494952
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        193,
+        503,
+        781,
+        737
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            193,
+            518,
+            414,
+            591
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            476,
+            503,
+            781,
+            737
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "c2037a2a401756eb5b0bdaa1d2bc1c872231fcacc5a315b6a550dac9f7420bba",
+      "evidenceSHA": "d6dc89c149ec19c2e2e973d975dd9aefd3b07783da70f5b2602c29f90dce9a91"
+    },
+    {
+      "sourceId": "foamtec-25",
+      "edition": "b77de5a6d48c50b209f2e2e325d121d181bf1f6c906e74eb5fbce2162891e7a3",
+      "page": 3,
+      "nativeSourceSHA": "f9d0f1b9fa399aabebf451a32722e2d57a4ded4a1fe5251538e84984f506d70f",
+      "originalSHA": "6094b04d2ea3afce3ddefc06bb29b0b6bedb2c474b2b5d695f1dbecb4f98443d",
+      "sourceInventorySHA": "6a2a5d83d48060870372bbf3372226e6b95120bd5915b75d3fe98f072bd6f547",
+      "kind": "cross",
+      "key": "0461de0874dc3466c617adc75d17bad297ae6cab96fc9158fd2a512d45d31b05",
+      "number": "3",
+      "previousRect": [
+        0.2132275490196078,
+        0.15045455012626255,
+        0.6267430583333333,
+        0.19999999229797985
+      ],
+      "rect": [
+        0.19935344827586207,
+        0.15,
+        0.6411637931034483,
+        0.20083333333333334
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "41f4ddfef8209cf53ac299e656938db60f45c86744cd40c8061c1ca1f4ef2128",
+          "targetSHA": "3e204c9ebdb5b3fbe11e38ecc43900304862032d499840c8e435e98e629dae7c",
+          "evidenceSHA": "6bd55079d4f551c4719607475bd8edafe402a2c15cb5ce97c10d6eba9c633888",
+          "rect": [
+            0.2132275490196078,
+            0.19303030303030302,
+            0.20187313725490205,
+            0.04333878787878781
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.5322549109477124,
+          0.15045455012626255,
+          0.3077156964052288,
+          0.19999999229797985
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        185,
+        180,
+        780,
+        421
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            185,
+            224,
+            492,
+            294
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "87f7ed6aef4f7695feceb0449909e75a4f4fde2cb90d95724dc3ec4cbda2cf6a",
+      "evidenceSHA": "ecda2876ac0e7f49e205c14a4f107d5cdf59d07e3d7e69d2f0288373d57efc18"
+    },
+    {
+      "sourceId": "foamtec-25",
+      "edition": "b77de5a6d48c50b209f2e2e325d121d181bf1f6c906e74eb5fbce2162891e7a3",
+      "page": 4,
+      "nativeSourceSHA": "052cab70a775d940e8af5a4271e0ce75f4fa2685fce30e478d8c8dd445e3d658",
+      "originalSHA": "f75ccb1104522244240497329eceda4c96ab672189d38ba61eedf76faceb943a",
+      "sourceInventorySHA": "8f57573a46cfe4deac363dafa045b0d990e84d3828325f05e0b6d5869f41099a",
+      "kind": "cross",
+      "key": "9fa1177baf110b373c6fe9d7998dcd7d39ca442370e2936aebc1c1d1612ad3a7",
+      "number": "7",
+      "previousRect": [
+        0.14833333137254903,
+        0.16522727348484853,
+        0.612296717647059,
+        0.21818182209595957
+      ],
+      "rect": [
+        0.14547413793103448,
+        0.16333333333333333,
+        0.634698275862069,
+        0.2225
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 10,
+          "sourceSHA": "3d88b3dae781108d3104b49050e60dc59290a7965b6ada996d45964d7e010993",
+          "targetSHA": "0891dcbbcf193d1401d179dbc7980c3f759b2f41cc00dd4c8b4e319f8cc5bc06",
+          "evidenceSHA": "05da3114811bb56f016a4a24075f0814a991fd46c19b2af8291f25ed6bd63f83",
+          "rect": [
+            0.5432275490196079,
+            0.2537878787878788,
+            0.21740250000000005,
+            0.05872287878787874
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.14833333137254903,
+          0.16522727348484853,
+          0.323800654248366,
+          0.21818182209595957
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        135,
+        196,
+        724,
+        463
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            440,
+            297,
+            724,
+            384
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            135,
+            196,
+            440,
+            463
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "e45fa52cbd96c75ffbcd4cdb838a78339e51e0aa8e787db3d54e9554f572541f",
+      "evidenceSHA": "c573d8b6c4a3407d421bfc4a445bb2dcec8ace1958daf12bfa92f87be74d1c4d"
+    },
+    {
+      "sourceId": "foamtec-25",
+      "edition": "b77de5a6d48c50b209f2e2e325d121d181bf1f6c906e74eb5fbce2162891e7a3",
+      "page": 4,
+      "nativeSourceSHA": "052cab70a775d940e8af5a4271e0ce75f4fa2685fce30e478d8c8dd445e3d658",
+      "originalSHA": "f75ccb1104522244240497329eceda4c96ab672189d38ba61eedf76faceb943a",
+      "sourceInventorySHA": "8f57573a46cfe4deac363dafa045b0d990e84d3828325f05e0b6d5869f41099a",
+      "kind": "cross",
+      "key": "a7a33a95ce7457648b5689204308bf50cc021892b0d52932410a8c153534abde",
+      "number": "8",
+      "previousRect": [
+        0.08735295212418301,
+        0.5060606098484848,
+        0.2500326867647059,
+        0.19939911237373742
+      ],
+      "rect": [
+        0.08405172413793104,
+        0.5041666666666667,
+        0.25538793103448276,
+        0.21416666666666667
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 8,
+          "sourceSHA": "b716288ae28c0126cc039c826e2ab796a13644beb082deb9309ab8258e4b6b8e",
+          "targetSHA": "5bf2035e8413795b773e8fc309e4cda401f8bec94cd34adced451c1e1a2acde5",
+          "evidenceSHA": "05da3114811bb56f016a4a24075f0814a991fd46c19b2af8291f25ed6bd63f83",
+          "rect": [
+            0.11675696078431372,
+            0.6774998737373736,
+            0.18464469607843134,
+            0.02795984848484856
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.08735295212418301,
+          0.5060606098484848,
+          0.2500326867647059,
+          0.1545454468434344
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        78,
+        605,
+        315,
+        862
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            95,
+            795,
+            302,
+            862
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            78,
+            605,
+            315,
+            795
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "15929d3dd41bda5151e355d5cee62f690f1ddf16fe8cf5355d6e79eb847913eb",
+      "evidenceSHA": "db9ec16fcdea4002727f0a3bad1720800ea62d301302dbf6157e00e2b352c02e"
+    },
+    {
+      "sourceId": "foamtec-25",
+      "edition": "b77de5a6d48c50b209f2e2e325d121d181bf1f6c906e74eb5fbce2162891e7a3",
+      "page": 4,
+      "nativeSourceSHA": "052cab70a775d940e8af5a4271e0ce75f4fa2685fce30e478d8c8dd445e3d658",
+      "originalSHA": "f75ccb1104522244240497329eceda4c96ab672189d38ba61eedf76faceb943a",
+      "sourceInventorySHA": "8f57573a46cfe4deac363dafa045b0d990e84d3828325f05e0b6d5869f41099a",
+      "kind": "cross",
+      "key": "3d988fad6db2e18d783897981730a4609c62b7e64e2e93895c3198b1e0401347",
+      "number": "9",
+      "previousRect": [
+        0.37549020114379084,
+        0.5060606098484848,
+        0.2503169937908497,
+        0.1958386578282829
+      ],
+      "rect": [
+        0.37176724137931033,
+        0.5041666666666667,
+        0.26939655172413796,
+        0.21416666666666667
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 9,
+          "sourceSHA": "b4f3e918cf5a224f9a46fe22842bd5593cd9a531f056d6304c486dc0b010bf5f",
+          "targetSHA": "f7ea529511715202bac577ad71c1d1c9721f382ecb033a11d036820b328b515d",
+          "evidenceSHA": "05da3114811bb56f016a4a24075f0814a991fd46c19b2af8291f25ed6bd63f83",
+          "rect": [
+            0.3880314705882353,
+            0.6738635101010102,
+            0.23182383333333356,
+            0.02803575757575749
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.37549020114379084,
+          0.5060606098484848,
+          0.2503169937908497,
+          0.1545454468434344
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        345,
+        605,
+        595,
+        862
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            347,
+            792,
+            595,
+            862
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            345,
+            605,
+            582,
+            795
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "6ccddd2d879ae23c3682f6a623d0bd9c3bb62283ffe41b92373133ba5b679971",
+      "evidenceSHA": "fea12a0f3ff5564d6f9f13b530b2babc0c0305523325802b5751d19213524484"
+    },
+    {
+      "sourceId": "foamtec-25",
+      "edition": "b77de5a6d48c50b209f2e2e325d121d181bf1f6c906e74eb5fbce2162891e7a3",
+      "page": 4,
+      "nativeSourceSHA": "052cab70a775d940e8af5a4271e0ce75f4fa2685fce30e478d8c8dd445e3d658",
+      "originalSHA": "f75ccb1104522244240497329eceda4c96ab672189d38ba61eedf76faceb943a",
+      "sourceInventorySHA": "8f57573a46cfe4deac363dafa045b0d990e84d3828325f05e0b6d5869f41099a",
+      "kind": "cross",
+      "key": "6c401c2aa008aa3c2abfa90cf76be3afc462a36afa8619af3e2c717c75f5757a",
+      "number": "10",
+      "previousRect": [
+        0.6703921549019608,
+        0.5060606098484848,
+        0.25015685130718945,
+        0.19576274873737387
+      ],
+      "rect": [
+        0.6670258620689655,
+        0.5041666666666667,
+        0.25538793103448276,
+        0.21083333333333334
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "f9e542217a567429d6dd38fc49dc95d477f78fb9648bbb910b45ceebddeb30f6",
+          "targetSHA": "6f33e15dcc02393fae51b440459f569ac8c0f172212088d05d31197058c4c89f",
+          "evidenceSHA": "05da3114811bb56f016a4a24075f0814a991fd46c19b2af8291f25ed6bd63f83",
+          "rect": [
+            0.7012598039215687,
+            0.6738635101010102,
+            0.14523269607843103,
+            0.02795984848484845
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.6703921549019608,
+          0.5060606098484848,
+          0.25015685130718945,
+          0.1545454468434344
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        619,
+        605,
+        856,
+        858
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            637,
+            795,
+            844,
+            858
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            619,
+            605,
+            856,
+            795
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "1c8e9a8d83fffbcbf23eb7612c34db59c16054f9c1d298395cd6fce7dda0346b",
+      "evidenceSHA": "d54da40797787ae0939ab855d6aa3074cae3a9c752e560906fa6247348e81e47"
+    },
+    {
+      "sourceId": "foamtec-25",
+      "edition": "b77de5a6d48c50b209f2e2e325d121d181bf1f6c906e74eb5fbce2162891e7a3",
+      "page": 5,
+      "nativeSourceSHA": "14dc25bc44f716fa66ec809495dd239bf6717de2e4ae94a1145d4701758e9d2e",
+      "originalSHA": "1736cc32a041d22d6b4e187f8a778087ca3f5619b7307a4476cb190313e556e3",
+      "sourceInventorySHA": "b1911eb10cca40db0cd2c8a37692e8522cda46d3159770208377c7c28b3534e1",
+      "kind": "cross",
+      "key": "f0a2925a21d52b061632860f9d8eb78831dd10dab59e37a8aa6b3ac255ce3ca5",
+      "number": "13",
+      "previousRect": [
+        0.23735294117647057,
+        0.6036363659090909,
+        0.6395767970588235,
+        0.18181818181818188
+      ],
+      "rect": [
+        0.22306034482758622,
+        0.6016666666666667,
+        0.6551724137931034,
+        0.18583333333333332
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 12,
+          "sourceSHA": "885e3519df80f676af16fcef48e58a78beb6a1d5ad44e2b9a202f10929297777",
+          "targetSHA": "bfe81a2e947bb8088d414036eb1354403b33d806d110eea8b2193488051810a8",
+          "evidenceSHA": "17b69fac99f765abef7cc9671dc88335e95f25a83e62a22ba79035c037ee8258",
+          "rect": [
+            0.23735294117647057,
+            0.6270454545454546,
+            0.20561642156862744,
+            0.04334409090909075
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.5838235344771242,
+          0.6036363659090909,
+          0.29310620375816987,
+          0.18181818181818188
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        207,
+        722,
+        815,
+        945
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            207,
+            745,
+            539,
+            818
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            539,
+            722,
+            815,
+            945
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "79ff96f87f0151b32b686f5b111943f37f96b5e8a2c3e700b48549bb55f303ee",
+      "evidenceSHA": "0bb88046d5fd9a440d88cc24854f0738d8d854bbb45917f77c6d3d26da09d28d"
+    },
+    {
+      "sourceId": "foamtec-25",
+      "edition": "b77de5a6d48c50b209f2e2e325d121d181bf1f6c906e74eb5fbce2162891e7a3",
+      "page": 7,
+      "nativeSourceSHA": "6553e30ad90d20a6f221cebdc1eaf0e955a833abb69a0b20ec59b763eb076cf8",
+      "originalSHA": "830a62eb4ab22b25a1a46c97ce7557695b1aadddbb016e525edfacc2b0ce4272",
+      "sourceInventorySHA": "31865e6f57d6f926dbb44f256b76ab037be503ed944fb96211ecb84720a83f72",
+      "kind": "cross",
+      "key": "ffdaf18ef88cf5c5be7a2a6a131d1ee6e3f64bebe5d60b721071c221cc3a5262",
+      "number": "17",
+      "previousRect": [
+        0.2373491176470588,
+        0.22787878244949497,
+        0.6083371529411764,
+        0.1727272766414141
+      ],
+      "rect": [
+        0.22306034482758622,
+        0.22583333333333333,
+        0.625,
+        0.17666666666666667
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 15,
+          "sourceSHA": "692838fdf45ebc1b3c60755ba7f34a91e77d76a7d1135eebeaeefdf70d514f46",
+          "targetSHA": "e9f1ddaef92c11264f1d975c50a442ef372efd18f30ce1c042579559595e0ec4",
+          "evidenceSHA": "6ef9e571e5f2a3ba60ab24814a98803d2c3b2144bb692fcb1183482c2b78ecd0",
+          "rect": [
+            0.2373491176470588,
+            0.2450757575757576,
+            0.2381520588235294,
+            0.04455090909090903
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.5797058803921569,
+          0.22787878244949497,
+          0.26598039019607833,
+          0.1727272766414141
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        207,
+        271,
+        787,
+        483
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            207,
+            288,
+            536,
+            359
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            535,
+            271,
+            787,
+            483
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "1e549ed0b814d833aa852aa69c47728469af9e36640fc2675746abc3eb2d8284",
+      "evidenceSHA": "699d3ca54b6631d429fc1c0290bbe61b36d3149dbe901b88d6f0dc548e9fbc0d"
+    },
+    {
+      "sourceId": "foamtec-25",
+      "edition": "b77de5a6d48c50b209f2e2e325d121d181bf1f6c906e74eb5fbce2162891e7a3",
+      "page": 8,
+      "nativeSourceSHA": "cbf9ee3d20c0b03c76f726ef6c1391fa34206afab6e06acf0cb2165e0fc41125",
+      "originalSHA": "28ec9cf9b26677854c6b3c9c04bbff4abf0f41b0bef0d4d3818ce3bf51623b64",
+      "sourceInventorySHA": "e9c757cca37acbefb77ef6ceee54efefbfacc2d89f3eb4654407b162a106756a",
+      "kind": "cross",
+      "key": "7be0a9aa815104f270dae73debf65c605e30cc08523d69b1a10f800e521e5bbe",
+      "number": "20",
+      "previousRect": [
+        0.1500000050653595,
+        0.2062878849747475,
+        0.3183823629084967,
+        0.1818181818181818
+      ],
+      "rect": [
+        0.14655172413793102,
+        0.20416666666666666,
+        0.6907327586206896,
+        0.18583333333333332
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 6,
+          "sourceSHA": "ae117448310d67352cd1bcd6fb08b248cec4658f89ef9a2e58ba05cb86925611",
+          "targetSHA": "9366c3a9eec1dcf04446362cb0382c52b5100304b5e6fbc15a762370eaa17c71",
+          "evidenceSHA": "41ad1fd957c3dbd5e0c5c3e531e840bbdde4946296b0f91b2f024ecf3ce0f251",
+          "rect": [
+            0.5792009803921568,
+            0.2740151515151515,
+            0.23207300000000008,
+            0.05864712121212112
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.1500000050653595,
+          0.2062878849747475,
+          0.3183823629084967,
+          0.1818181818181818
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        136,
+        245,
+        777,
+        468
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            436,
+            321,
+            777,
+            412
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            136,
+            245,
+            436,
+            468
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "7ca85c208b30bae598886b0d6cf1f782ae4051948386b03a49406f4b9800af24",
+      "evidenceSHA": "83566c90f77a9b854ae4d159661cc399ee6fdfcf24b1d92482e9421cae16dd1f"
+    },
+    {
+      "sourceId": "foamtec-26",
+      "edition": "dc6fb99874c296f7c1da9aec8709c98fc355fa925f63466d8fbe76a14b5aac7b",
+      "page": 2,
+      "nativeSourceSHA": "2df6231ed025134d998576a0c1278fe6d976841f88c34e8ef5d3412e388f8958",
+      "originalSHA": "ac2aa9f7ee11aa27561273317601c04eacdf5d56439d6a1eb9871ffe413d2cb8",
+      "sourceInventorySHA": "36605fd72af57f748d94fddddd1a07296a2d230f4f6071eb66428c5d9536ce3b",
+      "kind": "cross",
+      "key": "46231d05cb4f45231eb4be4ba7aa9ba176f1ccc76b736c45256484dbbff05749",
+      "number": "2",
+      "previousRect": [
+        0.16323529411764706,
+        0.5843181818181817,
+        0.6368758627450981,
+        0.22916666666666674
+      ],
+      "rect": [
+        0.15948275862068967,
+        0.5816666666666667,
+        0.6713362068965517,
+        0.23416666666666666
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 12,
+          "sourceSHA": "f69e7ee5a1a64948fbe533688c8c2b6b042912c8910ad498de36147a165e4f4d",
+          "targetSHA": "ae95216f9f5a8a03b70246c74c7908f284d58873e72e25cbf45a092fd83254c8",
+          "evidenceSHA": "5ee4b380472d206ffe0020497035909186347eea2775e638db9fea4f5e234b75",
+          "rect": [
+            0.5786265882352941,
+            0.6721968434343435,
+            0.22148456862745103,
+            0.04484806818181819
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.16323529411764706,
+          0.5843181818181817,
+          0.32152450980392155,
+          0.22916666666666674
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        148,
+        698,
+        771,
+        979
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            451,
+            799,
+            771,
+            870
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            148,
+            698,
+            452,
+            979
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "143e16b3f4063c3c681eef8da6091a0b95ac61b157e3689c5d19b17f97ed1699",
+      "evidenceSHA": "d71800341d6252f6bb23176c6b23c9d935dd07506736bc7cfe4625d05b6bd19b"
+    },
+    {
+      "sourceId": "foamtec-26",
+      "edition": "dc6fb99874c296f7c1da9aec8709c98fc355fa925f63466d8fbe76a14b5aac7b",
+      "page": 2,
+      "nativeSourceSHA": "2df6231ed025134d998576a0c1278fe6d976841f88c34e8ef5d3412e388f8958",
+      "originalSHA": "ac2aa9f7ee11aa27561273317601c04eacdf5d56439d6a1eb9871ffe413d2cb8",
+      "sourceInventorySHA": "36605fd72af57f748d94fddddd1a07296a2d230f4f6071eb66428c5d9536ce3b",
+      "kind": "cross",
+      "key": "270b3e7263ea6f2f5f16c0a710d01765bc59fe2a42461b731859bb5f4e63b8fd",
+      "number": "1",
+      "previousRect": [
+        0.2331372549019608,
+        0.25651515151515164,
+        0.5261209150326798,
+        0.1818181818181817
+      ],
+      "rect": [
+        0.21875,
+        0.25416666666666665,
+        0.5420258620689655,
+        0.18666666666666668
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 13,
+          "sourceSHA": "ef7eefba95be686dea306f2ae7503b1d4ab1a82e8013e7518da217ce47e9485a",
+          "targetSHA": "b6dccff1fe74f7fab5191de376eb664b60ff81a0e95824455cd1130e3121fa34",
+          "evidenceSHA": "5ee4b380472d206ffe0020497035909186347eea2775e638db9fea4f5e234b75",
+          "rect": [
+            0.2331372549019608,
+            0.3108333333333334,
+            0.20949519607843142,
+            0.04447007575757572
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.4872549019607843,
+          0.25651515151515164,
+          0.27200326797385627,
+          0.1818181818181817
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        203,
+        305,
+        706,
+        529
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            203,
+            365,
+            453,
+            450
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            449,
+            305,
+            706,
+            529
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "dc838cf712803eff4e149aecc5d92eaa4901518ad37b56d110536b9782029804",
+      "evidenceSHA": "93b045ce93d5822b314b217c62a32ffc4a214137d068119c4643765d24bd0f4d"
+    },
+    {
+      "sourceId": "foamtec-26",
+      "edition": "dc6fb99874c296f7c1da9aec8709c98fc355fa925f63466d8fbe76a14b5aac7b",
+      "page": 3,
+      "nativeSourceSHA": "a9689644b0437a7741291a20d316edf8c9caa42bf5dafcdff4c32073db5588fc",
+      "originalSHA": "94403010ce89a027dac9e48cc9db54b79cb45d6efcc8619cf18f0dc7d2661eae",
+      "sourceInventorySHA": "028269167dae0506aa0224e990758dfc1c2ec63495d9e350f6e165848aa993b1",
+      "kind": "cross",
+      "key": "8a9ab7531638e06196a69abb8bc2b61f14d192a3d76f5497d3f3ffabd9aba2e6",
+      "number": "3",
+      "previousRect": [
+        0.22509755882352944,
+        0.25500000000000006,
+        0.647113225490196,
+        0.22969696969696962
+      ],
+      "rect": [
+        0.21120689655172414,
+        0.2525,
+        0.6627155172413793,
+        0.23416666666666666
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "1696843d3f82bf511b50b94c14e5a666f096eae00b29baeaa92252628297a9a6",
+          "targetSHA": "01faf04e8efcf64624d9a02510b93f0181cae29881391cdce3063b8e9b6b9337",
+          "evidenceSHA": "e7771679d999f3d4ed1f4dcd73d71e3ef6de50776ae87a3b4cb1ed5b00841aaa",
+          "rect": [
+            0.22509755882352944,
+            0.37893939393939396,
+            0.2237259705882353,
+            0.04613634090909091
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.5507843137254902,
+          0.25500000000000006,
+          0.32142647058823526,
+          0.22969696969696962
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        196,
+        303,
+        811,
+        584
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            196,
+            449,
+            512,
+            519
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            508,
+            303,
+            811,
+            584
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "d9fb6985f6286fd6d1bc6f1d7bebc1085b3624a4b7d758439d95ddb777f91425",
+      "evidenceSHA": "d5d17a80254d4bdc15c57ea00a66a2f62252885bb27aff56e6704230dd9e06f3"
+    },
+    {
+      "sourceId": "foamtec-26",
+      "edition": "dc6fb99874c296f7c1da9aec8709c98fc355fa925f63466d8fbe76a14b5aac7b",
+      "page": 3,
+      "nativeSourceSHA": "a9689644b0437a7741291a20d316edf8c9caa42bf5dafcdff4c32073db5588fc",
+      "originalSHA": "94403010ce89a027dac9e48cc9db54b79cb45d6efcc8619cf18f0dc7d2661eae",
+      "sourceInventorySHA": "028269167dae0506aa0224e990758dfc1c2ec63495d9e350f6e165848aa993b1",
+      "kind": "cross",
+      "key": "1415d43c837488458e8778be92dd77591fea7cdf165597b658e1cb1aea8895c1",
+      "number": "4",
+      "previousRect": [
+        0.19774509803921567,
+        0.6547727272727273,
+        0.6192076274509805,
+        0.23166666666666658
+      ],
+      "rect": [
+        0.19504310344827586,
+        0.6525,
+        0.6648706896551724,
+        0.23666666666666666
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 12,
+          "sourceSHA": "a037550e882c4b4a1a8a13a8ee8aad7f1f59131337d442e54249d726312c54eb",
+          "targetSHA": "f970f828a9e6afc87b8579e97194f78bd1a8f4be383f988fa65c06064565b444",
+          "evidenceSHA": "e7771679d999f3d4ed1f4dcd73d71e3ef6de50776ae87a3b4cb1ed5b00841aaa",
+          "rect": [
+            0.6074509803921568,
+            0.7390150252525253,
+            0.20950174509803932,
+            0.043333969696969676
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.19774509803921567,
+          0.6547727272727273,
+          0.32152450980392155,
+          0.23166666666666658
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        181,
+        783,
+        798,
+        1067
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            481,
+            880,
+            798,
+            959
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            181,
+            783,
+            484,
+            1067
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "35368c18d3665d331ff2243e74da4a34ab38ef5a1d4f91c3c9439df15f5a166a",
+      "evidenceSHA": "28bbca7fa1ea9ca81e9f0fe5810adbc45207cb760a34e4bd89339fcb3756f711"
+    },
+    {
+      "sourceId": "foamtec-26",
+      "edition": "dc6fb99874c296f7c1da9aec8709c98fc355fa925f63466d8fbe76a14b5aac7b",
+      "page": 4,
+      "nativeSourceSHA": "3a0e661a6596af19fb74ce3e778c744a94d6715f43b656415939a7f498fcb72f",
+      "originalSHA": "e0cfdc89270586bd06cafbd2fcaa4eb2970402f879129c3cf04964c719baeeb3",
+      "sourceInventorySHA": "08434a94f3a9f9bf2af9120151676edb2f279f8affda8ef69d29ba7d77afd76c",
+      "kind": "cross",
+      "key": "b5ede7aca3d16d3d61bd0d14501436226a1dcb420901dc6acb5e226922667f5b",
+      "number": "5",
+      "previousRect": [
+        0.22509803921568625,
+        0.23068181818181824,
+        0.6520261437908496,
+        0.2272727272727272
+      ],
+      "rect": [
+        0.21120689655172414,
+        0.22833333333333333,
+        0.6681034482758621,
+        0.23166666666666666
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 8,
+          "sourceSHA": "f09f413efa7c80d2821708aa0456862985858581b33ef952ab8e5a57f92ac681",
+          "targetSHA": "ead4877758cae677518b08e00a5367b072be651c9696084d8acbf6a260b156b0",
+          "evidenceSHA": "35a435467a044dc33e621d2f430c3e8a16875a1c2aaef58fdebdfcca55c25103",
+          "rect": [
+            0.22509803921568625,
+            0.291439393939394,
+            0.23298206862745094,
+            0.04613621464646456
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.5086274509803921,
+          0.23068181818181824,
+          0.36849673202614375,
+          0.2272727272727272
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        196,
+        274,
+        816,
+        552
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            196,
+            344,
+            471,
+            416
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            469,
+            274,
+            816,
+            552
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "113eb17f38a1db3c81884eadb9bb60c8932ae9fc12f87d766116b3f02c3cfcc3",
+      "evidenceSHA": "35cc6fefd983108f4c9f6333157e25e66fef9c34a58f44e0479c6c37ef5da593"
+    },
+    {
+      "sourceId": "foamtec-26",
+      "edition": "dc6fb99874c296f7c1da9aec8709c98fc355fa925f63466d8fbe76a14b5aac7b",
+      "page": 4,
+      "nativeSourceSHA": "3a0e661a6596af19fb74ce3e778c744a94d6715f43b656415939a7f498fcb72f",
+      "originalSHA": "e0cfdc89270586bd06cafbd2fcaa4eb2970402f879129c3cf04964c719baeeb3",
+      "sourceInventorySHA": "08434a94f3a9f9bf2af9120151676edb2f279f8affda8ef69d29ba7d77afd76c",
+      "kind": "cross",
+      "key": "8dbd13da70827e0039275910b14a9a76610faf7c817e1859fc685e27d10e058f",
+      "number": "6",
+      "previousRect": [
+        0.1096078431372549,
+        0.5646212121212121,
+        0.24826960784313729,
+        0.2235605707070707
+      ],
+      "rect": [
+        0.10668103448275862,
+        0.5625,
+        0.25323275862068967,
+        0.23916666666666667
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 9,
+          "sourceSHA": "0914fe877767216e5e647f281a099592a9d26afba08b3452a7c8fd167e88c547",
+          "targetSHA": "ac986b953d224b54fd46afe9f08d3fd576c1f372847bb3af3cfdea6992f5b16f",
+          "evidenceSHA": "35a435467a044dc33e621d2f430c3e8a16875a1c2aaef58fdebdfcca55c25103",
+          "rect": [
+            0.12901960784313724,
+            0.760302904040404,
+            0.18470715686274516,
+            0.027878878787878758
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.1096078431372549,
+          0.5646212121212121,
+          0.24826960784313729,
+          0.16621212121212114
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        99,
+        675,
+        334,
+        962
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            107,
+            880,
+            314,
+            962
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            99,
+            675,
+            334,
+            880
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "1cd1054756b3b13df88faa4bf485cf9049efb34d67bd809db4dc7ff5b61ef82c",
+      "evidenceSHA": "23bd41b7c8865e298be6aaf61b4dc6d6b32142340659f800c6963c4afe1550cf"
+    },
+    {
+      "sourceId": "foamtec-26",
+      "edition": "dc6fb99874c296f7c1da9aec8709c98fc355fa925f63466d8fbe76a14b5aac7b",
+      "page": 4,
+      "nativeSourceSHA": "3a0e661a6596af19fb74ce3e778c744a94d6715f43b656415939a7f498fcb72f",
+      "originalSHA": "e0cfdc89270586bd06cafbd2fcaa4eb2970402f879129c3cf04964c719baeeb3",
+      "sourceInventorySHA": "08434a94f3a9f9bf2af9120151676edb2f279f8affda8ef69d29ba7d77afd76c",
+      "kind": "cross",
+      "key": "90a4e1a6bf9b7d122d220df43f28bb6aa70b4a55104e504c0cc8df1d9a40f810",
+      "number": "7",
+      "previousRect": [
+        0.3742156862745098,
+        0.5646212121212121,
+        0.24836764705882358,
+        0.23151511616161624
+      ],
+      "rect": [
+        0.3706896551724138,
+        0.5625,
+        0.2543103448275862,
+        0.25416666666666665
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 10,
+          "sourceSHA": "e77aff132319220da611879847eac2a35b5b5f1e56ab90e36948a3dac99f78c8",
+          "targetSHA": "a34d11bc2efb75220e79d584989b85bab365b424e2eb52c98abf441da8f48432",
+          "evidenceSHA": "35a435467a044dc33e621d2f430c3e8a16875a1c2aaef58fdebdfcca55c25103",
+          "rect": [
+            0.4076464901960784,
+            0.7528787878787878,
+            0.17378887254901948,
+            0.043257540404040506
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.3742156862745098,
+          0.5646212121212121,
+          0.24836764705882358,
+          0.16621212121212114
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        344,
+        675,
+        580,
+        980
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            365,
+            876,
+            572,
+            980
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            344,
+            675,
+            580,
+            880
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "c33baabff370af5b76d69d8ab2523a754fe61a7fd4bc1b565feec6875eb16c1d",
+      "evidenceSHA": "7cda07e1ff145c662ae229c11414cea20abb809f0d3399ed139f7542de9c242d"
+    },
+    {
+      "sourceId": "foamtec-26",
+      "edition": "dc6fb99874c296f7c1da9aec8709c98fc355fa925f63466d8fbe76a14b5aac7b",
+      "page": 4,
+      "nativeSourceSHA": "3a0e661a6596af19fb74ce3e778c744a94d6715f43b656415939a7f498fcb72f",
+      "originalSHA": "e0cfdc89270586bd06cafbd2fcaa4eb2970402f879129c3cf04964c719baeeb3",
+      "sourceInventorySHA": "08434a94f3a9f9bf2af9120151676edb2f279f8affda8ef69d29ba7d77afd76c",
+      "kind": "cross",
+      "key": "c04361ef6ba87680967485b71135767ffde3685a3a1f44e64568ca2d0b0c7a8a",
+      "number": "8",
+      "previousRect": [
+        0.6390196078431373,
+        0.5646212121212121,
+        0.24826960784313712,
+        0.2150758737373738
+      ],
+      "rect": [
+        0.6357758620689655,
+        0.5625,
+        0.25323275862068967,
+        0.23083333333333333
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "a73048d5d19b748dee8b4e390907690cb104896cd6c9f8adc8781e239f0e4ed6",
+          "targetSHA": "4ae2104659c64d3f18eca10b53bb4081a05057f056e5cb33e73a72dce4ffd1d6",
+          "evidenceSHA": "35a435467a044dc33e621d2f430c3e8a16875a1c2aaef58fdebdfcca55c25103",
+          "rect": [
+            0.6706862745098039,
+            0.751742297979798,
+            0.13365754901960747,
+            0.027954787878787912
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.6390196078431373,
+          0.5646212121212121,
+          0.24826960784313712,
+          0.16621212121212114
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        590,
+        675,
+        825,
+        952
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            609,
+            876,
+            816,
+            952
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            590,
+            675,
+            825,
+            880
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "9153df9ff52f9ba2e12dabaf7b77d43db126c1000a306cec88dfd153aecad0c7",
+      "evidenceSHA": "67ab5ee26fb56fa1f36b7cda46f171dd841e4c81936f8add060513af75fc09fd"
+    },
+    {
+      "sourceId": "foamtec-29",
+      "edition": "91eb5db343ef5edb6a86c3f819850d2d954cc346af6355730a68e53f92c68cb4",
+      "page": 3,
+      "nativeSourceSHA": "8915f0d6e9bfb2138fb52fd1cdca60f84caf1abe478cc06c1581747768cb3ca2",
+      "originalSHA": "ee626d2e04e7d4283b0e2b64814569dbdf06a71575196a3f96b84c877b398f8d",
+      "sourceInventorySHA": "1cce02a665b391d7f517ac1d346dd3b838d6f068e3afc67eb3c2e038440fdd02",
+      "kind": "cross",
+      "key": "1cd917711f59dfccfda218d8c13d94881724fa9930eda6d73fae8fb86cf7768d",
+      "number": "3",
+      "previousRect": [
+        0.19784313725490196,
+        0.244090909090909,
+        0.6367647058823529,
+        0.21818181818181828
+      ],
+      "rect": [
+        0.18318965517241378,
+        0.24166666666666667,
+        0.6540948275862069,
+        0.2225
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 10,
+          "sourceSHA": "bf75442ca1a7ba170d908b8cc6e1f4e7d040d6340ba3cdb588653b272cb113d7",
+          "targetSHA": "c5298893440aff8abc21236a3f240adeda28e2111f1977c04efd07f94684a5ed",
+          "evidenceSHA": "65b5a355335d9bbe4d631cdcfa12826b735edd3e1393fcefc8f398d78ff18b40",
+          "rect": [
+            0.19784313725490196,
+            0.32499999999999996,
+            0.18404898039215697,
+            0.04325806060606052
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.48166666666666663,
+          0.244090909090909,
+          0.35294117647058826,
+          0.21818181818181828
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        170,
+        290,
+        777,
+        557
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            170,
+            383,
+            447,
+            465
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            444,
+            290,
+            777,
+            557
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "6e47b76e15d173f877d4a1cd346086da9695811de7580b2b3b50d19d57e549aa",
+      "evidenceSHA": "fc71fc2e1b643b139e3bc152a53e890604f7d6f37bd89de4c41c400d0584bf12"
+    },
+    {
+      "sourceId": "foamtec-29",
+      "edition": "91eb5db343ef5edb6a86c3f819850d2d954cc346af6355730a68e53f92c68cb4",
+      "page": 3,
+      "nativeSourceSHA": "8915f0d6e9bfb2138fb52fd1cdca60f84caf1abe478cc06c1581747768cb3ca2",
+      "originalSHA": "ee626d2e04e7d4283b0e2b64814569dbdf06a71575196a3f96b84c877b398f8d",
+      "sourceInventorySHA": "1cce02a665b391d7f517ac1d346dd3b838d6f068e3afc67eb3c2e038440fdd02",
+      "kind": "cross",
+      "key": "907e5de9582b51ec6463477722f8cd11db335d4fc33b94a88a39079aa822cee1",
+      "number": "4",
+      "previousRect": [
+        0.21254901960784317,
+        0.6068939393939393,
+        0.5834139999999999,
+        0.21818181818181825
+      ],
+      "rect": [
+        0.20905172413793102,
+        0.605,
+        0.615301724137931,
+        0.2225
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "a655b607941609f3306f583a53a98e20501176f7fca95029ec0cd62649bbdf6c",
+          "targetSHA": "09f0addbbf178e4376682fb602385445fe9b6f6b8893c0fc5ce6eb764cd9ffd1",
+          "evidenceSHA": "65b5a355335d9bbe4d631cdcfa12826b735edd3e1393fcefc8f398d78ff18b40",
+          "rect": [
+            0.615686274509804,
+            0.6960604797979798,
+            0.18027674509803904,
+            0.043333969696969676
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.21254901960784317,
+          0.6068939393939393,
+          0.32568627450980386,
+          0.21818181818181825
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        194,
+        726,
+        765,
+        993
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            499,
+            828,
+            765,
+            912
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            194,
+            726,
+            502,
+            993
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "4ef9616311e1f06c12547c22f051ca57369592a010614ed2e79f770d276d007d",
+      "evidenceSHA": "416bc5db066ff9451acb4ede31851ac92ffe8fb404265f7e8f5b9d00103b7cfb"
+    },
+    {
+      "sourceId": "foamtec-29",
+      "edition": "91eb5db343ef5edb6a86c3f819850d2d954cc346af6355730a68e53f92c68cb4",
+      "page": 4,
+      "nativeSourceSHA": "4f9b06cb3fba41ccdfa7f4976960f241adeeee79c273b3d7c605e2612c5375a7",
+      "originalSHA": "4492bf360c952f6822210b4cb25b38d3db9a04a59db66fecdda71869bc438ae1",
+      "sourceInventorySHA": "9cc32b03c961e4d6b438c3fc6a9e1aac6c2603e4dc2111d0bdfe42b5bcfb5631",
+      "kind": "cross",
+      "key": "89db61798ddcf3c7dad1177eee6a4ccebe6699d6b05973e775565527536abc0d",
+      "number": "5",
+      "previousRect": [
+        0.160783637254902,
+        0.17810606060606068,
+        0.6591183235294117,
+        0.20909090909090902
+      ],
+      "rect": [
+        0.14655172413793102,
+        0.17583333333333334,
+        0.6756465517241379,
+        0.21333333333333335
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 14,
+          "sourceSHA": "3c33a21e3b7cb4f2eab478c6933424e5d90330eeb1712f2647414bb7040d2d77",
+          "targetSHA": "39088ea72c4715e8cee2b18f875f1a3382d0f6e4f90b9c1a5d7f50fefb04e2c7",
+          "evidenceSHA": "8d1c84acfae8bf83183d69cd67c2fd629a358be006efd3985474b6467401a334",
+          "rect": [
+            0.160783637254902,
+            0.26128787878787874,
+            0.21031357843137258,
+            0.04454609090909084
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.48166666666666663,
+          0.17810606060606068,
+          0.338235294117647,
+          0.20909090909090902
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        136,
+        211,
+        763,
+        467
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            136,
+            308,
+            447,
+            390
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            444,
+            211,
+            763,
+            467
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "51628cf4e8cb7ddf191ef808603b7f298f948d2ad282fd135b060bcf6c08b3b0",
+      "evidenceSHA": "bf72615be1e9130bc4f72491339ad5cc20b517290de8f73342cec467f61956b6"
+    },
+    {
+      "sourceId": "foamtec-29",
+      "edition": "91eb5db343ef5edb6a86c3f819850d2d954cc346af6355730a68e53f92c68cb4",
+      "page": 4,
+      "nativeSourceSHA": "4f9b06cb3fba41ccdfa7f4976960f241adeeee79c273b3d7c605e2612c5375a7",
+      "originalSHA": "4492bf360c952f6822210b4cb25b38d3db9a04a59db66fecdda71869bc438ae1",
+      "sourceInventorySHA": "9cc32b03c961e4d6b438c3fc6a9e1aac6c2603e4dc2111d0bdfe42b5bcfb5631",
+      "kind": "cross",
+      "key": "3efe366eb3974efdec8551222fb5fb3c7577118392c5430c231194f01b98ad2f",
+      "number": "6",
+      "previousRect": [
+        0.05078431372549019,
+        0.6738636363636364,
+        0.2794117647058823,
+        0.2211364545454544
+      ],
+      "rect": [
+        0.04741379310344827,
+        0.6716666666666666,
+        0.2855603448275862,
+        0.24583333333333332
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 15,
+          "sourceSHA": "0914fe877767216e5e647f281a099592a9d26afba08b3452a7c8fd167e88c547",
+          "targetSHA": "ac986b953d224b54fd46afe9f08d3fd576c1f372847bb3af3cfdea6992f5b16f",
+          "evidenceSHA": "8d1c84acfae8bf83183d69cd67c2fd629a358be006efd3985474b6467401a334",
+          "rect": [
+            0.09980392156862745,
+            0.8671212121212121,
+            0.18470715686274514,
+            0.027878878787878758
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.05078431372549019,
+          0.6738636363636364,
+          0.2794117647058823,
+          0.17272727272727262
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        44,
+        806,
+        309,
+        1101
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            80,
+            1015,
+            286,
+            1101
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            44,
+            806,
+            309,
+            1019
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "25f53bbc26c25d4d3c7e201214ebdc2cb1dd92b07153e8c6360123baf27d2601",
+      "evidenceSHA": "eb5d6c847d1bebb9c706d805bdba82cfc58e8031576223f18a8b07612bb4d83c"
+    },
+    {
+      "sourceId": "foamtec-29",
+      "edition": "91eb5db343ef5edb6a86c3f819850d2d954cc346af6355730a68e53f92c68cb4",
+      "page": 4,
+      "nativeSourceSHA": "4f9b06cb3fba41ccdfa7f4976960f241adeeee79c273b3d7c605e2612c5375a7",
+      "originalSHA": "4492bf360c952f6822210b4cb25b38d3db9a04a59db66fecdda71869bc438ae1",
+      "sourceInventorySHA": "9cc32b03c961e4d6b438c3fc6a9e1aac6c2603e4dc2111d0bdfe42b5bcfb5631",
+      "kind": "cross",
+      "key": "47a3564edaa5cdefb9551082cd16af9c20f103c1d68adad8550502f9678e90b6",
+      "number": "7",
+      "previousRect": [
+        0.3564705882352941,
+        0.6738636363636364,
+        0.27941176470588236,
+        0.2211364545454544
+      ],
+      "rect": [
+        0.35344827586206895,
+        0.6716666666666666,
+        0.28448275862068967,
+        0.24583333333333332
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 16,
+          "sourceSHA": "e77aff132319220da611879847eac2a35b5b5f1e56ab90e36948a3dac99f78c8",
+          "targetSHA": "a34d11bc2efb75220e79d584989b85bab365b424e2eb52c98abf441da8f48432",
+          "evidenceSHA": "8d1c84acfae8bf83183d69cd67c2fd629a358be006efd3985474b6467401a334",
+          "rect": [
+            0.3868627450980392,
+            0.8671212121212121,
+            0.21996626470588243,
+            0.027878878787878758
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.3564705882352941,
+          0.6738636363636364,
+          0.27941176470588236,
+          0.17272727272727262
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        328,
+        806,
+        592,
+        1101
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            346,
+            1015,
+            580,
+            1101
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            328,
+            806,
+            592,
+            1019
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "262fa4752007eb3d129df74cb9d746f614d555f72631eac05827e818f0cf1db4",
+      "evidenceSHA": "f94e3d75b6decf93b243cfc3cbdbf2ed601f9416c916445eca5e842ad1f20cd6"
+    },
+    {
+      "sourceId": "foamtec-29",
+      "edition": "91eb5db343ef5edb6a86c3f819850d2d954cc346af6355730a68e53f92c68cb4",
+      "page": 4,
+      "nativeSourceSHA": "4f9b06cb3fba41ccdfa7f4976960f241adeeee79c273b3d7c605e2612c5375a7",
+      "originalSHA": "4492bf360c952f6822210b4cb25b38d3db9a04a59db66fecdda71869bc438ae1",
+      "sourceInventorySHA": "9cc32b03c961e4d6b438c3fc6a9e1aac6c2603e4dc2111d0bdfe42b5bcfb5631",
+      "kind": "cross",
+      "key": "ff60c8596b817bc6dc81550be97641908787eb92bfb131afcc72cdefc014aa44",
+      "number": "8",
+      "previousRect": [
+        0.6574509803921569,
+        0.6738636363636364,
+        0.27941176470588236,
+        0.2211364545454544
+      ],
+      "rect": [
+        0.6540948275862069,
+        0.6716666666666666,
+        0.28448275862068967,
+        0.24583333333333332
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 17,
+          "sourceSHA": "a73048d5d19b748dee8b4e390907690cb104896cd6c9f8adc8781e239f0e4ed6",
+          "targetSHA": "4ae2104659c64d3f18eca10b53bb4081a05057f056e5cb33e73a72dce4ffd1d6",
+          "evidenceSHA": "8d1c84acfae8bf83183d69cd67c2fd629a358be006efd3985474b6467401a334",
+          "rect": [
+            0.6809803921568627,
+            0.8671212121212121,
+            0.1336575490196077,
+            0.027878878787878758
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.6574509803921569,
+          0.6738636363636364,
+          0.27941176470588236,
+          0.17272727272727262
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        607,
+        806,
+        871,
+        1101
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            619,
+            1015,
+            825,
+            1101
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            607,
+            806,
+            871,
+            1019
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "4402962e04bc2e80e3aed5de03a17f7789c1e321998caefeacedab223c34fe72",
+      "evidenceSHA": "5288ef07dffa0683380d988ff54abe6cf0de02dc662b6b1c0418dbf048d2a6c8"
+    },
+    {
+      "sourceId": "foamtec-29",
+      "edition": "91eb5db343ef5edb6a86c3f819850d2d954cc346af6355730a68e53f92c68cb4",
+      "page": 5,
+      "nativeSourceSHA": "a163310e12cbd347b68041ce4e54e366d7f78041c639fef6af0a131232a84a56",
+      "originalSHA": "06d82644bce16b3a29f8b547c1a5a9b7e87bf6cc2e02517dbcfe456d5e3a52e7",
+      "sourceInventorySHA": "791bb00d08272d9e18c906e34d7a695da1aaca2a10b45906ac51d165e027b268",
+      "kind": "cross",
+      "key": "0c5a68937634eed6db17e47f12d649ff1f39572623d9ea01178f0aa5263c7b8d",
+      "number": "11",
+      "previousRect": [
+        0.2419607843137255,
+        0.5793939393939394,
+        0.5902386274509805,
+        0.21818181818181825
+      ],
+      "rect": [
+        0.23922413793103448,
+        0.5775,
+        0.6066810344827587,
+        0.2225
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 14,
+          "sourceSHA": "dfcd4aa2ebe6bf7108dc15882b0728681f759761fcc3e8fcc848c932cf836047",
+          "targetSHA": "f56e1ccd3b333b5e66ac95d5929a2087d07b74f30e760850df85439fcb20e774",
+          "evidenceSHA": "d4064afeaab568b09a797a5bffb1caf239d94ac27055db475f073a77949917d3",
+          "rect": [
+            0.6074509803921568,
+            0.6540907828282828,
+            0.22474843137254918,
+            0.04325806060606063
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.2419607843137255,
+          0.5793939393939394,
+          0.30147058823529416,
+          0.21818181818181825
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        222,
+        693,
+        785,
+        960
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            505,
+            778,
+            785,
+            862
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            222,
+            693,
+            507,
+            960
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "f00b4d763b20ed0c6c4455549b20f0c27d2130338b4853ab918268eeea6520b9",
+      "evidenceSHA": "3555cf55d73da95354a0ae5509de7e7a16194831fecc518dfb929687b8abe743"
+    },
+    {
+      "sourceId": "foamtec-34",
+      "edition": "cdbbb2b056c4b96c6743f881d3f8bfde0c1ede949a8d6f70f1948b507b293178",
+      "page": 3,
+      "nativeSourceSHA": "dff1ecabf2e179d7a34a9dbbc360f51780eeada043b3cf97bcc86241b534a820",
+      "originalSHA": "b4ba3f5e4ac4b3860f0e617111392619ae352e3dba5ba312dd1a7b140c0bca89",
+      "sourceInventorySHA": "20d4b95e2c241cfc09af1f7fd9bc90b636e878bf5f341533cd312c317f48c079",
+      "kind": "cross",
+      "key": "2577be3a3116a849e6125e980ce9e24cf835ac016e1f753d643229c542daa397",
+      "number": "3",
+      "previousRect": [
+        0.17392156862745098,
+        0.23106060606060605,
+        0.6309803921568627,
+        0.18181818181818185
+      ],
+      "rect": [
+        0.16056034482758622,
+        0.22916666666666666,
+        0.646551724137931,
+        0.18583333333333332
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 3,
+          "sourceSHA": "9c3645667b8428427d1e97550a1199df3b49dd1b36b263eec0471a60fafa8107",
+          "targetSHA": "b26eb59f0950d97c4eea514125317d73c196999e0e85e3f0decc8661b0379a07",
+          "evidenceSHA": "bff75afad20507522ba4912d5b1da915f76559d696e0b37b69305cc394b52402",
+          "rect": [
+            0.17392156862745098,
+            0.2568181818181818,
+            0.2281025980392156,
+            0.02901498484848486
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.4701960784313725,
+          0.23106060606060605,
+          0.33470588235294124,
+          0.18181818181818185
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        149,
+        275,
+        749,
+        498
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            149,
+            300,
+            437,
+            354
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            433,
+            275,
+            749,
+            498
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "7c7d4d88de5fc5ab68b367790b5154ac1b993b9a1be5cd97678b5976509f4dab",
+      "evidenceSHA": "d2b7bd2da0eabf0a24a66ffabfacb8891d65819ea106b33a3456ac3bb97b34a1"
+    },
+    {
+      "sourceId": "foamtec-34",
+      "edition": "cdbbb2b056c4b96c6743f881d3f8bfde0c1ede949a8d6f70f1948b507b293178",
+      "page": 3,
+      "nativeSourceSHA": "dff1ecabf2e179d7a34a9dbbc360f51780eeada043b3cf97bcc86241b534a820",
+      "originalSHA": "b4ba3f5e4ac4b3860f0e617111392619ae352e3dba5ba312dd1a7b140c0bca89",
+      "sourceInventorySHA": "20d4b95e2c241cfc09af1f7fd9bc90b636e878bf5f341533cd312c317f48c079",
+      "kind": "cross",
+      "key": "5eee397b7809b21c536e494e718122ed5a3812830be1bca99878f80b0c1d04fc",
+      "number": "4",
+      "previousRect": [
+        0.161078431372549,
+        0.49424242424242426,
+        0.5802404411764701,
+        0.19090909090909092
+      ],
+      "rect": [
+        0.1584051724137931,
+        0.49166666666666664,
+        0.6185344827586207,
+        0.19583333333333333
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 13,
+          "sourceSHA": "81b77a1133222db7db87db8222b435c67593c3401cf913fe5a87de54af2e23fa",
+          "targetSHA": "8958904e09a9e3bc53cc2e9c98ab4aaf5203087982d6164e67785f0562c4c840",
+          "evidenceSHA": "bff75afad20507522ba4912d5b1da915f76559d696e0b37b69305cc394b52402",
+          "rect": [
+            0.5391176470588235,
+            0.5480303030303031,
+            0.2022012254901957,
+            0.04537845454545453
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.161078431372549,
+          0.49424242424242426,
+          0.32941176470588235,
+          0.19090909090909092
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        147,
+        590,
+        721,
+        825
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            455,
+            650,
+            721,
+            723
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            147,
+            590,
+            457,
+            825
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "baed84951b1301a2b50793cb1baa8dc10de2038f434ffb75c429905719c3e87a",
+      "evidenceSHA": "51a66f98c791c73a9dedeb24644a3bb3678feca4080e2c5e66bdaa130f4465b8"
+    },
+    {
+      "sourceId": "foamtec-34",
+      "edition": "cdbbb2b056c4b96c6743f881d3f8bfde0c1ede949a8d6f70f1948b507b293178",
+      "page": 4,
+      "nativeSourceSHA": "f14c7b5ff86b16af04b20295071c753c5c705d0396b271a190da00f16b9939bd",
+      "originalSHA": "80befbee3366a131c36cb436869b33a73eea8a00f27b10ed3abc6288131faffb",
+      "sourceInventorySHA": "c0ebf455e6677e8f3f11f11f10204b7d283267c96817f155d910c9acd311d76f",
+      "kind": "local",
+      "key": "6d861ee0204b8897d2b74a074541932c898c33b6674cdc97fb4e790aaa686397:5:458f9dacc557f34f922fc7c013982429456559fe3e917bbff7fe7b2e3c775fbb",
+      "number": "5",
+      "previousRect": [
+        0.0857843137254902,
+        0.1695454545454545,
+        0.24836764705882355,
+        0.1662121212121212
+      ],
+      "rect": [
+        0.08297413793103449,
+        0.1675,
+        0.25323275862068967,
+        0.23833333333333334
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 16,
+          "sourceSHA": "4c39c322ff9158c1515908e4ca3d57bef387e089bdf08ed0cdbb7745e08cb7b4",
+          "targetSHA": "1808ad828bf2a2e407deb8ebb4450340766094b249d033091da43c94f4841686",
+          "evidenceSHA": "7a43006c817bbb36fc6e5469181721dcc39cdb6f4da5080ff0499ecfbda1024f",
+          "rect": [
+            0.10441176470588236,
+            0.36500000000000005,
+            0.18470715686274514,
+            0.0279547878787878
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.0857843137254902,
+          0.1695454545454545,
+          0.24836764705882355,
+          0.1662121212121212
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        77,
+        201,
+        312,
+        487
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            84,
+            402,
+            291,
+            487
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            77,
+            201,
+            312,
+            406
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "baa0a0d29a747bda44f74ae68e5473581f9173f3949ad4579fd050194d59fc21",
+      "evidenceSHA": "c8646ebf77f53a50f46ab732f077cbbf79dfc11728a562f662e123d324b61deb"
+    },
+    {
+      "sourceId": "foamtec-34",
+      "edition": "cdbbb2b056c4b96c6743f881d3f8bfde0c1ede949a8d6f70f1948b507b293178",
+      "page": 4,
+      "nativeSourceSHA": "f14c7b5ff86b16af04b20295071c753c5c705d0396b271a190da00f16b9939bd",
+      "originalSHA": "80befbee3366a131c36cb436869b33a73eea8a00f27b10ed3abc6288131faffb",
+      "sourceInventorySHA": "c0ebf455e6677e8f3f11f11f10204b7d283267c96817f155d910c9acd311d76f",
+      "kind": "local",
+      "key": "6d861ee0204b8897d2b74a074541932c898c33b6674cdc97fb4e790aaa686397:6:c2241ffc4fed3750eabaca0b0c4712343b59a3728ce4bc7cf7717b61e3597321",
+      "number": "6",
+      "previousRect": [
+        0.37137254901960787,
+        0.1695454545454545,
+        0.24836764705882347,
+        0.1662121212121212
+      ],
+      "rect": [
+        0.36853448275862066,
+        0.1675,
+        0.25323275862068967,
+        0.25416666666666665
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 17,
+          "sourceSHA": "3871ead7117b28eae18794cf9cc1a46b191564aa21a9b713f6bba3fb3e39d454",
+          "targetSHA": "690b236e0e2e1842ad65e82c6db0797fd6eec7bbc89cb7a64a4a9516a131f85f",
+          "evidenceSHA": "7a43006c817bbb36fc6e5469181721dcc39cdb6f4da5080ff0499ecfbda1024f",
+          "rect": [
+            0.3940190392156863,
+            0.35765151515151516,
+            0.17378887254901937,
+            0.043333727272727274
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.37137254901960787,
+          0.1695454545454545,
+          0.24836764705882347,
+          0.1662121212121212
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        342,
+        201,
+        577,
+        506
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            352,
+            402,
+            560,
+            506
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            342,
+            201,
+            577,
+            406
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "c00a78687eb22172a85aa9d0b1a18a6fcbfa9d2cce09dac2596d88fd3d91beef",
+      "evidenceSHA": "2e45a993ffec21d9ac79cd4c06af14531203f86f453551305f66c353ff373629"
+    },
+    {
+      "sourceId": "foamtec-34",
+      "edition": "cdbbb2b056c4b96c6743f881d3f8bfde0c1ede949a8d6f70f1948b507b293178",
+      "page": 4,
+      "nativeSourceSHA": "f14c7b5ff86b16af04b20295071c753c5c705d0396b271a190da00f16b9939bd",
+      "originalSHA": "80befbee3366a131c36cb436869b33a73eea8a00f27b10ed3abc6288131faffb",
+      "sourceInventorySHA": "c0ebf455e6677e8f3f11f11f10204b7d283267c96817f155d910c9acd311d76f",
+      "kind": "local",
+      "key": "6d861ee0204b8897d2b74a074541932c898c33b6674cdc97fb4e790aaa686397:7:74860aa326c843e9ab6ad53f7f9ecd07cac802c6e97fd614cfd2af1c62a10eb8",
+      "number": "7",
+      "previousRect": [
+        0.6605882352941176,
+        0.1695454545454545,
+        0.24836764705882353,
+        0.1662121212121212
+      ],
+      "rect": [
+        0.6573275862068966,
+        0.1675,
+        0.25323275862068967,
+        0.23166666666666666
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 18,
+          "sourceSHA": "d8cccb3d0a218dbb7702728e6c55049cf1d5278178776036abac088cbfd62d2d",
+          "targetSHA": "97d3859d0f98ad4d958a3815b15d997c03d0c7614b03756c4fec44dea8d36e2d",
+          "evidenceSHA": "7a43006c817bbb36fc6e5469181721dcc39cdb6f4da5080ff0499ecfbda1024f",
+          "rect": [
+            0.6930392156862745,
+            0.35765151515151516,
+            0.13365754901960758,
+            0.027878878787878703
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.6605882352941176,
+          0.1695454545454545,
+          0.24836764705882353,
+          0.1662121212121212
+        ]
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        610,
+        201,
+        845,
+        479
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            630,
+            402,
+            837,
+            479
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            610,
+            201,
+            845,
+            406
+          ]
+        ]
+      ],
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "cropRGBSHA": "062997c1c28dd8f5e348731ca02e141d13d3ceb2063e7585ad9c813bd0657610",
+      "evidenceSHA": "0a8636674187b7115c068df7712dba911abfb838b5bd5139ea5993bf3efeea71"
+    }
   ]
 }

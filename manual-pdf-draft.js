@@ -217,7 +217,7 @@
 
   if(data?.referenceCurrent373NormalAuthoredExtension!==undefined){const {referenceCurrent373NormalAuthoredExtension,...base}=data;return currentAuthoredProjection(referenceCurrent373NormalAuthoredExtension,base,readCatalog(base,digest),digest,'current373NormalSaveQualifiedSourceOverlay','c79c35b93ca4bae426301825b7058a1a240d021e59523724d10f8248ed14b051');}
   if(data?.current373NormalSaveQualifiedSourceOverlay!==undefined)return currentNormalSaveProjection(data,digest,'current373NormalSaveQualifiedSourceOverlay','11a2428e8023c4d4558892e5784b5387542a75a8c4a6d60ea10d568beb47270d');
-  if(data?.referenceCurrentNormalAuthoredExtension!==undefined){const {referenceCurrentNormalAuthoredExtension,...base}=data,v=currentAuthoredProjection(referenceCurrentNormalAuthoredExtension,base,readCatalog(base,digest),digest);return {...v,page:(doc,n)=>{const p=v.page(doc,n);return p&&[...exactProcedureBodyScopes,...reviewedFigureScopes].some(s=>s.edition===doc.sourceSHA&&s.page===n&&s.nativeSourceSHA===p.nativeSourceSHA)?{...p,exactProcedureBodyScopeEdition:doc.sourceSHA}:p;}};}
+  if(data?.referenceCurrentNormalAuthoredExtension!==undefined){const {referenceCurrentNormalAuthoredExtension,...base}=data,v=currentAuthoredProjection(referenceCurrentNormalAuthoredExtension,base,readCatalog(base,digest),digest);return {...v,page:(doc,n)=>{const p=v.page(doc,n);return p&&[...exactProcedureBodyScopes,...reviewedFigureScopes,...figureCropScopes].some(s=>s.edition===doc.sourceSHA&&s.page===n&&s.nativeSourceSHA===p.nativeSourceSHA)?{...p,exactProcedureBodyScopeEdition:doc.sourceSHA}:p;}};}
 
   if(data?.currentNormalSaveQualifiedSourceOverlay!==undefined)return currentNormalSaveProjection(data,digest);
 
@@ -376,7 +376,7 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
  // source and separately verified figure ownership remain untouched.
  const bodyScopePin='__SOP_MANUAL_BODY_SCOPE_SHA256__';
  const localBodyRegistry=typeof module==='object'&&module.exports?require('./builtin-manual-procedure-body-scope-registry.json'):null;
- let exactProcedureBodyScopes=localBodyRegistry?.scopes||[],reviewedFigureScopes=localBodyRegistry?.reviewedFigureScopes||[];
+ let exactProcedureBodyScopes=localBodyRegistry?.scopes||[],reviewedFigureScopes=localBodyRegistry?.reviewedFigureScopes||[],figureCropScopes=localBodyRegistry?.figureCropScopes||[];
  function reviewedNativeFigureScope(known,group){
   const matches=reviewedFigureScopes.filter(s=>s.edition===known.exactProcedureBodyScopeEdition&&s.page===known.page&&s.nativeSourceSHA===known.nativeSourceSHA&&s.ownerSourceSHA===group.ownerSourceSHA&&s.number===group.number);
   if(matches.length!==1)return null;
@@ -409,6 +409,22 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    if(!body.length)return null;
    return {rect,body,closedAction:scope.closedAction!==false,narrowCrop:scope.narrowCrop!==false,fullActionMark:scope.fullActionMark===true,foreign:new Set(foreign.map(r=>r.ordinal))};
   }catch{return null;}
+ }
+ // A source photograph can have original annotation arrows extending
+ // beyond its image object. Reuse the exact retained original-pixel scope
+ // only when its current native caption/member and original identity agree.
+ // A failed/foreign scope leaves the original verified relationship intact.
+ function physicalFigurePresentation(known,kind,key,baseRect,edition,originalSHA){
+  const scopes=figureCropScopes.filter(s=>s.kind===kind&&s.key===key&&s.edition===edition&&s.page===known.page&&s.nativeSourceSHA===known.nativeSourceSHA),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);if(scopes.length!==1)return null;
+  const s=scopes[0],{evidenceSHA,...body}=s,digest=root.SopPhotoReference?.digestText||(typeof module==='object'&&module.exports?require('./photo-reference.js').digestText:null);
+  if(!digest||!hex(evidenceSHA)||digest(JSON.stringify(body))!==evidenceSHA||s.sourceOnly!==true||s.operationAuthority!==false||!hex(s.originalSHA)||originalSHA!==undefined&&s.originalSHA!==originalSHA||!same(s.previousRect,baseRect)||!validRect(s.rect)||!hex(s.cropRGBSHA)||!Array.isArray(s.sourceDimensions)||s.sourceDimensions.length!==2||!s.sourceDimensions.every(n=>Number.isSafeInteger(n)&&n>0)||!Array.isArray(s.sourcePixelBox)||s.sourcePixelBox.length!==4||!Array.isArray(s.sourceVectorInk)||!s.sourceVectorInk.length)return null;
+  const [w,h]=s.sourceDimensions,[l,t,r,b]=s.sourcePixelBox,q=cropPixels(s.rect,w,h),contained=z=>Array.isArray(z)&&z.length===4&&z.every(Number.isSafeInteger)&&z[0]>=l&&z[1]>=t&&z[2]<=r&&z[3]<=b&&z[2]>z[0]&&z[3]>z[1];
+  if(!same([q.x,q.y,q.x+q.w,q.y+q.h],s.sourcePixelBox)||!s.sourceVectorInk.every(x=>['red-caption-arrow','blue-original-photo-border'].includes(x[0])&&contained(x[1])))return null;
+  const inside=r=>{if(!validRect(r))return false;const q=cropPixels(r,w,h);return contained([q.x,q.y,q.x+q.w,q.y+q.h]);};
+  if(!Array.isArray(s.photoRects)||!s.photoRects.length||!s.photoRects.every(inside)||!Array.isArray(s.captionMembers)||!s.captionMembers.length||!s.captionMembers.every(x=>inside(x.rect)))return null;
+  const captions=s.captionMembers.map(m=>known.rows.find(r=>r.ordinal===m.ordinal&&r.sourceSHA===m.sourceSHA&&r.targetSHA===m.targetSHA&&r.evidenceSHA===m.evidenceSHA));if(!captions.every(Boolean))return null;
+  const text=[...new Set(captions.filter(c=>c.route!=='accepted-linked-source-member').map(c=>c.translation))].join('\n');
+  return text?{rect:s.rect,sourceCaption:text,sourceCropProofSHA:evidenceSHA}:null;
  }
  function pageDraft(p,known,nativeText=''){
   if(!known)return {title:'原始文件第 '+p+' 頁（未建立來源關聯）',note:'未核對的 PDF 原文參考，不是已驗證的操作指令。\n'+nativeText,marks:[],procedures:[],summary:{page:p,held:true,heldCount:null,heldSafetyCount:null,conditions:[],omittedSteps:[],context:[nativeText].filter(Boolean)},held:true};
@@ -468,8 +484,9 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    const overlaps=(a,b)=>Math.max(a[0],b[0])<Math.min(a[0]+a[2],b[0]+b[2])&&Math.max(a[1],b[1])<Math.min(a[1]+a[3],b[1]+b[3]);
    const photoOrder=f=>(explicitFigure?.figures||[]).indexOf(String(f.figure).toLowerCase()),photoCompare=(a,b)=>{const ai=photoOrder(a),bi=photoOrder(b);return ai<0||bi<0?0:ai-bi;};
    const originalPhotos=group.photos.filter(f=>!foreignFigures.some(g=>g.assets.some(a=>overlaps(f.rect,a.sourceRect)))).filter((f,i,all)=>all.findIndex(q=>q.figure===f.figure&&q.assetSHA===f.assetSHA&&JSON.stringify(q.rect)===JSON.stringify(f.rect))===i).sort(photoCompare);
-   const sourcePhotos=reviewed?reviewed.photos:explicitFigure?.state==='bound'?[]:explicitFigure?.state==='held'||explicitFigure?.state==='prior-bound'?originalPhotos.filter(f=>explicitFigure.figures.includes(String(f.figure).toLowerCase())):figureProof?[{figure:figureProof.figures.map(f=>f.figure).join('、'),rect:figureProof.rect,assetSHA:figureProof.originalPageSHA,evidenceSHA:figureProof.evidenceSHA,sourceCaption:figureProof.figures.flatMap(f=>f.captionMembers.map(x=>known.rows.find(r=>r.ordinal===x.ordinal)?.translation)).filter(Boolean).join('\n')}]:originalPhotos;
-   const crossPhotos=(known.crossFigureProjection||[]).filter(g=>(g.kind==='explicit-original-figure'||g.kind==='explicit-original-figure-set')&&g.actions.some(a=>a.page===p&&a.ownerSourceSHA===group.ownerSourceSHA)).sort((a,b)=>{const order=explicitFigure?.figures||[],index=g=>order.findIndex(f=>f===g.number||g.figures?.includes(f));const ai=index(a),bi=index(b);return ai<0||bi<0?0:ai-bi;}).map(g=>({figure:g.number,sourcePage:g.page,key:'cross-figure-'+g.evidenceSHA,rect:g.figureRect,assetSHA:g.originalPageSHA,evidenceSHA:g.evidenceSHA,sourceCaption:g.captionText,sourceSet:g.kind==='explicit-original-figure-set',sourceNote:!!g.sourceNoteMembers?.length}));
+   const localPhotos=reviewed?reviewed.photos:explicitFigure?.state==='bound'?[]:explicitFigure?.state==='held'||explicitFigure?.state==='prior-bound'?originalPhotos.filter(f=>explicitFigure.figures.includes(String(f.figure).toLowerCase())):figureProof?[{figure:figureProof.figures.map(f=>f.figure).join('、'),rect:figureProof.rect,assetSHA:figureProof.originalPageSHA,evidenceSHA:figureProof.evidenceSHA,sourceCaption:figureProof.figures.flatMap(f=>f.captionMembers.map(x=>known.rows.find(r=>r.ordinal===x.ordinal)?.translation)).filter(Boolean).join('\n')}]:originalPhotos;
+   const sourcePhotos=localPhotos.map(f=>{const scope=physicalFigurePresentation(known,'local',group.ownerSourceSHA+':'+f.figure+':'+f.assetSHA,f.rect,known.exactProcedureBodyScopeEdition);return scope?{...f,...scope,...(f.sourceCaption?.startsWith('原廠來源比較')?{sourceCaption:'原廠來源比較（非操作步驟）：'+scope.sourceCaption}:{})}:f;});
+   const crossPhotos=(known.crossFigureProjection||[]).filter(g=>(g.kind==='explicit-original-figure'||g.kind==='explicit-original-figure-set')&&g.actions.some(a=>a.page===p&&a.ownerSourceSHA===group.ownerSourceSHA)).sort((a,b)=>{const order=explicitFigure?.figures||[],index=g=>order.findIndex(f=>f===g.number||g.figures?.includes(f));const ai=index(a),bi=index(b);return ai<0||bi<0?0:ai-bi;}).map(g=>({figure:g.number,sourcePage:g.page,key:'cross-figure-'+g.evidenceSHA,rect:g.figureRect,assetSHA:g.originalPageSHA,evidenceSHA:g.evidenceSHA,sourceCaption:g.captionText,sourceSet:g.kind==='explicit-original-figure-set',sourceNote:!!g.sourceNoteMembers?.length,...(g.page===p?physicalFigurePresentation(known,'cross',g.evidenceSHA,g.figureRect,g.edition,g.originalPageSHA)||{}:{})}));
    const missingFigures=missingExplicitSourceFigures(mark?.text,[...sourcePhotos,...crossPhotos].map(f=>f.figure)),explicitHold=explicitFigure?.state==='held'||missingFigures.length>0;
    const selectedRect=(bodyScope?.narrowCrop?bodyScope.rect:null)||(group.authoredComplete?group.rect:explicitFigure?.actionRect||figureProof?.actionRect||group.rect);
    const foreignInBody=foreignFigures.some(g=>g.assets.some(a=>overlaps(selectedRect,a.sourceRect)));
@@ -517,13 +534,13 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    sourceLines=lines.filter(s=>!oldLabels.has(s));
    sourceLines.push(...comparison.map(g=>'原廠來源比較（非現場操作／完成證明）：'+g.labels.map(l=>(l.role==='before'?'左圖：':'右圖：')+l.text).join('；')));
   }
-  const crossSourceFigures=(known.crossFigureProjection||[]).filter(g=>(g.kind==='explicit-original-figure'||g.kind==='explicit-original-figure-set')&&g.page===p).map(g=>({key:'cross-figure-'+g.evidenceSHA,rect:g.figureRect}));
+  const crossSourceFigures=(known.crossFigureProjection||[]).filter(g=>(g.kind==='explicit-original-figure'||g.kind==='explicit-original-figure-set')&&g.page===p).map(g=>({key:'cross-figure-'+g.evidenceSHA,rect:physicalFigurePresentation(known,'cross',g.evidenceSHA,g.figureRect,g.edition,g.originalPageSHA)?.rect||g.figureRect}));
   return {title:'原廠／公開手冊第 '+p+' 頁 · '+(comparison.length&&!procedures.length?'原文比較參考':role)+(known.heldCount?'（部分待核對）':''),note:referenceTable?tableReferenceNote(referenceTable):'原始手冊內容參考（非現場操作／完成證明）\n'+sourceLines.join('\n'),marks:[...marks,...comparisonMarks],procedures,summary,crossSourceFigures,documentConditions:known.documentConditions,sourceSummary:known.procedureContext?.sourceSummary||[],postProcedureReferences:known.postProcedureReferences||[],held:known.heldCount>0,...(referenceTable?{referenceTable}: {})};
 
  }
  let catalogPromise,readerPromise;
  async function catalog(){
-  if(!catalogPromise)catalogPromise=(async()=>{const response=await fetch('builtin-manual-pdf-source-drafts.json');if(!response.ok)throw Error('來源索引無法讀取');const bytes=await response.arrayBuffer();if(await sha(bytes)!==pin)throw Error('手冊來源索引指紋不符');if(!(typeof module==='object'&&module.exports)){const source=await fetch('builtin-manual-procedure-body-scope-registry.json');if(!source.ok)throw Error('原廠步驟位置來源索引無法讀取');const raw=await source.arrayBuffer();if(await sha(raw)!==bodyScopePin)throw Error('原廠步驟位置來源索引指紋不符');const registry=JSON.parse(new TextDecoder().decode(raw));if(registry.schema!=='exact-existing-native-procedure-body-scope-v1'||registry.sourceOnly!==true||registry.operationAuthority!==false||!Array.isArray(registry.scopes))throw Error('原廠步驟位置來源索引不符');exactProcedureBodyScopes=registry.scopes;reviewedFigureScopes=Array.isArray(registry.reviewedFigureScopes)?registry.reviewedFigureScopes:[];}return readCatalog(JSON.parse(new TextDecoder().decode(bytes)),root.SopPhotoReference.digestText);})().catch(e=>{catalogPromise=null;throw e;});
+  if(!catalogPromise)catalogPromise=(async()=>{const response=await fetch('builtin-manual-pdf-source-drafts.json');if(!response.ok)throw Error('來源索引無法讀取');const bytes=await response.arrayBuffer();if(await sha(bytes)!==pin)throw Error('手冊來源索引指紋不符');if(!(typeof module==='object'&&module.exports)){const source=await fetch('builtin-manual-procedure-body-scope-registry.json');if(!source.ok)throw Error('原廠步驟位置來源索引無法讀取');const raw=await source.arrayBuffer();if(await sha(raw)!==bodyScopePin)throw Error('原廠步驟位置來源索引指紋不符');const registry=JSON.parse(new TextDecoder().decode(raw));if(registry.schema!=='exact-existing-native-procedure-body-scope-v1'||registry.sourceOnly!==true||registry.operationAuthority!==false||!Array.isArray(registry.scopes))throw Error('原廠步驟位置來源索引不符');exactProcedureBodyScopes=registry.scopes;reviewedFigureScopes=Array.isArray(registry.reviewedFigureScopes)?registry.reviewedFigureScopes:[];figureCropScopes=Array.isArray(registry.figureCropScopes)?registry.figureCropScopes:[];}return readCatalog(JSON.parse(new TextDecoder().decode(bytes)),root.SopPhotoReference.digestText);})().catch(e=>{catalogPromise=null;throw e;});
   return catalogPromise;
  }
  async function reader(){
@@ -559,7 +576,7 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
  function cropPlans(draft){
   return [...(draft.procedures||[]).flatMap(g=>[...(!g.rect.every((v,i)=>v===[0,0,1,1][i])?[{key:g.key+':body',rect:g.rect}]:[]),...g.photos.map((f,i)=>({key:g.key+':photo:'+i,rect:f.rect}))]),...(draft.crossSourceFigures||[])];
  }
- function cropPixels(rect,w,h){const [x,y,a,b]=rect,l=Math.max(0,Math.floor(x*w)),t=Math.max(0,Math.floor(y*h)),r=Math.min(w,Math.ceil((x+a)*w)),bottom=Math.min(h,Math.ceil((y+b)*h));return {x:l,y:t,w:r-l,h:bottom-t};}
+ function cropPixels(rect,w,h){const [x,y,a,b]=rect,snap=n=>Math.abs(n-Math.round(n))<=Number.EPSILON*Math.max(1,Math.abs(n))*2?Math.round(n):n,l=Math.max(0,Math.floor(snap(x*w))),t=Math.max(0,Math.floor(snap(y*h))),r=Math.min(w,Math.ceil(snap((x+a)*w))),bottom=Math.min(h,Math.ceil(snap((y+b)*h)));return {x:l,y:t,w:r-l,h:bottom-t};}
  async function renderPage(page,n,draft){
   const view=page.getViewport({scale:2}),canvas=document.createElement('canvas');canvas.width=Math.ceil(view.width);canvas.height=Math.ceil(view.height);
   const encode=async cv=>{const blob=await new Promise((yes,no)=>cv.toBlob(b=>b?yes(b):no(Error('PDF 頁面無法輸出')),'image/png'));return {sha:await sha(await blob.arrayBuffer()),data:await new Promise((yes,no)=>{const fr=new FileReader();fr.onload=()=>yes(fr.result);fr.onerror=()=>no(fr.error);fr.readAsDataURL(blob);}),w:cv.width,h:cv.height};};
