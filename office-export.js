@@ -395,7 +395,24 @@
     for(let tw=em*10;tw<=total.w-gap-em*12;tw+=em){const iw=total.w-gap-tw;candidate({x:total.x,y:total.y,w:iw,h:total.h},{x:total.x+iw+gap,y:total.y,w:tw,h:total.h});}
     for(let th=em*2.7;th<=total.h-gap-em*5;th+=em){const ih=total.h-gap-th;candidate({x:total.x,y:total.y,w:total.w,h:ih},{x:total.x,y:total.y+ih+gap,w:total.w,h:th});}
    }
-   let chosen=chooseSourceLayout(candidates,s.sourceManual.kind==='procedure');
+   // A wide original command and a tall, independently source-owned UI
+   // photograph need not share the same narrow media column. Keep the
+   // original command fully wide above the photo and align its actual
+   // visible-control label with that control in the adjacent panel.
+   const uiLayouts=[],uiFrame=frames.find(v=>v.q.sourceManual?.uiContext===true&&v.q.marks?.length===1),bodyFrame=frames.find(v=>v.q.id===s.id);
+   if(s.sourceManual.kind==='procedure'&&frames.length===2&&uiFrame&&bodyFrame){
+    const m=uiFrame.q.marks[0],uiLabel=actionLines(uiFrame.q,C)[0],bodyFit=big(bodyFrame.im.w,bodyFrame.im.h,total.w,total.h),bodyPlaced={...bodyFrame,f:bodyFit,x:total.x+(total.w-bodyFit.w)/2,y:total.y},below=total.y+bodyFit.h+gap,belowHeight=total.y+total.h-below;
+    const uiText=sourceBlocks(texts.filter(t=>t!==uiLabel).join('\n'));
+    if(uiLabel&&belowHeight>0)for(let tw=em*10;tw<=total.w-gap-em*12;tw+=em){
+     const imageBox={x:total.x,y:below,w:total.w-gap-tw,h:belowHeight},picture=sourceMediaPlan([uiFrame],imageBox)[0],right=picture.x+picture.f.w+gap,width=total.x+total.w-right;
+     if(width<=0)continue;const rows=sourceLines(uiLabel,width),pitch=sourcePitch(rows),h=rows.length*pitch/72,control={x:picture.x+(m.rect.x+m.rect.w)*picture.f.w,y:picture.y+(m.rect.y+m.rect.h/2)*picture.f.h},ly=Math.max(below,Math.min(total.y+total.h-h,control.y-h/2));
+     const textBox={x:right,y:below,w:width,h:ly-below-gap};if(textBox.h<=0||!rows.length||ly+h>total.y+total.h)continue;
+     const pack=packSourceBlocks(uiText,textBox,total);if(pack.rest.length||!primaryBlocks.every((v,i)=>pack.blocks[i]===v))continue;
+     const placed=[bodyPlaced,picture],area=placed.reduce((n,p)=>n+p.f.w*p.f.h,0);
+     uiLayouts.push({placed,textBox,...pack,continuations:[],overflow:0,area,primaryActionComplete:true,uiCallout:{m,rows,pitch,box:{x:right,y:ly,w:width,h},control}});
+    }
+   }
+   let chosen=chooseSourceLayout(uiLayouts.length?uiLayouts:candidates,s.sourceManual.kind==='procedure');
    // The previous layout may fit the original action and its original
    // numbered figure but put the exact caption in a text-only continuation.
    // Repack the already measured same physical panels only when a complete
@@ -415,6 +432,9 @@
    const slide=ppt.addSlide();addHeader(slide,e.title);
    for(const p of chosen.placed){slide.addImage({data:p.im.data,x:p.x,y:p.y,w:p.f.w,h:p.f.h});nativeMarks(ppt,slide,p.q,C,p.x,p.y,p.f,fontFace,null,undefined,undefined,true);if(p.q.sourceManual?.kind==='procedure-photo')slide.addText(p.q.title,{x:p.x,y:p.captionY,w:p.f.w,h:.2,fontFace,fontSize:12,color:'172B40',align:'center',margin:0});}
    if(chosen.rows.length)sourceText(slide,chosen.rows,chosen.textBox,s.sourceManual.kind==='procedure',chosen.pitch);
+   if(chosen.uiCallout){const q=chosen.uiCallout,anchor={x:q.box.x-gap/3,y:q.box.y+q.box.h/2};slide.addShape(ppt.ShapeType.line,{objectName:'Source UI label connector '+q.m.id,x:Math.min(q.control.x,anchor.x),y:Math.min(q.control.y,anchor.y),w:Math.abs(q.control.x-anchor.x),h:Math.abs(q.control.y-anchor.y),flipH:q.control.x>anchor.x,flipV:q.control.y>anchor.y,line:{color:'D00019',width:1.4}});
+    slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source UI visible label '+q.m.id,fontFace,fontSize:sourceFont,bold:true,color:'C00013',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});
+   }
    for(const p of chosen.continuations){const next=ppt.addSlide();addHeader(next,e.title+'（續）');sourceText(next,p.rows,total,s.sourceManual.kind==='procedure',p.pitch);}
    if(table)sourceProductTableSlides({...table,before:[]},e,total);
   }

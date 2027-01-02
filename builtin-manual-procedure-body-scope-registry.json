@@ -5650,6 +5650,71 @@
       "closedAction": true,
       "sourceOnly": true,
       "operationAuthority": false
+    },
+    {
+      "sourceId": "foamtec-20",
+      "edition": "d91b449cd105527989b10349ce1ebc5486de0777a5581ad6c44d63d6eb163286",
+      "page": 5,
+      "nativeSourceSHA": "338faea0f8b336ab647cb55b00e9876e958bac70b765ea85198cdef95e262803",
+      "originalPageSHA": "0f1771d2b97ec38b3f1aba218a9b0006ebec9cd233eac88d283efab769fe6cfc",
+      "visualEvidence": {
+        "priorTargetPNG": "33307cf97f74852cb1235b860a8bc8a671bb8a737a7266fe3366d0bc3e161c6c",
+        "nativeGeometryPayloadSHA": "f574193d0e540b717991578f10cd22c1405b63c106c655d009746f0b59cefd7c"
+      },
+      "ownerSourceSHA": "376b60294f781310c24f909c74d81eeac038660116ec8ae8de0a92073679db2c",
+      "number": 12,
+      "previousRows": [
+        6,
+        7,
+        11,
+        12,
+        13
+      ],
+      "previousRect": [
+        0.08558823529411774,
+        0.21833333333333352,
+        0.8361647058823514,
+        0.06787878787878796
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 6,
+          "sourceSHA": "376b60294f781310c24f909c74d81eeac038660116ec8ae8de0a92073679db2c",
+          "targetSHA": "cc54ff7c4017a83b2575b7f060a1b643a7e84ca19e14243e4d6120effe52e59f",
+          "evidenceSHA": "8210ac7ad305b5406655daea3c0662326e73cb7de8d85c54d647ddc9c80e9131",
+          "rect": [
+            0.09558823529411774,
+            0.22833333333333353,
+            0.8161470588235286,
+            0.015151515151515138
+          ]
+        },
+        {
+          "ordinal": 7,
+          "sourceSHA": "fca9a48e1314313d5e55bd3478c11ed76dcb430f6ebd863fd1077e33e600760c",
+          "targetSHA": "c74ffc9a77ea69cd878baa2b8e9604b61cc44c6ad624ef6432c6e60675eae4e1",
+          "evidenceSHA": "8210ac7ad305b5406655daea3c0662326e73cb7de8d85c54d647ddc9c80e9131",
+          "rect": [
+            0.1911764705882354,
+            0.24469696969696994,
+            0.7205764705882337,
+            0.031515151515151524
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09558823529411774,
+        0.22833333333333353,
+        0.8161647058823513,
+        0.04787878787878794
+      ],
+      "foreign": [],
+      "narrowCrop": true,
+      "fullActionMark": true,
+      "closedAction": true,
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "86cbf4caacecffa1a7bd9afc18e3761d50317d16a4cfac9eac917348de1f1f14"
     }
   ],
   "reviewedFigureScopes": [
@@ -14233,6 +14298,214 @@
       ],
       "ownerNumber": 3,
       "evidenceSHA": "46986e34c67e1d560a050411b86f5b287f7e2b5d09e7647de47983ac72c52b0a"
+    },
+    {
+      "sourceId": "foamtec-20",
+      "edition": "d91b449cd105527989b10349ce1ebc5486de0777a5581ad6c44d63d6eb163286",
+      "page": 5,
+      "nativeSourceSHA": "338faea0f8b336ab647cb55b00e9876e958bac70b765ea85198cdef95e262803",
+      "originalSHA": "0f1771d2b97ec38b3f1aba218a9b0006ebec9cd233eac88d283efab769fe6cfc",
+      "sourceInventorySHA": "e5e2d60651b00317b7a4b3fad0e558731a5bfd50facd0e37c05361999cfaf334",
+      "kind": "composite",
+      "key": "376b60294f781310c24f909c74d81eeac038660116ec8ae8de0a92073679db2c",
+      "number": "10、11",
+      "previousRect": [
+        0.07205882352941177,
+        0.30477272727272725,
+        0.8710784313725491,
+        0.20909090909090916
+      ],
+      "captionMembers": [
+        {
+          "ordinal": 12,
+          "sourceSHA": "3d824908ff9eb9fac693e66cc665e488c9545a5e7fb5d69ef369957772846022",
+          "targetSHA": "c068c051530a4d049e1cd153c17903df3b5a13d74e72a0ed099963772b3bc494",
+          "evidenceSHA": "8210ac7ad305b5406655daea3c0662326e73cb7de8d85c54d647ddc9c80e9131",
+          "rect": [
+            0.41627434313725487,
+            0.31,
+            0.13615902941176472,
+            0.0279547878787878
+          ]
+        },
+        {
+          "ordinal": 13,
+          "sourceSHA": "d4579d533082e339c1d582c4787c60870f79605bf75d2aefb54d37e8b957d80d",
+          "targetSHA": "c068c051530a4d049e1cd153c17903df3b5a13d74e72a0ed099963772b3bc494",
+          "evidenceSHA": "8210ac7ad305b5406655daea3c0662326e73cb7de8d85c54d647ddc9c80e9131",
+          "rect": [
+            0.41627434313725487,
+            0.3406824545454544,
+            0.1333609607843138,
+            0.04325806060606052
+          ]
+        },
+        {
+          "ordinal": 11,
+          "sourceSHA": "f9e8eab0759fc733d86cd55d15053f66c1e64f6a15ab7795997a824df53986dc",
+          "targetSHA": "2ff7a9b5f9ca4108388c97537b94b83418b4a3e472c745a2ad6f32e82ba0cbe8",
+          "evidenceSHA": "8210ac7ad305b5406655daea3c0662326e73cb7de8d85c54d647ddc9c80e9131",
+          "rect": [
+            0.41627434313725487,
+            0.4233333333333334,
+            0.11867642156862757,
+            0.07409233333333332
+          ]
+        }
+      ],
+      "photoRects": [
+        [
+          0.07205882352941177,
+          0.30477272727272725,
+          0.3093137254901961,
+          0.2
+        ],
+        [
+          0.6068627450980392,
+          0.30477272727272725,
+          0.3362745098039217,
+          0.20909090909090916
+        ]
+      ],
+      "memberKeys": [
+        "3aad7ee83e5d5ae7eddeffe446b5d385cd2b84f6fc435bf856a04910f3b00cec",
+        "e25bbae61a2facfe1afd733dd3aba633da1d1a5083168bc848172365acaa896a"
+      ],
+      "ownerNumber": 12,
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "rect": [
+        0.06896551724137931,
+        0.3025,
+        0.8760775862068966,
+        0.21333333333333335
+      ],
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        64,
+        363,
+        877,
+        619
+      ],
+      "sourceVectorInk": [
+        [
+          "red-caption-arrow",
+          [
+            356,
+            365,
+            540,
+            473
+          ]
+        ],
+        [
+          "red-caption-arrow",
+          [
+            373,
+            501,
+            560,
+            618
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            64,
+            363,
+            356,
+            608
+          ]
+        ],
+        [
+          "blue-original-photo-border",
+          [
+            560,
+            363,
+            877,
+            619
+          ]
+        ]
+      ],
+      "cropRGBSHA": "606ac2e80d10d1929335f6c7444d429988aa93ac5c8ea313518fac7e9ba0f304",
+      "evidenceSHA": "d38441f9e01d58bf6a5032240d849f533cbe68dd7987aa7c2d78d785baf8a686"
+    }
+  ],
+  "uiSourceScopes": [
+    {
+      "schema": "exact-current-original-ui-context-v1",
+      "sourceId": "amat-p5000-arizona-pecvd",
+      "edition": "817bba0448a2bbb7a20093f96de575a743fc02c0f862f9fad0420417475dbbbc",
+      "page": 2,
+      "nativeSourceSHA": "7c93f85620496b598196a864dc5a15e481af168c4fb94de81ee009b9110c15c9",
+      "ownerSourceSHA": "7010d2ffbc07cffa6490b2077eecbdd4c2d3425aa0f05f4fc2100616a2bee6f6",
+      "number": 6,
+      "action": {
+        "ordinal": 0,
+        "sourceSHA": "7010d2ffbc07cffa6490b2077eecbdd4c2d3425aa0f05f4fc2100616a2bee6f6",
+        "targetSHA": "dc0b0175ed9a4e03c1be4cacf98946bb93becf5727d616d24d5bea7f3e45b54a",
+        "evidenceSHA": "69d98e04e0580c56c6c9c8b55bec8ca17c44c0194510b8c5d31553719193a08c"
+      },
+      "originalPageSHA": "f7193fe2f6c63a199277bad0c1e65cf408111504af6a4fb8f223efb7e9b046e1",
+      "sourceInventorySHA": "c1e80d307e8a9f8bed8ec2604452910ce8270c417459c75d8fa3df65084e1674",
+      "sourceGeometrySHA": "f55c8311146697a1e08b687a850e80225b830080637622d9fa54f01b2bb5e2b0",
+      "operatorIndex": 11,
+      "assetSHA": "bbcf8a182ac7d0e1edd90399184827d3e6b6ece2893d595f2e46b44d9cefd534",
+      "decodedRGBASHA": "b4cf24b10937c5ef6e297ff5b91fa9862cd83c40599e71e8cda407b06865c4a5",
+      "sourceAssetDimensions": [
+        749,
+        1331
+      ],
+      "rect": [
+        0.09264705882352942,
+        0.0715277777777779,
+        0.2941176470588235,
+        0.40366161616161605
+      ],
+      "observationSHA": "41eb03b0882f9c1bf83810877c9a602702369af21958d6db1fe38bb15c935766",
+      "sourceCaption": "Source for move 是移動來源，正文另有目的地選擇；圖中 Delete 等選項不是自動選擇或刪除的證據。",
+      "visibleLabel": {
+        "source": "Source for move",
+        "target": "移動來源（Source for move）",
+        "sourceBox": [
+          104,
+          869,
+          554,
+          905
+        ],
+        "sourceCropSHA": "a5a0d0725ce3c4e6d79379a7e757172cfd757029c02f898d808e77d0661f2eeb",
+        "rect": [
+          0.13348582423623656,
+          0.3350754445279239,
+          0.17670619649729047,
+          0.010917970084010652
+        ],
+        "sourceSHA": "1d16d52db2cac4360a68769568e892492bc54bddd284745e60abf961d4419eed",
+        "targetSHA": "629f6e7de2252d57464987fcfca6ae8acc5436c4f2e433c7248a5ae49aa277fe",
+        "sourcePagePixelBox": [
+          123,
+          402,
+          288,
+          416
+        ],
+        "sourcePageCropRGBSHA": "6d6822aec6214fd399f4b744eaeb1d43e2f05c1a4e580382bf6095b5f19db333"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        85,
+        85,
+        359,
+        571
+      ],
+      "cropRGBSHA": "c96b0392ae3b51de2615825da0738bb171e47687c525e3274588b11a1ed2ebba",
+      "evidenceSHA": "76aeec92de0ab254a8b17fec76fc5787822aff3d84d631519f451f6fdd36368d"
     }
   ]
 }
