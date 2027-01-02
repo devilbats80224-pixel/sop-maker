@@ -33,3 +33,16 @@ test('active semantic bridge drives Maker retrieval, source-roles stay independe
  try{A.equal(C.termFor('Wafer').target,'晶圓');A.equal(C.termFor('Chamber').target,'腔室');B.setDisabledKeys([bridge.generalTerm('Chamber').key]);A.equal(C.termFor('Chamber'),null);B.setDisabledKeys([]);A.equal(C.termFor('Wafer',[{source:'Wafer',target:'自訂晶圓',scope:'本機',origin:'user-selected'}]).target,'自訂晶圓');A.equal(C.lexiconPage([],'',0).sourceCommit,P.translatorCommit);A.equal(C.lexiconPage([],'Export Graph',0).rows.some(x=>x.source.toLowerCase()==='export graph'),false);}
  finally{B.setDisabledKeys([]);B.setCurrent(null);global.SopApprovedSemanticBridge=previous;}
 });
+test('legacy WxP fragment is not a current approval; exact verified RIT safety remains independently visible',()=>{
+ const old=I.rows.find(r=>r.sourceId==='amat-wxp-wxz-correct'&&r.page===7&&r.ordinal===4);
+ A.equal(old.sourceSHA256,'200752716352d56223eb2f86e97460d4e3c0387ffc62f89b3568ed9e7f3ca06e');
+ A.equal(old.translationSHA256,'4d16f31d4bd21e95243f64a97321e61063172bad5a0532265a763a25df7415b6');
+ A.equal(bridge.rowStatus(old),'not-in-current-canonical-authority');
+ const k=K.createLookup(I,L,null,null,bridge);
+ A.equal(k.browse({query:'接續第6頁'}).matched,0);
+ const whole=P.pairs.find(p=>p.ordinal===3009);A.equal(whole.sourceSHA,'dcc77426041544cc4d707f9253ae02dc97e97fa94aad472ea2f52e839242f837');A.equal(whole.targetSHA,'ded34d532d1c2ab6651fb6a1da9620ae548b8b7f505a1e0df3007678146ab1b9');
+ const combined=k.browse({kind:'semantic',query:'皆無法再擦除更多沉積物'}).items;A.deepEqual(combined.map(r=>r.page).sort(),[6,7]);A.ok(combined.every(r=>r.sourceId===old.sourceId&&r.sourceKind==='body-group'&&r.operationAuthority===false));
+ const safe=I.rows.find(r=>r.sourceId==='rit-asml'&&r.page===3&&r.ordinal===16);
+ A.equal(bridge.rowStatus(safe),'active');const matching=k.browse({query:'聯絡機台技術人員'}).items;
+ A.ok(matching.some(r=>r.sourceId===safe.sourceId&&r.page===safe.page&&r.ordinal===safe.ordinal&&r.operationAuthority===false));
+});
