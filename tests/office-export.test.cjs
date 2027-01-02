@@ -245,3 +245,46 @@ test('actual Fo13 manifold action stays on the same native slide as its original
  const z=await Zip.loadAsync(await O.generate('pptx',out,{C,Zip,Pptx:sandbox.PptxGenJS,sourceTextMeasure:measure})),names=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>+a.match(/\d+/)[0]-+b.match(/\d+/)[0]),slides=await Promise.all(names.map(n=>z.file(n).async('string'))),first=slides.find(s=>s.includes('原文步驟 11')&&s.includes('原廠圖 12'));assert.ok(first);assert.equal((first.match(/<p:pic>/g)||[]).length,2);const visible=s=>[...s.matchAll(/<a:t>([^]*?)<\/a:t>/gu)].map(m=>m[1]).join('').replace(/\s+/gu,'');assert.ok(visible(first).includes(g.mark.text.replace(/\s+/gu,'')),'complete source action and actual associated photo must be on same first native slide whenever physically feasible');
  assert.ok(visible(slides.join('')).includes('RPS保養僅使用去離子水稍微沾濕的MiraWIPE®高纖無塵布。'),'secondary safety source retained');
 });
+
+test('native direct PPTX and Word keep independent picture objects but emit each exact image binary only once',async()=>{
+ const vm=require('node:vm'),crypto=require('node:crypto'),C=require('../core.js'),O=require('../office-export.js'),Zip=require('../vendor/jszip.min.js'),path=require('node:path').posix;
+ const pngs=['tests/fixtures/hybrid-unseen-public/before.png','tests/fixtures/hybrid-unseen-public/after.png'].map(f=>fs.readFileSync(f)),h=b=>crypto.createHash('sha256').update(b).digest('hex');
+ const step=(id,b)=>({id,kind:'image',title:id,note:'editable '+id,marks:[],sha:h(b),w:b.readUInt32BE(16),h:b.readUInt32BE(20),data:'data:image/png;base64,'+b.toString('base64')});
+ const doc={title:'Synthetic direct native images',steps:[step('first',pngs[0]),step('second',pngs[0]),step('different',pngs[1])],trash:[]};
+ const sandbox={JSZip:Zip,console,TextEncoder,TextDecoder,Buffer,setTimeout,clearTimeout,Promise,process};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require.resolve('../vendor/pptxgen.min.js'),'utf8'),sandbox,{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
+ for(const f of ['pptx','docx']){
+  const z=await Zip.loadAsync(await O.generate(f,doc,{C,Zip,Pptx:sandbox.PptxGenJS,renderImage:async s=>({data:s.data,w:s.w,h:s.h})})),prefix=f==='pptx'?'ppt':'word',parts=Object.keys(z.files).filter(n=>n.startsWith(prefix+'/media/')&&z.file(n));
+  assert.equal(parts.length,2,f+' exactly distinct native image bytes');
+  const hashes=await Promise.all(parts.map(n=>z.file(n).async('nodebuffer').then(h)));assert.deepEqual(new Set(hashes),new Set(pngs.map(h)));
+  const pages=f==='pptx'?Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)):['word/document.xml'],refs=[];
+  for(const name of pages){
+   const xml=await z.file(name).async('string'),rp=path.dirname(name)+'/_rels/'+path.basename(name)+'.rels',rels=z.file(rp)&&await z.file(rp).async('string');
+   for(const object of xml.matchAll(f==='pptx'?/<p:pic>[^]*?<\/p:pic>/g:/<w:drawing>[^]*?<\/w:drawing>/g)){
+    const re=object[0].match(/r:embed="([^"]+)"/),id=object[0].match(f==='pptx'?/<p:cNvPr[^>]*\bid="([^"]+)"/:/<wp:docPr[^>]*\bid="([^"]+)"/);
+    assert.ok(re&&id);const rel=[...rels.matchAll(/<Relationship\b[^>]*\/>/g)].find(x=>x[0].includes('Id="'+re[1]+'"'));assert.ok(rel);
+    const a=path.normalize(path.join(path.dirname(name),rel[0].match(/Target="([^"]+)"/)[1]));assert.ok(z.file(a));refs.push({id:id[1],page:name,part:a});
+   }
+  }
+  assert.equal(refs.length,3);assert.equal(new Set(refs.map(x=>x.page+':'+x.id)).size,3);assert.equal(refs[0].part,refs[1].part);assert.notEqual(refs[1].part,refs[2].part);
+ }
+});
+
+test('native package optimization preserves non-image-linked, different media, per-part content types and unknown relationship graphs',async()=>{
+ const O=require('../office-export.js'),Zip=require('../vendor/jszip.min.js');
+ const NS='http://schemas.openxmlformats.org/package/2006/relationships',OD='http://schemas.openxmlformats.org/officeDocument/2006/relationships',root=x=>'<Relationships xmlns="'+NS+'">'+x+'</Relationships>',rel=(i,t,n,mode='')=>'<Relationship Id="rId'+i+'" Type="'+OD+'/'+t+'" Target="'+n+'"'+mode+'/>';
+ const zip=new Zip(),parts=['a.png','b.png','foreign.png','distinct.png','override.png','own.png'];
+ for(const n of parts)zip.file('ppt/media/'+n,new Uint8Array(n==='distinct.png'?[3,2,1]:[1,2,3]));
+ zip.file('ppt/media/_rels/own.png.rels',root(''));
+ zip.file('[Content_Types].xml','<Types><Default Extension="png" ContentType="image/png"/><Override PartName="/ppt/media/override.png" ContentType="image/png"/></Types>');
+ zip.file('ppt/slides/slide1.xml','native object identity must stay exact');
+ zip.file('ppt/slides/_rels/slide1.xml.rels',root(parts.map((n,i)=>rel(i+1,'image','../media/'+n)).join('')+rel(7,'hyperlink','https://example.org/b.png',' TargetMode="External"')+rel(8,'package','../media/foreign.png')));
+ await O.shareExactNativeImageParts(zip);
+ assert.ok(zip.file('ppt/media/a.png'));assert.equal(zip.file('ppt/media/b.png'),null);
+ for(const n of parts.slice(2))assert.ok(zip.file('ppt/media/'+n));
+ const rels=await zip.file('ppt/slides/_rels/slide1.xml.rels').async('string');assert.ok(rels.includes(rel(2,'image','../media/a.png')));assert.ok(rels.includes(rel(7,'hyperlink','https://example.org/b.png',' TargetMode="External"')));assert.ok(rels.includes(rel(8,'package','../media/foreign.png')));
+ assert.equal(await zip.file('ppt/slides/slide1.xml').async('string'),'native object identity must stay exact');
+ const other=new Zip();for(const n of ['x.png','y.png'])other.file('word/media/'+n,new Uint8Array([1,1]));
+ other.file('[Content_Types].xml','<Types><Default Extension="png" ContentType="image/png"/></Types>');
+ other.file('word/_rels/document.xml.rels',root(rel(1,'image','media/x.png')+rel(2,'image','media/y.png')+rel(3,'image','media/%79.png')));
+ const before=await other.file('word/_rels/document.xml.rels').async('string');await O.shareExactNativeImageParts(other);assert.ok(other.file('word/media/y.png'));assert.equal(await other.file('word/_rels/document.xml.rels').async('string'),before,'unknown internal URI cannot orphan a possibly referenced part');
+});

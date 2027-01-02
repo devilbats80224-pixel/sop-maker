@@ -63,10 +63,83 @@
   return t.before.map(x=>p(x)).join('')+p(t.heading,{heading:true,bold:true})+t.context.map(x=>p(x,{heading:true})).join('')+'<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblLayout w:type="autofit"/><w:tblBorders><w:top w:val="single" w:sz="4" w:color="C5CDD5"/><w:left w:val="single" w:sz="4" w:color="C5CDD5"/><w:bottom w:val="single" w:sz="4" w:color="C5CDD5"/><w:right w:val="single" w:sz="4" w:color="C5CDD5"/><w:insideH w:val="single" w:sz="4" w:color="C5CDD5"/><w:insideV w:val="single" w:sz="4" w:color="C5CDD5"/></w:tblBorders></w:tblPr>'+tr(t.columns,true)+t.rows.map(r=>tr(r.cells)).join('')+'</w:tbl>'+t.after.map(x=>p(x)).join('');
  }
  function drawing(rel,i,w,h,title,name="Picture "+i){const cx=Math.round(w*914400),cy=Math.round(h*914400);return '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+i+'" name="'+xml(name)+'" descr="'+xml(title)+'"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="'+NS+'drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="Picture '+i+'"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="'+rel+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';}
+ // Native Office pictures have independent shape/drawing identities and
+ // relationship IDs. The target image part itself can be shared without
+ // changing their editable geometry, labels, or original source evidence.
+ // Only optimize the exact self-generated relationship graph: unrecognized
+ // parts/URI syntax remain untouched rather than risking an orphaned part.
+ async function shareExactNativeImageParts(zip){
+  if(!g.crypto?.subtle)return;
+  const names=Object.keys(zip.files),types=zip.file('[Content_Types].xml');
+  if(!types)return;
+  const typeXML=await types.async('string'),images=new Set([...typeXML.matchAll(/<Default\s+Extension="([a-zA-Z0-9]+)"\s+ContentType="image\/[^"]+"\s*\/>/g)].map(m=>m[1]));
+  const candidate=new Map();
+  for(const n of names){
+   const m=n.match(/^(ppt|word)\/media\/([A-Za-z0-9_.-]+)\.([A-Za-z0-9]+)$/u);
+   if(!m||!images.has(m[3])||!zip.file(n)||zip.file(m[1]+'/media/_rels/'+m[2]+'.'+m[3]+'.rels'))continue;
+   // An explicit part override may represent a distinct content type.
+   if(typeXML.includes('PartName="/'+n+'"')||typeXML.includes("PartName='/"+n+"'"))continue;
+   candidate.set(n,{key:m[1]+'/'+m[3],refs:0,blocked:false});
+  }
+  if(candidate.size<2)return;
+  const records=[];
+  for(const name of names){
+   if(!name.endsWith('.rels')||!zip.file(name))continue;
+   const owner=name==='_rels/.rels'?[]:name.match(/^(.*)\/_rels\/[^/]+\.rels$/u)?.[1]?.split('/');
+   if(!owner)return;
+   const source=await zip.file(name).async('string'),root=source.match(/^\s*(?:<\?xml[^?]*\?>\s*)?<Relationships\s+xmlns=(["'])http:\/\/schemas\.openxmlformats\.org\/package\/2006\/relationships\1\s*>([^]*)<\/Relationships>\s*$/u);
+   if(!root)return;
+   const tags=[...root[2].matchAll(/<Relationship\b[^>]*\/>/g)];
+   if(root[2].replace(/<Relationship\b[^>]*\/>/g,'').trim())return;
+   const local=new Map();
+   for(const hit of tags){
+    const tag=hit[0],attrs=new Map(),aText=tag.slice('<Relationship'.length,-2);
+    const attrRE=/\s+([A-Za-z][A-Za-z0-9]*)\s*=\s*(["'])([^]*?)\2/g;
+    for(const a of aText.matchAll(attrRE)){
+     if(attrs.has(a[1]))return;attrs.set(a[1],{value:a[3],text:a[0],quote:a[2]});
+    }
+    if(aText.replace(attrRE,'').trim())return;
+    const target=attrs.get('Target'),type=attrs.get('Type')?.value,mode=attrs.get('TargetMode')?.value;
+    if(!target||!type||!attrs.get('Id')?.value||mode&&mode!=='Internal'&&mode!=='External')return;
+    if(mode==='External')continue;
+    if(!/^[A-Za-z0-9._/-]+$/u.test(target.value))return;
+    const path=target.value.startsWith('/')?[]:[...owner];
+    for(const part of target.value.split('/')){if(!part||part==='.')continue;if(part==='..'){if(!path.length)return;path.pop();}else path.push(part);}
+    const key=path.join('/'),c=candidate.get(key);if(!c)continue;
+    if(type!==OD+'/image'){c.blocked=true;continue;}
+    c.refs++;local.set(tag,{target,key});
+   }
+   if(local.size)records.push({name,source,local});
+  }
+  // SHA-256 of each actual emitted part, not a project image identifier,
+  // dimensions, source text or an encoded URI. Same image type/namespace
+  // and exact byte count are required; unrelated media never gets merged.
+  const byHash=new Map(),aliases=new Map();
+  for(const [name,c] of candidate){
+   if(c.blocked||!c.refs)continue;
+   const raw=await zip.file(name).async('uint8array'),digest=new Uint8Array(await g.crypto.subtle.digest('SHA-256',raw)),hash=Array.from(digest,b=>b.toString(16).padStart(2,'0')).join(''),key=c.key+'/'+raw.byteLength+'/'+hash;
+   const old=byHash.get(key);
+   if(old)aliases.set(name,old);else byHash.set(key,name);
+  }
+  if(!aliases.size)return;
+  // Reuse each relationship's own relative/absolute URI prefix and ID.
+  // Every red box, picture object, edit registry and geometry remains in
+  // the untouched native document/slide XML.
+  for(const {name,source,local} of records){
+   const patched=source.replace(/<Relationship\b[^>]*\/>/g,tag=>{
+    const ref=local.get(tag),shared=ref&&aliases.get(ref.key);if(!shared)return tag;
+    const {target}=ref,base=shared.slice(shared.lastIndexOf('/')+1),value=target.value.slice(0,target.value.lastIndexOf('/')+1)+base;
+    return tag.replace(target.text,target.text.replace(target.quote+target.value+target.quote,target.quote+value+target.quote));
+   });
+   if(patched!==source)zip.file(name,patched);
+  }
+  for(const name of aliases.keys())zip.remove(name);
+ }
  // Older native mobile preview renderers can cache a slide-local shape ID
  // across slides. Use deck-unique numeric IDs and descriptive names while
  // retaining every original native object, geometry and round-trip identity.
- // The source image bytes and all relationship targets remain unchanged.
+ // Source image bytes remain unchanged; exact duplicate image-part targets
+ // may share one native asset, while every object retains its own ID.
  async function uniqueSlideObjects(bytes,Zip){
   const zip=await Zip.loadAsync(bytes),names=Object.keys(zip.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>Number(a.match(/(\d+)\.xml$/)[1])-Number(b.match(/(\d+)\.xml$/)[1]));
   if(!names.length)return bytes;
@@ -89,6 +162,7 @@
    t=t.replace(/<p:sp(?:\s[^>]*)?>[\s\S]*?<\/p:sp>/g,shape=>shape.includes('val="D00019"')?shape.replace(/<a:solidFill><a:srgbClr val="FFFFFF"><a:alpha val="0"\/><\/a:srgbClr><\/a:solidFill>(?=<a:ln\b)/g,'<a:noFill/>'):shape);
    zip.file(n,t);
   }
+  await shareExactNativeImageParts(zip);
   return zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:3}});
  }
  async function generate(format,doc,{C=g.SopCore,Zip=g.JSZip,Pptx=g.PptxGenJS,renderImage=render,roundtrip=false,registryId,sourceTextMeasure=null}={}){
@@ -121,6 +195,7 @@
    zip.file('_rels/.rels',decl+'<Relationships xmlns="'+REL+'"><Relationship Id="rId1" Type="'+OD+'/officeDocument" Target="word/document.xml"/></Relationships>');
    zip.file('word/_rels/document.xml.rels',decl+'<Relationships xmlns="'+REL+'">'+rels.join('')+'</Relationships>');
    zip.file('word/document.xml',decl+'<w:document xmlns:w="'+NS+'wordprocessingml/2006/main" xmlns:r="'+OD+'" xmlns:wp="'+NS+'drawingml/2006/wordprocessingDrawing" xmlns:a="'+NS+'drawingml/2006/main" xmlns:pic="'+NS+'drawingml/2006/picture"><w:body>'+body.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850"/></w:sectPr></w:body></w:document>');
+   await shareExactNativeImageParts(zip);
    return zip.generateAsync({type:'uint8array',compression:'STORE'});
   }
   if(!Pptx)throw Error('PowerPoint 匯出功能尚未載入');
@@ -374,6 +449,7 @@
    zip.file('_rels/.rels',decl+'<Relationships xmlns="'+REL+'"><Relationship Id="rId1" Type="'+OD+'/officeDocument" Target="word/document.xml"/></Relationships>');
    zip.file('word/_rels/document.xml.rels',decl+'<Relationships xmlns="'+REL+'">'+rels.join('')+'</Relationships>');
    zip.file('word/document.xml',decl+'<w:document xmlns:w="'+NS+'wordprocessingml/2006/main" xmlns:r="'+OD+'" xmlns:wp="'+NS+'drawingml/2006/wordprocessingDrawing" xmlns:a="'+NS+'drawingml/2006/main" xmlns:pic="'+NS+'drawingml/2006/picture"><w:body>'+body.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850"/></w:sectPr></w:body></w:document>');
+   await shareExactNativeImageParts(zip);
    return zip.generateAsync({type:'uint8array',compression:'STORE'});
   }
   if(!Pptx)throw Error('PowerPoint 匯出功能尚未載入');
@@ -389,5 +465,5 @@
   if(!pages.length){const slide=ppt.addSlide();slide.addText(doc.title,{x:.6,y:2,w:12,h:2,fontFace,fontSize:24});}
   return uniqueSlideObjects(new Uint8Array(await ppt.write({outputType:'arraybuffer'})),Zip);
  }
- const api={formats,generate,entries,groups,render,uniqueSlideObjects,chooseSourceLayout};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopOffice=api;
+ const api={formats,generate,entries,groups,render,uniqueSlideObjects,chooseSourceLayout,shareExactNativeImageParts};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopOffice=api;
 })(globalThis);
