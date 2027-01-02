@@ -50,7 +50,7 @@
           "sourceProvenance": "current-synthetic-source-ui",
           "topicGroup": "f20-desktop-02-settings",
           "marks": 2,
-          "marksSHA": "c424b9dae94a20f44e86c418ce1adf6a758769223331af7e0c19cab86e10de32",
+          "marksSHA": "0e1a6b6452c80a8d3954bb8d9178e17b43e165a9037877c43469c58b405c0c76",
           "essentialSHA": "33a85f6862a512617af8f978bc2263ec9b06d793d6fd74c1c8ccea35bf9b269e"
         },
         {
@@ -381,7 +381,7 @@
           "sourceProvenance": "current-synthetic-source-ui",
           "topicGroup": "f20-mobile-02-settings",
           "marks": 2,
-          "marksSHA": "fce2eeda65305b08d7cc86bc6187d372382660aee7741485e91f752c137bb243",
+          "marksSHA": "dacba977843b1e3a28d200bac43d328c17036c2a502d6988f56f8538af4c397c",
           "essentialSHA": "e9efd37e68dfa82ca9bbbca6c255622be50f681b59c2eee7f83776cd18412401"
         },
         {
@@ -819,7 +819,7 @@
     {
       "sourceFrameSHA": "7aef3cd10f073b21b29a02f7d1715f8ba5a1eb8bc8260f0db6eb2c73cdf46bfd",
       "sourceReceiptSHA": "70e24c86a881103d32c1c30ab8d4a675d2f8c0766fea7b19a03fbb5c465798de",
-      "text": "最後儲存套用",
+      "text": "儲存套用位置",
       "rect": {
         "x": 0.6718181818181819,
         "y": 0.8908680555555556,
@@ -855,7 +855,7 @@
     {
       "sourceFrameSHA": "a91483912fa2328aac42729c5babdf492eccce8f5dd09b27a98361d03a9536f5",
       "sourceReceiptSHA": "8fd66b96cd91f433547fb4b9c37b2ea1139aad9346dc470181515b03e16edfc3",
-      "text": "最後儲存套用",
+      "text": "儲存套用位置",
       "rect": {
         "x": 0.7205128205128205,
         "y": 0.8874222452606635,

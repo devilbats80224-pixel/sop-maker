@@ -41,7 +41,7 @@ test('actual current whole settings lifecycle teaches backup before import, fina
   const states=d.frames.map(f=>profiles.find(p=>p.id===f.profile).states.find(s=>s.id===f.stateId));
   const byMark=t=>states.find(s=>s.functionGuide.marks.some(m=>m.text===t));
   const backup=byMark('匯出設定');assert.deepEqual(backup.functionGuide.marks.map(m=>m.text),['匯出設定','匯入設定 JSON']);
-  const add=byMark('最後儲存套用');assert.ok(add.functionGuide.marks.some(m=>m.text==='新增分頁'));assert.match(add.functionGuide.marks.find(m=>m.text==='最後儲存套用').instruction,/完成所有分頁.*才按儲存套用/);
+  const add=byMark('儲存套用位置');assert.ok(add.functionGuide.marks.some(m=>m.text==='新增分頁'));assert.match(add.functionGuide.marks.find(m=>m.text==='儲存套用位置').instruction,/繼續完成後面的分頁名稱與來源設定.*才按/);const saveOwner=add.functionGuide.marks.find(m=>m.text==='儲存套用位置');assert.equal(saveOwner.sourceTextMigration.priorText,'最後儲存套用');assert.equal(saveOwner.sourceTextMigration.sourceFrameSHA,add.rawFrames[0].sha);
   const upload=byMark('核對已上傳檔名');assert.match(upload.functionGuide.marks.find(m=>m.text==='核對已上傳檔名').instruction,/儲存套用/);
   const inspected=byMark('按內嵌檢查');assert.deepEqual(inspected.functionGuide.marks.map(m=>m.text),['按內嵌檢查','核對內嵌檢查提示']);
   const iframe=byMark('確認可見的分頁資料');assert.ok(iframe.sourceAdditionalContextProof?.rects.length);
