@@ -395,7 +395,24 @@
     for(let tw=em*10;tw<=total.w-gap-em*12;tw+=em){const iw=total.w-gap-tw;candidate({x:total.x,y:total.y,w:iw,h:total.h},{x:total.x+iw+gap,y:total.y,w:tw,h:total.h});}
     for(let th=em*2.7;th<=total.h-gap-em*5;th+=em){const ih=total.h-gap-th;candidate({x:total.x,y:total.y,w:total.w,h:ih},{x:total.x,y:total.y+ih+gap,w:total.w,h:th});}
    }
-   const chosen=chooseSourceLayout(candidates,s.sourceManual.kind==='procedure'),slide=ppt.addSlide();addHeader(slide,e.title);
+   let chosen=chooseSourceLayout(candidates,s.sourceManual.kind==='procedure');
+   // The previous layout may fit the original action and its original
+   // numbered figure but put the exact caption in a text-only continuation.
+   // Repack the already measured same physical panels only when a complete
+   // source-bound caption is actually detached. Keep valid existing slides
+   // unchanged, never invent a caption or replace an original figure.
+   if(s.sourceManual.kind==='procedure'){
+    const captions=[...new Set(parts.filter(q=>q.sourceManual?.kind==='procedure-photo'&&q.kind!=='text'&&q.note===q.sourceManual.originalNote&&/^圖\s*\d/u.test(q.note?.trim()||'')).map(q=>q.note))];
+    const onSlide=(c,caption)=>c.blocks.join('\n').includes(caption);
+    if(captions.length&&captions.some(t=>!onSlide(chosen,t))){
+     const actions=actionLines(s,C),provenance=String(s.note||'').split('\n')[0],hasProvenance=/^原廠手冊第 \d+ 頁 · 原文/u.test(provenance),priority=[...actions,...(hasProvenance?[provenance]:[]),...captions],priorityText=priority.join('\n');
+     const remaining=texts.filter(t=>!actions.includes(t)&&!captions.includes(t)).map(t=>hasProvenance&&t===s.note?t.split('\n').slice(1).join('\n'):t).filter(Boolean);
+     const ordered=sourceBlocks([...priority,...remaining].join('\n')),priorityBlocks=sourceBlocks(priorityText),alternates=[];
+     for(const c of candidates){const pack=packSourceBlocks(ordered,c.textBox,total),continuations=fullSourceContinuations(pack.rest,total),overflow=continuations.reduce((n,p)=>n+p.rows.length*p.pitch,0);const primaryActionComplete=priorityBlocks.every((b,i)=>pack.blocks[i]===b)&&captions.every(t=>onSlide(pack,t));if(primaryActionComplete)alternates.push({...c,...pack,continuations,overflow,primaryActionComplete});}
+     if(alternates.length)chosen=chooseSourceLayout(alternates,true);
+    }
+   }
+   const slide=ppt.addSlide();addHeader(slide,e.title);
    for(const p of chosen.placed){slide.addImage({data:p.im.data,x:p.x,y:p.y,w:p.f.w,h:p.f.h});nativeMarks(ppt,slide,p.q,C,p.x,p.y,p.f,fontFace,null,undefined,undefined,true);if(p.q.sourceManual?.kind==='procedure-photo')slide.addText(p.q.title,{x:p.x,y:p.captionY,w:p.f.w,h:.2,fontFace,fontSize:12,color:'172B40',align:'center',margin:0});}
    if(chosen.rows.length)sourceText(slide,chosen.rows,chosen.textBox,s.sourceManual.kind==='procedure',chosen.pitch);
    for(const p of chosen.continuations){const next=ppt.addSlide();addHeader(next,e.title+'（續）');sourceText(next,p.rows,total,s.sourceManual.kind==='procedure',p.pitch);}
