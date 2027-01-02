@@ -508,11 +508,11 @@
     const ids=new Set(),hash=new Set();
     for(const s of [...input.steps,...input.trash]){if(!s||typeof s.id!=='string'||ids.has(s.id)||typeof s.title!=='string'||typeof s.note!=='string'||!Array.isArray(s.marks))throw Error('備份內有不正確的步驟');
       if(isText(s)){if(s.marks.length||s.data||s.sha)throw Error('文字步驟格式不正確');ids.add(s.id);continue;}
-      if(s.sourceTopicId!==undefined&&(typeof s.sourceTopicId!=='string'||!s.sourceTopicId||s.sourceTopicId.length>160))throw Error('來源主題格式不正確');if(s.groupId!==undefined&&(typeof s.groupId!=='string'||!s.groupId||s.groupId.length>160))throw Error('圖片群組格式不正確');if((s.kind&&s.kind!=='image')||typeof s.sha!=='string'||!/^([a-f0-9]{64})$/.test(s.sha)||hash.has(s.sha)||!imageURL.test(s.data)||!Number.isInteger(s.w)||!Number.isInteger(s.h)||s.w<=0||s.h<=0)throw Error('備份內有不正確或重複的截圖');
-      if(s.sourceTime!==undefined&&!validTime(s.sourceTime))throw Error('圖片時間資料不正確');if(s.visualTransition!==undefined&&!validVisualTransition(s.visualTransition,s.sha))throw Error('畫面比較備份不正確');if(s.ocrRefinement!==undefined&&!validRefinement(s.ocrRefinement,s.sha))throw Error('局部辨識備份不正確');if(s.dismissedAutoDraftKeys!==undefined&&(!Array.isArray(s.dismissedAutoDraftKeys)||s.dismissedAutoDraftKeys.length>1000||s.dismissedAutoDraftKeys.some(k=>!short(k))))throw Error('已取消的草稿格式不正確');if(s.ocrReading!==undefined){const r=s.ocrReading;if(!short(r?.recipe)||r.imageSHA!==s.sha||validateOCR(r,s.sha).length!==r.candidates.length)throw Error('圖片辨識備份不正確');}ids.add(s.id);hash.add(s.sha);const markids=new Set();
+      if(s.sourceTopicId!==undefined&&(typeof s.sourceTopicId!=='string'||!s.sourceTopicId))throw Error('來源主題格式不正確');if(s.groupId!==undefined&&(typeof s.groupId!=='string'||!s.groupId))throw Error('圖片群組格式不正確');if((s.kind&&s.kind!=='image')||typeof s.sha!=='string'||!/^([a-f0-9]{64})$/.test(s.sha)||hash.has(s.sha)||!imageURL.test(s.data)||!Number.isInteger(s.w)||!Number.isInteger(s.h)||s.w<=0||s.h<=0)throw Error('備份內有不正確或重複的截圖');
+      if(s.sourceTime!==undefined&&!validTime(s.sourceTime))throw Error('圖片時間資料不正確');if(s.visualTransition!==undefined&&!validVisualTransition(s.visualTransition,s.sha))throw Error('畫面比較備份不正確');if(s.ocrRefinement!==undefined&&!validRefinement(s.ocrRefinement,s.sha))throw Error('局部辨識備份不正確');if(s.dismissedAutoDraftKeys!==undefined&&(!Array.isArray(s.dismissedAutoDraftKeys)||s.dismissedAutoDraftKeys.some(k=>!short(k))))throw Error('已取消的草稿格式不正確');if(s.ocrReading!==undefined){const r=s.ocrReading;if(!short(r?.recipe)||r.imageSHA!==s.sha||validateOCR(r,s.sha).length!==r.candidates.length)throw Error('圖片辨識備份不正確');}ids.add(s.id);hash.add(s.sha);const markids=new Set();
       for(const m of s.marks){if(m?.kind!==undefined&&!['box','ellipse','arrow'].includes(m.kind))throw Error('標記形狀不正確');if(m?.lineWidth!==undefined&&!validLineWidth(m.lineWidth))throw Error('線條粗細不正確');if(m?.fontSize!==undefined&&!validFontSize(m.fontSize))throw Error('文字大小不正確');if(m?.autoFontSize!==undefined&&typeof m.autoFontSize!=='boolean')throw Error('自動文字大小設定不正確');if(m?.annotationVisible!==undefined&&typeof m.annotationVisible!=='boolean')throw Error('註解顯示設定不正確');if(m?.shapeVisible!==undefined&&typeof m.shapeVisible!=='boolean'||!shapeVisible(m)&&!annotationHasText(m))throw Error('圖形顯示設定不正確');if(m?.numberMode!==undefined&&!['auto','custom','none'].includes(m.numberMode)||m?.customNumber!==undefined&&!validCustomNumber(m.customNumber)||m?.numberMode==='custom'&&!validCustomNumber(m.customNumber))throw Error('註解編號不正確');if(isArrow(m)&&(!validPoint(m.start)||!validPoint(m.end)||arrowLength(m.start,m.end,s.w,s.h)<=0||!['x','y','w','h'].every(k=>Math.abs(m.rect?.[k]-arrowRect(m.start,m.end,s.w,s.h)[k])<1e-8)))throw Error('箭頭座標不正確');if(!m||typeof m.id!=='string'||markids.has(m.id)||!validRect(m.rect)||typeof m.text!=='string'||(m.label!==null&&!validRect(m.label)))throw Error('備份內有不正確的紅框');markids.add(m.id);}
     }
-    const groupIds=new Set();for(const g of stepGroups(input.steps)){const id=g[0].groupId;if(id){if(groupIds.has(id)||g.some(isText))throw Error('圖片群組必須相鄰');groupIds.add(id);}}if(input.lexicon!==undefined&&(!Array.isArray(input.lexicon)||input.lexicon.length>100000||input.lexicon.some(r=>!termRow(r?.source,r?.target,r?.scope,r?.origin))))throw Error('詞庫備份格式不正確。');
+    const groupIds=new Set();for(const g of stepGroups(input.steps)){const id=g[0].groupId;if(id){if(groupIds.has(id)||g.some(isText))throw Error('圖片群組必須相鄰');groupIds.add(id);}}if(input.lexicon!==undefined&&(!Array.isArray(input.lexicon)||input.lexicon.some(r=>!termRow(r?.source,r?.target,r?.scope,r?.origin))))throw Error('詞庫備份格式不正確。');
     return copy(input);
   }
   const html = t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -531,9 +531,19 @@
     if(!['reference','materials'].includes(a?.kind)||step.note!==a.originalNote||t?.schema!=='source-reference-product-table-presentation-v1'||!t.sourceOnly||t.operationAuthority!==false||!Array.isArray(t.columns)||!t.columns.length||!t.columns.every(x=>typeof x==='string')||!Array.isArray(t.rows)||!t.rows.length||t.rows.some(r=>!['product','context'].includes(r.role)||r.cells?.length!==t.columns.length||!r.cells.every(x=>typeof x==='string'))||![t.before,t.context,t.after].every(a=>Array.isArray(a)&&a.every(x=>typeof x==='string'))||typeof t.heading!=='string')return null;
     return t;
   }
+  // Automatic source procedure notes retain a command as an editable fallback
+  // for a hidden/missing mark. Project it once when the exact same visible
+  // source mark already presents it. Do not alter stored notes or manual edits.
+  function sourceProcedurePresentationNote(s){
+    const note=s?.note;
+    if(s?.sourceManual?.kind!=='procedure'||typeof note!=='string')return note;
+    const marked=s.marks?.find(m=>annotationHasText(m)&&typeof m.text==='string'&&m.text.trim()&&m.observed?.source==='manual-pdf-source-reference'&&m.observed.manualGeometry);
+    const prefix=marked&&marked.text+'\n';
+    return prefix&&typeof s.sourceManual.originalNote==='string'&&s.sourceManual.originalNote.startsWith(prefix)&&note.startsWith(prefix)?note.slice(prefix.length):note;
+  }
   function sourceNoteHTML(s){
     const t=sourceReferenceTable(s),paragraph=x=>'<p>'+html(x).replace(/\n/g,'<br>')+'</p>';
-    if(!t)return s.note?paragraph(s.note):'';
+    if(!t){const note=sourceProcedurePresentationNote(s);return note?paragraph(note):'';}
     return t.before.map(paragraph).join('')+'<table class="source-product-table"><caption>'+html([t.heading,...t.context].join('\n')).replace(/\n/g,'<br>')+'</caption><thead><tr>'+t.columns.map(x=>'<th scope="col">'+html(x)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.cells.map(x=>'<td>'+html(x).replace(/\n/g,'<br>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+t.after.map(paragraph).join('');
   }
   function legacyHTMLSections(steps){return stepGroups(steps).map((group,i)=>'<section><h2>'+(group[0].sourceManual?'':String(i+1)+'．')+html(group[0].title)+'</h2>'+group.map((s,k)=>isText(s)?sourceNoteHTML(s):(k?'<h3>'+html(s.title)+'</h3>':'')+'<div class="plane" style="width:'+s.w+'px"><img src="'+s.data+'" alt="'+html(s.title)+'">'+imageMarkHTML(s)+'</div>'+teachingBandHTML(s)+sourceNoteHTML(s)+imageActionHTML(s)).join('')+'</section>').join('');}
@@ -562,10 +572,10 @@
     ...Object.entries({'Open':'開啟','Choose File':'選擇檔案','Save':'儲存','Save As':'另存新檔','Cancel':'取消','Close':'關閉','OK':'確定','Confirm':'確認','Search':'查詢','Import':'匯入','Export':'匯出','Delete':'刪除','Edit':'編輯','Select':'選取','Browse':'瀏覽'}).map(([source,target])=>({source,target,scope:'general exact UI label',origin:'sop-general-ui'}))
   ];
   const termKey = v=>String(v??'').normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase();
-  const short = v=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=200;
+  const short = v=>typeof v==='string'&&v.trim().length>0;
   function termRow(source,target,scope,origin){if(!short(source)||!short(target)||!short(scope)||!short(origin))return null;return {source:source.trim(),target:target.trim(),scope:scope.trim(),origin:origin.trim()};}
   function importTerms(text){
-    if(typeof text!=='string'||text.length>4_000_000)throw Error('詞庫檔過大或格式不正確。');
+    if(typeof text!=='string')throw Error('詞庫格式不正確。');
     let rows=[];
     if(text.trimStart().startsWith('{')){
       let d;try{d=JSON.parse(text);}catch{throw Error('詞庫 JSON 格式不正確。');}
@@ -591,30 +601,30 @@
   const translatorSnapshot=typeof module!=='undefined'&&module.exports?require('./translator-lexicon.js'):g.SopTranslatorLexicon;
   const translatorGroups=translatorSnapshot?.schema==='public-translator-dictionary-v1'?translatorSnapshot.groups:[];
   const translatorBySource=new Map();for(const group of translatorGroups){const key=termKey(group.source),list=translatorBySource.get(key)??[];list.push(group);translatorBySource.set(key,list);}
-  function sharedTranslatorTerm(label){const groups=translatorBySource.get(termKey(label))??[];if(new Set(groups.map(g=>g.target)).size!==1)return null;const pair=groups.find(g=>g.records.some(r=>r.kind==='glossary'&&r.processes.includes('通用')));return pair?{source:pair.source,target:pair.target,scope:'正式翻譯詞庫／通用',origin:'translator-public-shared'}:null;}
+  function sharedTranslatorTerm(label){if(g.SopApprovedSemanticBridge){const approved=g.SopApprovedSemanticBridge.current?.generalTerm(label,{disabledKeys:g.SopApprovedSemanticBridge.disabledKeys});return approved?{source:approved.source,target:approved.target,scope:'共用已核准原生詞義／通用',origin:'translator-public-shared'}:null;}const groups=translatorBySource.get(termKey(label))??[];if(new Set(groups.map(g=>g.target)).size!==1)return null;const pair=groups.find(g=>g.records.some(r=>r.kind==='glossary'&&r.processes.includes('通用')));return pair?{source:pair.source,target:pair.target,scope:'正式翻譯詞庫／通用',origin:'translator-public-shared'}:null;}
   const sopExtras=uiTerms.filter(r=>!translatorGroups.some(g=>termKey(g.source)===termKey(r.source)&&g.target===r.target));
   function termFor(label,rows=[]){
     const k=termKey(label);if(!k)return null;
     const manual=rows.filter(r=>r.origin==='user-selected'&&termKey(r.source)===k);
     const imported=rows.filter(r=>r.origin!=='user-selected'&&termKey(r.source)===k);
     const general=uiTerms.filter(r=>termKey(r.source)===k);
-    const shared=sharedTranslatorTerm(label);
-    const matched=manual.length?manual:general.length?general:imported.length?imported:shared?[shared]:[];
+    const localShared=g.SopLocalTranslatorApproval?.current?.term(label),shared=sharedTranslatorTerm(label);
+    const matched=manual.length?manual:localShared?[localShared]:general.length?general:imported.length?imported:shared?[shared]:[];
     if(matched.length){if(new Set(matched.map(r=>r.target)).size!==1)return null;return matched[0];}
     return null;
   }
-  const applicableTerm=t=>!!t&&['user-selected','translator-ui-7735b6b','sop-general-ui','translator-public-shared'].includes(t.origin);
+  const applicableTerm=t=>!!t&&['user-selected','translator-ui-7735b6b','sop-general-ui','translator-public-shared','translator-local-shared'].includes(t.origin);
   // Read-only catalogue of the actual local and built-in pairs. Never infer
   // a term from a substring or alter the resolver's scope/override rules.
   function lexiconPage(local=[],query='',page=0,process='all'){
     const fold=v=>String(v??'').normalize('NFKC').toLowerCase(),whole=fold(query).trim(),words=whole.split(/\s+/u).filter(Boolean),matches=row=>(process==='all'||row.processes.includes(process))&&words.every(w=>fold([row.source,row.target,row.context,row.url,...row.processes].join(' ')).includes(w));
-    const sourceGroups=translatorGroups.filter(pair=>pair.records.some(r=>matches({...r,source:pair.source,target:pair.target}))).map(pair=>({...pair,origin:'內建',status:'',scope:pair.summary.join('、')}));
-    const extras=[...sopExtras.map(row=>({row,origin:'內建',processes:['通用']})),...local.map(row=>({row,origin:row.origin==='user-selected'?'本機':'匯入',processes:['未分類']}))].filter(({row,processes})=>matches({...row,context:row.scope,processes})).map(({row,origin,processes})=>({...row,origin,rawOrigin:row.origin,processes,summary:[row.scope],records:[]}));
+    const approved=g.SopApprovedSemanticBridge?.current,activeGroups=approved?.lexiconGroups||translatorGroups,activeExtras=uiTerms.filter(r=>!activeGroups.some(g=>termKey(g.source)===termKey(r.source)&&g.target===r.target));const sourceGroups=activeGroups.filter(pair=>pair.records.some(r=>matches({...r,source:pair.source,target:pair.target}))).map(pair=>({...pair,origin:'內建',status:'',scope:pair.summary.join('、')}));
+    const linked=g.SopLocalTranslatorApproval?.current?.terms||[];const extras=[...activeExtras.map(row=>({row,origin:'內建',processes:['通用']})),...local.map(row=>({row,origin:row.origin==='user-selected'?'本機':'匯入',processes:['未分類']})),...linked.map(row=>({row,origin:'本機翻譯器',processes:['未分類']}))].filter(({row,processes})=>matches({...row,context:row.scope,processes})).map(({row,origin,processes})=>({...row,origin,rawOrigin:row.origin,processes,summary:[row.scope],records:[]}));
     const rank=r=>!whole?0:fold(r.source)===whole||fold(r.target)===whole?0:fold(r.source).startsWith(whole)||fold(r.target).startsWith(whole)?1:2;
     const all=[...sourceGroups,...extras].sort((a,b)=>rank(a)-rank(b)||a.source.localeCompare(b.source,'en')||a.target.localeCompare(b.target,'zh-Hant'));
     const pages=Math.max(1,Math.ceil(all.length/12)),index=clamp(Math.trunc(Number(page)||0),0,pages-1);
     const rows=all.slice(index*12,index*12+12).map(row=>{const active=termFor(row.source,local),same=active?.target===row.target&&(row.rawOrigin?active.origin===row.rawOrigin:true),contextOnly=(row.origin==='匯入'&&row.rawOrigin!=='user-selected')||(row.records?.length&&!row.records.some(r=>r.kind==='glossary'&&r.processes.includes('通用')));return {...row,status:row.origin+'・'+(same?applicableTerm(active)?'目前使用':'適用範圍待核對':contextOnly?'適用範圍待核對':active?'未套用':'比對待核對')};});
-    return {translatorCount:translatorGroups.length,builtinCount:translatorGroups.length+sopExtras.length,sopExtraCount:sopExtras.length,localCount:local.length,count:all.length,page:index,pages,rows,sourceCommit:translatorSnapshot?.commit??null};
+    return {translatorCount:activeGroups.length,builtinCount:activeGroups.length+activeExtras.length,sopExtraCount:activeExtras.length,localCount:local.length+linked.length,count:all.length,page:index,pages,rows,sourceCommit:approved?.translatorCommit??translatorSnapshot?.commit??null};
   }
   const targetRoles=new Set(['button','link','text-entry','select','checkbox','radio','file','other']);
   function describeTarget(t,rows=[]){
@@ -628,7 +638,7 @@
   function validateObservedCapture(d){
     if(d?.schema!=='sop-observed-capture-v1'||!d.image||!/^([a-f0-9]{64})$/u.test(d.image.sha)||!imageURL.test(d.image.data)||!Number.isInteger(d.image.w)||!Number.isInteger(d.image.h)||d.image.w<1||d.image.h<1)throw Error('不是有效的操作截圖。');
     const t=d.target;
-    if(!t||t.source!=='browser-visible-control'||t.userSelected!==true||t.stable!==true||!targetRoles.has(t.role)||typeof t.label!=='string'||t.label.length>200||!validRect(t.rect)||t.rect.w*d.image.w<1||t.rect.h*d.image.h<1)throw Error('操作目標未確認或不在原圖範圍。');
+    if(!t||t.source!=='browser-visible-control'||t.userSelected!==true||t.stable!==true||!targetRoles.has(t.role)||typeof t.label!=='string'||!validRect(t.rect)||t.rect.w*d.image.w<1||t.rect.h*d.image.h<1)throw Error('操作目標未確認或不在原圖範圍。');
     return {schema:d.schema,image:{sha:d.image.sha,data:d.image.data,w:d.image.w,h:d.image.h},target:{source:t.source,role:t.role,label:t.label.trim(),rect:copy(t.rect),userSelected:true,stable:true}};
   }
   function addObservedCapture(doc,value,rows=doc.lexicon||[]){
@@ -640,14 +650,14 @@
     return {...res,mark,duplicateMark:false};
   }
   function validateOCR(d,sha){
-    if(d?.schema!=='sop-ocr-candidates-v1'||d.imageSHA!==sha||!Array.isArray(d.candidates)||d.candidates.length>5000)throw Error('OCR候選與目前圖片不符。');
+    if(d?.schema!=='sop-ocr-candidates-v1'||d.imageSHA!==sha||!Array.isArray(d.candidates))throw Error('OCR候選與目前圖片不符。');
     return d.candidates.filter(r=>r&&short(r.text)&&validRect(r.rect)&&(r.confidence===null||Number.isFinite(r.confidence)&&r.confidence>=0&&r.confidence<=1)).map(r=>({text:r.text.trim(),rect:copy(r.rect),confidence:r.confidence}));
   }
   function saveOCRReading(step,recipe,rows){if(!step||isText(step)||!short(recipe))throw Error('辨識資料格式不正確');const rec={schema:'sop-ocr-candidates-v1',recipe,imageSHA:step.sha,candidates:rows};rec.candidates=validateOCR(rec,step.sha);step.ocrReading=rec;return rec.candidates;}
   function getOCRReading(step,recipe){const r=step?.ocrReading;if(!r||r.recipe!==recipe||r.imageSHA!==step.sha)return null;try{return validateOCR(r,step.sha);}catch{return null;}}
   const refinementVersion='local-control-v1';
-  function validRefinement(record,sha){return record?.imageSHA===sha&&record.version===refinementVersion&&record.complete===true&&(record.resultContexts===undefined||Array.isArray(record.resultContexts)&&record.resultContexts.length<=50&&record.resultContexts.every(x=>/^[a-f0-9]{64}$/u.test(x)))&&Array.isArray(record.results)&&record.results.length<=30&&record.results.every(r=>r?.imageSHA===sha&&short(r.key)&&validRect(r.region)&&Array.isArray(r.candidates)&&r.candidates.length<=200&&r.candidates.every(v=>short(v?.text)&&validRect(v.rect)&&(v.confidence===null||Number.isFinite(v.confidence)&&v.confidence>=0&&v.confidence<=1)));}
-  function saveOCRRefinements(step,results,{resultContexts=step.ocrRefinement?.resultContexts||[]}={}){const r={imageSHA:step.sha,version:refinementVersion,complete:true,results:copy(results),resultContexts:[...new Set(resultContexts)].slice(-50)};if(!validRefinement(r,step.sha))throw Error('局部辨識結果不正確');step.ocrRefinement=r;return r.results;}
+  function validRefinement(record,sha){return record?.imageSHA===sha&&record.version===refinementVersion&&record.complete===true&&(record.resultContexts===undefined||Array.isArray(record.resultContexts)&&record.resultContexts.every(x=>/^[a-f0-9]{64}$/u.test(x)))&&Array.isArray(record.results)&&record.results.every(r=>r?.imageSHA===sha&&short(r.key)&&validRect(r.region)&&Array.isArray(r.candidates)&&r.candidates.every(v=>short(v?.text)&&validRect(v.rect)&&(v.confidence===null||Number.isFinite(v.confidence)&&v.confidence>=0&&v.confidence<=1)));}
+  function saveOCRRefinements(step,results,{resultContexts=step.ocrRefinement?.resultContexts||[]}={}){const r={imageSHA:step.sha,version:refinementVersion,complete:true,results:copy(results),resultContexts:[...new Set(resultContexts)]};if(!validRefinement(r,step.sha))throw Error('局部辨識結果不正確');step.ocrRefinement=r;return r.results;}
   function getOCRRefinements(step){return step&&validRefinement(step.ocrRefinement,step.sha)?step.ocrRefinement.results:null;}
   function reflowCurrentAutomaticMarks(step,marks,blank,protectedRegions=[]){
     if(!step||!Array.isArray(marks)||!marks.length||marks.some(m=>!step.marks.includes(m)||m.autoFontSize!==true||!m.observed?.draft||m.observed.batchOriginal!==JSON.stringify({text:m.text,rect:m.rect,label:m.label,lineWidth:m.lineWidth,fontSize:m.fontSize,annotationVisible:m.annotationVisible,kind:m.kind,start:m.start,end:m.end})))return false;
@@ -918,6 +928,6 @@
     }
     return {imageSHA:step?.sha,candidates:items};
   }
-  const api={alignObservedRows,visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,markFontSize,setMarkFontSize,annotationVisible,annotationHasText,setAnnotationVisible,shapeVisible,setShapeVisible,clearMarkAnnotation,setAnnotationText,markNumberMode,setMarkNumber,markNumbers,setMarkNumberInStep,numberLabel,annotationLabelText,annotationActionText,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,reorderMark,labelSize,labelWordsFit,placeLabel,placeAnnotationLabel,teachingGeometry,teachingSnapshot,invalidateTeachingLabel,namedTeachingAnnotation,planLocalTeachingLanes,planRelevantTeachingLabels,improveProjectedSourceLabels,sourceRowPanelPlan,teachingLabelConflicts,manualLabelPlacement,teachingCallouts,presentationSideCallouts,teachingBandHTML,labelConnection,teachingLeaderSVG,validate,html,styleRect,sourceReferenceTable,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,lexiconPage,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,reflowCurrentAutomaticMarks,reflowVerifiedSourceFunctionMarks,verifiedContextLayoutNeedsRepair,rebindVerifiedSourceFunctionDraftKeys,orderReboundVerifiedSourceFunctionDrafts,applyAutomaticDrafts,addOCRMark};
+  const api={alignObservedRows,visualTransition,getVisualTransition,saveVisualTransition,suggestVisualTransitionDrafts,isEllipse,markLineWidth,setMarkLineWidth,markFontSize,setMarkFontSize,annotationVisible,annotationHasText,setAnnotationVisible,shapeVisible,setShapeVisible,clearMarkAnnotation,setAnnotationText,markNumberMode,setMarkNumber,markNumbers,setMarkNumberInStep,numberLabel,annotationLabelText,annotationActionText,addEllipse,suggestActionCandidates,suggestInputCandidates,suggestStatusCandidates,suggestControlCandidates,isArrow,validPoint,arrowRect,arrowInk,addArrow,moveArrow,setArrowEndpoint,stepGroups,joinMedia,splitMedia,normalizeGroups,validTime,sortIncoming,jpegCaptureTime,clamp,uid,fresh,copy,box,move,resize,overlaps,validRect,reorder,isText,addStep,addTextStep,replaceImage,deleteStep,deleteSteps,restoreStep,addMark,reorderMark,labelSize,labelWordsFit,placeLabel,placeAnnotationLabel,teachingGeometry,teachingSnapshot,invalidateTeachingLabel,namedTeachingAnnotation,planLocalTeachingLanes,planRelevantTeachingLabels,improveProjectedSourceLabels,sourceRowPanelPlan,teachingLabelConflicts,manualLabelPlacement,teachingCallouts,presentationSideCallouts,teachingBandHTML,labelConnection,teachingLeaderSVG,validate,html,styleRect,sourceReferenceTable,sourceProcedurePresentationNote,exportHTML,imageURL,uiTerms,termKey,importTerms,mergeTerms,termFor,applicableTerm,lexiconPage,describeTarget,validateObservedCapture,addObservedCapture,validateOCR,saveOCRReading,getOCRReading,saveOCRRefinements,getOCRRefinements,dismissAutoDraft,reflowCurrentAutomaticMarks,reflowVerifiedSourceFunctionMarks,verifiedContextLayoutNeedsRepair,rebindVerifiedSourceFunctionDraftKeys,orderReboundVerifiedSourceFunctionDrafts,applyAutomaticDrafts,addOCRMark};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopCore=api;
 })(globalThis);

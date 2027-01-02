@@ -1,0 +1,59 @@
+(function(root){
+ 'use strict';
+ const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),normalize=x=>String(x??'').normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim(),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),fail=()=>{throw Error('共用已核准翻譯關聯來源指紋不符');};
+ const getDigest=()=>typeof module==='object'&&module.exports?require('./photo-reference.js').digestText:root.SopPhotoReference.digestText;
+ function create(pack,documents=[],digest=getDigest()){
+  const {bridgeSHA,...body}=pack||{};
+  if(pack?.schema!=='shared-translator-approved-semantic-bridge-v1'||pack.sourceOnly!==true||pack.operationAuthority!==false||pack.automaticStore!==false||!hex(bridgeSHA)||digest(JSON.stringify(body))!==bridgeSHA||!hex(pack.sourceRevisionSHA)||!hex(pack.nativeIndexSHA)||!hex(pack.associationFileSHA)||!hex(pack.positiveIndexSHA)||!Array.isArray(pack.pairs)||!Array.isArray(pack.terms)||!Array.isArray(pack.recovered)||!Array.isArray(pack.scopeRequired)||!Array.isArray(pack.sourceScopeRequiredOrdinals))fail();
+  for(const [sha,target] of Object.entries(pack.targets||{}))if(!hex(sha)||typeof target!=='string'||digest(target)!==sha)fail();
+  const byOrdinal=new Map(),bySource=new Map(),byOrigin=new Map(),blocked=new Set(pack.excludedSourceHashes),blockedCanonical=new Set(pack.excludedCanonicalHashes),required=new Set(pack.scopeRequired),scopedOrdinals=new Set(pack.sourceScopeRequiredOrdinals),docs=new Map(documents.map(d=>[d.sourceSHA,d])),termsBySource=new Map(),terms=[],activeOrigins=[];
+  const key=(edition,page,kind,sha)=>JSON.stringify([edition,page,kind,sha]),originKey=(p,o)=>'translator-shared:'+digest(key(o.edition,o.page,o.kind,p.sourceSHA));
+  const set=(map,k,v)=>{const a=map.get(k)||[];a.push(v);map.set(k,a);};
+  const validOrigin=o=>o&&hex(o.edition)&&Number.isSafeInteger(o.page)&&o.page>0&&['body','body-group','image'].includes(o.kind)&&hex(o.evidenceSHA);
+  for(const p of pack.pairs){if(!Number.isSafeInteger(p.ordinal)||p.ordinal<0||byOrdinal.has(p.ordinal)||!hex(p.sourceSHA)||!hex(p.targetSHA)||!Object.hasOwn(pack.targets,p.targetSHA)||!Array.isArray(p.origins)||!p.origins.length||!p.origins.every(validOrigin))fail();byOrdinal.set(p.ordinal,p);set(bySource,p.sourceSHA,p);for(const o of p.origins){const a={p,o,key:originKey(p,o)};set(byOrigin,key(o.edition,o.page,o.kind,p.sourceSHA),a);activeOrigins.push(a);}}
+  if(byOrdinal.size!==pack.receipt.eligiblePairs||activeOrigins.length!==pack.receipt.activeSourceOrigins)fail();
+  for(const p of pack.recovered){const q=byOrdinal.get(p.ordinal);if(!q||q.sourceSHA!==p.originalSourceSHA||q.targetSHA!==p.targetSHA||!hex(p.sourceSHA)||!Array.isArray(p.origins)||!p.origins.every(o=>validOrigin(o)&&q.origins.some(x=>same(x,o))))fail();for(const o of p.origins)set(byOrigin,key(o.edition,o.page,o.kind,p.sourceSHA),{p:q,o,key:originKey(q,o),recoveredSourceSHA:p.sourceSHA});}
+  for(const [source,n] of Object.entries(pack.canonicalRefs||{}))if(!hex(source)||!byOrdinal.has(n))fail();if([...required,...blocked,...blockedCanonical].some(x=>!hex(x))||[...scopedOrdinals].some(x=>!byOrdinal.has(x)))fail();
+  for(const t of pack.terms){if(typeof t.source!=='string'||digest(t.source)!==t.sourceSHA||!Object.hasOwn(pack.targets,t.targetSHA)||!Array.isArray(t.scopes)||!t.scopes.length||t.scopes.some(s=>!['native-approved-term','native-contextual-term','independent-reviewed-term','explicit-approved-current-term'].includes(s.kind)))fail();const row={...t,target:pack.targets[t.targetSHA],key:'translator-term:'+digest(JSON.stringify([t.sourceSHA,t.targetSHA]))};terms.push(row);set(termsBySource,normalize(t.source),row);}
+  if(terms.length!==pack.receipt.termPairs)fail();
+  const response=(p,o=null,query=null)=>({sourceSHA:p.sourceSHA,targetSHA:p.targetSHA,target:pack.targets[p.targetSHA],source:query,origin:o,confidence:'active-approved-semantic-reference-only',sourceOnly:true,operationAuthority:false,automaticStore:false});
+  // A caller that supplies a source scope must own that exact source; do
+  // not fall back to a global guess for mismatched edition/page/evidence.
+  function exact({source,sourceSHA,edition,page,kind,evidenceSHA,disabledKeys=[]}={}){
+   const disabled=new Set(disabledKeys),raw=typeof source==='string'?digest(source):sourceSHA;
+   if(!hex(raw)||sourceSHA!==undefined&&sourceSHA!==raw)return null;
+   if(edition!==undefined||page!==undefined||kind!==undefined||evidenceSHA!==undefined){
+    if(!hex(edition)||!Number.isSafeInteger(page)||!['body','body-group','image'].includes(kind))return null;
+    const rows=(byOrigin.get(key(edition,page,kind,raw))||[]).filter(x=>(evidenceSHA===undefined||x.o.evidenceSHA===evidenceSHA)&&!disabled.has(x.key));
+    if(rows.length!==1)return null;return {...response(rows[0].p,rows[0].o,source??null),key:rows[0].key,...(rows[0].recoveredSourceSHA?{recoveredSourceSHA:rows[0].recoveredSourceSHA}:{})};
+   }
+   if(typeof source!=='string'||!source.trim())return null;const canon=digest(normalize(source));if(required.has(canon)||blockedCanonical.has(canon))return null;const p=byOrdinal.get(pack.canonicalRefs[canon]);if(!p||scopedOrdinals.has(p.ordinal)||!p.origins.some(o=>!disabled.has(originKey(p,o))))return null;return response(p,null,source);
+  }
+  // Only active exact pair/origin status is authoritative for semantic
+  // reuse. Unrelated older source concept rows remain historical evidence,
+  // but a known superseded/held source cannot contribute its stale meaning.
+  function rowStatus(r){const candidates=bySource.get(r.sourceSHA256)||[];const matching=candidates.filter(p=>p.origins.some(o=>o.edition===r.sourceSHA&&o.page===r.page));
+   if(matching.length)return matching.some(p=>p.targetSHA===r.translationSHA256)?'active':'superseded';
+   if(blocked.has(r.sourceSHA256)||candidates.length)return 'held';return 'not-in-current-canonical-authority';
+  }
+  const sourceView=({p,o,key})=>{const d=docs.get(o.edition);return {key,sourceId:d?.id||'shared-translator',manualLabel:d?.id||'共用已核准翻譯關聯',sourceUrl:d?.sourceUrl||null,sourceSHA:o.edition,page:o.page,evidenceSHA:o.evidenceSHA,evidenceKind:'shared-approved-source-relation',labels:[{source:'原文 '+p.sourceSHA.slice(0,12)+'…',target:pack.targets[p.targetSHA],processes:['未分類']}],roles:[],processes:['未分類'],confidence:'active-approved-semantic-reference-only',operationAuthority:false,targetSHA:p.targetSHA,sourceSHA256:p.sourceSHA,sourceKind:o.kind};};
+  const termView=t=>{let contexts=t.scopes.filter(x=>x.kind==='independent-reviewed-term'),d=contexts.length===1?documents.find(x=>x.sourceUrl===contexts[0].url):null,processes=[...new Set(t.scopes.flatMap(s=>s.processes||[]))];return {key:t.key,sourceId:d?.id||'shared-translator-terms',manualLabel:d?.id||'共用已核准專業詞庫',sourceUrl:contexts.length===1?contexts[0].url||null:null,page:contexts.length===1&&contexts[0].pages?.length===1?contexts[0].pages[0]:null,evidenceSHA:pack.bridgeSHA,evidenceKind:'shared-approved-technical-term',labels:[{source:t.source,target:t.target,processes:processes.length?processes:['未分類']}],processes:processes.length?processes:['未分類'],roles:[],confidence:'active-approved-semantic-reference-only',operationAuthority:false,sourceSHA256:t.sourceSHA,targetSHA:t.targetSHA};};
+  const termViews=new Map(terms.map(t=>[t.key,termView(t)])),views=[...activeOrigins.map(sourceView),...termViews.values()];
+  function browse({query='',sourceId=null,process=null,disabledKeys=[],offset=0,limit=30}={}){const q=normalize(query),hashQ=query?digest(String(query)):null,canonicalQ=q?pack.canonicalRefs[digest(q)]:null,disabled=new Set(disabledKeys),all=views,rows=!q&&!sourceId&&!process?all:all.filter(r=>(!sourceId||r.sourceId===sourceId)&&(!process||r.processes.includes(process))&&(!q||r.sourceSHA256===hashQ||byOrdinal.get(canonicalQ)?.sourceSHA===r.sourceSHA256||normalize([r.sourceId,r.manualLabel,...r.labels.flatMap(x=>[x.source,x.target])].join(' ')).includes(q)));const at=Math.max(0,Number.isInteger(offset)?offset:0),n=Math.max(1,Math.min(100,Number.isInteger(limit)?limit:30));return {total:all.length,matched:rows.length,disabledCount:all.filter(r=>disabled.has(r.key)).length,items:rows.slice(at,at+n).map(r=>({...r,disabled:disabled.has(r.key)}))};}
+  function candidates({texts=[],sourceId=null,disabledKeys=[]}={}){
+   const disabled=new Set(disabledKeys),inputs=texts.map(x=>typeof x==='string'?x:x?.text??'').filter(Boolean),combined=normalize(inputs.join(' ')),out=[],seen=new Set();
+   const add=r=>{const k=r.sourceSHA256+':'+r.targetSHA;if(seen.has(k)||disabled.has(r.key)||sourceId&&r.sourceId!==sourceId)return;seen.add(k);out.push(r);};
+   for(const text of inputs){const hit=exact({source:text,disabledKeys}),p=hit&&[...bySource.get(hit.sourceSHA)||[]].find(x=>x.targetSHA===hit.targetSHA);if(!p)continue;const origins=p.origins.filter(o=>!disabled.has(originKey(p,o))&&(!sourceId||docs.get(o.edition)?.id===sourceId));if(!origins.length)continue;const r=sourceView({p,o:origins[0],key:originKey(p,origins[0])});r.labels=[{source:text,target:hit.target,processes:r.processes}];add(r);}
+   const escaped=x=>x.replace(/[.*+?^$\{\}\[\]\\|()]/g,'\\$&');for(const [spelling,rows] of termsBySource){if(!spelling||!new RegExp('(?<![a-z0-9])'+escaped(spelling)+'(?![a-z0-9])','u').test(combined))continue;
+    // Multiple targets require exact technical source context. A term is a
+    // comprehension candidate, not a confirmed UI action or safety rule.
+    const possible=rows.filter(t=>!disabled.has(t.key)&&(!sourceId||termViews.get(t.key).sourceId===sourceId)&&!t.scopes.some(s=>s.requiresEscContext===true));if(new Set(possible.map(t=>t.targetSHA)).size!==1)continue;const t=possible[0];if(t)add(termViews.get(t.key));}
+   return out;
+  }
+  function term(label,{profile=null,sourceId=null,disabledKeys=[]}={}){const rows=(termsBySource.get(normalize(label))||[]).filter(t=>!disabledKeys.includes(t.key)&&t.scopes.some(s=>['native-approved-term','explicit-approved-current-term'].includes(s.kind)&&profile&&s.profiles.includes(profile)||s.kind==='independent-reviewed-term'&&sourceId&&documents.find(d=>d.id===sourceId)?.sourceUrl===s.url));if(new Set(rows.map(t=>t.targetSHA)).size!==1)return null;return rows[0]||null;}
+  function generalTerm(label,{disabledKeys=[]}={}){const disabled=new Set(disabledKeys),rows=termsBySource.get(normalize(label))||[],safe=rows.filter(t=>!disabled.has(t.key)&&!t.scopes.some(s=>s.requiresEscContext===true)&&t.scopes.some(s=>['native-approved-term','explicit-approved-current-term'].includes(s.kind)&&s.profiles?.includes('fab')&&s.profiles?.includes('litho')));if(new Set(rows.map(t=>t.targetSHA)).size!==1||!safe.length)return null;return safe[0];}
+  const lexiconGroups=terms.map(t=>{const records=t.scopes.map(s=>({kind:s.kind==='independent-reviewed-term'?'equipment':'glossary',context:s.context||'共用已核准原生技術詞義（依來源條件）',processes:s.processes?.length?s.processes:s.profiles?.includes('fab')&&s.profiles?.includes('litho')?['通用']:s.profiles?.includes('litho')?['黃光','量測']:s.profiles?.includes('fab')?['薄膜','蝕刻','清洗','CMP','電鍍']:['未分類'],...(s.url?{url:s.url}:{}),...(s.pages?.length?{pages:s.pages}:{})}));return {source:t.source,target:t.target,records,processes:[...new Set(records.flatMap(r=>r.processes))],summary:[...new Set(records.map(r=>r.context))]};});
+  return {version:bridgeSHA,translatorCommit:pack.translatorCommit,receipt:pack.receipt,count:activeOrigins.length+terms.length,exact,rowStatus,browse,candidates,term,generalTerm,terms,lexiconGroups};
+ }
+ let current=null,disabledKeys=[];function setCurrent(bridge){current=bridge;return bridge;}function setDisabledKeys(keys){disabledKeys=[...new Set(keys||[])];}const api={create,setCurrent,setDisabledKeys,get disabledKeys(){return disabledKeys.slice();},get current(){return current;}};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopApprovedSemanticBridge=api;
+})(globalThis);

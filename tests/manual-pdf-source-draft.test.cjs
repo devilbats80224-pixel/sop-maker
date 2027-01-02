@@ -2,8 +2,9 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const M=require('../manual-pdf-draft.js'),R=require('../photo-reference.js'),C=require('../core.js'),B=require('../batch-evidence.js'),I=require('../builtin-manual-pdf-source-drafts.json'),P=require('../builtin-manual-source-index.json'),K=require('../builtin-manual-knowledge-index.json');
 const priorConceptRows=K.rows.filter(r=>!(r.sourceId==='foamtec-14'&&r.page===2&&r.ordinal===18&&r.sourceSHA256==='b853f57aec9a9d54eaf6ab23e779e30996329f04f61747389a8963c5c8ac8263'));
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+const {referencePostAuthoredContext,referenceAlternateAuthoredStepAdmission,referenceAuthoredFigureExtension,referenceAuthoredStepAdmission,...priorAuthoredCatalog}=require('../scripts/apply-manual-current-normal-save-source.cjs').revert(I);
 function withdrawReferenceFollowups(data,retainCount=0){
- const prior=structuredClone(data),tableProjection=prior.referenceTableGroups;if(tableProjection){delete prior.referenceTableGroups;assert.equal(sha(JSON.stringify(prior)),tableProjection.previousCanonicalSHA,'exact source catalogue before table-role metadata only');}const followups=prior.referenceProjectionFollowups||[];delete prior.referenceProjectionFollowups;
+ let prior=data.referenceFigureOwnershipGroups?require('../scripts/apply-manual-presentation-geometry.cjs').revertPresentationGeometry(data):structuredClone(data);if(prior.earlyArchiveQualifiedReferenceOverlay)prior=require('../scripts/apply-manual-early-archive-qualified-reference.cjs').revert(prior);const current=prior.currentQualifiedReferenceDelta;if(current){const p=prior.documents.find(d=>d.id===current.sourceId).pages[current.page-1];p.rows=p.rows.filter(r=>!current.addedOrdinals.includes(r.ordinal));p.heldCount=current.priorHeldCount;p.heldSafetyCount=current.priorHeldSafetyCount;for(const h of current.addedTargetSHAs)delete prior.targets[h];delete prior.currentQualifiedReferenceDelta;delete prior.referenceComparisonGroups;assert.equal(sha(JSON.stringify(prior)),current.previousCanonicalSHA,'exact prior catalogue before current native delta and comparison roles');}const tableProjection=prior.referenceTableGroups;if(tableProjection){delete prior.referenceTableGroups;assert.equal(sha(JSON.stringify(prior)),tableProjection.previousCanonicalSHA,'exact source catalogue before table-role metadata only');}const followups=prior.referenceProjectionFollowups||[];delete prior.referenceProjectionFollowups;
  for(let i=followups.length-1;i>=retainCount;i--){const inc=followups[i];for(const s of inc.scopes){const p=prior.documents.find(d=>d.id===s.sourceId).pages[s.page-1],previous=new Map(s.priorRows.map(r=>[r.ordinal,r]));p.rows=p.rows.filter(r=>!s.addedOrdinals.includes(r.ordinal)).map(r=>previous.get(r.ordinal)||r);p.heldCount=s.priorHeldCount;p.heldSafetyCount=s.priorHeldSafetyCount;p.sourceGeometryBound=s.priorSourceGeometryBound;p.sourceStepNumbers=s.priorSourceStepNumbers;p.sourceSteps=s.priorSourceSteps;p.procedures=s.priorProcedures;}for(const key of inc.addedTargetSHAs)delete prior.targets[key];if(i>0)prior.referenceProjectionFollowups=followups.slice(0,i);else delete prior.referenceProjectionFollowups;assert.equal(sha(JSON.stringify(prior)),inc.previousCanonicalSHA,'exact previous reference from only source-qualified delta');}return prior;
 }
 
@@ -21,11 +22,11 @@ test('exact 51 source identities, 384 ordered pages, target-only independently a
  assert.equal(I.documents.reduce((n,d)=>n+d.pages.reduce((m,p)=>m+p.rows.filter(r=>r.step!==undefined).length,0),0),792+(I.referenceProjectionFollowups||[]).reduce((a,x)=>a+x.scopes.reduce((n,v)=>n+(v.addedStepCount??v.newSourceSteps.length),0),0));
  for(const d of I.documents){const source=P.sourceIndex.docs.find(q=>q.sourceId===d.id);assert.equal(source.sourceSHA,d.sourceSHA);assert.equal(source.sourceBytes,d.bytes);assert.equal(source.pageCount,d.pages.length);assert.ok(catalog.lookup(d.sourceSHA,d.bytes,d.pages.length));assert.equal(catalog.lookup(d.sourceSHA,d.bytes+1,d.pages.length),null);for(const p of d.pages){
   assert.equal(source.pages[p.page-1].nativeSourceSHA,p.nativeSourceSHA);const draft=M.pageDraft(p.page,catalog.page(d,p.page));
-  assert.ok(draft.note.includes('非現場操作／完成證明'));assert.equal(draft.held,p.heldCount>0);for(const r of p.rows)assert.equal(sha(I.targets[r.targetSHA]),r.targetSHA);
+  assert.ok(draft.note.includes('非現場操作／完成證明'));const verified=catalog.page(d,p.page);assert.equal(draft.held,verified.heldCount>0);if(verified.heldCount!==p.heldCount){assert.equal(d.id,'tel-unity-drm');assert.equal(p.page,1);assert.equal(p.heldCount,2);assert.equal(verified.heldCount,0);assert.equal(verified.rows.length,p.sourceCount);}for(const r of p.rows)assert.equal(sha(I.targets[r.targetSHA]),r.targetSHA);
  }}
  assert.equal(catalog.lookup('a'.repeat(64),known.bytes,known.pages.length),null);
  const unknown=M.pageDraft(1,null,'Source only');assert.equal(unknown.held,true);assert.deepEqual(unknown.marks,[]);assert.ok(unknown.note.includes('Source only'));
- const bad=structuredClone(I);bad.targets[Object.keys(bad.targets)[0]]+='changed';assert.throws(()=>M.readCatalog(bad,R.digestText),/譯文指紋/);
+ const bad=require('../scripts/apply-manual-current-normal-save-source.cjs').revert(I);bad.targets[Object.keys(bad.targets)[0]]+='changed';assert.throws(()=>M.readCatalog(bad,R.digestText),/譯文指紋/);
 });
 test('source image documents never become inferred operation pairs; imported reference and editable annotations survive export/backup',()=>{
  const cat=M.readCatalog(I,R.digestText),d=I.documents.find(r=>r.id==='foamtec-07'),p=M.pageDraft(9,cat.page(d,9));
@@ -38,9 +39,9 @@ test('source image documents never become inferred operation pairs; imported ref
 test('real source numbered native operation groups are separate from the original-page appendix and use only independently tied photo crop plans',()=>{
  const cat=M.readCatalog(I,R.digestText),d=I.documents.find(r=>r.id==='foamtec-17'),known=cat.page(d,3),draft=M.pageDraft(3,known);
  assert.ok(draft.procedures.some(g=>g.number===8&&g.mark?.text.includes('不得刷洗')));
- assert.equal(M.pageDraft(9,cat.page(I.documents.find(r=>r.id==='foamtec-07'),9)).procedures.some(g=>g.number===18),false);
+ const f7=I.documents.find(r=>r.id==='foamtec-07');assert.equal(M.pageDraft(9,M.readCatalog(priorAuthoredCatalog,R.digestText).page(f7,9)).procedures.some(g=>g.number===18),false);const f7new=cat.page(f7,9).procedures.find(g=>g.number===18);assert.ok(f7new?.authoredComplete&&f7new.heldCount===0);
  assert.ok(draft.procedures.some(g=>g.photos.length===2),'exact reviewed figures in this source page');
- assert.equal(I.documents.flatMap(d=>d.pages.flatMap(p=>p.procedures)).length,546+(I.referenceProjectionIncrement?.scopes.filter(s=>s.procedure!==null).length||0)+(I.referenceProjectionFollowups||[]).reduce((a,x)=>a+x.scopes.reduce((n,v)=>n+(v.addedProcedureCount??v.newSourceSteps.length),0),0),'prior documented source groups plus individually proven new source groups');
+ assert.equal(I.documents.flatMap(d=>d.pages.flatMap(p=>p.procedures)).length,546+(I.referenceProjectionIncrement?.scopes.filter(s=>s.procedure!==null).length||0)+(I.referenceProjectionFollowups||[]).reduce((a,x)=>a+x.scopes.reduce((n,v)=>n+(v.addedProcedureCount??v.newSourceSteps.length),0),0)+(I.referenceNativeStepOwnerGroups?.scopes.reduce((n,v)=>n+v.groups.length-v.priorProcedures.length,0)||0),'prior documented source groups plus individually proven new source groups');
  const fake={...draft,sha:'a'.repeat(64),data:'data:image/png;base64,AAAA',w:1224,h:1584,sourceManual:{sourceSHA:d.sourceSHA,page:3,pageCount:4,imageSHA:'a'.repeat(64),sourceOnly:true,operationAuthority:false,automaticStore:false},crops:{}};
  for(const [i,q] of M.cropPlans(draft).entries()){const b=M.cropPixels(q.rect,fake.w,fake.h);fake.crops[q.key]={sha:sha('crop'+i),data:fake.data,w:b.w,h:b.h,pixelRect:b};}
  const doc=C.fresh(),all=M.addToDocument(doc,{pages:[fake]},C);C.validate(doc);
@@ -58,7 +59,7 @@ test('default SOP presentation exports documented procedure and a source safety/
  const doc=C.fresh();M.addToDocument(doc,{pages:[fake]},C);const output=M.exportProjection(doc);
  assert.ok(output.steps.some(s=>s.sourceManual.kind==='review'));assert.ok(output.steps.some(s=>s.sourceManual.kind==='procedure'));
  assert.equal(output.steps.some(s=>s.sourceManual.kind==='reference'),false);if(draft.held)assert.match(output.steps[0].note,/待核對/);else assert.doesNotMatch(output.steps[0].note,/【待核對】/);assert.match(output.steps[0].note,/原始頁面/);
- assert.ok(doc.steps.some(s=>s.sourceManual.kind==='reference'));assert.equal(M.exportProjection(doc,{includeAppendix:true}),doc);
+ assert.ok(doc.steps.some(s=>s.sourceManual.kind==='reference'));const before=JSON.stringify(doc),appendix=M.exportProjection(doc,{includeAppendix:true});assert.deepEqual(appendix.steps.map(s=>s.id),doc.steps.map(s=>s.id));assert.equal(JSON.stringify(doc),before);assert.deepEqual(appendix.steps.filter(s=>s.sourceManual.kind==='reference'),doc.steps.filter(s=>s.sourceManual.kind==='reference'));
  const only=C.fresh(),unknown=M.pageDraft(1,null,'Reference only');
  M.addToDocument(only,{pages:[{...unknown,sha:'b'.repeat(64),data:fake.data,w:300,h:300,sourceManual:{sourceSHA:'b'.repeat(64),page:1,pageCount:1,sourceId:null,imageSHA:'b'.repeat(64),held:true,sourceOnly:true,operationAuthority:false,automaticStore:false}}]},C);
  const ref=M.exportProjection(only);assert.equal(ref.steps.length,1);assert.equal(ref.steps[0].kind,'text');assert.match(ref.steps[0].note,/不推定操作/);assert.match(ref.steps[0].note,/Reference only/);
@@ -82,8 +83,8 @@ test('actual unnumbered UI commands use uniquely current source owners, prior re
  const rows=d.pages.flatMap(p=>p.rows.filter(r=>r.priorReviewedTarget&&!r.priorReviewedTarget.role));assert.equal(rows.length,14);
  for(const pin of pins.rows){const row=d.pages[pin.page-1].rows.find(r=>r.sourceSHA===pin.sourceSHA);assert.equal(row.targetSHA,pin.targetSHA);assert.deepEqual(row.priorReviewedTarget,{currentTargetSHA:pin.currentTargetSHA,reviewSHA:pin.reviewSHA});assert.equal(row.evidenceSHA,pin.reviewSHA);}
  const p=M.pageDraft(10,cat.page(d,10)),g=p.procedures.find(g=>g.ownerSourceSHA==='ce4fea8768c96d711d57a8985218497365100582ecc7c18a569166d75d989a73');assert.equal(g.mark.text,'指定要曝光對準標記的圖層。');assert.ok(g.note.includes('不推定畫面內控件位置'));assert.equal(g.mark.step,null);assert.ok(g.rect[2]*g.rect[3]>.3);
- const bad=structuredClone(I),q=bad.documents.find(r=>r.id===d.id).pages[9];q.rows.find(r=>r.priorReviewedTarget).priorReviewedTarget.reviewSHA='a'.repeat(64);assert.throws(()=>M.readCatalog(bad,R.digestText),/舊核准來源證據/);
- const bad2=structuredClone(I);bad2.documents.find(r=>r.id===d.id).pages[9].procedures[0].number=1;assert.throws(()=>M.readCatalog(bad2,R.digestText),/手冊步驟來源關聯/);
+ const bad=require('../scripts/apply-manual-current-normal-save-source.cjs').revert(I),q=bad.documents.find(r=>r.id===d.id).pages[9];q.rows.find(r=>r.priorReviewedTarget).priorReviewedTarget.reviewSHA='a'.repeat(64);assert.throws(()=>M.readCatalog(bad,R.digestText),/舊核准來源證據/);
+ const bad2=require('../scripts/apply-manual-current-normal-save-source.cjs').revert(I);bad2.documents.find(r=>r.id===d.id).pages[9].procedures[0].number=1;assert.throws(()=>M.readCatalog(bad2,R.digestText),/手冊步驟來源關聯/);
  const cp=require('node:child_process'),result=cp.spawnSync('python3',[require('node:path').resolve(__dirname,'../scripts/manual_pdf_numbered_source.py')],{encoding:'utf8'});assert.equal(result.status,0,result.stderr);assert.match(result.stdout,/unnumbered UI source controls pass/);
 });
 test('exact prior approved priority source roles restore only explicitly reviewed current source rows; safety and headings are not operation grants',()=>{
@@ -91,7 +92,7 @@ test('exact prior approved priority source roles restore only explicitly reviewe
  for(const pin of pins.rows){const d=I.documents.find(d=>d.sourceSHA===pin.edition),p=d.pages[pin.page-1],r=p.rows.find(r=>r.sourceSHA===pin.sourceSHA);assert.ok(r&&p.sourceGeometryBound);assert.equal(r.targetSHA,pin.targetSHA);assert.equal(r.evidenceSHA,pin.reviewSHA);assert.deepEqual(r.priorReviewedTarget,{currentTargetSHA:pin.currentTargetSHA,reviewSHA:pin.reviewSHA,role:pin.role});if(pin.role==='condition-reference'||pin.role==='heading-reference'){assert.equal(r.step,undefined);assert.ok(!p.procedures.some(g=>g.ownerSourceSHA===r.sourceSHA));}if(pin.role==='condition-reference')assert.equal(r.safetyReference,true);}
  const c=I.documents.find(d=>d.id==='asml-cornell-stepper-training');assert.equal(c.pages.flatMap(p=>p.procedures).length,0);assert.ok(c.pages.flatMap(p=>p.rows).filter(r=>r.priorReviewedTarget?.role==='condition-reference').length>=9);
  for(const [id,n] of [['foamtec-20',5],['yale-kla-p7',7],['amat-p5000-rit-teos',7]]){const p=I.documents.find(d=>d.id===id).pages[n-1],verified=(I.referenceProjectionFollowups||[]).flatMap(x=>x.scopes).find(s=>s.sourceId===id&&s.page===n);if(verified)assert.equal(p.heldCount,verified.priorHeldCount-verified.addedOrdinals.length);else assert.ok(p.heldCount>0);}
- const pin=pins.rows.find(x=>x.role==='condition-reference'),bad=structuredClone(I),r=bad.documents.find(d=>d.sourceSHA===pin.edition).pages[pin.page-1].rows.find(r=>r.sourceSHA===pin.sourceSHA);delete r.safetyReference;assert.throws(()=>M.readCatalog(bad,R.digestText),/舊核准來源證據/);
+ const pin=pins.rows.find(x=>x.role==='condition-reference'),bad=require('../scripts/apply-manual-current-normal-save-source.cjs').revert(I),r=bad.documents.find(d=>d.sourceSHA===pin.edition).pages[pin.page-1].rows.find(r=>r.sourceSHA===pin.sourceSHA);delete r.safetyReference;assert.throws(()=>M.readCatalog(bad,R.digestText),/舊核准來源證據/);
  const p=cat.page(I.documents.find(d=>d.id==='uic-kla-p7'),1);assert.ok(p.procedures.some(g=>g.number==='3.'));assert.ok(p.procedures.some(g=>g.number==='4.'));
 });
 
@@ -137,7 +138,7 @@ test('RIT exact effective authored outline restores held source reference owners
  assert.ok([p9.rows.find(r=>r.ordinal===10),p9.rows.find(r=>r.ordinal===24),p10.rows.find(r=>r.ordinal===17)].every(r=>r.sectionHeading===true&&r.step===undefined));
  assert.match(draft9.procedures.find(r=>r.number==='8.2.8').mark.text,/每個晶粒都是完整的焦點／曝光矩陣/);assert.match(draft10.procedures.find(r=>r.number==='8.4.6').mark.text,/1200Å/);
  assert.equal(pages.flatMap(x=>x.sourceGroups).filter(x=>x.equivalentPriorWording).length,2,'current equivalent variants do not create new target aliases');
- const forged=structuredClone(I),q=forged.documents.find(d=>d.id==='rit-asml').pages[2].rows.find(r=>r.ordinal===11);q.linkedOwnerOrdinal=19;assert.throws(()=>M.readCatalog(forged,R.digestText),/續行關聯/);q.linkedOwnerOrdinal=10;q.targetSHA=forged.documents.find(d=>d.id==='rit-asml').pages[2].rows.find(r=>r.ordinal===19).targetSHA;assert.throws(()=>M.readCatalog(forged,R.digestText),/續行關聯/);
+ const forged=require('../scripts/apply-manual-current-normal-save-source.cjs').revert(I),q=forged.documents.find(d=>d.id==='rit-asml').pages[2].rows.find(r=>r.ordinal===11);q.linkedOwnerOrdinal=19;assert.throws(()=>M.readCatalog(forged,R.digestText),/續行關聯/);q.linkedOwnerOrdinal=10;q.targetSHA=forged.documents.find(d=>d.id==='rit-asml').pages[2].rows.find(r=>r.ordinal===19).targetSHA;assert.throws(()=>M.readCatalog(forged,R.digestText),/續行關聯/);
  const prior=withdrawReferenceFollowups(I);assert.equal(prior.documents.find(d=>d.id==='rit-asml').pages[2].heldCount,8);assert.equal(priorConceptRows.length,3317);
 });
 
@@ -171,7 +172,7 @@ test('qualified Fo35 and OXS1 source notes add only missing accepted origins; OX
 test('current qualified Cornell, RIT and two mounted Foamtec source notes close only exact missing owners, keeping Stepper6 held',()=>{
  const inc=I.referenceProjectionFollowups[3];
  assert.deepEqual(inc.scopes.map(s=>[s.sourceId,s.page,s.addedOrdinals]),[['asml-cornell-job-programming',5,[0,2,3]],['asml-cornell-job-programming',11,[1,2,6]],['asml-cornell-job-programming',12,[1,2,3]],['asml-cornell-stepper-training',5,[5]],['rit-asml',4,[8]],['asml-cornell-job-programming',7,[0,5]],['foamtec-14',4,[6,7,8,12]],['foamtec-18',5,[12,14,15]]]);
- const cat=M.readCatalog(I,R.digestText),p=(id,n)=>cat.page(I.documents.find(d=>d.id===id),n);
+ const cat=M.readCatalog(priorAuthoredCatalog,R.digestText),p=(id,n)=>cat.page(I.documents.find(d=>d.id===id),n);
  for(const s of inc.scopes){const page=p(s.sourceId,s.page);assert.equal(page.heldCount,0);assert.equal(s.operationAuthority,false);assert.deepEqual(page.procedures,s.priorProcedures);for(const g of s.sourceGroups){const r=page.rows.find(r=>r.ordinal===g.ownerOrdinal);assert.equal(r.targetSHA,g.approvedTargetSHA);assert.equal(r.evidenceSHA,g.approvedOriginEvidenceSHA);assert.equal(g.approvedTargetSHA,g.currentObservedTargetSHA);}}
  const later=I.referenceProjectionFollowups.slice(4).flatMap(x=>x.scopes).find(x=>x.sourceId==='asml-cornell-stepper-training'&&x.page===6);if(later){assert.equal(later.priorHeldCount,4);assert.equal(later.priorHeldSafetyCount,1);assert.ok(later.addedOrdinals.includes(0));}else{const stepper=p('asml-cornell-stepper-training',6);assert.equal(stepper.heldCount,4);assert.equal(stepper.heldSafetyCount,1);assert.equal(stepper.rows.some(r=>r.ordinal===0),false);}
  const j=p('asml-cornell-job-programming',11);assert.equal(j.rows.find(r=>r.ordinal===1).sectionHeading,true);assert.match(M.pageDraft(11,j).note,/標記／影像合併曝光說明/);assert.match(M.pageDraft(11,j).note,/逐一取消勾選 Layer 0/);
@@ -188,12 +189,12 @@ test('corrected cross-page timing, source-bound Stepper group and exact selected
  assert.equal(group.sourceSHA,'18e50913c69d57eb834083325dbf26016a38be392f0d7018bec87923cffd9bfd');assert.equal(sha(left.translation+right.translation),group.targetSHA);assert.equal(group.targetSHA,'e8d538216dd8e79db1325c2a2d44bfc8b15f50b2668292b83a8889b836954b82');assert.match(right.translation,/在製作任何光罩之前先規劃對準策略/);assert.equal(right.step,undefined);assert.equal(right.safetyReference,true);
  const p9=p('asml-cornell-stepper-training',9),g=p9.rows.find(r=>r.ordinal===1),last=p9.rows.find(r=>r.ordinal===2);assert.equal(last.linkedOwnerOrdinal,1);assert.equal(g.targetSHA,last.targetSHA);assert.match(g.translation,/120nm.*120 的奇數倍/);assert.match(g.translation,/透明圖層標記可能產生問題/);assert.equal(M.pageDraft(9,p9).note.split(g.translation).length-1,1);
  const r=p('rit-asml',2);for(const o of [15,16]){const literal=r.rows.find(x=>x.ordinal===o);assert.equal(literal.translation,'RIT');assert.equal(literal.route,'accepted-printed-literal');}assert.equal(r.procedures.length,0);assert.match(M.pageDraft(2,r).note,/1200A \+\/- 10%/);
- const bad=structuredClone(I);bad.documents.find(d=>d.id==='asml-cornell-stepper-training').pages[5].rows.find(r=>r.ordinal===0).crossPageSourceGroup.targetSHA='f'.repeat(64);assert.throws(()=>M.readCatalog(bad,R.digestText),/跨頁完整譯文指紋/);
+ const bad=require('../scripts/apply-manual-current-normal-save-source.cjs').revert(I);bad.documents.find(d=>d.id==='asml-cornell-stepper-training').pages[5].rows.find(r=>r.ordinal===0).crossPageSourceGroup.targetSHA='f'.repeat(64);assert.throws(()=>M.readCatalog(bad,R.digestText),/跨頁完整譯文指紋/);
  assert.equal(priorConceptRows.length,3317);withdrawReferenceFollowups(I);
 });
 
 test('Fo19 p5 selected Save and corrected UIC6 include only six missing approved source members, not new terms or guessed controls',()=>{
- const inc=I.referenceProjectionFollowups[5],cat=M.readCatalog(I,R.digestText),p=(id,n)=>cat.page(I.documents.find(d=>d.id===id),n);
+ const inc=I.referenceProjectionFollowups[5],cat=M.readCatalog(priorAuthoredCatalog,R.digestText),p=(id,n)=>cat.page(I.documents.find(d=>d.id===id),n);
  assert.deepEqual(inc.scopes.map(s=>[s.sourceId,s.page,s.addedOrdinals]),[['foamtec-19',5,[14,15,19]],['uic-kla-p7',6,[0,1,4]]]);
  for(const s of inc.scopes){const page=p(s.sourceId,s.page);assert.equal(page.heldCount,0);assert.equal(page.heldSafetyCount,0);assert.deepEqual(page.procedures,s.priorProcedures);assert.equal(s.operationAuthority,false);for(const g of s.sourceGroups){const r=page.rows.find(r=>r.ordinal===g.ownerOrdinal);assert.equal(r.targetSHA,g.approvedTargetSHA);assert.equal(r.evidenceSHA,g.approvedOriginEvidenceSHA);}}
  const fo=p('foamtec-19',5);assert.equal(inc.scopes[0].reviewSHA,'e0f082f7f4dadd77ed54ac5bc4acd40bad9bca5ba5204c60a182f1deb6e3a1fa');assert.match(fo.rows.find(r=>r.ordinal===19).translation,/HT5790S.*總成.*石英視窗.*槽口.*真空密封面/);
@@ -202,7 +203,7 @@ test('Fo19 p5 selected Save and corrected UIC6 include only six missing approved
 });
 
 test('current qualified Fo06p4 and Arizona P15p8 extend only approved exact or independently equivalent source-reference rows',()=>{
- const inc=I.referenceProjectionFollowups[6],cat=M.readCatalog(I,R.digestText),p=(id,n)=>cat.page(I.documents.find(d=>d.id===id),n);
+ const inc=I.referenceProjectionFollowups[6],cat=M.readCatalog(priorAuthoredCatalog,R.digestText),p=(id,n)=>cat.page(I.documents.find(d=>d.id===id),n);
  assert.deepEqual(inc.scopes.map(s=>[s.sourceId,s.page,s.addedOrdinals]),[['foamtec-06',4,[5,7,9,12,13]],['kla-arizona-p15',8,[4,9,10,13,15]]]);
  for(const s of inc.scopes){const page=p(s.sourceId,s.page);assert.equal(page.heldCount,s.priorHeldCount-s.addedOrdinals.length);assert.equal(s.operationAuthority,false);assert.deepEqual(page.procedures,s.priorProcedures);assert.equal(s.addedStepCount,0);assert.equal(s.addedProcedureCount,0);for(const g of s.sourceGroups){const r=page.rows.find(r=>r.ordinal===g.ownerOrdinal);assert.equal(r.targetSHA,g.approvedTargetSHA);assert.equal(r.evidenceSHA,g.approvedOriginEvidenceSHA);if(g.equivalentPriorWording)assert.equal(r.currentEquivalentTargetSHA,g.currentObservedTargetSHA);else assert.equal(g.approvedTargetSHA,g.currentObservedTargetSHA);}}
  const f=p('foamtec-06',4);assert.equal(f.heldCount,0);assert.match(f.rows.find(r=>r.ordinal===5).translation,/HT4536D-10 360 Grit/);assert.match(f.rows.find(r=>r.ordinal===7).translation,/O 型環溝槽和孔洞/);assert.match(f.rows.find(r=>r.ordinal===9).translation,/HT4580DC3-1 800 Grit.*HT4513PDC3-1 1350 Grit.*FT901/);
@@ -227,7 +228,7 @@ test('seven independently reopened 316-ledger pages add only fourteen exact appr
  assert.ok(inc);assert.equal(inc.sourceProofCommit,'92be1c95c971c3dac5da36bd7cbf3ff250f7ebb7');
  assert.equal(inc.actualComparisonJournalSHA,'7d0c220c589df8a7c678b289243665ea7442a530f9835ab4b0c3f1d97945fd6b');
  assert.deepEqual(inc.scopes.map(s=>[s.sourceId,s.page,s.addedOrdinals]),[['kla-arizona-p15',1,[0]],['kla-tencor-utah',1,[0,3]],['kla-tencor-utah',5,[6,15,24]],['asml-cornell-job-programming',15,[0,1,2,3,4]],['tel-lithius-pm',3,[9]],['tel-rie-pc',2,[4,5]]]);
- const cat=M.readCatalog(I,R.digestText),p=(id,n)=>cat.page(I.documents.find(d=>d.id===id),n);let additions=0,conceptReuses=0;
+ const cat=M.readCatalog(priorAuthoredCatalog,R.digestText),p=(id,n)=>cat.page(I.documents.find(d=>d.id===id),n);let additions=0,conceptReuses=0;
  for(const s of inc.scopes){const page=p(s.sourceId,s.page);assert.equal(s.nativeSourceSHA,P.sourceIndex.docs.find(d=>d.sourceId===s.sourceId).pages[s.page-1].nativeSourceSHA);assert.equal(s.sourceOnly,true);assert.equal(s.operationAuthority,false);assert.equal(page.heldCount,s.priorHeldCount-s.addedOrdinals.length);assert.equal(page.heldSafetyCount,s.priorHeldSafetyCount);assert.deepEqual(page.procedures,s.priorProcedures);assert.equal(s.addedStepCount,0);assert.equal(s.addedProcedureCount,0);assert.match(s.actualSavedPDFSHA,/^[a-f0-9]{64}$/);assert.match(s.reviewSHA,/^[a-f0-9]{64}$/);
   for(const g of s.sourceGroups){const r=page.rows.find(r=>r.ordinal===g.ownerOrdinal);assert.equal(r.sourceSHA,g.sourceGroupSHA);assert.equal(r.targetSHA,g.approvedTargetSHA);assert.equal(r.targetSHA,g.currentObservedTargetSHA);assert.equal(r.evidenceSHA,g.approvedOriginEvidenceSHA);assert.equal(r.step,undefined);assert.equal(r.route,'accepted-page-association');assert.equal(g.existingConcept,K.rows.some(x=>x.sourceId===s.sourceId&&x.page===s.page&&x.ordinal===r.ordinal&&x.sourceSHA256===r.sourceSHA&&x.translationSHA256===r.targetSHA));conceptReuses+=Number(g.existingConcept);additions++;}
  }
@@ -304,9 +305,9 @@ test('Fo11 exact reopened conjunction resolves only the historical canonical hol
 test('packaged current PDF catalog loader binds exact released source bytes and rejects stale or modified catalog before exact lookup',async()=>{
  const vm=require('node:vm'),source=fs.readFileSync(require.resolve('../manual-pdf-draft.js'),'utf8'),catalog=fs.readFileSync(require.resolve('../builtin-manual-pdf-source-drafts.json'));
  const {bindManualCatalog}=require('../scripts/manual-pdf-catalog-binding.cjs');
- const emitted=bindManualCatalog(source,catalog);
- async function load(bytes){
-  const sandbox={TextEncoder,TextDecoder,crypto:crypto.webcrypto,fetch:async()=>({ok:true,arrayBuffer:async()=>new Uint8Array(bytes).buffer}),SopPhotoReference:R};
+ const bodyScopes=fs.readFileSync(require.resolve('../builtin-manual-procedure-body-scope-registry.json')),emitted=bindManualCatalog(source,catalog,bodyScopes);
+ async function load(bytes,scopeBytes=bodyScopes){
+  const sandbox={TextEncoder,TextDecoder,structuredClone,crypto:crypto.webcrypto,fetch:async path=>({ok:true,arrayBuffer:async()=>new Uint8Array(path==='builtin-manual-procedure-body-scope-registry.json'?scopeBytes:bytes).buffer}),SopPhotoReference:R,SopManualFigureSourceRegistry:require('../manual-figure-source-registry.js'),SopManualCrossPageFigureSourceRegistry:require('../manual-cross-page-figure-source-registry.js')};
   vm.runInNewContext(emitted,sandbox);
   return sandbox.SopManualPdfDraft.loadCatalog();
  }
@@ -314,6 +315,8 @@ test('packaged current PDF catalog loader binds exact released source bytes and 
  assert.equal(known.id,'foamtec-11');assert.equal(cat.page(known,1).rows.find(r=>r.ordinal===29).translation,'HT1700 及 HT1701');
  assert.equal(cat.lookup('f'.repeat(64),d.bytes,d.pages.length),null);assert.equal(cat.lookup(d.sourceSHA,d.bytes+1,d.pages.length),null);
  await assert.rejects(load(Buffer.concat([catalog,Buffer.from(' ')])),/來源索引指紋不符/);
+ await assert.rejects(load(catalog,Buffer.concat([bodyScopes,Buffer.from(' ')])),/原廠步驟位置來源索引指紋不符/);
+ const fo33=I.documents.find(d=>d.id==='foamtec-33'),corrected=cat.page(fo33,4);assert.equal(corrected.exactProcedureBodyScopeEdition,fo33.sourceSHA);
  const altered=JSON.parse(catalog);altered.documents.pop();await assert.rejects(load(Buffer.from(JSON.stringify(altered))),/來源索引指紋不符/);
  assert.throws(()=>bindManualCatalog(emitted,catalog),/catalog pin placeholder/);
 });
@@ -331,7 +334,7 @@ test('current safety group recovery uses each exact approved whole target once, 
   }
  }
  assert.equal(members,27);assert.equal(added,26);assert.equal(steps,2);assert.equal(inc.heldNative.length,7);assert.equal(inc.addedTargetSHAs.length,12);
- const bad=structuredClone(I),p=bad.documents.find(d=>d.id==='foamtec-14').pages[4];p.rows.find(r=>r.ordinal===9).linkedSourceGroupSHA='f'.repeat(64);assert.throws(()=>M.readCatalog(bad,R.digestText),/完整段落來源關聯不符|原文續行關聯不符/);withdrawReferenceFollowups(I);
+ const bad=require('../scripts/apply-manual-current-normal-save-source.cjs').revert(I),p=bad.documents.find(d=>d.id==='foamtec-14').pages[4];p.rows.find(r=>r.ordinal===9).linkedSourceGroupSHA='f'.repeat(64);assert.throws(()=>M.readCatalog(bad,R.digestText),/完整段落來源關聯不符|原文續行關聯不符/);withdrawReferenceFollowups(I);
 });
 
 test('two exact independently reopened current archive safety groups use their full source-bound target once',()=>{
@@ -342,8 +345,8 @@ test('two exact independently reopened current archive safety groups use their f
 
 test('complete qualified current source batch restores 456 eligible native references and 10 exact header scopes only, no unapproved fragments or operations',()=>{
  const inc=I.referenceProjectionFollowups.find(x=>x.actualComparisonJournalSHA==='5e01b77a8b68630e1584cff830c1d99ee69c58503d8a3429968ccd168b59c67e');assert.ok(inc);assert.deepEqual(inc.counts,{positiveRefs:456,scopedHeaderRefs:10,groups:412,singletons:369,wholeGroups:43,authoredStepCandidatesHeld:5});assert.equal(inc.scopes.length,176);assert.equal(inc.addedTargetSHAs.length,337);assert.equal(inc.heldNative.length,7);assert.equal(inc.operationAuthority,false);assert.equal(inc.automaticStore,false);assert.equal(K.rows.length,3318);
- const prior=withdrawReferenceFollowups(I,I.referenceProjectionFollowups.indexOf(inc)),cat=M.readCatalog(I,R.digestText);let eligible=0,headers=0,groups=0;const members=new Set();
- for(const s of inc.scopes){const d=I.documents.find(d=>d.id===s.sourceId),p=cat.page(d,s.page),old=prior.documents.find(d=>d.id===s.sourceId).pages[s.page-1];assert.equal(p.nativeSourceSHA,old.nativeSourceSHA);assert.equal(p.sourceGeometryBound,old.sourceGeometryBound);assert.equal(p.heldCount,old.heldCount-s.addedOrdinals.length);assert.equal(p.heldSafetyCount,old.heldSafetyCount);assert.deepEqual(p.procedures,old.procedures);assert.deepEqual(p.sourceSteps,old.sourceSteps);assert.equal(s.addedProcedureCount,0);assert.equal(s.addedStepCount,0);
+ const prior=withdrawReferenceFollowups(I,I.referenceProjectionFollowups.indexOf(inc)),historical=withdrawReferenceFollowups(I,I.referenceProjectionFollowups.indexOf(inc)+1),cat=M.readCatalog(historical,R.digestText);let eligible=0,headers=0,groups=0;const members=new Set();
+ for(const s of inc.scopes){const d=historical.documents.find(d=>d.id===s.sourceId),p=cat.page(d,s.page),old=prior.documents.find(d=>d.id===s.sourceId).pages[s.page-1];assert.equal(p.nativeSourceSHA,old.nativeSourceSHA);assert.equal(p.sourceGeometryBound,old.sourceGeometryBound);assert.equal(p.heldCount,old.heldCount-s.addedOrdinals.length);assert.equal(p.heldSafetyCount,old.heldSafetyCount);assert.deepEqual(p.procedures,old.procedures);assert.deepEqual(p.sourceSteps,old.sourceSteps);assert.equal(s.addedProcedureCount,0);assert.equal(s.addedStepCount,0);
   for(const g of s.sourceGroups){groups++;const row=p.rows.find(r=>r.ordinal===g.ownerOrdinal);assert.equal(row.targetSHA,g.approvedTargetSHA);assert.equal(row.targetSHA,g.currentObservedTargetSHA);assert.equal(row.evidenceSHA,g.approvedOriginEvidenceSHA);assert.equal(sha(row.translation),row.targetSHA);assert.equal(row.step,undefined);assert.equal(g.operationAuthority,false);assert.equal(g.sourceOnly,true);assert.ok(g.actualCaptureSHA||g.actualReviewSHA||g.actualReadbackTextSHA);assert.ok(['actual-exact-layout','actual-reopened-searchable-target','actual-reopened-exact-archive-ordered-target','actual-exact-ordered-owned-target'].includes(g.actualProof));
    if(g.positiveDefaultEligible)eligible+=g.memberOrdinals.length;else{headers+=g.memberOrdinals.length;assert.equal(g.scopeOnlyHeader,true);assert.equal(row.sectionHeading,true);assert.equal(g.memberOrdinals.length,1);}
    if(g.memberOrdinals.length>1){assert.deepEqual(row.sourceGroup,{sourceSHA:g.sourceGroupSHA,memberOrdinals:g.memberOrdinals});for(const n of g.memberOrdinals.slice(1)){const x=p.rows.find(r=>r.ordinal===n);assert.equal(x.route,'accepted-linked-source-member');assert.equal(x.linkedOwnerOrdinal,g.ownerOrdinal);assert.equal(x.targetSHA,row.targetSHA);}}else assert.equal(row.sourceSHA,g.sourceGroupSHA);
@@ -351,7 +354,7 @@ test('complete qualified current source batch restores 456 eligible native refer
   }
  }
  assert.equal(groups,412);assert.equal(eligible,456);assert.equal(headers,10);assert.equal(members.size,466);
- for(const h of inc.heldNative){const [id,n]=h.key.split(':');const p=I.documents.find(d=>d.id===id).pages[+n-1];assert.ok(h.memberOrdinals.every(n=>!p.rows.some(r=>r.ordinal===n)));assert.equal(h.reason,'incomplete-or-ambiguous-protected-source');}withdrawReferenceFollowups(I);
+ for(const h of inc.heldNative){const [id,n]=h.key.split(':');const p=historical.documents.find(d=>d.id===id).pages[+n-1];assert.ok(h.memberOrdinals.every(n=>!p.rows.some(r=>r.ordinal===n)));assert.equal(h.reason,'incomplete-or-ambiguous-protected-source');}withdrawReferenceFollowups(I);
 });
 
 test('source-native Fo11 BOM keeps each original quantity/SKU/name row together and moves only verified footer after all products',()=>{
@@ -365,6 +368,50 @@ test('source-native Fo11 BOM keeps each original quantity/SKU/name row together 
  const s={id:'known',kind:'text',title:'來源用品',note:draft.note,marks:[],sourceManual:{kind:'reference',originalNote:draft.note,referenceTable:table}},doc={...C.fresh(),steps:[s]};
  const html=C.exportHTML(doc);assert.match(html,/<tr><td>5 ea\.<\/td><td>HT5790S<\/td><td>MiraWIPE® 高纖無塵布<\/td><\/tr>/u);assert.match(html,/<tr><td>5-10 ea\.<\/td><td>HT1700 及 HT1701<\/td><td>無塵泡棉清潔棉棒（UltraSOLV® Swab）<\/td><\/tr>/u);assert.ok(html.lastIndexOf('www.foamtecintlwcc.com')>html.indexOf('</table>'));
  s.note+='\n使用者修改';assert.equal(C.sourceReferenceTable(s),null);assert.match(C.exportHTML(doc),/使用者修改/);assert.doesNotMatch(C.exportHTML(doc),/<table class="source-product-table">/);
- const bad=structuredClone(I),m=bad.referenceTableGroups.tables.find(t=>t.sourceId==='foamtec-11');m.rows[3].cells[2].members[0].ordinal=25;assert.throws(()=>M.readCatalog(bad,R.digestText),/用品表成員來源不符/);
+ const bad=require('../scripts/apply-manual-current-normal-save-source.cjs').revert(I),m=bad.referenceTableGroups.tables.find(t=>t.sourceId==='foamtec-11');m.rows[3].cells[2].members[0].ordinal=25;assert.throws(()=>M.readCatalog(bad,R.digestText),/用品表成員來源不符/);
  const grouped=cat.page(I.documents.find(d=>d.id==='foamtec-35'),1).referenceTable;assert.ok(grouped.rows.some(r=>r.cells[0].members.map(m=>m.ordinal).join(',')==='24,25'));withdrawReferenceFollowups(I);
+});
+
+test('actual Fo07 step15 keeps the first complete authored operation before NOTE and never promotes a later benefit statement',()=>{
+ const cat=M.readCatalog(I,R.digestText),d=I.documents.find(r=>r.id==='foamtec-07'),known=cat.page(d,8),draft=M.pageDraft(8,known);
+ const g=draft.procedures.find(x=>x.number===15),action=known.rows.find(x=>x.ordinal===4);
+ assert.equal(g.mark.detailSourceSHA,action.sourceSHA);
+ assert.equal(g.mark.text,action.translation);
+ assert.ok(g.note.includes(known.rows.find(x=>x.ordinal===6).translation));
+ assert.ok(g.note.includes(known.rows.find(x=>x.ordinal===7).translation));
+ assert.ok(!g.note.includes(action.translation));
+});
+test('known native source step command is displayed once in BOTH appendix and concise exports; hidden original mark restores its command',()=>{
+ const cat=M.readCatalog(I,R.digestText),d=I.documents.find(r=>r.id==='foamtec-07'),draft=M.pageDraft(8,cat.page(d,8)),source=sha('exact-procedure-projection-fixture');
+ const page={...draft,sha:source,data:'data:image/png;base64,AAAA',w:1224,h:1584,sourceManual:{sourceSHA:d.sourceSHA,page:8,pageCount:d.pages.length,sourceId:d.id,imageSHA:source,sourceOnly:true,operationAuthority:false,automaticStore:false},crops:{}};
+ for(const [i,q] of M.cropPlans(draft).entries()){const b=M.cropPixels(q.rect,page.w,page.h);page.crops[q.key]={sha:sha('appendix-projection-crop-'+i),data:page.data,w:b.w,h:b.h,pixelRect:b};}
+ const doc=C.fresh();M.addToDocument(doc,{pages:[page]},C);
+ const s=doc.steps.find(s=>s.sourceManual.kind==='procedure'&&s.sourceManual.number===15),mark=s.marks[0],command=mark.text,oldNote=s.note;
+ assert.ok(oldNote.startsWith(command+'\n'));
+ for(const includeAppendix of [false,true]){const projected=M.exportProjection(doc,{includeAppendix}).steps.find(x=>x.id===s.id);assert.ok(!projected.note.startsWith(command+'\n'));assert.equal(s.note,oldNote);assert.equal(projected.marks[0].text,command);}
+ assert.ok(C.setAnnotationVisible(mark,false));
+ const hidden=M.exportProjection(doc,{includeAppendix:true}).steps.find(x=>x.id===s.id);
+ assert.ok(hidden.note.startsWith(command+'\n'));
+});
+
+test('exact current native action member may be recovered only from independently approved original row, never the later explanatory figure',()=>{
+ const cat=M.readCatalog(I,R.digestText),d=I.documents.find(r=>r.id==='tel-lithius-pm'),known=cat.page(d,7),g=M.pageDraft(7,known).procedures.find(x=>x.number===6),row=known.rows.find(r=>r.ordinal===9);
+ // The current original row is present and approved, but prior extraction-order membership lost it.
+ assert.equal(g.held,false);assert.equal(g.mark.text,row.translation);assert.equal(g.mark.detailMembers[0][0],row.sourceSHA);
+ assert.match(g.note,/原文前置與安全條件/);assert.doesNotMatch(g.note,/圖 18/);assert.deepEqual(g.photos.map(f=>f.figure),['19','20']);
+ const absent={...known,rows:known.rows.filter(r=>r.ordinal!==9)},bad=M.pageDraft(7,absent).procedures.find(x=>x.number===6);
+ assert.equal(bad.held,true);assert.equal(bad.mark.text,'原文步驟 6');assert.equal(bad.photos.length,0);
+});
+
+test('exact current Stepper native comparison retains four source columns and visible-only original numerical cells, never flattened or learned',()=>{
+ const c=M.readCatalog(I,R.digestText),d=I.documents.find(x=>x.id==='asml-cornell-stepper-training'),page=c.page(d,3),draft=M.pageDraft(3,page),t=draft.referenceTable;
+ assert.equal(t.tableKind,'comparison');assert.deepEqual(t.columns,['','GCA 5X','GCA AS200','ASML /300C']);assert.deepEqual(t.rows[0].cells,['曝光視野','15 mm','15 mm','22 mm']);assert.deepEqual(t.rows[1].cells,['波長','436 nm','365 nm','248 nm']);assert.deepEqual(t.rows[2].cells,['數值孔徑（N.A.）','0.30','0.45','0.63 - 0.40']);
+ assert.deepEqual(t.rows[4].cells,['k1 = 0.8','1.16 μm','0.65 μm','0.25 μm*']);assert.deepEqual(t.rows[5].cells,['k1 = 0.6','0.87 μm','0.49 μm','0.15 μm*']);assert.deepEqual(t.rows[6].cells,['焦深','± 2.420 μm','± 0.870 μm','± 0.250 μm']);assert.deepEqual(t.rows[7].cells,['對準','± 0.250 μm','± 0.120 μm','± 0.045 μm']);assert.match(t.context[0],/原圖可見且原樣保留.*非可搜尋來源關聯/);
+ const reg=I.referenceComparisonGroups.tables[0],literal=reg.matrix[3].slice(1);assert.ok(literal.every(m=>m.kind==='visible-preserved-original-literal'&&m.searchableAuthority===false&&m.automaticStore===false&&m.originalCropRGBSHA===m.currentCropRGBSHA));assert.equal(reg.operationAuthority,false);assert.equal(draft.procedures.length,0);
+ const mutate=fn=>{const f=require('../scripts/apply-manual-current-normal-save-source.cjs').revert(I);fn(f.referenceComparisonGroups.tables[0]);assert.throws(()=>M.readCatalog(f,R.digestText),/來源|語意/);};
+ mutate(t=>{[t.matrix[1][1],t.matrix[1][2]]=[t.matrix[1][2],t.matrix[1][1]];});mutate(t=>{t.matrix[3][1].currentCropRGBSHA='0'.repeat(64);});mutate(t=>{t.matrix[5][1].end--;});mutate(t=>{t.matrix[3][1].searchableAuthority=true;});
+ const doc=C.fresh(),s=C.addTextStep(doc);s.title='原始比較表';s.note=draft.note;s.sourceManual={kind:'reference',sourceSHA:d.sourceSHA,sourceId:d.id,page:3,originalNote:s.note,referenceTable:t,summary:draft.summary,sourceOnly:true,operationAuthority:false};assert.ok(C.exportHTML(doc).includes('<table class="source-product-table">'));assert.ok(C.exportHTML(doc).includes('0.63 - 0.40'));const concise=M.exportProjection(doc);assert.ok(concise.steps.some(v=>v.id===s.id),'comparison keeps original reference, not a source-free list');
+});
+test('current independent RIE p7 adds only three missing already-approved exact source members and no operation',()=>{
+ const v=I.currentQualifiedReferenceDelta,c=M.readCatalog(I,R.digestText),d=I.documents.find(x=>x.id==='tel-rie-pc'),p=c.page(d,7);assert.deepEqual(v.addedOrdinals,[7,9,10]);assert.equal(p.rows.length,13);assert.equal(p.heldCount,0);assert.equal(p.heldSafetyCount,0);assert.ok(v.addedRows.every(r=>!r.step&&!r.conceptRoles&&r.route==='accepted-page-association'));assert.ok(v.addedRows.every(r=>p.rows.some(x=>x.ordinal===r.ordinal&&x.sourceSHA===r.sourceSHA&&x.targetSHA===r.targetSHA)));assert.equal(v.operationAuthority,false);
 });
