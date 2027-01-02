@@ -68,7 +68,7 @@
   }
   return zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:3}});
  }
- async function generate(format,doc,{C=g.SopCore,Zip=g.JSZip,Pptx=g.PptxGenJS,renderImage=render,roundtrip=false,registryId}={}){
+ async function generate(format,doc,{C=g.SopCore,Zip=g.JSZip,Pptx=g.PptxGenJS,renderImage=render,roundtrip=false,registryId,sourceTextMeasure=null}={}){
   if(!formats[format]||!C||!Zip)throw Error('匯出功能尚未載入');
   // The same native source command projection serves direct API exports and
   // the UI's concise/appendix choices; the editable source note stays intact.
@@ -103,7 +103,7 @@
   // Manual source groups have a genuine original crop and exact source text;
   // keep both editable on the same slide instead of always creating a
   // separate image slide followed by arbitrary fixed-row note slides.
-  const {sourceSeen,sourceSlides}=createSourceSlideWriter({ppt,C,list,fontFace,addHeader});
+  const {sourceSeen,sourceSlides}=createSourceSlideWriter({ppt,C,list,fontFace,addHeader,sourceTextMeasure});
   for(const e of list){const s=e.step;if(s.sourceManual){if(!sourceSeen.has(s.id))await sourceSlides(e);continue;}if(s.kind!=='text'){const im=/^data:image\/(png|jpeg);/.test(s.data)?{data:s.data,w:s.w,h:s.h}:await render(s,C,false),slide=ppt.addSlide();addHeader(slide,e.title);const group=C.teachingCallouts(s,effectiveNumbers(s,C)),f=big(im.w,im.h,12.5,6.15/(1+(group?.height||0))),x=(13.333-f.w)/2,y=1+(6.15-f.h*(1+(group?.height||0)))/2;slide.addImage({data:im.data,x,y,w:f.w,h:f.h});
     nativeMarks(ppt,slide,s,C,x,y,f,fontFace);
     }
@@ -114,11 +114,20 @@
   }
   return uniqueSlideObjects(new Uint8Array(await ppt.write({outputType:'arraybuffer'})),Zip);
  }
- function createSourceSlideWriter({ppt,C,list,fontFace,addHeader}){
-  const sourceSeen=new Set(),sourceFont=18,sourceMeasure=typeof document!=='undefined'?document.createElement('canvas').getContext('2d'):null;
+ function createSourceSlideWriter({ppt,C,list,fontFace,addHeader,sourceTextMeasure}){
+  const sourceSeen=new Set(),sourceFont=18,sourceMeasure=sourceTextMeasure||(typeof document!=='undefined'?document.createElement('canvas').getContext('2d'):null);
   if(sourceMeasure)sourceMeasure.font=(sourceFont*96/72)+'px '+fontFace;
+  const glyphs=new Map();
   function sourceLines(text,width){
-   const glyphs=new Map(),advanceOf=c=>{if(glyphs.has(c))return glyphs.get(c);const m=sourceMeasure?.measureText(c),wide=/[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303f\uff00-\uffef]/u.test(c),advance=m?Math.max(m.width,Math.abs(m.actualBoundingBoxLeft||0)+Math.abs(m.actualBoundingBoxRight||0),wide?(m.fontBoundingBoxAscent||0)+(m.fontBoundingBoxDescent||0):0)*72/96:(c.codePointAt(0)<128?sourceFont*.65:sourceFont);glyphs.set(c,advance);return advance;};
+   const advanceOf=c=>{if(glyphs.has(c))return glyphs.get(c);
+    const wide=/[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303f\uff00-\uffef]/u.test(c);
+    // Office can substitute a local CJK or Latin fallback for the requested
+    // face. Measure these actual font choices (including glyph overhang)
+    // rather than assuming the initiating canvas's one-face estimate.
+    const faces=[fontFace,'Arial','PingFang TC','sans-serif'],font=(sourceFont*96/72)+'px ';
+    const advances=sourceMeasure?faces.map(face=>{sourceMeasure.font=font+face;const m=sourceMeasure.measureText(c);return Math.max(m.width,Math.abs(m.actualBoundingBoxLeft||0)+Math.abs(m.actualBoundingBoxRight||0),wide?(m.fontBoundingBoxAscent||0)+(m.fontBoundingBoxDescent||0):0)*72/96;}):[sourceFont];
+    if(sourceMeasure)sourceMeasure.font=font+fontFace;
+    const advance=Math.max(...advances);glyphs.set(c,advance);return advance;};
    // The CJK fallback viewer can advance wide glyphs by its font bounding
    // em rather than the initiating Canvas's glyph advance; use the measured
    // larger value, including actual overhang, for native line geometry.
@@ -149,7 +158,7 @@
    const mins=columnContent.map(c=>Math.max(em,...c.flatMap(x=>Array.from(x,ch=>measure(ch))))+pad*2),pref=columnContent.map(c=>Math.max(em,...c.map(measure))+pad*2),base=mins.reduce((n,x)=>n+x,0),want=pref.reduce((n,x,i)=>n+Math.max(0,x-mins[i]),0);
    if(base>total.w)throw Error('用品表原生欄寬無法容納來源文字');
    const factor=want?Math.min(1,(total.w-base)/want):0,widths=mins.map((x,i)=>x+Math.max(0,pref[i]-x)*factor);widths[widths.length-1]+=total.w-widths.reduce((n,x)=>n+x,0);
-   const prepare=cells=>{const lines=cells.map((c,i)=>sourceLines(c,widths[i]-pad*2)),pitch=Math.max(...lines.map(sourcePitch));return {lines,pitch,rows:Math.max(...lines.map(x=>x.length))};};
+   const prepare=cells=>{const lines=cells.map((c,i)=>sourceLines(t.columns.length===1?String(c).replace(/[；;](?=\s*\(\d+\))/gu,m=>m+'\n'):c,widths[i]-pad*2)),pitch=Math.max(...lines.map(sourcePitch));return {lines,pitch,rows:Math.max(...lines.map(x=>x.length))};};
    const header=prepare(t.columns),headerHeight=header.rows*header.pitch/72+pad*2;
    const heading=sourceLines([t.heading,...t.context].filter(Boolean).join('\n'),total.w),headingPitch=sourcePitch(heading);
    const prefix=t.before.length===1?sourceLines(t.before[0],total.w):[],prefixPitch=sourcePitch(prefix);
@@ -166,7 +175,7 @@
     for(let i=0;i<widths.length;i++){
      if(isHeader)slide.addShape(ppt.ShapeType.rect,{x,y,w:widths[i],h,line:{color:'C5CDD5',width:.6},fill:{color:'F0F4F7'}});
      else slide.addShape(ppt.ShapeType.rect,{x,y,w:widths[i],h,line:{color:'C5CDD5',width:.5},fill:{color:'FFFFFF',transparency:100}});
-     const cells=row.lines[i].slice(off,off+count);if(cells.length)slide.addText(cells.map(r=>r.text).join('\n'),{objectName:'Source BOM '+name+' '+t.columns[i],x:x+pad,y:y+pad,w:widths[i]-pad*2,h:h-pad*2,fontFace,fontSize:sourceFont,bold:isHeader,color:'172B40',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:row.pitch,paraSpaceAfter:0,paraSpaceBefore:0});
+     const cells=row.lines[i].slice(off,off+count);if(cells.length)slide.addText(cells.map(r=>r.text).join('\n'),{objectName:'Source BOM '+name+' '+t.columns[i],x:x+pad,y:y+pad,w:widths[i]-pad*2,h:h-pad*2,fontFace,fontSize:sourceFont,bold:isHeader,color:'172B40',breakLine:false,valign:'top',margin:0,wrap:false,fit:'shrink',lineSpacing:row.pitch,paraSpaceAfter:0,paraSpaceBefore:0});
      x+=widths[i];
     }y+=h;
    }
@@ -202,8 +211,15 @@
     const placed=imageBox?sourceMediaPlan(frames,imageBox):[];
     if(imageBox&&imageBox.x===textBox.x&&placed.length){const bottom=Math.max(...placed.map(p=>Math.max(p.y+p.f.h,p.q.sourceManual?.kind==='procedure-photo'?p.captionY+.22:0))),y=bottom+gap;textBox={...textBox,y,h:Math.max(.1,total.y+total.h-y)};}
     const rows=sourceLines(text,textBox.w),pitch=sourcePitch(rows),count=sourceCapacity(textBox.h,rows),overflow=Math.max(0,rows.length-count),area=placed.reduce((n,p)=>n+p.f.w*p.f.h,0);candidates.push({placed,textBox,rows,count,overflow,area,pitch});};
+   const portraitReference=s.sourceManual.kind==='reference'&&frames.length===1&&frames[0].im.h>frames[0].im.w;
    if(!frames.length)candidate(null,total);
-   else {
+   else if(portraitReference){
+    // Fit the original's actual aspect into all of the available height.
+    // Its true fitted width, not an arbitrary image/text ratio, leaves
+    // every remaining horizontal inch for the editable source narrative.
+    const iw=Math.min(total.w-gap,total.h*frames[0].im.w/frames[0].im.h);
+    candidate({x:total.x,y:total.y,w:iw,h:total.h},{x:total.x+iw+gap,y:total.y,w:total.w-iw-gap,h:total.h});
+   }else {
     // Explore physical panel sizes at a font-sized increment. No fixed
     // image/text ratio or fixed line count. Fit actual source content and
     // maximize the visible crop/photo area among equally fitting layouts.

@@ -110,3 +110,32 @@ test('current exact sourced command has one editable native text occurrence in d
  }
  assert.equal(JSON.stringify(doc),stored);
 });
+
+test('actual mixed Fo34 combined native source material retains each authored item boundary and one row without overlap',async()=>{
+ const vm=require('node:vm'),C=require('../core.js'),O=require('../office-export.js'),M=require('../manual-pdf-draft.js'),R=require('../photo-reference.js'),I=require('../builtin-manual-pdf-source-drafts.json'),Zip=require('../vendor/jszip.min.js'),cat=M.readCatalog(I,R.digestText),d=I.documents.find(d=>d.id==='foamtec-34'),draft=M.pageDraft(1,cat.page(d,1)),doc=C.fresh(),s=C.addTextStep(doc);
+ s.title='實際來源用品參考';s.note=draft.note;s.sourceManual={kind:'reference',sourceSHA:d.sourceSHA,originalNote:s.note,referenceTable:draft.referenceTable,sourceOnly:true,operationAuthority:false};
+ const sandbox={JSZip:Zip,console,TextEncoder,TextDecoder,Buffer,setTimeout,clearTimeout,Promise,process};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require.resolve('../vendor/pptxgen.min.js'),'utf8'),sandbox,{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
+ const z=await Zip.loadAsync(await O.generate('pptx',doc,{C,Zip,Pptx:sandbox.PptxGenJS})),names=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>+a.match(/\d+/)[0]-+b.match(/\d+/)[0]),slides=await Promise.all(names.map(n=>z.file(n).async('string'))),shapes=slides.flatMap(p=>[...p.matchAll(/<p:sp(?:\s[^>]*)?>[\s\S]*?<\/p:sp>/g)].map(m=>m[0]));
+ const row=shapes.filter(v=>v.includes('Source BOM row 1 '));assert.ok(row.length);const paragraphs=row.flatMap(v=>[...v.matchAll(/<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>/g)].map(m=>m[1]));
+ const norm=x=>x.normalize('NFKC').replace(/\s+/gu,'');assert.equal(norm(paragraphs.join('')),norm(draft.referenceTable.rows[0].cells[0]));
+ // Original combined source row contains separate explicitly punctuated
+ // quantity items; every next authored quantity starts a new editable
+ // paragraph, never wraps a new native render line over the next row.
+ const items=draft.referenceTable.rows[0].cells[0].split(/[；;](?=\s*\(\d+\))/u).map(x=>x.trim()).filter(Boolean);
+ assert.ok(items.length>1);for(const item of items){const p=item.match(/^\(\d+\)\s+\S+/u)?.[0];assert.ok(p&&paragraphs.some(v=>v.trim().startsWith(p)),'authored product starts a native source line');}
+ const first=shapes.find(v=>v.includes('Source BOM row 1 ')),next=shapes.find(v=>v.includes('Source BOM row 2 '));if(first&&next&&slides.some(p=>p.includes(first)&&p.includes(next))){
+ const geom=v=>({y:+v.match(/<a:off x="\d+" y="(\d+)"/)[1],h:+v.match(/<a:ext cx="\d+" cy="(\d+)"/)[1]});assert.ok(geom(first).y+geom(first).h<=geom(next).y,'separate native row text boxes');}
+});
+
+test('long source reference keeps the actual portrait original in a full-height native panel, not an unreadable thumbnail',async()=>{
+ const vm=require('node:vm'),C=require('../core.js'),O=require('../office-export.js'),M=require('../manual-pdf-draft.js'),R=require('../photo-reference.js'),I=require('../builtin-manual-pdf-source-drafts.json'),Zip=require('../vendor/jszip.min.js'),cat=M.readCatalog(I,R.digestText),d=I.documents.find(d=>d.id==='amat-p5000-rit-teos'),draft=M.pageDraft(5,cat.page(d,5)),doc=C.fresh();
+ // Synthetic single-pixel fixture with source aspect metadata, not any
+ // original manual image or private capture.
+ const data='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLttAAAAABJRU5ErkJggg==',aspect={w:612,h:792},s=C.addStep(doc,{sha:'synthetic-portrait-reference',data,...aspect}).step;s.title='來源參考';s.note=draft.note;s.sourceManual={kind:'reference',sourceSHA:d.sourceSHA,originalNote:s.note,sourceOnly:true,operationAuthority:false};
+ const sandbox={JSZip:Zip,console,TextEncoder,TextDecoder,Buffer,setTimeout,clearTimeout,Promise,process};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require.resolve('../vendor/pptxgen.min.js'),'utf8'),sandbox,{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
+ const z=await Zip.loadAsync(await O.generate('pptx',doc,{C,Zip,Pptx:sandbox.PptxGenJS})),names=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>+a.match(/\d+/)[0]-+b.match(/\d+/)[0]),slides=await Promise.all(names.map(n=>z.file(n).async('string'))),p=slides.find(x=>x.includes('<p:pic>'));assert.ok(p);
+ const picture=p.match(/<p:pic>[\s\S]*?<\/p:pic>/u)[0],m=picture.match(/<a:off x="(\d+)" y="(\d+)"\/>\s*<a:ext cx="(\d+)" cy="(\d+)"/u),actual={x:+m[1]/914400,y:+m[2]/914400,w:+m[3]/914400,h:+m[4]/914400};
+ const height=6.15-.12*aspect.h/aspect.w;assert.ok(Math.abs(actual.h-height)<1/72,'original uses its full aspect-fit height after the real panel gutter');
+ const bodies=[...p.matchAll(/<p:sp(?:\s[^>]*)?>[\s\S]*?<\/p:sp>/g)].map(m=>m[0]).filter(v=>v.includes('原始手冊內容參考'));assert.equal(bodies.length,1);const left=+bodies[0].match(/<a:off x="(\d+)"/)[1]/914400;assert.ok(left>=actual.x+actual.w,'editable source narrative does not cover original');
+ const text=slides.flatMap(x=>[...x.matchAll(/<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>/g)].map(m=>m[1])).join('');assert.ok(text.includes('原始手冊內容參考'));assert.ok(text.includes('6.7.3'));assert.ok(slides.length>2,'long text continues without shrinking original');
+});
