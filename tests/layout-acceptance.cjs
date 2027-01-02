@@ -19,4 +19,21 @@ async function nativeWordPictures(zip,xml){
  const rels=await zip.file('word/_rels/document.xml.rels').async('string'),links=new Map([...rels.matchAll(/<Relationship Id="([^"]+)" Type="[^"]+\/image" Target="([^"]+)"\/>/g)].map(m=>m.slice(1))),ids=[...xml.matchAll(/<a:blip r:embed="([^"]+)"/g)].map(m=>m[1]);
  A.ok(ids.length,'Word contains no actual source figure');for(const id of ids){const name=links.get(id);A.ok(name&&zip.file('word/'+name),'Word source figure relationship is missing');A.ok((await zip.file('word/'+name).async('uint8array')).length>0,'Word source figure bytes missing');}
 }
-module.exports={guideAnnotation,nativePictureLayout,nativeWordPictures};
+function associatedSourcePages(pages,sourceIds,rows){
+ const known=new Set(sourceIds),shown=new Set();
+ for(const page of pages){
+  A.ok(!page.overflow&&page.images.length&&page.steps.length,'measured source page has overflow or lacks image/description');
+  const local=new Set(page.images.map(im=>im.id));
+  for(const im of page.images){A.ok(known.has(im.id)&&im.width>0&&im.height>0,'foreign or absent source figure geometry');shown.add(im.id);}
+  for(const row of page.steps)A.ok(row.imageIds?.some(id=>local.has(id)),'description lacks its own source image');
+ }
+ A.deepEqual(shown,known,'source image roster changed');
+ for(const [i,row] of rows.entries()){
+  const parts=pages.flatMap(p=>p.steps.filter(r=>r.rowId===(row.rowId||'row:'+i)));
+  A.ok(parts.length,'original description missing');
+  A.equal(parts.map(r=>r.action).join(''),row.action);
+  A.equal(parts.map(r=>r.result).join(''),row.result);
+  A.ok(parts.every(r=>r.number===row.number&&r.imageIds.every(id=>row.imageIds.includes(id))),'source description ownership changed');
+ }
+}
+module.exports={guideAnnotation,nativePictureLayout,nativeWordPictures,associatedSourcePages};

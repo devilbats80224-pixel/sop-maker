@@ -13,7 +13,7 @@ const step=(b,id)=>({id,kind:'image',title:'原始公開畫面',note:'',marks:[]
  assert.equal(draft.steps[0].marks.length,7);assert.deepEqual(draft.steps.map(s=>s.sha),steps.map(s=>s.sha));
  const names=actual[0].marks.map(m=>m.control), markup=await p.evaluate(d=>SopCore.exportHTML(d),draft);for(const n of names)assert.ok(markup.includes(n),'missing '+n);
  assert.doesNotMatch(markup,/class="label unsafe"/);
- const layout=await p.evaluate(({steps,names})=>{const t={key:'geometry-only',title:'密集控制版面測試',imageIds:steps.map(s=>s.id),steps:names.map((name,i)=>({number:i+1,action:name+'：'+('測試長說明，在有限版面必須自然延續，且保留對應原圖。'.repeat(12)),result:'保留說明 '+name,imageIds:[steps[0].id]}))};return SopTopicLayout.planPages(t,steps,{width:1200,height:620,measure:SopTopicLayout.browserMeasure});},{steps:draft.steps,names});
- assert.ok(layout.every(p=>!p.overflow&&p.images.some(m=>m.id===draft.steps[0].id)&&p.steps.length));for(const n of names)assert.ok(layout.flatMap(p=>p.steps).map(s=>s.result).join('').includes('保留說明 '+n));
+ const t={key:'geometry-only',title:'密集控制版面測試',imageIds:draft.steps.map(s=>s.id),steps:names.map((name,i)=>({number:i+1,action:name+'：'+('測試長說明，在有限版面必須自然延續，且保留對應原圖。'.repeat(12)),result:'保留說明 '+name,imageIds:[draft.steps[0].id]}))};const layout=await p.evaluate(({steps,t})=>SopTopicLayout.planPages(t,steps,{width:1200,height:620,measure:SopTopicLayout.browserMeasure}),{steps:draft.steps,t});
+ require('./layout-acceptance.cjs').associatedSourcePages(layout,t.imageIds,t.steps);
  assert.equal(external,0);console.log('PASS seven genuine controls, no OCR, all descriptions exported; dense continuation pages:',layout.length);
 }finally{await ctx?.close();await browser?.close();server.closeAllConnections();await new Promise(r=>server.close(r));}})().catch(e=>{console.error('Dense guide layout failure',e);process.exitCode=1;});
