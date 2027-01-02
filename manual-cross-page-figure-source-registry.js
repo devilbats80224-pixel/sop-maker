@@ -20,5 +20,19 @@
   }
   return found;
  }
- const api={resolve};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopManualCrossPageFigureSourceRegistry=api;
+ function resolveActionOwners(registry,doc,digest,groups=resolve(registry,doc,digest)){
+  if(!Array.isArray(registry?.actionOwners)||!doc||typeof digest!=='function')return [];
+  const found=[];
+  for(const g of registry.actionOwners.filter(x=>x.sourceId===doc.id&&x.edition===doc.sourceSHA)){
+   const {evidenceSHA,...body}=g,p=doc.pages?.[g.page-1],owner=p?.procedures?.find(x=>x.ownerSourceSHA===g.ownerSourceSHA&&x.number===g.number);
+   if(!hex(evidenceSHA)||digest(JSON.stringify(body))!==evidenceSHA||!owner||p.nativeSourceSHA!==g.nativeSourceSHA||g.sourceOnly!==true||g.operationAuthority!==false||!['bound','held','prior-bound'].includes(g.state)||!valid(g.actionRect)||g.marker?.sourceSHA!==owner.ownerSourceSHA||!row(p,g.marker)||!owner.rows.includes(g.marker.ordinal)||!Array.isArray(g.actions)||!g.actions.length||!g.actions.every(a=>row(p,a)&&owner.rows.includes(a.ordinal))||!Array.isArray(g.figures)||!g.figures.length||new Set(g.figures).size!==g.figures.length||!g.figures.every(x=>typeof x==='string'&&/^\d+[a-z]?$/.test(x))||found.some(x=>x.page===g.page&&x.ownerSourceSHA===g.ownerSourceSHA))continue;
+   const linked=groups.filter(q=>q.kind==='explicit-original-figure'&&q.actions.some(a=>a.page===g.page&&a.ownerSourceSHA===g.ownerSourceSHA&&g.actions.some(r=>r.ordinal===a.action.ordinal&&r.sourceSHA===a.action.sourceSHA&&r.targetSHA===a.action.targetSHA)));
+   if(g.state==='bound'&&!g.figures.every(f=>linked.some(q=>q.number===f)))continue;
+   if(g.state==='held'&&linked.length)continue;
+   if(g.state==='prior-bound'&&!g.figures.every(f=>owner.photos?.some(x=>String(x.figure).toLowerCase()===f&&hex(x.assetSHA)&&hex(x.evidenceSHA))))continue;
+   found.push(g);
+  }
+  return found;
+ }
+ const api={resolve,resolveActionOwners};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopManualCrossPageFigureSourceRegistry=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

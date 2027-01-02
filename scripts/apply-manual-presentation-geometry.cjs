@@ -3,15 +3,15 @@ const fs=require('node:fs'),{applyNativeStepOwners,revertNativeStepOwners,hash}=
 const figure=require('../manual-figure-source-registry.js'),cross=require('../manual-cross-page-figure-source-registry.js');
 function applyPresentationGeometry(base,native,figures,crossFigures,procedureContext){
  const out=applyNativeStepOwners(base,native);
- const matched=new Set(),matchedCross=new Set();
+ const matched=new Set(),matchedCross=new Set(),matchedExplicit=new Set();
  for(const d of out.documents){
   for(const p of d.pages){
    const scope=figure.project(figures,d,p,hash);
    for(const g of [...scope.groups,...scope.held])matched.add(g.evidenceSHA);
   }
-  for(const g of cross.resolve(crossFigures,d,hash))matchedCross.add(g.evidenceSHA);
+  const shared=cross.resolve(crossFigures,d,hash);for(const g of shared)matchedCross.add(g.evidenceSHA);for(const g of cross.resolveActionOwners(crossFigures,d,hash,shared))matchedExplicit.add(g.evidenceSHA);
  }
- if(matched.size!==figures.groups.length||matchedCross.size!==crossFigures.groups.length)throw Error('exact figure source scope changed');
+ if(matched.size!==figures.groups.length||matchedCross.size!==crossFigures.groups.length||matchedExplicit.size!==(crossFigures.actionOwners?.length||0))throw Error('exact figure source scope changed');
  out.referenceFigureOwnershipGroups={schema:'manual-source-figure-overlay-v1',sourceOnly:true,operationAuthority:false,automaticStore:false,previousCanonicalSHA:hash(out),figureRegistrySHA:hash(figures),crossRegistrySHA:hash(crossFigures),figures,crossFigures,...(procedureContext?{procedureContext,procedureContextSHA:hash(procedureContext)}:{})};
  return out;
 }
