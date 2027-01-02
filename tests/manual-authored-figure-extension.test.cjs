@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test'),A=require('node:assert/strict'),H=x=>require('node:crypto').createHash('sha256').update(x).digest('hex');
 const PUBLISHED=require('../builtin-manual-pdf-source-drafts.json'),authored=require('../scripts/manual-current-authored-step-admission.json'),E=require('../scripts/manual-current-authored-figure-extension.json'),M=require('../manual-cross-page-figure-source-registry.js'),L=require('../manual-figure-source-registry.js'),P=require('../scripts/derive-authored-figure-extension.cjs');
-const {referencePostAuthoredContext,referenceAlternateAuthoredStepAdmission,referenceAuthoredFigureExtension,referenceAuthoredStepAdmission,...C}=PUBLISHED;
+const {referencePostAuthoredContext,referenceAlternateAuthoredStepAdmission,referenceAuthoredFigureExtension,referenceAuthoredStepAdmission,...C}=require('../scripts/apply-manual-current-normal-save-source.cjs').revert(PUBLISHED);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),resign=r=>{const {evidenceSHA,...body}=r;r.evidenceSHA=H(JSON.stringify(body));};
 const setup=()=>{
  // This reproduces the exact independently validated authored page output

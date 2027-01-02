@@ -68,7 +68,7 @@ test('runtime places exact chapter and complete safety context adjacent to exist
  const out=C.fresh();M.addToDocument(out,{pages:[fake]},C);assert.ok(out.steps.some(s=>s.title.includes('6.3 上蓋清潔 · 原文步驟 1.')));assert.ok(out.steps.some(s=>s.title.includes('6.4 氣體盒清潔 · 原文步驟 1.')));assert.equal(out.steps.filter(s=>s.sourceManual.kind==='procedure').length,fo.procedures.length);
 });
 test('runtime rejects altered source context even with freshly rehashed group and registry',()=>{
- const M=require('../manual-pdf-draft.js'),P=require('../photo-reference.js'),f=structuredClone(I),o=f.referenceFigureOwnershipGroups,reg=o.procedureContext;
+ const M=require('../manual-pdf-draft.js'),P=require('../photo-reference.js'),f=require('../scripts/apply-manual-current-normal-save-source.cjs').revert(I),o=f.referenceFigureOwnershipGroups,reg=o.procedureContext;
  const g=reg.groups.find(g=>g.conditions.length),r=g.conditions[0];r.targetSHA='f'.repeat(64);delete g.evidenceSHA;g.evidenceSHA=H(JSON.stringify(g));o.procedureContextSHA=H(JSON.stringify(reg));assert.throws(()=>M.readCatalog(f,P.digestText),/上下文來源證據不符/);
 });
 

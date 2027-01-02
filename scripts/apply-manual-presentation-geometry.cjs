@@ -16,7 +16,7 @@ function applyPresentationGeometry(base,native,figures,crossFigures,procedureCon
  return out;
 }
 function revertPresentationGeometry(input){
- const out=structuredClone(input);
+ const out=input.currentNormalSaveQualifiedSourceOverlay?require('./apply-manual-current-normal-save-source.cjs').revert(input):structuredClone(input);
  for(const k of ['referencePostAuthoredContext','referenceAlternateAuthoredStepAdmission','referenceAuthoredFigureExtension','referenceAuthoredStepAdmission']){const v=out[k];if(v===undefined)continue;delete out[k];if(k==='referencePostAuthoredContext'){if(hash(v)!=='919434f5e2f59148453bba310199005fcf337c99e28b1437669e3d9e71fb1040')throw Error('post authored context predecessor mismatch');}else if(k==='referenceAuthoredFigureExtension'){const {evidenceSHA,...body}=v;if(hash(body)!==evidenceSHA)throw Error('authored figure predecessor mismatch');}else if(hash(out)!==v.catalogSHA)throw Error('authored predecessor mismatch');}
  const p=out.referenceFigureOwnershipGroups;
  if(!p)throw Error('missing source figure overlay');

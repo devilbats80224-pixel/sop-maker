@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),C=require('../manual-pdf-draft.js'),R=require('../photo-reference.js'),PUBLISHED=require('../builtin-manual-pdf-source-drafts.json'),A=require('../scripts/manual-current-authored-step-admission.json');
-const {referencePostAuthoredContext,referenceAlternateAuthoredStepAdmission,referenceAuthoredFigureExtension,referenceAuthoredStepAdmission,...I}=PUBLISHED;
+const {referencePostAuthoredContext,referenceAlternateAuthoredStepAdmission,referenceAuthoredFigureExtension,referenceAuthoredStepAdmission,...I}=require('../scripts/apply-manual-current-normal-save-source.cjs').revert(PUBLISHED);
 A.catalogSHA=R.digestText(JSON.stringify(I));
 const catalog=(data=I,reg=A)=>C.readCatalog({...data,referenceAuthoredStepAdmission:reg},R.digestText);
 const get=(id,p,cat)=>C.pageDraft(p,cat.page(I.documents.find(d=>d.id===id),p));
