@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const I=require('../builtin-manual-pdf-source-drafts.json');
+const I=require('../scripts/apply-manual-current373-normal-save-source.cjs').revert(require('../builtin-manual-pdf-source-drafts.json'));
 const R=require('../builtin-manual-procedure-context-reference-pack.json');
 const H=s=>crypto.createHash('sha256').update(s).digest('hex'),hex=s=>typeof s==='string'&&/^[a-f0-9]{64}$/u.test(s);
 const doc=(id,edition)=>{const d=I.documents.find(x=>x.id===id&&x.sourceSHA===edition);assert.ok(d,'exact source edition');return d;};
