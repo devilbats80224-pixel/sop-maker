@@ -70,6 +70,9 @@
  }
  async function generate(format,doc,{C=g.SopCore,Zip=g.JSZip,Pptx=g.PptxGenJS,renderImage=render,roundtrip=false,registryId}={}){
   if(!formats[format]||!C||!Zip)throw Error('匯出功能尚未載入');
+  // The same native source command projection serves direct API exports and
+  // the UI's concise/appendix choices; the editable source note stays intact.
+  if(C.sourceProcedurePresentationNote)doc={...doc,steps:doc.steps.map(s=>{const note=C.sourceProcedurePresentationNote(s);return note===s.note?s:{...s,note};})};
   if(roundtrip&&['pptx','docx'].includes(format)){
    const R=g.SopOfficeRoundtrip,T=g.SopTopicLayout;if(!R||!T)throw Error('回匯功能尚未載入');
    const prepared={...doc,topicDrafts:T.draftTopics(doc)},registry=R.createRegistry(prepared,format,registryId?{id:registryId}:{});

@@ -58,7 +58,7 @@ test('default SOP presentation exports documented procedure and a source safety/
  const doc=C.fresh();M.addToDocument(doc,{pages:[fake]},C);const output=M.exportProjection(doc);
  assert.ok(output.steps.some(s=>s.sourceManual.kind==='review'));assert.ok(output.steps.some(s=>s.sourceManual.kind==='procedure'));
  assert.equal(output.steps.some(s=>s.sourceManual.kind==='reference'),false);if(draft.held)assert.match(output.steps[0].note,/待核對/);else assert.doesNotMatch(output.steps[0].note,/【待核對】/);assert.match(output.steps[0].note,/原始頁面/);
- assert.ok(doc.steps.some(s=>s.sourceManual.kind==='reference'));assert.equal(M.exportProjection(doc,{includeAppendix:true}),doc);
+ assert.ok(doc.steps.some(s=>s.sourceManual.kind==='reference'));const before=JSON.stringify(doc),appendix=M.exportProjection(doc,{includeAppendix:true});assert.deepEqual(appendix.steps.map(s=>s.id),doc.steps.map(s=>s.id));assert.equal(JSON.stringify(doc),before);assert.deepEqual(appendix.steps.filter(s=>s.sourceManual.kind==='reference'),doc.steps.filter(s=>s.sourceManual.kind==='reference'));
  const only=C.fresh(),unknown=M.pageDraft(1,null,'Reference only');
  M.addToDocument(only,{pages:[{...unknown,sha:'b'.repeat(64),data:fake.data,w:300,h:300,sourceManual:{sourceSHA:'b'.repeat(64),page:1,pageCount:1,sourceId:null,imageSHA:'b'.repeat(64),held:true,sourceOnly:true,operationAuthority:false,automaticStore:false}}]},C);
  const ref=M.exportProjection(only);assert.equal(ref.steps.length,1);assert.equal(ref.steps[0].kind,'text');assert.match(ref.steps[0].note,/不推定操作/);assert.match(ref.steps[0].note,/Reference only/);
@@ -367,4 +367,32 @@ test('source-native Fo11 BOM keeps each original quantity/SKU/name row together 
  s.note+='\n使用者修改';assert.equal(C.sourceReferenceTable(s),null);assert.match(C.exportHTML(doc),/使用者修改/);assert.doesNotMatch(C.exportHTML(doc),/<table class="source-product-table">/);
  const bad=structuredClone(I),m=bad.referenceTableGroups.tables.find(t=>t.sourceId==='foamtec-11');m.rows[3].cells[2].members[0].ordinal=25;assert.throws(()=>M.readCatalog(bad,R.digestText),/用品表成員來源不符/);
  const grouped=cat.page(I.documents.find(d=>d.id==='foamtec-35'),1).referenceTable;assert.ok(grouped.rows.some(r=>r.cells[0].members.map(m=>m.ordinal).join(',')==='24,25'));withdrawReferenceFollowups(I);
+});
+
+test('actual Fo07 step15 keeps the first complete authored operation before NOTE and never promotes a later benefit statement',()=>{
+ const cat=M.readCatalog(I,R.digestText),d=I.documents.find(r=>r.id==='foamtec-07'),known=cat.page(d,8),draft=M.pageDraft(8,known);
+ const g=draft.procedures.find(x=>x.number===15),action=known.rows.find(x=>x.ordinal===4);
+ assert.equal(g.mark.detailSourceSHA,action.sourceSHA);
+ assert.equal(g.mark.text,action.translation);
+ assert.ok(g.note.includes(known.rows.find(x=>x.ordinal===6).translation));
+ assert.ok(g.note.includes(known.rows.find(x=>x.ordinal===7).translation));
+ assert.ok(!g.note.includes(action.translation));
+});
+test('known native source step command is displayed once in BOTH appendix and concise exports; hidden original mark restores its command',()=>{
+ const cat=M.readCatalog(I,R.digestText),d=I.documents.find(r=>r.id==='foamtec-07'),draft=M.pageDraft(8,cat.page(d,8)),source=sha('exact-procedure-projection-fixture');
+ const page={...draft,sha:source,data:'data:image/png;base64,AAAA',w:1224,h:1584,sourceManual:{sourceSHA:d.sourceSHA,page:8,pageCount:d.pages.length,sourceId:d.id,imageSHA:source,sourceOnly:true,operationAuthority:false,automaticStore:false},crops:{}};
+ for(const [i,q] of M.cropPlans(draft).entries()){const b=M.cropPixels(q.rect,page.w,page.h);page.crops[q.key]={sha:sha('appendix-projection-crop-'+i),data:page.data,w:b.w,h:b.h,pixelRect:b};}
+ const doc=C.fresh();M.addToDocument(doc,{pages:[page]},C);
+ const s=doc.steps.find(s=>s.sourceManual.kind==='procedure'&&s.sourceManual.number===15),mark=s.marks[0],command=mark.text,oldNote=s.note;
+ assert.ok(oldNote.startsWith(command+'\n'));
+ for(const includeAppendix of [false,true]){const projected=M.exportProjection(doc,{includeAppendix}).steps.find(x=>x.id===s.id);assert.ok(!projected.note.startsWith(command+'\n'));assert.equal(s.note,oldNote);assert.equal(projected.marks[0].text,command);}
+ assert.ok(C.setAnnotationVisible(mark,false));
+ const hidden=M.exportProjection(doc,{includeAppendix:true}).steps.find(x=>x.id===s.id);
+ assert.ok(hidden.note.startsWith(command+'\n'));
+});
+
+test('known source step with a missing first member and a subsequent NOTE does not invent an action from the later explanatory figure',()=>{
+ const cat=M.readCatalog(I,R.digestText),d=I.documents.find(r=>r.id==='tel-lithius-pm'),known=cat.page(d,7),g=M.pageDraft(7,known).procedures.find(x=>x.number===6);
+ assert.equal(g.held,true);assert.equal(g.mark.text,'原文步驟 6');
+ assert.match(g.note,/待核對/);assert.match(g.note,/圖 18/);
 });

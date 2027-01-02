@@ -91,3 +91,22 @@ test('source product rows paginate by actual measured content with repeated head
  }
  assert.ok(new Set(ownerPages).size>1,'actual source material requires continuation');for(const j of new Set(ownerPages))for(const label of table.columns)assert.ok(text(pages[j]).includes(label));assert.ok(pages.findIndex(x=>text(x).includes('完整清單終端來源註記'))>=Math.max(...ownerPages));
 });
+
+test('current exact sourced command has one editable native text occurrence in direct PPTX, Word and Markdown; stored note is unchanged',async()=>{
+ const vm=require('node:vm'),crypto=require('node:crypto'),C=require('../core.js'),O=require('../office-export.js'),M=require('../manual-pdf-draft.js'),R=require('../photo-reference.js'),I=require('../builtin-manual-pdf-source-drafts.json'),Zip=require('../vendor/jszip.min.js');
+ const cat=M.readCatalog(I,R.digestText),d=I.documents.find(x=>x.id==='foamtec-07'),draft=M.pageDraft(8,cat.page(d,8)),g=draft.procedures.find(x=>x.number===15),command=g.mark.text;
+ const png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/XdcAAAAASUVORK5CYII=',hash=x=>crypto.createHash('sha256').update(x).digest('hex'),source=hash('fixture-original');
+ const page={...draft,procedures:[g],sha:source,data:png,w:1224,h:1584,sourceManual:{sourceSHA:d.sourceSHA,page:8,pageCount:d.pages.length,sourceId:d.id,imageSHA:source,sourceOnly:true,operationAuthority:false,automaticStore:false},crops:{}};
+ for(const [i,q] of M.cropPlans(page).entries()){const b=M.cropPixels(q.rect,page.w,page.h);page.crops[q.key]={sha:hash('fixture-crop-'+i),data:png,w:b.w,h:b.h,pixelRect:b};}
+ const full=C.fresh();M.addToDocument(full,{pages:[page]},C);const step=full.steps.find(s=>s.sourceManual.kind==='procedure'),doc={...full,steps:[step]},stored=JSON.stringify(doc);
+ assert.ok(step.note.startsWith(command+'\n'));
+ const sandbox={JSZip:Zip,console,TextEncoder,TextDecoder,Buffer,setTimeout,clearTimeout,Promise,process};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require.resolve('../vendor/pptxgen.min.js'),'utf8'),sandbox,{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
+ const norm=x=>x.normalize('NFKC').replace(/[\s\\]/gu,''),native=x=>[...x.matchAll(/<(?:a|w):t(?:\s[^>]*)?>([\s\S]*?)<\/(?:a|w):t>/g)].map(m=>m[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>')).join('');
+ const count=x=>norm(x).split(norm(command)).length-1,renderImage=async s=>({data:s.data,w:s.w,h:s.h});
+ for(const format of ['pptx','docx','md']){
+  const z=await Zip.loadAsync(await O.generate(format,doc,{C,Zip,Pptx:sandbox.PptxGenJS,renderImage}));
+  const body=format==='md'?await z.file('SOP.md').async('string'):format==='docx'?native(await z.file('word/document.xml').async('string')):native((await Promise.all(Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).map(n=>z.file(n).async('string')))).join(''));
+  assert.equal(count(body),1,format+' exact approved command must appear once as editable body text');
+ }
+ assert.equal(JSON.stringify(doc),stored);
+});
