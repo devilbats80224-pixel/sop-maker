@@ -29,3 +29,13 @@ test('actual unnumbered source commands keep their exact native row mark inside 
  }
  A.equal(count,21);
 });
+
+test('independent current explicit figure action mark covers the whole authenticated command even when old row group also contains a caption or heading',()=>{
+ for(const [id,n,step] of [['foamtec-06',5,12],['foamtec-08',2,3],['foamtec-19',2,5],['foamtec-26',5,8],['foamtec-29',3,5],['foamtec-29',5,9]]){
+  const p=page(id,n),g=p.procedures.find(q=>q.number===step),e=p.explicitFigureOwners.get(g.ownerSourceSHA),out=M.pageDraft(n,p).procedures.find(q=>q.number===step);
+  A.equal(e.state,'bound');A.equal(out.held,false);A.deepEqual(out.rect,e.actionRect);A.deepEqual(markRect(out),e.actionRect);
+  A.ok(out.crossPhotos.length);A.ok(out.crossPhotos.every(f=>f.rect!==e.actionRect));
+  const foreign={...p,explicitFigureOwners:new Map(p.explicitFigureOwners)};foreign.explicitFigureOwners.set(g.ownerSourceSHA,{...e,actions:e.actions.map(a=>({...a,targetSHA:'a'.repeat(64)}))});
+  A.notDeepEqual(markRect(M.pageDraft(n,foreign).procedures.find(q=>q.number===step)),e.actionRect,'foreign current target cannot expand source mark');
+ }
+});

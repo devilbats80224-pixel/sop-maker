@@ -488,7 +488,13 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    // row rectangle, not the context crop, is the red source-instruction
    // mark. A context crop is not evidence of ownership of every control.
    const fullOwnAction=group.sourceRole!=='unnumbered-ui-imperative'&&mark&&!incomplete&&!group.heldCount&&known.sourceGeometryBound&&!bodyScope?.fullActionMark&&!foreignInBody&&validRect(bodyRect)&&(JSON.stringify(bodyRect)===JSON.stringify(group.rect)||JSON.stringify(bodyRect)===JSON.stringify(explicitFigure?.actionRect)||JSON.stringify(bodyRect)===JSON.stringify(figureProof?.actionRect))&&group.rows.every(n=>{const r=known.rows.find(v=>v.ordinal===n);if(!r||r.caption||r.stepOwnerSHA!==group.ownerSourceSHA)return false;return ownActionOrdinals.has(n)||r.route==='accepted-linked-source-member'&&ownActionOrdinals.has(r.linkedOwnerOrdinal);})&&!sourcePhotos.some(f=>overlaps(bodyRect,f.rect))&&!crossPhotos.some(f=>f.sourcePage===p&&overlaps(bodyRect,f.rect));
-   if(fullOwnAction){const [x,y,w,h]=bodyRect;mark={...mark,rect:{x,y,w,h}};}
+   // A separately authenticated, bound explicit figure owner carries an
+   // exact native action rectangle and exact marker/action member pins.
+   // A caption or later heading in an old broad group cannot invalidate
+   // this narrower proof, but neither can it grant a full-section mark.
+   const matchingMember=(r,pin)=>r&&pin&&r.ordinal===pin.ordinal&&r.sourceSHA===pin.sourceSHA&&r.targetSHA===pin.targetSHA&&r.evidenceSHA===pin.evidenceSHA;
+   const boundExactAction=group.sourceRole!=='unnumbered-ui-imperative'&&mark&&!incomplete&&!group.heldCount&&known.sourceGeometryBound&&!bodyScope?.fullActionMark&&!foreignInBody&&!explicitHold&&explicitFigure?.state==='bound'&&explicitFigure.sourceOnly===true&&explicitFigure.operationAuthority===false&&explicitFigure.nativeSourceSHA===known.nativeSourceSHA&&explicitFigure.ownerSourceSHA===group.ownerSourceSHA&&explicitFigure.number===group.number&&matchingMember(markerRow,explicitFigure.marker)&&selected.length===explicitFigure.actions.length&&selected.every((r,i)=>matchingMember(r,explicitFigure.actions[i]))&&validRect(bodyRect)&&JSON.stringify(bodyRect)===JSON.stringify(explicitFigure.actionRect)&&!sourcePhotos.some(f=>overlaps(bodyRect,f.rect))&&!crossPhotos.some(f=>f.sourcePage===p&&overlaps(bodyRect,f.rect));
+   if(fullOwnAction||boundExactAction){const [x,y,w,h]=bodyRect;mark={...mark,rect:{x,y,w,h}};}
 
    const reviewedHold=reviewed?.missing?.length||reviewed?.conditionHeld;
    const reviewedNote=(reviewed?.missing?.length&&!explicitHold?'\n［原廠圖 '+reviewed.missing.join('、')+' 尚無完整原圖來源證據；請查閱原廠來源附錄。］':'')+(reviewed?.conditionHeld?'\n［原廠圖說與同章節的清潔介質條件需核對；依原廠完整安全條件確認，不以照片推定介質。］':'');
