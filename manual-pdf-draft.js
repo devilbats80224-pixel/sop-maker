@@ -221,7 +221,27 @@
   const rows=p.rows.map(r=>{if(!captionOwners.has(r.ordinal))return r;const g=groups.find(g=>g.number===captionOwners.get(r.ordinal)),{conceptRoles,...source}=r,baseRow={...source,stepOwner:g.number,stepOwnerSHA:g.ownerSourceSHA,caption:true};if(r.ordinal===cg.members[0].ordinal)return {...baseRow,targetSHA:cg.targetSHA,translation:cg.translation,evidenceSHA:reg.reviewSHA,sourceGroup:{sourceSHA:cg.sourceSHA,memberOrdinals:cg.members.map(x=>x.ordinal)},route:'accepted-page-association'};if(r.ordinal===cg.members[1].ordinal)return {...baseRow,targetSHA:cg.targetSHA,translation:cg.translation,evidenceSHA:reg.reviewSHA,route:'accepted-linked-source-member',linkedOwnerOrdinal:cg.members[0].ordinal,linkedSourceGroupSHA:cg.sourceSHA};if(r.ordinal===lab.prior.ordinal)return {...baseRow,targetSHA:lab.targetSHA,translation:lab.translation,evidenceSHA:reg.reviewSHA};return baseRow;});
   return {...validated,page:(doc,n)=>{const v=validated.page(doc,n);return v&&doc.sourceSHA===reg.edition&&n===reg.page?{...v,rows,procedures:groups,exactProcedureBodyScopeEdition:reg.edition}:v;}};
  }
+ function currentR17SourceProjection(reg,base,validated,digest){
+  const fail=()=>{throw Error('手冊現行R17來源圖文證據不符');},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),pin=r=>r?{ordinal:r.ordinal,sourceSHA:r.sourceSHA,targetSHA:r.targetSHA,evidenceSHA:r.evidenceSHA}:null,maps=new Map();
+  if(reg?.schema!=='manual-current-r17-verified-source-group-projection-v1'||reg.sourceOnly!==true||reg.operationAuthority!==false||reg.automaticStore!==false||digest(JSON.stringify(reg))!=='801b82e0e0353424e8ed36a54e549adad00e1a0e1dd5d86ceff718ae5e190915'||reg.baseCatalogSHA!==digest(JSON.stringify(base)+'\n')||!hex(reg.reviewSHA)||!Array.isArray(reg.pages)||!reg.pages.length)fail();
+  for(const scope of reg.pages){const d=base.documents.find(x=>x.id===scope.sourceId&&x.sourceSHA===scope.edition),p=d&&validated.page(d,scope.page),key=scope.edition+':'+scope.page;
+   if(!p||maps.has(key)||p.nativeSourceSHA!==scope.nativeSourceSHA||p.sourceCount!==scope.sourceCount||p.heldCount!==scope.priorHeldCount||scope.bodySourceSHA!==p.nativeSourceSHA||![scope.bodyTargetSHA,scope.sourceFrameSHA,scope.targetFrameSHA,scope.captureSHA,scope.saveReceiptSHA,scope.savedPDFSHA,scope.semanticProofSHA].every(hex))fail();
+   const rows=new Map(p.rows.map(r=>[r.ordinal,r])),seen=new Set();let added=0;
+   for(const g of scope.changed){const ids=g.members.map(m=>m.ordinal);
+    if(!['whole','literal'].includes(g.kind)||!hex(g.sourceSHA)||!hex(g.targetSHA)||digest(g.translation)!==g.targetSHA||!g.translation.trim()||g.kind==='whole'&&(ids.length<2||g.conceptRoles.some(t=>!['condition','purpose','result'].includes(t)))||g.kind==='literal'&&(ids.length!==1||g.sourceSHA!==g.targetSHA||g.conceptRoles.length)||ids.some((n,i)=>!Number.isSafeInteger(n)||n<0||n>=p.sourceCount||seen.has(n)||i&&n!==ids[i-1]+1||p.procedures.some(x=>x.rows.includes(n))))fail();
+    for(const [i,m] of g.members.entries()){const prev=rows.get(m.ordinal);if(!same(pin(prev),m.prior)||!hex(m.sourceSHA)||prev&&prev.sourceSHA!==m.sourceSHA||seen.has(m.ordinal))fail();seen.add(m.ordinal);if(!prev)added++;
+     const row={ordinal:m.ordinal,sourceSHA:m.sourceSHA,targetSHA:g.targetSHA,evidenceSHA:scope.semanticProofSHA,route:g.kind==='literal'?'accepted-printed-literal':i===0?'accepted-page-association':'accepted-linked-source-member',translation:g.translation,
+      ...(g.kind==='whole'?(i===0?{conceptRoles:g.conceptRoles,sourceGroup:{sourceSHA:g.sourceSHA,memberOrdinals:ids}}:{linkedOwnerOrdinal:ids[0],linkedSourceGroupSHA:g.sourceSHA}):{})};
+     rows.set(m.ordinal,row);
+    }
+   }
+   const held=p.heldCount-added;if(held<0||held!==0||rows.size+held!==p.sourceCount)fail();
+   maps.set(key,{...p,heldCount:held,rows:[...rows.values()].sort((x,y)=>x.ordinal-y.ordinal)});
+  }
+  return {...validated,page:(d,n)=>maps.get(d?.sourceSHA+':'+n)||validated.page(d,n)};
+ }
  function readCatalog(data,digest){
+  if(data?.referenceCurrentR17VerifiedSourcePages!==undefined){const {referenceCurrentR17VerifiedSourcePages:r,...base}=data;return currentR17SourceProjection(r,base,readCatalog(base,digest),digest);}
   if(data?.referenceCurrent378VerifiedFo13!==undefined){const {referenceCurrent378VerifiedFo13:r,...base}=data;return currentVerifiedSource378(r,base,readCatalog(base,digest),digest);}
   if(data?.referenceCurrent375QualifiedUnity!==undefined){const {referenceCurrent375QualifiedUnity:r,...base}=data;return currentVerifiedUnity(r,base,readCatalog(base,digest),digest);}
   if(data?.referenceCurrent374VerifiedFigureGraph!==undefined){const {referenceCurrent374VerifiedFigureGraph:r,...base}=data;return currentVerifiedFigureGraph(r,base,readCatalog(base,digest),digest);}
