@@ -2,8 +2,8 @@
   "schema": "photo-cutout-full-current-source-v1",
   "formalSourceCommit": "3e97d1444f2aab87a6f7081480d1d89979474b17",
   "formalRuntimeSHA": "8e4a32ed0bdf62672686202de5a5e1ce74d00673345ffd07162843f51fc1713a",
-  "rosterSHA": "81be4d0d8990895f1f1b7b19ad93bc4f1c50c6e6404c3e06272347f5e2b6df1f",
-  "sourceRegionProofSHA": "dfa4c84c780167382d7ada4a3e6f5e0d3764d0f16b88c30434fb78c04f9d2bab",
+  "rosterSHA": "6bd976a693f03f32d87df4111c82f7c6af61a8e3992f78f72e835132308087bf",
+  "sourceRegionProofSHA": "5bfbe5345397b3bde00e9b4c874140bf2a0d2e98f75d600bc389eb7f6004820a",
   "sourceReceipts": [
     "6c4ad870d1e9bcd65aba5947e4b15b78fcf4c6db51f652e032c3a94da1aaca98",
     "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021"
@@ -159,8 +159,8 @@
           "sourceProvenance": "current-synthetic-ai-edit-export",
           "topicGroup": "photo-cutout-desktop-05-ai",
           "marks": 2,
-          "marksSHA": "261e73dc70919ad799104e85fb18af566bd6769e570e42e6cc90e89b15cc6c03",
-          "essentialSHA": "e962d82e98b166c2db9897f49998e563e49c09cb7c71699cd13eb04693e6898d"
+          "marksSHA": "9cb56dc75761f8d9d156ad35a5cc716c31f7d85dfb9cfe44b71a65f9bf2b6f1e",
+          "essentialSHA": "7fdcc2519de1ac64bba639af692dce90af79e3228f20c2446fee0f9da4df9f2e"
         },
         {
           "sha": "2ab29bfb427572370749594f95663bf0aa98e64fe0bdbd90962ceedaa443409a",
@@ -189,8 +189,8 @@
           "sourceProvenance": "current-synthetic-ai-edit-export",
           "topicGroup": "photo-cutout-desktop-05-ai",
           "marks": 2,
-          "marksSHA": "237e02d6d5f7bf60d0b5211da44dc6ba0f692ecf1e48c12aa8b48f4c9fbacd91",
-          "essentialSHA": "f108e0c2f34307545d9f61322aaad26b512ec2229089d25489fb4e64941f4762"
+          "marksSHA": "11ba8a7c54881a170f7bb4f093e58341b14322bff1127adfae5c6141fdf1621c",
+          "essentialSHA": "7e9c0c97e0c3c22a5a41cca0004719e1795998b6a8d437830ccfb4162fd150b5"
         },
         {
           "sha": "4dafbe9b3d77ddfab1ecdf4fc2790a472c3885ad6b3b4f306fc1ff0aa8083cc3",
@@ -219,8 +219,8 @@
           "sourceProvenance": "current-synthetic-ai-edit-export",
           "topicGroup": "photo-cutout-desktop-06-brush",
           "marks": 1,
-          "marksSHA": "1463a8f81608cfb7322d2e5cb54291f3b8acb9710a7c127a7b11048fa50c81a1",
-          "essentialSHA": "0d1c115a2315a7a87feb7068fcb3d3d7a45bf8c53d5f07a0871e83dd8a6aff51"
+          "marksSHA": "0ad4f436f36325bdc7333bdcb62a2134811604b36088b7a7ad52cf2852a63071",
+          "essentialSHA": "fd93dc0f3b0e49c84cd982ffff9253e0258dc52396eab91699f20370d2d74615"
         },
         {
           "sha": "4c945e71bbcbad698ede0b35d63b83fca003027498f2012feaa07433f898bae0",
@@ -234,8 +234,8 @@
           "sourceProvenance": "current-synthetic-ai-edit-export",
           "topicGroup": "photo-cutout-desktop-06-brush",
           "marks": 1,
-          "marksSHA": "6a2262c3b6742b5a1493f9c4788e3a349528ab426cb0aba7758516d03c355b1b",
-          "essentialSHA": "0d1c115a2315a7a87feb7068fcb3d3d7a45bf8c53d5f07a0871e83dd8a6aff51"
+          "marksSHA": "7df9f7826af9397e4724097b8390635d31e8ecfcf2ddcb6904674b23dd5b88ae",
+          "essentialSHA": "fd93dc0f3b0e49c84cd982ffff9253e0258dc52396eab91699f20370d2d74615"
         },
         {
           "sha": "2fbb4133efbbfa65b3ad35c6ebac676544dab4bdc4a977da838f6e0e8eca49cb",
@@ -504,7 +504,7 @@
           "sourceProvenance": "current-synthetic-ai-edit-export",
           "topicGroup": "photo-cutout-desktop-09-effects",
           "marks": 1,
-          "marksSHA": "d7d9accce30e16fbb57f15e00139bf21be9d757afb50e87848c0f1b3de6e99d1",
+          "marksSHA": "37f5a289b8c8ce9f59896238e709bffd5df53f949d42e8bb02590f6ae31c9624",
           "essentialSHA": "1d9114a1381c5055b711461b728de7475d7cd888e04dd9fb51c89003873f94de"
         },
         {
@@ -614,7 +614,7 @@
           "topicGroup": "photo-cutout-mobile-02-manual",
           "marks": 1,
           "marksSHA": "309aab650fa6ae70c65673686edb26558e9ba153ec6bce1c82121b135cd5bfab",
-          "essentialSHA": "e661f32c45398b9ba4dc00a84a4ca3818c33524ba57b0ffbd5262e6e9b497d22"
+          "essentialSHA": "b57e38165603accecc649bf987519da15778b9c4ebd96c42fe72493bebde8455"
         },
         {
           "sha": "bb10ead8a3ce9673e4f7af7743d4063b3a37ed18c167c2df444632df9706601f",
@@ -733,8 +733,8 @@
           "sourceProvenance": "current-synthetic-ai-edit-export",
           "topicGroup": "photo-cutout-mobile-05-ai",
           "marks": 2,
-          "marksSHA": "15a435c23d2695f27fcc26da0b69cd20b9804cd70405403eb684771d789f3ce8",
-          "essentialSHA": "db48fa76b1d053d9e6f568f6aa3d7960981a739c7b7209d8f0ffe4734f7dfbf0"
+          "marksSHA": "a6d410983187bf47fc12db8d91085f91798dd6d85557ec8081111636ad88b110",
+          "essentialSHA": "5a4a698dfd9e7a0e8a8c568d8ef34efcd139ac9c7bea031a2c816184672f5d5d"
         },
         {
           "sha": "5359af5697aed15de7dbe0ce5cc7e3568f63d48593065accc87d5193863a25d4",
@@ -763,8 +763,8 @@
           "sourceProvenance": "current-synthetic-ai-edit-export",
           "topicGroup": "photo-cutout-mobile-05-ai",
           "marks": 2,
-          "marksSHA": "b5903f4a546dbac878215d47f8f5731044391bc9944f3f6f8ef91ebf3a87ab0b",
-          "essentialSHA": "73718673a9904295a9cabc0e89308e502176337fe11d826ee7fbb396a0cda840"
+          "marksSHA": "fa128b84566d698de3243aa5444aa6a6f144cab73514e637e90a7fa995fe71cb",
+          "essentialSHA": "e8d4fc11e188082457a2e58485bcfe5dbc0123050f9d2633839ec0df81790865"
         },
         {
           "sha": "149720e6b6ef6351dc26ff0a64bb4deb187e20de29dfcc9159423613fe74c241",
@@ -793,8 +793,8 @@
           "sourceProvenance": "current-synthetic-ai-edit-export",
           "topicGroup": "photo-cutout-mobile-06-brush",
           "marks": 1,
-          "marksSHA": "d91c34e107c0311f1b7a97f6cb4f5921c85e0a78a70afc7c7f24f5687f90e707",
-          "essentialSHA": "b4977bccce8c2f08f87ccd871419ac78de505185d0a2add68f44e2009d5a3470"
+          "marksSHA": "dc4b3f0f580ca746177547a0fb44a0ea73a2386994914756ee6f5df56d054cdb",
+          "essentialSHA": "a013db997fc05822eac981239d8964d14fe36f62ade4e92c4ec256738ee535d0"
         },
         {
           "sha": "d9ad1b2a658406eb1b1f824f6167f530dbc1781754c6ac5d4fbc288361f87310",
@@ -808,8 +808,8 @@
           "sourceProvenance": "current-synthetic-ai-edit-export",
           "topicGroup": "photo-cutout-mobile-06-brush",
           "marks": 1,
-          "marksSHA": "4d922bb9e4cc0c0ea1931771f57050fdc6f079e2f6dbcdb7b96521a788b3079f",
-          "essentialSHA": "b4977bccce8c2f08f87ccd871419ac78de505185d0a2add68f44e2009d5a3470"
+          "marksSHA": "5eb6715b55866ec53d2842c1d3ec9e1fa9417a7dee481f9e6f97868083167a7d",
+          "essentialSHA": "a013db997fc05822eac981239d8964d14fe36f62ade4e92c4ec256738ee535d0"
         },
         {
           "sha": "8ff38644fbf50f4bcaeadf6b8ac1a1d3b2eb51417c2246700a350b5f9b15670c",
@@ -1001,7 +1001,7 @@
           "sourceSHA": "8e4a32ed0bdf62672686202de5a5e1ce74d00673345ffd07162843f51fc1713a",
           "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
           "sourceProvenance": "current-synthetic-ai-edit-export",
-          "topicGroup": "photo-cutout-mobile-09-effects",
+          "topicGroup": "photo-cutout-mobile-09-edge",
           "marks": 3,
           "marksSHA": "3091344eea1b98c6d56b70ded01120abeb54afebd0daf87438a5e3b54598ff29",
           "essentialSHA": "6272947dba1d5d75841695cc1e1b0c58b7092a2d66ec333317d8084afc499628"
@@ -1016,7 +1016,7 @@
           "sourceSHA": "8e4a32ed0bdf62672686202de5a5e1ce74d00673345ffd07162843f51fc1713a",
           "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
           "sourceProvenance": "current-synthetic-ai-edit-export",
-          "topicGroup": "photo-cutout-mobile-09-effects",
+          "topicGroup": "photo-cutout-mobile-09-colour",
           "marks": 4,
           "marksSHA": "db26d6fe1bdc6efe73d73d6e675718ba2caf536173ab1161d02bc7da76a715ce",
           "essentialSHA": "1263b498e34a4227136acdda5639919101d9825add0cfb571b1c8ca69aa06eea"
@@ -1031,7 +1031,7 @@
           "sourceSHA": "8e4a32ed0bdf62672686202de5a5e1ce74d00673345ffd07162843f51fc1713a",
           "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
           "sourceProvenance": "current-synthetic-ai-edit-export",
-          "topicGroup": "photo-cutout-mobile-09-effects",
+          "topicGroup": "photo-cutout-mobile-09-shadow",
           "marks": 2,
           "marksSHA": "f8956a3771e75ce56f5a5b310aa0d145d46ec9fa7e52085a54e494ec15f5b41f",
           "essentialSHA": "47a74b1234ab70c23c68be7094fadba5985bc1aeb0fc6ae247202cfe52bf6d39"
@@ -1046,7 +1046,7 @@
           "sourceSHA": "8e4a32ed0bdf62672686202de5a5e1ce74d00673345ffd07162843f51fc1713a",
           "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
           "sourceProvenance": "current-synthetic-ai-edit-export",
-          "topicGroup": "photo-cutout-mobile-09-effects",
+          "topicGroup": "photo-cutout-mobile-09-shadow",
           "marks": 2,
           "marksSHA": "62fc1bb6115336515e3e55e5cf7f63e18e9b31732ef54adfcfc776c98aab845d",
           "essentialSHA": "7ec4ddf0eeb05f14ecf2188c5dec9f8d65975158624c75c59088f68afdd9782e"
@@ -1061,7 +1061,7 @@
           "sourceSHA": "8e4a32ed0bdf62672686202de5a5e1ce74d00673345ffd07162843f51fc1713a",
           "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
           "sourceProvenance": "current-synthetic-ai-edit-export",
-          "topicGroup": "photo-cutout-mobile-09-effects",
+          "topicGroup": "photo-cutout-mobile-09-shadow",
           "marks": 2,
           "marksSHA": "2303b19a1162cef0842f42b63e79cb64f1a13ccdb58fcf31f2497b0180912639",
           "essentialSHA": "88066a9ddf0e1c2d524bf093554e30a64004d535418ab557bbb209c893df7253"
@@ -1076,9 +1076,9 @@
           "sourceSHA": "8e4a32ed0bdf62672686202de5a5e1ce74d00673345ffd07162843f51fc1713a",
           "sourceReceiptSHA": "d9c60a7681e1e5dd3e663630b82e2460693fc18eadcc50870959192d7f472021",
           "sourceProvenance": "current-synthetic-ai-edit-export",
-          "topicGroup": "photo-cutout-mobile-09-effects",
+          "topicGroup": "photo-cutout-mobile-09-output",
           "marks": 1,
-          "marksSHA": "d29e044c984c294ec25f9ff2906cfb7f1c27e47b043d56d53ea17c63a6bd6e73",
+          "marksSHA": "fdc12de7460e93614f36e37549b149920c730110d9f4d234b08348a1edeb80c3",
           "essentialSHA": "20e248226e7f253ab3cd455f2aed83f54343ada15124c94f309aca4f4fc4d667"
         },
         {
@@ -1138,7 +1138,10 @@
         "06-brush",
         "07-transform",
         "08-blend",
-        "09-effects",
+        "09-edge",
+        "09-colour",
+        "09-shadow",
+        "09-output",
         "10-reset"
       ]
     }
