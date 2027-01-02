@@ -64,6 +64,39 @@
     tables.set(key,t);
    }
   }
+  // A technical comparison is not an equipment-operation or a product list.
+  // Column and row membership are exact source geometry; visible-only
+  // original numeric literals never become searchable source associations.
+  if(data.referenceComparisonGroups!==undefined){
+   const reg=data.referenceComparisonGroups;
+   if(reg.schema!=='manual-current-native-comparison-table-reference-pack-v1'||reg.sourceOnly!==true||reg.operationAuthority!==false||reg.automaticStore!==false||!Array.isArray(reg.tables))throw Error('手冊原生規格表來源不符');
+   const ordered=a=>Array.isArray(a)&&a.length>=2&&a.every((x,i)=>Number.isFinite(x)&&x>=0&&x<=1&&(!i||x>a[i-1]));
+   for(const t of reg.tables){
+    const d=docs.get(t.edition),p=d?.pages[t.page-1],key=t.edition+':'+t.page;
+    if(t.schema!=='manual-native-comparison-table-v1'||t.sourceOnly!==true||t.operationAuthority!==false||t.automaticStore!==false||![t.sourceEvidenceSHA,t.originalFrameSHA,t.currentFrameSHA].every(hex)||!p||d.id!==t.sourceId||t.nativeSourceSHA!==p.nativeSourceSHA||JSON.stringify(t.sourceView)!==JSON.stringify(p.view)||tables.has(key)||!Array.isArray(t.sourceFrameSize)||t.sourceFrameSize.length!==2||t.sourceFrameSize.some(x=>!Number.isSafeInteger(x)||x<1)||!ordered(t.columnsX)||!ordered(t.rowsY)||!Array.isArray(t.matrix)||t.matrix.length!==t.rowsY.length-1||t.matrix.some(r=>!Array.isArray(r)||r.length!==t.columnsX.length-1)||!Array.isArray(t.footer))throw Error('手冊原生規格表來源不符');
+    const known=new Map(p.rows.map(r=>[r.ordinal,r])),spans=new Map();
+    const inside=(m,slot)=>{const [x,y,w,h]=m.rect, cx=x+w/2,cy=y+h/2;return !slot||cx>=slot[0]&&cx<=slot[2]&&cy>=slot[1]&&cy<=slot[3];};
+    const exactSlot=(m,slot)=>slot&&m.rect.every((v,i)=>Math.abs(v-[slot[0],slot[1],slot[2]-slot[0],slot[3]-slot[1]][i])<Number.EPSILON*8);
+    function part(m,slot=null){
+     if(!m||!validRect(m.rect)||!inside(m,slot))throw Error('原生規格表口格來源不符');
+     if(m.kind==='empty-visible-source-slot'){if(!exactSlot(m,slot)||m.text!==undefined||m.ordinal!==undefined)throw Error('原生規格表空格來源不符');return;}
+     if(m.kind==='visible-preserved-original-literal'){
+      if(!exactSlot(m,slot)||m.searchableAuthority!==false||m.automaticStore!==false||m.ordinal!==undefined||typeof m.text!=='string'||!/^\d+(?:\.\d+)?(?:\s*[-–]\s*\d+(?:\.\d+)?)?$/u.test(m.text)||digest(m.text)!==m.textSHA||!hex(m.originalCropRGBSHA)||m.originalCropRGBSHA!==m.currentCropRGBSHA)throw Error('原生規格表原圖數值來源不符');return;
+     }
+     const r=known.get(m.ordinal),v=r&&target.get(r.targetSHA);
+     if(m.kind!=='approved-native-source-span'||!r||r.step!==undefined||r.sourceGroup||r.route==='accepted-linked-source-member'||r.sourceSHA!==m.sourceSHA||r.targetSHA!==m.targetSHA||!Number.isSafeInteger(m.start)||!Number.isSafeInteger(m.end)||m.start<0||m.end<=m.start||m.end>v.length||digest(v.slice(m.start,m.end))!==m.textSHA)throw Error('原生規格表核准成員來源不符');
+     if(!spans.has(m.ordinal))spans.set(m.ordinal,[]);spans.get(m.ordinal).push([m.start,m.end]);
+    }
+    for(const [i,row] of t.matrix.entries())for(const [k,m] of row.entries())part(m,[t.columnsX[k],t.rowsY[i],t.columnsX[k+1],t.rowsY[i+1]]);
+    for(const m of t.footer)part(m);
+    for(const [ordinal,parts] of spans){const v=target.get(known.get(ordinal).targetSHA);let end=0;for(const [a,b] of parts){if(a<end||v.slice(end,a).trim())throw Error('原生規格表完整來源語意不符');end=b;}if(v.slice(end).trim())throw Error('原生規格表完整來源語意不符');}
+    tables.set(key,t);
+   }
+  }
+  if(data.currentQualifiedReferenceDelta!==undefined){
+   const v=data.currentQualifiedReferenceDelta,d=docs.get(v.edition),p=d?.pages[v.page-1];
+   if(v.schema!=='current-independent-source-reference-delta-v1'||v.sourceOnly!==true||v.operationAuthority!==false||v.automaticStore!==false||![v.previousCanonicalSHA,v.currentQualifiedLedgerSHA,v.sourceAssociationSHA,v.comparisonRegistrySHA,v.sourceEvidenceSHA,v.sourceRosterSHA].every(hex)||!p||d.id!==v.sourceId||p.nativeSourceSHA!==v.nativeSourceSHA||!Array.isArray(v.addedRows)||JSON.stringify(v.addedRows.map(r=>r.ordinal))!==JSON.stringify(v.addedOrdinals)||v.addedRows.some(r=>r.step!==undefined||r.conceptRoles!==undefined||r.route!=='accepted-page-association'||!p.rows.some(x=>JSON.stringify(x)===JSON.stringify(r)))||!Array.isArray(v.addedTargetSHAs)||v.addedTargetSHAs.some(h=>!v.addedRows.some(r=>r.targetSHA===h))||digest(JSON.stringify(data.referenceComparisonGroups))!==v.comparisonRegistrySHA)throw Error('現行核對來源頁關聯不符');
+  }
   const nativeOverlay=data.referenceNativeStepOwnerGroups,figureOverlay=data.referenceFigureOwnershipGroups;
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   if(nativeOverlay!==undefined){
@@ -99,7 +132,14 @@
   return [...t.before,...heading,...(t.columns.length>1?[t.columns.join(' ｜ ')]:[]),...t.rows.map(r=>r.cells.join(' ｜ ')),...t.after].filter(Boolean).join('\n');
  }
  function projectProductTable(known){
-  const t=known.referenceTable;if(!t)return null;const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,...t.rows.flatMap(r=>r.cells.flatMap(c=>c.members)),...t.footer],used=new Set(pins.map(m=>m.ordinal));
+  const t=known.referenceTable;if(!t)return null;
+  if(t.schema==='manual-native-comparison-table-v1'){
+   const by=new Map(known.rows.map(r=>[r.ordinal,r])),used=new Set([...t.matrix.flat(),...t.footer].filter(m=>m.kind==='approved-native-source-span').map(m=>m.ordinal));
+   const text=m=>m.kind==='empty-visible-source-slot'?'':m.kind==='visible-preserved-original-literal'?m.text:by.get(m.ordinal).translation.slice(m.start,m.end);
+   const before=[],after=[],first=Math.min(...used);for(let n=0;n<known.sourceCount;n++)if(!used.has(n)){const r=by.get(n);if(r?.route==='accepted-linked-source-member')continue;const v=r?.translation||'［原文項目待核對］';(n<first?before:after).push(v);}
+   return {schema:'source-reference-product-table-presentation-v1',tableKind:'comparison',sourcePage:t.page,sourceColumnFractions:t.columnsX.slice(1).map((x,i)=>(x-t.columnsX[i])/(t.columnsX.at(-1)-t.columnsX[0])),sourceEvidenceSHA:t.sourceEvidenceSHA,before:['原始手冊內容參考（非現場操作／完成證明）',...before],heading:'原文規格比較表（來源參考）',context:['數值孔徑列之數值為原圖可見且原樣保留，非可搜尋來源關聯；請對照保留的原始表格。'],columns:t.matrix[0].map(text),rows:t.matrix.slice(1).map(r=>({role:'context',cells:r.map(text)})),after:[...after,...t.footer.map(text)],sourceOnly:true,operationAuthority:false};
+  }
+const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,...t.rows.flatMap(r=>r.cells.flatMap(c=>c.members)),...t.footer],used=new Set(pins.map(m=>m.ordinal));
   // Reject cross-role ownership rather than duplicating a whole target or
   // emitting a false split; the complete original reference remains visible.
   for(const m of pins){const r=by.get(m.ordinal);if(r?.sourceGroup&&r.sourceGroup.memberOrdinals.some(x=>!used.has(x))||r?.route==='accepted-linked-source-member'&&!used.has(r.linkedOwnerOrdinal))return null;}
@@ -266,8 +306,8 @@
    return {id:'source-review-'+key,kind:'text',title:name+' · '+(g.procedure?'來源安全與待核對事項':'來源參考綱要'),note,marks:[],sourceManual:{sourceSHA:key,kind:'review',operationAuthority:false,automaticStore:false}};
   };
   const seen=new Set(),steps=[];for(const s of doc.steps){const key=sourceKey(s),g=groups.get(key);if(g&&!seen.has(key)){seen.add(key);steps.push(summary(key,g));
-    for(const r of g.refs){const a=r.sourceManual;if(!a.referenceTable||r.note!==a.originalNote)continue;const table={...a.referenceTable,before:['原廠手冊用品資料參考（非現場操作／完成證明）'],after:[]},note=tableReferenceNote(table);steps.push({id:'source-materials-'+key+'-'+a.page,kind:'text',title:(a.sourceId||'原文')+' · 第 '+a.page+' 頁用品參考',note,marks:[],sourceManual:{sourceSHA:key,sourceId:a.sourceId,page:a.page,kind:'materials',originalNote:note,referenceTable:table,operationAuthority:false,automaticStore:false}});}
-   }if(s.sourceManual?.kind!=='reference'){
+    for(const r of g.refs){const a=r.sourceManual;if(!a.referenceTable||r.note!==a.originalNote||a.referenceTable.tableKind==='comparison')continue;const table={...a.referenceTable,before:[a.referenceTable.tableKind==='comparison'?'原廠手冊規格比較參考（非現場操作／完成證明）':'原廠手冊用品資料參考（非現場操作／完成證明）'],after:[]},note=tableReferenceNote(table);steps.push({id:'source-materials-'+key+'-'+a.page,kind:'text',title:(a.sourceId||'原文')+' · 第 '+a.page+(a.referenceTable.tableKind==='comparison'?' 頁規格比較參考':' 頁用品參考'),note,marks:[],sourceManual:{sourceSHA:key,sourceId:a.sourceId,page:a.page,kind:'materials',originalNote:note,referenceTable:table,operationAuthority:false,automaticStore:false}});}
+   }if(s.sourceManual?.kind!=='reference'||s.sourceManual.referenceTable?.tableKind==='comparison'){
     const note=projectSourceProcedureNote(s);
     steps.push(note===s.note?s:{...s,note});
    }}

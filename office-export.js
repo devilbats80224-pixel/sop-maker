@@ -157,15 +157,16 @@
    const columnContent=t.columns.map((h,i)=>[h,...t.rows.map(r=>r.cells[i])].flatMap(x=>String(x).split('\n')));
    const mins=columnContent.map(c=>Math.max(em,...c.flatMap(x=>Array.from(x,ch=>measure(ch))))+pad*2),pref=columnContent.map(c=>Math.max(em,...c.map(measure))+pad*2),base=mins.reduce((n,x)=>n+x,0),want=pref.reduce((n,x,i)=>n+Math.max(0,x-mins[i]),0);
    if(base>total.w)throw Error('用品表原生欄寬無法容納來源文字');
-   const factor=want?Math.min(1,(total.w-base)/want):0,widths=mins.map((x,i)=>x+Math.max(0,pref[i]-x)*factor);widths[widths.length-1]+=total.w-widths.reduce((n,x)=>n+x,0);
+   const factor=want?Math.min(1,(total.w-base)/want):0,widths=mins.map((x,i)=>x+Math.max(0,pref[i]-x)*factor);const spare=total.w-widths.reduce((n,x)=>n+x,0),comparison=t.tableKind==='comparison'&&Array.isArray(t.sourceColumnFractions)&&t.sourceColumnFractions.length===widths.length&&t.sourceColumnFractions.every(x=>Number.isFinite(x)&&x>0);
+   if(comparison){const sum=t.sourceColumnFractions.reduce((n,x)=>n+x,0);for(let i=0;i<widths.length;i++)widths[i]+=spare*t.sourceColumnFractions[i]/sum;}else widths[widths.length-1]+=spare;
    const prepare=cells=>{const lines=cells.map((c,i)=>sourceLines(t.columns.length===1?String(c).replace(/[；;](?=\s*\(\d+\))/gu,m=>m+'\n'):c,widths[i]-pad*2)),pitch=Math.max(...lines.map(sourcePitch));return {lines,pitch,rows:Math.max(...lines.map(x=>x.length))};};
    const header=prepare(t.columns),headerHeight=header.rows*header.pitch/72+pad*2;
-   const heading=sourceLines([t.heading,...t.context].filter(Boolean).join('\n'),total.w),headingPitch=sourcePitch(heading);
+   const heading=sourceLines([...(comparison?[]:[t.heading]),...t.context].filter(Boolean).join('\n'),total.w),headingPitch=sourcePitch(heading);
    const prefix=t.before.length===1?sourceLines(t.before[0],total.w):[],prefixPitch=sourcePitch(prefix);
    const maxY=total.y+total.h,headingFits=heading.length*headingPitch/72+headerHeight+sourceFont/72+pad*2<total.h;
    let slide,y,pageNo=0;
    const begin=(continuation=false,includeHeader=true)=>{
-    slide=ppt.addSlide();pageNo++;addHeader(slide,e.title+' · '+(t.heading||'用品來源參考')+(continuation?'（續）':''));y=total.y;
+    slide=ppt.addSlide();pageNo++;addHeader(slide,(comparison?t.heading+' · 原文第 '+t.sourcePage+' 頁':e.title+' · '+(t.heading||'用品來源參考'))+(continuation?'（續）':''));y=total.y;
     if(!continuation&&prefix.length){const h=prefix.length*prefixPitch/72;sourceText(slide,prefix,{x:total.x,y,w:total.w,h},false,prefixPitch);y+=h+pad;}
     if(includeHeader&&headingFits&&heading.length){const h=heading.length*headingPitch/72;sourceText(slide,heading,{x:total.x,y,w:total.w,h},false,headingPitch);y+=h+pad;}
     if(includeHeader)draw(header,0,header.rows,'header',true);
@@ -175,7 +176,7 @@
     for(let i=0;i<widths.length;i++){
      if(isHeader)slide.addShape(ppt.ShapeType.rect,{x,y,w:widths[i],h,line:{color:'C5CDD5',width:.6},fill:{color:'F0F4F7'}});
      else slide.addShape(ppt.ShapeType.rect,{x,y,w:widths[i],h,line:{color:'C5CDD5',width:.5},fill:{color:'FFFFFF',transparency:100}});
-     const cells=row.lines[i].slice(off,off+count);if(cells.length)slide.addText(cells.map(r=>r.text).join('\n'),{objectName:'Source BOM '+name+' '+t.columns[i],x:x+pad,y:y+pad,w:widths[i]-pad*2,h:h-pad*2,fontFace,fontSize:sourceFont,bold:isHeader,color:'172B40',breakLine:false,valign:'top',margin:0,wrap:false,fit:'shrink',lineSpacing:row.pitch,paraSpaceAfter:0,paraSpaceBefore:0});
+     const cells=row.lines[i].slice(off,off+count);if(cells.length)slide.addText(cells.map(r=>r.text).join('\n'),{objectName:(comparison?'Source comparison ':'Source BOM ')+name+' '+t.columns[i],x:x+pad,y:y+pad,w:widths[i]-pad*2,h:h-pad*2,fontFace,fontSize:sourceFont,bold:isHeader,color:'172B40',breakLine:false,valign:'top',margin:0,wrap:false,fit:'shrink',lineSpacing:row.pitch,paraSpaceAfter:0,paraSpaceBefore:0});
      x+=widths[i];
     }y+=h;
    }
