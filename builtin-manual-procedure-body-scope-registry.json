@@ -15952,6 +15952,555 @@
       "cropRGBSHA": "38959296b1cb64dfa9bb5f44014958aa32b96eb3e706adb8d54e1d43f07b7107",
       "teachingIcon": true,
       "evidenceSHA": "96017a39cadecba29393006d18c1115f7ffeb57221c4d6debff95c750745c448"
+    },
+    {
+      "sourceId": "yale-kla-p7",
+      "edition": "74d40a3588a7d5680a89357920155c187bb904dede174113593b8ba2abbe0a7c",
+      "page": 2,
+      "nativeSourceSHA": "01688389fa06138368f6f4dd8a6b1d757c2b9a5098c7596f44fa9c1086f8c9ad",
+      "sourceInventorySHA": "31183a3774f445733fb9cac03732d020220a053bf5435503b332bef586c5c5f5",
+      "sourceGeometrySHA": "41528f5b796a7fd53456cddc06a90c50641b435e5c987dc6a526d7057e322a82",
+      "originalPageSHA": "848909025a971a2ccc84d17ab2e2a6457aa8874d9e1d1f08d0d2c62fa8d66a13",
+      "ownerSourceSHA": "5d7b2f1404482d387edb7876897b1e75ded691dea6264f20c2c188c07f000428",
+      "number": "2.",
+      "action": {
+        "ordinal": 18,
+        "sourceSHA": "5d7b2f1404482d387edb7876897b1e75ded691dea6264f20c2c188c07f000428",
+        "targetSHA": "0063144a9b0671c96bad1b4925ab54a8671a459114bc8594d73f918a30c5df33",
+        "evidenceSHA": "af981e51d1788a490ad8d44e5450504098b4a6ffe5a9051d614d94baec230c19"
+      },
+      "observationSHA": "37dd0ca06517f12316d243bd7d447aad90245677272a3e309a95c0c62602297e",
+      "sourceCaption": "左下取消按鈕；回到掃描配方選單。",
+      "schema": "exact-current-original-ui-context-v1",
+      "operatorIndex": 701,
+      "assetSHA": "4df648153926f1ce79106ad2eb6d65daa97dd7946e2286e390c2e5d6d5c1aec3",
+      "decodedRGBASHA": "7cf9c4c34d0346d8bbea4092821575c4b5ea7a9374946928ccc5a248fd74f990",
+      "sourceAssetDimensions": [
+        54,
+        23
+      ],
+      "rect": [
+        0.3625414730392157,
+        0.8476570784090909,
+        0.05106623562091505,
+        0.016814030303030296
+      ],
+      "visibleLabel": {
+        "source": "Cancel",
+        "target": "取消",
+        "sourceBox": [
+          0,
+          0,
+          54,
+          23
+        ],
+        "sourceCropSHA": "6d24eb5b73ea1c35de812ba0b0edfb93a2d934a3fa007c89625780b848ffdd1d",
+        "rect": [
+          0.3625414730392157,
+          0.8476570784090909,
+          0.05106623562091505,
+          0.016814030303030296
+        ],
+        "sourceSHA": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27",
+        "targetSHA": "2cd0f3be8738a86cede1a1452f874f31d569864bbb00cacd4130990f4610cb5c",
+        "sourcePagePixelBox": [
+          336,
+          1017,
+          384,
+          1038
+        ],
+        "sourcePageCropRGBSHA": "2983913bcb0c51273deb3898d09b74352b91c3e6397405302262c9cc954a5cf5",
+        "instructionText": "按下取消（Cancel）",
+        "instructionSHA": "1a2b28d664f75c544c8a61516470bac2c291234317e188ad90a14f3e18d3bd61",
+        "targetRegion": {
+          "role": "source-verified-ui-control",
+          "observedValue": "Cancel",
+          "sourceAssetSHA": "4df648153926f1ce79106ad2eb6d65daa97dd7946e2286e390c2e5d6d5c1aec3",
+          "rowHeaderSource": "Cancel",
+          "rowHeaderSourceCropSHA": "6d24eb5b73ea1c35de812ba0b0edfb93a2d934a3fa007c89625780b848ffdd1d",
+          "rowHeaderSourceBox": [
+            0,
+            0,
+            54,
+            23
+          ],
+          "sourceBox": [
+            0,
+            0,
+            54,
+            23
+          ],
+          "sourceCropRGBSHA": "6d24eb5b73ea1c35de812ba0b0edfb93a2d934a3fa007c89625780b848ffdd1d",
+          "rect": [
+            0.3625414730392157,
+            0.8476570784090909,
+            0.05106623562091505,
+            0.016814030303030296
+          ],
+          "sourcePagePixelBox": [
+            336,
+            1017,
+            384,
+            1038
+          ],
+          "sourcePageCropRGBSHA": "2983913bcb0c51273deb3898d09b74352b91c3e6397405302262c9cc954a5cf5"
+        }
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        336,
+        1017,
+        384,
+        1038
+      ],
+      "cropRGBSHA": "2983913bcb0c51273deb3898d09b74352b91c3e6397405302262c9cc954a5cf5",
+      "teachingIcon": true,
+      "evidenceSHA": "a102da85ee310a4fadc352cde76b4d25204ce768dde2e9d14e080982f2cdda1a"
+    },
+    {
+      "sourceId": "yale-kla-p7",
+      "edition": "74d40a3588a7d5680a89357920155c187bb904dede174113593b8ba2abbe0a7c",
+      "page": 3,
+      "nativeSourceSHA": "85f071f741e947c2dbd8216832f190e2db8184ea97a436c2076f9304f06ce0b4",
+      "sourceInventorySHA": "9d6f7e2333464674486e86c0cd2041f938a3fe3349eb3f4a298be8527613c0ff",
+      "sourceGeometrySHA": "f5e41b8be99acc321194ff8e9fcd040157d8d6e0cb9aa212276cd9ce86956791",
+      "originalPageSHA": "af83bb69be9ccd73f155fe7ed4c452a4be205554abc2a1efaaf84c4d3d2dbb24",
+      "ownerSourceSHA": "603de96e90a364c98d23276294eb05a596b744f98e2a56cf3d56264223751c5c",
+      "number": "4.",
+      "action": {
+        "ordinal": 13,
+        "sourceSHA": "603de96e90a364c98d23276294eb05a596b744f98e2a56cf3d56264223751c5c",
+        "targetSHA": "3a85c98cba9874a644977d9b9ac2a47a119d9cb4c4acc30cc0af63f3badd2dc5",
+        "evidenceSHA": "428cb8f76afa2c2aa95a7544f5732c34cacda5de38d4f98ba969339e694a4333"
+      },
+      "observationSHA": "899e8f2d807b1965e97c34a639b2cd79fb4a4b8ffd197e6eb191724316b0a0bf",
+      "sourceCaption": "原廠掃描參數畫面；圖示欄位數值是畫面範例，依原文及樣品選擇。",
+      "schema": "exact-current-original-ui-context-v1",
+      "operatorIndex": 563,
+      "assetSHA": "2203001fa98b479b424d760600bb8ce2aed378a33d9231b0ea565bc6e4f24bce",
+      "decodedRGBASHA": "135beafa792752e3a4b6499f949dfb66fcc2cf0eb0a43d27ec2f94ccc6b21f67",
+      "sourceAssetDimensions": [
+        418,
+        387
+      ],
+      "rect": [
+        0.27328431372549017,
+        0.264304035858586,
+        0.5122548612745098,
+        0.36647724356060596
+      ],
+      "visibleLabel": {
+        "source": "Scan Parameter Definition",
+        "target": "掃描參數定義",
+        "sourceBox": [
+          5,
+          6,
+          64,
+          31
+        ],
+        "sourceCropSHA": "1add2375a032a1e8a3010d373e562482bf76117ccabb03e68bd8a32d3fcd87ba",
+        "rect": [
+          0.2794117642192044,
+          0.26998585358820776,
+          0.07230391582582793,
+          0.023674240540090822
+        ],
+        "sourceSHA": "b72cbfffe4af0fa47ba50dce95a79f175aa8c90882b30ed1c01df51c315b372f",
+        "targetSHA": "64477f3a23ba40f3518fde5ff728354d9d7bf5926c922adf7ac3450071cceb0b",
+        "sourcePagePixelBox": [
+          259,
+          323,
+          327,
+          353
+        ],
+        "sourcePageCropRGBSHA": "43c296678b6a35b6877df22f1d42e9f95dc2a417ed58ff3b626607b61a31a459",
+        "instructionText": "掃描參數定義",
+        "instructionSHA": "64477f3a23ba40f3518fde5ff728354d9d7bf5926c922adf7ac3450071cceb0b",
+        "targetRegion": {
+          "role": "source-verified-ui-control",
+          "observedValue": "Scan Parameter Definition",
+          "sourceAssetSHA": "2203001fa98b479b424d760600bb8ce2aed378a33d9231b0ea565bc6e4f24bce",
+          "rowHeaderSource": "Scan Parameter Definition",
+          "rowHeaderSourceCropSHA": "1add2375a032a1e8a3010d373e562482bf76117ccabb03e68bd8a32d3fcd87ba",
+          "rowHeaderSourceBox": [
+            5,
+            6,
+            64,
+            31
+          ],
+          "sourceBox": [
+            5,
+            6,
+            64,
+            31
+          ],
+          "sourceCropRGBSHA": "1add2375a032a1e8a3010d373e562482bf76117ccabb03e68bd8a32d3fcd87ba",
+          "rect": [
+            0.2794117642192044,
+            0.26998585358820776,
+            0.07230391582582793,
+            0.023674240540090822
+          ],
+          "sourcePagePixelBox": [
+            259,
+            323,
+            327,
+            353
+          ],
+          "sourcePageCropRGBSHA": "43c296678b6a35b6877df22f1d42e9f95dc2a417ed58ff3b626607b61a31a459"
+        }
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        253,
+        317,
+        729,
+        757
+      ],
+      "cropRGBSHA": "be8f2f3a691eed3de2b2105ae3f0ffa14407b219ef145ae850ac0f2494ec6759",
+      "evidenceSHA": "792830495e5b19cfd8fb47c1a1f0686983cf125e8d62c57baf696cd0264bddcc"
+    },
+    {
+      "sourceId": "yale-kla-p7",
+      "edition": "74d40a3588a7d5680a89357920155c187bb904dede174113593b8ba2abbe0a7c",
+      "page": 5,
+      "nativeSourceSHA": "91505c0c85cd8702412cb237980af1903964504e2c53f72a8aa8e5eced5085b2",
+      "sourceInventorySHA": "a487124c52f96174622a969c81964cece87e3a7e04ae9896098c34cf606910a3",
+      "sourceGeometrySHA": "03894a167c7a854188a3069bcf9e535beb5ead540e57d50796ab6a138d5f76f9",
+      "originalPageSHA": "af1bc5d817df4409699771f8bd8ca1b8946db5644ca47dd15a4f1e55c8090d79",
+      "ownerSourceSHA": "3af3aff4626eaee736f2b9911a72fbe7a6e852c3fe2e303acba69deb1386aa02",
+      "number": "4.",
+      "action": {
+        "ordinal": 10,
+        "sourceSHA": "3af3aff4626eaee736f2b9911a72fbe7a6e852c3fe2e303acba69deb1386aa02",
+        "targetSHA": "a7a27b48298be550d88f2fa5bbe6ac1f10f34834802afb2aafd94e91f91e8e4f",
+        "evidenceSHA": "5f0d996fa2315f46a2d76a367fbe209885ce6984bafeaf931b071736011eddbd"
+      },
+      "observationSHA": "232459c7ec4354f99f5c40c5c3c7ffe83c6f4c5fdc4b6b71c49349c997056f15",
+      "sourceCaption": "原廠 MAN LOAD 按鈕；使載台回到掃描位置。",
+      "schema": "exact-current-original-ui-context-v1",
+      "operatorIndex": 511,
+      "assetSHA": "e8761117686e1e2e0d7dbf21eeb8a7e934cd43235aa544029fcc41f59ca06cb9",
+      "decodedRGBASHA": "ca18f4bfea2b691d801fa9535b1748ccaf8331544cf7c7d7f8e59dd85922408b",
+      "sourceAssetDimensions": [
+        30,
+        20
+      ],
+      "rect": [
+        0.3460134119281046,
+        0.18597165505050495,
+        0.02625470637254904,
+        0.013525013383838429
+      ],
+      "visibleLabel": {
+        "source": "MAN LOAD",
+        "target": "手動裝載",
+        "sourceBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "sourceCropSHA": "5f448a7bb9bf333d80f382e3fc06e722813d3d58127833d6c38e25cd8198138a",
+        "rect": [
+          0.3460134119281046,
+          0.18597165505050495,
+          0.02625470637254904,
+          0.013525013383838429
+        ],
+        "sourceSHA": "ad2a586a6951005e1be874011a76f69a2abae27cc136449a408dd1f1c2c0c417",
+        "targetSHA": "e7dab5fa5169ec6d6f63cae4e692441aae806247b0edb3135bd257a41d65a491",
+        "sourcePagePixelBox": [
+          321,
+          223,
+          346,
+          240
+        ],
+        "sourcePageCropRGBSHA": "f0d9d65570a9ce1dd4835a505b95f3e01ff9bc83251a8b586f337a5a42363584",
+        "instructionText": "按下手動裝載（MAN LOAD）",
+        "instructionSHA": "8af3cdefbf6f937f4e20631e6a471c201568d2be8ce11880687bff54eb088a8c",
+        "targetRegion": {
+          "role": "source-verified-ui-control",
+          "observedValue": "MAN LOAD",
+          "sourceAssetSHA": "e8761117686e1e2e0d7dbf21eeb8a7e934cd43235aa544029fcc41f59ca06cb9",
+          "rowHeaderSource": "MAN LOAD",
+          "rowHeaderSourceCropSHA": "5f448a7bb9bf333d80f382e3fc06e722813d3d58127833d6c38e25cd8198138a",
+          "rowHeaderSourceBox": [
+            0,
+            0,
+            30,
+            20
+          ],
+          "sourceBox": [
+            0,
+            0,
+            30,
+            20
+          ],
+          "sourceCropRGBSHA": "5f448a7bb9bf333d80f382e3fc06e722813d3d58127833d6c38e25cd8198138a",
+          "rect": [
+            0.3460134119281046,
+            0.18597165505050495,
+            0.02625470637254904,
+            0.013525013383838429
+          ],
+          "sourcePagePixelBox": [
+            321,
+            223,
+            346,
+            240
+          ],
+          "sourcePageCropRGBSHA": "f0d9d65570a9ce1dd4835a505b95f3e01ff9bc83251a8b586f337a5a42363584"
+        }
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        321,
+        223,
+        346,
+        240
+      ],
+      "cropRGBSHA": "f0d9d65570a9ce1dd4835a505b95f3e01ff9bc83251a8b586f337a5a42363584",
+      "teachingIcon": true,
+      "evidenceSHA": "9b439dfda56a4fe5426d75bb89cc697638e991cecb1f474f6296291dfec103fe"
+    },
+    {
+      "sourceId": "yale-kla-p7",
+      "edition": "74d40a3588a7d5680a89357920155c187bb904dede174113593b8ba2abbe0a7c",
+      "page": 5,
+      "nativeSourceSHA": "91505c0c85cd8702412cb237980af1903964504e2c53f72a8aa8e5eced5085b2",
+      "sourceInventorySHA": "a487124c52f96174622a969c81964cece87e3a7e04ae9896098c34cf606910a3",
+      "sourceGeometrySHA": "03894a167c7a854188a3069bcf9e535beb5ead540e57d50796ab6a138d5f76f9",
+      "originalPageSHA": "af1bc5d817df4409699771f8bd8ca1b8946db5644ca47dd15a4f1e55c8090d79",
+      "ownerSourceSHA": "18a7262a33241ee957411481ed11258073414affee77cf97e0f87fba9c69d2d2",
+      "number": "5.",
+      "action": {
+        "ordinal": 12,
+        "sourceSHA": "18a7262a33241ee957411481ed11258073414affee77cf97e0f87fba9c69d2d2",
+        "targetSHA": "0fe393dd33d379571cbde4a68a6f6a245660fef86a2665a908ebbec4f8fd0140",
+        "evidenceSHA": "5f0d996fa2315f46a2d76a367fbe209885ce6984bafeaf931b071736011eddbd"
+      },
+      "observationSHA": "f49ccc3cd02ce4ac279d33f33ad89f28ed430e2ec2f01aa68b51fbc3b64e55bd",
+      "sourceCaption": "原廠 FOCUS 按鈕；對焦後確認探針高度。",
+      "schema": "exact-current-original-ui-context-v1",
+      "operatorIndex": 523,
+      "assetSHA": "d31115bb7039bfc32b021929241cc3f6921ceebd5851a0fb9766f803bc0dac53",
+      "decodedRGBASHA": "ddf4211555e85250dea7ccc6b05d5205cade5e535b3b68fbea3199e93007e8bf",
+      "sourceAssetDimensions": [
+        35,
+        24
+      ],
+      "rect": [
+        0.310501372875817,
+        0.20430131401515153,
+        0.029107050163398714,
+        0.015422866161616202
+      ],
+      "visibleLabel": {
+        "source": "FOCUS",
+        "target": "對焦",
+        "sourceBox": [
+          0,
+          0,
+          35,
+          24
+        ],
+        "sourceCropSHA": "b22ec6727944f4e1cf123c39b386972caba1c065fe146facdcbfb4505207a01c",
+        "rect": [
+          0.310501372875817,
+          0.20430131401515153,
+          0.029107050163398714,
+          0.015422866161616202
+        ],
+        "sourceSHA": "2bd0456df824d7ea43c7df8cadabca2de33056d4feb73e635f11a33f6a09bf8f",
+        "targetSHA": "37532963773a5a48a3812501a8dac8f373a3dab9eb30f2853fe99466eaa9e66a",
+        "sourcePagePixelBox": [
+          288,
+          245,
+          316,
+          264
+        ],
+        "sourcePageCropRGBSHA": "f89e54aed0115222ae5e19546667060ba1a9cba9feea0dd8fcefdfd147feb4fe",
+        "instructionText": "按下對焦（Focus）",
+        "instructionSHA": "add7ffe8a9e493f5da62e839277c3b6836b0781df2d7f5f1a1f55533a7af9cf9",
+        "targetRegion": {
+          "role": "source-verified-ui-control",
+          "observedValue": "FOCUS",
+          "sourceAssetSHA": "d31115bb7039bfc32b021929241cc3f6921ceebd5851a0fb9766f803bc0dac53",
+          "rowHeaderSource": "FOCUS",
+          "rowHeaderSourceCropSHA": "b22ec6727944f4e1cf123c39b386972caba1c065fe146facdcbfb4505207a01c",
+          "rowHeaderSourceBox": [
+            0,
+            0,
+            35,
+            24
+          ],
+          "sourceBox": [
+            0,
+            0,
+            35,
+            24
+          ],
+          "sourceCropRGBSHA": "b22ec6727944f4e1cf123c39b386972caba1c065fe146facdcbfb4505207a01c",
+          "rect": [
+            0.310501372875817,
+            0.20430131401515153,
+            0.029107050163398714,
+            0.015422866161616202
+          ],
+          "sourcePagePixelBox": [
+            288,
+            245,
+            316,
+            264
+          ],
+          "sourcePageCropRGBSHA": "f89e54aed0115222ae5e19546667060ba1a9cba9feea0dd8fcefdfd147feb4fe"
+        }
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        288,
+        245,
+        316,
+        264
+      ],
+      "cropRGBSHA": "f89e54aed0115222ae5e19546667060ba1a9cba9feea0dd8fcefdfd147feb4fe",
+      "teachingIcon": true,
+      "evidenceSHA": "54cb0b0268d4948a3dd7152917bf887a07723fee1b9484579f063ef27eae7417"
+    },
+    {
+      "sourceId": "yale-kla-p7",
+      "edition": "74d40a3588a7d5680a89357920155c187bb904dede174113593b8ba2abbe0a7c",
+      "page": 6,
+      "nativeSourceSHA": "04755a922087047aa98f75900fd26998339dc81b863d363748486d442bd444a8",
+      "sourceInventorySHA": "cf836b376a0dedae49971b6b238cc30763874189b4904cf36b77362b8f4679b9",
+      "sourceGeometrySHA": "3f51bbd80769ff6d677eb349598cfa3440630910b2b1bbe0df71a8f85fa1ef40",
+      "originalPageSHA": "7d1867ac1e719a27259805337af31d0db3879813c07a435280f0d177f7b14f6e",
+      "ownerSourceSHA": "708a9467458c82c8c97eff5d0d96d34bb01d9d4e800cd327777d19e6ba25dea4",
+      "number": "2.",
+      "action": {
+        "ordinal": 13,
+        "sourceSHA": "708a9467458c82c8c97eff5d0d96d34bb01d9d4e800cd327777d19e6ba25dea4",
+        "targetSHA": "8b4111389dd9f938e1648f5e5df01c90ba31ae2989e465bab5120b988ecd8901",
+        "evidenceSHA": "3ebea82f6a65843ad51e138fe560514f22628b2ccc310a6137bbc9b82d7b81eb"
+      },
+      "observationSHA": "bd3c8797269c75ac049ecd34d01ed77abe120cceef26a0f982438eb96a213d1b",
+      "sourceCaption": "原廠 START 按鈕；從配方編輯器或 XY 畫面開始掃描。",
+      "schema": "exact-current-original-ui-context-v1",
+      "operatorIndex": 495,
+      "assetSHA": "dd77bc5da5276f837765b026e52fa3ee61ac639b334c04bfbb1ffbfb8d811f7b",
+      "decodedRGBASHA": "d5b0ea0ec5854b98f91707c8b37e8cfdc3c8618a49156627988a0d68c6638fb8",
+      "sourceAssetDimensions": [
+        39,
+        22
+      ],
+      "rect": [
+        0.39130950130718956,
+        0.5621282404040404,
+        0.04779411388888893,
+        0.020833331691919182
+      ],
+      "visibleLabel": {
+        "source": "START",
+        "target": "開始",
+        "sourceBox": [
+          0,
+          0,
+          39,
+          22
+        ],
+        "sourceCropSHA": "d18770c3d7c86b56541ff16f978412bad270fa8153d902d44e5aed12ff556bcd",
+        "rect": [
+          0.39130950130718956,
+          0.5621282404040404,
+          0.04779411388888893,
+          0.020833331691919182
+        ],
+        "sourceSHA": "39f17ec6ebcf3cec37a06d85dc61882be3898d7573f284b7b41222087b6b6a2c",
+        "targetSHA": "cc147e162c82bbc775c9739d2d5e4b9874e0f65cdba7adf92470808753ccba2d",
+        "sourcePagePixelBox": [
+          363,
+          674,
+          408,
+          700
+        ],
+        "sourcePageCropRGBSHA": "e52e1265a609d27b3b87f9219f15577670765bdf6673bfed56a45aaf8ccb1a41",
+        "instructionText": "按下開始（Start）按鈕",
+        "instructionSHA": "54794008a535e1a950ad013cefb19ccf4be3cbc7d7405b568f70f4d335caff47",
+        "targetRegion": {
+          "role": "source-verified-ui-control",
+          "observedValue": "START",
+          "sourceAssetSHA": "dd77bc5da5276f837765b026e52fa3ee61ac639b334c04bfbb1ffbfb8d811f7b",
+          "rowHeaderSource": "START",
+          "rowHeaderSourceCropSHA": "d18770c3d7c86b56541ff16f978412bad270fa8153d902d44e5aed12ff556bcd",
+          "rowHeaderSourceBox": [
+            0,
+            0,
+            39,
+            22
+          ],
+          "sourceBox": [
+            0,
+            0,
+            39,
+            22
+          ],
+          "sourceCropRGBSHA": "d18770c3d7c86b56541ff16f978412bad270fa8153d902d44e5aed12ff556bcd",
+          "rect": [
+            0.39130950130718956,
+            0.5621282404040404,
+            0.04779411388888893,
+            0.020833331691919182
+          ],
+          "sourcePagePixelBox": [
+            363,
+            674,
+            408,
+            700
+          ],
+          "sourcePageCropRGBSHA": "e52e1265a609d27b3b87f9219f15577670765bdf6673bfed56a45aaf8ccb1a41"
+        }
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        363,
+        674,
+        408,
+        700
+      ],
+      "cropRGBSHA": "e52e1265a609d27b3b87f9219f15577670765bdf6673bfed56a45aaf8ccb1a41",
+      "teachingIcon": true,
+      "evidenceSHA": "5ddfa2c59612bf32b30ca207c69e304867e3757c37b71e825567db9280d6bc89"
     }
   ]
 }

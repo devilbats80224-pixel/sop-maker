@@ -822,7 +822,12 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
   let currentCatalogue=null;const steps=[],groups=new Map(doc.steps.filter(s=>s.sourceManual?.kind==='procedure').map(s=>[s.id,s.groupId||'teaching-'+s.id])),nativeByAsset=new Map(doc.steps.flatMap(s=>(s.sourceManual?.teachingNative||[]).map(n=>[n.assetSHA,n])));for(const s of doc.steps){const a=s.sourceManual;if(!a){steps.push(s);continue;}
    if(a.kind==='procedure'){
     if(s.marks.some(m=>m.observed?.source!=='manual-pdf-source-reference')){steps.push(s);continue;}
-    const mark=s.marks.find(m=>C.annotationHasText(m)),action=mark?C.annotationActionText(s.marks,s.marks.indexOf(mark)):'';const note=C.sourceProcedurePresentationNote(s)||'',prefix=/^原廠手冊第 \d+ 頁 · [^\n]+（非現場操作證明）\n?/u,rest=note.replace(prefix,'').trim(),title=s.title.replace(/^([^·]+ · )/u,'').replace(/原文步驟/u,'步驟');
+    const mark=s.marks.find(m=>C.annotationHasText(m));let action=mark?C.annotationActionText(s.marks,s.marks.indexOf(mark)):'';
+    // An original inline button picture splits adjacent native text runs. In
+    // teaching output only, suppress the empty printed image placeholder after
+    // an already named control; the original text/source and user edits stay.
+    if(mark&&doc.steps.some(q=>q.sourceManual?.kind==='procedure-photo'&&q.sourceManual.procedureStepId===s.id&&q.sourceManual.uiContext===true&&q.sourceManual.ownerSourceSHA===a.ownerSourceSHA&&q.marks.some(m=>m.observed?.sourceAssetSHA))&&mark.observed?.manualGeometry===C.teachingSnapshot(mark))action=action.replace(/）\s*（\s*）/gu,'）');
+    const note=C.sourceProcedurePresentationNote(s)||'',prefix=/^原廠手冊第 \d+ 頁 · [^\n]+（非現場操作證明）\n?/u,rest=note.replace(prefix,'').trim(),title=s.title.replace(/^([^·]+ · )/u,'').replace(/原文步驟/u,'步驟');
     const {data,sha,w,h,sourceRowPanel,...body}=s;steps.push({...body,groupId:groups.get(s.id),kind:'text',title,note:[action,rest].filter(Boolean).join('\n'),marks:[],sourceManual:{...a,teachingAction:action,teachingCitation:'原廠手冊第 '+a.page+' 頁',teachingOnly:true}});continue;
    }
    if(a.kind==='procedure-photo'&&s.kind!=='text'){
