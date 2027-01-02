@@ -4688,5 +4688,2470 @@
       "sourceOnly": true,
       "operationAuthority": false
     }
+  ],
+  "reviewedFigureScopes": [
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 4,
+      "nativeSourceSHA": "c913e214d676c71bdeb020aae5d888f63990fdd7a4964f81c83ad670b9a82224",
+      "originalPageSHA": "ce6b7ff17ecc01b424a3625c49542b961675a6be42dc310bd35781717a16f926",
+      "ownerSourceSHA": "4f47bbe8198b05880409b72ee6a9b26592d1b2380f286b2008b1622389a2587c",
+      "number": 3,
+      "previousRows": [
+        4,
+        5,
+        6
+      ],
+      "previousRect": [
+        0.08568627450980393,
+        0.09606060606060607,
+        0.8289885211681555,
+        0.06666666666666671
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 4,
+          "sourceSHA": "4f47bbe8198b05880409b72ee6a9b26592d1b2380f286b2008b1622389a2587c",
+          "targetSHA": "1669f70de9a61a7ab136d86e381c818490a37670eefcdcf4a98257ecb32cd82a",
+          "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+          "rect": [
+            0.09568627450980392,
+            0.10606060606060606,
+            0.07194391862745099,
+            0.01393939393939389
+          ]
+        },
+        {
+          "ordinal": 5,
+          "sourceSHA": "3f6ec757b52b5be4c9aebba959516eedd093ba3b85f32f23e55e1b731cd49043",
+          "targetSHA": "97e913c8e2c840d0b3350358d9239eb7168a3f5f8e847556554704f409357572",
+          "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+          "rect": [
+            0.19137254901960785,
+            0.10606060606060606,
+            0.7133022466583515,
+            0.03030303030303029
+          ]
+        },
+        {
+          "ordinal": 6,
+          "sourceSHA": "e980b7b6f5a27cc0624b367b491f2ebc384962c2f6b0dee9b5e78c1051c1dec8",
+          "targetSHA": "3a0a5f29711581eb5b500024dec7bf6dbcf53979b128adc84461b0a2605b4ae8",
+          "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+          "rect": [
+            0.19137254901960785,
+            0.13878787878787888,
+            0.38360053542016337,
+            0.01393939393939389
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.10606060606060606,
+        0.8089885211681554,
+        0.046666666666666703
+      ],
+      "foreign": [],
+      "ownCaptionRows": [
+        {
+          "ordinal": 12,
+          "sourceSHA": "178ae19c5dd223f4c210848c56383ba178d6e11a5f9fa9884a938ecff4c75e32",
+          "targetSHA": "084f3b0ab3015fb1629913f4f776f749cee25f0003d6ce67bce9ada99c9efb74",
+          "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+          "rect": [
+            0.18509803921568627,
+            0.28272727272727266,
+            0.2296680463771177,
+            0.042424242424242475
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "figure": "8",
+          "caption": {
+            "ordinal": 12,
+            "sourceSHA": "178ae19c5dd223f4c210848c56383ba178d6e11a5f9fa9884a938ecff4c75e32",
+            "targetSHA": "084f3b0ab3015fb1629913f4f776f749cee25f0003d6ce67bce9ada99c9efb74",
+            "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+            "rect": [
+              0.18509803921568627,
+              0.28272727272727266,
+              0.2296680463771177,
+              0.042424242424242475
+            ]
+          },
+          "rect": [
+            0.18509803921568627,
+            0.1815151515151515,
+            0.6313725490196079,
+            0.16848484848484854
+          ],
+          "assets": [
+            {
+              "assetSHA": "61acfa0c6a3ed6bc07e116e64d4969a554fb16828f7f91c04274c3bd6be5a58e",
+              "decodedRGBASHA": "3f11a792ced5f4108ac2a71ca82aac425cd684b5792ad75a22f2f14fc166e5c5",
+              "operatorIndex": 56,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "61acfa0c6a3ed6bc07e116e64d4969a554fb16828f7f91c04274c3bd6be5a58e",
+              "observationSHA": "00e2657d8c45eb33fc244ae9fdd67c93360f9a77b922d4ccf9d95c56750d756c",
+              "sourceRect": [
+                0.5564705882352942,
+                0.1815151515151515,
+                0.26,
+                0.16848484848484854
+              ],
+              "label": "8"
+            }
+          ],
+          "assetSHA": "ce6b7ff17ecc01b424a3625c49542b961675a6be42dc310bd35781717a16f926"
+        }
+      ],
+      "missing": [],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 5,
+        "pngSHA": "c2f27378bdc97dd87268b4cd68e0780b8aaa5eb27c8e06e4bd5759c5978834d4",
+        "nativeXMLSHA": "d3a9da85d92940b032ae683549c6c19cb0d296a24676546d5e218774b662146f"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "22cb787d071817f22e2dae710437972c8b801195c3876443e5524fe3572b4c49"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 4,
+      "nativeSourceSHA": "c913e214d676c71bdeb020aae5d888f63990fdd7a4964f81c83ad670b9a82224",
+      "originalPageSHA": "ce6b7ff17ecc01b424a3625c49542b961675a6be42dc310bd35781717a16f926",
+      "ownerSourceSHA": "3ead1405345a7e2c65b10dc49c54bfc3c2c7c5d76d3d84da4ee867a05f113315",
+      "number": 4,
+      "previousRows": [
+        7,
+        8
+      ],
+      "previousRect": [
+        0.09568627450980392,
+        0.3842424242424242,
+        0.8090903932349607,
+        0.03030303030303033
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 7,
+          "sourceSHA": "3ead1405345a7e2c65b10dc49c54bfc3c2c7c5d76d3d84da4ee867a05f113315",
+          "targetSHA": "7676276ed5cbf099ea0e5b19828203c3f1b3b6050f9b1fa23381609342e527a5",
+          "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+          "rect": [
+            0.09568627450980392,
+            0.3842424242424242,
+            0.07194391862745099,
+            0.013939393939393974
+          ]
+        },
+        {
+          "ordinal": 8,
+          "sourceSHA": "58b366c5c5584d6df9c139c7a49503a13ca41da3e6a7d0b8bd24817c48a296fa",
+          "targetSHA": "cf220b2f4e41ca66be2314f0859a144d8426b23bf1e7ebfbfef7e6ad6f4f0cb3",
+          "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+          "rect": [
+            0.19137254901960785,
+            0.3842424242424242,
+            0.7134041187251567,
+            0.03030303030303033
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.3842424242424242,
+        0.8090903932349607,
+        0.03030303030303033
+      ],
+      "foreign": [],
+      "ownCaptionRows": [
+        {
+          "ordinal": 13,
+          "sourceSHA": "b41d1d5f6a4af901cfd763c0a467f1270e0fa9119ea5949ac01bf8ff56cf5a28",
+          "targetSHA": "6eb62fc2e980a2f6c695bdb674827723c8a4292b6b6fdbd55fe272e9d02da15e",
+          "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+          "rect": [
+            0.5498039215686275,
+            0.626969696969697,
+            0.28639501691172875,
+            0.027272727272727337
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "figure": "9",
+          "caption": {
+            "ordinal": 13,
+            "sourceSHA": "b41d1d5f6a4af901cfd763c0a467f1270e0fa9119ea5949ac01bf8ff56cf5a28",
+            "targetSHA": "6eb62fc2e980a2f6c695bdb674827723c8a4292b6b6fdbd55fe272e9d02da15e",
+            "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+            "rect": [
+              0.5498039215686275,
+              0.626969696969697,
+              0.28639501691172875,
+              0.027272727272727337
+            ]
+          },
+          "rect": [
+            0.17254901960784313,
+            0.43727272727272726,
+            0.6658823529411764,
+            0.21696969696969703
+          ],
+          "assets": [
+            {
+              "assetSHA": "8f91cea4e637d52b7c0633b95d50a5d4b411c5b871936ae8d2b5bde2fea50c43",
+              "decodedRGBASHA": "67bb6c852f21b9d816d897451c5128e16ee3f353bfadb6192f449757b3aea899",
+              "operatorIndex": 70,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "8f91cea4e637d52b7c0633b95d50a5d4b411c5b871936ae8d2b5bde2fea50c43",
+              "observationSHA": "c06ff88c3d799b5e04ac33b09fc42c0ae61bad67e49c8ff23efff3db4ee2ada1",
+              "sourceRect": [
+                0.17254901960784313,
+                0.44787878787878793,
+                0.25960784313725493,
+                0.16848484848484852
+              ],
+              "label": "9（全景）"
+            },
+            {
+              "assetSHA": "93ab31ea7eddfb3e04659f21758cc4bbcd38411c2572ebe6cdbd7d6e0eae75ea",
+              "decodedRGBASHA": "4ae3bbab78cc938ce2ddefcd28b14e8119510325b5cf1ab6b2d6f3ac5b4751a8",
+              "operatorIndex": 84,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "93ab31ea7eddfb3e04659f21758cc4bbcd38411c2572ebe6cdbd7d6e0eae75ea",
+              "observationSHA": "898cd6855a9a35e9f7fc13d38b715c36caeeb9014257e6434333e5870ace2baf",
+              "sourceRect": [
+                0.5564705882352942,
+                0.43727272727272726,
+                0.2819607843137254,
+                0.14787878787878794
+              ],
+              "label": "9（近景）"
+            }
+          ],
+          "assetSHA": "ce6b7ff17ecc01b424a3625c49542b961675a6be42dc310bd35781717a16f926"
+        }
+      ],
+      "missing": [],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 6,
+        "pngSHA": "abd662195a5793126b1759070e3413f9a99c933fac41a11ff349b6c039c1699e",
+        "nativeXMLSHA": "023cf997ebeab312365887ce062600f5950e6884c831e176ee446243701d63ee"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "2b8c807c0a605663f13fc8777d2cd86459b8a5f3361a73b047ca14379580fe39"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 4,
+      "nativeSourceSHA": "c913e214d676c71bdeb020aae5d888f63990fdd7a4964f81c83ad670b9a82224",
+      "originalPageSHA": "ce6b7ff17ecc01b424a3625c49542b961675a6be42dc310bd35781717a16f926",
+      "ownerSourceSHA": "e8703e3b527f4acc320594518548584da02e76c37e2cbdc56b0557849d33e6d0",
+      "number": 5,
+      "previousRows": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "previousRect": [
+        0.08568627450980393,
+        0.27272727272727265,
+        0.8286346266963354,
+        0.6303030303030304
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 9,
+          "sourceSHA": "e8703e3b527f4acc320594518548584da02e76c37e2cbdc56b0557849d33e6d0",
+          "targetSHA": "7e86ec28fbb43ae4d244e8d20e37e3ce709a1e94956e1063cafa1b52b77c7a9b",
+          "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+          "rect": [
+            0.09568627450980392,
+            0.6948484848484849,
+            0.07194391862745099,
+            0.013939393939393918
+          ]
+        },
+        {
+          "ordinal": 10,
+          "sourceSHA": "9e7bc83402ced814c4d626191e31bd7b2413b6802bb325c8b561d72e9ede56b5",
+          "targetSHA": "5754f6eb94a6fbe9e11a0324ebfc7aa4666c74b091418ff34cb86edc6417db1a",
+          "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+          "rect": [
+            0.19137254901960785,
+            0.6948484848484849,
+            0.7129483521865314,
+            0.030303030303030165
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.6948484848484849,
+        0.8086346266963353,
+        0.030303030303030165
+      ],
+      "foreign": [
+        {
+          "ordinal": 12,
+          "sourceSHA": "178ae19c5dd223f4c210848c56383ba178d6e11a5f9fa9884a938ecff4c75e32",
+          "targetSHA": "084f3b0ab3015fb1629913f4f776f749cee25f0003d6ce67bce9ada99c9efb74",
+          "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+          "rect": [
+            0.18509803921568627,
+            0.28272727272727266,
+            0.2296680463771177,
+            0.042424242424242475
+          ]
+        },
+        {
+          "ordinal": 13,
+          "sourceSHA": "b41d1d5f6a4af901cfd763c0a467f1270e0fa9119ea5949ac01bf8ff56cf5a28",
+          "targetSHA": "6eb62fc2e980a2f6c695bdb674827723c8a4292b6b6fdbd55fe272e9d02da15e",
+          "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+          "rect": [
+            0.5498039215686275,
+            0.626969696969697,
+            0.28639501691172875,
+            0.027272727272727337
+          ]
+        }
+      ],
+      "ownCaptionRows": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "a2684949a760a45ea6345536382abe6f8492fe624c376d43e350912aedf88022",
+          "targetSHA": "e28da98c054b66f92d93bcfc0bc1f2a339ddbf8b8d0d90fa997f00b984a0d06f",
+          "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+          "rect": [
+            0.39372549019607844,
+            0.7712121212121211,
+            0.19292519043203432,
+            0.027272727272727337
+          ]
+        },
+        {
+          "ordinal": 14,
+          "sourceSHA": "bd78a978d80a52d269c3d22710b1c97f73586c6b1c4ac931456acac69630468a",
+          "targetSHA": "ba227893d64260ef4cf3a902b082015aaee258ca6e81cad4904dc16433f07a16",
+          "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+          "rect": [
+            0.39372549019607844,
+            0.8651515151515152,
+            0.1761985169112535,
+            0.027878787878787725
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "figure": "10",
+          "caption": {
+            "ordinal": 11,
+            "sourceSHA": "a2684949a760a45ea6345536382abe6f8492fe624c376d43e350912aedf88022",
+            "targetSHA": "e28da98c054b66f92d93bcfc0bc1f2a339ddbf8b8d0d90fa997f00b984a0d06f",
+            "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+            "rect": [
+              0.39372549019607844,
+              0.7712121212121211,
+              0.19292519043203432,
+              0.027272727272727337
+            ]
+          },
+          "rect": [
+            0.10196078431372549,
+            0.7557575757575757,
+            0.26,
+            0.16848484848484846
+          ],
+          "assets": [
+            {
+              "assetSHA": "88a12ae5838541e158e56b95e5aaf07b7a0861f6b6e1ae03564ec87553cdb8a0",
+              "decodedRGBASHA": "a43459a01906c39c98eb958ca5c1ff29bb4e26b683fdb01246b83b7393234176",
+              "operatorIndex": 98,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "88a12ae5838541e158e56b95e5aaf07b7a0861f6b6e1ae03564ec87553cdb8a0",
+              "observationSHA": "8126e591558198dfee451d53fd31ffffb2b0848c7188a0fc9e31923c20e915ac",
+              "sourceRect": [
+                0.10196078431372549,
+                0.7557575757575757,
+                0.26,
+                0.16848484848484846
+              ],
+              "label": "10"
+            }
+          ],
+          "assetSHA": "88a12ae5838541e158e56b95e5aaf07b7a0861f6b6e1ae03564ec87553cdb8a0"
+        },
+        {
+          "figure": "11",
+          "caption": {
+            "ordinal": 14,
+            "sourceSHA": "bd78a978d80a52d269c3d22710b1c97f73586c6b1c4ac931456acac69630468a",
+            "targetSHA": "ba227893d64260ef4cf3a902b082015aaee258ca6e81cad4904dc16433f07a16",
+            "evidenceSHA": "7d9c79bc628e3367aade3f782f54e0e60781490a080b474d8683b7a721931951",
+            "rect": [
+              0.39372549019607844,
+              0.8651515151515152,
+              0.1761985169112535,
+              0.027878787878787725
+            ]
+          },
+          "rect": [
+            0.6305882352941177,
+            0.75,
+            0.2599999999999999,
+            0.16848484848484857
+          ],
+          "assets": [
+            {
+              "assetSHA": "704048baa113b3255b09c91496541e976e90e6767d6ff13cfa13e36cae76d0e5",
+              "decodedRGBASHA": "ac276b7de28cdb8ad1990756d4d90723cab7917d66f1f744c341c3c9da4a9bf2",
+              "operatorIndex": 112,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "704048baa113b3255b09c91496541e976e90e6767d6ff13cfa13e36cae76d0e5",
+              "observationSHA": "6165eb1e1dd6b67dffe3991f69d63d15ba9137c9157de7c5ccd217b5fc0b29ab",
+              "sourceRect": [
+                0.6305882352941177,
+                0.75,
+                0.2599999999999999,
+                0.16848484848484857
+              ],
+              "label": "11"
+            }
+          ],
+          "assetSHA": "704048baa113b3255b09c91496541e976e90e6767d6ff13cfa13e36cae76d0e5"
+        }
+      ],
+      "missing": [],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 7,
+        "pngSHA": "085cc97f8212c933968d6ced4ddfe95607f16070132592d16e761b0f6b556cde",
+        "nativeXMLSHA": "e014170a1ed2b82ec7b41ce859ca4d2b78c65c40bd0f417fa2bf9f2a25fa0fae"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "cf7dab09008600261d1fd6e891b34672d0cb7ce5174eefb97a0c54dd3f6468b0"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 5,
+      "nativeSourceSHA": "8b1bbcad822d4dc26e4bd58340d20011de847942c14644e294b8f07b19ba116f",
+      "originalPageSHA": "1ac6dcc0e35fbafabddec8e9541a64da82ec70ee677a82ef532c13143888139a",
+      "ownerSourceSHA": "7fdd1c091a9943008899e67dd1d806f3b96a3cc1d648eb05fd26638c1060d517",
+      "number": 6,
+      "previousRows": [
+        4,
+        5
+      ],
+      "previousRect": [
+        0.09568627450980392,
+        0.10606060606060606,
+        0.7589446370864033,
+        0.01393939393939389
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 4,
+          "sourceSHA": "7fdd1c091a9943008899e67dd1d806f3b96a3cc1d648eb05fd26638c1060d517",
+          "targetSHA": "c42c69b524f49d3e1168792244abc6f2b691f3a5c08306d6f6e2d520bc3e2d6d",
+          "evidenceSHA": "f35b9cfb6778b4571775cc425a4fe22ca19beb47a15f912038c599fcee73c5ed",
+          "rect": [
+            0.09568627450980392,
+            0.10606060606060606,
+            0.07194391862745099,
+            0.01393939393939389
+          ]
+        },
+        {
+          "ordinal": 5,
+          "sourceSHA": "d19c167e65b19c3d7db3005ede11842296d3fc6f79ba2b36a01e4b32d7563cef",
+          "targetSHA": "a6adaad7e836f724b992660303395e8c04a7cb817e15f7df94e5f606d2c2c2b6",
+          "evidenceSHA": "f35b9cfb6778b4571775cc425a4fe22ca19beb47a15f912038c599fcee73c5ed",
+          "rect": [
+            0.19137254901960785,
+            0.10606060606060606,
+            0.6632583625765993,
+            0.01393939393939389
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.10606060606060606,
+        0.7589446370864033,
+        0.01393939393939389
+      ],
+      "foreign": [],
+      "ownCaptionRows": [
+        {
+          "ordinal": 13,
+          "sourceSHA": "829a27b6b2efc4f008c0afd61b752496223ffc686adf1745db6c923b76b434f5",
+          "targetSHA": "b4c54c7b52067b75e29d68546f743a9744b6eeffa4c54129e9356a7bb9afb335",
+          "evidenceSHA": "f35b9cfb6778b4571775cc425a4fe22ca19beb47a15f912038c599fcee73c5ed",
+          "rect": [
+            0.21019607843137253,
+            0.2512121212121211,
+            0.19840002558643968,
+            0.027878787878787947
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "figure": "12",
+          "caption": {
+            "ordinal": 13,
+            "sourceSHA": "829a27b6b2efc4f008c0afd61b752496223ffc686adf1745db6c923b76b434f5",
+            "targetSHA": "b4c54c7b52067b75e29d68546f743a9744b6eeffa4c54129e9356a7bb9afb335",
+            "evidenceSHA": "f35b9cfb6778b4571775cc425a4fe22ca19beb47a15f912038c599fcee73c5ed",
+            "rect": [
+              0.21019607843137253,
+              0.2512121212121211,
+              0.19840002558643968,
+              0.027878787878787947
+            ]
+          },
+          "rect": [
+            0.21019607843137253,
+            0.14999999999999994,
+            0.6274509803921569,
+            0.16787878787878793
+          ],
+          "assets": [
+            {
+              "assetSHA": "dfb8cec2060f9ab3da031b329b132debfd61f79285fd2dac5a405021e6e8615f",
+              "decodedRGBASHA": "db8687d6221e8cee70e97f449e3f2df25ec5b408f945581104c207dbc887e051",
+              "operatorIndex": 56,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "dfb8cec2060f9ab3da031b329b132debfd61f79285fd2dac5a405021e6e8615f",
+              "observationSHA": "eadf0eebd354e30e82841830eb8cc82c5c9c10a9d8dccd4a1270fceb0712de87",
+              "sourceRect": [
+                0.5654901960784313,
+                0.14999999999999994,
+                0.2721568627450981,
+                0.16787878787878793
+              ],
+              "label": "12"
+            }
+          ],
+          "assetSHA": "1ac6dcc0e35fbafabddec8e9541a64da82ec70ee677a82ef532c13143888139a"
+        }
+      ],
+      "missing": [],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 8,
+        "pngSHA": "ddd619877abd82f69a21779ef637aa611159924dbf8435b8cf2ab25084204926",
+        "nativeXMLSHA": "2a6f101b2744859f8a48333159dfd951b2a98f1273ee01a10810b73a311e1088"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "2a32bcfd4c809035efcb5545d61a196ef418573cbb1bcb8c8bb7db9e8f075eb3"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 5,
+      "nativeSourceSHA": "8b1bbcad822d4dc26e4bd58340d20011de847942c14644e294b8f07b19ba116f",
+      "originalPageSHA": "1ac6dcc0e35fbafabddec8e9541a64da82ec70ee677a82ef532c13143888139a",
+      "ownerSourceSHA": "014297996a3b938e517499db76e49e183bc7f5be385ac1da47a2055458a7ef98",
+      "number": 7,
+      "previousRows": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "previousRect": [
+        0.06333333333333334,
+        0.2412121212121211,
+        0.8704314618625294,
+        0.6645454545454548
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 6,
+          "sourceSHA": "014297996a3b938e517499db76e49e183bc7f5be385ac1da47a2055458a7ef98",
+          "targetSHA": "6181e4c55635a6569f7b1e631609ac52255d0d32af08730eef9bd731727edabe",
+          "evidenceSHA": "f35b9cfb6778b4571775cc425a4fe22ca19beb47a15f912038c599fcee73c5ed",
+          "rect": [
+            0.09568627450980392,
+            0.33606060606060617,
+            0.07194391862745099,
+            0.013939393939393863
+          ]
+        },
+        {
+          "ordinal": 7,
+          "sourceSHA": "dad4e9b0c8a9323e24c80a9bbb16f4bb8929bb274c7ad6f27c701025e505ca29",
+          "targetSHA": "34e1fa2392567cc7908f59ac53887e4e14cb5499943cfb4b8512c97b97014434",
+          "evidenceSHA": "f35b9cfb6778b4571775cc425a4fe22ca19beb47a15f912038c599fcee73c5ed",
+          "rect": [
+            0.19137254901960785,
+            0.33606060606060617,
+            0.7258514898930046,
+            0.030909090909090775
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.33606060606060617,
+        0.8215377644028086,
+        0.030909090909090775
+      ],
+      "foreign": [
+        {
+          "ordinal": 13,
+          "sourceSHA": "829a27b6b2efc4f008c0afd61b752496223ffc686adf1745db6c923b76b434f5",
+          "targetSHA": "b4c54c7b52067b75e29d68546f743a9744b6eeffa4c54129e9356a7bb9afb335",
+          "evidenceSHA": "f35b9cfb6778b4571775cc425a4fe22ca19beb47a15f912038c599fcee73c5ed",
+          "rect": [
+            0.21019607843137253,
+            0.2512121212121211,
+            0.19840002558643968,
+            0.027878787878787947
+          ]
+        },
+        {
+          "ordinal": 14,
+          "sourceSHA": "d527a3020e109fa72541ab8a69dacc6eca8758a2e4e8ea42f21c0c15aba468e2",
+          "targetSHA": "92f6d3ad8f0a787fe60c20dd59e467546e8df3ffde9b6df2519ea3fb276125e9",
+          "evidenceSHA": "f35b9cfb6778b4571775cc425a4fe22ca19beb47a15f912038c599fcee73c5ed",
+          "rect": [
+            0.372156862745098,
+            0.6612121212121213,
+            0.18820402797323038,
+            0.027575757575757476
+          ]
+        },
+        {
+          "ordinal": 8,
+          "sourceSHA": "b63f8c347436d4f0bd2d85bc27614d32bd1d698d7a49949bc4b3066945b855e1",
+          "targetSHA": "d04bec6d4d59e2300b20fefdb526f7e0b7bd5ca3a05a287826a258d9b7ab23da",
+          "evidenceSHA": "f35b9cfb6778b4571775cc425a4fe22ca19beb47a15f912038c599fcee73c5ed",
+          "rect": [
+            0.09568627450980392,
+            0.4036363636363636,
+            0.4225321539215686,
+            0.013939393939393974
+          ]
+        },
+        {
+          "ordinal": 9,
+          "sourceSHA": "d7bdf2251ffd45813a715ccb7041eb588b9eda6b8ebd83cecdedaf1ac3f5745a",
+          "targetSHA": "09fe2c62fb9aecef131583c89797c0b5b37e0c790c71a94c9ae2a1ec43521407",
+          "evidenceSHA": "f35b9cfb6778b4571775cc425a4fe22ca19beb47a15f912038c599fcee73c5ed",
+          "rect": [
+            0.41137254901960785,
+            0.7330303030303029,
+            0.18454330753146242,
+            0.01393939393939403
+          ]
+        },
+        {
+          "ordinal": 10,
+          "sourceSHA": "841cf905392d19e9a7841f9f6262b33467f9654af9ed45ddeab550912b3f69d0",
+          "targetSHA": "188917b23833c67073cbb468de720fc81ad7b378cdbecd6e4f0ffbfe9e88d924",
+          "evidenceSHA": "f35b9cfb6778b4571775cc425a4fe22ca19beb47a15f912038c599fcee73c5ed",
+          "rect": [
+            0.07333333333333333,
+            0.7657575757575757,
+            0.8504314618625294,
+            0.030303030303030387
+          ]
+        },
+        {
+          "ordinal": 11,
+          "sourceSHA": "47becabf54fe2998a21ae976dcfdc2859675f2108fa472d133fcef50c17c546e",
+          "targetSHA": "fce7219c8a260bad7559e57f0006f1bdbf9aeda033f7df07438785c6ed483bf7",
+          "evidenceSHA": "f35b9cfb6778b4571775cc425a4fe22ca19beb47a15f912038c599fcee73c5ed",
+          "rect": [
+            0.09568627450980392,
+            0.8157575757575758,
+            0.8136548054288707,
+            0.047575757575757494
+          ]
+        },
+        {
+          "ordinal": 12,
+          "sourceSHA": "bcf524c60b2b9855a0aafcc7af5a6e8898209aab59d622b52ae24e14084ebd5b",
+          "targetSHA": "90a741fff8e758b3052f85e48a4ecefce9c60f9bbee6078e2aa9f1f6b63afa83",
+          "evidenceSHA": "f35b9cfb6778b4571775cc425a4fe22ca19beb47a15f912038c599fcee73c5ed",
+          "rect": [
+            0.09568627450980392,
+            0.883030303030303,
+            0.7584709347783163,
+            0.01272727272727281
+          ]
+        }
+      ],
+      "ownCaptionRows": [],
+      "photos": [],
+      "missing": [],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 9,
+        "pngSHA": "97867b1d82213534086113a47be2344d75d761fa95549f3cc0dc32a525e54ad6",
+        "nativeXMLSHA": "e0347d645e14894b35df4695bf51a33582b16fef83719ef7a856fa37395d0952"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "136424920c55e80ec5eb2786fe79481251104b08770b7495d00a847877094906"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 7,
+      "nativeSourceSHA": "ef8f10f613a381cf4157faec4d1044cd80377c7f2813094d194cccc4e290e245",
+      "originalPageSHA": "12010212e6cb32a41bc8d007be95535874995a6d6076ee5d7ad8bec5eb7e83e0",
+      "ownerSourceSHA": "e8703e3b527f4acc320594518548584da02e76c37e2cbdc56b0557849d33e6d0",
+      "number": 5,
+      "previousRows": [
+        6,
+        7
+      ],
+      "previousRect": [
+        0.08568627450980393,
+        0.3415151515151515,
+        0.7428173718904773,
+        0.050303030303030294
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 6,
+          "sourceSHA": "e8703e3b527f4acc320594518548584da02e76c37e2cbdc56b0557849d33e6d0",
+          "targetSHA": "7e86ec28fbb43ae4d244e8d20e37e3ce709a1e94956e1063cafa1b52b77c7a9b",
+          "evidenceSHA": "c570772e16abbc093ae9dbe2c793d64d6de95652510236093275c81000694f0d",
+          "rect": [
+            0.09568627450980392,
+            0.3515151515151515,
+            0.07194391862745099,
+            0.013939393939393974
+          ]
+        },
+        {
+          "ordinal": 7,
+          "sourceSHA": "b53ce199597b5bb0b0bcf2f76f9e0dfd428a7ba5265a103e37ecf596cd28d2cc",
+          "targetSHA": "4002e08b1809749bf7afd2b29a78858241c5d8f24ea8ed95c1fb4f6fe6e19ef7",
+          "evidenceSHA": "c570772e16abbc093ae9dbe2c793d64d6de95652510236093275c81000694f0d",
+          "rect": [
+            0.19137254901960785,
+            0.3515151515151515,
+            0.6271310973806733,
+            0.030303030303030276
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.3515151515151515,
+        0.7228173718904772,
+        0.030303030303030276
+      ],
+      "foreign": [],
+      "ownCaptionRows": [
+        {
+          "ordinal": 13,
+          "sourceSHA": "f5041e2b8468bf714eeaed05c3cf1a7a2a71a19e250098842e69a03b4c9e0d4f",
+          "targetSHA": "df636532c77dee055605a1f3f84859b3c35f1f1d5bbe8e73bd0bc05afdb463d0",
+          "evidenceSHA": "c570772e16abbc093ae9dbe2c793d64d6de95652510236093275c81000694f0d",
+          "rect": [
+            0.5729411764705882,
+            0.4096969696969697,
+            0.22443440553500815,
+            0.042424242424242364
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "figure": "18",
+          "caption": {
+            "ordinal": 13,
+            "sourceSHA": "f5041e2b8468bf714eeaed05c3cf1a7a2a71a19e250098842e69a03b4c9e0d4f",
+            "targetSHA": "df636532c77dee055605a1f3f84859b3c35f1f1d5bbe8e73bd0bc05afdb463d0",
+            "evidenceSHA": "c570772e16abbc093ae9dbe2c793d64d6de95652510236093275c81000694f0d",
+            "rect": [
+              0.5729411764705882,
+              0.4096969696969697,
+              0.22443440553500815,
+              0.042424242424242364
+            ]
+          },
+          "rect": [
+            0.18235294117647058,
+            0.3954545454545455,
+            0.6150226408291257,
+            0.1527272727272727
+          ],
+          "assets": [
+            {
+              "assetSHA": "e77ef186ed369930691713718a5e4ed2c632614ae734ff77d3cc21051e8c8bef",
+              "decodedRGBASHA": "1f5f2e9ae8e6cb8a78873fc31f86d12cd62040f3413f31ca3eca718e0fbbdb30",
+              "operatorIndex": 70,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "e77ef186ed369930691713718a5e4ed2c632614ae734ff77d3cc21051e8c8bef",
+              "observationSHA": "2d9242b06d3b7f83b5b78cb14071be856fd5e9fe1cbe7d12369c3396f3b4763f",
+              "sourceRect": [
+                0.18235294117647058,
+                0.3954545454545455,
+                0.26431372549019616,
+                0.1527272727272727
+              ],
+              "label": "18"
+            }
+          ],
+          "assetSHA": "12010212e6cb32a41bc8d007be95535874995a6d6076ee5d7ad8bec5eb7e83e0"
+        }
+      ],
+      "missing": [],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 11,
+        "pngSHA": "0bc87e9c6450e8918739b6a0da69baa5918e40a3a71439cb83667c65a2763b85",
+        "nativeXMLSHA": "5819bbc2b4afde56f01935c54b55cf391a5a59a024c596c8956adb71e2894117"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "cac6350c8ae3e3ae4cc43695865702d2328cb1680c6b10c23f8ec809ce43b105"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 7,
+      "nativeSourceSHA": "ef8f10f613a381cf4157faec4d1044cd80377c7f2813094d194cccc4e290e245",
+      "originalPageSHA": "12010212e6cb32a41bc8d007be95535874995a6d6076ee5d7ad8bec5eb7e83e0",
+      "ownerSourceSHA": "7fdd1c091a9943008899e67dd1d806f3b96a3cc1d648eb05fd26638c1060d517",
+      "number": 6,
+      "previousRows": [
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "previousRect": [
+        0.08568627450980393,
+        0.17181818181818181,
+        0.8125899053384935,
+        0.74
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 8,
+          "sourceSHA": "7fdd1c091a9943008899e67dd1d806f3b96a3cc1d648eb05fd26638c1060d517",
+          "targetSHA": "c42c69b524f49d3e1168792244abc6f2b691f3a5c08306d6f6e2d520bc3e2d6d",
+          "evidenceSHA": "c570772e16abbc093ae9dbe2c793d64d6de95652510236093275c81000694f0d",
+          "rect": [
+            0.09568627450980392,
+            0.5803030303030302,
+            0.07194391862745099,
+            0.01393939393939403
+          ]
+        },
+        {
+          "ordinal": 9,
+          "sourceSHA": "444f8c0f570f51010a5743b05e9009a08207da097b9c047319b08586ab127b75",
+          "targetSHA": "c63f94b7a088875d59f3d610872eedd00e4fd97064626b2e28f78bc13ab97d58",
+          "evidenceSHA": "c570772e16abbc093ae9dbe2c793d64d6de95652510236093275c81000694f0d",
+          "rect": [
+            0.19137254901960785,
+            0.5803030303030302,
+            0.6969036308286896,
+            0.046666666666666745
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.5803030303030302,
+        0.7925899053384935,
+        0.046666666666666745
+      ],
+      "foreign": [
+        {
+          "ordinal": 13,
+          "sourceSHA": "f5041e2b8468bf714eeaed05c3cf1a7a2a71a19e250098842e69a03b4c9e0d4f",
+          "targetSHA": "df636532c77dee055605a1f3f84859b3c35f1f1d5bbe8e73bd0bc05afdb463d0",
+          "evidenceSHA": "c570772e16abbc093ae9dbe2c793d64d6de95652510236093275c81000694f0d",
+          "rect": [
+            0.5729411764705882,
+            0.4096969696969697,
+            0.22443440553500815,
+            0.042424242424242364
+          ]
+        }
+      ],
+      "ownCaptionRows": [
+        {
+          "ordinal": 14,
+          "sourceSHA": "7a1a975d98792014d154330eb1a27dea751f2dfe915fdb3aab615be23e0624ed",
+          "targetSHA": "7d68e2ae900778be60fa983953b476350b0392877dbafdc0dafdac8b47e0842c",
+          "evidenceSHA": "c570772e16abbc093ae9dbe2c793d64d6de95652510236093275c81000694f0d",
+          "rect": [
+            0.12431372549019608,
+            0.8742424242424243,
+            0.30090481793717494,
+            0.027575757575757587
+          ]
+        },
+        {
+          "ordinal": 15,
+          "sourceSHA": "e5c51a7d5f14bae70e42ad1d30828ad178e3dcabf5ae1bcaeaa29ed4dd854cf8",
+          "targetSHA": "4400214d79b7b8ddcc5b05b272f50200e66b5450f3794f6043561650d69753fa",
+          "evidenceSHA": "c570772e16abbc093ae9dbe2c793d64d6de95652510236093275c81000694f0d",
+          "rect": [
+            0.5533333333333333,
+            0.8742424242424243,
+            0.30037605251105903,
+            0.027575757575757587
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "figure": "19",
+          "caption": {
+            "ordinal": 14,
+            "sourceSHA": "7a1a975d98792014d154330eb1a27dea751f2dfe915fdb3aab615be23e0624ed",
+            "targetSHA": "7d68e2ae900778be60fa983953b476350b0392877dbafdc0dafdac8b47e0842c",
+            "evidenceSHA": "c570772e16abbc093ae9dbe2c793d64d6de95652510236093275c81000694f0d",
+            "rect": [
+              0.12431372549019608,
+              0.8742424242424243,
+              0.30090481793717494,
+              0.027575757575757587
+            ]
+          },
+          "rect": [
+            0.1180392156862745,
+            0.7057575757575758,
+            0.3286274509803922,
+            0.19606060606060605
+          ],
+          "assets": [
+            {
+              "assetSHA": "64d07b61a558875302bc6518502a307801ccc8242135bdf64b4183cf7c736338",
+              "decodedRGBASHA": "14c97712f60e643ee3c631278aadbe6267f976401889f22bcd373ea8550b0462",
+              "operatorIndex": 84,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "64d07b61a558875302bc6518502a307801ccc8242135bdf64b4183cf7c736338",
+              "observationSHA": "26eb1c947e8d34b9bba861f3b60aca70c19c5cc566371ba0a2b499c7f27ef2e7",
+              "sourceRect": [
+                0.1180392156862745,
+                0.7057575757575758,
+                0.3286274509803922,
+                0.1527272727272726
+              ],
+              "label": "19"
+            }
+          ],
+          "assetSHA": "12010212e6cb32a41bc8d007be95535874995a6d6076ee5d7ad8bec5eb7e83e0"
+        },
+        {
+          "figure": "20",
+          "caption": {
+            "ordinal": 15,
+            "sourceSHA": "e5c51a7d5f14bae70e42ad1d30828ad178e3dcabf5ae1bcaeaa29ed4dd854cf8",
+            "targetSHA": "4400214d79b7b8ddcc5b05b272f50200e66b5450f3794f6043561650d69753fa",
+            "evidenceSHA": "c570772e16abbc093ae9dbe2c793d64d6de95652510236093275c81000694f0d",
+            "rect": [
+              0.5533333333333333,
+              0.8742424242424243,
+              0.30037605251105903,
+              0.027575757575757587
+            ]
+          },
+          "rect": [
+            0.5490196078431373,
+            0.7057575757575758,
+            0.32862745098039214,
+            0.19606060606060605
+          ],
+          "assets": [
+            {
+              "assetSHA": "886e179337b9f25694580b718931d4c24a83472291f778fa60a0777e8b2d0ba2",
+              "decodedRGBASHA": "d7da4b4fd5f40c05da0f109c2dd3d2ff7727dc425e4a5b674b4420cbfac7948f",
+              "operatorIndex": 98,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "886e179337b9f25694580b718931d4c24a83472291f778fa60a0777e8b2d0ba2",
+              "observationSHA": "e8d5055e7f209ad44dccdbd629b9c84a39a2fbb8cc00bc325ff08eda71227b04",
+              "sourceRect": [
+                0.5490196078431373,
+                0.7057575757575758,
+                0.32862745098039214,
+                0.1527272727272726
+              ],
+              "label": "20"
+            }
+          ],
+          "assetSHA": "12010212e6cb32a41bc8d007be95535874995a6d6076ee5d7ad8bec5eb7e83e0"
+        }
+      ],
+      "missing": [],
+      "conditionHeld": false,
+      "comparison": true,
+      "allowUnassigned": [
+        9
+      ],
+      "visualEvidence": {
+        "slide": 12,
+        "pngSHA": "6a40cf646a03ed8f028a46957796d2b4d49bee1ee301fa032b68e80bb21031bf",
+        "nativeXMLSHA": "5c2c1547dfc0b67af0e1c5391413c070f1a59e2e20c06098dc0fbced85e06b25"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "7acbf047cd7ad6461f51cecb4945b51426b55ffdcb83d45368de2380b5cdc168"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 9,
+      "nativeSourceSHA": "2c3ba1f6a04981e0aa9ca0cfbefda6617504c3d9dcad5b9dd4438285a236e532",
+      "originalPageSHA": "e57c57cf9acf9bc87182fd3454e49ee33f93870102bb5a05cc2bff0613552c81",
+      "ownerSourceSHA": "e1005ce6127453db997d913f3c972acce0e8e747db681704b56e2419f236dc1f",
+      "number": 2,
+      "previousRows": [
+        6,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "previousRect": [
+        0.0707843137254902,
+        0.2515151515151515,
+        0.8635001934190201,
+        0.6548484848484848
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 6,
+          "sourceSHA": "e1005ce6127453db997d913f3c972acce0e8e747db681704b56e2419f236dc1f",
+          "targetSHA": "c3cd6b43aaffa334dc271fe5ab6820e1beaae870acfa1449420b7f1a4980c421",
+          "evidenceSHA": "8416e51ba08a4680e5d7a6de774b5a802568628b71264cef4a0146e9ce533611",
+          "rect": [
+            0.09568627450980392,
+            0.40181818181818174,
+            0.07194391862745099,
+            0.013939393939393974
+          ]
+        },
+        {
+          "ordinal": 7,
+          "sourceSHA": "bda597c83554ee7a7b7849c97c21ea34f784829924954abbcb5b7a281b05d2b6",
+          "targetSHA": "b20b39ae10898c383c7c24f77b778919c2b8b49c9c77ebf072fe5763dfb23aaf",
+          "evidenceSHA": "8416e51ba08a4680e5d7a6de774b5a802568628b71264cef4a0146e9ce533611",
+          "rect": [
+            0.19137254901960785,
+            0.40181818181818174,
+            0.6780645151206339,
+            0.030909090909090997
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.40181818181818174,
+        0.7737507896304379,
+        0.030909090909090997
+      ],
+      "foreign": [
+        {
+          "ordinal": 14,
+          "sourceSHA": "f119eaa11ced4f170d806617209b82dddbd3cad0a97946c8eb92baef5988965b",
+          "targetSHA": "8e6fec2d77a3c5b643d31fbf10302939a632dff125ef8be05c88db325794cb79",
+          "evidenceSHA": "8416e51ba08a4680e5d7a6de774b5a802568628b71264cef4a0146e9ce533611",
+          "rect": [
+            0.6364705882352941,
+            0.2672727272727272,
+            0.1593362612468694,
+            0.027878787878787947
+          ]
+        },
+        {
+          "ordinal": 15,
+          "sourceSHA": "c6437c704db0aeb3efedec3f934572560b9a70bacedf41c0fe8c660854948889",
+          "targetSHA": "adf8c11943998fcaf4ad43022c4ed3af52298e4db07e6eb8f6b40f62a1ab08b3",
+          "evidenceSHA": "8416e51ba08a4680e5d7a6de774b5a802568628b71264cef4a0146e9ce533611",
+          "rect": [
+            0.13294117647058823,
+            0.8687878787878789,
+            0.3193361386357698,
+            0.027575757575757476
+          ]
+        },
+        {
+          "ordinal": 16,
+          "sourceSHA": "70c5a7a0ef9e27dca1d31f3b5206bb8724b067fe2b8c507f42dacf899fcc6902",
+          "targetSHA": "aafe6749d9a06928b9162adeec9dc700508fdf5b32062b328bd74843fd3594ad",
+          "evidenceSHA": "8416e51ba08a4680e5d7a6de774b5a802568628b71264cef4a0146e9ce533611",
+          "rect": [
+            0.567843137254902,
+            0.8687878787878789,
+            0.31933635740359534,
+            0.027575757575757476
+          ]
+        }
+      ],
+      "ownCaptionRows": [
+        {
+          "ordinal": 12,
+          "sourceSHA": "580cb0e0ed3b2cd72fdc55a9ed97f1b64e2a6de1407ebcf1fca38333b4ba2e95",
+          "targetSHA": "44a6c5d93d06121634dbca01f59291776d4caff429d4339d10edb820cd100ebd",
+          "evidenceSHA": "8416e51ba08a4680e5d7a6de774b5a802568628b71264cef4a0146e9ce533611",
+          "rect": [
+            0.1807843137254902,
+            0.623030303030303,
+            0.25174867448816995,
+            0.027575757575757476
+          ]
+        },
+        {
+          "ordinal": 13,
+          "sourceSHA": "997664971c5eb5a0d9cfed17161f750e098d04ba690a6af9c649aeabb5fa1ecb",
+          "targetSHA": "2fb2fcee2bc52863cdf9475fe47686c792cf9a3d469d7174d952dc019ca69421",
+          "evidenceSHA": "8416e51ba08a4680e5d7a6de774b5a802568628b71264cef4a0146e9ce533611",
+          "rect": [
+            0.5568627450980392,
+            0.623030303030303,
+            0.3124130916694968,
+            0.027575757575757476
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "figure": "27",
+          "caption": {
+            "ordinal": 12,
+            "sourceSHA": "580cb0e0ed3b2cd72fdc55a9ed97f1b64e2a6de1407ebcf1fca38333b4ba2e95",
+            "targetSHA": "44a6c5d93d06121634dbca01f59291776d4caff429d4339d10edb820cd100ebd",
+            "evidenceSHA": "8416e51ba08a4680e5d7a6de774b5a802568628b71264cef4a0146e9ce533611",
+            "rect": [
+              0.1807843137254902,
+              0.623030303030303,
+              0.25174867448816995,
+              0.027575757575757476
+            ]
+          },
+          "rect": [
+            0.16823529411764704,
+            0.5257575757575758,
+            0.2713725490196079,
+            0.12484848484848476
+          ],
+          "assets": [
+            {
+              "assetSHA": "a2b13c68b22859cb29dc9d85d95341c0ab7bbee1e1cd4316ef52b3ceefeb4df8",
+              "decodedRGBASHA": "2c2b0d6bbf4d36cb705b7e4d8512f8608523ff3453063f1ea094550360f3c40e",
+              "operatorIndex": 111,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "a2b13c68b22859cb29dc9d85d95341c0ab7bbee1e1cd4316ef52b3ceefeb4df8",
+              "observationSHA": "e71cc0d6d36929d7a7d1d0e55cb554b5c919247409755958a3d04d0ebf40610c",
+              "sourceRect": [
+                0.16823529411764704,
+                0.5257575757575758,
+                0.2713725490196079,
+                0.08090909090909093
+              ],
+              "label": "27"
+            }
+          ],
+          "assetSHA": "e57c57cf9acf9bc87182fd3454e49ee33f93870102bb5a05cc2bff0613552c81"
+        },
+        {
+          "figure": "28",
+          "caption": {
+            "ordinal": 13,
+            "sourceSHA": "997664971c5eb5a0d9cfed17161f750e098d04ba690a6af9c649aeabb5fa1ecb",
+            "targetSHA": "2fb2fcee2bc52863cdf9475fe47686c792cf9a3d469d7174d952dc019ca69421",
+            "evidenceSHA": "8416e51ba08a4680e5d7a6de774b5a802568628b71264cef4a0146e9ce533611",
+            "rect": [
+              0.5568627450980392,
+              0.623030303030303,
+              0.3124130916694968,
+              0.027575757575757476
+            ]
+          },
+          "rect": [
+            0.5568627450980392,
+            0.4445454545454546,
+            0.3124130916694968,
+            0.20606060606060594
+          ],
+          "assets": [
+            {
+              "assetSHA": "3de36ec1f1eb93cdbcf58f348596077255b716bd755a858c691784b26e1de478",
+              "decodedRGBASHA": "6a7f219536722b35078a18addb557d3328f61a7abc604087d5f0ea41ba0888f9",
+              "operatorIndex": 89,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "3de36ec1f1eb93cdbcf58f348596077255b716bd755a858c691784b26e1de478",
+              "observationSHA": "aab88bce3e33b451c9ce89804fd0a7c00e9e4580a8f953a574eea0b124f73a92",
+              "sourceRect": [
+                0.5815686274509804,
+                0.4445454545454546,
+                0.27137254901960783,
+                0.1621212121212121
+              ],
+              "label": "28"
+            }
+          ],
+          "assetSHA": "e57c57cf9acf9bc87182fd3454e49ee33f93870102bb5a05cc2bff0613552c81"
+        }
+      ],
+      "missing": [],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 19,
+        "pngSHA": "08d4f22a18a1948a75ea34cd67483841be81a8ea3caecd663c2e262c0b6f2aae",
+        "nativeXMLSHA": "2982fe2c4280015df85841e3d5dce2841d9e885c3fe6f5fa0a82a3a2303b220e"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "9a9cf6bf29ec23f5e07060efd467ec5926fdebfacca3bc1cb38c0405d1280b79"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 11,
+      "nativeSourceSHA": "6016677b922bbaf7fbcbdf61978a982f8e5a619b54301b651c423d375a47862c",
+      "originalPageSHA": "c5b9ac8a7d72fd1c5293f190ecc26d67acc5830159ca1d319d7265ab23a72255",
+      "ownerSourceSHA": "7fdd1c091a9943008899e67dd1d806f3b96a3cc1d648eb05fd26638c1060d517",
+      "number": 6,
+      "previousRows": [
+        4,
+        5
+      ],
+      "previousRect": [
+        0.09568627450980392,
+        0.12212121212121216,
+        0.7080804421682196,
+        0.01393939393939389
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 4,
+          "sourceSHA": "7fdd1c091a9943008899e67dd1d806f3b96a3cc1d648eb05fd26638c1060d517",
+          "targetSHA": "c42c69b524f49d3e1168792244abc6f2b691f3a5c08306d6f6e2d520bc3e2d6d",
+          "evidenceSHA": "d41e84b20a0e85c928ca804757ccd081ded7ad655cfde6d074696f92c0ae0a26",
+          "rect": [
+            0.09568627450980392,
+            0.12212121212121216,
+            0.07194391862745099,
+            0.01393939393939389
+          ]
+        },
+        {
+          "ordinal": 5,
+          "sourceSHA": "a31ab1ec21a64d9904849301c3450cb24a5f061b2bdf5fc8b8560aa211cb63f4",
+          "targetSHA": "4ddd1380d2675a5cee48e3ac1e8383bbadd1ee902b018f0caeceec7f5cd4efff",
+          "evidenceSHA": "d41e84b20a0e85c928ca804757ccd081ded7ad655cfde6d074696f92c0ae0a26",
+          "rect": [
+            0.19137254901960785,
+            0.12212121212121216,
+            0.6123941676584157,
+            0.01393939393939389
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.12212121212121216,
+        0.7080804421682196,
+        0.01393939393939389
+      ],
+      "foreign": [],
+      "ownCaptionRows": [
+        {
+          "ordinal": 10,
+          "sourceSHA": "778f3f0cb11b14e8548e800d668f8b95cf7099db327bcad8bd83c725d31e5b1c",
+          "targetSHA": "43ffd93836db22e11cdeee729b4081cd38c884db370255deafd9282a13fe2284",
+          "evidenceSHA": "d41e84b20a0e85c928ca804757ccd081ded7ad655cfde6d074696f92c0ae0a26",
+          "rect": [
+            0.5419607843137255,
+            0.2557575757575757,
+            0.29737541944587276,
+            0.027878787878787947
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "figure": "35",
+          "caption": {
+            "ordinal": 10,
+            "sourceSHA": "778f3f0cb11b14e8548e800d668f8b95cf7099db327bcad8bd83c725d31e5b1c",
+            "targetSHA": "43ffd93836db22e11cdeee729b4081cd38c884db370255deafd9282a13fe2284",
+            "evidenceSHA": "d41e84b20a0e85c928ca804757ccd081ded7ad655cfde6d074696f92c0ae0a26",
+            "rect": [
+              0.5419607843137255,
+              0.2557575757575757,
+              0.29737541944587276,
+              0.027878787878787947
+            ]
+          },
+          "rect": [
+            0.21333333333333335,
+            0.17727272727272725,
+            0.6260028704262649,
+            0.1451515151515152
+          ],
+          "assets": [
+            {
+              "assetSHA": "9ce9a79996d0c55de51cd36365d34bd958b34a1e43065714aa7a11dd2d0f8e15",
+              "decodedRGBASHA": "6eb2f16a86c026dff34879f76ffbb8da01a6e91e5605f5d38901856521661071",
+              "operatorIndex": 56,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "9ce9a79996d0c55de51cd36365d34bd958b34a1e43065714aa7a11dd2d0f8e15",
+              "observationSHA": "3e1fc8f8ef8f1093622920e5871b9a2dfc7efd373db04ccd1c8b158ab72a41e1",
+              "sourceRect": [
+                0.21333333333333335,
+                0.17727272727272725,
+                0.23333333333333336,
+                0.1451515151515152
+              ],
+              "label": "35"
+            }
+          ],
+          "assetSHA": "c5b9ac8a7d72fd1c5293f190ecc26d67acc5830159ca1d319d7265ab23a72255"
+        }
+      ],
+      "missing": [],
+      "conditionHeld": true,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 21,
+        "pngSHA": "a4d09f0c83803428234d9d9c7cb9d4badd59ccc92450d4e0297dbf288c0f6085",
+        "nativeXMLSHA": "2d80e24409b48dde671cb69da05e075019d465d00c331b16bc950cbe4510c1dd"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "efef965f939c8aa59c0e411751ea67a9ec8f3c2c0b39711179cb3d637e09c5a0"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 11,
+      "nativeSourceSHA": "6016677b922bbaf7fbcbdf61978a982f8e5a619b54301b651c423d375a47862c",
+      "originalPageSHA": "c5b9ac8a7d72fd1c5293f190ecc26d67acc5830159ca1d319d7265ab23a72255",
+      "ownerSourceSHA": "014297996a3b938e517499db76e49e183bc7f5be385ac1da47a2055458a7ef98",
+      "number": 7,
+      "previousRows": [
+        6,
+        7
+      ],
+      "previousRect": [
+        0.08568627450980393,
+        0.34878787878787876,
+        0.7952630843344475,
+        0.06757575757575757
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 6,
+          "sourceSHA": "014297996a3b938e517499db76e49e183bc7f5be385ac1da47a2055458a7ef98",
+          "targetSHA": "6181e4c55635a6569f7b1e631609ac52255d0d32af08730eef9bd731727edabe",
+          "evidenceSHA": "d41e84b20a0e85c928ca804757ccd081ded7ad655cfde6d074696f92c0ae0a26",
+          "rect": [
+            0.09568627450980392,
+            0.35878787878787877,
+            0.07194391862745099,
+            0.013939393939393974
+          ]
+        },
+        {
+          "ordinal": 7,
+          "sourceSHA": "4ea9ffac0c904591cce0984fdd2be9333b24033358c924b70bfa56e54f0e13fd",
+          "targetSHA": "e65288f02313db33a35aac8c3eb268eab11cbb9b3612757a38ce71df01299378",
+          "evidenceSHA": "d41e84b20a0e85c928ca804757ccd081ded7ad655cfde6d074696f92c0ae0a26",
+          "rect": [
+            0.20588235294117646,
+            0.35878787878787877,
+            0.665067005903075,
+            0.04757575757575755
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.35878787878787877,
+        0.7752630843344475,
+        0.04757575757575755
+      ],
+      "foreign": [],
+      "ownCaptionRows": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "ce4e05e3638950c342996b5b84e4727cd943d825d001b58370d6aa7bc536a851",
+          "targetSHA": "9e599f634a9053a70ca20a296be05e0e550c8aa498a25b7ac16e57b73d5c0e78",
+          "evidenceSHA": "d41e84b20a0e85c928ca804757ccd081ded7ad655cfde6d074696f92c0ae0a26",
+          "rect": [
+            0.591764705882353,
+            0.5093939393939394,
+            0.2891401320561192,
+            0.027878787878787836
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "figure": "36",
+          "caption": {
+            "ordinal": 11,
+            "sourceSHA": "ce4e05e3638950c342996b5b84e4727cd943d825d001b58370d6aa7bc536a851",
+            "targetSHA": "9e599f634a9053a70ca20a296be05e0e550c8aa498a25b7ac16e57b73d5c0e78",
+            "evidenceSHA": "d41e84b20a0e85c928ca804757ccd081ded7ad655cfde6d074696f92c0ae0a26",
+            "rect": [
+              0.591764705882353,
+              0.5093939393939394,
+              0.2891401320561192,
+              0.027878787878787836
+            ]
+          },
+          "rect": [
+            0.1454901960784314,
+            0.43818181818181823,
+            0.7354146418600408,
+            0.1454545454545454
+          ],
+          "assets": [
+            {
+              "assetSHA": "99d8769b1586b45f7b3c3a1b7d5362eb15c636e0731e0401a36d7610d7dd9163",
+              "decodedRGBASHA": "d75f690d1bdd03b1ac12ccf00f234c97c66b57d2a0bfdcc921b6690cf17fdf0a",
+              "operatorIndex": 70,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "99d8769b1586b45f7b3c3a1b7d5362eb15c636e0731e0401a36d7610d7dd9163",
+              "observationSHA": "d78ad6c098a6f099f53687c34d6e901cae4266bd33e18667e5cc8c496384d247",
+              "sourceRect": [
+                0.1454901960784314,
+                0.43818181818181823,
+                0.38392156862745097,
+                0.1454545454545454
+              ],
+              "label": "36"
+            }
+          ],
+          "assetSHA": "c5b9ac8a7d72fd1c5293f190ecc26d67acc5830159ca1d319d7265ab23a72255"
+        }
+      ],
+      "missing": [],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 22,
+        "pngSHA": "79eba77df6f9e4e598e807c8e01657a3d07f7a4908888431095e0eb4d33458d9",
+        "nativeXMLSHA": "5ad0d14fbf2126b010d46e030b18d79d5c9065a5031123d44e18a5be2dec8ded"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "bdd14c1b86f315faa7acc34d39c37e632362554028159502aa7face279a73ac1"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 11,
+      "nativeSourceSHA": "6016677b922bbaf7fbcbdf61978a982f8e5a619b54301b651c423d375a47862c",
+      "originalPageSHA": "c5b9ac8a7d72fd1c5293f190ecc26d67acc5830159ca1d319d7265ab23a72255",
+      "ownerSourceSHA": "c9314781ac6bde61d493edfaf05ec15a2dbbdcf624126c53f6deb449d8eb35dc",
+      "number": 8,
+      "previousRows": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "previousRect": [
+        0.08568627450980393,
+        0.24575757575757567,
+        0.8322773664725962,
+        0.5590909090909091
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 8,
+          "sourceSHA": "c9314781ac6bde61d493edfaf05ec15a2dbbdcf624126c53f6deb449d8eb35dc",
+          "targetSHA": "c9eb2e55fe86b0d128ffe746f15b51eccdc62f1040c13f4bda0927f7cbee3ac9",
+          "evidenceSHA": "d41e84b20a0e85c928ca804757ccd081ded7ad655cfde6d074696f92c0ae0a26",
+          "rect": [
+            0.09568627450980392,
+            0.6263636363636363,
+            0.07194391862745099,
+            0.013939393939393918
+          ]
+        },
+        {
+          "ordinal": 9,
+          "sourceSHA": "cae0f180bdfffc8e524861eb9916bee879919e390b3acec986a109d5b3413736",
+          "targetSHA": "9e3f7c3c3cd50475dfe50339eed975b44a0092c9460fe364ca8540f8832fa668",
+          "evidenceSHA": "d41e84b20a0e85c928ca804757ccd081ded7ad655cfde6d074696f92c0ae0a26",
+          "rect": [
+            0.20588235294117646,
+            0.6263636363636363,
+            0.6876782856589769,
+            0.030303030303030276
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.6263636363636363,
+        0.7978743640903494,
+        0.030303030303030276
+      ],
+      "foreign": [
+        {
+          "ordinal": 10,
+          "sourceSHA": "778f3f0cb11b14e8548e800d668f8b95cf7099db327bcad8bd83c725d31e5b1c",
+          "targetSHA": "43ffd93836db22e11cdeee729b4081cd38c884db370255deafd9282a13fe2284",
+          "evidenceSHA": "d41e84b20a0e85c928ca804757ccd081ded7ad655cfde6d074696f92c0ae0a26",
+          "rect": [
+            0.5419607843137255,
+            0.2557575757575757,
+            0.29737541944587276,
+            0.027878787878787947
+          ]
+        },
+        {
+          "ordinal": 11,
+          "sourceSHA": "ce4e05e3638950c342996b5b84e4727cd943d825d001b58370d6aa7bc536a851",
+          "targetSHA": "9e599f634a9053a70ca20a296be05e0e550c8aa498a25b7ac16e57b73d5c0e78",
+          "evidenceSHA": "d41e84b20a0e85c928ca804757ccd081ded7ad655cfde6d074696f92c0ae0a26",
+          "rect": [
+            0.591764705882353,
+            0.5093939393939394,
+            0.2891401320561192,
+            0.027878787878787836
+          ]
+        }
+      ],
+      "ownCaptionRows": [],
+      "photos": [],
+      "missing": [
+        "37"
+      ],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 23,
+        "pngSHA": "157881bc5079ed7f0892c66bec75ea9b654b664bf7ea7c4cd4c41d1899d2a2b9",
+        "nativeXMLSHA": "284d51135a3b5bc2f2449a36cd58600d492af74afe8318876fc123743ba98cb0"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "e2b92004cc3a8e16aa62652c62c4e92c7cf13251d5fe5b0aafc2bd284c1b8a3f"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 12,
+      "nativeSourceSHA": "a18c26a01699f91ddd471b51eec45d95dfac6c21332b1fe8513794dbce8d4dd3",
+      "originalPageSHA": "6518cca7fba8c4082457b7174dfcc8eef22df054e12a06de5114f17e1ad501e8",
+      "ownerSourceSHA": "1cc979d854eed069bfe33f43d3ad626670811268c9ff8d25fd179d322f9f88ef",
+      "number": 9,
+      "previousRows": [
+        4,
+        5
+      ],
+      "previousRect": [
+        0.09568627450980392,
+        0.10575757575757574,
+        0.8036883442492193,
+        0.04666666666666672
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 4,
+          "sourceSHA": "1cc979d854eed069bfe33f43d3ad626670811268c9ff8d25fd179d322f9f88ef",
+          "targetSHA": "441f76cded1b5f4f4d1e14722ebfbb53bea1abe3e5a396d7f1e28edd8fe99a36",
+          "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+          "rect": [
+            0.09568627450980392,
+            0.10575757575757574,
+            0.07194391862745099,
+            0.01393939393939389
+          ]
+        },
+        {
+          "ordinal": 5,
+          "sourceSHA": "3cbc5d4163f0c0428ccb7c0840eaa266368d8fc5f7f9c18a67a14ebc63592aa7",
+          "targetSHA": "b68beff7b76e5367cde582e215617c5c96ba24a41a7f00610fd9115eac929327",
+          "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+          "rect": [
+            0.20588235294117646,
+            0.10575757575757574,
+            0.6934922658178468,
+            0.04666666666666672
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.10575757575757574,
+        0.8036883442492193,
+        0.04666666666666672
+      ],
+      "foreign": [],
+      "ownCaptionRows": [
+        {
+          "ordinal": 13,
+          "sourceSHA": "a434f52060194adf068834705b7ee99e186df16127164046c9f17419a176598b",
+          "targetSHA": "398806f75cc7712a7a15bba31aee9bbb1a8b5bd46646d8af6001af48925272cf",
+          "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+          "rect": [
+            0.58,
+            0.2742424242424242,
+            0.2573601303645736,
+            0.027878787878787892
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "figure": "38",
+          "caption": {
+            "ordinal": 13,
+            "sourceSHA": "a434f52060194adf068834705b7ee99e186df16127164046c9f17419a176598b",
+            "targetSHA": "398806f75cc7712a7a15bba31aee9bbb1a8b5bd46646d8af6001af48925272cf",
+            "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+            "rect": [
+              0.58,
+              0.2742424242424242,
+              0.2573601303645736,
+              0.027878787878787892
+            ]
+          },
+          "rect": [
+            0.13803921568627453,
+            0.17606060606060614,
+            0.699320914678299,
+            0.16151515151515144
+          ],
+          "assets": [
+            {
+              "assetSHA": "a29b41e51575fb0d4e76af49025a155d6e1f7742b18d7598a554d177295b8acc",
+              "decodedRGBASHA": "78995978db78a9693191e5336f1a08f45fd688f48a289875842cafd56da50fbf",
+              "operatorIndex": 56,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "24039b2e1859b76ae949ab37860fbec9ad8b44140b1bf5f6d74dbfae516a415f",
+              "observationSHA": "05e5bd881e61240d0419c1f668b2019527b78787bf076fad5b214241b4bc8c80",
+              "sourceRect": [
+                0.13803921568627453,
+                0.17606060606060614,
+                0.3176470588235294,
+                0.16151515151515144
+              ],
+              "label": "38"
+            }
+          ],
+          "assetSHA": "6518cca7fba8c4082457b7174dfcc8eef22df054e12a06de5114f17e1ad501e8"
+        }
+      ],
+      "missing": [],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 24,
+        "pngSHA": "ac92be59b823efd6307c5bd05024bb76f9e947f7799bc2eb2e7ea389b289c69f",
+        "nativeXMLSHA": "783bef48b68094866ebac0e3c84ce0a174d840d458a954015532740b4baf5c2e"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "7ee6ea141ea079e154943615bbe3e3573ff78eb5b66823bdb08b2ec1809ebd1f"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 12,
+      "nativeSourceSHA": "a18c26a01699f91ddd471b51eec45d95dfac6c21332b1fe8513794dbce8d4dd3",
+      "originalPageSHA": "6518cca7fba8c4082457b7174dfcc8eef22df054e12a06de5114f17e1ad501e8",
+      "ownerSourceSHA": "1824051a0010e8c7e99386eb9526e6830181fb2f9d83c5d5fb74a28f5d787973",
+      "number": 10,
+      "previousRows": [
+        6,
+        7
+      ],
+      "previousRect": [
+        0.09568627450980392,
+        0.36727272727272725,
+        0.7816396473277727,
+        0.06303030303030305
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 6,
+          "sourceSHA": "1824051a0010e8c7e99386eb9526e6830181fb2f9d83c5d5fb74a28f5d787973",
+          "targetSHA": "d0fcdb92dcd2a84bf3edccf1e74eb67c75127961f64007f7e9b628ccc86838d1",
+          "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+          "rect": [
+            0.09568627450980392,
+            0.36727272727272725,
+            0.08449293823529415,
+            0.013939393939393974
+          ]
+        },
+        {
+          "ordinal": 7,
+          "sourceSHA": "c6acd8cba88f89907906216aa96c6a3cb0825e8fff09c5d9101c41c8fc74b950",
+          "targetSHA": "e29850a30aa38adf42ff8a36470358d18ca267b6e07a66a90211436a07b1147b",
+          "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+          "rect": [
+            0.20588235294117646,
+            0.36727272727272725,
+            0.6714435688964002,
+            0.06303030303030305
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.36727272727272725,
+        0.7816396473277727,
+        0.06303030303030305
+      ],
+      "foreign": [],
+      "ownCaptionRows": [
+        {
+          "ordinal": 16,
+          "sourceSHA": "e9fbfdf4f944e97478bafe5bc82e20147cfa9b87f19ef55f986c34940e9b9073",
+          "targetSHA": "99f88bf16bca6d0848cd4ea16e35b2446bfb5df8f25999e81f417483638656d2",
+          "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+          "rect": [
+            0.668235294117647,
+            0.47090909090909094,
+            0.15149322906441998,
+            0.027878787878787892
+          ]
+        },
+        {
+          "ordinal": 14,
+          "sourceSHA": "d6ca24a04a79fba970a2ae571655b785bdf399dc59471a87df57108bbf4c2b53",
+          "targetSHA": "ababd5f3461b19ea621506891c78ef7849df37191d628db5dda83180e75149fb",
+          "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+          "rect": [
+            0.15058823529411763,
+            0.7172727272727272,
+            0.23541467962982698,
+            0.027878787878787947
+          ]
+        },
+        {
+          "ordinal": 15,
+          "sourceSHA": "361e77331807e48e73cd4ac8e16df5ec7f3931ee57da16d9307335e48611174c",
+          "targetSHA": "de3e5309c420256a1bbb86a6cba861445edf72e3ad6ebc8225154cb053b6c15f",
+          "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+          "rect": [
+            0.5529411764705882,
+            0.7172727272727272,
+            0.25423819659915214,
+            0.041818181818181976
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "figure": "39",
+          "caption": {
+            "ordinal": 16,
+            "sourceSHA": "e9fbfdf4f944e97478bafe5bc82e20147cfa9b87f19ef55f986c34940e9b9073",
+            "targetSHA": "99f88bf16bca6d0848cd4ea16e35b2446bfb5df8f25999e81f417483638656d2",
+            "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+            "rect": [
+              0.668235294117647,
+              0.47090909090909094,
+              0.15149322906441998,
+              0.027878787878787892
+            ]
+          },
+          "rect": [
+            0.263921568627451,
+            0.44727272727272727,
+            0.555806954554616,
+            0.0824242424242424
+          ],
+          "assets": [
+            {
+              "assetSHA": "022862488c3d36ddbcf02f0ac0cce423871be1e4a4cc468888c6eeb558db5971",
+              "decodedRGBASHA": "2cb9c8802f0c7c4c5d172fc19f5410298e43b55d1915d0b9f854c0ac2945bbc1",
+              "operatorIndex": 98,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "24039b2e1859b76ae949ab37860fbec9ad8b44140b1bf5f6d74dbfae516a415f",
+              "observationSHA": "1ea1c0237f8ff08833d4174ae4086a35d0e5f8319b174d3a2b2ef6d2b83536df",
+              "sourceRect": [
+                0.263921568627451,
+                0.44727272727272727,
+                0.3678431372549019,
+                0.0824242424242424
+              ],
+              "label": "39"
+            }
+          ],
+          "assetSHA": "6518cca7fba8c4082457b7174dfcc8eef22df054e12a06de5114f17e1ad501e8"
+        },
+        {
+          "figure": "40",
+          "caption": {
+            "ordinal": 14,
+            "sourceSHA": "d6ca24a04a79fba970a2ae571655b785bdf399dc59471a87df57108bbf4c2b53",
+            "targetSHA": "ababd5f3461b19ea621506891c78ef7849df37191d628db5dda83180e75149fb",
+            "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+            "rect": [
+              0.15058823529411763,
+              0.7172727272727272,
+              0.23541467962982698,
+              0.027878787878787947
+            ]
+          },
+          "rect": [
+            0.15058823529411763,
+            0.5475757575757576,
+            0.2776470588235294,
+            0.19757575757575752
+          ],
+          "assets": [
+            {
+              "assetSHA": "d883422438bf61da496590316bfbb71d9a802d60c52c26a304521b0cedac3b57",
+              "decodedRGBASHA": "ccf52eea5346490548fa28a616c7fdea2a437962e95224744b3d96a786425138",
+              "operatorIndex": 70,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "24039b2e1859b76ae949ab37860fbec9ad8b44140b1bf5f6d74dbfae516a415f",
+              "observationSHA": "42277652a8b0ecf9fb31d12f0274ac989436711f783350df3d4821497ad4def2",
+              "sourceRect": [
+                0.15647058823529414,
+                0.5475757575757576,
+                0.2717647058823529,
+                0.14696969696969697
+              ],
+              "label": "40"
+            }
+          ],
+          "assetSHA": "6518cca7fba8c4082457b7174dfcc8eef22df054e12a06de5114f17e1ad501e8"
+        },
+        {
+          "figure": "41",
+          "caption": {
+            "ordinal": 15,
+            "sourceSHA": "361e77331807e48e73cd4ac8e16df5ec7f3931ee57da16d9307335e48611174c",
+            "targetSHA": "de3e5309c420256a1bbb86a6cba861445edf72e3ad6ebc8225154cb053b6c15f",
+            "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+            "rect": [
+              0.5529411764705882,
+              0.7172727272727272,
+              0.25423819659915214,
+              0.041818181818181976
+            ]
+          },
+          "rect": [
+            0.5529411764705882,
+            0.5496969696969697,
+            0.2721568627450982,
+            0.20939393939393947
+          ],
+          "assets": [
+            {
+              "assetSHA": "75794ca4dbe9e4d8bfb9029adc606d74a74a518e86ed3186a42ba0e3b5062c16",
+              "decodedRGBASHA": "edbc6436558c1979330487e112bcc8af79c0044383ec393ce73ad442060f09ae",
+              "operatorIndex": 84,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "24039b2e1859b76ae949ab37860fbec9ad8b44140b1bf5f6d74dbfae516a415f",
+              "observationSHA": "fa7abfdf132a65063875eac2cc7dbe6de7dd94e75652503a63387c06fb6546bd",
+              "sourceRect": [
+                0.5541176470588235,
+                0.5496969696969697,
+                0.27098039215686287,
+                0.1448484848484849
+              ],
+              "label": "41"
+            }
+          ],
+          "assetSHA": "6518cca7fba8c4082457b7174dfcc8eef22df054e12a06de5114f17e1ad501e8"
+        }
+      ],
+      "missing": [],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 25,
+        "pngSHA": "0a937af62d48f7456ab19a5089223612a914d7a042f1dbc464e38583147f7277",
+        "nativeXMLSHA": "d34d79b9dcbf6eab09586c23ef57b47c7664d6681a00bde916b874c68be6c3b3"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "e99204fe4c34d4c576f45294b6acb44e83cb13cab109442251495aa042a7d3c6"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 12,
+      "nativeSourceSHA": "a18c26a01699f91ddd471b51eec45d95dfac6c21332b1fe8513794dbce8d4dd3",
+      "originalPageSHA": "6518cca7fba8c4082457b7174dfcc8eef22df054e12a06de5114f17e1ad501e8",
+      "ownerSourceSHA": "6d861ee0204b8897d2b74a074541932c898c33b6674cdc97fb4e790aaa686397",
+      "number": 12,
+      "previousRows": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "previousRect": [
+        0.08568627450980393,
+        0.26424242424242417,
+        0.7931351346405227,
+        0.6666666666666667
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 10,
+          "sourceSHA": "6d861ee0204b8897d2b74a074541932c898c33b6674cdc97fb4e790aaa686397",
+          "targetSHA": "75c5819e42be33fde88e2ae546bb558b9e3d0b770f31db7d780254864212f06f",
+          "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+          "rect": [
+            0.09568627450980392,
+            0.8578787878787879,
+            0.08449293823529415,
+            0.013939393939393918
+          ]
+        },
+        {
+          "ordinal": 11,
+          "sourceSHA": "ae162b23e77316f69990d0ef96beee71b8ee819884943df8f5890a75e8545c9e",
+          "targetSHA": "f9135cfb11ca8cd6fd858b0609cdeccf323ed6348ef417c686a5f43c466573e5",
+          "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+          "rect": [
+            0.20588235294117646,
+            0.8578787878787879,
+            0.6629390562091502,
+            0.030303030303030387
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.8578787878787879,
+        0.7731351346405226,
+        0.030303030303030387
+      ],
+      "foreign": [
+        {
+          "ordinal": 13,
+          "sourceSHA": "a434f52060194adf068834705b7ee99e186df16127164046c9f17419a176598b",
+          "targetSHA": "398806f75cc7712a7a15bba31aee9bbb1a8b5bd46646d8af6001af48925272cf",
+          "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+          "rect": [
+            0.58,
+            0.2742424242424242,
+            0.2573601303645736,
+            0.027878787878787892
+          ]
+        },
+        {
+          "ordinal": 14,
+          "sourceSHA": "d6ca24a04a79fba970a2ae571655b785bdf399dc59471a87df57108bbf4c2b53",
+          "targetSHA": "ababd5f3461b19ea621506891c78ef7849df37191d628db5dda83180e75149fb",
+          "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+          "rect": [
+            0.15058823529411763,
+            0.7172727272727272,
+            0.23541467962982698,
+            0.027878787878787947
+          ]
+        },
+        {
+          "ordinal": 15,
+          "sourceSHA": "361e77331807e48e73cd4ac8e16df5ec7f3931ee57da16d9307335e48611174c",
+          "targetSHA": "de3e5309c420256a1bbb86a6cba861445edf72e3ad6ebc8225154cb053b6c15f",
+          "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+          "rect": [
+            0.5529411764705882,
+            0.7172727272727272,
+            0.25423819659915214,
+            0.041818181818181976
+          ]
+        },
+        {
+          "ordinal": 16,
+          "sourceSHA": "e9fbfdf4f944e97478bafe5bc82e20147cfa9b87f19ef55f986c34940e9b9073",
+          "targetSHA": "99f88bf16bca6d0848cd4ea16e35b2446bfb5df8f25999e81f417483638656d2",
+          "evidenceSHA": "72e0b3809a042c9ac297a971cb7183d5c9ba7f081f266324c3ff756e061468b6",
+          "rect": [
+            0.668235294117647,
+            0.47090909090909094,
+            0.15149322906441998,
+            0.027878787878787892
+          ]
+        }
+      ],
+      "ownCaptionRows": [],
+      "photos": [],
+      "missing": [],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 27,
+        "pngSHA": "5df97d0f71ceae99aef77a2e167f3d74901c4679e75544ca24ff3d15e07cf980",
+        "nativeXMLSHA": "d25d68546e347ace1bc7437bed697db5162b232c73ccd29f0e5abe36a4460722"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "132b8b9d15516f8ecf62a8d6587bc5f64405a639a438aaec180dd1d7bea9e530"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 14,
+      "nativeSourceSHA": "125771d33551bc5919c5a5ab34d40b9b31f68a7074faf4a05f58de15856b8a2d",
+      "originalPageSHA": "3803cfe52e35f2b32c70a9947422b95caef37f950d9da61a8269ea09e093c02b",
+      "ownerSourceSHA": "4f47bbe8198b05880409b72ee6a9b26592d1b2380f286b2008b1622389a2587c",
+      "number": 3,
+      "previousRows": [
+        4,
+        5
+      ],
+      "previousRect": [
+        0.08568627450980393,
+        0.11242424242424248,
+        0.8206536682451141,
+        0.06666666666666657
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 4,
+          "sourceSHA": "4f47bbe8198b05880409b72ee6a9b26592d1b2380f286b2008b1622389a2587c",
+          "targetSHA": "1669f70de9a61a7ab136d86e381c818490a37670eefcdcf4a98257ecb32cd82a",
+          "evidenceSHA": "df494e81426582d08273f2d26948665fad3642e8ccb770d031858bed792a9964",
+          "rect": [
+            0.09568627450980392,
+            0.12242424242424248,
+            0.07194391862745099,
+            0.013939393939393876
+          ]
+        },
+        {
+          "ordinal": 5,
+          "sourceSHA": "c5b04a3bffa328bc063f7025f0c910460bf9daaae03203ee1255ccf87b19cdd8",
+          "targetSHA": "67ab8833e2b805142bdb470e027a9d2e064c641574f8e4e25377e4d194082532",
+          "evidenceSHA": "df494e81426582d08273f2d26948665fad3642e8ccb770d031858bed792a9964",
+          "rect": [
+            0.19137254901960785,
+            0.12242424242424248,
+            0.7049673937353101,
+            0.046666666666666565
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.12242424242424248,
+        0.8006536682451141,
+        0.046666666666666565
+      ],
+      "foreign": [],
+      "ownCaptionRows": [
+        {
+          "ordinal": 10,
+          "sourceSHA": "38302d76e0389de2c8cadb4a26fc69dc56cb44cddcd88f7a9d86f82bb4984f67",
+          "targetSHA": "a7d770abaf7eb45c39eb52a47e5edc86087a0e8569fb19e0076d3fadf4dc31a1",
+          "evidenceSHA": "df494e81426582d08273f2d26948665fad3642e8ccb770d031858bed792a9964",
+          "rect": [
+            0.3835294117647059,
+            0.22818181818181807,
+            0.23280541591583848,
+            0.04212121212121231
+          ]
+        }
+      ],
+      "photos": [],
+      "missing": [
+        "43"
+      ],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 28,
+        "pngSHA": "f3dd7d57a1af424a3bbaa2f6fc5d8dedbacbc0847ff9c167389f8e9015baa539",
+        "nativeXMLSHA": "049349349c867475880e12d96b22afb86f1319229df8471f21d1e3864f70b96a"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "2cd0ec1ef12aca9676c4c73e03b5b35decd0ee0448f732bf5d8e16eeb83b4894"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 14,
+      "nativeSourceSHA": "125771d33551bc5919c5a5ab34d40b9b31f68a7074faf4a05f58de15856b8a2d",
+      "originalPageSHA": "3803cfe52e35f2b32c70a9947422b95caef37f950d9da61a8269ea09e093c02b",
+      "ownerSourceSHA": "3ead1405345a7e2c65b10dc49c54bfc3c2c7c5d76d3d84da4ee867a05f113315",
+      "number": 4,
+      "previousRows": [
+        6,
+        7
+      ],
+      "previousRect": [
+        0.08568627450980393,
+        0.4069696969696969,
+        0.8226841035947708,
+        0.05030303030303035
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 6,
+          "sourceSHA": "3ead1405345a7e2c65b10dc49c54bfc3c2c7c5d76d3d84da4ee867a05f113315",
+          "targetSHA": "7676276ed5cbf099ea0e5b19828203c3f1b3b6050f9b1fa23381609342e527a5",
+          "evidenceSHA": "df494e81426582d08273f2d26948665fad3642e8ccb770d031858bed792a9964",
+          "rect": [
+            0.09568627450980392,
+            0.41696969696969693,
+            0.07194391862745099,
+            0.013939393939393918
+          ]
+        },
+        {
+          "ordinal": 7,
+          "sourceSHA": "64a9724a588ce15972211dc6c3c59bf2e2788ecf7e3522073660bfe50970a681",
+          "targetSHA": "3c017c3dd90e890286c16505d98b80b5611743ca4eba47cf47c17e35a058deb1",
+          "evidenceSHA": "df494e81426582d08273f2d26948665fad3642e8ccb770d031858bed792a9964",
+          "rect": [
+            0.19137254901960785,
+            0.41696969696969693,
+            0.7069978290849669,
+            0.03030303030303033
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.41696969696969693,
+        0.8026841035947708,
+        0.03030303030303033
+      ],
+      "foreign": [],
+      "ownCaptionRows": [
+        {
+          "ordinal": 11,
+          "sourceSHA": "3cbe02ffb8706fa84c68d276b39da76ae0a2570472eca075e2469741e153eb06",
+          "targetSHA": "aa4b5e33cb6aa784e71a449fb82b9d47231d3642c94afa8e61b5d959dae9771b",
+          "evidenceSHA": "df494e81426582d08273f2d26948665fad3642e8ccb770d031858bed792a9964",
+          "rect": [
+            0.2901960784313725,
+            0.6615151515151516,
+            0.39711891901580765,
+            0.027878787878787836
+          ]
+        }
+      ],
+      "photos": [],
+      "missing": [
+        "44"
+      ],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 29,
+        "pngSHA": "557cf74c9e154a20764a9debe7fb75c52b5e989d6700ea2d718a8a158f7d2239",
+        "nativeXMLSHA": "46f63deb97ee01b16f65da3601c72a2110e0d39c9aad10b8d8eb85c9f6340cad"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "c7a3b24149de2111c3228aafe43b13d6459b5925c47c7032a24727c802cff5b6"
+    },
+    {
+      "sourceId": "tel-lithius-pm",
+      "edition": "1e08aa896827a0c5a06e2613b4bb6e219e44bd714dcf86987429a4cc84d64122",
+      "page": 14,
+      "nativeSourceSHA": "125771d33551bc5919c5a5ab34d40b9b31f68a7074faf4a05f58de15856b8a2d",
+      "originalPageSHA": "3803cfe52e35f2b32c70a9947422b95caef37f950d9da61a8269ea09e093c02b",
+      "ownerSourceSHA": "e8703e3b527f4acc320594518548584da02e76c37e2cbdc56b0557849d33e6d0",
+      "number": 5,
+      "previousRows": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "previousRect": [
+        0.08568627450980393,
+        0.21818181818181806,
+        0.8011833294440046,
+        0.6372727272727274
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 8,
+          "sourceSHA": "e8703e3b527f4acc320594518548584da02e76c37e2cbdc56b0557849d33e6d0",
+          "targetSHA": "7e86ec28fbb43ae4d244e8d20e37e3ce709a1e94956e1063cafa1b52b77c7a9b",
+          "evidenceSHA": "df494e81426582d08273f2d26948665fad3642e8ccb770d031858bed792a9964",
+          "rect": [
+            0.09568627450980392,
+            0.7275757575757575,
+            0.07194391862745099,
+            0.013939393939393918
+          ]
+        },
+        {
+          "ordinal": 9,
+          "sourceSHA": "5c004c134e977e3d016d690c5c12169d4f85a46bdf89c957e65511f259917fcb",
+          "targetSHA": "cebe12b7df594a77aa93477f40e75a8f1fe13cd22e754eb999be31b0fdc56319",
+          "evidenceSHA": "df494e81426582d08273f2d26948665fad3642e8ccb770d031858bed792a9964",
+          "rect": [
+            0.19019607843137257,
+            0.7275757575757575,
+            0.686673525522436,
+            0.030303030303030387
+          ]
+        }
+      ],
+      "actionRect": [
+        0.09568627450980392,
+        0.7275757575757575,
+        0.7811833294440046,
+        0.030303030303030387
+      ],
+      "foreign": [
+        {
+          "ordinal": 10,
+          "sourceSHA": "38302d76e0389de2c8cadb4a26fc69dc56cb44cddcd88f7a9d86f82bb4984f67",
+          "targetSHA": "a7d770abaf7eb45c39eb52a47e5edc86087a0e8569fb19e0076d3fadf4dc31a1",
+          "evidenceSHA": "df494e81426582d08273f2d26948665fad3642e8ccb770d031858bed792a9964",
+          "rect": [
+            0.3835294117647059,
+            0.22818181818181807,
+            0.23280541591583848,
+            0.04212121212121231
+          ]
+        },
+        {
+          "ordinal": 11,
+          "sourceSHA": "3cbe02ffb8706fa84c68d276b39da76ae0a2570472eca075e2469741e153eb06",
+          "targetSHA": "aa4b5e33cb6aa784e71a449fb82b9d47231d3642c94afa8e61b5d959dae9771b",
+          "evidenceSHA": "df494e81426582d08273f2d26948665fad3642e8ccb770d031858bed792a9964",
+          "rect": [
+            0.2901960784313725,
+            0.6615151515151516,
+            0.39711891901580765,
+            0.027878787878787836
+          ]
+        }
+      ],
+      "ownCaptionRows": [
+        {
+          "ordinal": 12,
+          "sourceSHA": "b90052d08f5368463faf9e0f701955bf124cb51e25aa96fa5f91673dcbad59b1",
+          "targetSHA": "56f1cd2a475f0c9651649a4f0d88ad672f87121b334f203aaa4b63fa1e071f34",
+          "evidenceSHA": "df494e81426582d08273f2d26948665fad3642e8ccb770d031858bed792a9964",
+          "rect": [
+            0.2188235294117647,
+            0.8181818181818182,
+            0.2009049029306308,
+            0.027272727272727226
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "figure": "45",
+          "caption": {
+            "ordinal": 12,
+            "sourceSHA": "b90052d08f5368463faf9e0f701955bf124cb51e25aa96fa5f91673dcbad59b1",
+            "targetSHA": "56f1cd2a475f0c9651649a4f0d88ad672f87121b334f203aaa4b63fa1e071f34",
+            "evidenceSHA": "df494e81426582d08273f2d26948665fad3642e8ccb770d031858bed792a9964",
+            "rect": [
+              0.2188235294117647,
+              0.8181818181818182,
+              0.2009049029306308,
+              0.027272727272727226
+            ]
+          },
+          "rect": [
+            0.2188235294117647,
+            0.7663636363636364,
+            0.5749019607843138,
+            0.15696969696969698
+          ],
+          "assets": [
+            {
+              "assetSHA": "04b91556fc5846d002a89bf196cc94f24c4d57e6afd75524558ce834703f199f",
+              "decodedRGBASHA": "34adf178cfc2bb5dad8be86e45a713972670da8ef67d3c3ccd5564163c59bf5a",
+              "operatorIndex": 84,
+              "sourceCaptureSHA": "12a6cdf15102e554bba49677f53a6a770a2f09068ebee74f1c2e271402251219",
+              "sourceObjectProofSHA": "04b91556fc5846d002a89bf196cc94f24c4d57e6afd75524558ce834703f199f",
+              "observationSHA": "687907b8f822eece62468cc3967e30870e58fc0b043c9109a8e8c441ffa0a272",
+              "sourceRect": [
+                0.5290196078431373,
+                0.7663636363636364,
+                0.2647058823529411,
+                0.15696969696969698
+              ],
+              "label": "45"
+            }
+          ],
+          "assetSHA": "3803cfe52e35f2b32c70a9947422b95caef37f950d9da61a8269ea09e093c02b"
+        }
+      ],
+      "missing": [],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 30,
+        "pngSHA": "6479b75c139c58f9da12e566cfcb17d963ffad5a22cfacdd24ad99c932cb67fc",
+        "nativeXMLSHA": "c1f8f249c820cf044097a7da22649bfd3632f3fc7f6bb2e093448a2773a14ed7"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "475e87f5d194881e89cd18085e003f9013f1dc79655139afce5c6d284c967dce"
+    },
+    {
+      "sourceId": "foamtec-07",
+      "edition": "47ebfb3224f0748255fbe6187fd5daa26be55b5535c892d8fcaee0adb8b9abef",
+      "page": 3,
+      "nativeSourceSHA": "f431a60cec709b9f6a52e7fad63533b8e934e99f97a4d4ef1bdc052adfe3e4d6",
+      "originalPageSHA": "f216c7124e66de1aa105970602d590d68322fd2e2a5ad5c5e5441cc5515a98ed",
+      "ownerSourceSHA": "7fdd1c091a9943008899e67dd1d806f3b96a3cc1d648eb05fd26638c1060d517",
+      "number": 6,
+      "previousRows": [
+        7,
+        8,
+        9,
+        10,
+        12
+      ],
+      "previousRect": [
+        0.07823513071895424,
+        0.31098484848484853,
+        0.7937942810457522,
+        0.6797209595959596
+      ],
+      "actionMembers": [
+        {
+          "ordinal": 7,
+          "sourceSHA": "7fdd1c091a9943008899e67dd1d806f3b96a3cc1d648eb05fd26638c1060d517",
+          "targetSHA": "c42c69b524f49d3e1168792244abc6f2b691f3a5c08306d6f6e2d520bc3e2d6d",
+          "evidenceSHA": "4eb4e31d0fb3ecee8c1b036525f40eb50e8f6bda8f8edba4273aba350377dbbd",
+          "rect": [
+            0.08823513071895424,
+            0.5286363636363637,
+            0.06996078431372547,
+            0.015151515151515138
+          ]
+        },
+        {
+          "ordinal": 8,
+          "sourceSHA": "9d1a4eb2d781064d0b65c9f05c96df34e34c3f33be73f18f35b9eb1ec33171b8",
+          "targetSHA": "de7c68fcf3fe208a6e65a4c0be0b951cb683207c3da36d641e56f6cfd90cad33",
+          "evidenceSHA": "4eb4e31d0fb3ecee8c1b036525f40eb50e8f6bda8f8edba4273aba350377dbbd",
+          "rect": [
+            0.20590179738562092,
+            0.5267424242424242,
+            0.6561276143790855,
+            0.017045454545454586
+          ]
+        }
+      ],
+      "actionRect": [
+        0.08823513071895424,
+        0.5267424242424242,
+        0.7737942810457522,
+        0.017045454545454586
+      ],
+      "foreign": [
+        {
+          "ordinal": 10,
+          "sourceSHA": "4cb7f1664b9e128e44055d4befc928f2368bf0ac22dc829eed992ad45bff54ad",
+          "targetSHA": "f892dac43c28f59d7ff95a0a111e1bd117f922c64228748b17f29c9e84bcb32b",
+          "evidenceSHA": "4eb4e31d0fb3ecee8c1b036525f40eb50e8f6bda8f8edba4273aba350377dbbd",
+          "rect": [
+            0.2692079411764706,
+            0.4188636363636364,
+            0.1846725294117647,
+            0.04333863636363633
+          ]
+        }
+      ],
+      "ownCaptionRows": [
+        {
+          "ordinal": 9,
+          "sourceSHA": "16b0a06461419c194b9b0202ffa9d6324c6222363918bd86b417703ec6c86801",
+          "targetSHA": "f88e9db34afcb162109c5b5a63d961e858d667657bbfe996148099b0f04311a3",
+          "evidenceSHA": "4eb4e31d0fb3ecee8c1b036525f40eb50e8f6bda8f8edba4273aba350377dbbd",
+          "rect": [
+            0.6368627450980392,
+            0.7256059343434343,
+            0.17689499999999925,
+            0.04455621212121219
+          ]
+        }
+      ],
+      "photos": [],
+      "missing": [
+        "7"
+      ],
+      "conditionHeld": false,
+      "comparison": false,
+      "allowUnassigned": [],
+      "visualEvidence": {
+        "slide": 6,
+        "pngSHA": "fff8115d21a07167ad32fae452561ce10b95e01663921920066d0bd187f68552",
+        "nativeXMLSHA": "e9a2e7b50a15b3f8da70ce49ea78d31667430ba023ef6652f7425c883a98c93c"
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "evidenceSHA": "e2b46894ae17003d17d68d1ad7303e8ae1c64b0074c35e25c3f180420d02f49e"
+    }
   ]
 }

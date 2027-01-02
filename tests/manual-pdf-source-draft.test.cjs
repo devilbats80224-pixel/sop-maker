@@ -394,10 +394,13 @@ test('known native source step command is displayed once in BOTH appendix and co
  assert.ok(hidden.note.startsWith(command+'\n'));
 });
 
-test('known source step with a missing first member and a subsequent NOTE does not invent an action from the later explanatory figure',()=>{
- const cat=M.readCatalog(I,R.digestText),d=I.documents.find(r=>r.id==='tel-lithius-pm'),known=cat.page(d,7),g=M.pageDraft(7,known).procedures.find(x=>x.number===6);
- assert.equal(g.held,true);assert.equal(g.mark.text,'原文步驟 6');
- assert.match(g.note,/待核對/);assert.match(g.note,/圖 18/);
+test('exact current native action member may be recovered only from independently approved original row, never the later explanatory figure',()=>{
+ const cat=M.readCatalog(I,R.digestText),d=I.documents.find(r=>r.id==='tel-lithius-pm'),known=cat.page(d,7),g=M.pageDraft(7,known).procedures.find(x=>x.number===6),row=known.rows.find(r=>r.ordinal===9);
+ // The current original row is present and approved, but prior extraction-order membership lost it.
+ assert.equal(g.held,false);assert.equal(g.mark.text,row.translation);assert.equal(g.mark.detailMembers[0][0],row.sourceSHA);
+ assert.match(g.note,/原文前置與安全條件/);assert.doesNotMatch(g.note,/圖 18/);assert.deepEqual(g.photos.map(f=>f.figure),['19','20']);
+ const absent={...known,rows:known.rows.filter(r=>r.ordinal!==9)},bad=M.pageDraft(7,absent).procedures.find(x=>x.number===6);
+ assert.equal(bad.held,true);assert.equal(bad.mark.text,'原文步驟 6');assert.equal(bad.photos.length,0);
 });
 
 test('exact current Stepper native comparison retains four source columns and visible-only original numerical cells, never flattened or learned',()=>{
