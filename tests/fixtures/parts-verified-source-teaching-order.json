@@ -1,0 +1,706 @@
+[
+  {
+    "sha": "6f6271722b5e22589675ce61bb73374453d60e4871da46b450c28b23dc19d03f",
+    "w": 1280,
+    "h": 900,
+    "marks": [
+      {
+        "id": "6f64f43e-87bf-4cbc-ba77-d17c3ac357a8",
+        "text": "核對連動料件與單價",
+        "rect": {
+          "x": 0.35078125,
+          "y": 0.5659375,
+          "w": 0.14180908203125,
+          "h": 0.02217013888888889
+        },
+        "label": {
+          "x": 0.49924033203125,
+          "y": 0.6494230555555556,
+          "w": 0.4134375,
+          "h": 0.07608888888888891,
+          "safe": true,
+          "overlay": true,
+          "localRoute": [
+            {
+              "x": 0.49259033203125,
+              "y": 0.5881076388888888
+            },
+            {
+              "x": 0.49924033203125,
+              "y": 0.6494230555555556
+            }
+          ]
+        },
+        "fontSize": 0.035,
+        "observed": {
+          "source": "source-scoped-ui-state",
+          "label": "核對連動料件與單價",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "6f6271722b5e22589675ce61bb73374453d60e4871da46b450c28b23dc19d03f:ui-state-v2:blank-draft:matched-part:status:0.35078125:0.5659375",
+          "evidence": "state-change",
+          "confidence": 0.8,
+          "topicRole": "status",
+          "sourceId": "parts-order-log-public-order-desktop/parts-order-entry",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "batchPairKey": "[\"e9d382fb-cc6a-40db-a0e6-f792216ce000\",\"c12d0984410b0322d45b86a5213c2211e936b9c921048c12d9e2207fb165521a\",\"4b32c24b-e8df-46e3-bd30-907feaad90a7\",\"6f6271722b5e22589675ce61bb73374453d60e4871da46b450c28b23dc19d03f\"]",
+          "batchOriginal": "{\"text\":\"核對連動料件與單價\",\"rect\":{\"x\":0.35078125,\"y\":0.5659375,\"w\":0.14180908203125,\"h\":0.02217013888888889},\"label\":{\"x\":0.49924033203125,\"y\":0.6494230555555556,\"w\":0.4134375,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.49259033203125,\"y\":0.5881076388888888},{\"x\":0.49924033203125,\"y\":0.6494230555555556}]},\"fontSize\":0.035}"
+        },
+        "autoFontSize": true
+      },
+      {
+        "id": "f0676825-2b17-45a2-955f-a6effc04f908",
+        "text": "輸入數量",
+        "rect": {
+          "x": 0.59415283203125,
+          "y": 0.5932986111111112,
+          "w": 0.06640625,
+          "h": 0.04666666666666667
+        },
+        "label": {
+          "x": 0.6672090820312501,
+          "y": 0.5672355555555556,
+          "w": 0.23843750000000002,
+          "h": 0.07608888888888891,
+          "safe": true,
+          "overlay": true
+        },
+        "fontSize": 0.035,
+        "observed": {
+          "source": "source-scoped-ui-state",
+          "label": "輸入數量",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "6f6271722b5e22589675ce61bb73374453d60e4871da46b450c28b23dc19d03f:ui-state-v2:blank-draft:matched-part:input:0.59415283203125:0.5932986111111112",
+          "evidence": "state-change",
+          "confidence": 0.8,
+          "topicRole": "input",
+          "sourceId": "parts-order-log-public-order-desktop/parts-order-entry",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "batchPairKey": "[\"e9d382fb-cc6a-40db-a0e6-f792216ce000\",\"c12d0984410b0322d45b86a5213c2211e936b9c921048c12d9e2207fb165521a\",\"4b32c24b-e8df-46e3-bd30-907feaad90a7\",\"6f6271722b5e22589675ce61bb73374453d60e4871da46b450c28b23dc19d03f\"]",
+          "batchOriginal": "{\"text\":\"輸入數量\",\"rect\":{\"x\":0.59415283203125,\"y\":0.5932986111111112,\"w\":0.06640625,\"h\":0.04666666666666667},\"label\":{\"x\":0.6672090820312501,\"y\":0.5672355555555556,\"w\":0.23843750000000002,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+        },
+        "autoFontSize": true
+      },
+      {
+        "id": "6fe6891c-6279-4ca2-8e52-0634eeb028a7",
+        "text": "輸入公開示範料號",
+        "rect": {
+          "x": 0.21015625,
+          "y": 0.5932986111111112,
+          "w": 0.125,
+          "h": 0.04666666666666667
+        },
+        "label": {
+          "x": 0.08343749999999997,
+          "y": 0.6494230555555556,
+          "w": 0.37843750000000004,
+          "h": 0.07608888888888891,
+          "safe": true,
+          "overlay": true
+        },
+        "fontSize": 0.035,
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "輸入公開示範料號",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "6f6271722b5e22589675ce61bb73374453d60e4871da46b450c28b23dc19d03f:ui-function-v1:parts-full-desktop-verified-visible-functions:parts-desktop-014:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-desktop-verified-visible-functions/parts-desktop-014",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "輸入已存在的示範料號，找出料件。",
+          "functionOriginal": "輸入公開示範料號",
+          "functionImageSHA": "6f6271722b5e22589675ce61bb73374453d60e4871da46b450c28b23dc19d03f",
+          "functionGeometry": "{\"text\":\"輸入公開示範料號\",\"rect\":{\"x\":0.21015625,\"y\":0.5932986111111112,\"w\":0.125,\"h\":0.04666666666666667},\"label\":{\"x\":0.08343749999999997,\"y\":0.6494230555555556,\"w\":0.37843750000000004,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+        },
+        "autoFontSize": true
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-desktop-verified-visible-functions/parts-desktop-014",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b"
+      },
+      "imageSHA": "6f6271722b5e22589675ce61bb73374453d60e4871da46b450c28b23dc19d03f"
+    }
+  },
+  {
+    "sha": "962e3c028e8278f0c590e355d10ec86fb1386688ed7436a025f3b64d8c5a9d25",
+    "w": 1280,
+    "h": 900,
+    "marks": [
+      {
+        "id": "6d13ad41-b018-464a-a23f-df0cef422b3a",
+        "text": "還原整張訂單",
+        "rect": {
+          "x": 0.1234375,
+          "y": 0.6998784722222222,
+          "w": 0.13223876953125,
+          "h": 0.04576388888888889
+        },
+        "label": {
+          "x": 0.025048769531249987,
+          "y": 0.6340438055555555,
+          "w": 0.2319375,
+          "h": 0.0588088888888889,
+          "safe": true,
+          "overlay": true
+        },
+        "fontSize": 0.026000000000000002,
+        "observed": {
+          "source": "source-scoped-ui-state",
+          "label": "還原整張訂單",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "962e3c028e8278f0c590e355d10ec86fb1386688ed7436a025f3b64d8c5a9d25:ui-state-v2:recycle-removed:recycle-visible:control:0.1234375:0.6998784722222222",
+          "evidence": "state-change",
+          "confidence": 0.8,
+          "topicRole": "control",
+          "sourceId": "parts-order-log-public-recycle-desktop/parts-order-recycle",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "batchPairKey": "[\"aa280df6-b933-4a3e-a503-2a2cf27ad043\",\"b726febe744a7ba1b72f895b64bbf89162b28169ea51f0787b69723442193e09\",\"2ff06084-3877-4dd0-84d5-fa97fdae45d5\",\"962e3c028e8278f0c590e355d10ec86fb1386688ed7436a025f3b64d8c5a9d25\"]",
+          "batchOriginal": "{\"text\":\"還原整張訂單\",\"rect\":{\"x\":0.1234375,\"y\":0.6998784722222222,\"w\":0.13223876953125,\"h\":0.04576388888888889},\"label\":{\"x\":0.025048769531249987,\"y\":0.6340438055555555,\"w\":0.2319375,\"h\":0.0588088888888889,\"safe\":true,\"overlay\":true},\"fontSize\":0.026000000000000002}"
+        },
+        "autoFontSize": true
+      },
+      {
+        "id": "336e73fd-fc31-45cf-a2fe-138179d4215b",
+        "text": "永久刪除（另有確認，本例不操作）",
+        "rect": {
+          "x": 0.26192626953125,
+          "y": 0.6998784722222222,
+          "w": 0.071875,
+          "h": 0.04576388888888889
+        },
+        "label": {
+          "x": 0.33874126953125,
+          "y": 0.6933559722222222,
+          "w": 0.4919375,
+          "h": 0.0588088888888889,
+          "safe": true,
+          "overlay": true
+        },
+        "fontSize": 0.026000000000000002,
+        "observed": {
+          "source": "source-scoped-ui-state",
+          "label": "永久刪除（另有確認，本例不操作）",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "962e3c028e8278f0c590e355d10ec86fb1386688ed7436a025f3b64d8c5a9d25:ui-state-v2:recycle-removed:recycle-visible:control:0.26192626953125:0.6998784722222222",
+          "evidence": "state-change",
+          "confidence": 0.8,
+          "topicRole": "control",
+          "sourceId": "parts-order-log-public-recycle-desktop/parts-order-recycle",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "batchPairKey": "[\"aa280df6-b933-4a3e-a503-2a2cf27ad043\",\"b726febe744a7ba1b72f895b64bbf89162b28169ea51f0787b69723442193e09\",\"2ff06084-3877-4dd0-84d5-fa97fdae45d5\",\"962e3c028e8278f0c590e355d10ec86fb1386688ed7436a025f3b64d8c5a9d25\"]",
+          "batchOriginal": "{\"text\":\"永久刪除（另有確認，本例不操作）\",\"rect\":{\"x\":0.26192626953125,\"y\":0.6998784722222222,\"w\":0.071875,\"h\":0.04576388888888889},\"label\":{\"x\":0.33874126953125,\"y\":0.6933559722222222,\"w\":0.4919375,\"h\":0.0588088888888889,\"safe\":true,\"overlay\":true},\"fontSize\":0.026000000000000002}"
+        },
+        "autoFontSize": true
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-desktop-verified-visible-functions/parts-desktop-048",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b"
+      },
+      "imageSHA": "962e3c028e8278f0c590e355d10ec86fb1386688ed7436a025f3b64d8c5a9d25"
+    }
+  },
+  {
+    "sha": "5c39fbc85f848022962a3cae08f259dd97a1e7201a2096cc66e3265b91f8f0f1",
+    "w": 1440,
+    "h": 920,
+    "marks": [
+      {
+        "id": "a4bda560-0692-4e08-ade9-30d68b118016",
+        "text": "還原料件",
+        "rect": {
+          "x": 0.2263888888888889,
+          "y": 0.6484884510869565,
+          "w": 0.14166666666666666,
+          "h": 0.04476902173913044
+        },
+        "label": {
+          "x": 0.13083333333333333,
+          "y": 0.7036661684782609,
+          "w": 0.23722222222222225,
+          "h": 0.08265217391304348,
+          "safe": true,
+          "overlay": true
+        },
+        "fontSize": 0.035,
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "還原料件",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "5c39fbc85f848022962a3cae08f259dd97a1e7201a2096cc66e3265b91f8f0f1:ui-function-v1:parts-full-desktop-verified-visible-functions:parts-desktop-055:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "parts-full-desktop-verified-visible-functions/parts-desktop-055",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "核對原料號與品名，還原料號主檔。",
+          "functionOriginal": "還原料件",
+          "functionImageSHA": "5c39fbc85f848022962a3cae08f259dd97a1e7201a2096cc66e3265b91f8f0f1",
+          "functionGeometry": "{\"text\":\"還原料件\",\"rect\":{\"x\":0.2263888888888889,\"y\":0.6484884510869565,\"w\":0.14166666666666666,\"h\":0.04476902173913044},\"label\":{\"x\":0.13083333333333333,\"y\":0.7036661684782609,\"w\":0.23722222222222225,\"h\":0.08265217391304348,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+        },
+        "autoFontSize": true
+      },
+      {
+        "id": "e5d05975-dd2d-4435-9231-817ec84f5bee",
+        "text": "永久刪除料件",
+        "rect": {
+          "x": 0.3736111111111111,
+          "y": 0.6484884510869565,
+          "w": 0.06388888888888888,
+          "h": 0.04476902173913044
+        },
+        "label": {
+          "x": 0.3736111111111111,
+          "y": 0.7036661684782609,
+          "w": 0.30722222222222223,
+          "h": 0.08265217391304348,
+          "safe": true,
+          "overlay": true
+        },
+        "fontSize": 0.035,
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "永久刪除料件",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "5c39fbc85f848022962a3cae08f259dd97a1e7201a2096cc66e3265b91f8f0f1:ui-function-v1:parts-full-desktop-verified-visible-functions:parts-desktop-055:1",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "parts-full-desktop-verified-visible-functions/parts-desktop-055",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "只在不再需要主檔時永久刪除；歷史訂單保留。",
+          "functionOriginal": "永久刪除料件",
+          "functionImageSHA": "5c39fbc85f848022962a3cae08f259dd97a1e7201a2096cc66e3265b91f8f0f1",
+          "functionGeometry": "{\"text\":\"永久刪除料件\",\"rect\":{\"x\":0.3736111111111111,\"y\":0.6484884510869565,\"w\":0.06388888888888888,\"h\":0.04476902173913044},\"label\":{\"x\":0.3736111111111111,\"y\":0.7036661684782609,\"w\":0.30722222222222223,\"h\":0.08265217391304348,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+        },
+        "autoFontSize": true
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-desktop-verified-visible-functions/parts-desktop-055",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386"
+      },
+      "imageSHA": "5c39fbc85f848022962a3cae08f259dd97a1e7201a2096cc66e3265b91f8f0f1"
+    }
+  },
+  {
+    "sha": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92",
+    "w": 390,
+    "h": 664,
+    "marks": [
+      {
+        "id": "11b5afd8-22fb-4129-9e99-eb7e9a43865f",
+        "text": "刪除整張訂單",
+        "rect": {
+          "x": 0.7738381410256411,
+          "y": 0.44253576807228917,
+          "w": 0.17231570512820513,
+          "h": 0.04819277108433735
+        },
+        "label": {
+          "x": 0.48461538461538467,
+          "y": 0.3794634789156626,
+          "w": 0.5153846153846153,
+          "h": 0.056777108433734944,
+          "safe": true,
+          "overlay": true,
+          "sourceExitProofs": [
+            {
+              "kind": "source-owner-clear-exit",
+              "sourceFrameSHA": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92",
+              "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4",
+              "sourceCropSHA": "cbebf2685a9d875211d00767860fd2fc8891a9448e58b371aaa0ac4129002057",
+              "ownerText": "刪除整張訂單",
+              "ownerRect": {
+                "x": 0.7738381410256411,
+                "y": 0.44253576807228917,
+                "w": 0.17231570512820513,
+                "h": 0.04819277108433735
+              },
+              "containerRect": {
+                "x": 0.06666666666666667,
+                "y": 0.43801769578313254,
+                "w": 0.9025641025641026,
+                "h": 0.37198795180722893
+              },
+              "edge": "top",
+              "corridor": {
+                "x": 0.8435897435897436,
+                "y": 0.43801769578313254,
+                "w": 0.03076923076923077,
+                "h": 0.007530120481927711
+              }
+            },
+            {
+              "kind": "source-owner-clear-exit",
+              "sourceFrameSHA": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92",
+              "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4",
+              "sourceCropSHA": "1955368d8031688bef3bf1766a4f4f696be8d599238725a32ddd2e2cee7746f8",
+              "ownerText": "刪除整張訂單",
+              "ownerRect": {
+                "x": 0.7738381410256411,
+                "y": 0.44253576807228917,
+                "w": 0.17231570512820513,
+                "h": 0.04819277108433735
+              },
+              "containerRect": {
+                "x": 0.06666666666666667,
+                "y": 0.43801769578313254,
+                "w": 0.9025641025641026,
+                "h": 0.37198795180722893
+              },
+              "edge": "right",
+              "corridor": {
+                "x": 0.9410256410256411,
+                "y": 0.4578313253012048,
+                "w": 0.02820512820512806,
+                "h": 0.018072289156626505
+              }
+            }
+          ],
+          "localRoute": [
+            {
+              "x": 0.8599959935897437,
+              "y": 0.44253576807228917
+            },
+            {
+              "x": 0.8599959935897437,
+              "y": 0.4362405873493976
+            }
+          ]
+        },
+        "fontSize": 0.05641025641025641,
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "刪除整張訂單",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-019:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-019",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "先核對原單號及筆數；移至回收區，可還原。",
+          "functionOriginal": "刪除整張訂單",
+          "functionImageSHA": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92",
+          "functionGeometry": "{\"text\":\"刪除整張訂單\",\"rect\":{\"x\":0.7738381410256411,\"y\":0.44253576807228917,\"w\":0.17231570512820513,\"h\":0.04819277108433735},\"label\":{\"x\":0.48461538461538467,\"y\":0.3794634789156626,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true,\"sourceExitProofs\":[{\"kind\":\"source-owner-clear-exit\",\"sourceFrameSHA\":\"aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92\",\"sourceReceiptSHA\":\"f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4\",\"sourceCropSHA\":\"cbebf2685a9d875211d00767860fd2fc8891a9448e58b371aaa0ac4129002057\",\"ownerText\":\"刪除整張訂單\",\"ownerRect\":{\"x\":0.7738381410256411,\"y\":0.44253576807228917,\"w\":0.17231570512820513,\"h\":0.04819277108433735},\"containerRect\":{\"x\":0.06666666666666667,\"y\":0.43801769578313254,\"w\":0.9025641025641026,\"h\":0.37198795180722893},\"edge\":\"top\",\"corridor\":{\"x\":0.8435897435897436,\"y\":0.43801769578313254,\"w\":0.03076923076923077,\"h\":0.007530120481927711}},{\"kind\":\"source-owner-clear-exit\",\"sourceFrameSHA\":\"aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92\",\"sourceReceiptSHA\":\"f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4\",\"sourceCropSHA\":\"1955368d8031688bef3bf1766a4f4f696be8d599238725a32ddd2e2cee7746f8\",\"ownerText\":\"刪除整張訂單\",\"ownerRect\":{\"x\":0.7738381410256411,\"y\":0.44253576807228917,\"w\":0.17231570512820513,\"h\":0.04819277108433735},\"containerRect\":{\"x\":0.06666666666666667,\"y\":0.43801769578313254,\"w\":0.9025641025641026,\"h\":0.37198795180722893},\"edge\":\"right\",\"corridor\":{\"x\":0.9410256410256411,\"y\":0.4578313253012048,\"w\":0.02820512820512806,\"h\":0.018072289156626505}}],\"localRoute\":[{\"x\":0.8599959935897437,\"y\":0.44253576807228917},{\"x\":0.8599959935897437,\"y\":0.4362405873493976}]},\"fontSize\":0.05641025641025641}"
+        },
+        "autoFontSize": true
+      },
+      {
+        "id": "90c4c2c8-03ed-4c16-9d56-190e602fd969",
+        "text": "訂單資料",
+        "rect": {
+          "x": 0.06666666666666667,
+          "y": 0.43801769578313254,
+          "w": 0.9025641025641026,
+          "h": 0.37198795180722893
+        },
+        "label": {
+          "x": 0.07133333333333337,
+          "y": 0.374945406626506,
+          "w": 0.4025641025641026,
+          "h": 0.056777108433734944,
+          "safe": true,
+          "overlay": true
+        },
+        "fontSize": 0.05641025641025641,
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "訂單資料",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-019:1",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-019",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "確認同一原單保存的訂單資料。",
+          "functionOriginal": "訂單資料",
+          "functionImageSHA": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92",
+          "functionGeometry": "{\"text\":\"訂單資料\",\"rect\":{\"x\":0.06666666666666667,\"y\":0.43801769578313254,\"w\":0.9025641025641026,\"h\":0.37198795180722893},\"label\":{\"x\":0.07133333333333337,\"y\":0.374945406626506,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+        },
+        "autoFontSize": true
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-mobile-verified-visible-functions/parts-mobile-019",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4"
+      },
+      "imageSHA": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92"
+    }
+  },
+  {
+    "sha": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419",
+    "w": 390,
+    "h": 664,
+    "marks": [
+      {
+        "id": "aaea38ea-480d-4280-862b-4abde1b9c437",
+        "text": "還原的訂單",
+        "rect": {
+          "x": 0.06666666666666667,
+          "y": 0.6232586596385542,
+          "w": 0.9025641025641026,
+          "h": 0.37198795180722893
+        },
+        "label": {
+          "x": 0.014923076923076999,
+          "y": 0.5601863704819277,
+          "w": 0.45897435897435895,
+          "h": 0.056777108433734944,
+          "safe": true,
+          "overlay": true
+        },
+        "fontSize": 0.05641025641025641,
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "還原的訂單",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-049:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-049",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "確認原單號及原資料均恢復。",
+          "functionOriginal": "還原的訂單",
+          "functionImageSHA": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419",
+          "functionGeometry": "{\"text\":\"還原的訂單\",\"rect\":{\"x\":0.06666666666666667,\"y\":0.6232586596385542,\"w\":0.9025641025641026,\"h\":0.37198795180722893},\"label\":{\"x\":0.014923076923076999,\"y\":0.5601863704819277,\"w\":0.45897435897435895,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+        },
+        "autoFontSize": true
+      },
+      {
+        "id": "10593ebf-a69d-47fe-ba41-b9acae2be2db",
+        "text": "刪除整張訂單",
+        "rect": {
+          "x": 0.7738381410256411,
+          "y": 0.6277767319277109,
+          "w": 0.17231570512820513,
+          "h": 0.04819277108433735
+        },
+        "label": {
+          "x": 0.48461538461538467,
+          "y": 0.5647044427710843,
+          "w": 0.5153846153846153,
+          "h": 0.056777108433734944,
+          "safe": true,
+          "overlay": true,
+          "sourceExitProofs": [
+            {
+              "kind": "source-owner-clear-exit",
+              "sourceFrameSHA": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419",
+              "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4",
+              "sourceCropSHA": "cbebf2685a9d875211d00767860fd2fc8891a9448e58b371aaa0ac4129002057",
+              "ownerText": "刪除整張訂單",
+              "ownerRect": {
+                "x": 0.7738381410256411,
+                "y": 0.6277767319277109,
+                "w": 0.17231570512820513,
+                "h": 0.04819277108433735
+              },
+              "containerRect": {
+                "x": 0.06666666666666667,
+                "y": 0.6232586596385542,
+                "w": 0.9025641025641026,
+                "h": 0.37198795180722893
+              },
+              "edge": "top",
+              "corridor": {
+                "x": 0.8435897435897436,
+                "y": 0.6232586596385542,
+                "w": 0.03076923076923077,
+                "h": 0.007530120481927711
+              }
+            },
+            {
+              "kind": "source-owner-clear-exit",
+              "sourceFrameSHA": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419",
+              "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4",
+              "sourceCropSHA": "1955368d8031688bef3bf1766a4f4f696be8d599238725a32ddd2e2cee7746f8",
+              "ownerText": "刪除整張訂單",
+              "ownerRect": {
+                "x": 0.7738381410256411,
+                "y": 0.6277767319277109,
+                "w": 0.17231570512820513,
+                "h": 0.04819277108433735
+              },
+              "containerRect": {
+                "x": 0.06666666666666667,
+                "y": 0.6232586596385542,
+                "w": 0.9025641025641026,
+                "h": 0.37198795180722893
+              },
+              "edge": "right",
+              "corridor": {
+                "x": 0.9410256410256411,
+                "y": 0.6430722891566265,
+                "w": 0.02820512820512806,
+                "h": 0.018072289156626505
+              }
+            }
+          ],
+          "localRoute": [
+            {
+              "x": 0.8599959935897437,
+              "y": 0.6277767319277109
+            },
+            {
+              "x": 0.8599959935897437,
+              "y": 0.6214815512048193
+            }
+          ]
+        },
+        "fontSize": 0.05641025641025641,
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "刪除整張訂單",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-049:1",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "status",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-049",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "先核對原單號及筆數；移至回收區，可還原。",
+          "functionOriginal": "刪除整張訂單",
+          "functionImageSHA": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419",
+          "functionGeometry": "{\"text\":\"刪除整張訂單\",\"rect\":{\"x\":0.7738381410256411,\"y\":0.6277767319277109,\"w\":0.17231570512820513,\"h\":0.04819277108433735},\"label\":{\"x\":0.48461538461538467,\"y\":0.5647044427710843,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true,\"sourceExitProofs\":[{\"kind\":\"source-owner-clear-exit\",\"sourceFrameSHA\":\"419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419\",\"sourceReceiptSHA\":\"f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4\",\"sourceCropSHA\":\"cbebf2685a9d875211d00767860fd2fc8891a9448e58b371aaa0ac4129002057\",\"ownerText\":\"刪除整張訂單\",\"ownerRect\":{\"x\":0.7738381410256411,\"y\":0.6277767319277109,\"w\":0.17231570512820513,\"h\":0.04819277108433735},\"containerRect\":{\"x\":0.06666666666666667,\"y\":0.6232586596385542,\"w\":0.9025641025641026,\"h\":0.37198795180722893},\"edge\":\"top\",\"corridor\":{\"x\":0.8435897435897436,\"y\":0.6232586596385542,\"w\":0.03076923076923077,\"h\":0.007530120481927711}},{\"kind\":\"source-owner-clear-exit\",\"sourceFrameSHA\":\"419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419\",\"sourceReceiptSHA\":\"f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4\",\"sourceCropSHA\":\"1955368d8031688bef3bf1766a4f4f696be8d599238725a32ddd2e2cee7746f8\",\"ownerText\":\"刪除整張訂單\",\"ownerRect\":{\"x\":0.7738381410256411,\"y\":0.6277767319277109,\"w\":0.17231570512820513,\"h\":0.04819277108433735},\"containerRect\":{\"x\":0.06666666666666667,\"y\":0.6232586596385542,\"w\":0.9025641025641026,\"h\":0.37198795180722893},\"edge\":\"right\",\"corridor\":{\"x\":0.9410256410256411,\"y\":0.6430722891566265,\"w\":0.02820512820512806,\"h\":0.018072289156626505}}],\"localRoute\":[{\"x\":0.8599959935897437,\"y\":0.6277767319277109},{\"x\":0.8599959935897437,\"y\":0.6214815512048193}]},\"fontSize\":0.05641025641025641}"
+        },
+        "autoFontSize": true
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-mobile-verified-visible-functions/parts-mobile-049",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4"
+      },
+      "imageSHA": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419"
+    }
+  },
+  {
+    "sha": "c969f76fe4b341bdd1c1c3ba12770b85ff4da26bcd7bc9068a0420e1417497fc",
+    "w": 390,
+    "h": 664,
+    "marks": [
+      {
+        "id": "675ba0ff-a0b6-42d6-b8a7-11e3b8e5fe39",
+        "text": "還原料件",
+        "rect": {
+          "x": 0.08461538461538462,
+          "y": 0.5746893825301205,
+          "w": 0.5230769230769231,
+          "h": 0.06202936746987952
+        },
+        "label": {
+          "x": 0.07133333333333337,
+          "y": 0.6430139307228916,
+          "w": 0.4025641025641026,
+          "h": 0.056777108433734944,
+          "safe": true,
+          "overlay": true
+        },
+        "fontSize": 0.05641025641025641,
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "還原料件",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "c969f76fe4b341bdd1c1c3ba12770b85ff4da26bcd7bc9068a0420e1417497fc:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-055:0",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-055",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "核對原料號與品名，還原料號主檔。",
+          "functionOriginal": "還原料件",
+          "functionImageSHA": "c969f76fe4b341bdd1c1c3ba12770b85ff4da26bcd7bc9068a0420e1417497fc",
+          "functionGeometry": "{\"text\":\"還原料件\",\"rect\":{\"x\":0.08461538461538462,\"y\":0.5746893825301205,\"w\":0.5230769230769231,\"h\":0.06202936746987952},\"label\":{\"x\":0.07133333333333337,\"y\":0.6430139307228916,\"w\":0.4025641025641026,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+        },
+        "autoFontSize": true
+      },
+      {
+        "id": "b8a59c0d-c20e-4bae-b894-b2363ed2646c",
+        "text": "永久刪除料件",
+        "rect": {
+          "x": 0.6282051282051282,
+          "y": 0.5746893825301205,
+          "w": 0.2358974358974359,
+          "h": 0.06202936746987952
+        },
+        "label": {
+          "x": 0.48461538461538467,
+          "y": 0.6430139307228916,
+          "w": 0.5153846153846153,
+          "h": 0.056777108433734944,
+          "safe": true,
+          "overlay": true,
+          "localRoute": [
+            {
+              "x": 0.7461538461538462,
+              "y": 0.63671875
+            },
+            {
+              "x": 0.7461538461538462,
+              "y": 0.6430139307228916
+            }
+          ]
+        },
+        "fontSize": 0.05641025641025641,
+        "observed": {
+          "source": "source-scoped-ui-function",
+          "label": "永久刪除料件",
+          "role": "other",
+          "draft": true,
+          "autoDraftKey": "c969f76fe4b341bdd1c1c3ba12770b85ff4da26bcd7bc9068a0420e1417497fc:ui-function-v1:parts-full-mobile-verified-visible-functions:parts-mobile-055:1",
+          "evidence": "visible-control",
+          "confidence": 1,
+          "topicRole": "control",
+          "sourceId": "parts-full-mobile-verified-visible-functions/parts-mobile-055",
+          "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+          "functionInstruction": "只在不再需要主檔時永久刪除；歷史訂單保留。",
+          "functionOriginal": "永久刪除料件",
+          "functionImageSHA": "c969f76fe4b341bdd1c1c3ba12770b85ff4da26bcd7bc9068a0420e1417497fc",
+          "functionGeometry": "{\"text\":\"永久刪除料件\",\"rect\":{\"x\":0.6282051282051282,\"y\":0.5746893825301205,\"w\":0.2358974358974359,\"h\":0.06202936746987952},\"label\":{\"x\":0.48461538461538467,\"y\":0.6430139307228916,\"w\":0.5153846153846153,\"h\":0.056777108433734944,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.7461538461538462,\"y\":0.63671875},{\"x\":0.7461538461538462,\"y\":0.6430139307228916}]},\"fontSize\":0.05641025641025641}"
+        },
+        "autoFontSize": true
+      }
+    ],
+    "sourceFunction": {
+      "source": "parts-full-mobile-verified-visible-functions/parts-mobile-055",
+      "sourceCommit": "77fdd7eaee908c09b51c9d0986375c6f74127cf7",
+      "placementContext": {
+        "kind": "current-operation",
+        "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386"
+      },
+      "imageSHA": "c969f76fe4b341bdd1c1c3ba12770b85ff4da26bcd7bc9068a0420e1417497fc"
+    }
+  }
+]

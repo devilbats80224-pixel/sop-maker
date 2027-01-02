@@ -11484,23 +11484,14 @@
           "afterMarks": [
             {
               "rect": {
-                "x": 0.1234375,
-                "y": 0.6998784722222222,
-                "w": 0.13223876953125,
-                "h": 0.04576388888888889
+                "x": 0.12109375,
+                "y": 0.6322222222222222,
+                "w": 0.146875,
+                "h": 0.03111111111111111
               },
-              "text": "還原整張訂單",
-              "kind": "control"
-            },
-            {
-              "rect": {
-                "x": 0.26192626953125,
-                "y": 0.6998784722222222,
-                "w": 0.071875,
-                "h": 0.04576388888888889
-              },
-              "text": "永久刪除（另有確認，本例不操作）",
-              "kind": "control"
+              "text": "回收區原單號與筆數",
+              "kind": "status",
+              "instruction": "核對回收區的原單號及筆數；需復原時使用還原按鈕。"
             }
           ],
           "conditions": []
@@ -11527,13 +11518,14 @@
           "afterMarks": [
             {
               "rect": {
-                "x": 0.83343505859375,
-                "y": 0.8949131944444444,
-                "w": 0.05250244140625,
-                "h": 0.035555555555555556
+                "x": 0.12265625,
+                "y": 0.8933333333333333,
+                "w": 0.17890625,
+                "h": 0.03777777777777778
               },
               "text": "已還原原訂單",
-              "kind": "status"
+              "kind": "status",
+              "instruction": "畫面顯示已還原；核對原第1單的單號及2筆資料已回到清單。"
             }
           ],
           "conditions": []
@@ -59441,7 +59433,7 @@
                   "h": 0.04666666666666667
                 },
                 "instruction": "輸入已存在的示範料號，找出料件。",
-                "kind": "status"
+                "kind": "input"
               },
               {
                 "text": "核對連動料件與單價",
@@ -59465,7 +59457,11 @@
                 "instruction": "填實際需求數量後，核對小計。",
                 "kind": "input"
               }
-            ]
+            ],
+            "sourceTeachingOrder": {
+              "sourceFrameSHA": "6f6271722b5e22589675ce61bb73374453d60e4871da46b450c28b23dc19d03f",
+              "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b"
+            }
           },
           "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b",
           "captureAppHash": "ebb454d4b687bf7d6abd0171844d834eeabeef5852d79ab32f92b54b3f3d42c3",
@@ -60132,7 +60128,7 @@
                 "text": "第一列已到料",
                 "rect": {
                   "x": 0.6169053819444444,
-                  "y": 0.827632472826087,
+                  "y": 0.7743716032608695,
                   "w": 0.07239583333333334,
                   "h": 0.03695652173913044
                 },
@@ -60143,7 +60139,7 @@
                 "text": "第二列已到料",
                 "rect": {
                   "x": 0.6169053819444444,
-                  "y": 0.7743716032608695,
+                  "y": 0.827632472826087,
                   "w": 0.07239583333333334,
                   "h": 0.03695652173913044
                 },
@@ -62137,6 +62133,12 @@
               "y": 0.6998784722222222,
               "w": 0.071875,
               "h": 0.04576388888888889
+            },
+            {
+              "x": 0.12109375,
+              "y": 0.6322222222222222,
+              "w": 0.146875,
+              "h": 0.03111111111111111
             }
           ],
           "functionGuide": {
@@ -62162,8 +62164,13 @@
                   "w": 0.071875,
                   "h": 0.04576388888888889
                 },
-                "instruction": "這個按鈕會永久刪除，不能還原；本例只示範還原。",
-                "kind": "control"
+                "instruction": "另選：永久刪除後不能還原；本例只還原，不按此鍵。",
+                "kind": "control",
+                "sourceTeachingBranch": "optional",
+                "sourceTeachingBranchProof": {
+                  "sourceFrameSHA": "962e3c028e8278f0c590e355d10ec86fb1386688ed7436a025f3b64d8c5a9d25",
+                  "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b"
+                }
               }
             ]
           },
@@ -62184,6 +62191,12 @@
                 "y": 0.6998784722222222,
                 "w": 0.071875,
                 "h": 0.04576388888888889
+              },
+              {
+                "x": 0.12109375,
+                "y": 0.6322222222222222,
+                "w": 0.146875,
+                "h": 0.03111111111111111
               }
             ]
           }
@@ -62204,6 +62217,12 @@
               "y": 0.8949131944444444,
               "w": 0.05250244140625,
               "h": 0.035555555555555556
+            },
+            {
+              "x": 0.12265625,
+              "y": 0.8933333333333333,
+              "w": 0.17890625,
+              "h": 0.03777777777777778
             }
           ],
           "functionGuide": {
@@ -62213,13 +62232,28 @@
               {
                 "text": "已還原原訂單",
                 "rect": {
-                  "x": 0.83343505859375,
-                  "y": 0.8949131944444444,
-                  "w": 0.05250244140625,
-                  "h": 0.035555555555555556
+                  "x": 0.12265625,
+                  "y": 0.8933333333333333,
+                  "w": 0.17890625,
+                  "h": 0.03777777777777778
                 },
-                "instruction": "確認原單號及原筆數恢復。",
-                "kind": "status"
+                "instruction": "畫面顯示已還原；核對原第1單的單號及2筆資料已回到清單。",
+                "kind": "status",
+                "sourceVerifiedRole": "restored-order-header",
+                "sourceOwnerRelocation": {
+                  "sourceFrameSHA": "cca99b0f7ffaa0b75e7566dcb409e399a89b77c8975ff2ffc8d6eee1836418d6",
+                  "priorRect": {
+                    "x": 0.83343505859375,
+                    "y": 0.8949131944444444,
+                    "w": 0.05250244140625,
+                    "h": 0.035555555555555556
+                  },
+                  "proof": {
+                    "sourceFrameSHA": "cca99b0f7ffaa0b75e7566dcb409e399a89b77c8975ff2ffc8d6eee1836418d6",
+                    "sourceReceiptSHA": "239aa93949d1585571f9a54e635b47fdba9199c353d43e2e1206e83c6c363a3b",
+                    "kind": "current-original-visible-order-header"
+                  }
+                }
               }
             ]
           },
@@ -62234,6 +62268,12 @@
                 "y": 0.8949131944444444,
                 "w": 0.05250244140625,
                 "h": 0.035555555555555556
+              },
+              {
+                "x": 0.12265625,
+                "y": 0.8933333333333333,
+                "w": 0.17890625,
+                "h": 0.03777777777777778
               }
             ]
           }
@@ -62702,8 +62742,13 @@
                   "w": 0.06388888888888888,
                   "h": 0.04476902173913044
                 },
-                "instruction": "只在不再需要主檔時永久刪除；歷史訂單保留。",
-                "kind": "control"
+                "instruction": "另選：只有確定不再需要主檔才永久刪除；與還原互斥，歷史訂單保留。",
+                "kind": "control",
+                "sourceTeachingBranch": "optional",
+                "sourceTeachingBranchProof": {
+                  "sourceFrameSHA": "5c39fbc85f848022962a3cae08f259dd97a1e7201a2096cc66e3265b91f8f0f1",
+                  "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386"
+                }
               }
             ]
           },
@@ -63991,7 +64036,7 @@
                   "h": 0.06325301204819277
                 },
                 "instruction": "填實際需求數量。",
-                "kind": "status"
+                "kind": "input"
               },
               {
                 "text": "儲存訂單",
@@ -64064,7 +64109,12 @@
                   "h": 0.04819277108433735
                 },
                 "instruction": "先核對原單號及筆數；移至回收區，可還原。",
-                "kind": "status"
+                "kind": "status",
+                "sourceTeachingBranch": "not-current-operation",
+                "sourceTeachingBranchProof": {
+                  "sourceFrameSHA": "aed603d20e10cc32e8e91fb3d3607e99c1d5d57e5d35733fe9f146415a0ace92",
+                  "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4"
+                }
               },
               {
                 "text": "訂單資料",
@@ -64560,7 +64610,7 @@
                 "text": "第一列已到料",
                 "rect": {
                   "x": 0.3854967948717949,
-                  "y": 0.8039815512048193,
+                  "y": 0.7301863704819277,
                   "w": 0.2673076923076923,
                   "h": 0.05120481927710843
                 },
@@ -64571,7 +64621,7 @@
                 "text": "第二列已到料",
                 "rect": {
                   "x": 0.3854967948717949,
-                  "y": 0.7301863704819277,
+                  "y": 0.8039815512048193,
                   "w": 0.2673076923076923,
                   "h": 0.05120481927710843
                 },
@@ -66591,8 +66641,13 @@
                   "w": 0.2358974358974359,
                   "h": 0.06202936746987952
                 },
-                "instruction": "這是永久刪除而非還原，本例不按。",
-                "kind": "status"
+                "instruction": "另選：永久刪除後不能還原；本例只還原，不按此鍵。",
+                "kind": "status",
+                "sourceTeachingBranch": "optional",
+                "sourceTeachingBranchProof": {
+                  "sourceFrameSHA": "89357bbff63c23126962bf24e5f5f9f74791012ce3996b33ff3383bcd0f17e03",
+                  "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4"
+                }
               }
             ]
           },
@@ -66674,7 +66729,7 @@
                   "h": 0.37198795180722893
                 },
                 "instruction": "確認原單號及原資料均恢復。",
-                "kind": "control"
+                "kind": "status"
               },
               {
                 "text": "刪除整張訂單",
@@ -66685,7 +66740,12 @@
                   "h": 0.04819277108433735
                 },
                 "instruction": "先核對原單號及筆數；移至回收區，可還原。",
-                "kind": "status"
+                "kind": "status",
+                "sourceTeachingBranch": "not-current-operation",
+                "sourceTeachingBranchProof": {
+                  "sourceFrameSHA": "419833f664d5d6b9a36ada4ada7619ef8283a91d3d1a515d6bb657b2bca9b419",
+                  "sourceReceiptSHA": "f5b84d6b8d55182c32ed1c53da16e27108a50c72d33d8bd1a31ea12a4ad372f4"
+                }
               }
             ]
           },
@@ -67346,8 +67406,13 @@
                   "w": 0.2358974358974359,
                   "h": 0.06202936746987952
                 },
-                "instruction": "只在不再需要主檔時永久刪除；歷史訂單保留。",
-                "kind": "control"
+                "instruction": "另選：只有確定不再需要主檔才永久刪除；與還原互斥，歷史訂單保留。",
+                "kind": "control",
+                "sourceTeachingBranch": "optional",
+                "sourceTeachingBranchProof": {
+                  "sourceFrameSHA": "c969f76fe4b341bdd1c1c3ba12770b85ff4da26bcd7bc9068a0420e1417497fc",
+                  "sourceReceiptSHA": "f2c5882c13b88cb97f8cdaaf4a6a9ad33dd1cf24723748198895232ba17b3386"
+                }
               }
             ]
           },
@@ -67473,7 +67538,7 @@
                   "h": 0.06325301204819277
                 },
                 "instruction": "先輸入既有料號；畫面依料號帶入品名、單價等關聯資料，再填數量。",
-                "kind": "status"
+                "kind": "input"
               }
             ]
           },
