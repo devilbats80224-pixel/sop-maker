@@ -2,10 +2,10 @@
  'use strict';
  const schema='sop-confirmed-operation-memory-v1', storageKey='sop-maker.confirmed-operation-memory.v1';
  const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/u.test(x);
- const clean=(x,n)=>typeof x==='string'&&x.trim().length>0&&x.length<=n&&!/[\u0000-\u001f]/u.test(x);
+ const clean=x=>typeof x==='string'&&x.trim().length>0&&!/[\u0000-\u001f]/u.test(x);
  const requireConfirm=o=>{if(o?.confirmed!==true)throw Error('須明確確認並記住');};
  function frame(f){if(!hex(f?.sha)||!Number.isSafeInteger(f.width)||!Number.isSafeInteger(f.height)||f.width<1||f.height<1)throw Error('本次畫面證據不完整');return {sha:f.sha,width:f.width,height:f.height};}
- function scope(s){if(!['guide','manual','user'].includes(s?.kind)||!clean(s.id,160)||!clean(s.version,160)||!Array.isArray(s.evidence)||!s.evidence.length||s.evidence.length>20||!s.evidence.every(hex))throw Error('來源與版本證據不完整');return {kind:s.kind,id:s.id,version:s.version,evidence:[...new Set(s.evidence)].sort()};}
+ function scope(s){if(!['guide','manual','user'].includes(s?.kind)||!clean(s.id,160)||!clean(s.version,160)||!Array.isArray(s.evidence)||!s.evidence.length||!s.evidence.every(hex))throw Error('來源與版本證據不完整');return {kind:s.kind,id:s.id,version:s.version,evidence:[...new Set(s.evidence)].sort()};}
  function observation(x){const source=scope(x?.source),before=frame(x?.before),after=frame(x?.after);if(before.sha===after.sha)throw Error('前後畫面不能相同');return {source,before,after};}
  const keyOf=x=>JSON.stringify([x.source.kind,x.source.id,x.source.version,x.before.sha,x.before.width,x.before.height,x.after.sha,x.after.width,x.after.height]);
  function point(p){if(!p||![p.x,p.y].every(v=>Number.isFinite(v)&&v>=0&&v<=1))throw Error('案例圖形座標無效');return {x:p.x,y:p.y};}
@@ -26,7 +26,7 @@
    return out;
   });
  }
- function content(x){const valid=t=>typeof t==='string'&&t.trim().length>0&&t.length<=100000&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(t);if(!valid(x?.action)||!valid(x?.result))throw Error('操作及實際結果內容不完整');const out={action:x.action.trim(),result:x.result.trim(),marks:markEvidence(x.marks)};if(x.provenance!==undefined){const p=x.provenance;if(p?.kind!=='office-revision'||!clean(p.exportId,32)||!hex(p.fileSHA))throw Error('修訂文件來源不正確');out.provenance={kind:p.kind,exportId:p.exportId,fileSHA:p.fileSHA};}return out;}
+ function content(x){const valid=t=>typeof t==='string'&&t.trim().length>0&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(t);if(!valid(x?.action)||!valid(x?.result))throw Error('操作及實際結果內容不完整');const out={action:x.action.trim(),result:x.result.trim(),marks:markEvidence(x.marks)};if(x.provenance!==undefined){const p=x.provenance;if(p?.kind!=='office-revision'||!clean(p.exportId,32)||!hex(p.fileSHA))throw Error('修訂文件來源不正確');out.provenance={kind:p.kind,exportId:p.exportId,fileSHA:p.fileSHA};}return out;}
  function read(x){
   if(x?.schema!==schema||!Array.isArray(x.records))throw Error('案例備份格式錯誤');
   const keys=new Set(),records=x.records.map(row=>{
