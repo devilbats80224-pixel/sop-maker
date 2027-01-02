@@ -341,7 +341,7 @@
    if(seen.size!==f.figures.groups.length||seenCross.size!==f.crossFigures.groups.length||seenExplicit.size!==(f.crossFigures.actionOwners?.length||0))throw Error('手冊原生圖文來源證據不符');
    if(f.procedureContext!==undefined){if(digest(JSON.stringify(f.procedureContext))!==f.procedureContextSHA)throw Error('手冊原生章節／安全上下文來源證據不符');procedureContextMaps=resolveProcedureContext(f.procedureContext,docs,target,digest);}
   }
-  return {lookup:(sourceSHA,bytes,pageCount)=>{const d=docs.get(sourceSHA);return d&&d.bytes===bytes&&d.pages.length===pageCount?d:null;},page:(doc,p)=>{const raw=doc?.pages[p-1];if(!raw)return null;const key=doc.sourceSHA+':'+p,rows=raw.rows.map(r=>({...r,translation:target.get(r.targetSHA)})),proof=figureMaps.get(key),cross=crossMaps.get(doc.sourceSHA)||[],procedureContext=procedureContextMaps.get(key),explicitOwners=explicitFigureOwners.get(key),documentConditions=procedureContextMaps.documentConditions?.get(doc.sourceSHA),approvedGraphicReferences=earlyGraphics.get(key);return {...raw,rows,...(approvedGraphicReferences?{approvedGraphicReferences}:{}),...(documentConditions?{documentConditions}:{}),...(explicitOwners?{explicitFigureOwners:explicitOwners}:{}),...(procedureContext?{procedureContext}:{}),...(tables.has(key)?{referenceTable:tables.get(key)}:{}),...(proof?{figureProjection:proof}:{}),...(cross.length?{crossFigureProjection:cross.map(g=>({...g,...(g.caption?{captionText:target.get(g.caption.targetSHA)}:{}),...(g.labels?{labels:g.labels.map(l=>({...l,text:target.get(l.member.targetSHA)}))}:{})}))}: {})};}};
+  return {lookup:(sourceSHA,bytes,pageCount)=>{const d=docs.get(sourceSHA);return d&&d.bytes===bytes&&d.pages.length===pageCount?d:null;},sourceForPresentation:(sourceSHA,sourceId,pageCount)=>{const d=docs.get(sourceSHA);return d&&d.id===sourceId&&d.pages.length===pageCount?d:null;},page:(doc,p)=>{const raw=doc?.pages[p-1];if(!raw)return null;const key=doc.sourceSHA+':'+p,rows=raw.rows.map(r=>({...r,translation:target.get(r.targetSHA)})),proof=figureMaps.get(key),cross=crossMaps.get(doc.sourceSHA)||[],procedureContext=procedureContextMaps.get(key),explicitOwners=explicitFigureOwners.get(key),documentConditions=procedureContextMaps.documentConditions?.get(doc.sourceSHA),approvedGraphicReferences=earlyGraphics.get(key);return {...raw,rows,...(approvedGraphicReferences?{approvedGraphicReferences}:{}),...(documentConditions?{documentConditions}:{}),...(explicitOwners?{explicitFigureOwners:explicitOwners}:{}),...(procedureContext?{procedureContext}:{}),...(tables.has(key)?{referenceTable:tables.get(key)}:{}),...(proof?{figureProjection:proof}:{}),...(cross.length?{crossFigureProjection:cross.map(g=>({...g,...(g.caption?{captionText:target.get(g.caption.targetSHA)}:{}),...(g.labels?{labels:g.labels.map(l=>({...l,text:target.get(l.member.targetSHA)}))}:{})}))}: {})};}};
 
  }
  // The imported original page is kept unmodified. Notes from exact approved
@@ -790,12 +790,30 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    }}
   return {...doc,title,steps};
  }
+ // Older local drafts may predate the optional individual-photo geometry.
+ // Rebind only to the same current source edition, procedure owner, actual
+ // source page and independently verified photo occurrence. The original
+ // encoded page retained by the user is reused without opening the PDF.
+ async function recoverTeachingPhoto(s,sourceDocument,lookup){
+  const a=s.sourceManual;if(!a||a.kind!=='procedure-photo'||!a.ownerSourceSHA||!a.procedureStepId||!sourceDocument||!lookup?.sourceForPresentation)return null;
+  const owner=sourceDocument.steps.find(x=>x.id===a.procedureStepId),o=owner?.sourceManual;if(o?.kind!=='procedure'||o.sourceSHA!==a.sourceSHA||o.ownerSourceSHA!==a.ownerSourceSHA||o.number!==a.number)return null;
+  const original=sourceDocument.steps.find(x=>x.sourceManual?.kind==='reference'&&x.sourceManual.sourceSHA===a.sourceSHA&&x.sourceManual.page===a.page&&x.sha===a.originalPageSHA&&x.sourceManual.originalPageSHA===x.sha&&x.kind!=='text');
+  if(!original||!hex(original.sha)||!Number.isSafeInteger(original.w)||!Number.isSafeInteger(original.h))return null;
+  const d=lookup.sourceForPresentation(a.sourceSHA,a.sourceId,a.pageCount),p=d&&lookup.page(d,o.page);if(!p?.sourceGeometryBound)return null;
+  const g=pageDraft(o.page,p).procedures.find(x=>x.ownerSourceSHA===o.ownerSourceSHA&&x.number===o.number);if(!g)return null;
+  const candidates=[...g.photos.map(f=>({...f,sourcePage:o.page})),...g.crossPhotos].filter(f=>f.sourcePage===a.page&&!f.sourceUI&&a.originalNote===(f.sourceCaption||'確切原廠圖像參考。')+(f.sourcePage!==o.page?'\n（原文第 '+f.sourcePage+' 頁）':'')&&s.title==='原廠圖 '+f.figure&&f.assetSHA===original.sha);
+  // For old local-figure entries the stored crop may be a true standalone
+  // image asset rather than a page-backed cross source; do not infer it.
+  if(candidates.length!==1)return null;const f=candidates[0],rects=f.teachingPhotoRects||f.captionAnchors?.map(c=>c.photoRect),boxes=rects?.map(r=>cropPixels(r,original.w,original.h));if(!boxes?.length||boxes.some(b=>b.w<=0||b.h<=0))return null;
+  try{if(await sha(await (await fetch(original.data)).arrayBuffer())!==original.sha)return null;}catch{return null;}
+  return {source:original,rects,captionAnchors:f.captionAnchors,teachingAssets:f.teachingAssets,evidenceSHA:f.evidenceSHA};
+ }
  // Teaching output is a transient presentation, not a new stored source
  // or learning authority. Full editable evidence and original source images
  // stay in the document/roundtrip path. Only source-owned actual photographs
  // are cropped; the native English command is never an instruction image.
- async function teachingProjection(doc,C,{crop,nativePhoto,includeAppendix=false}={}){
-  const steps=[],groups=new Map(doc.steps.filter(s=>s.sourceManual?.kind==='procedure').map(s=>[s.id,s.groupId||'teaching-'+s.id])),nativeByAsset=new Map(doc.steps.flatMap(s=>(s.sourceManual?.teachingNative||[]).map(n=>[n.assetSHA,n])));for(const s of doc.steps){const a=s.sourceManual;if(!a){steps.push(s);continue;}
+ async function teachingProjection(doc,C,{crop,nativePhoto,includeAppendix=false,sourceDocument=null,catalogue=null}={}){
+  let currentCatalogue=null;const steps=[],groups=new Map(doc.steps.filter(s=>s.sourceManual?.kind==='procedure').map(s=>[s.id,s.groupId||'teaching-'+s.id])),nativeByAsset=new Map(doc.steps.flatMap(s=>(s.sourceManual?.teachingNative||[]).map(n=>[n.assetSHA,n])));for(const s of doc.steps){const a=s.sourceManual;if(!a){steps.push(s);continue;}
    if(a.kind==='procedure'){
     if(s.marks.some(m=>m.observed?.source!=='manual-pdf-source-reference')){steps.push(s);continue;}
     const mark=s.marks.find(m=>C.annotationHasText(m)),action=mark?C.annotationActionText(s.marks,s.marks.indexOf(mark)):'';const note=C.sourceProcedurePresentationNote(s)||'',prefix=/^原廠手冊第 \d+ 頁 · [^\n]+（非現場操作證明）\n?/u,rest=note.replace(prefix,'').trim(),title=s.title.replace(/^([^·]+ · )/u,'').replace(/原文步驟/u,'步驟');
@@ -804,17 +822,18 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    if(a.kind==='procedure-photo'&&s.kind!=='text'){
     if(a.uiContext===true){steps.push({...s,groupId:groups.get(a.procedureStepId)||s.groupId,note:s.note===a.originalNote?'':s.note,sourceManual:{...a,teachingOnly:true}});continue;}
     if(s.marks.some(m=>m.observed?.source!=='manual-pdf-source-reference')||s.note!==a.originalNote){steps.push(s);continue;}
-    const captions=Array.isArray(a.captionAnchors)&&a.captionAnchors.length&&s.note===a.originalNote?a.captionAnchors:null,rects=captions?captions.map(c=>c.photoRect):a.teachingPhotoRects;
+    let captions=Array.isArray(a.captionAnchors)&&a.captionAnchors.length&&s.note===a.originalNote?a.captionAnchors:null,rects=captions?captions.map(c=>c.photoRect):a.teachingPhotoRects,basis=s,teachingAssets=a.teachingAssets;
+    if((!Array.isArray(rects)||!rects.length)&&sourceDocument&&catalogue){try{currentCatalogue||=await catalogue();const recovered=await recoverTeachingPhoto(s,sourceDocument,currentCatalogue);if(recovered){basis=recovered.source;rects=recovered.rects;captions=recovered.captionAnchors;teachingAssets=recovered.teachingAssets;}}catch{/* unknown source remains held */}}
     if(!Array.isArray(rects)||!rects.length){const {data,sha,w,h,sourceRowPanel,...body}=s;steps.push({...body,groupId:groups.get(a.procedureStepId)||s.groupId,kind:'text',marks:[],note:[s.note,'［原圖個別邊界未核對；完整來源保留於附錄］'].filter(Boolean).join('\n'),sourceManual:{...a,teachingOnly:true}});continue;}
     for(const [i,r] of rects.entries()){
-     const [x,y,w,h]=r,box=cropPixels([Math.max(0,x),Math.max(0,y),Math.min(1,x+w)-Math.max(0,x),Math.min(1,y+h)-Math.max(0,y)],s.w,s.h);
+     const [x,y,w,h]=r,box=cropPixels([Math.max(0,x),Math.max(0,y),Math.min(1,x+w)-Math.max(0,x),Math.min(1,y+h)-Math.max(0,y)],basis.w,basis.h);
      if(!box.w||!box.h||!Number.isFinite(box.x+box.y+box.w+box.h))throw Error('原廠個別圖片邊界無法確認');
-     const ref=(a.teachingAssets||[]).find(v=>v.assetSHA===captions?.[i]?.assetSHA)||(a.teachingAssets||[])[i],payload=nativeByAsset.get(ref?.assetSHA),native=payload||ref&&nativePhoto&&await nativePhoto(ref);
+     const ref=(teachingAssets||[]).find(v=>v.assetSHA===captions?.[i]?.assetSHA)||(teachingAssets||[])[i],payload=nativeByAsset.get(ref?.assetSHA),native=payload||ref&&nativePhoto&&await nativePhoto(ref);
      let nativeOK=native&&native.assetSHA===ref?.assetSHA&&native.decodedRGBASHA===ref.decodedRGBASHA&&hex(native.sha)&&native.w>0&&native.h>0&&/^data:image\/(?:jpeg|png);base64,/u.test(native.data);if(nativeOK)try{nativeOK=await sha(await (await fetch(native.data)).arrayBuffer())===native.sha;}catch{nativeOK=false;}
-     const image=nativeOK?native:box.x===0&&box.y===0&&box.w===s.w&&box.h===s.h?{data:s.data,sha:s.sha,w:s.w,h:s.h}:await crop(s,box);
+     const image=nativeOK?native:box.x===0&&box.y===0&&box.w===basis.w&&box.h===basis.h?{data:basis.data,sha:basis.sha,w:basis.w,h:basis.h}:await crop(basis,box);
      if(!image||!nativeOK&&(image.w!==box.w||image.h!==box.h)||!hex(image.sha))throw Error('原廠個別圖片尺寸不符');
      const caption=captions?.[i]?.text||(!i?s.note:''),figure=captions?.[i]?.figure;
-     steps.push({...s,...image,groupId:groups.get(a.procedureStepId)||s.groupId,id:rects.length===1?s.id:s.id+'-teaching-photo-'+i,title:figure?'原圖 '+figure:rects.length>1?s.title+'（'+(i+1)+'）':s.title,note:caption,marks:[],sourceManual:{...a,teachingOnly:true,teachingCaption:caption,teachingOriginalCropSHA:s.sha,teachingCropBox:box,...(nativeOK?{teachingNativeAssetSHA:ref.assetSHA,teachingDecodedRGBASHA:ref.decodedRGBASHA}:{}),originalNote:caption}});
+     steps.push({...s,...image,groupId:groups.get(a.procedureStepId)||s.groupId,id:rects.length===1?s.id:s.id+'-teaching-photo-'+i,title:figure?'原圖 '+figure:rects.length>1?s.title+'（'+(i+1)+'）':s.title,note:caption,marks:[],sourceManual:{...a,teachingOnly:true,teachingCaption:caption,teachingOriginalCropSHA:basis.sha,teachingCropBox:box,...(nativeOK?{teachingNativeAssetSHA:ref.assetSHA,teachingDecodedRGBASHA:ref.decodedRGBASHA}:{}),originalNote:caption}});
     }continue;
    }
    if(a.kind==='review'&&s.id.startsWith('source-review-')){
@@ -828,5 +847,5 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
   }
   return {...doc,steps,manualTeachingProjection:true};
  }
- const api={readCatalog,loadCatalog:catalog,pageDraft,scopedAuthoredOwners,open,renderPage,cropPlans,cropPixels,addToDocument,exportProjection,teachingProjection,validateExportProjection,sha};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopManualPdfDraft=api;
+ const api={readCatalog,loadCatalog:catalog,pageDraft,scopedAuthoredOwners,open,renderPage,cropPlans,cropPixels,addToDocument,exportProjection,teachingProjection,recoverTeachingPhoto,validateExportProjection,sha};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopManualPdfDraft=api;
 })(globalThis);

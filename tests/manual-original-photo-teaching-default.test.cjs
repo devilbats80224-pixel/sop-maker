@@ -32,3 +32,8 @@ test('exact native PDF image extraction reuses the single rendered page and oper
  const r=await M.renderPage(page,1,d,{OPS:{paintImageXObject:85}});A.equal(renders,1);A.equal(rosters,1);A.equal(r.crops.one.teachingNative.length,1);A.equal(r.crops.one.teachingNative[0].assetSHA,ref.assetSHA);A.equal(r.crops.one.teachingNative[0].decodedRGBASHA,ref.decodedRGBASHA);A.equal(r.crops.one.teachingNative[0].w,2);A.ok(r.crops.one.data,'exact source photo boundary fallback remains available');
  }finally{Object.assign(global,prior);}
 });
+test('existing source draft recovery requires exact edition, same procedure, and independently confirmed original source page bytes',async()=>{
+ const {doc,projected}=fixture('foamtec-20',5,12),p=projected.steps.find(s=>s.sourceManual.kind==='procedure-photo'),a=p.sourceManual,source=I.documents.find(x=>x.id==='foamtec-20');A.ok(cat.sourceForPresentation(source.sourceSHA,source.id,source.pages.length));A.equal(cat.sourceForPresentation(source.sourceSHA,'foreign-id',source.pages.length),null);A.equal(cat.sourceForPresentation(source.sourceSHA,source.id,source.pages.length+1),null);A.equal(await M.recoverTeachingPhoto(p,doc,cat),null,'synthetic original bytes do not match independent actual page proof');
+ const foreign={...p,sourceManual:{...a,ownerSourceSHA:'f'.repeat(64)}};A.equal(await M.recoverTeachingPhoto(foreign,doc,cat),null);
+ const changed={...p,title:'other figure'};A.equal(await M.recoverTeachingPhoto(changed,doc,cat),null);
+});
