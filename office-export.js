@@ -416,6 +416,21 @@
    // arrows. Keep the translated captions immediately beneath their actual
    // corresponding photos, in independent editable Chinese labels. Their
    // figure IDs are source evidence, never independently numbered actions.
+   // A control near a screen edge should get its short direct label on
+   // that edge, not a line traversing unrelated fields. An independently
+   // authored isolated button icon uses its natural picture proportions
+   // alongside measured text rather than expanding into a fake whole UI.
+   if(s.sourceManual.teachingOnly&&frames.length===1&&uiFrame&&uiFrame.q.marks.length===1){
+    const m=uiFrame.q.marks[0],side=m.rect.x+m.rect.w<=1/2?'left':'right',icon=uiFrame.q.sourceManual.teachingIcon===true,label=actionLines(uiFrame.q,C)[0];
+    if(label&&(side==='left'||icon||!uiLayouts.length)){
+     const narrative=sourceBlocks(texts.filter(t=>t!==label).join('\n')),rows=wrappedBlocks(narrative,total.w),pitch=sourcePitch(rows),narrativeH=rows.length*pitch/72,top=total.y+narrativeH+gap,available=total.y+total.h-top,adjacent=[];
+     for(let tw=em*5;tw<=total.w-gap-em;tw+=em){const lr=sourceLines(label,tw),lp=sourcePitch(lr),lh=lr.length*lp/72;if(available<=lh||!lr.length)continue;
+      const maxW=total.w-gap-tw,maxH=available,f=icon?big(uiFrame.im.w,uiFrame.im.h,maxW,Math.min(maxH,Math.max(uiFrame.im.h/96,lp/72+em))):big(uiFrame.im.w,uiFrame.im.h,maxW,maxH),combined=f.w+gap+tw,x=total.x+(total.w-combined)/2,px=side==='left'?x+tw+gap:x,y=top+(icon?Math.max(0,(lh-f.h)/2):0),control={x:px+(side==='left'?m.rect.x:m.rect.x+m.rect.w)*f.w,y:y+(m.rect.y+m.rect.h/2)*f.h},ly=Math.max(top,Math.min(total.y+total.h-lh,control.y-lh/2)),lx=side==='left'?x:px+f.w+gap,box={x:lx,y:ly,w:tw,h:lh},anchor={x:side==='left'?lx+tw+gap/3:lx-gap/3,y:ly+lh/2},picture={...uiFrame,f,x:px,y,captionY:y+f.h};
+      adjacent.push({placed:[picture],textBox:{x:total.x,y:total.y,w:total.w,h:narrativeH},rows,pitch,blocks:narrative,continuations:[],overflow:0,area:f.w*f.h,primaryActionComplete:true,uiCallout:{m,rows:lr,pitch:lp,box,control,anchor,align:side==='left'?'right':'left'},captionFrames:[uiFrame.q.id]});
+     }
+     if(adjacent.length){const shortest=Math.min(...adjacent.map(q=>q.uiCallout.rows.length));uiLayouts.splice(0,uiLayouts.length,...adjacent.filter(q=>q.uiCallout.rows.length===shortest));}
+    }
+   }
    // Several source-confirmed controls can belong to one sequence on the
    // same original screen. Lay their named Chinese callouts in source x
    // order and connect directly to their actual native boxes; never repeat
@@ -476,8 +491,8 @@
    if(chosen.captionCallouts)for(const [i,q] of chosen.captionCallouts.entries())slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source figure attached caption '+i,fontFace,fontSize:sourceFont,bold:true,color:'C00013',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});
    if(chosen.rows.length)sourceText(slide,chosen.rows,chosen.textBox,s.sourceManual.kind==='procedure',chosen.pitch);
    if(chosen.uiMultiCallouts)for(const q of chosen.uiMultiCallouts){slide.addShape(ppt.ShapeType.line,{objectName:'Source UI label connector '+q.m.id,x:Math.min(q.control.x,q.anchor.x),y:Math.min(q.control.y,q.anchor.y),w:Math.abs(q.control.x-q.anchor.x),h:Math.abs(q.control.y-q.anchor.y),flipH:q.anchor.x>q.control.x,flipV:q.anchor.y>q.control.y,line:{color:'D00019',width:1.4}});slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source UI visible label '+q.m.id,fontFace,fontSize:sourceFont,bold:true,color:'C00013',align:q.align,breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});}
-   if(chosen.uiCallout){const q=chosen.uiCallout,anchor={x:q.box.x-gap/3,y:q.box.y+q.box.h/2};slide.addShape(ppt.ShapeType.line,{objectName:'Source UI label connector '+q.m.id,x:Math.min(q.control.x,anchor.x),y:Math.min(q.control.y,anchor.y),w:Math.abs(q.control.x-anchor.x),h:Math.abs(q.control.y-anchor.y),flipH:q.control.x>anchor.x,flipV:q.control.y>anchor.y,line:{color:'D00019',width:1.4}});
-    slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source UI visible label '+q.m.id,fontFace,fontSize:sourceFont,bold:true,color:'C00013',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});
+   if(chosen.uiCallout){const q=chosen.uiCallout,anchor=q.anchor||{x:q.box.x-gap/3,y:q.box.y+q.box.h/2};slide.addShape(ppt.ShapeType.line,{objectName:'Source UI label connector '+q.m.id,x:Math.min(q.control.x,anchor.x),y:Math.min(q.control.y,anchor.y),w:Math.abs(q.control.x-anchor.x),h:Math.abs(q.control.y-anchor.y),flipH:q.control.x>anchor.x,flipV:q.control.y>anchor.y,line:{color:'D00019',width:1.4}});
+    slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source UI visible label '+q.m.id,fontFace,fontSize:sourceFont,bold:true,color:'C00013',align:q.align||'left',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});
    }
    if(s.sourceManual.teachingOnly&&s.sourceManual.teachingCitation)slide.addText(s.sourceManual.teachingCitation,{x:9.4,y:7.24,w:3.4,h:.2,fontFace,fontSize:10,color:'516475',align:'right',margin:0});
    for(const p of chosen.continuations){const next=ppt.addSlide();addHeader(next,e.title+'（續）');sourceText(next,p.rows,total,s.sourceManual.kind==='procedure',p.pitch);}

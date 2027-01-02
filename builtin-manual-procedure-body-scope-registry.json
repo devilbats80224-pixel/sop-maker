@@ -15288,6 +15288,670 @@
         }
       },
       "evidenceSHA": "1984239b89dcf2cb3a87145ee4aaf8e1224077fe6f85ce8cc4664b910cbcdd24"
+    },
+    {
+      "sourceId": "uic-kla-p7",
+      "edition": "1fc24e00b119b576b8fe56a7b13c539096d820d99dc533d3c910b3b56aa44f51",
+      "page": 1,
+      "nativeSourceSHA": "0fed8e4dcf243bd34cfdd84196a63fb2c0fb21bc0d865e2b371bf1a096db8a64",
+      "sourceInventorySHA": "4a4e3b0e7961f01dbaa65382aea660eaf2e83bfc35a52a2bef130a6fdadf97e4",
+      "sourceGeometrySHA": "e0687bf7bb70cff5a7483e20d62e316bbf46b0ba468c1a364e9e93f407629478",
+      "originalPageSHA": "be25c2dd49b3047d7945136e4a6dac64971fb33f032ac75805ff5b410df6d18f",
+      "ownerSourceSHA": "3f1192b7717a98c2d355fca4db0f9b28dd8c1096404bbee0279f62f80e2754e1",
+      "number": "4.",
+      "action": {
+        "ordinal": 12,
+        "sourceSHA": "3f1192b7717a98c2d355fca4db0f9b28dd8c1096404bbee0279f62f80e2754e1",
+        "targetSHA": "1d56e7aefe76f630e163ddb2b5630e3f0607eb96afa0090eefedc70791c7e052",
+        "evidenceSHA": "9eb93a73abe4837da0d93b511939dc1dffb4061afeeaa1180c4c4c8e4cf4026a"
+      },
+      "observationSHA": "aad54cd61134181c28f6bb49e48fce140dbd6d5c0c6dbd98404f1f2769e60716",
+      "sourceCaption": "來源 Scan Recipe、New 與 View/Modify 選單功能，樣例配方名稱與數值不作新設定。",
+      "schema": "exact-current-original-ui-context-v1",
+      "operatorIndex": 1727,
+      "assetSHA": "48b95d0889b20e1964488ec55def0cfec752915908f1442103ca0532e08f774d",
+      "decodedRGBASHA": "f93285babf250c3387676d4be45ca66117d381941a4c45637f52de9712f48dd0",
+      "sourceAssetDimensions": [
+        973,
+        694
+      ],
+      "rect": [
+        0.1805392156862745,
+        0.4662752525252525,
+        0.6310294117647058,
+        0.34734848484848485
+      ],
+      "visibleLabel": {
+        "source": "Scan Recipe",
+        "target": "掃描配方",
+        "sourceBox": [
+          20,
+          98,
+          77,
+          134
+        ],
+        "sourceCropSHA": "38023acecf2b020040d77fd916385e4789b5bad6facf6d5afc946b009959824b",
+        "rect": [
+          0.19351001551699817,
+          0.5153244622012633,
+          0.036966779517562415,
+          0.018018077023840715
+        ],
+        "sourceSHA": "6f1e3d5bb891ca9c40d95fdd2b43069481434a1fc097887cbe300f0c38259de0",
+        "targetSHA": "0a02242191ab81a30a3cf870cbab4c393552b9263037e5fa0ea8028a68335e3c",
+        "sourcePagePixelBox": [
+          179,
+          618,
+          214,
+          641
+        ],
+        "sourcePageCropRGBSHA": "0c264a28f9e8149a868886fdf917617b7b624e3c35716cb765b13058118299bd",
+        "targetRegion": {
+          "role": "source-verified-ui-control",
+          "observedValue": "Scan Recipe",
+          "sourceAssetSHA": "48b95d0889b20e1964488ec55def0cfec752915908f1442103ca0532e08f774d",
+          "rowHeaderSource": "Scan Recipe",
+          "rowHeaderSourceCropSHA": "38023acecf2b020040d77fd916385e4789b5bad6facf6d5afc946b009959824b",
+          "rowHeaderSourceBox": [
+            20,
+            98,
+            77,
+            134
+          ],
+          "sourceBox": [
+            14,
+            92,
+            82,
+            141
+          ],
+          "sourceCropRGBSHA": "b34a6823d067ff5c4a96a6626b643f5b58cd2f7a7202df1e580ae9f30b93e810",
+          "rect": [
+            0.18961877556778106,
+            0.5123214493639565,
+            0.04410071942446042,
+            0.024524604838005417
+          ],
+          "sourcePagePixelBox": [
+            175,
+            614,
+            217,
+            645
+          ],
+          "sourcePageCropRGBSHA": "394b085f5a9a628edc4da3676b2f4d0f28bc4c59d64e71456385a9c8629e82b2"
+        }
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        167,
+        559,
+        754,
+        977
+      ],
+      "cropRGBSHA": "8b67a4f8c2174f983b5a6125286066f139ac868690f438d89499be22c8303f1f",
+      "evidenceSHA": "ca85757e1ce7cf474abefcf11981ae6a3fe2c238bf141f20acb0936f8f14736b"
+    },
+    {
+      "sourceId": "uic-kla-p7",
+      "edition": "1fc24e00b119b576b8fe56a7b13c539096d820d99dc533d3c910b3b56aa44f51",
+      "page": 2,
+      "nativeSourceSHA": "1aa7dd99049513ab2ff2f049cf78d40d45abacd2fd2fd5e29ee4aca1aa78b7da",
+      "sourceInventorySHA": "eca878483f43f2564fe1f8583087935acc333231063159fe3a330da6c8f3dd6d",
+      "sourceGeometrySHA": "987b45daa20c3ed2ee64acb6a44169bb97fcf4bd6ceab0066e34f10e00783b87",
+      "originalPageSHA": "b6eabb04c2e6e2518e2adb1ed8fed68d2ce5a6571e754803bbbd233c1379300a",
+      "ownerSourceSHA": "9a6a84858b5ad01f1121156223171c1d40c03d86cafc5ac6f2d100c2eee7798a",
+      "number": "6.",
+      "action": {
+        "ordinal": 0,
+        "sourceSHA": "9a6a84858b5ad01f1121156223171c1d40c03d86cafc5ac6f2d100c2eee7798a",
+        "targetSHA": "9e91ee0134ee718f6d978765854c263bfac052ad1218dee2b519885f33e1cddc",
+        "evidenceSHA": "249b48acd418d65cad871a7b5d97215eddded3331a5f3d027bd9287c185b450c"
+      },
+      "observationSHA": "23e4531b2128a15bf29ef650a7cec6921d545b5a4d6b9cbfa61bbbdf12061aa4",
+      "sourceCaption": "依樣品及階差高度選適當解析度、速度、頻率及施力，圖中選項僅示意。",
+      "schema": "exact-current-original-ui-context-v1",
+      "operatorIndex": 422,
+      "assetSHA": "a0686adda773c3b80eae532440749a97d4da27a21da9a8be841699629cbb7a5d",
+      "decodedRGBASHA": "98fe0a807b9c47ef5a3faf8386583ca4331e5334327ec66ec352c91249dc536c",
+      "sourceAssetDimensions": [
+        633,
+        616
+      ],
+      "rect": [
+        0.17647058823529413,
+        0.11633838383838396,
+        0.6273856209150327,
+        0.4724116161616161
+      ],
+      "visibleLabel": {
+        "source": "Scan Parameter Definition",
+        "target": "掃描參數定義",
+        "sourceBox": [
+          25,
+          89,
+          104,
+          122
+        ],
+        "sourceCropSHA": "a726d1c6520e37aa91a64c476fddfe06233d1115b41162012acad1e200c3313e",
+        "rect": [
+          0.2012488513046082,
+          0.18459265955004603,
+          0.07829931129903252,
+          0.025307765151515147
+        ],
+        "sourceSHA": "b72cbfffe4af0fa47ba50dce95a79f175aa8c90882b30ed1c01df51c315b372f",
+        "targetSHA": "64477f3a23ba40f3518fde5ff728354d9d7bf5926c922adf7ac3450071cceb0b",
+        "sourcePagePixelBox": [
+          186,
+          221,
+          260,
+          252
+        ],
+        "sourcePageCropRGBSHA": "5dc7d620a8c3dfaef2a472bd23a01e419d8591bd96a22c3c8b542116abd5904b",
+        "targetRegion": {
+          "role": "source-verified-ui-control",
+          "observedValue": "Scan Parameter Definition",
+          "sourceAssetSHA": "a0686adda773c3b80eae532440749a97d4da27a21da9a8be841699629cbb7a5d",
+          "rowHeaderSource": "Scan Parameter Definition",
+          "rowHeaderSourceCropSHA": "a726d1c6520e37aa91a64c476fddfe06233d1115b41162012acad1e200c3313e",
+          "rowHeaderSourceBox": [
+            25,
+            89,
+            104,
+            122
+          ],
+          "sourceBox": [
+            20,
+            84,
+            110,
+            125
+          ],
+          "sourceCropRGBSHA": "10b0d497d15cf3358eb0974663721b73d3528b6e2cedbe3652f64399c34cfca6",
+          "rect": [
+            0.1962931986907454,
+            0.18075814967860432,
+            0.08920174704953071,
+            0.03144298094582185
+          ],
+          "sourcePagePixelBox": [
+            182,
+            216,
+            265,
+            255
+          ],
+          "sourcePageCropRGBSHA": "bd78906e26d15ebca5e9731304ea101501ca2f19bd472e734558eaca17ab06ab"
+        }
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        163,
+        139,
+        746,
+        707
+      ],
+      "cropRGBSHA": "7275721e258bdc42e8e712ceb8a313db9aa2a2e5e2a9d69c6936f03ef1c5bb2b",
+      "evidenceSHA": "2c8d8268ee96846bdcf422a1781f6e4f42b6a9d4e93730638bf1ca589525076b"
+    },
+    {
+      "sourceId": "uic-kla-p7",
+      "edition": "1fc24e00b119b576b8fe56a7b13c539096d820d99dc533d3c910b3b56aa44f51",
+      "page": 2,
+      "nativeSourceSHA": "1aa7dd99049513ab2ff2f049cf78d40d45abacd2fd2fd5e29ee4aca1aa78b7da",
+      "sourceInventorySHA": "eca878483f43f2564fe1f8583087935acc333231063159fe3a330da6c8f3dd6d",
+      "sourceGeometrySHA": "987b45daa20c3ed2ee64acb6a44169bb97fcf4bd6ceab0066e34f10e00783b87",
+      "originalPageSHA": "b6eabb04c2e6e2518e2adb1ed8fed68d2ce5a6571e754803bbbd233c1379300a",
+      "ownerSourceSHA": "6e02363f2fe928dbc40030f7704df1cd7d16575d3df9935af31ba1d3c7c40dbb",
+      "number": "7.",
+      "action": {
+        "ordinal": 1,
+        "sourceSHA": "6e02363f2fe928dbc40030f7704df1cd7d16575d3df9935af31ba1d3c7c40dbb",
+        "targetSHA": "aee111caef485e606b0f1b46b08bbf6dd8a5b850a86c9a49119750d706acf259",
+        "evidenceSHA": "249b48acd418d65cad871a7b5d97215eddded3331a5f3d027bd9287c185b450c"
+      },
+      "observationSHA": "9fea4ddbd819ce582f19704cb15de1c8c4a3c968ad60b7c9d86987efe7bc92dd",
+      "sourceCaption": "正文依樣品與階差高度選解析度；選單上的數字非通用設定。",
+      "schema": "exact-current-original-ui-context-v1",
+      "operatorIndex": 429,
+      "assetSHA": "2d3f2c8bd517d22a8ac0a2a062c0a7971c195c69f0d378d3c29db3f98c841b4e",
+      "decodedRGBASHA": "834d51062f10c397448cadf0c8aa060a4d092e41e69176a57cc902eb4c3bcc77",
+      "sourceAssetDimensions": [
+        242,
+        69
+      ],
+      "rect": [
+        0.35294117647058826,
+        0.6449785353535353,
+        0.35179738562091506,
+        0.07764772727272728
+      ],
+      "visibleLabel": {
+        "source": "Range/Resolution:",
+        "target": "量程／解析度：",
+        "sourceBox": [
+          7,
+          5,
+          125,
+          20
+        ],
+        "sourceCropSHA": "fae1bac8b3df786d5958be2ee670a17682ab5676ff38ff70c06e4f7a928aa96c",
+        "rect": [
+          0.363117133905904,
+          0.6506051822573562,
+          0.1715375681953222,
+          0.016879940711462454
+        ],
+        "sourceSHA": "bc0e7f81c47ff8daf470902491be00dd4a1bbee12e2af46f3a9646e43dbd182b",
+        "targetSHA": "8fe41d56127fef70cc69e9aacbb79733f5f77fffcbed7221ad43ae9f6d6d0ff8",
+        "sourcePagePixelBox": [
+          336,
+          780,
+          497,
+          801
+        ],
+        "sourcePageCropRGBSHA": "3382452a05ae2348c75d792d991e4955d7816dfede7dd9513eb88eb5fe096d22",
+        "targetRegion": {
+          "role": "source-verified-ui-control",
+          "observedValue": "13um/0.0078A",
+          "sourceAssetSHA": "2d3f2c8bd517d22a8ac0a2a062c0a7971c195c69f0d378d3c29db3f98c841b4e",
+          "rowHeaderSource": "Range/Resolution:",
+          "rowHeaderSourceCropSHA": "fae1bac8b3df786d5958be2ee670a17682ab5676ff38ff70c06e4f7a928aa96c",
+          "rowHeaderSourceBox": [
+            7,
+            5,
+            125,
+            20
+          ],
+          "sourceBox": [
+            125,
+            0,
+            237,
+            25
+          ],
+          "sourceCropRGBSHA": "54885e713210ef1a28c67d89c984c38f2bf4b646a5497185119c306f1e639083",
+          "rect": [
+            0.5346547021012262,
+            0.6449785353535353,
+            0.1628153189650516,
+            0.02813323451910409
+          ],
+          "sourcePagePixelBox": [
+            496,
+            773,
+            648,
+            808
+          ],
+          "sourcePageCropRGBSHA": "eb3b601de40754ad85962b879df8f83cc251b4b4b027bfaed9b5452117ed2237"
+        }
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        327,
+        773,
+        654,
+        868
+      ],
+      "cropRGBSHA": "b759d4fa8b3bce89b04d18693a546bfafd5f2753637266a709400cf7813d180a",
+      "teachingWarning": "選單數字僅示例；依樣品與階差高度選擇適合的解析度。",
+      "evidenceSHA": "d1f7ef9f19c8135ef4e6ce69eaa235abbe0af86a84d11a72e70ed28b92ec69b5"
+    },
+    {
+      "sourceId": "uic-kla-p7",
+      "edition": "1fc24e00b119b576b8fe56a7b13c539096d820d99dc533d3c910b3b56aa44f51",
+      "page": 3,
+      "nativeSourceSHA": "602ec248ccc01002fc585de40793d97dbd145be19e111e4b2a3be5c21d6111fd",
+      "sourceInventorySHA": "f76ed5194256cb4944e493176963b7045c46856a6b5f65a87a6de379b7a8f2f9",
+      "sourceGeometrySHA": "5d7418d78f6f4159c0b41baac6bc0b60b2878c5044b09eba5b3eea7ab2e9d3c1",
+      "originalPageSHA": "ceb58bd052b19e84c7caa544de7602e774a03fdacb573752acad3d8ddec193e0",
+      "ownerSourceSHA": "fae0edb87526d7c6d59440fe2fa830cd3367c060593c9d9e99a1d6f5b00e39cf",
+      "number": "10.",
+      "action": {
+        "ordinal": 3,
+        "sourceSHA": "fae0edb87526d7c6d59440fe2fa830cd3367c060593c9d9e99a1d6f5b00e39cf",
+        "targetSHA": "4a5ca753c74bb58fdf144439fa21306d262572c21cab20cf136347603684cb04",
+        "evidenceSHA": "183d755375ea119a5840d3cb0dd4189de7780c749f803d5943509615cde1dc19"
+      },
+      "observationSHA": "b312b6dc40f6568f820e47b90e840cd2d8938201055a837ed344b948fb15ef2b",
+      "sourceCaption": "正文明示點選XY，但圖示孤立時只採精確來源。",
+      "schema": "exact-current-original-ui-context-v1",
+      "operatorIndex": 790,
+      "assetSHA": "ba35a840a50bf3007386ee5fcb6123b1c375a93c96ac8695002cadeb821046e0",
+      "decodedRGBASHA": "9d70f8e800eaf12285cc33fdc37865fed5cb4b9a137b9e6cfea04e52d594a9be",
+      "sourceAssetDimensions": [
+        38,
+        34
+      ],
+      "rect": [
+        0.4987745098039216,
+        0.7224494949494951,
+        0.06023366013071895,
+        0.04172979797979796
+      ],
+      "visibleLabel": {
+        "source": "XY",
+        "target": "XY",
+        "sourceBox": [
+          0,
+          0,
+          38,
+          34
+        ],
+        "sourceCropSHA": "c13a1a8d9d091c8947944f757a00a259e80d572dda716174f73383799984fba5",
+        "rect": [
+          0.4987745098039216,
+          0.7224494949494951,
+          0.06023366013071895,
+          0.04172979797979796
+        ],
+        "sourceSHA": "c07a3de039fbc0914689549f041eae295d621de7f7f647fd863f6d2f8db2080e",
+        "targetSHA": "c07a3de039fbc0914689549f041eae295d621de7f7f647fd863f6d2f8db2080e",
+        "sourcePagePixelBox": [
+          462,
+          866,
+          519,
+          918
+        ],
+        "sourcePageCropRGBSHA": "f2fe8232ae5987e637d973998ea7d4546a527af0c0769db4d6929e3c2a5b1b5c",
+        "instructionText": "點選 XY",
+        "instructionSHA": "5ba96d05daebe7df1a745a7103ccc3d825c2671807459dc287505fd00271cd12",
+        "sourceLabelRole": "authored-original-icon-not-printed-label",
+        "targetRegion": {
+          "role": "source-verified-ui-control",
+          "observedValue": "XY",
+          "sourceAssetSHA": "ba35a840a50bf3007386ee5fcb6123b1c375a93c96ac8695002cadeb821046e0",
+          "rowHeaderSource": "XY",
+          "rowHeaderSourceCropSHA": "c13a1a8d9d091c8947944f757a00a259e80d572dda716174f73383799984fba5",
+          "rowHeaderSourceBox": [
+            0,
+            0,
+            38,
+            34
+          ],
+          "sourceBox": [
+            0,
+            0,
+            38,
+            34
+          ],
+          "sourceCropRGBSHA": "c13a1a8d9d091c8947944f757a00a259e80d572dda716174f73383799984fba5",
+          "rect": [
+            0.4987745098039216,
+            0.7224494949494951,
+            0.06023366013071895,
+            0.04172979797979796
+          ],
+          "sourcePagePixelBox": [
+            462,
+            866,
+            519,
+            918
+          ],
+          "sourcePageCropRGBSHA": "f2fe8232ae5987e637d973998ea7d4546a527af0c0769db4d6929e3c2a5b1b5c"
+        }
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        462,
+        866,
+        519,
+        918
+      ],
+      "cropRGBSHA": "f2fe8232ae5987e637d973998ea7d4546a527af0c0769db4d6929e3c2a5b1b5c",
+      "teachingIcon": true,
+      "evidenceSHA": "3b4b8ffb903494f8f505c8a95ad5f9a531e9b3b505aa8a4f3fb851e6f0e1d32e"
+    },
+    {
+      "sourceId": "uic-kla-p7",
+      "edition": "1fc24e00b119b576b8fe56a7b13c539096d820d99dc533d3c910b3b56aa44f51",
+      "page": 3,
+      "nativeSourceSHA": "602ec248ccc01002fc585de40793d97dbd145be19e111e4b2a3be5c21d6111fd",
+      "sourceInventorySHA": "f76ed5194256cb4944e493176963b7045c46856a6b5f65a87a6de379b7a8f2f9",
+      "sourceGeometrySHA": "5d7418d78f6f4159c0b41baac6bc0b60b2878c5044b09eba5b3eea7ab2e9d3c1",
+      "originalPageSHA": "ceb58bd052b19e84c7caa544de7602e774a03fdacb573752acad3d8ddec193e0",
+      "ownerSourceSHA": "8fc1c8928e14e3c5a5cc3b4159f2c3c9f433c090681013fa79e68070da212335",
+      "number": "11.",
+      "action": {
+        "ordinal": 4,
+        "sourceSHA": "8fc1c8928e14e3c5a5cc3b4159f2c3c9f433c090681013fa79e68070da212335",
+        "targetSHA": "29a7635fd3e21262a57fa0199424629537e1e3f926d73d07768345c884694f74",
+        "evidenceSHA": "183d755375ea119a5840d3cb0dd4189de7780c749f803d5943509615cde1dc19"
+      },
+      "observationSHA": "dcbb5476396cfa44f8fcf65e679c5dbb2d3f2db7bd23aee77906ab82a6bce0c0",
+      "sourceCaption": "來源將載台移至裝卸位置，須等待載台停止。",
+      "schema": "exact-current-original-ui-context-v1",
+      "operatorIndex": 797,
+      "assetSHA": "b75b24b39c279d46d8676b5bd1ffc6825c6cb23c0ece0ac1e7c98532b1b72a91",
+      "decodedRGBASHA": "f2d82995f02333964169f022365b1d99e04de5c32d3aeca9873e1cdb0f89091b",
+      "sourceAssetDimensions": [
+        45,
+        28
+      ],
+      "rect": [
+        0.49338235294117644,
+        0.7980934343434344,
+        0.07198366013071901,
+        0.0337121212121212
+      ],
+      "visibleLabel": {
+        "source": "MAN LOAD",
+        "target": "手動裝載",
+        "sourceBox": [
+          8,
+          2,
+          38,
+          25
+        ],
+        "sourceCropSHA": "519e06241def4b27cd79479c892873c5e74a6238c5e04549eab6abb1eb6b3148",
+        "rect": [
+          0.5061794480755265,
+          0.800501443001443,
+          0.04798910675381267,
+          0.027692099567099556
+        ],
+        "sourceSHA": "ad2a586a6951005e1be874011a76f69a2abae27cc136449a408dd1f1c2c0c417",
+        "targetSHA": "e7dab5fa5169ec6d6f63cae4e692441aae806247b0edb3135bd257a41d65a491",
+        "sourcePagePixelBox": [
+          469,
+          960,
+          515,
+          994
+        ],
+        "sourcePageCropRGBSHA": "eb7aecd3dd958431dec6327bd22323b1a03db7b8b2cf03a30f76f44108778cd7",
+        "instructionText": "點選 Man Load（手動裝載）",
+        "instructionSHA": "f710fc2752e7c99d05c7ccf96c25d9d576c429f5921dfd0428b3672469caafdc",
+        "targetRegion": {
+          "role": "source-verified-ui-control",
+          "observedValue": "MAN LOAD",
+          "sourceAssetSHA": "b75b24b39c279d46d8676b5bd1ffc6825c6cb23c0ece0ac1e7c98532b1b72a91",
+          "rowHeaderSource": "MAN LOAD",
+          "rowHeaderSourceCropSHA": "519e06241def4b27cd79479c892873c5e74a6238c5e04549eab6abb1eb6b3148",
+          "rowHeaderSourceBox": [
+            8,
+            2,
+            38,
+            25
+          ],
+          "sourceBox": [
+            0,
+            0,
+            45,
+            28
+          ],
+          "sourceCropRGBSHA": "b6a9cd61eacc00e78987f155c5735163b270187a929c1d00a5ab1eed6fb4fca2",
+          "rect": [
+            0.49338235294117644,
+            0.7980934343434344,
+            0.07198366013071901,
+            0.0337121212121212
+          ],
+          "sourcePagePixelBox": [
+            457,
+            957,
+            525,
+            999
+          ],
+          "sourcePageCropRGBSHA": "6c5f4ba021e5d9c0158ca5cbc9e9cad2dd1d400c6c06dc90e6b5792b579ce57b"
+        }
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        457,
+        957,
+        525,
+        999
+      ],
+      "cropRGBSHA": "6c5f4ba021e5d9c0158ca5cbc9e9cad2dd1d400c6c06dc90e6b5792b579ce57b",
+      "teachingIcon": true,
+      "followingCondition": {
+        "ownerSourceSHA": "650582359c4ace57e2a0cbf3c01e08bcaf6445d66b73bb8a52f57a1f9c3d2d87",
+        "number": "12.",
+        "action": {
+          "ordinal": 5,
+          "sourceSHA": "650582359c4ace57e2a0cbf3c01e08bcaf6445d66b73bb8a52f57a1f9c3d2d87",
+          "targetSHA": "7e47cf27b990ace424dfa8e0bb8852d6bc0adf6dbc5f0b7bbd57c769bda8d925",
+          "evidenceSHA": "183d755375ea119a5840d3cb0dd4189de7780c749f803d5943509615cde1dc19"
+        }
+      },
+      "teachingWarning": "等待載台停止移動！",
+      "evidenceSHA": "cd68da72313463306bf024a6f2b8aaf758ddea38e764dc2dfd68ce4f5901d9e6"
+    },
+    {
+      "sourceId": "uic-kla-p7",
+      "edition": "1fc24e00b119b576b8fe56a7b13c539096d820d99dc533d3c910b3b56aa44f51",
+      "page": 5,
+      "nativeSourceSHA": "87d3ad144360c98b00e5cc6e067acb4297ad87d5d727664b4527fe8ca508cbd4",
+      "sourceInventorySHA": "b2996b85fa113bd33981fbc187677264f62391293c7e7eef78f40e3beeaef033",
+      "sourceGeometrySHA": "6d2b92609aed28f63e56cd57d08b1b2a52fd66c2dc0c1fe44dac85198d9195eb",
+      "originalPageSHA": "2a6d555d6ef12680fdd12b39ed9f2ce30289814fc7695b5bb2b374aba20d29e0",
+      "ownerSourceSHA": "4f24a9007f130ecddc83de19263ea2e72959424013396a810150db11abeee479",
+      "number": "21.",
+      "action": {
+        "ordinal": 0,
+        "sourceSHA": "4f24a9007f130ecddc83de19263ea2e72959424013396a810150db11abeee479",
+        "targetSHA": "7c33fe83076416054e230b582a2ad5345bb7aca466dd738698a0ad2df22827d5",
+        "evidenceSHA": "f1875fcb8f6aaaeab93cd933b3c1bbeeb23d4162213d41b458397ae53744eec9"
+      },
+      "observationSHA": "211b88ee97a19204129999ab18d7265f69abeb3e684e50489b59edf87705ad03",
+      "sourceCaption": "正文開始掃描控制，圖示只按精確來源定位。",
+      "schema": "exact-current-original-ui-context-v1",
+      "operatorIndex": 1043,
+      "assetSHA": "1f9e5ec55192cf8ec9dac73556f328f58a410c3831cd7c56ab216dec88901bda",
+      "decodedRGBASHA": "e49a7537138f68a14506a282bc3b5ce9e164ab9577d0fc93e74e5b9fbf0ba44d",
+      "sourceAssetDimensions": [
+        45,
+        28
+      ],
+      "rect": [
+        0.49142156862745096,
+        0.3043547979797981,
+        0.0755718954248366,
+        0.035392676767676705
+      ],
+      "visibleLabel": {
+        "source": "START",
+        "target": "開始",
+        "sourceBox": [
+          7,
+          6,
+          40,
+          21
+        ],
+        "sourceCropSHA": "cb5dd9082f71c8fb3cacc6343c0228b86f642b0f51d577162dfbcf148fdfafc5",
+        "rect": [
+          0.5031771968046478,
+          0.3119389430014431,
+          0.0554193899782135,
+          0.01896036255411252
+        ],
+        "sourceSHA": "39f17ec6ebcf3cec37a06d85dc61882be3898d7573f284b7b41222087b6b6a2c",
+        "targetSHA": "cc147e162c82bbc775c9739d2d5e4b9874e0f65cdba7adf92470808753ccba2d",
+        "sourcePagePixelBox": [
+          466,
+          374,
+          519,
+          398
+        ],
+        "sourcePageCropRGBSHA": "e8c8c8846b2167ad7b51f23d531c461b400aa6da21c3370e131ee5bfda4eff3c",
+        "instructionText": "點選 Start（開始）",
+        "instructionSHA": "a240bf8fdf2ae060967892d70769a1eb7ebfa3a1088f70bd30b8cf0548ded301",
+        "targetRegion": {
+          "role": "source-verified-ui-control",
+          "observedValue": "START",
+          "sourceAssetSHA": "1f9e5ec55192cf8ec9dac73556f328f58a410c3831cd7c56ab216dec88901bda",
+          "rowHeaderSource": "START",
+          "rowHeaderSourceCropSHA": "cb5dd9082f71c8fb3cacc6343c0228b86f642b0f51d577162dfbcf148fdfafc5",
+          "rowHeaderSourceBox": [
+            7,
+            6,
+            40,
+            21
+          ],
+          "sourceBox": [
+            0,
+            0,
+            45,
+            28
+          ],
+          "sourceCropRGBSHA": "0ca3c231fdf52ff18979894383dc5415d099d1e118e34aee092d46fad5be4563",
+          "rect": [
+            0.49142156862745096,
+            0.3043547979797981,
+            0.0755718954248366,
+            0.035392676767676705
+          ],
+          "sourcePagePixelBox": [
+            456,
+            365,
+            527,
+            408
+          ],
+          "sourcePageCropRGBSHA": "38959296b1cb64dfa9bb5f44014958aa32b96eb3e706adb8d54e1d43f07b7107"
+        }
+      },
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "sourceDimensions": [
+        928,
+        1200
+      ],
+      "sourcePixelBox": [
+        456,
+        365,
+        527,
+        408
+      ],
+      "cropRGBSHA": "38959296b1cb64dfa9bb5f44014958aa32b96eb3e706adb8d54e1d43f07b7107",
+      "teachingIcon": true,
+      "evidenceSHA": "96017a39cadecba29393006d18c1115f7ffeb57221c4d6debff95c750745c448"
     }
   ]
 }
