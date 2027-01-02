@@ -372,7 +372,7 @@
    const media=parts.filter(q=>q.kind!=='text'),texts=[],table=parts.length===1?C.sourceReferenceTable?.(s):null;
    if(table){if(media.length||table.before.length>1)texts.push(...table.before);}
    else for(const q of parts){for(const t of [...actionLines(q,C),...(q.note?[q.note]:[])])if(t&&!texts.includes(t))texts.push(t);}
-   const total={x:.45,y:1.05,w:12.4,h:6.15},gap=.25,em=sourceFont/72,text=texts.join('\n'),frames=[],primaryBlocks=s.sourceManual.kind==='procedure'?sourceBlocks(s.sourceManual.teachingAction||actionLines(s,C).join('\n')):[];
+   const total={x:.45,y:1.05,w:12.4,h:6.15},gap=.25,em=sourceFont/72,text=texts.join('\n'),frames=[],primaryBlocks=s.sourceManual.kind==='procedure'?sourceBlocks([s.sourceManual.teachingPrerequisites||'',s.sourceManual.teachingAction||actionLines(s,C).join('\n')].filter(Boolean).join('\n')):[];
    if(table&&!media.length&&!texts.length){sourceProductTableSlides(table,e,total);return;}
    for(const q of media){const im=/^data:image\/(png|jpeg);/.test(q.data)?{data:q.data,w:q.w,h:q.h}:await render(q,C,false);frames.push({q,im});}
    const candidates=[];

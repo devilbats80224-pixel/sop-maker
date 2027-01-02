@@ -833,7 +833,11 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
     const ownUI=doc.steps.filter(q=>q.sourceManual?.kind==='procedure-photo'&&q.sourceManual.procedureStepId===s.id&&q.sourceManual.uiContext===true&&q.sourceManual.ownerSourceSHA===a.ownerSourceSHA).flatMap(q=>q.marks.filter(m=>m.observed?.sourceAssetSHA&&m.observed.manualGeometry===C.teachingSnapshot(m)));
     if(mark&&ownUI.length&&mark.observed?.manualGeometry===C.teachingSnapshot(mark)){for(const m of ownUI){const escaped=m.text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');action=action.replace(new RegExp('('+escaped+')\\s*（\\s*）','gu'),'$1');}action=action.replace(/）\s*（\s*）/gu,'）');}
     const note=C.sourceProcedurePresentationNote(s)||'',prefix=/^原廠手冊第 \d+ 頁 · [^\n]+（非現場操作證明）\n?/u,rest=note.replace(prefix,'').trim(),title=s.title.replace(/^([^·]+ · )/u,'').replace(/原文步驟/u,'步驟');
-    const {data,sha,w,h,sourceRowPanel,...body}=s;steps.push({...body,groupId:groups.get(s.id),kind:'text',title,note:[action,rest].filter(Boolean).join('\n'),marks:[],sourceManual:{...a,teachingAction:action,teachingCitation:'原廠手冊第 '+a.page+' 頁',teachingOnly:true}});continue;
+    // Only explicit source-owned prerequisite blocks move before their
+    // operation. Other notes and manually edited text keep their order.
+    const prereq=note===C.sourceProcedurePresentationNote({...s,note:a.originalNote})&&mark?.observed?.manualGeometry===C.teachingSnapshot(mark)&&rest.startsWith('【原文前置與安全條件】\n')?rest:'';
+    const nextHeading=prereq?.indexOf('\n【',1)??-1,pre=prereq?(nextHeading>=0?prereq.slice(0,nextHeading):prereq):'',remaining=pre?rest.slice(pre.length).trim():rest;
+    const {data,sha,w,h,sourceRowPanel,...body}=s;steps.push({...body,groupId:groups.get(s.id),kind:'text',title,note:[pre,action,remaining].filter(Boolean).join('\n'),marks:[],sourceManual:{...a,teachingAction:action,...(pre?{teachingPrerequisites:pre}:{}),teachingCitation:'原廠手冊第 '+a.page+' 頁',teachingOnly:true}});continue;
    }
    if(a.kind==='procedure-photo'&&s.kind!=='text'){
     if(a.uiContext===true){
