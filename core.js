@@ -53,8 +53,14 @@
     const measured=labelSize(after,step.w,step.h,m,l.w),fits=measured.fits&&measured.h<=l.h+1/step.h;return !fits&&m.autoFontSize!==true?{ok:true,reflow:false,needsReview:true}:{ok:true,reflow:!fits};
   }
   function markNumbers(marks){let at=0;return marks.map(m=>{const mode=markNumberMode(m);if(mode==='none')return null;at++;return mode==='custom'&&validCustomNumber(m.customNumber)?m.customNumber:at;});}
-  function annotationLabelText(marks,index,numbers=markNumbers(marks)){const m=marks[index];if(!annotationHasText(m))return '';const n=numbers[index];return (n===null?'':n+'. ')+m.text;}
-  function annotationActionText(marks,index,numbers=markNumbers(marks)){const m=marks[index];if(!annotationHasText(m))return '';const n=numbers[index];return (n===null?'':n+'. ')+m.text;}
+  // Preserve the exact imported source text and independently editable
+  // numbering. Only an unchanged source-owned printed prefix for the
+  // identical generated number is redundant in the rendered red label.
+  function annotationPresentationText(m,n){if(!annotationHasText(m))return '';if(n===null)return m.text;let text=m.text;
+    const o=m.observed;if(Number.isSafeInteger(n)&&o?.source==='manual-pdf-source-reference'&&o.printedStep===n){try{if(JSON.parse(o.manualGeometry).text===text){const prefix=new RegExp('^\\s*(?:(?:步驟|Step)\\s*)?'+n+'\\s*[:：]\\s*','iu'),rest=text.replace(prefix,'');if(rest.trim())text=rest;}}catch{}}
+    return n+'. '+text;}
+  function annotationLabelText(marks,index,numbers=markNumbers(marks)){return annotationPresentationText(marks[index],numbers[index]);}
+  function annotationActionText(marks,index,numbers=markNumbers(marks)){return annotationPresentationText(marks[index],numbers[index]);}
   function markFontSize(m,w){return validFontSize(m?.fontSize)?m.fontSize:Math.max(15,Math.min(22,w*.016))/w;}
   function setMarkFontSize(m,v){if(!m||!validFontSize(v))return false;m.fontSize=v;delete m.autoFontSize;return true;}
   function addEllipse(step,r){const m=addMark(step,r);if(m)m.kind='ellipse';return m;}

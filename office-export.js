@@ -301,7 +301,7 @@
 
   const sourceText=(slide,rows,box,procedure=false,pitch=sourcePitch(rows))=>slide.addText(rows.map(r=>r.text).join('\n'),{...box,fontFace,fontSize:sourceFont,color:procedure?'C00013':'172B40',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:pitch,paraSpaceBefore:0,paraSpaceAfter:0});
   function sourceMediaPlan(frames,box){
-   const bands=frames.length>1?[[frames[0]],frames.slice(1)]:[frames],gap=.12,natural=bands.map(b=>Math.max(...b.map(({im})=>(box.w/b.length-gap)*im.h/im.w))),caps=bands.map(b=>b.some(({q})=>q.sourceManual?.kind==='procedure-photo')?.22:0),total=natural.reduce((n,v)=>n+v,0),capTotal=caps.reduce((n,v)=>n+v,0),scale=Math.min(1,Math.max(.01,(box.h-gap*(bands.length-1)-capTotal)/total));let top=box.y;const placed=[];
+   const bands=frames.length>1&&!frames.every(v=>v.q.sourceManual?.teachingOnly&&v.q.sourceManual.kind==='procedure-photo')?[[frames[0]],frames.slice(1)]:[frames],gap=.12,natural=bands.map(b=>Math.max(...b.map(({im})=>(box.w/b.length-gap)*im.h/im.w))),caps=bands.map(b=>b.some(({q})=>q.sourceManual?.kind==='procedure-photo')?.22:0),total=natural.reduce((n,v)=>n+v,0),capTotal=caps.reduce((n,v)=>n+v,0),scale=Math.min(1,Math.max(.01,(box.h-gap*(bands.length-1)-capTotal)/total));let top=box.y;const placed=[];
    for(const [i,band] of bands.entries()){
     const bh=natural[i]*scale,slot=box.w/band.length;
     for(const [j,{q,im}] of band.entries()){const f=big(im.w,im.h,Math.max(.1,slot-gap),Math.max(.1,bh)),x=box.x+j*slot+(slot-f.w)/2,y=top;placed.push({q,im,f,x,y,captionY:top+bh});}top+=bh+caps[i]+gap;
@@ -372,7 +372,7 @@
    const media=parts.filter(q=>q.kind!=='text'),texts=[],table=parts.length===1?C.sourceReferenceTable?.(s):null;
    if(table){if(media.length||table.before.length>1)texts.push(...table.before);}
    else for(const q of parts){for(const t of [...actionLines(q,C),...(q.note?[q.note]:[])])if(t&&!texts.includes(t))texts.push(t);}
-   const total={x:.45,y:1.05,w:12.4,h:6.15},gap=.25,em=sourceFont/72,text=texts.join('\n'),frames=[],primaryBlocks=s.sourceManual.kind==='procedure'?sourceBlocks(actionLines(s,C).join('\n')):[];
+   const total={x:.45,y:1.05,w:12.4,h:6.15},gap=.25,em=sourceFont/72,text=texts.join('\n'),frames=[],primaryBlocks=s.sourceManual.kind==='procedure'?sourceBlocks(s.sourceManual.teachingAction||actionLines(s,C).join('\n')):[];
    if(table&&!media.length&&!texts.length){sourceProductTableSlides(table,e,total);return;}
    for(const q of media){const im=/^data:image\/(png|jpeg);/.test(q.data)?{data:q.data,w:q.w,h:q.h}:await render(q,C,false);frames.push({q,im});}
    const candidates=[];
@@ -395,9 +395,106 @@
     for(let tw=em*10;tw<=total.w-gap-em*12;tw+=em){const iw=total.w-gap-tw;candidate({x:total.x,y:total.y,w:iw,h:total.h},{x:total.x+iw+gap,y:total.y,w:tw,h:total.h});}
     for(let th=em*2.7;th<=total.h-gap-em*5;th+=em){const ih=total.h-gap-th;candidate({x:total.x,y:total.y,w:total.w,h:ih},{x:total.x,y:total.y+ih+gap,w:total.w,h:th});}
    }
-   const chosen=chooseSourceLayout(candidates,s.sourceManual.kind==='procedure'),slide=ppt.addSlide();addHeader(slide,e.title);
-   for(const p of chosen.placed){slide.addImage({data:p.im.data,x:p.x,y:p.y,w:p.f.w,h:p.f.h});nativeMarks(ppt,slide,p.q,C,p.x,p.y,p.f,fontFace,null,undefined,undefined,true);if(p.q.sourceManual?.kind==='procedure-photo')slide.addText(p.q.title,{x:p.x,y:p.captionY,w:p.f.w,h:.2,fontFace,fontSize:12,color:'172B40',align:'center',margin:0});}
+   // A wide original command and a tall, independently source-owned UI
+   // photograph need not share the same narrow media column. Keep the
+   // original command fully wide above the photo and align its actual
+   // visible-control label with that control in the adjacent panel.
+   const uiLayouts=[],uiFrame=frames.find(v=>v.q.sourceManual?.uiContext===true&&v.q.marks?.length>0),bodyFrame=frames.find(v=>v.q.id===s.id);
+   if(s.sourceManual.kind==='procedure'&&(frames.length===2&&bodyFrame||frames.length===1&&s.sourceManual.teachingOnly)&&uiFrame&&uiFrame.q.marks.length===1){
+    const m=uiFrame.q.marks[0],uiLabel=actionLines(uiFrame.q,C)[0],bodyFit=bodyFrame?big(bodyFrame.im.w,bodyFrame.im.h,total.w,total.h):null,bodyPlaced=bodyFrame?{...bodyFrame,f:bodyFit,x:total.x+(total.w-bodyFit.w)/2,y:total.y}:null,below=bodyPlaced?total.y+bodyFit.h+gap:total.y,belowHeight=total.y+total.h-below;
+    const uiText=sourceBlocks(texts.filter(t=>t!==uiLabel).join('\n'));
+    if(uiLabel&&belowHeight>0)for(let tw=em*10;tw<=total.w-gap-em*12;tw+=em){
+     const imageBox={x:total.x,y:below,w:total.w-gap-tw,h:belowHeight},picture=sourceMediaPlan([uiFrame],imageBox)[0],right=picture.x+picture.f.w+gap,width=total.x+total.w-right;
+     if(width<=0)continue;const rows=sourceLines(uiLabel,width),pitch=sourcePitch(rows),h=rows.length*pitch/72,control={x:picture.x+(m.rect.x+m.rect.w)*picture.f.w,y:picture.y+(m.rect.y+m.rect.h/2)*picture.f.h},ly=Math.max(below,Math.min(total.y+total.h-h,control.y-h/2));
+     const textBox={x:right,y:below,w:width,h:ly-below-gap};if(textBox.h<=0||!rows.length||ly+h>total.y+total.h)continue;
+     const pack=packSourceBlocks(uiText,textBox,total);if(pack.rest.length||!primaryBlocks.every((v,i)=>pack.blocks[i]===v))continue;
+     const placed=[bodyPlaced,picture].filter(Boolean),area=placed.reduce((n,p)=>n+p.f.w*p.f.h,0);
+     uiLayouts.push({placed,textBox,...pack,continuations:[],overflow:0,area,primaryActionComplete:true,uiCallout:{m,rows,pitch,box:{x:right,y:ly,w:width,h},control}});
+    }
+   }
+   // An exact source composite preserves both original caption boxes and
+   // arrows. Keep the translated captions immediately beneath their actual
+   // corresponding photos, in independent editable Chinese labels. Their
+   // figure IDs are source evidence, never independently numbered actions.
+   // A control near a screen edge should get its short direct label on
+   // that edge, not a line traversing unrelated fields. An independently
+   // authored isolated button icon uses its natural picture proportions
+   // alongside measured text rather than expanding into a fake whole UI.
+   if(s.sourceManual.teachingOnly&&frames.length===1&&uiFrame&&uiFrame.q.marks.length===1){
+    const m=uiFrame.q.marks[0],side=m.rect.x+m.rect.w<=1/2?'left':'right',icon=uiFrame.q.sourceManual.teachingIcon===true,label=actionLines(uiFrame.q,C)[0];
+    if(label&&(side==='left'||icon||!uiLayouts.length)){
+     const narrative=sourceBlocks(texts.filter(t=>t!==label).join('\n')),rows=wrappedBlocks(narrative,total.w),pitch=sourcePitch(rows),narrativeH=rows.length*pitch/72,top=total.y+narrativeH+gap,available=total.y+total.h-top,adjacent=[];
+     for(let tw=em*5;tw<=total.w-gap-em;tw+=em){const lr=sourceLines(label,tw),lp=sourcePitch(lr),lh=lr.length*lp/72;if(available<=lh||!lr.length)continue;
+      const maxW=total.w-gap-tw,maxH=available,f=icon?big(uiFrame.im.w,uiFrame.im.h,maxW,Math.min(maxH,Math.max(uiFrame.im.h/96,lp/72+em))):big(uiFrame.im.w,uiFrame.im.h,maxW,maxH),combined=f.w+gap+tw,x=total.x+(total.w-combined)/2,px=side==='left'?x+tw+gap:x,y=top+(icon?Math.max(0,(lh-f.h)/2):0),control={x:px+(side==='left'?m.rect.x:m.rect.x+m.rect.w)*f.w,y:y+(m.rect.y+m.rect.h/2)*f.h},ly=Math.max(top,Math.min(total.y+total.h-lh,control.y-lh/2)),lx=side==='left'?x:px+f.w+gap,box={x:lx,y:ly,w:tw,h:lh},anchor={x:side==='left'?lx+tw+gap/3:lx-gap/3,y:ly+lh/2},picture={...uiFrame,f,x:px,y,captionY:y+f.h};
+      adjacent.push({placed:[picture],textBox:{x:total.x,y:total.y,w:total.w,h:narrativeH},rows,pitch,blocks:narrative,continuations:[],overflow:0,area:f.w*f.h,primaryActionComplete:true,uiCallout:{m,rows:lr,pitch:lp,box,control,anchor,align:side==='left'?'right':'left'},captionFrames:[uiFrame.q.id]});
+     }
+     if(adjacent.length){const shortest=Math.min(...adjacent.map(q=>q.uiCallout.rows.length));uiLayouts.splice(0,uiLayouts.length,...adjacent.filter(q=>q.uiCallout.rows.length===shortest));}
+    }
+   }
+   // Several source-confirmed controls can belong to one sequence on the
+   // same original screen. Lay their named Chinese callouts in source x
+   // order and connect directly to their actual native boxes; never repeat
+   // the screenshot or turn the pictured setting into an observed result.
+   if(s.sourceManual.teachingOnly&&frames.length===1&&uiFrame&&uiFrame.q.marks.length>1){
+    const ordered=uiFrame.q.marks.map((m,i)=>({m,text:C.annotationActionText(uiFrame.q.marks,i,effectiveNumbers(uiFrame.q,C))})).sort((a,b)=>a.m.rect.x+a.m.rect.w/2-b.m.rect.x-b.m.rect.w/2),labels=new Set(ordered.map(q=>q.text)),narrative=sourceBlocks(texts.filter(t=>!labels.has(t)).join('\n')),rows=wrappedBlocks(narrative,total.w),pitch=sourcePitch(rows),narrativeH=rows.length*pitch/72,top=total.y+narrativeH+gap/2,slot=(total.w-gap*(ordered.length-1))/ordered.length;
+    if(slot>0){const prepared=ordered.map((q,i)=>{const x=total.x+i*(slot+gap),rs=sourceLines(q.text,slot),lp=sourcePitch(rs);return {...q,rows:rs,pitch:lp,box:{x,y:top,w:slot,h:rs.length*lp/72}};}),labelBottom=Math.max(...prepared.map(q=>q.box.y+q.box.h)),imageY=labelBottom+gap/2,remaining=total.y+total.h-imageY;
+     if(remaining>0&&prepared.every(q=>q.rows.length)){const f=big(uiFrame.im.w,uiFrame.im.h,total.w,remaining),picture={...uiFrame,f,x:total.x+(total.w-f.w)/2,y:imageY,captionY:imageY+f.h},callouts=prepared.map(q=>{const control={x:picture.x+(q.m.rect.x+q.m.rect.w/2)*f.w,y:picture.y+q.m.rect.y*f.h},align=control.x<q.box.x?'left':control.x>q.box.x+q.box.w?'right':'center';return {...q,control,align,anchor:{x:align==='left'?q.box.x:align==='right'?q.box.x+q.box.w:q.box.x+q.box.w/2,y:q.box.y+q.box.h}};});uiLayouts.push({placed:[picture],textBox:{x:total.x,y:total.y,w:total.w,h:narrativeH},rows,pitch,blocks:narrative,continuations:[],overflow:0,area:f.w*f.h,primaryActionComplete:true,uiMultiCallouts:callouts,captionFrames:[uiFrame.q.id]});}
+    }
+   }
+   const compositeLayouts=[],composite=frames.find(v=>Array.isArray(v.q.sourceManual?.captionAnchors)&&v.q.sourceManual.captionAnchors.length>1&&v.q.note===v.q.sourceManual.originalNote);
+   if(s.sourceManual.kind==='procedure'&&frames.length===2&&bodyFrame&&composite){
+    const refs=composite.q.sourceManual.captionAnchors,bodyFit=big(bodyFrame.im.w,bodyFrame.im.h,total.w,total.h),bodyPlaced={...bodyFrame,f:bodyFit,x:total.x+(total.w-bodyFit.w)/2,y:total.y},below=total.y+bodyFit.h+gap/2;
+    const restText=sourceBlocks(texts.filter(t=>t!==composite.q.note).join('\n'));
+    for(let h=total.y+total.h-below;h>0;h-=em){
+     const fit=big(composite.im.w,composite.im.h,total.w,h),placed={...composite,f:fit,x:total.x+(total.w-fit.w)/2,y:below,captionY:below+fit.h},centers=refs.map(r=>placed.x+(r.photoRect[0]+r.photoRect[2]/2)*fit.w);
+     if(!centers.every((v,i)=>i===0||v>centers[i-1]))continue;
+     const labels=refs.map((r,i)=>{const l=i===0?total.x:(centers[i-1]+centers[i])/2+gap/2,right=i===refs.length-1?total.x+total.w:(centers[i]+centers[i+1])/2-gap/2,width=right-l,rows=sourceLines('步驟 '+s.sourceManual.number+' · '+r.text,width),pitch=sourcePitch(rows);return {rows,pitch,box:{x:l,y:placed.captionY+gap/3,w:width,h:rows.length*pitch/72}};});
+     const y=Math.max(...labels.map(q=>q.box.y+q.box.h))+gap/2,textBox={x:total.x,y,w:total.w,h:total.y+total.h-y};
+     if(textBox.h<=0)continue;const pack=packSourceBlocks(restText,textBox,total);if(pack.rest.length||!primaryBlocks.every((v,i)=>pack.blocks[i]===v))continue;
+     compositeLayouts.push({placed:[bodyPlaced,placed],textBox,...pack,continuations:[],overflow:0,area:bodyFit.w*bodyFit.h+fit.w*fit.h,primaryActionComplete:true,captionCallouts:labels,captionFrame:composite.q.id});
+    }
+   }
+   const teachingPhotoLayouts=[];
+   if(s.sourceManual.teachingOnly&&frames.length&&frames.every(v=>v.q.sourceManual?.teachingOnly&&v.q.sourceManual.kind==='procedure-photo'&&!v.q.sourceManual.uiContext)){
+    const narrative=sourceBlocks(s.note||''),narrativeRows=sourceLines(s.note||'',total.w),narrativePitch=sourcePitch(narrativeRows),narrativeH=narrativeRows.length*narrativePitch/72,below=total.y+narrativeH+gap;
+    // The actual action is taught in Chinese. Each verified individual
+    // original image has its own adjacent editable caption. A source
+    // figure identifier remains a citation, never a new step.
+    for(let cols=1;cols<=frames.length;cols++){
+     const bandCount=Math.ceil(frames.length/cols),slot=(total.w-(cols-1)*gap)/cols,bandH=(total.y+total.h-below-(bandCount-1)*gap)/bandCount;
+     if(bandH<=0||slot<=0)continue;const placed=[],labels=[];let valid=true;
+     for(const [i,v] of frames.entries()){const row=Math.floor(i/cols),col=i%cols,x=total.x+col*(slot+gap),y=below+row*(bandH+gap),text=v.q.sourceManual.teachingCaption||v.q.note,caption=text||'',rows=caption?sourceLines(caption,slot):[],pitch=sourcePitch(rows),labelH=rows.length*pitch/72,h=bandH-labelH-(rows.length?gap/3:0);if(h<=0){valid=false;break;}
+      const f=big(v.im.w,v.im.h,slot,h),px=x+(slot-f.w)/2,captionY=y+f.h;placed.push({...v,f,x:px,y,captionY});if(rows.length)labels.push({rows,pitch,box:{x,y:captionY+gap/3,w:slot,h:labelH}});
+     }
+     if(valid){const area=placed.reduce((n,p)=>n+p.f.w*p.f.h,0);teachingPhotoLayouts.push({placed,textBox:{x:total.x,y:total.y,w:total.w,h:narrativeH},rows:narrativeRows,pitch:narrativePitch,blocks:narrative,continuations:[],overflow:0,area,primaryActionComplete:true,captionCallouts:labels,captionFrames:frames.map(v=>v.q.id)});}
+    }
+   }
+   let chosen=chooseSourceLayout(teachingPhotoLayouts.length?teachingPhotoLayouts:compositeLayouts.length?compositeLayouts:uiLayouts.length?uiLayouts:candidates,s.sourceManual.kind==='procedure');
+   // The previous layout may fit the original action and its original
+   // numbered figure but put the exact caption in a text-only continuation.
+   // Repack the already measured same physical panels only when a complete
+   // source-bound caption is actually detached. Keep valid existing slides
+   // unchanged, never invent a caption or replace an original figure.
+   if(s.sourceManual.kind==='procedure'&&!chosen.captionCallouts){
+    const captions=[...new Set(parts.filter(q=>q.sourceManual?.kind==='procedure-photo'&&q.kind!=='text'&&q.note===q.sourceManual.originalNote&&/^圖\s*\d/u.test(q.note?.trim()||'')).map(q=>q.note))];
+    const onSlide=(c,caption)=>c.blocks.join('\n').includes(caption);
+    if(captions.length&&captions.some(t=>!onSlide(chosen,t))){
+     const actions=actionLines(s,C),provenance=String(s.note||'').split('\n')[0],hasProvenance=/^原廠手冊第 \d+ 頁 · 原文/u.test(provenance),priority=[...actions,...(hasProvenance?[provenance]:[]),...captions],priorityText=priority.join('\n');
+     const remaining=texts.filter(t=>!actions.includes(t)&&!captions.includes(t)).map(t=>hasProvenance&&t===s.note?t.split('\n').slice(1).join('\n'):t).filter(Boolean);
+     const ordered=sourceBlocks([...priority,...remaining].join('\n')),priorityBlocks=sourceBlocks(priorityText),alternates=[];
+     for(const c of candidates){const pack=packSourceBlocks(ordered,c.textBox,total),continuations=fullSourceContinuations(pack.rest,total),overflow=continuations.reduce((n,p)=>n+p.rows.length*p.pitch,0);const primaryActionComplete=priorityBlocks.every((b,i)=>pack.blocks[i]===b)&&captions.every(t=>onSlide(pack,t));if(primaryActionComplete)alternates.push({...c,...pack,continuations,overflow,primaryActionComplete});}
+     if(alternates.length)chosen=chooseSourceLayout(alternates,true);
+    }
+   }
+   const slide=ppt.addSlide();addHeader(slide,e.title);
+   for(const p of chosen.placed){slide.addImage({data:p.im.data,x:p.x,y:p.y,w:p.f.w,h:p.f.h});nativeMarks(ppt,slide,p.q,C,p.x,p.y,p.f,fontFace,null,undefined,undefined,true);if(p.q.sourceManual?.kind==='procedure-photo'&&p.q.id!==chosen.captionFrame&&!chosen.captionFrames?.includes(p.q.id))slide.addText(p.q.title,{x:p.x,y:p.captionY,w:p.f.w,h:.2,fontFace,fontSize:12,color:'172B40',align:'center',margin:0});}
+   if(chosen.captionCallouts)for(const [i,q] of chosen.captionCallouts.entries())slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source figure attached caption '+i,fontFace,fontSize:sourceFont,bold:true,color:'C00013',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});
    if(chosen.rows.length)sourceText(slide,chosen.rows,chosen.textBox,s.sourceManual.kind==='procedure',chosen.pitch);
+   if(chosen.uiMultiCallouts)for(const q of chosen.uiMultiCallouts){slide.addShape(ppt.ShapeType.line,{objectName:'Source UI label connector '+q.m.id,x:Math.min(q.control.x,q.anchor.x),y:Math.min(q.control.y,q.anchor.y),w:Math.abs(q.control.x-q.anchor.x),h:Math.abs(q.control.y-q.anchor.y),flipH:q.anchor.x>q.control.x,flipV:q.anchor.y>q.control.y,line:{color:'D00019',width:1.4}});slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source UI visible label '+q.m.id,fontFace,fontSize:sourceFont,bold:true,color:'C00013',align:q.align,breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});}
+   if(chosen.uiCallout){const q=chosen.uiCallout,anchor=q.anchor||{x:q.box.x-gap/3,y:q.box.y+q.box.h/2};slide.addShape(ppt.ShapeType.line,{objectName:'Source UI label connector '+q.m.id,x:Math.min(q.control.x,anchor.x),y:Math.min(q.control.y,anchor.y),w:Math.abs(q.control.x-anchor.x),h:Math.abs(q.control.y-anchor.y),flipH:q.control.x>anchor.x,flipV:q.control.y>anchor.y,line:{color:'D00019',width:1.4}});
+    slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source UI visible label '+q.m.id,fontFace,fontSize:sourceFont,bold:true,color:'C00013',align:q.align||'left',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});
+   }
+   if(s.sourceManual.teachingOnly&&s.sourceManual.teachingCitation)slide.addText(s.sourceManual.teachingCitation,{x:9.4,y:7.24,w:3.4,h:.2,fontFace,fontSize:10,color:'516475',align:'right',margin:0});
    for(const p of chosen.continuations){const next=ppt.addSlide();addHeader(next,e.title+'（續）');sourceText(next,p.rows,total,s.sourceManual.kind==='procedure',p.pitch);}
    if(table)sourceProductTableSlides({...table,before:[]},e,total);
   }
