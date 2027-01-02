@@ -471,10 +471,36 @@
    const teachingPhotoLayouts=[];
    if(s.sourceManual.teachingOnly&&frames.length&&frames.every(v=>v.q.sourceManual?.teachingOnly&&v.q.sourceManual.kind==='procedure-photo'&&!v.q.sourceManual.uiContext)){
     const narrative=sourceBlocks(s.note||''),narrativeRows=sourceLines(s.note||'',total.w),narrativePitch=sourcePitch(narrativeRows),narrativeH=narrativeRows.length*narrativePitch/72,below=total.y+narrativeH+gap;
+    // Source-proved physical part labels continue the original red arrow
+    // at the photograph edge. Three source arrows may name four parts;
+    // never split a shared source arrow into invented individual targets.
+    const partLabels=frames.length===1&&frames[0].q.sourceManual.teachingPartLabels;
+    if(Array.isArray(partLabels)&&partLabels.length){
+     const v=frames[0],available=total.y+total.h-below;
+     for(let tw=em;tw<total.w-gap-em;tw+=em){const f=big(v.im.w,v.im.h,total.w-gap-tw,available),x=total.x+(total.w-f.w-gap-tw)/2,y=below,labels=partLabels.map(l=>{const rows=sourceLines(l.text,tw),pitch=sourcePitch(rows),h=rows.length*pitch/72,cy=y+l.edgeY*f.h;return {rows,pitch,box:{x:x+f.w+gap,y:cy-h/2,w:tw,h},control:{x:x+f.w,y:cy},anchor:{x:x+f.w+gap/2,y:cy}};});
+      if(labels.some((l,i)=>!l.rows.length||l.box.y<below||l.box.y+l.box.h>total.y+total.h||i&&l.box.y<labels[i-1].box.y+labels[i-1].box.h))continue;
+      teachingPhotoLayouts.push({placed:[{...v,f,x,y,captionY:y+f.h}],textBox:{x:total.x,y:total.y,w:total.w,h:narrativeH},rows:narrativeRows,pitch:narrativePitch,blocks:narrative,continuations:[],overflow:0,area:f.w*f.h,primaryActionComplete:true,partCallouts:labels,captionFrames:[v.q.id],labelRows:labels.reduce((a,l)=>a+l.rows.length,0)});
+     }
+     if(teachingPhotoLayouts.length){const min=Math.min(...teachingPhotoLayouts.map(q=>q.labelRows));teachingPhotoLayouts.splice(0,teachingPhotoLayouts.length,...teachingPhotoLayouts.filter(q=>q.labelRows===min));}
+    }
+    // A genuine overview and explicitly identified supplemental original
+    // details have different roles and pixel scales. Retain the overview's
+    // visual priority, while displaying details at its natural source scale.
+    const supplements=frames.filter(v=>v.q.sourceManual.teachingSupplement===true),primary=frames.filter(v=>v.q.sourceManual.teachingSupplement!==true);
+    if(primary.length===1&&supplements.length&&frames[0]===primary[0]){
+     const v=primary[0],available=total.y+total.h-below,caption=v.q.sourceManual.teachingCaption||v.q.note;
+     for(let side=em;side<total.w-gap-em;side+=em){const mainW=total.w-gap-side,rows=sourceLines(caption,mainW),pitch=sourcePitch(rows),labelH=rows.length*pitch/72,mainH=available-labelH-gap/3;if(mainH<=0||!rows.length)continue;const f=big(v.im.w,v.im.h,mainW,mainH),scale=Math.min(f.w/v.im.w,f.h/v.im.h),prepared=supplements.map(q=>{const rr=sourceLines(q.q.sourceManual.teachingCaption||q.q.note,side),lp=sourcePitch(rr),lh=rr.length*lp/72,bigFit=big(q.im.w,q.im.h,Math.min(side,q.im.w*scale),q.im.h*scale);return {...q,f:bigFit,rows:rr,pitch:lp,lh};});
+      if(prepared.some(q=>!q.rows.length)||prepared.reduce((n,q)=>n+q.f.h+q.lh+gap/3,0)+gap*(prepared.length-1)>available)continue;
+      const mx=total.x+(mainW-f.w)/2,x=total.x+mainW+gap,placed=[{...v,f,x:mx,y:below,captionY:below+f.h}],labels=[{rows,pitch,box:{x:total.x,y:below+f.h+gap/3,w:mainW,h:labelH}}];let yy=below;
+      for(const q of prepared){placed.push({...q,x:x+(side-q.f.w)/2,y:yy,captionY:yy+q.f.h});labels.push({rows:q.rows,pitch:q.pitch,box:{x,y:yy+q.f.h+gap/3,w:side,h:q.lh}});yy+=q.f.h+q.lh+gap/3+gap;}
+      teachingPhotoLayouts.push({placed,textBox:{x:total.x,y:total.y,w:total.w,h:narrativeH},rows:narrativeRows,pitch:narrativePitch,blocks:narrative,continuations:[],overflow:0,area:placed.reduce((n,p)=>n+p.f.w*p.f.h,0),primaryActionComplete:true,captionCallouts:labels,captionFrames:frames.map(q=>q.q.id),labelRows:rows.length+prepared.reduce((n,q)=>n+q.rows.length,0)});
+     }
+     if(teachingPhotoLayouts.length){const min=Math.min(...teachingPhotoLayouts.map(q=>q.labelRows));teachingPhotoLayouts.splice(0,teachingPhotoLayouts.length,...teachingPhotoLayouts.filter(q=>q.labelRows===min));}
+    }
     // The actual action is taught in Chinese. Each verified individual
     // original image has its own adjacent editable caption. A source
     // figure identifier remains a citation, never a new step.
-    for(let cols=1;cols<=frames.length;cols++){
+    const hasSourceSpecificLayout=teachingPhotoLayouts.length>0;for(let cols=1;!hasSourceSpecificLayout&&cols<=frames.length;cols++){
      const bandCount=Math.ceil(frames.length/cols),slot=(total.w-(cols-1)*gap)/cols,bandH=(total.y+total.h-below-(bandCount-1)*gap)/bandCount;
      if(bandH<=0||slot<=0)continue;const placed=[],labels=[];let valid=true;
      for(const [i,v] of frames.entries()){const row=Math.floor(i/cols),col=i%cols,x=total.x+col*(slot+gap),y=below+row*(bandH+gap),text=v.q.sourceManual.teachingCaption||v.q.note,caption=text||'',rows=caption?sourceLines(caption,slot):[],pitch=sourcePitch(rows),labelH=rows.length*pitch/72,h=bandH-labelH-(rows.length?gap/3:0);if(h<=0){valid=false;break;}
@@ -489,7 +515,7 @@
    // Repack the already measured same physical panels only when a complete
    // source-bound caption is actually detached. Keep valid existing slides
    // unchanged, never invent a caption or replace an original figure.
-   if(s.sourceManual.kind==='procedure'&&!chosen.captionCallouts){
+   if(s.sourceManual.kind==='procedure'&&!chosen.captionCallouts&&!chosen.partCallouts){
     const captions=[...new Set(parts.filter(q=>q.sourceManual?.kind==='procedure-photo'&&q.kind!=='text'&&q.note===q.sourceManual.originalNote&&/^圖\s*\d/u.test(q.note?.trim()||'')).map(q=>q.note))];
     const onSlide=(c,caption)=>c.blocks.join('\n').includes(caption);
     if(captions.length&&captions.some(t=>!onSlide(chosen,t))){
@@ -502,6 +528,7 @@
    }
    const slide=ppt.addSlide();addHeader(slide,e.title);
    for(const p of chosen.placed){slide.addImage({data:p.im.data,x:p.x,y:p.y,w:p.f.w,h:p.f.h});nativeMarks(ppt,slide,p.q,C,p.x,p.y,p.f,fontFace,null,undefined,undefined,true);if(p.q.sourceManual?.kind==='procedure-photo'&&p.q.id!==chosen.captionFrame&&!chosen.captionFrames?.includes(p.q.id))slide.addText(p.q.title,{x:p.x,y:p.captionY,w:p.f.w,h:.2,fontFace,fontSize:12,color:'172B40',align:'center',margin:0});}
+   if(chosen.partCallouts)for(const [i,q] of chosen.partCallouts.entries()){slide.addShape(ppt.ShapeType.line,{objectName:'Source physical part connector '+i,x:q.control.x,y:q.control.y,w:q.anchor.x-q.control.x,h:0,line:{color:'D00019',width:1.4}});slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source physical part label '+i,fontFace,fontSize:sourceFont,bold:true,color:'C00013',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});}
    if(chosen.captionCallouts)for(const [i,q] of chosen.captionCallouts.entries())slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source figure attached caption '+i,fontFace,fontSize:sourceFont,bold:true,color:'C00013',breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});
    if(chosen.rows.length)sourceText(slide,chosen.rows,chosen.textBox,s.sourceManual.kind==='procedure',chosen.pitch);
    if(chosen.uiMultiCallouts)for(const q of chosen.uiMultiCallouts){slide.addShape(ppt.ShapeType.line,{objectName:'Source UI label connector '+q.m.id,x:Math.min(q.control.x,q.anchor.x),y:Math.min(q.control.y,q.anchor.y),w:Math.abs(q.control.x-q.anchor.x),h:Math.abs(q.control.y-q.anchor.y),flipH:q.anchor.x>q.control.x,flipV:q.anchor.y>q.control.y,line:{color:'D00019',width:1.4}});slide.addText(q.rows.map(r=>r.text).join('\n'),{...q.box,objectName:'Source UI visible label '+q.m.id,fontFace,fontSize:sourceFont,bold:true,color:'C00013',align:q.align,breakLine:false,valign:'top',margin:0,wrap:false,lineSpacing:q.pitch,paraSpaceBefore:0,paraSpaceAfter:0});}
