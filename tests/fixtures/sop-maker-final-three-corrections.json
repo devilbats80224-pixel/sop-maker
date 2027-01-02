@@ -1,0 +1,1179 @@
+[
+  {
+    "lane": "desktop",
+    "sha": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77",
+    "before": {
+      "sha": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77",
+      "w": 1280,
+      "h": 900,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "0d830174-3c1c-49fa-bda5-750c09393b1e",
+          "rect": {
+            "x": 0.03046875,
+            "y": 0.5873958333333333,
+            "w": 0.081689453125,
+            "h": 0.03777777777777778
+          },
+          "text": "本機個人案例",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.45683583333333333,
+            "w": 0.2319375,
+            "h": 0.0588088888888889,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.03046875,
+                "y": 0.6062847222222222
+              },
+              {
+                "x": 0.0287875,
+                "y": 0.6062847222222222
+              },
+              {
+                "x": 0.0287875,
+                "y": 0.5156447222222222
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "本機個人案例",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-024:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-024",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "查找自己確認的案例，可檢查來源與版本。",
+            "functionOriginal": "本機個人案例",
+            "functionImageSHA": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77",
+            "functionGeometry": "{\"text\":\"本機個人案例\",\"rect\":{\"x\":0.03046875,\"y\":0.5873958333333333,\"w\":0.081689453125,\"h\":0.03777777777777778},\"label\":{\"x\":0,\"y\":0.45683583333333333,\"w\":0.2319375,\"h\":0.0588088888888889,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.03046875,\"y\":0.6062847222222222},{\"x\":0.0287875,\"y\":0.6062847222222222},{\"x\":0.0287875,\"y\":0.5156447222222222}]},\"fontSize\":0.026000000000000002}"
+          }
+        },
+        {
+          "id": "773fc837-9384-4677-8c84-4d36ceb9d262",
+          "rect": {
+            "x": 0.118408203125,
+            "y": 0.5873958333333333,
+            "w": 0.081689453125,
+            "h": 0.03777777777777778
+          },
+          "text": "內建共用知識",
+          "fontSize": 0.016,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.20569765625,
+            "y": 0.5864802777777778,
+            "w": 0.1469375,
+            "h": 0.039608888888888895,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.20009765625,
+                "y": 0.6062847222222223
+              },
+              {
+                "x": 0.20569765625,
+                "y": 0.6062847222222223
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "內建共用知識",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-024:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-024",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "切換查閱內建已確認的共用知識。",
+            "functionOriginal": "內建共用知識",
+            "functionImageSHA": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77",
+            "functionGeometry": "{\"text\":\"內建共用知識\",\"rect\":{\"x\":0.118408203125,\"y\":0.5873958333333333,\"w\":0.081689453125,\"h\":0.03777777777777778},\"label\":{\"x\":0.20569765625,\"y\":0.5864802777777778,\"w\":0.1469375,\"h\":0.039608888888888895,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.20009765625,\"y\":0.6062847222222223},{\"x\":0.20569765625,\"y\":0.6062847222222223}]},\"fontSize\":0.016}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-024",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "管理本機與內建知識",
+        "imageSHA": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77",
+        "protectedRegions": [
+          {
+            "x": 0.03046875,
+            "y": 0.5873958333333333,
+            "w": 0.081689453125,
+            "h": 0.03777777777777778
+          },
+          {
+            "x": 0.118408203125,
+            "y": 0.5873958333333333,
+            "w": 0.081689453125,
+            "h": 0.03777777777777778
+          },
+          {
+            "x": 0.03046875,
+            "y": 0.5344444444444445,
+            "w": 0.9390625,
+            "h": 0.04777777777777778
+          },
+          {
+            "x": 0.03046875,
+            "y": 0.6288888888888889,
+            "w": 0.9390625,
+            "h": 0.12222222222222222
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+          "essentialRegions": [
+            {
+              "x": 0.03046875,
+              "y": 0.5873958333333333,
+              "w": 0.081689453125,
+              "h": 0.03777777777777778
+            },
+            {
+              "x": 0.118408203125,
+              "y": 0.5873958333333333,
+              "w": 0.081689453125,
+              "h": 0.03777777777777778
+            },
+            {
+              "x": 0.03046875,
+              "y": 0.5344444444444445,
+              "w": 0.9390625,
+              "h": 0.04777777777777778
+            },
+            {
+              "x": 0.03046875,
+              "y": 0.6288888888888889,
+              "w": 0.9390625,
+              "h": 0.12222222222222222
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "本機個人案例",
+            "rect": {
+              "x": 0.03046875,
+              "y": 0.5873958333333333,
+              "w": 0.081689453125,
+              "h": 0.03777777777777778
+            },
+            "instruction": "查找自己確認的案例，可檢查來源與版本。"
+          },
+          {
+            "text": "內建共用知識",
+            "rect": {
+              "x": 0.118408203125,
+              "y": 0.5873958333333333,
+              "w": 0.081689453125,
+              "h": 0.03777777777777778
+            },
+            "instruction": "切換查閱內建已確認的共用知識。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-024:0",
+            "text": "本機個人案例",
+            "rect": {
+              "x": 0.03046875,
+              "y": 0.5873958333333333,
+              "w": 0.081689453125,
+              "h": 0.03777777777777778
+            }
+          },
+          {
+            "key": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-024:1",
+            "text": "內建共用知識",
+            "rect": {
+              "x": 0.118408203125,
+              "y": 0.5873958333333333,
+              "w": 0.081689453125,
+              "h": 0.03777777777777778
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-desktop-library"
+      }
+    },
+    "after": {
+      "sha": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77",
+      "w": 1280,
+      "h": 900,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "0d830174-3c1c-49fa-bda5-750c09393b1e",
+          "rect": {
+            "x": 0.03046875,
+            "y": 0.5873958333333333,
+            "w": 0.081689453125,
+            "h": 0.03777777777777778
+          },
+          "text": "本機個人案例",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.45683583333333333,
+            "w": 0.2319375,
+            "h": 0.0588088888888889,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.03046875,
+                "y": 0.6062847222222222
+              },
+              {
+                "x": 0.0287875,
+                "y": 0.6062847222222222
+              },
+              {
+                "x": 0.0287875,
+                "y": 0.5156447222222222
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "本機個人案例",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-024:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-024",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "查找自己確認的案例，可檢查來源與版本。",
+            "functionOriginal": "本機個人案例",
+            "functionImageSHA": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77",
+            "functionGeometry": "{\"text\":\"本機個人案例\",\"rect\":{\"x\":0.03046875,\"y\":0.5873958333333333,\"w\":0.081689453125,\"h\":0.03777777777777778},\"label\":{\"x\":0,\"y\":0.45683583333333333,\"w\":0.2319375,\"h\":0.0588088888888889,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.03046875,\"y\":0.6062847222222222},{\"x\":0.0287875,\"y\":0.6062847222222222},{\"x\":0.0287875,\"y\":0.5156447222222222}]},\"fontSize\":0.026000000000000002}"
+          }
+        },
+        {
+          "id": "773fc837-9384-4677-8c84-4d36ceb9d262",
+          "rect": {
+            "x": 0.118408203125,
+            "y": 0.5873958333333333,
+            "w": 0.081689453125,
+            "h": 0.03777777777777778
+          },
+          "text": "內建共用知識",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.20703125,
+            "y": 0.58,
+            "w": 0.2319375,
+            "h": 0.0588088888888889,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "內建共用知識",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-024:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-024",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "切換查閱內建已確認的共用知識。",
+            "functionOriginal": "內建共用知識",
+            "functionImageSHA": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77",
+            "functionGeometry": "{\"text\":\"內建共用知識\",\"rect\":{\"x\":0.118408203125,\"y\":0.5873958333333333,\"w\":0.081689453125,\"h\":0.03777777777777778},\"label\":{\"x\":0.20703125,\"y\":0.58,\"w\":0.2319375,\"h\":0.0588088888888889,\"safe\":true,\"overlay\":true},\"fontSize\":0.026000000000000002}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-024",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "管理本機與內建知識",
+        "imageSHA": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77",
+        "protectedRegions": [
+          {
+            "x": 0.03046875,
+            "y": 0.5873958333333333,
+            "w": 0.081689453125,
+            "h": 0.03777777777777778
+          },
+          {
+            "x": 0.118408203125,
+            "y": 0.5873958333333333,
+            "w": 0.081689453125,
+            "h": 0.03777777777777778
+          },
+          {
+            "x": 0.03046875,
+            "y": 0.5344444444444445,
+            "w": 0.34375,
+            "h": 0.044444444444444446
+          },
+          {
+            "x": 0.03046875,
+            "y": 0.64,
+            "w": 0.62890625,
+            "h": 0.12666666666666668
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+          "essentialRegions": [
+            {
+              "x": 0.03046875,
+              "y": 0.5873958333333333,
+              "w": 0.081689453125,
+              "h": 0.03777777777777778
+            },
+            {
+              "x": 0.118408203125,
+              "y": 0.5873958333333333,
+              "w": 0.081689453125,
+              "h": 0.03777777777777778
+            },
+            {
+              "x": 0.03046875,
+              "y": 0.5344444444444445,
+              "w": 0.34375,
+              "h": 0.044444444444444446
+            },
+            {
+              "x": 0.03046875,
+              "y": 0.64,
+              "w": 0.62890625,
+              "h": 0.12666666666666668
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "本機個人案例",
+            "rect": {
+              "x": 0.03046875,
+              "y": 0.5873958333333333,
+              "w": 0.081689453125,
+              "h": 0.03777777777777778
+            },
+            "instruction": "查找自己確認的案例，可檢查來源與版本。"
+          },
+          {
+            "text": "內建共用知識",
+            "rect": {
+              "x": 0.118408203125,
+              "y": 0.5873958333333333,
+              "w": 0.081689453125,
+              "h": 0.03777777777777778
+            },
+            "instruction": "切換查閱內建已確認的共用知識。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-024:0",
+            "text": "本機個人案例",
+            "rect": {
+              "x": 0.03046875,
+              "y": 0.5873958333333333,
+              "w": 0.081689453125,
+              "h": 0.03777777777777778
+            }
+          },
+          {
+            "key": "43e79fb2db68f486eb5117de4c7a92ffa22bbf89051f354d0a46a37ebcf00e77:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-024:1",
+            "text": "內建共用知識",
+            "rect": {
+              "x": 0.118408203125,
+              "y": 0.5873958333333333,
+              "w": 0.081689453125,
+              "h": 0.03777777777777778
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-desktop-library"
+      }
+    },
+    "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c"
+  },
+  {
+    "lane": "desktop",
+    "sha": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b",
+    "before": {
+      "sha": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b",
+      "w": 1280,
+      "h": 900,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "2bb32a8a-c1dd-4029-b366-745889726977",
+          "rect": {
+            "x": 0.0296875,
+            "y": 0.9067013888888888,
+            "w": 0.11361083984375,
+            "h": 0.04888888888888889
+          },
+          "text": "下載完整 JSON",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.8408667222222221,
+            "w": 0.2969375,
+            "h": 0.0588088888888889,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.08649291992187501,
+                "y": 0.9067013888888888
+              },
+              {
+                "x": 0.08649291992187501,
+                "y": 0.899675611111111
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "下載完整 JSON",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-025:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-025",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "下載本機完整備份，方便日後或另一裝置匯入。",
+            "functionOriginal": "下載完整 JSON",
+            "functionImageSHA": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b",
+            "functionGeometry": "{\"text\":\"下載完整 JSON\",\"rect\":{\"x\":0.0296875,\"y\":0.9067013888888888,\"w\":0.11361083984375,\"h\":0.04888888888888889},\"label\":{\"x\":0,\"y\":0.8408667222222221,\"w\":0.2969375,\"h\":0.0588088888888889,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.08649291992187501,\"y\":0.9067013888888888},{\"x\":0.08649291992187501,\"y\":0.899675611111111}]},\"fontSize\":0.026000000000000002}"
+          }
+        },
+        {
+          "id": "d9d29063-eed0-471b-b06a-561494f44aa7",
+          "rect": {
+            "x": 0.14798583984375,
+            "y": 0.9067013888888888,
+            "w": 0.08558349609375,
+            "h": 0.04888888888888889
+          },
+          "text": "匯入 JSON",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2385093359375,
+            "y": 0.9017413888888889,
+            "w": 0.24493749999999997,
+            "h": 0.0588088888888889,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "匯入 JSON",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-025:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-025",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "選擇原先下載的 JSON 完整備份。",
+            "functionOriginal": "匯入 JSON",
+            "functionImageSHA": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b",
+            "functionGeometry": "{\"text\":\"匯入 JSON\",\"rect\":{\"x\":0.14798583984375,\"y\":0.9067013888888888,\"w\":0.08558349609375,\"h\":0.04888888888888889},\"label\":{\"x\":0.2385093359375,\"y\":0.9017413888888889,\"w\":0.24493749999999997,\"h\":0.0588088888888889,\"safe\":true,\"overlay\":true},\"fontSize\":0.026000000000000002}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-025",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "備份與還原本機資料",
+        "imageSHA": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b",
+        "protectedRegions": [
+          {
+            "x": 0.0296875,
+            "y": 0.9067013888888888,
+            "w": 0.11361083984375,
+            "h": 0.04888888888888889
+          },
+          {
+            "x": 0.14798583984375,
+            "y": 0.9067013888888888,
+            "w": 0.08558349609375,
+            "h": 0.04888888888888889
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+          "essentialRegions": [
+            {
+              "x": 0.0296875,
+              "y": 0.9067013888888888,
+              "w": 0.11361083984375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.14798583984375,
+              "y": 0.9067013888888888,
+              "w": 0.08558349609375,
+              "h": 0.04888888888888889
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "下載完整 JSON",
+            "rect": {
+              "x": 0.0296875,
+              "y": 0.9067013888888888,
+              "w": 0.11361083984375,
+              "h": 0.04888888888888889
+            },
+            "instruction": "下載本機完整備份，方便日後或另一裝置匯入。"
+          },
+          {
+            "text": "匯入 JSON",
+            "rect": {
+              "x": 0.14798583984375,
+              "y": 0.9067013888888888,
+              "w": 0.08558349609375,
+              "h": 0.04888888888888889
+            },
+            "instruction": "選擇原先下載的 JSON 完整備份。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-025:0",
+            "text": "下載完整 JSON",
+            "rect": {
+              "x": 0.0296875,
+              "y": 0.9067013888888888,
+              "w": 0.11361083984375,
+              "h": 0.04888888888888889
+            }
+          },
+          {
+            "key": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-025:1",
+            "text": "匯入 JSON",
+            "rect": {
+              "x": 0.14798583984375,
+              "y": 0.9067013888888888,
+              "w": 0.08558349609375,
+              "h": 0.04888888888888889
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-desktop-backup"
+      }
+    },
+    "after": {
+      "sha": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b",
+      "w": 1280,
+      "h": 900,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "2bb32a8a-c1dd-4029-b366-745889726977",
+          "rect": {
+            "x": 0.0296875,
+            "y": 0.9067013888888888,
+            "w": 0.11361083984375,
+            "h": 0.04888888888888889
+          },
+          "text": "下載完整 JSON",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.7437965,
+            "w": 0.2969375,
+            "h": 0.0588088888888889,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.086492919921875,
+                "y": 0.9067013888888888
+              },
+              {
+                "x": 0.086492919921875,
+                "y": 0.9043102777777777
+              },
+              {
+                "x": 0,
+                "y": 0.9043102777777777
+              },
+              {
+                "x": 0,
+                "y": 0.8026053888888889
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "下載完整 JSON",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-025:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-025",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "下載本機完整備份，方便日後或另一裝置匯入。",
+            "functionOriginal": "下載完整 JSON",
+            "functionImageSHA": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b",
+            "functionGeometry": "{\"text\":\"下載完整 JSON\",\"rect\":{\"x\":0.0296875,\"y\":0.9067013888888888,\"w\":0.11361083984375,\"h\":0.04888888888888889},\"label\":{\"x\":0,\"y\":0.7437965,\"w\":0.2969375,\"h\":0.0588088888888889,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.086492919921875,\"y\":0.9067013888888888},{\"x\":0.086492919921875,\"y\":0.9043102777777777},{\"x\":0,\"y\":0.9043102777777777},{\"x\":0,\"y\":0.8026053888888889}]},\"fontSize\":0.026000000000000002}"
+          }
+        },
+        {
+          "id": "d9d29063-eed0-471b-b06a-561494f44aa7",
+          "rect": {
+            "x": 0.14798583984375,
+            "y": 0.9067013888888888,
+            "w": 0.08558349609375,
+            "h": 0.04888888888888889
+          },
+          "text": "匯入 JSON",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.2426693359375,
+            "y": 0.9067013888888888,
+            "w": 0.24493749999999997,
+            "h": 0.0588088888888889,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.2335693359375,
+                "y": 0.9311458333333333
+              },
+              {
+                "x": 0.2426693359375,
+                "y": 0.9311458333333333
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "匯入 JSON",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-025:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-025",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "選擇原先下載的 JSON 完整備份。",
+            "functionOriginal": "匯入 JSON",
+            "functionImageSHA": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b",
+            "functionGeometry": "{\"text\":\"匯入 JSON\",\"rect\":{\"x\":0.14798583984375,\"y\":0.9067013888888888,\"w\":0.08558349609375,\"h\":0.04888888888888889},\"label\":{\"x\":0.2426693359375,\"y\":0.9067013888888888,\"w\":0.24493749999999997,\"h\":0.0588088888888889,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.2335693359375,\"y\":0.9311458333333333},{\"x\":0.2426693359375,\"y\":0.9311458333333333}]},\"fontSize\":0.026000000000000002}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-025",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "備份與還原本機資料",
+        "imageSHA": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b",
+        "protectedRegions": [
+          {
+            "x": 0.0296875,
+            "y": 0.9067013888888888,
+            "w": 0.11361083984375,
+            "h": 0.04888888888888889
+          },
+          {
+            "x": 0.14798583984375,
+            "y": 0.9067013888888888,
+            "w": 0.08558349609375,
+            "h": 0.04888888888888889
+          },
+          {
+            "x": 0.02734375,
+            "y": 0.82,
+            "w": 0.94140625,
+            "h": 0.07222222222222222
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+          "essentialRegions": [
+            {
+              "x": 0.0296875,
+              "y": 0.9067013888888888,
+              "w": 0.11361083984375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.14798583984375,
+              "y": 0.9067013888888888,
+              "w": 0.08558349609375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.02734375,
+              "y": 0.82,
+              "w": 0.94140625,
+              "h": 0.07222222222222222
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "下載完整 JSON",
+            "rect": {
+              "x": 0.0296875,
+              "y": 0.9067013888888888,
+              "w": 0.11361083984375,
+              "h": 0.04888888888888889
+            },
+            "instruction": "下載本機完整備份，方便日後或另一裝置匯入。"
+          },
+          {
+            "text": "匯入 JSON",
+            "rect": {
+              "x": 0.14798583984375,
+              "y": 0.9067013888888888,
+              "w": 0.08558349609375,
+              "h": 0.04888888888888889
+            },
+            "instruction": "選擇原先下載的 JSON 完整備份。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-025:0",
+            "text": "下載完整 JSON",
+            "rect": {
+              "x": 0.0296875,
+              "y": 0.9067013888888888,
+              "w": 0.11361083984375,
+              "h": 0.04888888888888889
+            }
+          },
+          {
+            "key": "058ff6b5276670bae5d21eca4d7d18ca86801997218bbd2123164bca8e19070b:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-025:1",
+            "text": "匯入 JSON",
+            "rect": {
+              "x": 0.14798583984375,
+              "y": 0.9067013888888888,
+              "w": 0.08558349609375,
+              "h": 0.04888888888888889
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-desktop-backup"
+      }
+    },
+    "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c"
+  },
+  {
+    "lane": "mobile",
+    "sha": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b",
+    "before": {
+      "sha": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "b837b47e-b4d9-4e5b-91d1-20c597f2d0ff",
+          "rect": {
+            "x": 0.06666666666666667,
+            "y": 0.9071201125592417,
+            "w": 0.37287660256410254,
+            "h": 0.052132701421800945
+          },
+          "text": "下載完整 JSON",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.8078784063981043,
+            "w": 0.6564102564102564,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.25310496794871795,
+                "y": 0.9071201125592417
+              },
+              {
+                "x": 0.25310496794871795,
+                "y": 0.8525466528436019
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "下載完整 JSON",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-corrected-78f8603fac750d12:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-corrected-78f8603fac750d12",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "下載本機完整備份，方便日後或另一裝置匯入。",
+            "functionOriginal": "下載完整 JSON",
+            "functionImageSHA": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b",
+            "functionGeometry": "{\"text\":\"下載完整 JSON\",\"rect\":{\"x\":0.06666666666666667,\"y\":0.9071201125592417,\"w\":0.37287660256410254,\"h\":0.052132701421800945},\"label\":{\"x\":0,\"y\":0.8078784063981043,\"w\":0.6564102564102564,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.25310496794871795,\"y\":0.9071201125592417},{\"x\":0.25310496794871795,\"y\":0.8525466528436019}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "96c9a183-fc0a-4c92-bce5-12e3850addd7",
+          "rect": {
+            "x": 0.45492788461538464,
+            "y": 0.9071201125592417,
+            "w": 0.28088942307692305,
+            "h": 0.052132701421800945
+          },
+          "text": "匯入 JSON",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.3235777243589744,
+            "y": 0.857499259478673,
+            "w": 0.5435897435897435,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.5953725961538462,
+                "y": 0.9071201125592417
+              },
+              {
+                "x": 0.5953725961538462,
+                "y": 0.9021675059241706
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "匯入 JSON",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-corrected-78f8603fac750d12:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-corrected-78f8603fac750d12",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "選擇原先下載的 JSON 完整備份。",
+            "functionOriginal": "匯入 JSON",
+            "functionImageSHA": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b",
+            "functionGeometry": "{\"text\":\"匯入 JSON\",\"rect\":{\"x\":0.45492788461538464,\"y\":0.9071201125592417,\"w\":0.28088942307692305,\"h\":0.052132701421800945},\"label\":{\"x\":0.3235777243589744,\"y\":0.857499259478673,\"w\":0.5435897435897435,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.5953725961538462,\"y\":0.9071201125592417},{\"x\":0.5953725961538462,\"y\":0.9021675059241706}]},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-corrected-78f8603fac750d12",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "備份與還原本機資料",
+        "imageSHA": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b",
+        "protectedRegions": [
+          {
+            "x": 0.06666666666666667,
+            "y": 0.9071201125592417,
+            "w": 0.37287660256410254,
+            "h": 0.052132701421800945
+          },
+          {
+            "x": 0.45492788461538464,
+            "y": 0.9071201125592417,
+            "w": 0.28088942307692305,
+            "h": 0.052132701421800945
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "1335d8b282b33b9589b41e72680ae1b4340dbc1efcc303662d7a10cec3fa6cdd",
+          "essentialRegions": [
+            {
+              "x": 0.06666666666666667,
+              "y": 0.9071201125592417,
+              "w": 0.37287660256410254,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.45492788461538464,
+              "y": 0.9071201125592417,
+              "w": 0.28088942307692305,
+              "h": 0.052132701421800945
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "下載完整 JSON",
+            "rect": {
+              "x": 0.06666666666666667,
+              "y": 0.9071201125592417,
+              "w": 0.37287660256410254,
+              "h": 0.052132701421800945
+            },
+            "instruction": "下載本機完整備份，方便日後或另一裝置匯入。"
+          },
+          {
+            "text": "匯入 JSON",
+            "rect": {
+              "x": 0.45492788461538464,
+              "y": 0.9071201125592417,
+              "w": 0.28088942307692305,
+              "h": 0.052132701421800945
+            },
+            "instruction": "選擇原先下載的 JSON 完整備份。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-corrected-78f8603fac750d12:0",
+            "text": "下載完整 JSON",
+            "rect": {
+              "x": 0.06666666666666667,
+              "y": 0.9071201125592417,
+              "w": 0.37287660256410254,
+              "h": 0.052132701421800945
+            }
+          },
+          {
+            "key": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-corrected-78f8603fac750d12:1",
+            "text": "匯入 JSON",
+            "rect": {
+              "x": 0.45492788461538464,
+              "y": 0.9071201125592417,
+              "w": 0.28088942307692305,
+              "h": 0.052132701421800945
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-mobile-backup"
+      }
+    },
+    "after": {
+      "sha": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "b837b47e-b4d9-4e5b-91d1-20c597f2d0ff",
+          "rect": {
+            "x": 0.06666666666666667,
+            "y": 0.9071201125592417,
+            "w": 0.37287660256410254,
+            "h": 0.052132701421800945
+          },
+          "text": "下載完整 JSON",
+          "fontSize": 0.04671284965034965,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.9613811429610082,
+            "w": 0.549738782051282,
+            "h": 0.038618857038991816,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.25310496794871795,
+                "y": 0.9592528139810427
+              },
+              {
+                "x": 0.25310496794871795,
+                "y": 0.9613811429610082
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "下載完整 JSON",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-corrected-78f8603fac750d12:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-corrected-78f8603fac750d12",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "下載本機完整備份，方便日後或另一裝置匯入。",
+            "functionOriginal": "下載完整 JSON",
+            "functionImageSHA": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b",
+            "functionGeometry": "{\"text\":\"下載完整 JSON\",\"rect\":{\"x\":0.06666666666666667,\"y\":0.9071201125592417,\"w\":0.37287660256410254,\"h\":0.052132701421800945},\"label\":{\"x\":0,\"y\":0.9613811429610082,\"w\":0.549738782051282,\"h\":0.038618857038991816,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.25310496794871795,\"y\":0.9592528139810427},{\"x\":0.25310496794871795,\"y\":0.9613811429610082}]},\"fontSize\":0.04671284965034965}"
+          }
+        },
+        {
+          "id": "96c9a183-fc0a-4c92-bce5-12e3850addd7",
+          "rect": {
+            "x": 0.45492788461538464,
+            "y": 0.9071201125592417,
+            "w": 0.28088942307692305,
+            "h": 0.052132701421800945
+          },
+          "text": "匯入 JSON",
+          "fontSize": 0.04536805555555556,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.555790064102564,
+            "y": 0.9622200459123222,
+            "w": 0.44420993589743596,
+            "h": 0.03777995408767773,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "匯入 JSON",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-corrected-78f8603fac750d12:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-corrected-78f8603fac750d12",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "選擇原先下載的 JSON 完整備份。",
+            "functionOriginal": "匯入 JSON",
+            "functionImageSHA": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b",
+            "functionGeometry": "{\"text\":\"匯入 JSON\",\"rect\":{\"x\":0.45492788461538464,\"y\":0.9071201125592417,\"w\":0.28088942307692305,\"h\":0.052132701421800945},\"label\":{\"x\":0.555790064102564,\"y\":0.9622200459123222,\"w\":0.44420993589743596,\"h\":0.03777995408767773,\"safe\":true,\"overlay\":true},\"fontSize\":0.04536805555555556}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-corrected-78f8603fac750d12",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "備份與還原本機資料",
+        "imageSHA": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b",
+        "protectedRegions": [
+          {
+            "x": 0.06666666666666667,
+            "y": 0.9071201125592417,
+            "w": 0.37287660256410254,
+            "h": 0.052132701421800945
+          },
+          {
+            "x": 0.45492788461538464,
+            "y": 0.9071201125592417,
+            "w": 0.28088942307692305,
+            "h": 0.052132701421800945
+          },
+          {
+            "x": 0.05897435897435897,
+            "y": 0.7665876777251185,
+            "w": 0.882051282051282,
+            "h": 0.12203791469194313
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "1335d8b282b33b9589b41e72680ae1b4340dbc1efcc303662d7a10cec3fa6cdd",
+          "essentialRegions": [
+            {
+              "x": 0.06666666666666667,
+              "y": 0.9071201125592417,
+              "w": 0.37287660256410254,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.45492788461538464,
+              "y": 0.9071201125592417,
+              "w": 0.28088942307692305,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.05897435897435897,
+              "y": 0.7665876777251185,
+              "w": 0.882051282051282,
+              "h": 0.12203791469194313
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "下載完整 JSON",
+            "rect": {
+              "x": 0.06666666666666667,
+              "y": 0.9071201125592417,
+              "w": 0.37287660256410254,
+              "h": 0.052132701421800945
+            },
+            "instruction": "下載本機完整備份，方便日後或另一裝置匯入。"
+          },
+          {
+            "text": "匯入 JSON",
+            "rect": {
+              "x": 0.45492788461538464,
+              "y": 0.9071201125592417,
+              "w": 0.28088942307692305,
+              "h": 0.052132701421800945
+            },
+            "instruction": "選擇原先下載的 JSON 完整備份。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-corrected-78f8603fac750d12:0",
+            "text": "下載完整 JSON",
+            "rect": {
+              "x": 0.06666666666666667,
+              "y": 0.9071201125592417,
+              "w": 0.37287660256410254,
+              "h": 0.052132701421800945
+            }
+          },
+          {
+            "key": "78f8603fac750d124b65c6eef0294898e3faa75077504e81d0f0af08d063bc3b:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-corrected-78f8603fac750d12:1",
+            "text": "匯入 JSON",
+            "rect": {
+              "x": 0.45492788461538464,
+              "y": 0.9071201125592417,
+              "w": 0.28088942307692305,
+              "h": 0.052132701421800945
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-mobile-backup"
+      }
+    },
+    "sourceReceiptSHA": "1335d8b282b33b9589b41e72680ae1b4340dbc1efcc303662d7a10cec3fa6cdd"
+  }
+]

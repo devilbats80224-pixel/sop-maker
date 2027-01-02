@@ -1,0 +1,3318 @@
+[
+  {
+    "lane": "desktop",
+    "id": "03-batch-review",
+    "sha": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932",
+    "sourceReceiptSHA": "e7aa44e4720d86f3e86cea75a04050ddaa9eea952ec5672ce68921f9a6cc7c20",
+    "before": {
+      "sha": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932",
+      "w": 1280,
+      "h": 900,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "4bda8da8-ded0-4024-9cd0-d9a03ffbd96a",
+          "rect": {
+            "x": 0.02734375,
+            "y": 0.27111111111111114,
+            "w": 0.9453125,
+            "h": 0.024444444444444446
+          },
+          "text": "展開批次核對",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.34578125,
+            "y": 0.18556444444444442,
+            "w": 0.30843750000000003,
+            "h": 0.07608888888888891,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "展開批次核對",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-003:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-003",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "確認前後畫面和操作結果相符。",
+            "functionOriginal": "展開批次核對",
+            "functionImageSHA": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932",
+            "functionGeometry": "{\"text\":\"展開批次核對\",\"rect\":{\"x\":0.02734375,\"y\":0.27111111111111114,\"w\":0.9453125,\"h\":0.024444444444444446},\"label\":{\"x\":0.34578125,\"y\":0.18556444444444442,\"w\":0.30843750000000003,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "ba014d95-24b4-4d4d-bc4e-d917ee3512f6",
+          "rect": {
+            "x": 0.92421875,
+            "y": 0.30333333333333334,
+            "w": 0.0484375,
+            "h": 0.04888888888888889
+          },
+          "text": "查看原圖",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.7615624999999999,
+            "y": 0.4239022222222222,
+            "w": 0.23843750000000002,
+            "h": 0.07608888888888891,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.9484375,
+                "y": 0.3522222222222222
+              },
+              {
+                "x": 0.9484375,
+                "y": 0.4239022222222222
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "查看原圖",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-003:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-003",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "逐組按查看，核對原圖與實際結果。",
+            "functionOriginal": "查看原圖",
+            "functionImageSHA": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932",
+            "functionGeometry": "{\"text\":\"查看原圖\",\"rect\":{\"x\":0.92421875,\"y\":0.30333333333333334,\"w\":0.0484375,\"h\":0.04888888888888889},\"label\":{\"x\":0.7615624999999999,\"y\":0.4239022222222222,\"w\":0.23843750000000002,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.9484375,\"y\":0.3522222222222222},{\"x\":0.9484375,\"y\":0.4239022222222222}]},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-003",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "核對操作與結果",
+        "imageSHA": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932",
+        "protectedRegions": [
+          {
+            "x": 0.02734375,
+            "y": 0.27111111111111114,
+            "w": 0.9453125,
+            "h": 0.024444444444444446
+          },
+          {
+            "x": 0.92421875,
+            "y": 0.30333333333333334,
+            "w": 0.0484375,
+            "h": 0.04888888888888889
+          },
+          {
+            "x": 0.02734375,
+            "y": 0.3055555555555556,
+            "w": 0.88828125,
+            "h": 0.04666666666666667
+          },
+          {
+            "x": 0.02734375,
+            "y": 0.36666666666666664,
+            "w": 0.88828125,
+            "h": 0.04777777777777778
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "e7aa44e4720d86f3e86cea75a04050ddaa9eea952ec5672ce68921f9a6cc7c20",
+          "essentialRegions": [
+            {
+              "x": 0.02734375,
+              "y": 0.27111111111111114,
+              "w": 0.9453125,
+              "h": 0.024444444444444446
+            },
+            {
+              "x": 0.92421875,
+              "y": 0.30333333333333334,
+              "w": 0.0484375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.02734375,
+              "y": 0.3055555555555556,
+              "w": 0.88828125,
+              "h": 0.04666666666666667
+            },
+            {
+              "x": 0.02734375,
+              "y": 0.36666666666666664,
+              "w": 0.88828125,
+              "h": 0.04777777777777778
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "展開批次核對",
+            "rect": {
+              "x": 0.02734375,
+              "y": 0.27111111111111114,
+              "w": 0.9453125,
+              "h": 0.024444444444444446
+            },
+            "instruction": "確認前後畫面和操作結果相符。"
+          },
+          {
+            "text": "查看原圖",
+            "rect": {
+              "x": 0.92421875,
+              "y": 0.30333333333333334,
+              "w": 0.0484375,
+              "h": 0.04888888888888889
+            },
+            "instruction": "逐組按查看，核對原圖與實際結果。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-003:0",
+            "text": "展開批次核對",
+            "rect": {
+              "x": 0.02734375,
+              "y": 0.27111111111111114,
+              "w": 0.9453125,
+              "h": 0.024444444444444446
+            }
+          },
+          {
+            "key": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-003:1",
+            "text": "查看原圖",
+            "rect": {
+              "x": 0.92421875,
+              "y": 0.30333333333333334,
+              "w": 0.0484375,
+              "h": 0.04888888888888889
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-desktop-auto"
+      }
+    },
+    "after": {
+      "sha": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932",
+      "w": 1280,
+      "h": 900,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "4bda8da8-ded0-4024-9cd0-d9a03ffbd96a",
+          "rect": {
+            "x": 0.02734375,
+            "y": 0.27111111111111114,
+            "w": 0.9453125,
+            "h": 0.024444444444444446
+          },
+          "text": "展開批次核對",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.34578125,
+            "y": 0.18556444444444442,
+            "w": 0.30843750000000003,
+            "h": 0.07608888888888891,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "展開批次核對",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-003:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-003",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "確認前後畫面和操作結果相符。",
+            "functionOriginal": "展開批次核對",
+            "functionImageSHA": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932",
+            "functionGeometry": "{\"text\":\"展開批次核對\",\"rect\":{\"x\":0.02734375,\"y\":0.27111111111111114,\"w\":0.9453125,\"h\":0.024444444444444446},\"label\":{\"x\":0.34578125,\"y\":0.18556444444444442,\"w\":0.30843750000000003,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "ba014d95-24b4-4d4d-bc4e-d917ee3512f6",
+          "rect": {
+            "x": 0.92421875,
+            "y": 0.30333333333333334,
+            "w": 0.0484375,
+            "h": 0.04888888888888889
+          },
+          "text": "查看原圖",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.67913125,
+            "y": 0.4239022222222222,
+            "w": 0.23843750000000002,
+            "h": 0.07608888888888891,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.92421875,
+                "y": 0.3522222222222222
+              },
+              {
+                "x": 0.91756875,
+                "y": 0.4239022222222222
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "查看原圖",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-003:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-003",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "逐組按查看，核對原圖與實際結果。",
+            "functionOriginal": "查看原圖",
+            "functionImageSHA": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932",
+            "functionGeometry": "{\"text\":\"查看原圖\",\"rect\":{\"x\":0.92421875,\"y\":0.30333333333333334,\"w\":0.0484375,\"h\":0.04888888888888889},\"label\":{\"x\":0.67913125,\"y\":0.4239022222222222,\"w\":0.23843750000000002,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.92421875,\"y\":0.3522222222222222},{\"x\":0.91756875,\"y\":0.4239022222222222}]},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-003",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "核對操作與結果",
+        "imageSHA": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932",
+        "protectedRegions": [
+          {
+            "x": 0.02734375,
+            "y": 0.27111111111111114,
+            "w": 0.9453125,
+            "h": 0.024444444444444446
+          },
+          {
+            "x": 0.92421875,
+            "y": 0.30333333333333334,
+            "w": 0.0484375,
+            "h": 0.04888888888888889
+          },
+          {
+            "x": 0.02734375,
+            "y": 0.3055555555555556,
+            "w": 0.88828125,
+            "h": 0.04666666666666667
+          },
+          {
+            "x": 0.02734375,
+            "y": 0.36666666666666664,
+            "w": 0.88828125,
+            "h": 0.04777777777777778
+          },
+          {
+            "x": 0.92421875,
+            "y": 0.3655555555555556,
+            "w": 0.0484375,
+            "h": 0.04888888888888889
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "e7aa44e4720d86f3e86cea75a04050ddaa9eea952ec5672ce68921f9a6cc7c20",
+          "essentialRegions": [
+            {
+              "x": 0.02734375,
+              "y": 0.27111111111111114,
+              "w": 0.9453125,
+              "h": 0.024444444444444446
+            },
+            {
+              "x": 0.92421875,
+              "y": 0.30333333333333334,
+              "w": 0.0484375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.02734375,
+              "y": 0.3055555555555556,
+              "w": 0.88828125,
+              "h": 0.04666666666666667
+            },
+            {
+              "x": 0.02734375,
+              "y": 0.36666666666666664,
+              "w": 0.88828125,
+              "h": 0.04777777777777778
+            },
+            {
+              "x": 0.92421875,
+              "y": 0.3655555555555556,
+              "w": 0.0484375,
+              "h": 0.04888888888888889
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "展開批次核對",
+            "rect": {
+              "x": 0.02734375,
+              "y": 0.27111111111111114,
+              "w": 0.9453125,
+              "h": 0.024444444444444446
+            },
+            "instruction": "確認前後畫面和操作結果相符。"
+          },
+          {
+            "text": "查看原圖",
+            "rect": {
+              "x": 0.92421875,
+              "y": 0.30333333333333334,
+              "w": 0.0484375,
+              "h": 0.04888888888888889
+            },
+            "instruction": "逐組按查看，核對原圖與實際結果。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-003:0",
+            "text": "展開批次核對",
+            "rect": {
+              "x": 0.02734375,
+              "y": 0.27111111111111114,
+              "w": 0.9453125,
+              "h": 0.024444444444444446
+            }
+          },
+          {
+            "key": "bd07c1652263931563dcdfe0a4afffcef16da492029a102ab7f8241a94e9a932:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-003:1",
+            "text": "查看原圖",
+            "rect": {
+              "x": 0.92421875,
+              "y": 0.30333333333333334,
+              "w": 0.0484375,
+              "h": 0.04888888888888889
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-desktop-auto"
+      }
+    }
+  },
+  {
+    "lane": "desktop",
+    "id": "05-insert-menu",
+    "sha": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8",
+    "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+    "before": {
+      "sha": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8",
+      "w": 1280,
+      "h": 900,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "392797a8-d414-42d8-8379-81ca7e28bc6d",
+          "rect": {
+            "x": 0.30234375,
+            "y": 0.5172222222222222,
+            "w": 0.0734375,
+            "h": 0.04888888888888889
+          },
+          "text": "插入圖片",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.13850625,
+            "y": 0.43167555555555553,
+            "w": 0.23843750000000002,
+            "h": 0.07608888888888891,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "插入圖片",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-013:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-013",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "選擇插入圖片，放入真實操作照片或截圖。",
+            "functionOriginal": "插入圖片",
+            "functionImageSHA": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8",
+            "functionGeometry": "{\"text\":\"插入圖片\",\"rect\":{\"x\":0.30234375,\"y\":0.5172222222222222,\"w\":0.0734375,\"h\":0.04888888888888889},\"label\":{\"x\":0.13850625,\"y\":0.43167555555555553,\"w\":0.23843750000000002,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "2867de7e-9b3b-4d15-a764-4850bc6eb0c7",
+          "rect": {
+            "x": 0.38359375,
+            "y": 0.5172222222222222,
+            "w": 0.0734375,
+            "h": 0.04888888888888889
+          },
+          "text": "插入文字",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.38243125,
+            "y": 0.43167555555555553,
+            "w": 0.23843750000000002,
+            "h": 0.07608888888888891,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "插入文字",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-013:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-013",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "若只需提醒或補充文字，選插入文字。",
+            "functionOriginal": "插入文字",
+            "functionImageSHA": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8",
+            "functionGeometry": "{\"text\":\"插入文字\",\"rect\":{\"x\":0.38359375,\"y\":0.5172222222222222,\"w\":0.0734375,\"h\":0.04888888888888889},\"label\":{\"x\":0.38243125,\"y\":0.43167555555555553,\"w\":0.23843750000000002,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-013",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "在指定處插入步驟",
+        "imageSHA": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8",
+        "protectedRegions": [
+          {
+            "x": 0.30234375,
+            "y": 0.5172222222222222,
+            "w": 0.0734375,
+            "h": 0.04888888888888889
+          },
+          {
+            "x": 0.38359375,
+            "y": 0.5172222222222222,
+            "w": 0.0734375,
+            "h": 0.04888888888888889
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+          "essentialRegions": [
+            {
+              "x": 0.30234375,
+              "y": 0.5172222222222222,
+              "w": 0.0734375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.38359375,
+              "y": 0.5172222222222222,
+              "w": 0.0734375,
+              "h": 0.04888888888888889
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "插入圖片",
+            "rect": {
+              "x": 0.30234375,
+              "y": 0.5172222222222222,
+              "w": 0.0734375,
+              "h": 0.04888888888888889
+            },
+            "instruction": "選擇插入圖片，放入真實操作照片或截圖。"
+          },
+          {
+            "text": "插入文字",
+            "rect": {
+              "x": 0.38359375,
+              "y": 0.5172222222222222,
+              "w": 0.0734375,
+              "h": 0.04888888888888889
+            },
+            "instruction": "若只需提醒或補充文字，選插入文字。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-013:0",
+            "text": "插入圖片",
+            "rect": {
+              "x": 0.30234375,
+              "y": 0.5172222222222222,
+              "w": 0.0734375,
+              "h": 0.04888888888888889
+            }
+          },
+          {
+            "key": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-013:1",
+            "text": "插入文字",
+            "rect": {
+              "x": 0.38359375,
+              "y": 0.5172222222222222,
+              "w": 0.0734375,
+              "h": 0.04888888888888889
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-desktop-organize"
+      }
+    },
+    "after": {
+      "sha": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8",
+      "w": 1280,
+      "h": 900,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "392797a8-d414-42d8-8379-81ca7e28bc6d",
+          "rect": {
+            "x": 0.30234375,
+            "y": 0.5172222222222222,
+            "w": 0.0734375,
+            "h": 0.04888888888888889
+          },
+          "text": "插入圖片",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.13850625,
+            "y": 0.5755688888888889,
+            "w": 0.23843750000000002,
+            "h": 0.07608888888888891,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "插入圖片",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-013:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-013",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "選擇插入圖片，放入真實操作照片或截圖。",
+            "functionOriginal": "插入圖片",
+            "functionImageSHA": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8",
+            "functionGeometry": "{\"text\":\"插入圖片\",\"rect\":{\"x\":0.30234375,\"y\":0.5172222222222222,\"w\":0.0734375,\"h\":0.04888888888888889},\"label\":{\"x\":0.13850625,\"y\":0.5755688888888889,\"w\":0.23843750000000002,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "2867de7e-9b3b-4d15-a764-4850bc6eb0c7",
+          "rect": {
+            "x": 0.38359375,
+            "y": 0.5172222222222222,
+            "w": 0.0734375,
+            "h": 0.04888888888888889
+          },
+          "text": "插入文字",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.38243125,
+            "y": 0.5755688888888889,
+            "w": 0.23843750000000002,
+            "h": 0.07608888888888891,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "插入文字",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-013:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-013",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "若只需提醒或補充文字，選插入文字。",
+            "functionOriginal": "插入文字",
+            "functionImageSHA": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8",
+            "functionGeometry": "{\"text\":\"插入文字\",\"rect\":{\"x\":0.38359375,\"y\":0.5172222222222222,\"w\":0.0734375,\"h\":0.04888888888888889},\"label\":{\"x\":0.38243125,\"y\":0.5755688888888889,\"w\":0.23843750000000002,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-013",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "在指定處插入步驟",
+        "imageSHA": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8",
+        "protectedRegions": [
+          {
+            "x": 0.30234375,
+            "y": 0.5172222222222222,
+            "w": 0.0734375,
+            "h": 0.04888888888888889
+          },
+          {
+            "x": 0.38359375,
+            "y": 0.5172222222222222,
+            "w": 0.0734375,
+            "h": 0.04888888888888889
+          },
+          {
+            "x": 0.3015625,
+            "y": 0.42333333333333334,
+            "w": 0.39609375,
+            "h": 0.08555555555555555
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "506820a11f2a9562b5cad522862456b0031505205184ab9b0d09743729d4d92c",
+          "essentialRegions": [
+            {
+              "x": 0.30234375,
+              "y": 0.5172222222222222,
+              "w": 0.0734375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.38359375,
+              "y": 0.5172222222222222,
+              "w": 0.0734375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.3015625,
+              "y": 0.42333333333333334,
+              "w": 0.39609375,
+              "h": 0.08555555555555555
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "插入圖片",
+            "rect": {
+              "x": 0.30234375,
+              "y": 0.5172222222222222,
+              "w": 0.0734375,
+              "h": 0.04888888888888889
+            },
+            "instruction": "選擇插入圖片，放入真實操作照片或截圖。"
+          },
+          {
+            "text": "插入文字",
+            "rect": {
+              "x": 0.38359375,
+              "y": 0.5172222222222222,
+              "w": 0.0734375,
+              "h": 0.04888888888888889
+            },
+            "instruction": "若只需提醒或補充文字，選插入文字。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-013:0",
+            "text": "插入圖片",
+            "rect": {
+              "x": 0.30234375,
+              "y": 0.5172222222222222,
+              "w": 0.0734375,
+              "h": 0.04888888888888889
+            }
+          },
+          {
+            "key": "f9ab15b69089780c161f9a74d7bbab3a24d214485ebd11fad153a3679907f0d8:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-013:1",
+            "text": "插入文字",
+            "rect": {
+              "x": 0.38359375,
+              "y": 0.5172222222222222,
+              "w": 0.0734375,
+              "h": 0.04888888888888889
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-desktop-organize"
+      }
+    }
+  },
+  {
+    "lane": "desktop",
+    "id": "03-office-review",
+    "sha": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef",
+    "sourceReceiptSHA": "e97a63634673311dc6a402d7235501851e0770f2075af17b00b3c9a7b2667e0e",
+    "before": {
+      "sha": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef",
+      "w": 1280,
+      "h": 900,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "13a28f8a-0ee4-461e-b74a-5b3d85fa4220",
+          "rect": {
+            "x": 0.303125,
+            "y": 0.5611111111111111,
+            "w": 0.39453125,
+            "h": 0.11222222222222222
+          },
+          "text": "核對修訂內容",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.06624749999999999,
+            "y": 0.5878177777777778,
+            "w": 0.2319375,
+            "h": 0.0588088888888889,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "核對修訂內容",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-021:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-021",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "先閱讀修訂前後與來源是否相符。",
+            "functionOriginal": "核對修訂內容",
+            "functionImageSHA": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef",
+            "functionGeometry": "{\"text\":\"核對修訂內容\",\"rect\":{\"x\":0.303125,\"y\":0.5611111111111111,\"w\":0.39453125,\"h\":0.11222222222222222},\"label\":{\"x\":0.06624749999999999,\"y\":0.5878177777777778,\"w\":0.2319375,\"h\":0.0588088888888889,\"safe\":true,\"overlay\":true},\"fontSize\":0.026000000000000002}"
+          }
+        },
+        {
+          "id": "c296e006-442c-4046-b6cc-45e5a8415c77",
+          "rect": {
+            "x": 0.3890625,
+            "y": 0.495,
+            "w": 0.1109375,
+            "h": 0.04888888888888889
+          },
+          "text": "確認套用並記住",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.31556249999999997,
+            "y": 0.4291653333333333,
+            "w": 0.25793750000000004,
+            "h": 0.0588088888888889,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認套用並記住",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-021:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-021",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "核對來源相同的可確認修訂後，才按確認套用並記住；不確定就不要套用。",
+            "functionOriginal": "確認套用並記住",
+            "functionImageSHA": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef",
+            "functionGeometry": "{\"text\":\"確認套用並記住\",\"rect\":{\"x\":0.3890625,\"y\":0.495,\"w\":0.1109375,\"h\":0.04888888888888889},\"label\":{\"x\":0.31556249999999997,\"y\":0.4291653333333333,\"w\":0.25793750000000004,\"h\":0.0588088888888889,\"safe\":true,\"overlay\":true},\"fontSize\":0.026000000000000002}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-021",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "核對修訂並確認學習",
+        "imageSHA": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef",
+        "protectedRegions": [
+          {
+            "x": 0.303125,
+            "y": 0.5611111111111111,
+            "w": 0.39453125,
+            "h": 0.11222222222222222
+          },
+          {
+            "x": 0.3890625,
+            "y": 0.495,
+            "w": 0.1109375,
+            "h": 0.04888888888888889
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "e97a63634673311dc6a402d7235501851e0770f2075af17b00b3c9a7b2667e0e",
+          "essentialRegions": [
+            {
+              "x": 0.303125,
+              "y": 0.5611111111111111,
+              "w": 0.39453125,
+              "h": 0.11222222222222222
+            },
+            {
+              "x": 0.3890625,
+              "y": 0.495,
+              "w": 0.1109375,
+              "h": 0.04888888888888889
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "核對修訂內容",
+            "rect": {
+              "x": 0.303125,
+              "y": 0.5611111111111111,
+              "w": 0.39453125,
+              "h": 0.11222222222222222
+            },
+            "instruction": "先閱讀修訂前後與來源是否相符。"
+          },
+          {
+            "text": "確認套用並記住",
+            "rect": {
+              "x": 0.3890625,
+              "y": 0.495,
+              "w": 0.1109375,
+              "h": 0.04888888888888889
+            },
+            "instruction": "核對來源相同的可確認修訂後，才按確認套用並記住；不確定就不要套用。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-021:0",
+            "text": "核對修訂內容",
+            "rect": {
+              "x": 0.303125,
+              "y": 0.5611111111111111,
+              "w": 0.39453125,
+              "h": 0.11222222222222222
+            }
+          },
+          {
+            "key": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-021:1",
+            "text": "確認套用並記住",
+            "rect": {
+              "x": 0.3890625,
+              "y": 0.495,
+              "w": 0.1109375,
+              "h": 0.04888888888888889
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-desktop-reimport"
+      }
+    },
+    "after": {
+      "sha": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef",
+      "w": 1280,
+      "h": 900,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "13a28f8a-0ee4-461e-b74a-5b3d85fa4220",
+          "rect": {
+            "x": 0.303125,
+            "y": 0.5611111111111111,
+            "w": 0.39453125,
+            "h": 0.11222222222222222
+          },
+          "text": "核對修訂內容",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.38442187499999997,
+            "y": 0.6803591111111111,
+            "w": 0.2319375,
+            "h": 0.0588088888888889,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "核對修訂內容",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-021:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-021",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "先閱讀修訂前後與來源是否相符。",
+            "functionOriginal": "核對修訂內容",
+            "functionImageSHA": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef",
+            "functionGeometry": "{\"text\":\"核對修訂內容\",\"rect\":{\"x\":0.303125,\"y\":0.5611111111111111,\"w\":0.39453125,\"h\":0.11222222222222222},\"label\":{\"x\":0.38442187499999997,\"y\":0.6803591111111111,\"w\":0.2319375,\"h\":0.0588088888888889,\"safe\":true,\"overlay\":true},\"fontSize\":0.026000000000000002}"
+          }
+        },
+        {
+          "id": "c296e006-442c-4046-b6cc-45e5a8415c77",
+          "rect": {
+            "x": 0.3890625,
+            "y": 0.495,
+            "w": 0.1109375,
+            "h": 0.04888888888888889
+          },
+          "text": "確認套用並記住",
+          "fontSize": 0.026000000000000002,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.5049399999999999,
+            "y": 0.495,
+            "w": 0.25793750000000004,
+            "h": 0.0588088888888889,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.5,
+                "y": 0.5194444444444444
+              },
+              {
+                "x": 0.5049399999999999,
+                "y": 0.5194444444444444
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認套用並記住",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-021:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-021",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "核對來源相同的可確認修訂後，才按確認套用並記住；不確定就不要套用。",
+            "functionOriginal": "確認套用並記住",
+            "functionImageSHA": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef",
+            "functionGeometry": "{\"text\":\"確認套用並記住\",\"rect\":{\"x\":0.3890625,\"y\":0.495,\"w\":0.1109375,\"h\":0.04888888888888889},\"label\":{\"x\":0.5049399999999999,\"y\":0.495,\"w\":0.25793750000000004,\"h\":0.0588088888888889,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.5,\"y\":0.5194444444444444},{\"x\":0.5049399999999999,\"y\":0.5194444444444444}]},\"fontSize\":0.026000000000000002}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-021",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "核對修訂並確認學習",
+        "imageSHA": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef",
+        "protectedRegions": [
+          {
+            "x": 0.303125,
+            "y": 0.5611111111111111,
+            "w": 0.39453125,
+            "h": 0.11222222222222222
+          },
+          {
+            "x": 0.3890625,
+            "y": 0.495,
+            "w": 0.1109375,
+            "h": 0.04888888888888889
+          },
+          {
+            "x": 0.3015625,
+            "y": 0.29555555555555557,
+            "w": 0.396875,
+            "h": 0.19555555555555557
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "e97a63634673311dc6a402d7235501851e0770f2075af17b00b3c9a7b2667e0e",
+          "essentialRegions": [
+            {
+              "x": 0.303125,
+              "y": 0.5611111111111111,
+              "w": 0.39453125,
+              "h": 0.11222222222222222
+            },
+            {
+              "x": 0.3890625,
+              "y": 0.495,
+              "w": 0.1109375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.3015625,
+              "y": 0.29555555555555557,
+              "w": 0.396875,
+              "h": 0.19555555555555557
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "核對修訂內容",
+            "rect": {
+              "x": 0.303125,
+              "y": 0.5611111111111111,
+              "w": 0.39453125,
+              "h": 0.11222222222222222
+            },
+            "instruction": "先閱讀修訂前後與來源是否相符。"
+          },
+          {
+            "text": "確認套用並記住",
+            "rect": {
+              "x": 0.3890625,
+              "y": 0.495,
+              "w": 0.1109375,
+              "h": 0.04888888888888889
+            },
+            "instruction": "核對來源相同的可確認修訂後，才按確認套用並記住；不確定就不要套用。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-021:0",
+            "text": "核對修訂內容",
+            "rect": {
+              "x": 0.303125,
+              "y": 0.5611111111111111,
+              "w": 0.39453125,
+              "h": 0.11222222222222222
+            }
+          },
+          {
+            "key": "43dcfdc82aa31ff3f7b36e3717ea2c46169a4bfba522b68273504f5ceff0e2ef:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-021:1",
+            "text": "確認套用並記住",
+            "rect": {
+              "x": 0.3890625,
+              "y": 0.495,
+              "w": 0.1109375,
+              "h": 0.04888888888888889
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-desktop-reimport"
+      }
+    }
+  },
+  {
+    "lane": "desktop",
+    "id": "01-confirm-source",
+    "sha": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0",
+    "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+    "before": {
+      "sha": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0",
+      "w": 1280,
+      "h": 900,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "d6c5b9cb-56e6-447d-900e-abcdff215a3f",
+          "rect": {
+            "x": 0.2921875,
+            "y": 0.4771875,
+            "w": 0.6671875,
+            "h": 0.06444444444444444
+          },
+          "text": "填寫操作／用途",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.4540624999999999,
+            "y": 0.39164083333333327,
+            "w": 0.3434375,
+            "h": 0.07608888888888891,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "填寫操作／用途",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-022:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-022",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "輸入前張圖真實發生的操作。",
+            "functionOriginal": "填寫操作／用途",
+            "functionImageSHA": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0",
+            "functionGeometry": "{\"text\":\"填寫操作／用途\",\"rect\":{\"x\":0.2921875,\"y\":0.4771875,\"w\":0.6671875,\"h\":0.06444444444444444},\"label\":{\"x\":0.4540624999999999,\"y\":0.39164083333333327,\"w\":0.3434375,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "e61f14e7-9544-4566-a784-60c5af08f394",
+          "rect": {
+            "x": 0.2921875,
+            "y": 0.5907291666666666,
+            "w": 0.6671875,
+            "h": 0.06444444444444444
+          },
+          "text": "填寫實際結果",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.47156249999999994,
+            "y": 0.6646313888888888,
+            "w": 0.30843750000000003,
+            "h": 0.07608888888888891,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "填寫實際結果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-022:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-022",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "輸入後張圖真正顯示的結果或注意事項。",
+            "functionOriginal": "填寫實際結果",
+            "functionImageSHA": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0",
+            "functionGeometry": "{\"text\":\"填寫實際結果\",\"rect\":{\"x\":0.2921875,\"y\":0.5907291666666666,\"w\":0.6671875,\"h\":0.06444444444444444},\"label\":{\"x\":0.47156249999999994,\"y\":0.6646313888888888,\"w\":0.30843750000000003,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "98fa140e-cb40-4a83-acb1-d489df1ef820",
+          "rect": {
+            "x": 0.2921875,
+            "y": 0.6673958333333333,
+            "w": 0.0859375,
+            "h": 0.04888888888888889
+          },
+          "text": "確認並記住",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.1914749999999999,
+            "y": 0.7257425,
+            "w": 0.27343750000000006,
+            "h": 0.07608888888888891,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認並記住",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-022:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-022",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "核對操作與結果都正確才確認；保留本機案例。",
+            "functionOriginal": "確認並記住",
+            "functionImageSHA": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0",
+            "functionGeometry": "{\"text\":\"確認並記住\",\"rect\":{\"x\":0.2921875,\"y\":0.6673958333333333,\"w\":0.0859375,\"h\":0.04888888888888889},\"label\":{\"x\":0.1914749999999999,\"y\":0.7257425,\"w\":0.27343750000000006,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-022",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "確認操作與實際結果",
+        "imageSHA": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0",
+        "protectedRegions": [
+          {
+            "x": 0.2921875,
+            "y": 0.4771875,
+            "w": 0.6671875,
+            "h": 0.06444444444444444
+          },
+          {
+            "x": 0.2921875,
+            "y": 0.5907291666666666,
+            "w": 0.6671875,
+            "h": 0.06444444444444444
+          },
+          {
+            "x": 0.2921875,
+            "y": 0.6673958333333333,
+            "w": 0.0859375,
+            "h": 0.04888888888888889
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+          "essentialRegions": [
+            {
+              "x": 0.2921875,
+              "y": 0.4771875,
+              "w": 0.6671875,
+              "h": 0.06444444444444444
+            },
+            {
+              "x": 0.2921875,
+              "y": 0.5907291666666666,
+              "w": 0.6671875,
+              "h": 0.06444444444444444
+            },
+            {
+              "x": 0.2921875,
+              "y": 0.6673958333333333,
+              "w": 0.0859375,
+              "h": 0.04888888888888889
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "填寫操作／用途",
+            "rect": {
+              "x": 0.2921875,
+              "y": 0.4771875,
+              "w": 0.6671875,
+              "h": 0.06444444444444444
+            },
+            "instruction": "輸入前張圖真實發生的操作。"
+          },
+          {
+            "text": "填寫實際結果",
+            "rect": {
+              "x": 0.2921875,
+              "y": 0.5907291666666666,
+              "w": 0.6671875,
+              "h": 0.06444444444444444
+            },
+            "instruction": "輸入後張圖真正顯示的結果或注意事項。"
+          },
+          {
+            "text": "確認並記住",
+            "rect": {
+              "x": 0.2921875,
+              "y": 0.6673958333333333,
+              "w": 0.0859375,
+              "h": 0.04888888888888889
+            },
+            "instruction": "核對操作與結果都正確才確認；保留本機案例。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-022:0",
+            "text": "填寫操作／用途",
+            "rect": {
+              "x": 0.2921875,
+              "y": 0.4771875,
+              "w": 0.6671875,
+              "h": 0.06444444444444444
+            }
+          },
+          {
+            "key": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-022:1",
+            "text": "填寫實際結果",
+            "rect": {
+              "x": 0.2921875,
+              "y": 0.5907291666666666,
+              "w": 0.6671875,
+              "h": 0.06444444444444444
+            }
+          },
+          {
+            "key": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-022:2",
+            "text": "確認並記住",
+            "rect": {
+              "x": 0.2921875,
+              "y": 0.6673958333333333,
+              "w": 0.0859375,
+              "h": 0.04888888888888889
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-desktop-memory"
+      }
+    },
+    "after": {
+      "sha": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0",
+      "w": 1280,
+      "h": 900,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "d6c5b9cb-56e6-447d-900e-abcdff215a3f",
+          "rect": {
+            "x": 0.2921875,
+            "y": 0.4771875,
+            "w": 0.6671875,
+            "h": 0.06444444444444444
+          },
+          "text": "填寫操作／用途",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.09959999999999995,
+            "y": 0.4377652777777778,
+            "w": 0.18593750000000003,
+            "h": 0.14328888888888894,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "填寫操作／用途",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-022:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-022",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "輸入前張圖真實發生的操作。",
+            "functionOriginal": "填寫操作／用途",
+            "functionImageSHA": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0",
+            "functionGeometry": "{\"text\":\"填寫操作／用途\",\"rect\":{\"x\":0.2921875,\"y\":0.4771875,\"w\":0.6671875,\"h\":0.06444444444444444},\"label\":{\"x\":0.09959999999999995,\"y\":0.4377652777777778,\"w\":0.18593750000000003,\"h\":0.14328888888888894,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "e61f14e7-9544-4566-a784-60c5af08f394",
+          "rect": {
+            "x": 0.2921875,
+            "y": 0.5907291666666666,
+            "w": 0.6671875,
+            "h": 0.06444444444444444
+          },
+          "text": "填寫實際結果",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.47156249999999994,
+            "y": 0.6646313888888888,
+            "w": 0.30843750000000003,
+            "h": 0.07608888888888891,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "填寫實際結果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-022:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-022",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "輸入後張圖真正顯示的結果或注意事項。",
+            "functionOriginal": "填寫實際結果",
+            "functionImageSHA": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0",
+            "functionGeometry": "{\"text\":\"填寫實際結果\",\"rect\":{\"x\":0.2921875,\"y\":0.5907291666666666,\"w\":0.6671875,\"h\":0.06444444444444444},\"label\":{\"x\":0.47156249999999994,\"y\":0.6646313888888888,\"w\":0.30843750000000003,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        },
+        {
+          "id": "98fa140e-cb40-4a83-acb1-d489df1ef820",
+          "rect": {
+            "x": 0.2921875,
+            "y": 0.6673958333333333,
+            "w": 0.0859375,
+            "h": 0.04888888888888889
+          },
+          "text": "確認並記住",
+          "fontSize": 0.035,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.1914749999999999,
+            "y": 0.7257425,
+            "w": 0.27343750000000006,
+            "h": 0.07608888888888891,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認並記住",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-022:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-022",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "核對操作與結果都正確才確認；保留本機案例。",
+            "functionOriginal": "確認並記住",
+            "functionImageSHA": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0",
+            "functionGeometry": "{\"text\":\"確認並記住\",\"rect\":{\"x\":0.2921875,\"y\":0.6673958333333333,\"w\":0.0859375,\"h\":0.04888888888888889},\"label\":{\"x\":0.1914749999999999,\"y\":0.7257425,\"w\":0.27343750000000006,\"h\":0.07608888888888891,\"safe\":true,\"overlay\":true},\"fontSize\":0.035}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-desktop-formal-current-browser/sop-maker-desktop-022",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "確認操作與實際結果",
+        "imageSHA": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0",
+        "protectedRegions": [
+          {
+            "x": 0.2921875,
+            "y": 0.4771875,
+            "w": 0.6671875,
+            "h": 0.06444444444444444
+          },
+          {
+            "x": 0.2921875,
+            "y": 0.5907291666666666,
+            "w": 0.6671875,
+            "h": 0.06444444444444444
+          },
+          {
+            "x": 0.2921875,
+            "y": 0.6673958333333333,
+            "w": 0.0859375,
+            "h": 0.04888888888888889
+          },
+          {
+            "x": 0.2921875,
+            "y": 0.3888888888888889,
+            "w": 0.6671875,
+            "h": 0.08
+          },
+          {
+            "x": 0.2921875,
+            "y": 0.5433333333333333,
+            "w": 0.6671875,
+            "h": 0.03777777777777778
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "1ee874489d44ec778476b08fcb2a72f6798dbebc779407871ae0550667228d9c",
+          "essentialRegions": [
+            {
+              "x": 0.2921875,
+              "y": 0.4771875,
+              "w": 0.6671875,
+              "h": 0.06444444444444444
+            },
+            {
+              "x": 0.2921875,
+              "y": 0.5907291666666666,
+              "w": 0.6671875,
+              "h": 0.06444444444444444
+            },
+            {
+              "x": 0.2921875,
+              "y": 0.6673958333333333,
+              "w": 0.0859375,
+              "h": 0.04888888888888889
+            },
+            {
+              "x": 0.2921875,
+              "y": 0.3888888888888889,
+              "w": 0.6671875,
+              "h": 0.08
+            },
+            {
+              "x": 0.2921875,
+              "y": 0.5433333333333333,
+              "w": 0.6671875,
+              "h": 0.03777777777777778
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "填寫操作／用途",
+            "rect": {
+              "x": 0.2921875,
+              "y": 0.4771875,
+              "w": 0.6671875,
+              "h": 0.06444444444444444
+            },
+            "instruction": "輸入前張圖真實發生的操作。"
+          },
+          {
+            "text": "填寫實際結果",
+            "rect": {
+              "x": 0.2921875,
+              "y": 0.5907291666666666,
+              "w": 0.6671875,
+              "h": 0.06444444444444444
+            },
+            "instruction": "輸入後張圖真正顯示的結果或注意事項。"
+          },
+          {
+            "text": "確認並記住",
+            "rect": {
+              "x": 0.2921875,
+              "y": 0.6673958333333333,
+              "w": 0.0859375,
+              "h": 0.04888888888888889
+            },
+            "instruction": "核對操作與結果都正確才確認；保留本機案例。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-022:0",
+            "text": "填寫操作／用途",
+            "rect": {
+              "x": 0.2921875,
+              "y": 0.4771875,
+              "w": 0.6671875,
+              "h": 0.06444444444444444
+            }
+          },
+          {
+            "key": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-022:1",
+            "text": "填寫實際結果",
+            "rect": {
+              "x": 0.2921875,
+              "y": 0.5907291666666666,
+              "w": 0.6671875,
+              "h": 0.06444444444444444
+            }
+          },
+          {
+            "key": "b3e02c335bfcd52b53cc8ceda36b37b4a3456b858165e4474db4c231a8b303f0:ui-function-v1:sop-maker-full-desktop-formal-current-browser:sop-maker-desktop-022:2",
+            "text": "確認並記住",
+            "rect": {
+              "x": 0.2921875,
+              "y": 0.6673958333333333,
+              "w": 0.0859375,
+              "h": 0.04888888888888889
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-desktop-memory"
+      }
+    }
+  },
+  {
+    "lane": "mobile",
+    "id": "ocr-result",
+    "sha": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92",
+    "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+    "before": {
+      "sha": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92",
+      "w": 370,
+      "h": 420,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "2d7afc34-4b2f-4e97-a6dc-5b24dd0ff285",
+          "rect": {
+            "x": 0.42702702702702705,
+            "y": 0.2357142857142857,
+            "w": 0.22162162162162163,
+            "h": 0.08095238095238096
+          },
+          "text": "選擇候選",
+          "fontSize": 0.05945945945945946,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.32567567567567574,
+            "y": 0.33499999999999996,
+            "w": 0.4243243243243243,
+            "h": 0.08976190476190476,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.5378378378378379,
+                "y": 0.31666666666666665
+              },
+              {
+                "x": 0.5378378378378379,
+                "y": 0.33499999999999996
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "選擇候選",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92:ui-function-v1:sop-maker-full-mobile-formal-current-ui-artifact:sop-maker-mobile-008:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-mobile-formal-current-ui-artifact/sop-maker-mobile-008",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "按辨識截圖後向下滑，在辨識到的畫面文字選真正操作目標，例如 Apply 套用。",
+            "functionOriginal": "選擇候選",
+            "functionImageSHA": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92",
+            "functionGeometry": "{\"text\":\"選擇候選\",\"rect\":{\"x\":0.42702702702702705,\"y\":0.2357142857142857,\"w\":0.22162162162162163,\"h\":0.08095238095238096},\"label\":{\"x\":0.32567567567567574,\"y\":0.33499999999999996,\"w\":0.4243243243243243,\"h\":0.08976190476190476,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.5378378378378379,\"y\":0.31666666666666665},{\"x\":0.5378378378378379,\"y\":0.33499999999999996}]},\"fontSize\":0.05945945945945946}"
+          }
+        },
+        {
+          "id": "dac026c5-daa4-492f-83ca-9ee0e9881090",
+          "rect": {
+            "x": 0.12702702702702703,
+            "y": 0.7547619047619047,
+            "w": 0.6081081081081081,
+            "h": 0.09047619047619047
+          },
+          "text": "草稿註解",
+          "fontSize": 0.023,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.5883607142857142,
+            "w": 0.18733783783783783,
+            "h": 0.04640119047619048,
+            "delta": 0.12,
+            "safe": false
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "草稿註解",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92:ui-function-v1:sop-maker-full-mobile-formal-current-ui-artifact:sop-maker-mobile-008:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "sop-maker-full-mobile-formal-current-ui-artifact/sop-maker-mobile-008",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "確認對應的圖內註解，必要時修改。辨識候選不代表已執行操作。",
+            "functionOriginal": "草稿註解",
+            "functionImageSHA": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92",
+            "functionGeometry": "{\"text\":\"草稿註解\",\"rect\":{\"x\":0.12702702702702703,\"y\":0.7547619047619047,\"w\":0.6081081081081081,\"h\":0.09047619047619047},\"label\":{\"x\":0,\"y\":0.5883607142857142,\"w\":0.18733783783783783,\"h\":0.04640119047619048,\"delta\":0.12,\"safe\":false},\"fontSize\":0.023}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-mobile-formal-current-ui-artifact/sop-maker-mobile-008",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "辨識截圖與選取候選文字",
+        "imageSHA": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92",
+        "protectedRegions": [
+          {
+            "x": 0.42702702702702705,
+            "y": 0.2357142857142857,
+            "w": 0.22162162162162163,
+            "h": 0.08095238095238096
+          },
+          {
+            "x": 0.12702702702702703,
+            "y": 0.7547619047619047,
+            "w": 0.6081081081081081,
+            "h": 0.09047619047619047
+          },
+          {
+            "x": 0.051351351351351354,
+            "y": 0.06428571428571428,
+            "w": 0.9027027027027027,
+            "h": 0.14761904761904762
+          },
+          {
+            "x": 0.02972972972972973,
+            "y": 0.7380952380952381,
+            "w": 0.9459459459459459,
+            "h": 0.016666666666666607
+          },
+          {
+            "x": 0.02972972972972973,
+            "y": 0.8452380952380952,
+            "w": 0.9459459459459459,
+            "h": 0.12142857142857144
+          },
+          {
+            "x": 0.02972972972972973,
+            "y": 0.7547619047619047,
+            "w": 0.0972972972972973,
+            "h": 0.09047619047619049
+          },
+          {
+            "x": 0.7351351351351352,
+            "y": 0.7547619047619047,
+            "w": 0.24054054054054053,
+            "h": 0.09047619047619049
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+          "essentialRegions": [
+            {
+              "x": 0.42702702702702705,
+              "y": 0.2357142857142857,
+              "w": 0.22162162162162163,
+              "h": 0.08095238095238096
+            },
+            {
+              "x": 0.12702702702702703,
+              "y": 0.7547619047619047,
+              "w": 0.6081081081081081,
+              "h": 0.09047619047619047
+            },
+            {
+              "x": 0.051351351351351354,
+              "y": 0.06428571428571428,
+              "w": 0.9027027027027027,
+              "h": 0.14761904761904762
+            },
+            {
+              "x": 0.02972972972972973,
+              "y": 0.7380952380952381,
+              "w": 0.9459459459459459,
+              "h": 0.016666666666666607
+            },
+            {
+              "x": 0.02972972972972973,
+              "y": 0.8452380952380952,
+              "w": 0.9459459459459459,
+              "h": 0.12142857142857144
+            },
+            {
+              "x": 0.02972972972972973,
+              "y": 0.7547619047619047,
+              "w": 0.0972972972972973,
+              "h": 0.09047619047619049
+            },
+            {
+              "x": 0.7351351351351352,
+              "y": 0.7547619047619047,
+              "w": 0.24054054054054053,
+              "h": 0.09047619047619049
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "選擇候選",
+            "rect": {
+              "x": 0.42702702702702705,
+              "y": 0.2357142857142857,
+              "w": 0.22162162162162163,
+              "h": 0.08095238095238096
+            },
+            "instruction": "按辨識截圖後向下滑，在辨識到的畫面文字選真正操作目標，例如 Apply 套用。"
+          },
+          {
+            "text": "草稿註解",
+            "rect": {
+              "x": 0.12702702702702703,
+              "y": 0.7547619047619047,
+              "w": 0.6081081081081081,
+              "h": 0.09047619047619047
+            },
+            "instruction": "確認對應的圖內註解，必要時修改。辨識候選不代表已執行操作。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92:ui-function-v1:sop-maker-full-mobile-formal-current-ui-artifact:sop-maker-mobile-008:0",
+            "text": "選擇候選",
+            "rect": {
+              "x": 0.42702702702702705,
+              "y": 0.2357142857142857,
+              "w": 0.22162162162162163,
+              "h": 0.08095238095238096
+            }
+          },
+          {
+            "key": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92:ui-function-v1:sop-maker-full-mobile-formal-current-ui-artifact:sop-maker-mobile-008:1",
+            "text": "草稿註解",
+            "rect": {
+              "x": 0.12702702702702703,
+              "y": 0.7547619047619047,
+              "w": 0.6081081081081081,
+              "h": 0.09047619047619047
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-mobile-ocr"
+      }
+    },
+    "after": {
+      "sha": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92",
+      "w": 370,
+      "h": 420,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "2d7afc34-4b2f-4e97-a6dc-5b24dd0ff285",
+          "rect": {
+            "x": 0.42702702702702705,
+            "y": 0.2357142857142857,
+            "w": 0.22162162162162163,
+            "h": 0.08095238095238096
+          },
+          "text": "選擇候選",
+          "fontSize": 0.05945945945945946,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.23130952380952383,
+            "w": 0.4243243243243243,
+            "h": 0.08976190476190476,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "選擇候選",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92:ui-function-v1:sop-maker-full-mobile-formal-current-ui-artifact:sop-maker-mobile-008:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-mobile-formal-current-ui-artifact/sop-maker-mobile-008",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "按辨識截圖後向下滑，在辨識到的畫面文字選真正操作目標，例如 Apply 套用。",
+            "functionOriginal": "選擇候選",
+            "functionImageSHA": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92",
+            "functionGeometry": "{\"text\":\"選擇候選\",\"rect\":{\"x\":0.42702702702702705,\"y\":0.2357142857142857,\"w\":0.22162162162162163,\"h\":0.08095238095238096},\"label\":{\"x\":0,\"y\":0.23130952380952383,\"w\":0.4243243243243243,\"h\":0.08976190476190476,\"safe\":true,\"overlay\":true},\"fontSize\":0.05945945945945946}"
+          }
+        },
+        {
+          "id": "dac026c5-daa4-492f-83ca-9ee0e9881090",
+          "rect": {
+            "x": 0.12702702702702703,
+            "y": 0.7547619047619047,
+            "w": 0.6081081081081081,
+            "h": 0.09047619047619047
+          },
+          "text": "草稿註解",
+          "fontSize": 0.05945945945945946,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.21891891891891896,
+            "y": 0.8551904761904762,
+            "w": 0.4243243243243243,
+            "h": 0.08976190476190476,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "草稿註解",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92:ui-function-v1:sop-maker-full-mobile-formal-current-ui-artifact:sop-maker-mobile-008:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "sop-maker-full-mobile-formal-current-ui-artifact/sop-maker-mobile-008",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "確認對應的圖內註解，必要時修改。辨識候選不代表已執行操作。",
+            "functionOriginal": "草稿註解",
+            "functionImageSHA": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92",
+            "functionGeometry": "{\"text\":\"草稿註解\",\"rect\":{\"x\":0.12702702702702703,\"y\":0.7547619047619047,\"w\":0.6081081081081081,\"h\":0.09047619047619047},\"label\":{\"x\":0.21891891891891896,\"y\":0.8551904761904762,\"w\":0.4243243243243243,\"h\":0.08976190476190476,\"safe\":true,\"overlay\":true},\"fontSize\":0.05945945945945946}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-mobile-formal-current-ui-artifact/sop-maker-mobile-008",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "辨識截圖與選取候選文字",
+        "imageSHA": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92",
+        "protectedRegions": [
+          {
+            "x": 0.42702702702702705,
+            "y": 0.2357142857142857,
+            "w": 0.22162162162162163,
+            "h": 0.08095238095238096
+          },
+          {
+            "x": 0.12702702702702703,
+            "y": 0.7547619047619047,
+            "w": 0.6081081081081081,
+            "h": 0.09047619047619047
+          },
+          {
+            "x": 0.051351351351351354,
+            "y": 0.06428571428571428,
+            "w": 0.9027027027027027,
+            "h": 0.14761904761904762
+          },
+          {
+            "x": 0.021621621621621623,
+            "y": 0.6619047619047619,
+            "w": 0.2,
+            "h": 0.06190476190476191
+          },
+          {
+            "x": 0.23513513513513515,
+            "y": 0.5357142857142857,
+            "w": 0.5297297297297298,
+            "h": 0.1380952380952381
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "2a0c5ea75c40f79d85b8f86dc41532250605699c6c7d14a7bab489d6dce49633",
+          "essentialRegions": [
+            {
+              "x": 0.42702702702702705,
+              "y": 0.2357142857142857,
+              "w": 0.22162162162162163,
+              "h": 0.08095238095238096
+            },
+            {
+              "x": 0.12702702702702703,
+              "y": 0.7547619047619047,
+              "w": 0.6081081081081081,
+              "h": 0.09047619047619047
+            },
+            {
+              "x": 0.051351351351351354,
+              "y": 0.06428571428571428,
+              "w": 0.9027027027027027,
+              "h": 0.14761904761904762
+            },
+            {
+              "x": 0.021621621621621623,
+              "y": 0.6619047619047619,
+              "w": 0.2,
+              "h": 0.06190476190476191
+            },
+            {
+              "x": 0.23513513513513515,
+              "y": 0.5357142857142857,
+              "w": 0.5297297297297298,
+              "h": 0.1380952380952381
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "選擇候選",
+            "rect": {
+              "x": 0.42702702702702705,
+              "y": 0.2357142857142857,
+              "w": 0.22162162162162163,
+              "h": 0.08095238095238096
+            },
+            "instruction": "按辨識截圖後向下滑，在辨識到的畫面文字選真正操作目標，例如 Apply 套用。"
+          },
+          {
+            "text": "草稿註解",
+            "rect": {
+              "x": 0.12702702702702703,
+              "y": 0.7547619047619047,
+              "w": 0.6081081081081081,
+              "h": 0.09047619047619047
+            },
+            "instruction": "確認對應的圖內註解，必要時修改。辨識候選不代表已執行操作。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92:ui-function-v1:sop-maker-full-mobile-formal-current-ui-artifact:sop-maker-mobile-008:0",
+            "text": "選擇候選",
+            "rect": {
+              "x": 0.42702702702702705,
+              "y": 0.2357142857142857,
+              "w": 0.22162162162162163,
+              "h": 0.08095238095238096
+            }
+          },
+          {
+            "key": "bdbe1a594d6008d06b6fb6a03405b815fc3936b3dc73d63c38089fb3911a9e92:ui-function-v1:sop-maker-full-mobile-formal-current-ui-artifact:sop-maker-mobile-008:1",
+            "text": "草稿註解",
+            "rect": {
+              "x": 0.12702702702702703,
+              "y": 0.7547619047619047,
+              "w": 0.6081081081081081,
+              "h": 0.09047619047619047
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-mobile-ocr"
+      }
+    }
+  },
+  {
+    "lane": "mobile",
+    "id": "05-insert-menu",
+    "sha": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34",
+    "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+    "before": {
+      "sha": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "94c9b4af-edc7-47d9-9d94-1d67d7cad384",
+          "rect": {
+            "x": 0.09230769230769231,
+            "y": 0.5183649289099526,
+            "w": 0.24102564102564103,
+            "h": 0.052132701421800945
+          },
+          "text": "插入圖片",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.011538461538461553,
+            "y": 0.4687440758293839,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.21282051282051284,
+                "y": 0.5183649289099526
+              },
+              {
+                "x": 0.21282051282051284,
+                "y": 0.5134123222748815
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "插入圖片",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-013:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-013",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "選擇插入圖片，放入真實操作照片或截圖。",
+            "functionOriginal": "插入圖片",
+            "functionImageSHA": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34",
+            "functionGeometry": "{\"text\":\"插入圖片\",\"rect\":{\"x\":0.09230769230769231,\"y\":0.5183649289099526,\"w\":0.24102564102564103,\"h\":0.052132701421800945},\"label\":{\"x\":0.011538461538461553,\"y\":0.4687440758293839,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.21282051282051284,\"y\":0.5183649289099526},{\"x\":0.21282051282051284,\"y\":0.5134123222748815}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "d9687303-b9ec-49f4-ba3f-8627a76d63fa",
+          "rect": {
+            "x": 0.358974358974359,
+            "y": 0.5183649289099526,
+            "w": 0.24102564102564103,
+            "h": 0.052132701421800945
+          },
+          "text": "插入文字",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.42482051282051286,
+            "y": 0.4687440758293839,
+            "w": 0.3892820512820512,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "插入文字",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-013:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-013",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "若只需提醒或補充文字，選插入文字。",
+            "functionOriginal": "插入文字",
+            "functionImageSHA": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34",
+            "functionGeometry": "{\"text\":\"插入文字\",\"rect\":{\"x\":0.358974358974359,\"y\":0.5183649289099526,\"w\":0.24102564102564103,\"h\":0.052132701421800945},\"label\":{\"x\":0.42482051282051286,\"y\":0.4687440758293839,\"w\":0.3892820512820512,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-013",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "在指定處插入步驟",
+        "imageSHA": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34",
+        "protectedRegions": [
+          {
+            "x": 0.09230769230769231,
+            "y": 0.5183649289099526,
+            "w": 0.24102564102564103,
+            "h": 0.052132701421800945
+          },
+          {
+            "x": 0.358974358974359,
+            "y": 0.5183649289099526,
+            "w": 0.24102564102564103,
+            "h": 0.052132701421800945
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+          "essentialRegions": [
+            {
+              "x": 0.09230769230769231,
+              "y": 0.5183649289099526,
+              "w": 0.24102564102564103,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.358974358974359,
+              "y": 0.5183649289099526,
+              "w": 0.24102564102564103,
+              "h": 0.052132701421800945
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "插入圖片",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.5183649289099526,
+              "w": 0.24102564102564103,
+              "h": 0.052132701421800945
+            },
+            "instruction": "選擇插入圖片，放入真實操作照片或截圖。"
+          },
+          {
+            "text": "插入文字",
+            "rect": {
+              "x": 0.358974358974359,
+              "y": 0.5183649289099526,
+              "w": 0.24102564102564103,
+              "h": 0.052132701421800945
+            },
+            "instruction": "若只需提醒或補充文字，選插入文字。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-013:0",
+            "text": "插入圖片",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.5183649289099526,
+              "w": 0.24102564102564103,
+              "h": 0.052132701421800945
+            }
+          },
+          {
+            "key": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-013:1",
+            "text": "插入文字",
+            "rect": {
+              "x": 0.358974358974359,
+              "y": 0.5183649289099526,
+              "w": 0.24102564102564103,
+              "h": 0.052132701421800945
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-mobile-organize"
+      }
+    },
+    "after": {
+      "sha": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "94c9b4af-edc7-47d9-9d94-1d67d7cad384",
+          "rect": {
+            "x": 0.09230769230769231,
+            "y": 0.5183649289099526,
+            "w": 0.24102564102564103,
+            "h": 0.052132701421800945
+          },
+          "text": "插入圖片",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.011538461538461553,
+            "y": 0.5754502369668246,
+            "w": 0.4025641025641026,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.21282051282051284,
+                "y": 0.5704976303317535
+              },
+              {
+                "x": 0.21282051282051284,
+                "y": 0.5754502369668246
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "插入圖片",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-013:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-013",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "選擇插入圖片，放入真實操作照片或截圖。",
+            "functionOriginal": "插入圖片",
+            "functionImageSHA": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34",
+            "functionGeometry": "{\"text\":\"插入圖片\",\"rect\":{\"x\":0.09230769230769231,\"y\":0.5183649289099526,\"w\":0.24102564102564103,\"h\":0.052132701421800945},\"label\":{\"x\":0.011538461538461553,\"y\":0.5754502369668246,\"w\":0.4025641025641026,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.21282051282051284,\"y\":0.5704976303317535},{\"x\":0.21282051282051284,\"y\":0.5754502369668246}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "d9687303-b9ec-49f4-ba3f-8627a76d63fa",
+          "rect": {
+            "x": 0.358974358974359,
+            "y": 0.5183649289099526,
+            "w": 0.24102564102564103,
+            "h": 0.052132701421800945
+          },
+          "text": "插入文字",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.42482051282051286,
+            "y": 0.5754502369668246,
+            "w": 0.3892820512820512,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "插入文字",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-013:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-013",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "若只需提醒或補充文字，選插入文字。",
+            "functionOriginal": "插入文字",
+            "functionImageSHA": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34",
+            "functionGeometry": "{\"text\":\"插入文字\",\"rect\":{\"x\":0.358974358974359,\"y\":0.5183649289099526,\"w\":0.24102564102564103,\"h\":0.052132701421800945},\"label\":{\"x\":0.42482051282051286,\"y\":0.5754502369668246,\"w\":0.3892820512820512,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-013",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "在指定處插入步驟",
+        "imageSHA": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34",
+        "protectedRegions": [
+          {
+            "x": 0.09230769230769231,
+            "y": 0.5183649289099526,
+            "w": 0.24102564102564103,
+            "h": 0.052132701421800945
+          },
+          {
+            "x": 0.358974358974359,
+            "y": 0.5183649289099526,
+            "w": 0.24102564102564103,
+            "h": 0.052132701421800945
+          },
+          {
+            "x": 0.08717948717948718,
+            "y": 0.41706161137440756,
+            "w": 0.8205128205128205,
+            "h": 0.09360189573459715
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "22c1c43ebf7b6f3f44a0eea10d67e481d1fa67a758a3512ddeff948e529a9245",
+          "essentialRegions": [
+            {
+              "x": 0.09230769230769231,
+              "y": 0.5183649289099526,
+              "w": 0.24102564102564103,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.358974358974359,
+              "y": 0.5183649289099526,
+              "w": 0.24102564102564103,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.08717948717948718,
+              "y": 0.41706161137440756,
+              "w": 0.8205128205128205,
+              "h": 0.09360189573459715
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "插入圖片",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.5183649289099526,
+              "w": 0.24102564102564103,
+              "h": 0.052132701421800945
+            },
+            "instruction": "選擇插入圖片，放入真實操作照片或截圖。"
+          },
+          {
+            "text": "插入文字",
+            "rect": {
+              "x": 0.358974358974359,
+              "y": 0.5183649289099526,
+              "w": 0.24102564102564103,
+              "h": 0.052132701421800945
+            },
+            "instruction": "若只需提醒或補充文字，選插入文字。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-013:0",
+            "text": "插入圖片",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.5183649289099526,
+              "w": 0.24102564102564103,
+              "h": 0.052132701421800945
+            }
+          },
+          {
+            "key": "8456242341c0d6e2fd475cf7e7172cac740b751073812c938de1856076a03a34:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-013:1",
+            "text": "插入文字",
+            "rect": {
+              "x": 0.358974358974359,
+              "y": 0.5183649289099526,
+              "w": 0.24102564102564103,
+              "h": 0.052132701421800945
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-mobile-organize"
+      }
+    }
+  },
+  {
+    "lane": "mobile",
+    "id": "03-office-review",
+    "sha": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e",
+    "sourceReceiptSHA": "8b3efc79964636e5132928754a05cf907c0ad6fb480288815e7998be438f135a",
+    "before": {
+      "sha": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "03292601-a572-45d2-a9e9-ebe312603ebd",
+          "rect": {
+            "x": 0.09230769230769231,
+            "y": 0.5829383886255924,
+            "w": 0.8153846153846154,
+            "h": 0.16824644549763032
+          },
+          "text": "核對修訂內容",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24230769230769234,
+            "y": 0.7561374407582939,
+            "w": 0.5153846153846153,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "核對修訂內容",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-021:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-021",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "先閱讀修訂前後與來源是否相符。",
+            "functionOriginal": "核對修訂內容",
+            "functionImageSHA": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e",
+            "functionGeometry": "{\"text\":\"核對修訂內容\",\"rect\":{\"x\":0.09230769230769231,\"y\":0.5829383886255924,\"w\":0.8153846153846154,\"h\":0.16824644549763032},\"label\":{\"x\":0.24230769230769234,\"y\":0.7561374407582939,\"w\":0.5153846153846153,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "b37db4e9-286b-4d08-bd06-583329b0848b",
+          "rect": {
+            "x": 0.1,
+            "y": 0.5124407582938388,
+            "w": 0.3641025641025641,
+            "h": 0.052132701421800945
+          },
+          "text": "確認套用並記住",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.46281990521327016,
+            "w": 0.5717948717948718,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認套用並記住",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-021:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-021",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "核對來源相同的可確認修訂後，才按確認套用並記住；不確定就不要套用。",
+            "functionOriginal": "確認套用並記住",
+            "functionImageSHA": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e",
+            "functionGeometry": "{\"text\":\"確認套用並記住\",\"rect\":{\"x\":0.1,\"y\":0.5124407582938388,\"w\":0.3641025641025641,\"h\":0.052132701421800945},\"label\":{\"x\":0,\"y\":0.46281990521327016,\"w\":0.5717948717948718,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-021",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "核對修訂並確認學習",
+        "imageSHA": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e",
+        "protectedRegions": [
+          {
+            "x": 0.09230769230769231,
+            "y": 0.5829383886255924,
+            "w": 0.8153846153846154,
+            "h": 0.16824644549763032
+          },
+          {
+            "x": 0.1,
+            "y": 0.5124407582938388,
+            "w": 0.3641025641025641,
+            "h": 0.052132701421800945
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "8b3efc79964636e5132928754a05cf907c0ad6fb480288815e7998be438f135a",
+          "essentialRegions": [
+            {
+              "x": 0.09230769230769231,
+              "y": 0.5829383886255924,
+              "w": 0.8153846153846154,
+              "h": 0.16824644549763032
+            },
+            {
+              "x": 0.1,
+              "y": 0.5124407582938388,
+              "w": 0.3641025641025641,
+              "h": 0.052132701421800945
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "核對修訂內容",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.5829383886255924,
+              "w": 0.8153846153846154,
+              "h": 0.16824644549763032
+            },
+            "instruction": "先閱讀修訂前後與來源是否相符。"
+          },
+          {
+            "text": "確認套用並記住",
+            "rect": {
+              "x": 0.1,
+              "y": 0.5124407582938388,
+              "w": 0.3641025641025641,
+              "h": 0.052132701421800945
+            },
+            "instruction": "核對來源相同的可確認修訂後，才按確認套用並記住；不確定就不要套用。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-021:0",
+            "text": "核對修訂內容",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.5829383886255924,
+              "w": 0.8153846153846154,
+              "h": 0.16824644549763032
+            }
+          },
+          {
+            "key": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-021:1",
+            "text": "確認套用並記住",
+            "rect": {
+              "x": 0.1,
+              "y": 0.5124407582938388,
+              "w": 0.3641025641025641,
+              "h": 0.052132701421800945
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-mobile-reimport"
+      }
+    },
+    "after": {
+      "sha": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "03292601-a572-45d2-a9e9-ebe312603ebd",
+          "rect": {
+            "x": 0.09230769230769231,
+            "y": 0.5829383886255924,
+            "w": 0.8153846153846154,
+            "h": 0.16824644549763032
+          },
+          "text": "核對修訂內容",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24230769230769234,
+            "y": 0.7561374407582939,
+            "w": 0.5153846153846153,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "核對修訂內容",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-021:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "status",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-021",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "先閱讀修訂前後與來源是否相符。",
+            "functionOriginal": "核對修訂內容",
+            "functionImageSHA": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e",
+            "functionGeometry": "{\"text\":\"核對修訂內容\",\"rect\":{\"x\":0.09230769230769231,\"y\":0.5829383886255924,\"w\":0.8153846153846154,\"h\":0.16824644549763032},\"label\":{\"x\":0.24230769230769234,\"y\":0.7561374407582939,\"w\":0.5153846153846153,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "b37db4e9-286b-4d08-bd06-583329b0848b",
+          "rect": {
+            "x": 0.1,
+            "y": 0.5124407582938388,
+            "w": 0.3641025641025641,
+            "h": 0.052132701421800945
+          },
+          "text": "確認套用並記住",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0,
+            "y": 0.46281990521327016,
+            "w": 0.5717948717948718,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認套用並記住",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-021:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-021",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "核對來源相同的可確認修訂後，才按確認套用並記住；不確定就不要套用。",
+            "functionOriginal": "確認套用並記住",
+            "functionImageSHA": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e",
+            "functionGeometry": "{\"text\":\"確認套用並記住\",\"rect\":{\"x\":0.1,\"y\":0.5124407582938388,\"w\":0.3641025641025641,\"h\":0.052132701421800945},\"label\":{\"x\":0,\"y\":0.46281990521327016,\"w\":0.5717948717948718,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-021",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "核對修訂並確認學習",
+        "imageSHA": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e",
+        "protectedRegions": [
+          {
+            "x": 0.09230769230769231,
+            "y": 0.5829383886255924,
+            "w": 0.8153846153846154,
+            "h": 0.16824644549763032
+          },
+          {
+            "x": 0.1,
+            "y": 0.5124407582938388,
+            "w": 0.3641025641025641,
+            "h": 0.052132701421800945
+          },
+          {
+            "x": 0.09230769230769231,
+            "y": 0.21800947867298578,
+            "w": 0.8153846153846154,
+            "h": 0.09360189573459715
+          },
+          {
+            "x": 0.09230769230769231,
+            "y": 0.3424170616113744,
+            "w": 0.8153846153846154,
+            "h": 0.0947867298578199
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "8b3efc79964636e5132928754a05cf907c0ad6fb480288815e7998be438f135a",
+          "essentialRegions": [
+            {
+              "x": 0.09230769230769231,
+              "y": 0.5829383886255924,
+              "w": 0.8153846153846154,
+              "h": 0.16824644549763032
+            },
+            {
+              "x": 0.1,
+              "y": 0.5124407582938388,
+              "w": 0.3641025641025641,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.21800947867298578,
+              "w": 0.8153846153846154,
+              "h": 0.09360189573459715
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.3424170616113744,
+              "w": 0.8153846153846154,
+              "h": 0.0947867298578199
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "核對修訂內容",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.5829383886255924,
+              "w": 0.8153846153846154,
+              "h": 0.16824644549763032
+            },
+            "instruction": "先閱讀修訂前後與來源是否相符。"
+          },
+          {
+            "text": "確認套用並記住",
+            "rect": {
+              "x": 0.1,
+              "y": 0.5124407582938388,
+              "w": 0.3641025641025641,
+              "h": 0.052132701421800945
+            },
+            "instruction": "核對來源相同的可確認修訂後，才按確認套用並記住；不確定就不要套用。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-021:0",
+            "text": "核對修訂內容",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.5829383886255924,
+              "w": 0.8153846153846154,
+              "h": 0.16824644549763032
+            }
+          },
+          {
+            "key": "3d21f83c043869ca5c99a7679e6b139b51b13f3016095c4bc6bfa92d78f91e3e:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-021:1",
+            "text": "確認套用並記住",
+            "rect": {
+              "x": 0.1,
+              "y": 0.5124407582938388,
+              "w": 0.3641025641025641,
+              "h": 0.052132701421800945
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-mobile-reimport"
+      }
+    }
+  },
+  {
+    "lane": "mobile",
+    "id": "01-confirm-source",
+    "sha": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed",
+    "sourceReceiptSHA": "7d9529d7d9e4c8692b7a25c2c99c87581724a0c65eeb13a776c00fe3bf331359",
+    "before": {
+      "sha": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "16c75c2b-6572-4906-bfcc-5e6557fbb988",
+          "rect": {
+            "x": 0.09230769230769231,
+            "y": 0.4759700829383886,
+            "w": 0.8153846153846154,
+            "h": 0.06872037914691943
+          },
+          "text": "填寫操作／用途",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.21410256410256412,
+            "y": 0.4263492298578199,
+            "w": 0.5717948717948718,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "填寫操作／用途",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-022:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-022",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "輸入前張圖真實發生的操作。",
+            "functionOriginal": "填寫操作／用途",
+            "functionImageSHA": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed",
+            "functionGeometry": "{\"text\":\"填寫操作／用途\",\"rect\":{\"x\":0.09230769230769231,\"y\":0.4759700829383886,\"w\":0.8153846153846154,\"h\":0.06872037914691943},\"label\":{\"x\":0.21410256410256412,\"y\":0.4263492298578199,\"w\":0.5717948717948718,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "e3a7407d-79a1-41ff-9a27-42a409208f9c",
+          "rect": {
+            "x": 0.09230769230769231,
+            "y": 0.5970453199052133,
+            "w": 0.8153846153846154,
+            "h": 0.06872037914691943
+          },
+          "text": "填寫實際結果",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.24230769230769234,
+            "y": 0.5474244668246445,
+            "w": 0.5153846153846153,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.5,
+                "y": 0.5970453199052133
+              },
+              {
+                "x": 0.5,
+                "y": 0.5920927132701421
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "填寫實際結果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-022:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-022",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "輸入後張圖真正顯示的結果或注意事項。",
+            "functionOriginal": "填寫實際結果",
+            "functionImageSHA": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed",
+            "functionGeometry": "{\"text\":\"填寫實際結果\",\"rect\":{\"x\":0.09230769230769231,\"y\":0.5970453199052133,\"w\":0.8153846153846154,\"h\":0.06872037914691943},\"label\":{\"x\":0.24230769230769234,\"y\":0.5474244668246445,\"w\":0.5153846153846153,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.5,\"y\":0.5970453199052133},{\"x\":0.5,\"y\":0.5920927132701421}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "d1fa9e03-6eea-49b9-a174-bdc191139701",
+          "rect": {
+            "x": 0.09230769230769231,
+            "y": 0.6787988744075829,
+            "w": 0.28205128205128205,
+            "h": 0.052132701421800945
+          },
+          "text": "確認並記住",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.37735897435897436,
+            "y": 0.6787988744075829,
+            "w": 0.45897435897435895,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認並記住",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-022:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-022",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "核對操作與結果都正確才確認；保留本機案例。",
+            "functionOriginal": "確認並記住",
+            "functionImageSHA": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed",
+            "functionGeometry": "{\"text\":\"確認並記住\",\"rect\":{\"x\":0.09230769230769231,\"y\":0.6787988744075829,\"w\":0.28205128205128205,\"h\":0.052132701421800945},\"label\":{\"x\":0.37735897435897436,\"y\":0.6787988744075829,\"w\":0.45897435897435895,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-022",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "確認操作與實際結果",
+        "imageSHA": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed",
+        "protectedRegions": [
+          {
+            "x": 0.09230769230769231,
+            "y": 0.4759700829383886,
+            "w": 0.8153846153846154,
+            "h": 0.06872037914691943
+          },
+          {
+            "x": 0.09230769230769231,
+            "y": 0.5970453199052133,
+            "w": 0.8153846153846154,
+            "h": 0.06872037914691943
+          },
+          {
+            "x": 0.09230769230769231,
+            "y": 0.6787988744075829,
+            "w": 0.28205128205128205,
+            "h": 0.052132701421800945
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "7d9529d7d9e4c8692b7a25c2c99c87581724a0c65eeb13a776c00fe3bf331359",
+          "essentialRegions": [
+            {
+              "x": 0.09230769230769231,
+              "y": 0.4759700829383886,
+              "w": 0.8153846153846154,
+              "h": 0.06872037914691943
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.5970453199052133,
+              "w": 0.8153846153846154,
+              "h": 0.06872037914691943
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.6787988744075829,
+              "w": 0.28205128205128205,
+              "h": 0.052132701421800945
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "填寫操作／用途",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.4759700829383886,
+              "w": 0.8153846153846154,
+              "h": 0.06872037914691943
+            },
+            "instruction": "輸入前張圖真實發生的操作。"
+          },
+          {
+            "text": "填寫實際結果",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.5970453199052133,
+              "w": 0.8153846153846154,
+              "h": 0.06872037914691943
+            },
+            "instruction": "輸入後張圖真正顯示的結果或注意事項。"
+          },
+          {
+            "text": "確認並記住",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.6787988744075829,
+              "w": 0.28205128205128205,
+              "h": 0.052132701421800945
+            },
+            "instruction": "核對操作與結果都正確才確認；保留本機案例。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-022:0",
+            "text": "填寫操作／用途",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.4759700829383886,
+              "w": 0.8153846153846154,
+              "h": 0.06872037914691943
+            }
+          },
+          {
+            "key": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-022:1",
+            "text": "填寫實際結果",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.5970453199052133,
+              "w": 0.8153846153846154,
+              "h": 0.06872037914691943
+            }
+          },
+          {
+            "key": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-022:2",
+            "text": "確認並記住",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.6787988744075829,
+              "w": 0.28205128205128205,
+              "h": 0.052132701421800945
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-mobile-memory"
+      }
+    },
+    "after": {
+      "sha": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed",
+      "w": 390,
+      "h": 844,
+      "kind": "image",
+      "marks": [
+        {
+          "id": "16c75c2b-6572-4906-bfcc-5e6557fbb988",
+          "rect": {
+            "x": 0.09230769230769231,
+            "y": 0.4759700829383886,
+            "w": 0.8153846153846154,
+            "h": 0.06872037914691943
+          },
+          "text": "填寫操作／用途",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.21410256410256412,
+            "y": 0.3261418838862559,
+            "w": 0.5717948717948718,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.09230769230769231,
+                "y": 0.5103302725118484
+              },
+              {
+                "x": 0.08846153846153847,
+                "y": 0.5103302725118484
+              },
+              {
+                "x": 0.08846153846153847,
+                "y": 0.3708101303317536
+              },
+              {
+                "x": 0.21410256410256412,
+                "y": 0.3708101303317536
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "填寫操作／用途",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-022:0",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-022",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "輸入前張圖真實發生的操作。",
+            "functionOriginal": "填寫操作／用途",
+            "functionImageSHA": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed",
+            "functionGeometry": "{\"text\":\"填寫操作／用途\",\"rect\":{\"x\":0.09230769230769231,\"y\":0.4759700829383886,\"w\":0.8153846153846154,\"h\":0.06872037914691943},\"label\":{\"x\":0.21410256410256412,\"y\":0.3261418838862559,\"w\":0.5717948717948718,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.09230769230769231,\"y\":0.5103302725118484},{\"x\":0.08846153846153847,\"y\":0.5103302725118484},{\"x\":0.08846153846153847,\"y\":0.3708101303317536},{\"x\":0.21410256410256412,\"y\":0.3708101303317536}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "e3a7407d-79a1-41ff-9a27-42a409208f9c",
+          "rect": {
+            "x": 0.09230769230769231,
+            "y": 0.5970453199052133,
+            "w": 0.8153846153846154,
+            "h": 0.06872037914691943
+          },
+          "text": "填寫實際結果",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.47423076923076923,
+            "y": 0.6748889218009478,
+            "w": 0.5153846153846153,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.6909615384615384,
+                "y": 0.6657656990521327
+              },
+              {
+                "x": 0.6909615384615384,
+                "y": 0.6748889218009478
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "填寫實際結果",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-022:1",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "input",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-022",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "輸入後張圖真正顯示的結果或注意事項。",
+            "functionOriginal": "填寫實際結果",
+            "functionImageSHA": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed",
+            "functionGeometry": "{\"text\":\"填寫實際結果\",\"rect\":{\"x\":0.09230769230769231,\"y\":0.5970453199052133,\"w\":0.8153846153846154,\"h\":0.06872037914691943},\"label\":{\"x\":0.47423076923076923,\"y\":0.6748889218009478,\"w\":0.5153846153846153,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.6909615384615384,\"y\":0.6657656990521327},{\"x\":0.6909615384615384,\"y\":0.6748889218009478}]},\"fontSize\":0.05641025641025641}"
+          }
+        },
+        {
+          "id": "d1fa9e03-6eea-49b9-a174-bdc191139701",
+          "rect": {
+            "x": 0.09230769230769231,
+            "y": 0.6787988744075829,
+            "w": 0.28205128205128205,
+            "h": 0.052132701421800945
+          },
+          "text": "確認並記住",
+          "fontSize": 0.05641025641025641,
+          "autoFontSize": true,
+          "label": {
+            "x": 0.0038461538461538602,
+            "y": 0.740054798578199,
+            "w": 0.45897435897435895,
+            "h": 0.044668246445497634,
+            "safe": true,
+            "overlay": true,
+            "localRoute": [
+              {
+                "x": 0.23333333333333334,
+                "y": 0.7309315758293838
+              },
+              {
+                "x": 0.23333333333333334,
+                "y": 0.740054798578199
+              }
+            ]
+          },
+          "observed": {
+            "source": "source-scoped-ui-function",
+            "label": "確認並記住",
+            "role": "other",
+            "draft": true,
+            "autoDraftKey": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-022:2",
+            "evidence": "visible-control",
+            "confidence": 1,
+            "topicRole": "control",
+            "sourceId": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-022",
+            "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+            "functionInstruction": "核對操作與結果都正確才確認；保留本機案例。",
+            "functionOriginal": "確認並記住",
+            "functionImageSHA": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed",
+            "functionGeometry": "{\"text\":\"確認並記住\",\"rect\":{\"x\":0.09230769230769231,\"y\":0.6787988744075829,\"w\":0.28205128205128205,\"h\":0.052132701421800945},\"label\":{\"x\":0.0038461538461538602,\"y\":0.740054798578199,\"w\":0.45897435897435895,\"h\":0.044668246445497634,\"safe\":true,\"overlay\":true,\"localRoute\":[{\"x\":0.23333333333333334,\"y\":0.7309315758293838},{\"x\":0.23333333333333334,\"y\":0.740054798578199}]},\"fontSize\":0.05641025641025641}"
+          }
+        }
+      ],
+      "sourceFunction": {
+        "source": "sop-maker-full-mobile-formal-current-browser/sop-maker-mobile-022",
+        "sourceCommit": "863f124a0a20bd4d89932932a84c9115e1f352b3",
+        "title": "確認操作與實際結果",
+        "imageSHA": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed",
+        "protectedRegions": [
+          {
+            "x": 0.09230769230769231,
+            "y": 0.4759700829383886,
+            "w": 0.8153846153846154,
+            "h": 0.06872037914691943
+          },
+          {
+            "x": 0.09230769230769231,
+            "y": 0.5970453199052133,
+            "w": 0.8153846153846154,
+            "h": 0.06872037914691943
+          },
+          {
+            "x": 0.09230769230769231,
+            "y": 0.6787988744075829,
+            "w": 0.28205128205128205,
+            "h": 0.052132701421800945
+          },
+          {
+            "x": 0.09230769230769231,
+            "y": 0.3981042654028436,
+            "w": 0.8153846153846154,
+            "h": 0.07227488151658767
+          },
+          {
+            "x": 0.09230769230769231,
+            "y": 0.54739336492891,
+            "w": 0.8153846153846154,
+            "h": 0.04028436018957346
+          }
+        ],
+        "placementContext": {
+          "kind": "current-operation",
+          "sourceReceiptSHA": "7d9529d7d9e4c8692b7a25c2c99c87581724a0c65eeb13a776c00fe3bf331359",
+          "essentialRegions": [
+            {
+              "x": 0.09230769230769231,
+              "y": 0.4759700829383886,
+              "w": 0.8153846153846154,
+              "h": 0.06872037914691943
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.5970453199052133,
+              "w": 0.8153846153846154,
+              "h": 0.06872037914691943
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.6787988744075829,
+              "w": 0.28205128205128205,
+              "h": 0.052132701421800945
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.3981042654028436,
+              "w": 0.8153846153846154,
+              "h": 0.07227488151658767
+            },
+            {
+              "x": 0.09230769230769231,
+              "y": 0.54739336492891,
+              "w": 0.8153846153846154,
+              "h": 0.04028436018957346
+            }
+          ]
+        },
+        "placementTargets": [
+          {
+            "text": "填寫操作／用途",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.4759700829383886,
+              "w": 0.8153846153846154,
+              "h": 0.06872037914691943
+            },
+            "instruction": "輸入前張圖真實發生的操作。"
+          },
+          {
+            "text": "填寫實際結果",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.5970453199052133,
+              "w": 0.8153846153846154,
+              "h": 0.06872037914691943
+            },
+            "instruction": "輸入後張圖真正顯示的結果或注意事項。"
+          },
+          {
+            "text": "確認並記住",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.6787988744075829,
+              "w": 0.28205128205128205,
+              "h": 0.052132701421800945
+            },
+            "instruction": "核對操作與結果都正確才確認；保留本機案例。"
+          }
+        ],
+        "sourceDraftOwners": [
+          {
+            "key": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-022:0",
+            "text": "填寫操作／用途",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.4759700829383886,
+              "w": 0.8153846153846154,
+              "h": 0.06872037914691943
+            }
+          },
+          {
+            "key": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-022:1",
+            "text": "填寫實際結果",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.5970453199052133,
+              "w": 0.8153846153846154,
+              "h": 0.06872037914691943
+            }
+          },
+          {
+            "key": "41a112ccc739486262fb6be65a0196965af950b0ac3f0534ca34bdaa789da9ed:ui-function-v1:sop-maker-full-mobile-formal-current-browser:sop-maker-mobile-022:2",
+            "text": "確認並記住",
+            "rect": {
+              "x": 0.09230769230769231,
+              "y": 0.6787988744075829,
+              "w": 0.28205128205128205,
+              "h": 0.052132701421800945
+            }
+          }
+        ],
+        "placementRevision": "current-operation-local-v4",
+        "topicGroup": "sop-maker-mobile-memory"
+      }
+    }
+  }
+]
