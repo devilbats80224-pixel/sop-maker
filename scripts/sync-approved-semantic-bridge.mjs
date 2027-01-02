@@ -28,7 +28,20 @@ check(manifest.associationFileSHA===productPin.associationFileSHA&&manifest.posi
 const explicitApprovedSources=['Chamber'];
 const sourceRevisionSHA=H(J([manifest.assets['mozilla-native-index'].sha256,manifest.associationFileSHA,manifest.positiveIndexSHA,sourceHashes,explicitApprovedSources]));
 const outputPath=join(root,'builtin-approved-semantic-bridge.json');
-if(existsSync(outputPath)){const old=R(outputPath),{bridgeSHA,...body}=old;if(old.sourceRevisionSHA===sourceRevisionSHA&&hex(bridgeSHA)&&H(J(body))===bridgeSHA){console.log(J({status:'already-current',sourceRevisionSHA,bridgeSHA,receipt:old.receipt}));process.exit(0);}}
+if(existsSync(outputPath)){
+ const old=R(outputPath),{bridgeSHA,...body}=old;
+ if(old.sourceRevisionSHA===sourceRevisionSHA&&hex(bridgeSHA)&&H(J(body))===bridgeSHA){
+  if(old.translatorCommit===commit&&old.releaseManifestSHA===H(manifestRaw)){console.log(J({status:'already-current',sourceRevisionSHA,bridgeSHA,receipt:old.receipt}));process.exit(0);}
+  // Same exact semantic source, now a verified public commit (or manifest
+  // byte identity). Refresh provenance only: never redraft or duplicate the
+  // already validated source relationships or targets.
+  check(J(old.sourceFiles)===J(sourceHashes)&&old.nativeIndexSHA===H(indexRaw)&&old.associationFileSHA===manifest.associationFileSHA&&old.positiveIndexSHA===manifest.positiveIndexSHA,'identical source provenance');
+  const next={...body,translatorCommit:commit,releaseManifestSHA:H(manifestRaw)},nextSHA=H(J(next)),receipt={status:'approved-source-provenance-update-required',sourceRevisionSHA,bridgeSHA:nextSHA,receipt:old.receipt};
+  if(mode==='--check'){console.log(J(receipt));process.exit(2);}
+  const temporary=outputPath+'.new';writeFileSync(temporary,J({...next,bridgeSHA:nextSHA})+'\n');renameSync(temporary,outputPath);
+  console.log(J({...receipt,status:'provenance-updated',commit}));process.exit(0);
+ }
+}
 const imp=f=>import(pathToFileURL(join(repo,f)).href);const {readPublicDerivedAuthority}=await imp('scripts/public-derived-model-release.mjs'),{defaultTerms}=await imp('src/glossary.mjs'),{reviewedCorpusRelationRows}=await imp('src/verified-corpus-terms.mjs');
 process.chdir(repo);
 const authority=await readPublicDerivedAuthority(index,manifest),positive=authority.positive,pack=authority.pack,receipt=authority.receipt,targets={},pairs=[],excludedSourceHashes=new Set(),put=(s,t)=>{check(hex(s)&&typeof t==='string'&&H(t)===s,'target digest');if(targets[s]!==undefined)check(targets[s]===t,'target collision');targets[s]=t;};

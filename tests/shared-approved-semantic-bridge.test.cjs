@@ -47,3 +47,17 @@ test('legacy WxP fragment is not a current approval; exact verified RIT safety r
  A.equal(bridge.rowStatus(safe),'active');const matching=k.browse({query:'聯絡機台技術人員'}).items;
  A.ok(matching.some(r=>r.sourceId===safe.sourceId&&r.page===safe.page&&r.ordinal===safe.ordinal&&r.operationAuthority===false));
 });
+test('R9 all 26 independently current exact scopes use the shared one native source authority without fabricated operation or old heading alternate',()=>{
+ const {r9}=sourcePins;A.equal(r9.nativeIndexSHA,'a784a24c35637480a42945f9c8e506f4462d30029a4b01970c97fe6fa0b17122');A.equal(r9.proofs.length,26);A.equal(P.receipt.eligiblePairs,3800);A.equal(P.receipt.activeSourceOrigins,6604);A.equal(P.receipt.retiredTargetsOmitted,48);
+ for(const q of r9.proofs){const hit=bridge.exact(q);A.ok(hit,q.edition+':'+q.page+':'+q.sourceOrdinal);A.equal(hit.targetSHA,q.targetSHA);A.equal(hit.operationAuthority,false);A.equal(hit.automaticStore,false);for(const bad of [{...q,edition:'f'.repeat(64)},{...q,evidenceSHA:'0'.repeat(64)},{...q,page:9999},{sourceSHA:q.sourceSHA}])A.equal(bridge.exact(bad),null);}
+ A.equal(r9.proofs.filter(q=>q.semanticOnly).length,1);A.equal(r9.proofs.find(q=>q.semanticOnly).page,8);A.ok(!P.pairs.some(p=>p.ordinal===117));A.deepEqual(P.pairs.find(p=>p.ordinal===99).origins.map(o=>o.page).sort((a,b)=>a-b),[3,4,5,6,7,8,9]);
+});
+
+test('R10 Fo13 complete original three labels uses exact shared corrected source, not inactive old pair or foreign scope',()=>{
+ const {r10}=sourcePins,q=r10.proof;A.equal(P.nativeIndexSHA,r10.nativeIndexSHA);const hit=bridge.exact(q);A.ok(hit);A.equal(hit.targetSHA,q.targetSHA);A.equal(hit.target,'電源線\n訊號線\n歧管');A.equal(hit.operationAuthority,false);A.equal(hit.automaticStore,false);A.equal(q.semanticOnly,true);A.ok(!P.pairs.some(x=>x.ordinal===437));A.ok(!Object.hasOwn(P.targets,'2ed191e4250ea5e6995f8649ae9db6029e67afe72782a02f4537bcf021730b61'));for(const bad of [{...q,edition:'f'.repeat(64)},{...q,page:4},{...q,evidenceSHA:'ca6d1cfee3d40f59e3a8801ebaa4663d3aedf418d6ed69fcf1406407ff1cb08f'},{sourceSHA:q.sourceSHA}])A.equal(bridge.exact(bad),null);
+});
+test('public compact browser source pin matches actual current Maker semantic source provenance',()=>{
+ const pin=require('./fixtures/local-approved-translator-source.json');
+ A.equal(P.translatorCommit,pin.commit);A.equal(P.nativeIndexSHA,pin.nativeIndex.sha256);A.equal(P.nativeRelease,pin.releaseTag);
+ A.ok(/^[a-f0-9]{40}$/.test(pin.tree));
+});

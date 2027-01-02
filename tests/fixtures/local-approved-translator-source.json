@@ -1,12 +1,12 @@
 {
   "schema": "local-approved-translator-ci-source-v1",
   "repository": "devilbats80224-pixel/offline-manual-translator",
-  "commit": "32d6196f639d7ea140f69218b9cafa5ec5b8320a",
-  "tree": "e2cb86b38148ee11bd66957bce03c3cf4ec712a2",
-  "releaseTag": "trained-native-zh-hant-semiconductor-20270102-r8",
+  "commit": "04766f603b4bd1084b65823f2553f39a4a30f740",
+  "tree": "90b6ae3a9099ff5477cb2e52f0bc51f3102f109f",
+  "releaseTag": "trained-native-zh-hant-semiconductor-20270102-r10",
   "nativeIndex": {
-    "file": "mozilla-native-index-r8.json",
-    "bytes": 5471970,
-    "sha256": "13751d1628d0ed8e590d9598e6b3ecf2b88ba399160f67bb01d9d05e492b1a04"
+    "file": "mozilla-native-index-r10.json",
+    "bytes": 5494956,
+    "sha256": "a9be55539749877cd463ee42bc7c11bd6dbd4a2dde3884600c94a9ce96f502bf"
   }
 }
