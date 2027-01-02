@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),crypto=requ
 const M=require('../manual-pdf-draft.js'),R=require('../photo-reference.js'),C=require('../core.js'),I=require('../builtin-manual-pdf-source-drafts.json');
 const {applyPresentationGeometry,revertPresentationGeometry}=require('../scripts/apply-manual-presentation-geometry.cjs'),{hash}=require('../scripts/apply-manual-native-step-owners.cjs');
 const n=require('../scripts/manual-pdf-native-step-owner-registry.json'),f=require('../scripts/manual-current-figure-reference-registry.json'),c=require('../scripts/manual-current-cross-page-figure-references.json');
-const input=I.referenceFigureOwnershipGroups?revertPresentationGeometry(I):I,overlay=applyPresentationGeometry(input,n,f,c),catalog=M.readCatalog(overlay,R.digestText);
+const input=I.referenceFigureOwnershipGroups?revertPresentationGeometry(I):I,overlay=applyPresentationGeometry(input,n,f,c,require('../builtin-manual-procedure-context-reference-pack.json')),catalog=M.readCatalog(overlay,R.digestText);
 const raw=id=>overlay.documents.find(d=>d.id===id);
 const page=(id,p)=>catalog.page(raw(id),p),draft=(id,p)=>M.pageDraft(p,page(id,p));
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');

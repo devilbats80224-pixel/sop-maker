@@ -1,7 +1,7 @@
 // Source-only presentation overlay. No OCR, rendering, translation or new operation authority.
 const fs=require('node:fs'),{applyNativeStepOwners,revertNativeStepOwners,hash}=require('./apply-manual-native-step-owners.cjs');
 const figure=require('../manual-figure-source-registry.js'),cross=require('../manual-cross-page-figure-source-registry.js');
-function applyPresentationGeometry(base,native,figures,crossFigures){
+function applyPresentationGeometry(base,native,figures,crossFigures,procedureContext){
  const out=applyNativeStepOwners(base,native);
  const matched=new Set(),matchedCross=new Set();
  for(const d of out.documents){
@@ -12,7 +12,7 @@ function applyPresentationGeometry(base,native,figures,crossFigures){
   for(const g of cross.resolve(crossFigures,d,hash))matchedCross.add(g.evidenceSHA);
  }
  if(matched.size!==figures.groups.length||matchedCross.size!==crossFigures.groups.length)throw Error('exact figure source scope changed');
- out.referenceFigureOwnershipGroups={schema:'manual-source-figure-overlay-v1',sourceOnly:true,operationAuthority:false,automaticStore:false,previousCanonicalSHA:hash(out),figureRegistrySHA:hash(figures),crossRegistrySHA:hash(crossFigures),figures,crossFigures};
+ out.referenceFigureOwnershipGroups={schema:'manual-source-figure-overlay-v1',sourceOnly:true,operationAuthority:false,automaticStore:false,previousCanonicalSHA:hash(out),figureRegistrySHA:hash(figures),crossRegistrySHA:hash(crossFigures),figures,crossFigures,...(procedureContext?{procedureContext,procedureContextSHA:hash(procedureContext)}:{})};
  return out;
 }
 function revertPresentationGeometry(input){
@@ -24,7 +24,7 @@ function revertPresentationGeometry(input){
 }
 module.exports={applyPresentationGeometry,revertPresentationGeometry};
 if(require.main===module){
- const [src,native,figures,cross,out]=process.argv.slice(2);
+ const [src,native,figures,cross,out,context]=process.argv.slice(2);
  if(!src||!native||!figures||!cross||!out||out===src)throw Error('usage source native figures cross output');
- const read=p=>JSON.parse(fs.readFileSync(p));const base=read(src),result=applyPresentationGeometry(base,read(native),read(figures),read(cross));if(hash(revertPresentationGeometry(result))!==hash(base))throw Error('source roundtrip changed');fs.writeFileSync(out,JSON.stringify(result)+'\n',{flag:'wx'});console.log(JSON.stringify({prior:hash(base),current:hash(result),figure:result.referenceFigureOwnershipGroups.figureRegistrySHA,cross:result.referenceFigureOwnershipGroups.crossRegistrySHA}));
+ const read=p=>JSON.parse(fs.readFileSync(p));const base=read(src),result=applyPresentationGeometry(base,read(native),read(figures),read(cross),context?read(context):undefined);if(hash(revertPresentationGeometry(result))!==hash(base))throw Error('source roundtrip changed');fs.writeFileSync(out,JSON.stringify(result)+'\n',{flag:'wx'});console.log(JSON.stringify({prior:hash(base),current:hash(result),figure:result.referenceFigureOwnershipGroups.figureRegistrySHA,cross:result.referenceFigureOwnershipGroups.crossRegistrySHA}));
 }
