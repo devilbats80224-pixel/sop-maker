@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test'),A=require('node:assert/strict'),H=x=>require('node:crypto').createHash('sha256').update(x).digest('hex'),cat=require('../builtin-manual-pdf-source-drafts.json'),R=require('../scripts/manual-current-cross-page-figure-references.json'),M=require('../manual-cross-page-figure-source-registry.js'),D=require('../scripts/derive-all-explicit-current-figure-references.cjs');
 const doc=id=>structuredClone(cat.documents.find(x=>x.id===id));
-test('current native figure referrals exact lists, ranges and no caption-only or unrelated text',()=>{A.deepEqual(D.refs('See Figs. 8–10 and 13'),['8','10','13','9']);A.deepEqual(D.refs('Fig 2: caption'),[]);A.deepEqual(D.refs('place about 8 to 10'),[]);});
+test('current native figure referrals exact lists, ranges and no caption-only or unrelated text',()=>{A.deepEqual(D.refs('See Figs. 8–10 and 13'),['8','9','10','13']);A.deepEqual(D.refs('Fig 2: caption'),[]);A.deepEqual(D.refs('place about 8 to 10'),[]);});
 test('all 364 current source pages: admitted exact figures, unresolved explicit references are held and no neighbor photo is substituted',()=>{
  const d=doc('foamtec-29'),r=M.resolve(R,d,H),q=M.resolveActionOwners(R,d,H,r);
  const find=(p,n)=>q.find(x=>x.page===p&&x.number===n);

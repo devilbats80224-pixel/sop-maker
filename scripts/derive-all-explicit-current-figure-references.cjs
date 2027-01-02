@@ -3,20 +3,20 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const H=x=>crypto.createHash('sha256').update(x).digest('hex'), read=x=>JSON.parse(fs.readFileSync(x)), hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
-const ref=/\b(?:see|refer\s+to|shown\s+in)\s+(?:the\s+)?fig(?:ure)?s?\.?\s*(\d+[a-z]?(?:\s*(?:,|&|and|[-–—]|to)\s*\d+[a-z]?)*)/gi;
-function refs(s){
- const out=new Set();
- for(const m of s.matchAll(ref)){
-  const x=m[1].toLowerCase(),tokens=x.match(/\d+[a-z]?/g)||[];
-  // Expand an exact numeric range (including mixed lists), never invent a
-  // letter suffix or infer a figure from visual proximity.
-  for(const t of tokens)out.add(t);
-  for(const r of x.matchAll(/\b(\d+)\s*(?:[-–—]|\bto\b)\s*(\d+)\b/g)){
-   const a=+r[1],b=+r[2];if(b<a)return [];for(let n=a;n<=b;n++)out.add(String(n));
-  }
+const figList=String.raw`\d+[a-z]?(?:\s*(?:,|&|and|[-–—]|to|\.\s+)\s*\d+[a-z]?)*`;
+const seenRef=new RegExp(String.raw`\b(?:see|refer\s+to|shown\s+in)\s+(?:the\s+)?fig(?:ure)?s?\.?\s*(${figList})(?![a-z0-9]|\.\d|\s*(?:[-–—]|to)\s*[a-z0-9])`,'gi');
+const bracketRef=new RegExp(String.raw`\(\s*fig(?:ure)?s?\.?\s*(${figList})\s*\)`,'gi');
+function parseList(value){
+ const tokens=[...value.toLowerCase().matchAll(/\d+[a-z]?|[-–—]|\bto\b/g)].map(x=>x[0]),out=[];
+ for(let i=0;i<tokens.length;i++){
+  const t=tokens[i];if(!/^\d+[a-z]?$/.test(t))return [];
+  if(i+2<tokens.length&&/^(?:[-–—]|to)$/.test(tokens[i+1])){const e=tokens[i+2];if(!/^\d+$/.test(t)||!/^\d+$/.test(e)||+e<+t||!Number.isSafeInteger(+t)||!Number.isSafeInteger(+e))return [];for(let n=+t;n<=+e;n++)out.push(String(n));i+=2;}
+  else out.push(t);
  }
- return [...out];
+ return [...new Set(out)];
 }
+function refs(s){return [...new Set([...s.matchAll(seenRef),...s.matchAll(bracketRef)].sort((a,b)=>a.index-b.index).flatMap(m=>parseList(m[1])))];}
+function parentheticalRefs(s){return [...new Set([...s.matchAll(bracketRef)].flatMap(m=>parseList(m[1])))];}
 const union=rs=>{const l=Math.min(...rs.map(r=>r[0])),t=Math.min(...rs.map(r=>r[1])),rr=Math.max(...rs.map(r=>r[0]+r[2])),b=Math.max(...rs.map(r=>r[1]+r[3]));return [l,t,rr-l,b-t];};
 const overlap=(a,b)=>Math.max(a[0],b[0])<Math.min(a[0]+a[2],b[0]+b[2])&&Math.max(a[1],b[1])<Math.min(a[1]+a[3],b[1]+b[3]);
 function rect(box,v){const [x,y,r,b]=box,m=v.transform,q=[[x,y],[r,y],[x,b],[r,b]].map(([u,z])=>[(m[0]*u+m[2]*z+m[4])/v.width,(m[1]*u+m[3]*z+m[5])/v.height]);const l=Math.min(...q.map(x=>x[0])),t=Math.min(...q.map(x=>x[1])),rr=Math.max(...q.map(x=>x[0])),bb=Math.max(...q.map(x=>x[1]));return l>=0&&t>=0&&rr<=1&&bb<=1&&rr>l&&bb>t?[l,t,rr-l,bb-t]:null;}
@@ -76,7 +76,7 @@ function derive({catalog,index,observations,packs,assetMaps,selected,actualDir,p
    const actionRows=owner.rows.map(i=>p.rows.find(r=>r.ordinal===i)).filter(r=>r&&exact(r,n.units[r.ordinal])&&!r.caption&&r.stepOwnerSHA===owner.ownerSourceSHA&&refs(n.units[r.ordinal].orig).length);
    if(!actionRows.length)continue;stats.explicitOwners++;
    const required=[...new Set(actionRows.flatMap(r=>refs(n.units[r.ordinal].orig)))],marker=p.rows.find(r=>r.sourceSHA===owner.ownerSourceSHA&&owner.rows.includes(r.ordinal));
-   const actionBoxes=[marker,...actionRows].filter(Boolean).flatMap(r=>n.units[r.ordinal].boxes.map(b=>!b.noOverlay&&rect([b.x,b.y,b.x+b.w,b.y+b.h],n.view)));
+   const actionBoxes=[marker,actionRows[0]].filter(Boolean).flatMap(r=>n.units[r.ordinal].boxes.map(b=>!b.noOverlay&&rect([b.x,b.y,b.x+b.w,b.y+b.h],n.view)));
    const actionRect=actionBoxes.length&&actionBoxes.every(Boolean)?union(actionBoxes):null;
    const register=state=>{if(!actionRect||!marker||!exact(marker,n.units[marker.ordinal]))return;const body={sourceId:d.id,edition:d.sourceSHA,page:p.page,nativeSourceSHA:p.nativeSourceSHA,ownerSourceSHA:owner.ownerSourceSHA,number:owner.number,marker:pin(marker),actions:actionRows.map(pin),figures:required,actionRect,state,sourceOnly:true,operationAuthority:false};actionOwners.push({...body,evidenceSHA:H(JSON.stringify(body))});};
    const bound=priorLocal.groups.some(g=>g.edition===d.sourceSHA&&g.page===p.page&&g.ownerSourceSHA===owner.ownerSourceSHA&&required.every(f=>g.figures.some(x=>x.figure===f)))||required.every(f=>old.some(g=>g.edition===d.sourceSHA&&g.number===f&&g.actions.some(x=>x.page===p.page&&x.ownerSourceSHA===owner.ownerSourceSHA)));
@@ -99,7 +99,7 @@ function derive({catalog,index,observations,packs,assetMaps,selected,actualDir,p
  }
  return {registry:{...priorCross,groups:groups.filter(g=>g.kind!=='explicit-original-figure'||g.actions.length).map(g=>{const {evidenceSHA,...body}=g;return {...body,evidenceSHA:H(JSON.stringify(body))};}),actionOwners},stats};
 }
-module.exports={refs,derive};
+module.exports={refs,parentheticalRefs,parseList,derive};
 if(require.main===module){
  const [evidence,manifestPath,actualDir,out,receipt]=process.argv.slice(2),root=path.join(__dirname,'..'),manifest=read(manifestPath),files=fs.readdirSync(evidence,{recursive:true});
  const readAll=s=>files.filter(f=>f.endsWith(s)).flatMap(f=>{const p=read(path.join(evidence,f));return Array.isArray(p)?p:[];});
