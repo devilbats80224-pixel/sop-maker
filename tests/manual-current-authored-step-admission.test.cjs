@@ -13,13 +13,13 @@ test('actual TEL Lithius source p3 Step2 independently reviewed same native base
 test('actual Fo25 p3 admitted Step4, and source body crop never sweeps in prior/subsequent figure caption',()=>{
  const before=C.readCatalog(I,R.digestText),old=get('foamtec-25',3,before);assert.equal(old.procedures.some(g=>g.number===4),false);
  const cat=catalog(),d=get('foamtec-25',3,cat),p=cat.page(I.documents.find(x=>x.id==='foamtec-25'),3),g=d.procedures.find(g=>g.number===4);
- assert.ok(g?.mark&&!g.held);assert.equal(g.mark.text,p.rows.find(r=>r.ordinal===5).translation);const local=p.procedures.find(q=>q.number===4);assert.deepEqual(local.rows,[4,5]);
+ assert.ok(g?.mark&&g.held);assert.match(g.note,/原文指向圖.*尚未完整核對/);assert.equal(g.mark.text,p.rows.find(r=>r.ordinal===5).translation);const local=p.procedures.find(q=>q.number===4);assert.deepEqual(local.rows,[4,5]);
  assert.deepEqual(g.rect,A.scopes.find(s=>s.sourceId==='foamtec-25'&&s.page===3).groups.find(x=>x.number===4).rect);assert.equal(g.photos.length,0);
 });
 test('all exact current authored source groups use verified row identity, complete body and no operation authority; source untouched',()=>{
  const before=JSON.stringify(I),cat=catalog();
  for(const s of A.scopes){const d=I.documents.find(q=>q.sourceSHA===s.edition),p=cat.page(d,s.page),v=C.pageDraft(s.page,p);
-  for(const g of s.groups){const a=v.procedures.find(q=>q.ownerSourceSHA===g.ownerSourceSHA),detail=p.rows.find(r=>r.ordinal===g.detail.ordinal);assert.ok(a?.mark);assert.ok(p.procedures.find(q=>q.ownerSourceSHA===g.ownerSourceSHA)?.authoredComplete);assert.equal(a.held,p.explicitFigureOwners?.get(g.ownerSourceSHA)?.state==='held');assert.equal(a.mark.detailSourceSHA,detail.sourceSHA);assert.equal(a.mark.text,g.sourceRole==='printed-numbered-imperative'?g.members.map(m=>p.rows.find(r=>r.ordinal===m.ordinal)).filter(r=>r.route!=='accepted-linked-source-member').map(r=>r.translation).join('\n'):detail.translation);assert.equal(g.operationAuthority,false);assert.equal(g.sourceOnly,true);}
+  for(const g of s.groups){const a=v.procedures.find(q=>q.ownerSourceSHA===g.ownerSourceSHA),detail=p.rows.find(r=>r.ordinal===g.detail.ordinal);assert.ok(a?.mark);assert.ok(p.procedures.find(q=>q.ownerSourceSHA===g.ownerSourceSHA)?.authoredComplete);if(p.explicitFigureOwners?.get(g.ownerSourceSHA)?.state==='held')assert.ok(a.held);if(a.held)assert.match(a.note,/原文指向圖.*尚未完整核對/);assert.equal(a.mark.detailSourceSHA,detail.sourceSHA);assert.equal(a.mark.text,g.sourceRole==='printed-numbered-imperative'?g.members.map(m=>p.rows.find(r=>r.ordinal===m.ordinal)).filter(r=>r.route!=='accepted-linked-source-member').map(r=>r.translation).join('\n'):detail.translation);assert.equal(g.operationAuthority,false);assert.equal(g.sourceOnly,true);}
  }
  assert.equal(JSON.stringify(I),before);
  assert.equal(A.operationAuthority,false);assert.equal(A.automaticStore,false);

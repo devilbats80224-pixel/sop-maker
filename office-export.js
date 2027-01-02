@@ -5,6 +5,20 @@
  const xml=t=>String(t??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
  const md=t=>String(t??'').replace(/[\\`*_{}\[\]<>()#!|]/g,'\\$&');
  const b64=data=>data.slice(data.indexOf(',')+1);
+ // Readability is a measured tradeoff, not a fixed width/size rule. For the
+ // same number of physical continuation pages, compare the text wrapping and
+ // every individual source image's attainable fitted area. Maximizing only
+ // the sum of image areas used to produce narrow, awkward caption columns.
+ function chooseSourceLayout(candidates,procedure){
+  const original=(a,b)=>a.continuations.length-b.continuations.length||a.overflow-b.overflow||b.area-a.area;
+  if(!procedure||candidates.length<2||!candidates.some(c=>c.placed.length&&c.rows.length))return [...candidates].sort(original)[0];
+  const continuations=Math.min(...candidates.map(c=>c.continuations.length)),pool=candidates.filter(c=>c.continuations.length===continuations),count=c=>c.rows.length+c.continuations.reduce((n,p)=>n+p.rows.length,0);
+  const minRows=Math.min(...pool.map(count)),best=new Map();
+  for(const c of pool)for(const p of c.placed){const id=p.q.id;best.set(id,Math.max(best.get(id)||0,p.f.w*p.f.h));}
+  const balance=c=>Math.min(minRows?minRows/Math.max(minRows,count(c)):1,...c.placed.map(p=>p.f.w*p.f.h/(best.get(p.q.id)||1)));
+  return [...pool].sort((a,b)=>balance(b)-balance(a)||original(a,b))[0];
+ }
+
  function sourceNoteMarkdown(s,C){
   const t=C.sourceReferenceTable?.(s);if(!t)return s.note?[md(s.note),'']:[];
   const cell=x=>md(x).replace(/\|/g,'\\|').replace(/\n/g,'<br>');
@@ -296,7 +310,7 @@
     for(let tw=em*10;tw<=total.w-gap-em*12;tw+=em){const iw=total.w-gap-tw;candidate({x:total.x,y:total.y,w:iw,h:total.h},{x:total.x+iw+gap,y:total.y,w:tw,h:total.h});}
     for(let th=em*2.7;th<=total.h-gap-em*5;th+=em){const ih=total.h-gap-th;candidate({x:total.x,y:total.y,w:total.w,h:ih},{x:total.x,y:total.y+ih+gap,w:total.w,h:th});}
    }
-   const chosen=candidates.sort((a,b)=>a.continuations.length-b.continuations.length||a.overflow-b.overflow||b.area-a.area)[0],slide=ppt.addSlide();addHeader(slide,e.title);
+   const chosen=chooseSourceLayout(candidates,s.sourceManual.kind==='procedure'),slide=ppt.addSlide();addHeader(slide,e.title);
    for(const p of chosen.placed){slide.addImage({data:p.im.data,x:p.x,y:p.y,w:p.f.w,h:p.f.h});nativeMarks(ppt,slide,p.q,C,p.x,p.y,p.f,fontFace,null,undefined,undefined,true);if(p.q.sourceManual?.kind==='procedure-photo')slide.addText(p.q.title,{x:p.x,y:p.captionY,w:p.f.w,h:.2,fontFace,fontSize:12,color:'172B40',align:'center',margin:0});}
    if(chosen.rows.length)sourceText(slide,chosen.rows,chosen.textBox,s.sourceManual.kind==='procedure',chosen.pitch);
    for(const p of chosen.continuations){const next=ppt.addSlide();addHeader(next,e.title+'（續）');sourceText(next,p.rows,total,s.sourceManual.kind==='procedure',p.pitch);}
@@ -365,5 +379,5 @@
   if(!pages.length){const slide=ppt.addSlide();slide.addText(doc.title,{x:.6,y:2,w:12,h:2,fontFace,fontSize:24});}
   return uniqueSlideObjects(new Uint8Array(await ppt.write({outputType:'arraybuffer'})),Zip);
  }
- const api={formats,generate,entries,groups,render,uniqueSlideObjects};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopOffice=api;
+ const api={formats,generate,entries,groups,render,uniqueSlideObjects,chooseSourceLayout};if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.SopOffice=api;
 })(globalThis);

@@ -25,6 +25,6 @@ test('source NOTE photos are distinct from actual action and exact original phot
 });
 test('forged asset position, incomplete source set, altered current action and wrong source scope held by exact extension',()=>{
  for(const change of [e=>{const g=e.groups.find(x=>x.number==='16–19');g.assets.reverse();resign(g);},e=>{const g=e.groups.find(x=>x.number==='16–19');g.assets.pop();resign(g);},e=>{const g=e.groups.find(x=>x.number==='16–19');g.actions[0].action.targetSHA='0'.repeat(64);resign(g);},e=>{e.scopes[0].ownerSourceSHA='0'.repeat(64);}]){
-  const bad=structuredClone(E);change(bad);resign(bad);A.throws(()=>M.readCatalog({...C,referencePrintedFigureExtension:bad},H),/原廠明示圖號來源證據/);
+  const bad=structuredClone(E);change(bad);resign(bad);const {referenceCurrent374CommonSourceExtension,...prior}=C;A.throws(()=>M.readCatalog({...prior,referencePrintedFigureExtension:bad},H),/原廠明示圖號來源證據/);
  }
 });

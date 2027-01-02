@@ -22,7 +22,7 @@ test('exact 51 source identities, 384 ordered pages, target-only independently a
  assert.equal(I.documents.reduce((n,d)=>n+d.pages.reduce((m,p)=>m+p.rows.filter(r=>r.step!==undefined).length,0),0),792+(I.referenceProjectionFollowups||[]).reduce((a,x)=>a+x.scopes.reduce((n,v)=>n+(v.addedStepCount??v.newSourceSteps.length),0),0));
  for(const d of I.documents){const source=P.sourceIndex.docs.find(q=>q.sourceId===d.id);assert.equal(source.sourceSHA,d.sourceSHA);assert.equal(source.sourceBytes,d.bytes);assert.equal(source.pageCount,d.pages.length);assert.ok(catalog.lookup(d.sourceSHA,d.bytes,d.pages.length));assert.equal(catalog.lookup(d.sourceSHA,d.bytes+1,d.pages.length),null);for(const p of d.pages){
   assert.equal(source.pages[p.page-1].nativeSourceSHA,p.nativeSourceSHA);const draft=M.pageDraft(p.page,catalog.page(d,p.page));
-  assert.ok(draft.note.includes('非現場操作／完成證明'));assert.equal(draft.held,p.heldCount>0);for(const r of p.rows)assert.equal(sha(I.targets[r.targetSHA]),r.targetSHA);
+  assert.ok(draft.note.includes('非現場操作／完成證明'));const verified=catalog.page(d,p.page);assert.equal(draft.held,verified.heldCount>0);if(verified.heldCount!==p.heldCount){assert.equal(d.id,'tel-unity-drm');assert.equal(p.page,1);assert.equal(p.heldCount,2);assert.equal(verified.heldCount,0);assert.equal(verified.rows.length,p.sourceCount);}for(const r of p.rows)assert.equal(sha(I.targets[r.targetSHA]),r.targetSHA);
  }}
  assert.equal(catalog.lookup('a'.repeat(64),known.bytes,known.pages.length),null);
  const unknown=M.pageDraft(1,null,'Source only');assert.equal(unknown.held,true);assert.deepEqual(unknown.marks,[]);assert.ok(unknown.note.includes('Source only'));

@@ -39,7 +39,7 @@ test('original cross-page Figure3 is stored once, downstream exact source action
  M.addToDocument(doc,{pages:[source,original]},C);
  assert.equal(doc.steps.filter(s=>s.kind!=='text'&&s.sha===figureSHA).length,1);
  assert.ok(doc.steps.filter(s=>s.sourceManual?.kind==='procedure-photo'&&s.title==='原廠圖 3').length>=3);
- assert.ok(doc.steps.some(s=>s.kind==='text'&&s.title==='原廠圖 3'&&s.note.includes('原圖與已加入來源完全相同')));
+ const sourceAsset=doc.steps.find(s=>s.kind!=='text'&&s.sha===figureSHA);assert.ok(doc.steps.some(s=>s.kind==='text'&&s.title==='原廠圖 3'&&s.sourceManual?.visualReference?.assetStepId===sourceAsset.id&&doc.steps.some(body=>body.id===s.sourceManual.visualReference.procedureStepId&&body.sourceManual?.kind==='procedure')));assert.ok(!doc.steps.some(s=>s.note?.includes('原圖與已加入來源完全相同；見 原廠圖 3')));
  const missing=C.fresh();M.addToDocument(missing,{pages:[source]},C);
  assert.ok(missing.steps.some(s=>s.sourceManual?.kind==='procedure'&&s.note.includes('來源第 5 頁未加入')));
 });
