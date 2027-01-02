@@ -65,7 +65,8 @@
    const ref=m=>{const r=rows.get(m?.ordinal);if(!r||r.sourceSHA!==m.sourceSHA||r.targetSHA!==m.targetSHA||r.evidenceSHA!==m.evidenceSHA)fail();return r;};
    for(const g of scope.groups){
     const marker=ref(g.marker),detail=ref(g.detail),old=p.procedures.find(x=>x.ownerSourceSHA===g.ownerSourceSHA);
-    if(g.sourceOnly!==true||g.operationAuthority!==false||g.sourceRole!=='indexed-source-step'||!validNumber(g.number)||g.ownerSourceSHA!==marker.sourceSHA||marker.step!==g.number||marker.stepRole!==g.sourceRole||detail===marker||detail.route==='accepted-linked-source-member'||detail.caption||['heading-reference','condition-reference'].includes(detail.priorReviewedTarget?.role)||!same(old??null,g.previousOwner)||old?.heldCount||owners.has(g.ownerSourceSHA)||!validRect(g.rect)||!validRect(g.markerRect)||!validRect(g.bodyRect)||!contains(g.rect,g.markerRect)||!contains(g.rect,g.bodyRect)||g.bodyRect[0]<g.markerRect[0]+g.markerRect[2]-Number.EPSILON||!Array.isArray(g.members)||g.members.length<2||g.members[0].ordinal!==marker.ordinal||g.members[1].ordinal!==detail.ordinal)fail();
+    const inline=g.sourceRole==='printed-numbered-imperative',indexed=g.sourceRole==='indexed-source-step',pin=p.sourceSteps.find(x=>x.sourceSHA===marker.sourceSHA);
+    if(g.sourceOnly!==true||g.operationAuthority!==false||!indexed&&!inline||!validNumber(g.number)||g.ownerSourceSHA!==marker.sourceSHA||indexed&&(marker.step!==g.number||marker.stepRole!==g.sourceRole||detail===marker)||inline&&(detail!==marker||pin&&(pin.number!==g.number||pin.role!==g.sourceRole)||marker.step!==undefined&&(marker.step!==g.number||marker.stepRole!==g.sourceRole))||detail.route==='accepted-linked-source-member'||detail.caption||['heading-reference','condition-reference'].includes(detail.priorReviewedTarget?.role)||!same(old??null,g.previousOwner)||old?.heldCount||owners.has(g.ownerSourceSHA)||!validRect(g.rect)||!validRect(g.markerRect)||!validRect(g.bodyRect)||!contains(g.rect,g.markerRect)||!contains(g.rect,g.bodyRect)||indexed&&g.bodyRect[0]<g.markerRect[0]+g.markerRect[2]-Number.EPSILON||!Array.isArray(g.members)||g.members.length<(indexed?2:1)||g.members[0].ordinal!==marker.ordinal||indexed&&g.members[1].ordinal!==detail.ordinal)fail();
     const members=g.members.map(ref),ord=new Set(members.map(r=>r.ordinal));
     if(ord.size!==members.length||members.some(r=>assigned.has(r.ordinal)||r.ordinal!==marker.ordinal&&r.step!==undefined||r.route==='accepted-linked-source-member'&&!ord.has(r.linkedOwnerOrdinal)||r.sourceGroup&&!r.sourceGroup.memberOrdinals.every(i=>ord.has(i))||p.procedures.some(q=>q.ownerSourceSHA!==g.ownerSourceSHA&&q.rows.includes(r.ordinal))))fail();
     for(const r of members)assigned.add(r.ordinal);owners.add(g.ownerSourceSHA);
@@ -74,19 +75,19 @@
   }
   return {...validated,page:(doc,page)=>{
    const p=validated.page(doc,page),scope=scopes.get(doc?.sourceSHA+':'+page);if(!p||!scope)return p;
-   const rows=p.rows.map(r=>({...r})),by=new Map(rows.map(r=>[r.ordinal,r])),procedures=[...p.procedures];
+   const rows=p.rows.map(r=>({...r})),by=new Map(rows.map(r=>[r.ordinal,r])),procedures=[...p.procedures],sourceSteps=[...p.sourceSteps];
    for(const g of scope.groups){
     const i=procedures.findIndex(q=>q.ownerSourceSHA===g.ownerSourceSHA),prior=i<0?null:procedures[i];
     for(const r of rows)if(r.stepOwnerSHA===g.ownerSourceSHA){delete r.stepOwner;delete r.stepOwnerSHA;}
     for(const m of g.members){const r=by.get(m.ordinal);r.stepOwner=g.number;r.stepOwnerSHA=g.ownerSourceSHA;}
-    const marker=by.get(g.marker.ordinal);marker.rect=g.rect;
-    const group={number:g.number,sourceRole:g.sourceRole,ownerSourceSHA:g.ownerSourceSHA,rows:g.members.map(m=>m.ordinal),heldCount:0,rect:g.rect,photos:prior?.photos||[],sourceNativeOwnerProofSHA:scope.proofSHA,authoredDetailOrdinal:g.detail.ordinal,authoredComplete:true};
+    const marker=by.get(g.marker.ordinal);marker.rect=g.rect;marker.step=g.number;marker.stepRole=g.sourceRole;if(!sourceSteps.some(s=>s.sourceSHA===g.ownerSourceSHA))sourceSteps.push({number:g.number,sourceSHA:g.ownerSourceSHA,role:g.sourceRole});
+    const group={number:g.number,sourceRole:g.sourceRole,ownerSourceSHA:g.ownerSourceSHA,rows:g.members.map(m=>m.ordinal),heldCount:0,rect:g.rect,photos:prior?.photos||[],sourceNativeOwnerProofSHA:scope.proofSHA,authoredDetailOrdinal:g.detail.ordinal,authoredComplete:true,authoredBodyOrdinals:g.sourceRole==='printed-numbered-imperative'?g.members.map(m=>m.ordinal):[g.detail.ordinal]};
     if(i<0)procedures.push(group);else procedures[i]=group;
    }
    // Use actual marker source order; preserve source section/step identities.
-   const order=new Map(p.sourceSteps.map((s,i)=>[s.sourceSHA,i]));
+   const sourceOrder=new Map(rows.map(r=>[r.sourceSHA,r.ordinal]));sourceSteps.sort((a,b)=>sourceOrder.get(a.sourceSHA)-sourceOrder.get(b.sourceSHA));const order=new Map(sourceSteps.map((s,i)=>[s.sourceSHA,i]));
    procedures.sort((a,b)=>order.get(a.ownerSourceSHA)-order.get(b.ownerSourceSHA));
-   return {...p,rows,procedures};
+   return {...p,rows,procedures,sourceSteps,sourceStepNumbers:sourceSteps.map(s=>s.number)};
   }};
  }
  function readCatalog(data,digest){
@@ -261,6 +262,7 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
   const procedures=known.procedures.map((group,i)=>{
    const explicitFigure=known.explicitFigureOwners?.get(group.ownerSourceSHA),figureProof=known.figureProjection?.figureFor(group.ownerSourceSHA),captionOrdinals=known.figureProjection?.captionOrdinals,contextProof=known.procedureContext?.groups.get(group.ownerSourceSHA),withdrawn=known.procedureContext?.withdraw.get(group.ownerSourceSHA), members=group.rows.map(n=>known.rows.find(r=>r.ordinal===n)).filter(r=>r&&r.route!=='accepted-linked-source-member'&&!captionOrdinals?.has(r.ordinal)&&!withdrawn?.has(r.ordinal)),baseMark=marks.find(r=>r.sourceSHA===group.ownerSourceSHA),detail=members.find(r=>r.sourceSHA===baseMark?.detailSourceSHA&&r.targetSHA===baseMark?.detailTargetSHA);
    let mark=baseMark,selected=detail&&!bareStep(detail.translation)?[detail]:[];
+   if(group.authoredComplete&&selected.length)selected=members.filter(r=>group.authoredBodyOrdinals.includes(r.ordinal));
    const terminal=s=>/[。！？.!?](?:[）)\]"”’])?\s*$/u.test(s);
    if(selected.length&&!group.authoredComplete&&!detail.sourceGroup&&!terminal(detail.translation)){
     for(let j=members.indexOf(detail)+1;j<members.length;j++){const r=members[j],prev=selected.at(-1);if(!r||r.caption||r.step!==undefined||noteBoundary(r.translation)||!group.sourceNativeOwnerProofSHA&&r.ordinal!==prev.ordinal+1||group.heldCount&&r.ordinal!==prev.ordinal+1)break;selected.push(r);if(terminal(r.translation))break;}

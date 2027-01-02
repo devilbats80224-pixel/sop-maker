@@ -17,7 +17,7 @@ test('actual Fo25 p3 admitted Step4, and source body crop never sweeps in prior/
 test('all exact current authored source groups use verified row identity, complete body and no operation authority; source untouched',()=>{
  const before=JSON.stringify(I),cat=catalog();
  for(const s of A.scopes){const d=I.documents.find(q=>q.sourceSHA===s.edition),p=cat.page(d,s.page),v=C.pageDraft(s.page,p);
-  for(const g of s.groups){const a=v.procedures.find(q=>q.ownerSourceSHA===g.ownerSourceSHA),detail=p.rows.find(r=>r.ordinal===g.detail.ordinal);assert.ok(a?.mark&&!a.held);assert.equal(a.mark.detailSourceSHA,detail.sourceSHA);assert.equal(a.mark.text,detail.translation);assert.equal(g.operationAuthority,false);assert.equal(g.sourceOnly,true);}
+  for(const g of s.groups){const a=v.procedures.find(q=>q.ownerSourceSHA===g.ownerSourceSHA),detail=p.rows.find(r=>r.ordinal===g.detail.ordinal);assert.ok(a?.mark&&!a.held);assert.equal(a.mark.detailSourceSHA,detail.sourceSHA);assert.equal(a.mark.text,g.sourceRole==='printed-numbered-imperative'?g.members.map(m=>p.rows.find(r=>r.ordinal===m.ordinal)).filter(r=>r.route!=='accepted-linked-source-member').map(r=>r.translation).join('\n'):detail.translation);assert.equal(g.operationAuthority,false);assert.equal(g.sourceOnly,true);}
  }
  assert.equal(JSON.stringify(I),before);
  assert.equal(A.operationAuthority,false);assert.equal(A.automaticStore,false);
@@ -29,4 +29,14 @@ test('reject changed target, foreign body/geometry, false operation authority an
  assert.throws(()=>catalog(I,mutate((a,s,g)=>g.operationAuthority=true)),/完整編號/);
  assert.throws(()=>catalog(I,mutate((a,s,g)=>s.groups.push(g))),/完整編號/);
  const a=structuredClone(A);a.catalogSHA='a'.repeat(64);assert.throws(()=>catalog(I,a),/完整編號/);
+});
+
+test('actual grouped source owners Fo14 and TEOS admit complete exact inline printed command, not partial first line',()=>{
+ const cat=catalog(),old=C.readCatalog(I,R.digestText);
+ for(const [id,page,number] of [['foamtec-14',3,'4.1'],['amat-p5000-rit-teos',7,'6.11.8']]){
+  assert.equal(get(id,page,old).procedures.some(g=>g.number===number),false);
+  const p=cat.page(I.documents.find(d=>d.id===id),page),g=get(id,page,cat).procedures.find(q=>q.number===number);
+  assert.ok(g?.mark&&!g.held);const reg=A.scopes.find(s=>s.sourceId===id&&s.page===page).groups.find(x=>x.number===number);
+  assert.deepEqual(g.rect,reg.rect);assert.equal(g.mark.text,reg.members.map(m=>p.rows.find(r=>r.ordinal===m.ordinal)).filter(r=>r.route!=='accepted-linked-source-member').map(r=>r.translation).join('\n'));assert.equal(g.photos.length,0);
+ }
 });

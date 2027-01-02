@@ -37,7 +37,20 @@ def near(a,b):return math.isclose(a,b,rel_tol=1e-12,abs_tol=1e-15)
 def overlap(a,b):
  return max(a[0],b[0])<min(a[0]+a[2],b[0]+b[2]) and max(a[1],b[1])<min(a[1]+a[3],b[1]+b[3])
 def binding(r):return {'ordinal':r['ordinal'],'sourceSHA':r['sourceSHA'],'targetSHA':r['targetSHA'],'evidenceSHA':r['evidenceSHA']}
-def derive(page,native):
+def inline_marker(s,parents):
+ item=numbered_source(s)
+ if not item:
+  m=re.match(r'^\s*(\d+(?:\.\d+)+)([A-Z][A-Za-z ]+.*)$',s,re.S)
+  if m:item=m.groups()
+ if not item:return None
+ n,body=item
+ if n.rstrip('.') in parents:return None
+ if numbered_operation(s):return n
+ # Actual author's numbered procedure with explicit purpose/place preface.
+ # Neither a nominal heading nor a conditional safety warning is an action.
+ if re.match(r'^(?:navigate|return|insert|remove)\b',body,re.I) or re.match(r'^(?:To|For|On|At)\b[^.!?]*(?:,|:)\s*(?:simply\s+)?(?:click|press|select|choose|place|remove|save|go|navigate|enter|return)\b',body,re.I):return n
+ return None
+def derive(page,native,parents):
  units=native['units']; source=[u['orig'] for u in units]; view=native['view']
  if H(J(source))!=page['nativeSourceSHA'] or not page['sourceGeometryBound']:return [],'native-roster-unmatched'
  rows={r['ordinal']:r for r in page['rows']}
@@ -47,8 +60,8 @@ def derive(page,native):
  boxes=[rect(u,view) for u in units]
  def base(i):return (view['transform'][3]*units[i]['boxes'][0]['y']+view['transform'][5])/view['height']
  marker={i:m.group(1) for i,s in enumerate(source) if (m:=MARKER.fullmatch(s))}
- numbered={i:n for i,s in enumerate(source) if (n:=numbered_operation(s)) is not None}
- boundaries={i for i,s in enumerate(source) if i in marker or numbered_source(s) or (SECTION.match(s) and not NOTE.match(s))}
+ numbered={i:n for i,s in enumerate(source) if (n:=inline_marker(s,parents)) is not None}
+ boundaries={i for i,s in enumerate(source) if i in marker or i in numbered or numbered_source(s) or (SECTION.match(s) and not NOTE.match(s))}
  old={g['ownerSourceSHA']:g for g in page['procedures']}; steps={s['sourceSHA']:s for s in page['sourceSteps']}
  # Current explicitly printed marker and same-baseline source action.
  result=[]
@@ -94,6 +107,37 @@ def derive(page,native):
   obj={'number':pin['number'],'sourceRole':pin['role'],'ownerSourceSHA':sh,'marker':binding(rr),'detail':binding(a),'members':[binding(rows[k]) for k in members+notes], 'rect':action,'markerRect':boxes[i],'bodyRect':union([boxes[k] for k in members[1:]]),'previousOwner':oldg,'sourceOnly':True,'operationAuthority':False}
   if oldg and oldg['rows']==members+notes and oldg['rect']==action:continue
   result.append(obj)
+ # Inline authorship (number and body one native row) identifies the
+ # command directly. Whole canonical linked members or exact non-marked
+ # indented continuation are accepted only within the actual printed band.
+ for i,num in numbered.items():
+  sh=H(source[i]);rr=rows.get(i);pin=steps.get(sh); oldg=old.get(sh)
+  if not rr or rr.get('route')=='accepted-linked-source-member' or rr.get('priorReviewedTarget',{}).get('role') in ('heading-reference','condition-reference') or not boxes[i] or source.count(source[i])!=1:continue
+  if pin and pin['role']!='printed-numbered-imperative':continue
+  nexts=[base(k) for k in boundaries if boxes[k] and base(k)>base(i)]
+  end=min(nexts,default=1)
+  members=rr.get('sourceGroup',{}).get('memberOrdinals',[i])[:]
+  # Current native geometry proves continuation by unique same-column
+  # indented line(s) until the next printed marker; no independent note,
+  # caption, heading, footer or text from another physical lane.
+  follow=sorted((k for k in range(len(source)) if k not in members and boxes[k] and base(i)<base(k)<end and boxes[k][0]>=boxes[i][0] and boxes[k][0]<boxes[i][0]+boxes[i][2]),key=base)
+  for k in follow:
+   if NOTE.match(source[k]) or SECTION.match(source[k]) or CAPTION.match(source[k]) or FOOTER.search(source[k]):break
+   if source[k].strip().lower() in ('shutdown','appendix','exporting data'):break
+   if k not in rows or k in boundaries or rows[k].get('step') is not None or rows[k].get('route')=='accepted-linked-source-member' or rows[k].get('sourceGroup') or rows[k].get('crossPageSourceGroup'):break
+   if not re.search(r'[,;:\-–]\s*$|\b(?:and|or|for|to|with|of|the|a|an|in|on|by|your|next|that)\s*$',source[members[-1]],re.I):break
+   members.append(k)
+  if any(k not in rows or not boxes[k] or k in boundaries and k!=i for k in members):continue
+  if re.search(r'[,;:\-–]\s*$|\b(?:and|or|for|to|with|of|the|a|an|in|on|by|your|next|that)\s*$',source[members[-1]],re.I):continue
+  action=union([boxes[k] for k in members])
+  if any(k not in members and boxes[k] and overlap(action,boxes[k]) for k in range(len(source))):continue
+  if any(k in g['rows'] for k in members for h,g in old.items() if h!=sh):continue
+  # Existing context proof may deliberately attach additional notes or
+  # cross-step conditions. Do not withdraw them by a generic inline rule.
+  if oldg and (oldg['heldCount'] or not set(oldg['rows'])<=set(members)):continue
+  if oldg and oldg['rows']==members and oldg['rect']==action:continue
+  obj={'number':pin['number'] if pin else num,'sourceRole':'printed-numbered-imperative','ownerSourceSHA':sh,'marker':binding(rr),'detail':binding(rr),'members':[binding(rows[k]) for k in members], 'rect':action,'markerRect':boxes[i],'bodyRect':action,'previousOwner':oldg,'sourceOnly':True,'operationAuthority':False}
+  result.append(obj)
  return result,None
 def current_rows(selected,doc,page):
  proof=selected['actualQualifiedProof']
@@ -129,7 +173,9 @@ def target_proof(g,page,exact,grouped):
   i=m['ordinal'];r=rows[i]
   if exact.get(i)==(m['sourceSHA'],m['targetSHA']):continue
   owner=rows.get(r.get('linkedOwnerOrdinal',i));sg=owner.get('sourceGroup') if owner else None
-  if sg and set(sg['memberOrdinals'])<=members and grouped.get(owner['ordinal'])==(sg['sourceSHA'],owner['targetSHA'],sg['memberOrdinals']):continue
+  if sg and set(sg['memberOrdinals'])<=members:
+   if grouped.get(owner['ordinal'])==(sg['sourceSHA'],owner['targetSHA'],sg['memberOrdinals']):continue
+   if exact.get(owner['ordinal'])==(owner['sourceSHA'],owner['targetSHA']) and all(exact.get(k)==(rows[k]['sourceSHA'],H('')) for k in sg['memberOrdinals'][1:]):continue
   return False
  return True
 def main():
@@ -140,12 +186,13 @@ def main():
  scopes=[]; stats=collections.Counter(); holds=[]; bydoc=collections.Counter()
  for doc in cat['documents']:
   source=pack[doc['id']];assert source['rawSHA']==doc['sourceSHA']
+  labels={q[0].rstrip('.') for n in source['nativeSkeleton'] for u in n['units'] if (q:=numbered_source(u['orig']))};parents={n for n in labels if '.' in n and any(m.startswith(n+'.') for m in labels if m!=n)}
   for p in doc['pages']:
    key=doc['id']+':'+str(p['page'])
    if key not in selected:continue
    s=selected[key];assert s['sourceSHA']==doc['sourceSHA'] and s['nativeSourceSHA']==p['nativeSourceSHA']
    native=source['nativeSkeleton'][p['page']-1]
-   groups,hold=derive(p,native);stats['source-pages']+=1
+   groups,hold=derive(p,native,parents);stats['source-pages']+=1
    if hold:holds.append({'key':key,'reason':hold});stats[hold]+=1
    if not groups:continue
    exact,grouped,proofSHA=current_rows(s,doc,p)
