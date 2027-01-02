@@ -608,23 +608,23 @@
     const manual=rows.filter(r=>r.origin==='user-selected'&&termKey(r.source)===k);
     const imported=rows.filter(r=>r.origin!=='user-selected'&&termKey(r.source)===k);
     const general=uiTerms.filter(r=>termKey(r.source)===k);
-    const shared=sharedTranslatorTerm(label);
-    const matched=manual.length?manual:general.length?general:imported.length?imported:shared?[shared]:[];
+    const localShared=g.SopLocalTranslatorApproval?.current?.term(label),shared=sharedTranslatorTerm(label);
+    const matched=manual.length?manual:localShared?[localShared]:general.length?general:imported.length?imported:shared?[shared]:[];
     if(matched.length){if(new Set(matched.map(r=>r.target)).size!==1)return null;return matched[0];}
     return null;
   }
-  const applicableTerm=t=>!!t&&['user-selected','translator-ui-7735b6b','sop-general-ui','translator-public-shared'].includes(t.origin);
+  const applicableTerm=t=>!!t&&['user-selected','translator-ui-7735b6b','sop-general-ui','translator-public-shared','translator-local-shared'].includes(t.origin);
   // Read-only catalogue of the actual local and built-in pairs. Never infer
   // a term from a substring or alter the resolver's scope/override rules.
   function lexiconPage(local=[],query='',page=0,process='all'){
     const fold=v=>String(v??'').normalize('NFKC').toLowerCase(),whole=fold(query).trim(),words=whole.split(/\s+/u).filter(Boolean),matches=row=>(process==='all'||row.processes.includes(process))&&words.every(w=>fold([row.source,row.target,row.context,row.url,...row.processes].join(' ')).includes(w));
     const approved=g.SopApprovedSemanticBridge?.current,activeGroups=approved?.lexiconGroups||translatorGroups,activeExtras=uiTerms.filter(r=>!activeGroups.some(g=>termKey(g.source)===termKey(r.source)&&g.target===r.target));const sourceGroups=activeGroups.filter(pair=>pair.records.some(r=>matches({...r,source:pair.source,target:pair.target}))).map(pair=>({...pair,origin:'內建',status:'',scope:pair.summary.join('、')}));
-    const extras=[...activeExtras.map(row=>({row,origin:'內建',processes:['通用']})),...local.map(row=>({row,origin:row.origin==='user-selected'?'本機':'匯入',processes:['未分類']}))].filter(({row,processes})=>matches({...row,context:row.scope,processes})).map(({row,origin,processes})=>({...row,origin,rawOrigin:row.origin,processes,summary:[row.scope],records:[]}));
+    const linked=g.SopLocalTranslatorApproval?.current?.terms||[];const extras=[...activeExtras.map(row=>({row,origin:'內建',processes:['通用']})),...local.map(row=>({row,origin:row.origin==='user-selected'?'本機':'匯入',processes:['未分類']})),...linked.map(row=>({row,origin:'本機翻譯器',processes:['未分類']}))].filter(({row,processes})=>matches({...row,context:row.scope,processes})).map(({row,origin,processes})=>({...row,origin,rawOrigin:row.origin,processes,summary:[row.scope],records:[]}));
     const rank=r=>!whole?0:fold(r.source)===whole||fold(r.target)===whole?0:fold(r.source).startsWith(whole)||fold(r.target).startsWith(whole)?1:2;
     const all=[...sourceGroups,...extras].sort((a,b)=>rank(a)-rank(b)||a.source.localeCompare(b.source,'en')||a.target.localeCompare(b.target,'zh-Hant'));
     const pages=Math.max(1,Math.ceil(all.length/12)),index=clamp(Math.trunc(Number(page)||0),0,pages-1);
     const rows=all.slice(index*12,index*12+12).map(row=>{const active=termFor(row.source,local),same=active?.target===row.target&&(row.rawOrigin?active.origin===row.rawOrigin:true),contextOnly=(row.origin==='匯入'&&row.rawOrigin!=='user-selected')||(row.records?.length&&!row.records.some(r=>r.kind==='glossary'&&r.processes.includes('通用')));return {...row,status:row.origin+'・'+(same?applicableTerm(active)?'目前使用':'適用範圍待核對':contextOnly?'適用範圍待核對':active?'未套用':'比對待核對')};});
-    return {translatorCount:activeGroups.length,builtinCount:activeGroups.length+activeExtras.length,sopExtraCount:activeExtras.length,localCount:local.length,count:all.length,page:index,pages,rows,sourceCommit:approved?.translatorCommit??translatorSnapshot?.commit??null};
+    return {translatorCount:activeGroups.length,builtinCount:activeGroups.length+activeExtras.length,sopExtraCount:activeExtras.length,localCount:local.length+linked.length,count:all.length,page:index,pages,rows,sourceCommit:approved?.translatorCommit??translatorSnapshot?.commit??null};
   }
   const targetRoles=new Set(['button','link','text-entry','select','checkbox','radio','file','other']);
   function describeTarget(t,rows=[]){

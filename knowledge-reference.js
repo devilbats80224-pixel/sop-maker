@@ -26,6 +26,18 @@
    const independent=ids=>{const distinct=[...new Set(ids)],parents=distinct.map((_,i)=>i),find=i=>parents[i]===i?i:(parents[i]=find(parents[i])),overlap=(a,b)=>a[0]<b[1]&&b[0]<a[1];for(let i=0;i<distinct.length;i++)for(let j=0;j<i;j++)if(hits.get(distinct[i]).some(a=>hits.get(distinct[j]).some(b=>overlap(a,b))))parents[find(i)]=find(j);return new Set(distinct.map((_,i)=>find(i))).size;};
    const ranked=[...candidate].filter(([r,ids])=>independent(ids)>=2||sourceId===r.sourceId&&ids.length>=1).sort((a,b)=>independent(b[1])-independent(a[1])||Number(b[0].roles.length>0)-Number(a[0].roles.length>0)||a[0].sourceId.localeCompare(b[0].sourceId)||a[0].page-b[0].page);
    const options=guides?.lookup({texts,sourceId,disabledKeys})||[],seen=new Set();
+   // Only a real catalogue source document identity supplies a private
+   // correction scope. No filename/keyword inference and no new action.
+   const local=root.SopLocalTranslatorApproval?.current,sourceDocument=docs.get(sourceId);
+   if(local&&sourceDocument){const edition=sourceDocument.sourceSHA;
+    for(const input of texts){const source=typeof input==='string'?input:input?.text;if(typeof source!=='string')continue;
+     const hits=['fab','litho'].map(p=>local.exact({source,scope:p+':document-'+edition})).filter(Boolean);
+     if(hits.length!==1||options.length>=3)continue;
+     const hit=hits[0],k='local-translator:'+edition+':'+digest(source);if(disabled.has(k)||seen.has(k))continue;seen.add(k);
+     options.push({key:k,sourceId,manualLabel:'本機已核准翻譯關聯',sourceSHA:edition,evidenceSHA:local.version,evidenceKind:'local-approved-source-reference',labels:[{source,target:hit.target,processes:['未分類']}],roles:[],confidence:'context-candidate-only',operationAuthority:false});
+    }
+   }
+
    if(approved&&options.length<3)for(const r of approved.candidates({texts,sourceId,disabledKeys})){if(options.length>=3)break;const k=r.sourceId+':'+r.page;if(seen.has(k))continue;const exactRole=roleBySource.get(roleKey(r));seen.add(k);options.push({...r,roles:exactRole?.roles||[],confidence:'context-candidate-only',operationAuthority:false});}
    for(const [r,ids] of ranked){if(options.length>=3)break;const key=r.sourceId+':'+r.page;if(seen.has(key))continue;seen.add(key);const doc=docs.get(r.sourceId),name=String(doc.sourceUrl||'').split('/').pop().replace(/\.pdf$/iu,'').replace(/-/g,' ');options.push({key:rowKey(r),sourceId:r.sourceId,manualLabel:name.length>4?name:r.sourceId,page:r.page,ordinal:r.ordinal,step:r.step,sourceSHA:r.sourceSHA,evidenceSHA:r.evidenceSHA,evidenceKind:r.evidenceKind,labels:ids.map(i=>({source:terms.get(i).source,target:terms.get(i).target,processes:terms.get(i).processes})),roles:r.roles,confidence:'context-candidate-only',operationAuthority:false});if(options.length===3)break;}
    if(options.length<3){const groups=new Map();for(const e of equipment){if(disabled.has(e.key)||!hits.has(e.termId)||sourceId&&sourceId!==e.sourceId)continue;const k=e.manualLabel+':'+e.sourceUrl;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e);}const rankedEquipment=[...groups.values()].filter(es=>independent([...new Set(es.map(e=>e.termId))])>=2).sort((a,b)=>independent(b.map(e=>e.termId))-independent(a.map(e=>e.termId)));for(const es of rankedEquipment){const e=es[0];if(options.some(o=>o.sourceId===e.sourceId))continue;options.push({...e,keys:es.map(x=>x.key),labels:es.flatMap(x=>x.labels),confidence:'equipment-context-candidate-only'});if(options.length===3)break;}}
