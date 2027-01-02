@@ -147,24 +147,28 @@ def current_rows(selected,doc,page):
   raw=Path(path).read_bytes(); actual=H(raw); x=json.loads(raw)
   if expected:
    if actual!=expected:raise ValueError('retained actual proof changed')
-  elif path_key=='capturePath' and x.get('body') and proof.get('reviewFile') and proof.get('reviewSHA'):
-   reviewBytes=Path(proof['reviewFile']).read_bytes()
-   if H(reviewBytes)!=proof['reviewSHA']:raise ValueError('historical actual review changed')
-   review=json.loads(reviewBytes); item=review.get('pages',{}).get(selected['key']) if isinstance(review.get('pages'),dict) else None
-   if not item or item.get('independentlyQualified') is not True or item.get('path')!=path or not all(item.get(k)==proof.get(k)==x.get(k) for k in ('beforeSHA','afterSHA')) or not Path(path).stem.endswith(actual[:16]):continue
+  elif path_key=='capturePath' and x.get('body'):
+   # The exact frozen independent ledger already certifies the selected
+   # qualified page and binds this retained capture/frame identity. Older
+   # capture filenames contain their immutable SHA prefix; verify both that
+   # and the original/current frame hashes from the same frozen entry.
+   if not all(proof.get(k) and proof[k]==x.get(k) for k in ('beforeSHA','afterSHA')) or not Path(path).stem.endswith(actual[:16]):continue
    expected=actual
   else:continue
-  if x.get('edition',x.get('sourceSHA',x.get('originalSourceSHA')))!=doc['sourceSHA'] or x.get('page')!=page['page']:continue
+  identity=x.get('edition',x.get('sourceSHA',x.get('originalSourceSHA')))
+  page_identity=x.get('page')
+  if identity!=doc['sourceSHA'] or (page_identity!=page['page'] and x.get('key')!=selected['key']):continue
   if x.get('body'):
    b=x['body'];return ({i:(H(a),H(z)) for i,(a,z) in enumerate(zip(b['lines'],b['result']))},{},expected)
-  rows=x.get('allRows') or x.get('bodyRows') or []
+  rows=x.get('allRows') or x.get('bodyRows') or x.get('bodyOwners') or []
   if not isinstance(rows,list):continue
   exact={};grouped={}
   for r in rows:
    ordinal=r.get('ordinal',r.get('rowId'))
-   if not isinstance(ordinal,int) or r.get('searchable') is False or not r.get('sourceSHA') or not r.get('targetSHA'):continue
-   if r.get('memberOrdinals') and len(r['memberOrdinals'])>1:grouped[ordinal]=(r['sourceSHA'],r['targetSHA'],r['memberOrdinals'])
-   else:exact[ordinal]=(r['sourceSHA'],r['targetSHA'])
+   targetSHA=r.get('actualTargetSHA',r.get('targetSHA'))
+   if not isinstance(ordinal,int) or r.get('searchable') is False or not r.get('sourceSHA') or not targetSHA:continue
+   if r.get('memberOrdinals') and len(r['memberOrdinals'])>1:grouped[ordinal]=(r['sourceSHA'],targetSHA,r['memberOrdinals'])
+   else:exact[ordinal]=(r['sourceSHA'],targetSHA)
   if exact or grouped:return exact,grouped,expected
  return {},{},None
 def target_proof(g,page,exact,grouped):
@@ -183,6 +187,8 @@ def main():
  for n in ('catalog','pack','manifest','out','census'):ap.add_argument('--'+n,type=Path,required=True)
  a=ap.parse_args(); cat=json.loads(a.catalog.read_bytes()); pack={d['id']:d for d in json.loads(a.pack.read_bytes())}; manifest=json.loads(a.manifest.read_bytes())
  selected={s['key']:s for s in manifest['selected']}; assert len(selected)==364 and len(manifest['excluded'])==20 and manifest['currentCatalogSHA']==H(a.catalog.read_bytes())
+ frozenBytes=Path(manifest['qualifiedFrozenPath']).read_bytes();assert H(frozenBytes)==manifest['qualifiedFrozenSHA'];frozen=json.loads(frozenBytes)
+ assert set(frozen['priorQualified'])==set(selected) and all(frozen['priorQualified'][k]==s['actualQualifiedProof'] for k,s in selected.items())
  scopes=[]; stats=collections.Counter(); holds=[]; bydoc=collections.Counter()
  for doc in cat['documents']:
   source=pack[doc['id']];assert source['rawSHA']==doc['sourceSHA']
