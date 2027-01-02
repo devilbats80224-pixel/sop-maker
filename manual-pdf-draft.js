@@ -67,8 +67,12 @@
   const contains=(a,b)=>b[0]>=a[0]-Number.EPSILON&&b[1]>=a[1]-Number.EPSILON&&b[0]+b[2]<=a[0]+a[2]+Number.EPSILON&&b[1]+b[3]<=a[1]+a[3]+Number.EPSILON;
   for(const scope of reg.scopes){
    const {proofSHA,...raw}=scope,key=scope.edition+':'+scope.page,d=base.documents.find(q=>q.sourceSHA===scope.edition),p=d?.pages[scope.page-1];
-   if(!p||d.id!==scope.sourceId||p.nativeSourceSHA!==scope.nativeSourceSHA||!p.sourceGeometryBound||!hex(scope.nativeGeometrySHA)||!hex(scope.actualTargetProofSHA)||digest(JSON.stringify(raw))!==proofSHA||scope.sourceOnly!==true||scope.operationAuthority!==false||scopes.has(key)||!Array.isArray(scope.groups)||!scope.groups.length)fail();
-   const owners=new Set(),assigned=new Set(),rows=new Map(p.rows.map(r=>[r.ordinal,r]));
+   if(!p||d.id!==scope.sourceId||p.nativeSourceSHA!==scope.nativeSourceSHA||(!p.sourceGeometryBound&&!scope.alternateRoster)||!hex(scope.nativeGeometrySHA)||!hex(scope.actualTargetProofSHA)||digest(JSON.stringify(raw))!==proofSHA||scope.sourceOnly!==true||scope.operationAuthority!==false||scopes.has(key)||!Array.isArray(scope.groups)||!scope.groups.length)fail();
+   const owners=new Set(),assigned=new Set(),rows=new Map(p.rows.map(r=>[r.ordinal,r])),alternate=scope.alternateRoster;
+   if(alternate){
+    const v=alternate.originalViewport,diffs=alternate.differingOrdinals;
+    if(alternate.schema!=='exact-current-heading-number-prefix-owner-geometry-v1'||alternate.sourceOnly!==true||alternate.operationAuthority!==false||alternate.sourceRosterSHA!==p.nativeSourceSHA||!hex(alternate.geometryRosterSHA)||alternate.geometryRosterSHA===p.nativeSourceSHA||!hex(alternate.originalSourceProofSHA)||!same(alternate.sourceView,p.view)||!v||!Array.isArray(v.viewBox)||v.viewBox.length!==4||!v.viewBox.every(Number.isFinite)||v.rotation!==p.view[2]||v.userUnit!==1||v.viewBox[2]-v.viewBox[0]!==p.view[0]||v.viewBox[3]-v.viewBox[1]!==p.view[1]||!Array.isArray(diffs)||!diffs.length||new Set(diffs.map(x=>x.ordinal)).size!==diffs.length||diffs.some(x=>x.role!=='printed-section-number-in-current-source'||!Number.isSafeInteger(x.ordinal)||x.ordinal<0||x.ordinal>=p.sourceCount||!hex(x.sourceSHA)||!hex(x.nativeGeometrySourceSHA)||x.sourceSHA===x.nativeGeometrySourceSHA||rows.get(x.ordinal)?.sourceSHA!==x.sourceSHA))fail();
+   }
    const ref=m=>{const r=rows.get(m?.ordinal);if(!r||r.sourceSHA!==m.sourceSHA||r.targetSHA!==m.targetSHA||r.evidenceSHA!==m.evidenceSHA)fail();return r;};
    for(const g of scope.groups){
     const marker=ref(g.marker),detail=ref(g.detail),old=p.procedures.find(x=>x.ownerSourceSHA===g.ownerSourceSHA);
@@ -76,6 +80,11 @@
     if(g.sourceOnly!==true||g.operationAuthority!==false||!indexed&&!inline||!validNumber(g.number)||g.ownerSourceSHA!==marker.sourceSHA||indexed&&(marker.step!==g.number||marker.stepRole!==g.sourceRole||detail===marker)||inline&&(detail!==marker||pin&&(pin.number!==g.number||pin.role!==g.sourceRole)||marker.step!==undefined&&(marker.step!==g.number||marker.stepRole!==g.sourceRole))||detail.route==='accepted-linked-source-member'||detail.caption||['heading-reference','condition-reference'].includes(detail.priorReviewedTarget?.role)||!same(old??null,g.previousOwner)||old?.heldCount||owners.has(g.ownerSourceSHA)||!validRect(g.rect)||!validRect(g.markerRect)||!validRect(g.bodyRect)||!contains(g.rect,g.markerRect)||!contains(g.rect,g.bodyRect)||indexed&&g.bodyRect[0]<g.markerRect[0]+g.markerRect[2]-Number.EPSILON||!Array.isArray(g.members)||g.members.length<(indexed?2:1)||g.members[0].ordinal!==marker.ordinal||indexed&&g.members[1].ordinal!==detail.ordinal)fail();
     const members=g.members.map(ref),ord=new Set(members.map(r=>r.ordinal));
     if(ord.size!==members.length||members.some(r=>assigned.has(r.ordinal)||r.ordinal!==marker.ordinal&&r.step!==undefined||r.route==='accepted-linked-source-member'&&!ord.has(r.linkedOwnerOrdinal)||r.sourceGroup&&!r.sourceGroup.memberOrdinals.every(i=>ord.has(i))||p.procedures.some(q=>q.ownerSourceSHA!==g.ownerSourceSHA&&q.rows.includes(r.ordinal))))fail();
+    if(alternate){
+     if(g.sourceRole!=='printed-numbered-imperative'||!Array.isArray(g.sourceGeometryMembers)||g.sourceGeometryMembers.length!==members.length||g.sourceGeometryMembers.some((m,j)=>m.ordinal!==members[j].ordinal||m.sourceSHA!==members[j].sourceSHA||!validRect(m.rect)||!contains(g.rect,m.rect)||alternate.differingOrdinals.some(x=>x.ordinal===m.ordinal)))fail();
+     const rs=g.sourceGeometryMembers.map(m=>m.rect),l=Math.min(...rs.map(r=>r[0])),t=Math.min(...rs.map(r=>r[1])),right=Math.max(...rs.map(r=>r[0]+r[2])),bottom=Math.max(...rs.map(r=>r[1]+r[3]));
+     if(!same(g.rect,[l,t,right-l,bottom-t]))fail();
+    }else if(g.sourceGeometryMembers!==undefined)fail();
     for(const r of members)assigned.add(r.ordinal);owners.add(g.ownerSourceSHA);
    }
    scopes.set(key,scope);
@@ -94,7 +103,7 @@
    // Use actual marker source order; preserve source section/step identities.
    const sourceOrder=new Map(rows.map(r=>[r.sourceSHA,r.ordinal]));sourceSteps.sort((a,b)=>sourceOrder.get(a.sourceSHA)-sourceOrder.get(b.sourceSHA));const order=new Map(sourceSteps.map((s,i)=>[s.sourceSHA,i]));
    procedures.sort((a,b)=>order.get(a.ownerSourceSHA)-order.get(b.ownerSourceSHA));
-   return {...p,rows,procedures,sourceSteps,sourceStepNumbers:sourceSteps.map(s=>s.number)};
+   return {...p,rows,procedures,sourceSteps,sourceStepNumbers:sourceSteps.map(s=>s.number),...(scope.alternateRoster?{authoredScopedGeometry:{ownerSHAs:scope.groups.map(g=>g.ownerSourceSHA),sourceView:scope.alternateRoster.sourceView,originalViewport:scope.alternateRoster.originalViewport,proofSHA:scope.proofSHA}}:{})};
   }};
  }
  // A later independently qualified local page may add exact source
@@ -352,6 +361,11 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
   if(!readerPromise)readerPromise=import('./node_modules/pdfjs-dist/legacy/build/pdf.min.mjs').then(m=>{if(m.version!=='6.5.438')throw Error('PDF 閱讀元件版本不符');m.GlobalWorkerOptions.workerSrc=new URL('./node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs',document.baseURI).href;return m;}).catch(e=>{readerPromise=null;throw e;});
   return readerPromise;
  }
+ function scopedAuthoredOwners(known,sourceView){
+  const scoped=known?.authoredScopedGeometry,actual={viewBox:sourceView?.viewBox,rotation:sourceView?.rotation,userUnit:sourceView?.userUnit};
+  const viewportOK=scoped&&JSON.stringify(actual)===JSON.stringify(scoped.originalViewport)&&JSON.stringify([sourceView?.width,sourceView?.height,sourceView?.rotation])===JSON.stringify(scoped.sourceView);
+  return new Set(viewportOK?scoped.ownerSHAs:[]);
+ }
  async function open(file,{pdf=reader,catalogue=catalog,render,progress=()=>{}}={}){
   const buf=await file.arrayBuffer(),sourceBytes=buf.byteLength,sourceSHA=await sha(buf),lib=await pdf(),base=new URL('./node_modules/pdfjs-dist/',typeof document!=='undefined'?document.baseURI:'file:///').href;
   const loading=lib.getDocument({data:new Uint8Array(buf),cMapUrl:base+'cmaps/',cMapPacked:true,standardFontDataUrl:base+'standard_fonts/',wasmUrl:base+'wasm/',iccUrl:base+'iccs/',isEvalSupported:false,enableXfa:false,stopAtErrors:true});
@@ -362,7 +376,9 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
     try{
      const text=known?'':(await page.getTextContent()).items.map(x=>x.str||'').join('\n');
      const sourceView=page.getViewport({scale:1}),geometryCurrent=!!known&&known.sourceGeometryBound&&Math.abs(known.view[0]-sourceView.width)<.001&&Math.abs(known.view[1]-sourceView.height)<.001&&known.view[2]===sourceView.rotation;
-     const draft=pageDraft(n,known,text);if(ref)draft.title=ref.id+' · '+draft.title;if(known&&!geometryCurrent&&draft.marks.length){draft.marks=[];draft.procedures=[];draft.note+='\n［原文標記位置未核對；已保留原圖及來源譯文］';draft.held=true;}
+     const draft=pageDraft(n,known,text);if(ref)draft.title=ref.id+' · '+draft.title;if(known&&!geometryCurrent&&draft.marks.length){
+      const owners=scopedAuthoredOwners(known,sourceView);draft.marks=draft.marks.filter(m=>owners.has(m.sourceSHA));draft.procedures=draft.procedures.filter(g=>owners.has(g.ownerSourceSHA));draft.note+='\n［其餘未核對原文標記位置已保留原圖及來源譯文；不推定操作］';draft.held=true;
+     }
      const original=await render(page,n,draft);
      pages.push({...original,...draft,sourceManual:{schema:'sop-manual-page-reference-v1',sourceSHA,page:n,pageCount:source.numPages,sourceId:ref?.id||null,imageSHA:original.sha,held:draft.held,sourceOnly:true,operationAuthority:false,automaticStore:false}});
      progress(n,source.numPages);
@@ -465,5 +481,5 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    }}
   return {...doc,title,steps};
  }
- const api={readCatalog,loadCatalog:catalog,pageDraft,open,renderPage,cropPlans,cropPixels,addToDocument,exportProjection,sha};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopManualPdfDraft=api;
+ const api={readCatalog,loadCatalog:catalog,pageDraft,scopedAuthoredOwners,open,renderPage,cropPlans,cropPixels,addToDocument,exportProjection,sha};if(typeof module==='object'&&module.exports)module.exports=api;else root.SopManualPdfDraft=api;
 })(globalThis);
