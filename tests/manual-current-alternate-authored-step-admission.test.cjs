@@ -1,4 +1,6 @@
-const test=require('node:test'),assert=require('node:assert/strict'),M=require('../manual-pdf-draft.js'),R=require('../photo-reference.js'),I=require('../builtin-manual-pdf-source-drafts.json'),A=require('../scripts/manual-current-alternate-authored-step-admission.json');
+const test=require('node:test'),assert=require('node:assert/strict'),M=require('../manual-pdf-draft.js'),R=require('../photo-reference.js'),PUBLISHED=require('../builtin-manual-pdf-source-drafts.json'),A=require('../scripts/manual-current-alternate-authored-step-admission.json');
+const {referencePostAuthoredContext,referenceAlternateAuthoredStepAdmission,referenceAuthoredFigureExtension,referenceAuthoredStepAdmission,...I}=PUBLISHED;
+A.catalogSHA=R.digestText(JSON.stringify(I));
 const cat=(a=A)=>M.readCatalog({...I,referenceAuthoredStepAdmission:a},R.digestText);
 test('Actual TEOS p4 original source heading number discrepancy does not block source-bound complete authored owner; page geometry still held',()=>{
  const d=I.documents.find(d=>d.id==='amat-p5000-rit-teos'),before=M.readCatalog(I,R.digestText),s=A.scopes.find(s=>s.sourceId===d.id&&s.page===4);

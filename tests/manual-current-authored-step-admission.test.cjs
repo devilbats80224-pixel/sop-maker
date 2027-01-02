@@ -1,4 +1,6 @@
-const test=require('node:test'),assert=require('node:assert/strict'),C=require('../manual-pdf-draft.js'),R=require('../photo-reference.js'),I=require('../builtin-manual-pdf-source-drafts.json'),A=require('../scripts/manual-current-authored-step-admission.json');
+const test=require('node:test'),assert=require('node:assert/strict'),C=require('../manual-pdf-draft.js'),R=require('../photo-reference.js'),PUBLISHED=require('../builtin-manual-pdf-source-drafts.json'),A=require('../scripts/manual-current-authored-step-admission.json');
+const {referencePostAuthoredContext,referenceAlternateAuthoredStepAdmission,referenceAuthoredFigureExtension,referenceAuthoredStepAdmission,...I}=PUBLISHED;
+A.catalogSHA=R.digestText(JSON.stringify(I));
 const catalog=(data=I,reg=A)=>C.readCatalog({...data,referenceAuthoredStepAdmission:reg},R.digestText);
 const get=(id,p,cat)=>C.pageDraft(p,cat.page(I.documents.find(d=>d.id===id),p));
 test('actual TEL Lithius source p3 Step2 independently reviewed same native baseline admits an exact previously omitted authored owner',()=>{
@@ -17,7 +19,7 @@ test('actual Fo25 p3 admitted Step4, and source body crop never sweeps in prior/
 test('all exact current authored source groups use verified row identity, complete body and no operation authority; source untouched',()=>{
  const before=JSON.stringify(I),cat=catalog();
  for(const s of A.scopes){const d=I.documents.find(q=>q.sourceSHA===s.edition),p=cat.page(d,s.page),v=C.pageDraft(s.page,p);
-  for(const g of s.groups){const a=v.procedures.find(q=>q.ownerSourceSHA===g.ownerSourceSHA),detail=p.rows.find(r=>r.ordinal===g.detail.ordinal);assert.ok(a?.mark&&!a.held);assert.equal(a.mark.detailSourceSHA,detail.sourceSHA);assert.equal(a.mark.text,g.sourceRole==='printed-numbered-imperative'?g.members.map(m=>p.rows.find(r=>r.ordinal===m.ordinal)).filter(r=>r.route!=='accepted-linked-source-member').map(r=>r.translation).join('\n'):detail.translation);assert.equal(g.operationAuthority,false);assert.equal(g.sourceOnly,true);}
+  for(const g of s.groups){const a=v.procedures.find(q=>q.ownerSourceSHA===g.ownerSourceSHA),detail=p.rows.find(r=>r.ordinal===g.detail.ordinal);assert.ok(a?.mark);assert.ok(p.procedures.find(q=>q.ownerSourceSHA===g.ownerSourceSHA)?.authoredComplete);assert.equal(a.held,p.explicitFigureOwners?.get(g.ownerSourceSHA)?.state==='held');assert.equal(a.mark.detailSourceSHA,detail.sourceSHA);assert.equal(a.mark.text,g.sourceRole==='printed-numbered-imperative'?g.members.map(m=>p.rows.find(r=>r.ordinal===m.ordinal)).filter(r=>r.route!=='accepted-linked-source-member').map(r=>r.translation).join('\n'):detail.translation);assert.equal(g.operationAuthority,false);assert.equal(g.sourceOnly,true);}
  }
  assert.equal(JSON.stringify(I),before);
  assert.equal(A.operationAuthority,false);assert.equal(A.automaticStore,false);

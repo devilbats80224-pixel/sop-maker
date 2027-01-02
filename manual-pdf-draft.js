@@ -125,7 +125,18 @@
   for(const k of e.addedTargetSHAs){if(!target.has(k)||!usedTargets.has(k))fail();delete old.targets[k];}
   if(digest(JSON.stringify(old))!==e.previousCanonicalSHA)fail();return graphics;
  }
+ function postAuthoredContextProjection(reg,base,validated,digest){
+  const fail=()=>{throw Error('手冊完整原文步驟上下文來源證據不符');},a=base.referenceAuthoredStepAdmission,prior=base.referenceFigureOwnershipGroups?.procedureContext,scopeMap=new Map(a?.scopes.map(s=>[s.edition+':'+s.page,s])||[]);
+  if(!a||!prior||reg?.schema!=='manual-post-authored-procedure-context-reference-pack-v1'||reg.sourceOnly!==true||reg.operationAuthority!==false||reg.automaticStore!==false||digest(JSON.stringify(reg))!=='919434f5e2f59148453bba310199005fcf337c99e28b1437669e3d9e71fb1040'||!Array.isArray(reg.groups))fail();
+  const exact=new Map(),docs=new Map(base.documents.map(d=>[d.sourceSHA,{...d,pages:d.pages.map(p=>validated.page(d,p.page))}]));
+  for(const g of reg.groups){const s=scopeMap.get(g.edition+':'+g.ownerPage),o=s?.groups.find(x=>x.ownerSourceSHA===g.ownerSourceSHA);if(!o||o.previousOwner!==null||s.proofSHA!==g.authoredScopeProofSHA||s.nativeGeometrySHA!==g.authoredGeometrySHA||digest(JSON.stringify(o.members))!==g.authoredMembersSHA||prior.groups.some(x=>x.edition===g.edition&&x.ownerPage===g.ownerPage&&x.ownerSourceSHA===g.ownerSourceSHA))fail();}
+  const resolved=resolveProcedureContext({schema:'manual-current-procedure-context-reference-pack-v1',sourceOnly:true,operationAuthority:false,automaticStore:false,catalogSHA:reg.catalogSHA,qualifiedLedgerSHA:reg.qualifiedLedgerSHA,groups:reg.groups,withdraw:[],standaloneConditions:[]},docs,new Map(Object.entries(base.targets)),digest);
+  return {...validated,page:(doc,n)=>{const p=validated.page(doc,n),q=resolved.get(doc?.sourceSHA+':'+n);if(!p||!q)return p;const old=p.procedureContext||{groups:new Map(),withdraw:new Map(),standalone:[],sourceSummary:[]};return {...p,procedureContext:{...old,groups:new Map([...old.groups,...q.groups])}};}};
+ }
  function readCatalog(data,digest){
+  if(data?.referencePostAuthoredContext!==undefined){const {referencePostAuthoredContext,...base}=data;return postAuthoredContextProjection(referencePostAuthoredContext,base,readCatalog(base,digest),digest);}
+  if(data?.referenceAlternateAuthoredStepAdmission!==undefined){const {referenceAlternateAuthoredStepAdmission,...base}=data;return authoredStepProjection(referenceAlternateAuthoredStepAdmission,base,readCatalog(base,digest),digest);}
+
   if(data?.referenceAuthoredFigureExtension!==undefined){
    const {referenceAuthoredFigureExtension,...base}=data,helper=root.SopManualCrossPageFigureSourceRegistry||(typeof module==='object'&&module.exports?require('./manual-cross-page-figure-source-registry.js'):null),local=root.SopManualFigureSourceRegistry||(typeof module==='object'&&module.exports?require('./manual-figure-source-registry.js'):null);
    return helper.applyAuthoredExtension(referenceAuthoredFigureExtension,base,readCatalog(base,digest),digest,local);
