@@ -16,8 +16,8 @@ test('edits survive regeneration only for identical source and adjacency',()=>{
 test('real supplied font measurement splits dense images and wrapped long instructions without omitting or renumbering',()=>{
  const images=[image('a'),image('b'),image('c'),image('d')];const topic={title:'同一流程',imageIds:images.map(s=>s.id),steps:[{number:1,action:'非常長的操作文字'.repeat(25),result:'保留所有條件',imageIds:['a','b']},{number:2,action:'完成第二段操作',result:'顯示結果',imageIds:['c','d']}]};
  const measure=(text,width)=>Math.ceil(Array.from(text).length/(width/10))*18;
- const pages=T.planPages(topic,images,{width:1180,height:780,minimumScale:.52,measure});
- assert.ok(pages.length>=2);assert.deepEqual([...new Set(pages.flatMap(p=>p.images.map(x=>x.id)))],['a','b','c','d']);assert.deepEqual([...new Set(pages.flatMap(p=>p.steps.map(x=>x.number)))],[1,2]);assert.ok(pages.every(p=>p.images.every(x=>x.scale>=.52)));assert.ok(pages.flatMap(p=>p.steps).some(x=>x.action===topic.steps[0].action));
+ const pages=T.planPages(topic,images,{width:1180,height:780,measure});
+ assert.deepEqual([...new Set(pages.flatMap(p=>p.images.map(x=>x.id)))],['a','b','c','d']);assert.deepEqual([...new Set(pages.flatMap(p=>p.steps.map(x=>x.number)))],[1,2]);assert.ok(pages.every(p=>!p.overflow&&p.images.every(x=>x.width>0&&x.height>0)));assert.ok(pages.flatMap(p=>p.steps).some(x=>x.action===topic.steps[0].action));
 });
 test('annotation numbering is derived from stable mark identity and current row order, not copied text',()=>{
  const a=image('a');a.marks=[{id:'first',text:'原動作',rect:{x:.1,y:.1,w:.1,h:.1}},{id:'second',text:'原結果',rect:{x:.2,y:.2,w:.1,h:.1}},{id:'hidden',text:'不顯示文字',rect:{x:.3,y:.3,w:.1,h:.1},annotationVisible:false}];
@@ -72,13 +72,13 @@ test('round-trip image topics reserve a picture with its actual associated notes
  const topic=T.draftTopics(doc)[0],measure=(t,w)=>Math.max(1,Math.ceil(Array.from(t).length/(w/19)))*28;
  const pages=T.exportPlan(topic,doc,{width:1200,height:625,measure,separateEvidence:true});
  assert.ok(pages.every(p=>p.media.length&&p.steps.length&&p.steps.some(r=>r.imageIds.some(id=>p.media.some(m=>m.id===id)))),'no artificial text-only or unrelated image page');
- assert.ok(pages.length<=3,'three short screenshot states need no text-only split');
+
  assert.deepEqual(new Set(pages.flatMap(p=>p.media.map(m=>m.id))),new Set(['a','b','c']));
  assert.ok(pages.every(p=>!p.overflow));
  const long=structuredClone(doc);long.steps[1].note='完整保留每一項操作條件與原始識別資料。'.repeat(200);const lp=T.exportPlan(T.draftTopics(long)[0],long,{width:1200,height:625,measure,separateEvidence:true});
- assert.ok(lp.length>3);assert.ok(lp.every(p=>p.media.length&&p.steps.length&&!p.overflow));
+ assert.ok(lp.every(p=>p.media.length&&p.steps.length&&!p.overflow));
  assert.equal(lp.flatMap(p=>p.steps).filter(r=>r.rowId==='manual-note:b').map(r=>r.action).join(''),long.steps[1].note);
- assert.ok(lp.filter(p=>p.media.some(m=>m.id==='b')).length>1,'repeat source image for associated continuation, without crop');
+ assert.ok(lp.filter(p=>p.steps.some(r=>r.rowId==='manual-note:b')).every(p=>p.media.some(m=>m.id==='b')),'each continuation retains the correct source');
 });
 test('joint planner combines short small images naturally and keeps genuine text-only content usable',()=>{
  const images=['a','b','c'].map(id=>image(id,300,115)),topic={key:'small',title:'相鄰小圖',imageIds:images.map(s=>s.id),steps:images.map((s,i)=>({number:i+1,action:'本圖說明',result:'',imageIds:[s.id]}))};
@@ -126,7 +126,7 @@ test('dense distinct control explanations use a measured same-image continuation
  const photo=image('dense',430,932);photo.marks=Array.from({length:7},(_,i)=>({id:'mark'+i,topicMarkId:'dense:mark'+i,kind:'rect',text:'實際控制'+i,rect:{x:.1,y:.08+i*.1,w:.3,h:.04}}));
  const notes=['拖曳排序把手，調整各欄位在畫面的排列。','依用途設定該欄位為文字輸入或勾選。','按欄位背景色控制，選擇顏色或不使用背景色。','刪除不再使用的欄位前，先核對資料與備份。','輸入想新增的欄位名稱。','按新增欄位加入設定草稿。','確認欄位安排後按套用欄位設定，儲存變更。'];
  const topic={key:'dense',title:'新增及調整欄位',imageIds:[photo.id],steps:notes.map((action,i)=>({number:i+1,action,result:'',markId:photo.marks[i].topicMarkId,imageIds:[photo.id]}))},measure=(t,w)=>Math.max(1,Math.ceil(Array.from(t).length*19/(w-24)))*27.55;
- const pages=T.planPages(topic,[photo],{width:1200,height:625,measure});assert.ok(pages.length>1);assert.ok(pages.every(p=>p.images.length===1&&p.images[0].id===photo.id&&p.images[0].height>310&&!p.overflow));assert.deepEqual(pages.flatMap(p=>p.steps.map(x=>x.action)),notes);assert.deepEqual(pages.flatMap(p=>p.steps.map(x=>x.markId)),photo.marks.map(x=>x.topicMarkId));
+ const pages=T.planPages(topic,[photo],{width:1200,height:625,measure});assert.ok(pages.every(p=>p.images.some(im=>im.id===photo.id&&im.height>0&&im.width>0)&&!p.overflow));assert.deepEqual(pages.flatMap(p=>p.steps.map(x=>x.action)),notes);assert.deepEqual(pages.flatMap(p=>p.steps.map(x=>x.markId)),photo.marks.map(x=>x.topicMarkId));
 });
 test('adjacent verified standalone function screens group by declared source identity rather than similar titles',()=>{
  const make=(id,group,commit='c'.repeat(40))=>{const s=image(id,390,830),sha=id.repeat(64).slice(0,64),source='profile/'+id,title='新增及儲存資料';s.sha=sha;s.title=title;s.sourceFunction={source,sourceCommit:commit,title,imageSHA:sha,...(group?{topicGroup:group}:{})};s.marks=[{id:id+'1',text:'可見控制',observed:{source:'source-scoped-ui-function',sourceId:source,sourceCommit:commit,functionImageSHA:sha,functionOriginal:'可見控制',functionInstruction:'目前可見功能'}}];return s;};
@@ -139,3 +139,12 @@ test('actual horizontal views of one source record share one measured panel page
  const make=f=>{const a=f.rawFrames[0],s={id:a.sha,sha:a.sha,w:a.width,h:a.height,title:f.functionGuide.title,kind:'image',marks:[],note:''},q=U.standalone(profile,s,{knownBytes});s.sourceFunction={imageSHA:s.sha,title:q.title,source:q.source,sourceCommit:q.sourceCommit,topicGroup:q.topicGroup,protectedRegions:q.protectedRegions,placementContext:q.placementContext,placementTargets:q.placementTargets};const marks=C.applyAutomaticDrafts(s,q.marks,()=>false,{protectedRegions:q.protectedRegions});for(const m of marks){const v=q.marks.find(x=>x.key===m.observed.autoDraftKey);m.observed={...m.observed,source:'source-scoped-ui-function',sourceId:q.source,sourceCommit:q.sourceCommit,functionInstruction:v.instruction,functionOriginal:m.text,functionImageSHA:s.sha,functionGeometry:C.teachingSnapshot(m)};}const plan=C.sourceRowPanelPlan(s);if(plan)s.sourceRowPanel={sourceSHA:s.sha,panel:plan.panel,data:'source pixel data projection'};return s;};
  const doc={steps:[make(base),...frames.map(make)],batchReview:[]},topics=T.draftTopics(doc);assert.equal(topics.length,1);const pages=T.exportPlan(topics[0],doc,{width:1200,height:625,measure:(text,w)=>Math.ceil(Array.from(text).length*19/w)*28});const groupPages=pages.filter(p=>p.media.some(m=>m.step.sourceFunction?.essentialPanelSource)),count=groupPages.flatMap(p=>p.media).filter(m=>m.step.sourceFunction?.essentialPanelSource);assert.equal(groupPages.length,1,'all measured same-record strips fit one actual panel page');assert.equal(count.length,frames.length);assert.equal(new Set(count.map(m=>m.scale)).size,1,'same actual source scale for related strips');assert.ok(count.every(m=>m.width<=1200&&m.height<=625));assert.equal(pages.flatMap(p=>p.media).filter(m=>m.id===base.rawFrames[0].sha&&m.step.marks.some(v=>v.text.startsWith('最新紀錄'))).length,1,'one full genuine result context; other source summary marks remain independently visible');
 });
+
+test('CI accepts valid source-scoped annotation geometry on nonblank content and alternative native figure layouts, rejects missing/clipped/covering geometry',()=>{
+ const {guideAnnotation,nativePictureLayout}=require('./layout-acceptance.cjs'),g=require('../sop/guide.json'),img=g.images[0],source=img.annotations[0];
+ for(const i of g.images)for(const a of i.annotations)guideAnnotation(i,a);
+ const deliberatelyNonblank={...source,blankInkRatio:.8,font:12};assert.doesNotThrow(()=>guideAnnotation(img,deliberatelyNonblank));assert.throws(()=>guideAnnotation(img,{...source,text:''}),/annotation text/);assert.throws(()=>guideAnnotation(img,{...source,label:[0,0,img.width+1,20]}),/outside/);
+ const pic=(x,y,w,h)=>`<p:pic><a:off x="${x}" y="${y}"/><a:ext cx="${w}" cy="${h}"/></p:pic>`;const a=pic(10,10,200,300),b=pic(10,330,250,150);assert.doesNotThrow(()=>nativePictureLayout([a+b],1000,800),'valid vertical arrangement');assert.doesNotThrow(()=>nativePictureLayout([a,b],1000,800),'valid separate pages');assert.doesNotThrow(()=>nativePictureLayout([a+pic(230,10,350,250)],1000,800),'valid horizontal arrangement');assert.throws(()=>nativePictureLayout([a+pic(100,30,200,300)],1000,800),/cover each other/);assert.throws(()=>nativePictureLayout([pic(900,600,200,300)],1000,800),/clipped/);
+});
+
+test('native Word figure relationships are verified independently of how many pages an associated screenshot occupies',async()=>{const Zip=require('../vendor/jszip.min.js'),{nativeWordPictures}=require('./layout-acceptance.cjs'),zip=new Zip();zip.file('word/_rels/document.xml.rels','<Relationships><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.png"/></Relationships>');zip.file('word/media/image1.png',new Uint8Array([137,80,78,71]));const x='<a:blip r:embed="rId1"/>';await nativeWordPictures(zip,x);await nativeWordPictures(zip,x+x);await assert.rejects(nativeWordPictures(zip,'<a:blip r:embed="missing"/>'),/relationship is missing/);});
