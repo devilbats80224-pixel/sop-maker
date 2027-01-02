@@ -50,7 +50,47 @@
   for(const x of reg.standaloneConditions){const d=docs.get(x.edition),p=d?.pages[x.page-1];if(!p||d.id!==x.sourceId||x.sourceOnly!==true||x.operationAuthority!==false||!Array.isArray(x.context)||!x.context.length)fail();const refs=x.context.map(r=>ref(d,r,['atomic-warning','explicit-source-condition-without-active-owner']));if(refs.some(r=>r.page!==x.page))fail();slot(d,x.page).standalone.push(...refs.map(r=>r.text));}
   return byPage;
  }
+ // This overlay changes projected ownership only after the entire previous
+ // native/figure/context catalogue has passed its original validation. No
+ // source member or approved target is created, stored or learned here.
+ function authoredStepProjection(reg,base,validated,digest){
+  const fail=()=>{throw Error('手冊原生完整編號步驟來源證據不符');};
+  if(reg?.schema!=='manual-exact-authored-step-admission-v1'||reg.sourceOnly!==true||reg.operationAuthority!==false||reg.automaticStore!==false||!hex(reg.qualifiedLedgerSHA)||reg.catalogSHA!==digest(JSON.stringify(base))||!Array.isArray(reg.scopes))fail();
+  const scopes=new Map(),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const contains=(a,b)=>b[0]>=a[0]-Number.EPSILON&&b[1]>=a[1]-Number.EPSILON&&b[0]+b[2]<=a[0]+a[2]+Number.EPSILON&&b[1]+b[3]<=a[1]+a[3]+Number.EPSILON;
+  for(const scope of reg.scopes){
+   const {proofSHA,...raw}=scope,key=scope.edition+':'+scope.page,d=base.documents.find(q=>q.sourceSHA===scope.edition),p=d?.pages[scope.page-1];
+   if(!p||d.id!==scope.sourceId||p.nativeSourceSHA!==scope.nativeSourceSHA||!p.sourceGeometryBound||!hex(scope.nativeGeometrySHA)||!hex(scope.actualTargetProofSHA)||digest(JSON.stringify(raw))!==proofSHA||scope.sourceOnly!==true||scope.operationAuthority!==false||scopes.has(key)||!Array.isArray(scope.groups)||!scope.groups.length)fail();
+   const owners=new Set(),assigned=new Set(),rows=new Map(p.rows.map(r=>[r.ordinal,r]));
+   const ref=m=>{const r=rows.get(m?.ordinal);if(!r||r.sourceSHA!==m.sourceSHA||r.targetSHA!==m.targetSHA||r.evidenceSHA!==m.evidenceSHA)fail();return r;};
+   for(const g of scope.groups){
+    const marker=ref(g.marker),detail=ref(g.detail),old=p.procedures.find(x=>x.ownerSourceSHA===g.ownerSourceSHA);
+    if(g.sourceOnly!==true||g.operationAuthority!==false||g.sourceRole!=='indexed-source-step'||!validNumber(g.number)||g.ownerSourceSHA!==marker.sourceSHA||marker.step!==g.number||marker.stepRole!==g.sourceRole||detail===marker||detail.route==='accepted-linked-source-member'||detail.caption||['heading-reference','condition-reference'].includes(detail.priorReviewedTarget?.role)||!same(old??null,g.previousOwner)||old?.heldCount||owners.has(g.ownerSourceSHA)||!validRect(g.rect)||!validRect(g.markerRect)||!validRect(g.bodyRect)||!contains(g.rect,g.markerRect)||!contains(g.rect,g.bodyRect)||g.bodyRect[0]<g.markerRect[0]+g.markerRect[2]-Number.EPSILON||!Array.isArray(g.members)||g.members.length<2||g.members[0].ordinal!==marker.ordinal||g.members[1].ordinal!==detail.ordinal)fail();
+    const members=g.members.map(ref),ord=new Set(members.map(r=>r.ordinal));
+    if(ord.size!==members.length||members.some(r=>assigned.has(r.ordinal)||r.ordinal!==marker.ordinal&&r.step!==undefined||r.route==='accepted-linked-source-member'&&!ord.has(r.linkedOwnerOrdinal)||r.sourceGroup&&!r.sourceGroup.memberOrdinals.every(i=>ord.has(i))||p.procedures.some(q=>q.ownerSourceSHA!==g.ownerSourceSHA&&q.rows.includes(r.ordinal))))fail();
+    for(const r of members)assigned.add(r.ordinal);owners.add(g.ownerSourceSHA);
+   }
+   scopes.set(key,scope);
+  }
+  return {...validated,page:(doc,page)=>{
+   const p=validated.page(doc,page),scope=scopes.get(doc?.sourceSHA+':'+page);if(!p||!scope)return p;
+   const rows=p.rows.map(r=>({...r})),by=new Map(rows.map(r=>[r.ordinal,r])),procedures=[...p.procedures];
+   for(const g of scope.groups){
+    const i=procedures.findIndex(q=>q.ownerSourceSHA===g.ownerSourceSHA),prior=i<0?null:procedures[i];
+    for(const r of rows)if(r.stepOwnerSHA===g.ownerSourceSHA){delete r.stepOwner;delete r.stepOwnerSHA;}
+    for(const m of g.members){const r=by.get(m.ordinal);r.stepOwner=g.number;r.stepOwnerSHA=g.ownerSourceSHA;}
+    const marker=by.get(g.marker.ordinal);marker.rect=g.rect;
+    const group={number:g.number,sourceRole:g.sourceRole,ownerSourceSHA:g.ownerSourceSHA,rows:g.members.map(m=>m.ordinal),heldCount:0,rect:g.rect,photos:prior?.photos||[],sourceNativeOwnerProofSHA:scope.proofSHA,authoredDetailOrdinal:g.detail.ordinal,authoredComplete:true};
+    if(i<0)procedures.push(group);else procedures[i]=group;
+   }
+   // Use actual marker source order; preserve source section/step identities.
+   const order=new Map(p.sourceSteps.map((s,i)=>[s.sourceSHA,i]));
+   procedures.sort((a,b)=>order.get(a.ownerSourceSHA)-order.get(b.ownerSourceSHA));
+   return {...p,rows,procedures};
+  }};
+ }
  function readCatalog(data,digest){
+  if(data?.referenceAuthoredStepAdmission!==undefined){const {referenceAuthoredStepAdmission,...base}=data;return authoredStepProjection(referenceAuthoredStepAdmission,base,readCatalog(base,digest),digest);}
   if(data?.schema!=='manual-pdf-source-draft-v1'||data.operationAuthority!==false||data.automaticStore!==false||!hex(data.ledgerSHA)||!Array.isArray(data.documents)||!data.targets||typeof digest!=='function')throw Error('手冊來源索引格式不符');
   const target=new Map(Object.entries(data.targets));for(const [key,value] of target){if(!hex(key)||typeof value!=='string'||digest(value)!==key)throw Error('手冊譯文指紋不符');}
   const docs=new Map(),tables=new Map();for(const d of data.documents){
@@ -205,7 +245,9 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    // not skip it to select a later sentence tagged as "operation" inside
    // the NOTE. Captions/condition-only members are not promoted to action.
    let detail=r;
-   if(bareStep(r.translation)){
+   const exactAuthored=known.procedures.find(g=>g.ownerSourceSHA===r.sourceSHA&&g.authoredComplete);
+   if(exactAuthored)detail=known.rows.find(q=>q.ordinal===exactAuthored.authoredDetailOrdinal)||r;
+   else if(bareStep(r.translation)){
     const physical=known.procedures.find(g=>g.ownerSourceSHA===r.sourceSHA&&g.sourceNativeOwnerProofSHA);
     const sequence=physical?physical.rows.slice(1).map(i=>known.rows.find(q=>q.ordinal===i)):Array.from({length:known.sourceCount-r.ordinal-1},(_,i)=>known.rows.find(q=>q.ordinal===r.ordinal+1+i));
     for(const q of sequence){
@@ -220,10 +262,10 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    const explicitFigure=known.explicitFigureOwners?.get(group.ownerSourceSHA),figureProof=known.figureProjection?.figureFor(group.ownerSourceSHA),captionOrdinals=known.figureProjection?.captionOrdinals,contextProof=known.procedureContext?.groups.get(group.ownerSourceSHA),withdrawn=known.procedureContext?.withdraw.get(group.ownerSourceSHA), members=group.rows.map(n=>known.rows.find(r=>r.ordinal===n)).filter(r=>r&&r.route!=='accepted-linked-source-member'&&!captionOrdinals?.has(r.ordinal)&&!withdrawn?.has(r.ordinal)),baseMark=marks.find(r=>r.sourceSHA===group.ownerSourceSHA),detail=members.find(r=>r.sourceSHA===baseMark?.detailSourceSHA&&r.targetSHA===baseMark?.detailTargetSHA);
    let mark=baseMark,selected=detail&&!bareStep(detail.translation)?[detail]:[];
    const terminal=s=>/[。！？.!?](?:[）)\]"”’])?\s*$/u.test(s);
-   if(selected.length&&!detail.sourceGroup&&!terminal(detail.translation)){
+   if(selected.length&&!group.authoredComplete&&!detail.sourceGroup&&!terminal(detail.translation)){
     for(let j=members.indexOf(detail)+1;j<members.length;j++){const r=members[j],prev=selected.at(-1);if(!r||r.caption||r.step!==undefined||noteBoundary(r.translation)||!group.sourceNativeOwnerProofSHA&&r.ordinal!==prev.ordinal+1||group.heldCount&&r.ordinal!==prev.ordinal+1)break;selected.push(r);if(terminal(r.translation))break;}
    }
-   const incomplete=!selected.length||!!detail&&!detail.sourceGroup&&!terminal(selected.at(-1).translation);
+   const incomplete=!selected.length||!group.authoredComplete&&!!detail&&!detail.sourceGroup&&!terminal(selected.at(-1).translation);
    if(mark&&incomplete){mark={...mark,text:sourceLabel(group.number,group.sourceRole)};selected=[];}
    else if(mark&&selected.length>1)mark={...mark,text:selected.map(r=>r.translation).join('\n'),detailMembers:selected.map(r=>[r.sourceSHA,r.targetSHA])};
    const section=contextProof?.section||[],normalHeadings=section.filter(r=>r.kind==='section-heading'),conditionalHeadings=section.filter(r=>r.kind==='conditional-section-heading'),contextRefs=[...section,...(contextProof?.conditions||[]),...(contextProof?.body||[])];
@@ -239,7 +281,7 @@ const by=new Map(known.rows.map(r=>[r.ordinal,r])),pins=[t.heading,...t.context,
    const sourcePhotos=explicitFigure?.state==='bound'?[]:explicitFigure?.state==='held'||explicitFigure?.state==='prior-bound'?originalPhotos.filter(f=>explicitFigure.figures.includes(String(f.figure).toLowerCase())):figureProof?[{figure:figureProof.figures.map(f=>f.figure).join('、'),rect:figureProof.rect,assetSHA:figureProof.originalPageSHA,evidenceSHA:figureProof.evidenceSHA,sourceCaption:figureProof.figures.flatMap(f=>f.captionMembers.map(x=>known.rows.find(r=>r.ordinal===x.ordinal)?.translation)).filter(Boolean).join('\n')}]:originalPhotos;
    const crossPhotos=(known.crossFigureProjection||[]).filter(g=>g.kind==='explicit-original-figure'&&g.actions.some(a=>a.page===p&&a.ownerSourceSHA===group.ownerSourceSHA)).map(g=>({figure:g.number,sourcePage:g.page,key:'cross-figure-'+g.evidenceSHA,rect:g.figureRect,assetSHA:g.originalPageSHA,evidenceSHA:g.evidenceSHA,sourceCaption:g.captionText}));
    const explicitHold=explicitFigure?.state==='held';
-   const selectedRect=explicitFigure?.actionRect||figureProof?.actionRect||group.rect;
+   const selectedRect=group.authoredComplete?group.rect:explicitFigure?.actionRect||figureProof?.actionRect||group.rect;
    const foreignInBody=foreignFigures.some(g=>g.assets.some(a=>overlaps(selectedRect,a.sourceRect)));
    // An old source section can contain the adjacent step's confirmed
    // original photograph. Keep readable current text and the full original
