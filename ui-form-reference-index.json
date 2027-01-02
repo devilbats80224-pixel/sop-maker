@@ -7963,7 +7963,48 @@
               "width": 1280,
               "height": 1000
             }
-          ]
+          ],
+          "protectedRegions": [
+            {
+              "x": 0.92469482421875,
+              "y": 0.668,
+              "w": 0.0359375,
+              "h": 0.061
+            }
+          ],
+          "functionGuide": {
+            "title": "收藏與最近開啟",
+            "topicGroup": "sop-browser-desktop-08-favorites",
+            "marks": [
+              {
+                "text": "點星號收藏",
+                "rect": {
+                  "x": 0.92469482421875,
+                  "y": 0.668,
+                  "w": 0.0359375,
+                  "h": 0.061
+                },
+                "instruction": "把常用文件加入收藏。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-unchanged-library-ui",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+            "essentialRegions": [
+              {
+                "x": 0.92469482421875,
+                "y": 0.668,
+                "w": 0.0359375,
+                "h": 0.061
+              }
+            ]
+          }
         },
         {
           "id": "05-starred",
@@ -7974,7 +8015,71 @@
               "width": 1280,
               "height": 1000
             }
-          ]
+          ],
+          "protectedRegions": [
+            {
+              "x": 0.92469482421875,
+              "y": 0.668,
+              "w": 0.0359375,
+              "h": 0.061
+            },
+            {
+              "x": 0.0140625,
+              "y": 0.2326875,
+              "w": 0.15546875,
+              "h": 0.038
+            }
+          ],
+          "functionGuide": {
+            "title": "收藏與最近開啟",
+            "topicGroup": "sop-browser-desktop-08-favorites",
+            "marks": [
+              {
+                "text": "已加入收藏",
+                "rect": {
+                  "x": 0.92469482421875,
+                  "y": 0.668,
+                  "w": 0.0359375,
+                  "h": 0.061
+                },
+                "instruction": "實心星號表示已收藏；再次點選可取消。",
+                "kind": "control"
+              },
+              {
+                "text": "我的收藏",
+                "rect": {
+                  "x": 0.0140625,
+                  "y": 0.2326875,
+                  "w": 0.15546875,
+                  "h": 0.038
+                },
+                "instruction": "切換左側我的收藏。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-unchanged-library-ui",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+            "essentialRegions": [
+              {
+                "x": 0.92469482421875,
+                "y": 0.668,
+                "w": 0.0359375,
+                "h": 0.061
+              },
+              {
+                "x": 0.0140625,
+                "y": 0.2326875,
+                "w": 0.15546875,
+                "h": 0.038
+              }
+            ]
+          }
         },
         {
           "id": "06-favorites",
@@ -7985,7 +8090,71 @@
               "width": 1280,
               "height": 1000
             }
-          ]
+          ],
+          "protectedRegions": [
+            {
+              "x": 0.21436767578125,
+              "y": 0.622,
+              "w": 0.7189208984375,
+              "h": 0.061
+            },
+            {
+              "x": 0.0140625,
+              "y": 0.27269,
+              "w": 0.15546875,
+              "h": 0.038
+            }
+          ],
+          "functionGuide": {
+            "title": "收藏與最近開啟",
+            "topicGroup": "sop-browser-desktop-08-favorites",
+            "marks": [
+              {
+                "text": "收藏文件",
+                "rect": {
+                  "x": 0.21436767578125,
+                  "y": 0.622,
+                  "w": 0.7189208984375,
+                  "h": 0.061
+                },
+                "instruction": "目前只列已收藏的文件。",
+                "kind": "control"
+              },
+              {
+                "text": "最近開啟",
+                "rect": {
+                  "x": 0.0140625,
+                  "y": 0.27269,
+                  "w": 0.15546875,
+                  "h": 0.038
+                },
+                "instruction": "左側最近開啟可找已讀過的文件。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-unchanged-library-ui",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+            "essentialRegions": [
+              {
+                "x": 0.21436767578125,
+                "y": 0.622,
+                "w": 0.7189208984375,
+                "h": 0.061
+              },
+              {
+                "x": 0.0140625,
+                "y": 0.27269,
+                "w": 0.15546875,
+                "h": 0.038
+              }
+            ]
+          }
         },
         {
           "id": "07-clear-selected",
@@ -7996,7 +8165,71 @@
               "width": 1280,
               "height": 1000
             }
-          ]
+          ],
+          "protectedRegions": [
+            {
+              "x": 0.23682861328125,
+              "y": 0.44725,
+              "w": 0.01015625,
+              "h": 0.013
+            },
+            {
+              "x": 0.22432861328125,
+              "y": 0.47975,
+              "w": 0.090625,
+              "h": 0.037
+            }
+          ],
+          "functionGuide": {
+            "title": "清理本機資料與重新選檔",
+            "topicGroup": "sop-browser-desktop-10-clear",
+            "marks": [
+              {
+                "text": "選擇清理範圍",
+                "rect": {
+                  "x": 0.23682861328125,
+                  "y": 0.44725,
+                  "w": 0.01015625,
+                  "h": 0.013
+                },
+                "instruction": "設定中可選開啟紀錄、收藏或目前／已記住的資料夾。此例只選資料夾及路徑。",
+                "kind": "control"
+              },
+              {
+                "text": "清除選取項目",
+                "rect": {
+                  "x": 0.22432861328125,
+                  "y": 0.47975,
+                  "w": 0.090625,
+                  "h": 0.037
+                },
+                "instruction": "先核對範圍再按清除。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-unchanged-library-ui",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+            "essentialRegions": [
+              {
+                "x": 0.23682861328125,
+                "y": 0.44725,
+                "w": 0.01015625,
+                "h": 0.013
+              },
+              {
+                "x": 0.22432861328125,
+                "y": 0.47975,
+                "w": 0.090625,
+                "h": 0.037
+              }
+            ]
+          }
         },
         {
           "id": "08-clear-confirm",
@@ -8007,7 +8240,71 @@
               "width": 1280,
               "height": 1000
             }
-          ]
+          ],
+          "protectedRegions": [
+            {
+              "x": 0.22432861328125,
+              "y": 0.42325,
+              "w": 0.7349365234375,
+              "h": 0.021
+            },
+            {
+              "x": 0.22432861328125,
+              "y": 0.48025,
+              "w": 0.14921875,
+              "h": 0.037
+            }
+          ],
+          "functionGuide": {
+            "title": "清理本機資料與重新選檔",
+            "topicGroup": "sop-browser-desktop-10-clear",
+            "marks": [
+              {
+                "text": "核對清理內容",
+                "rect": {
+                  "x": 0.22432861328125,
+                  "y": 0.42325,
+                  "w": 0.7349365234375,
+                  "h": 0.021
+                },
+                "instruction": "只會清除所選本機記錄，不刪除原始文件。",
+                "kind": "status"
+              },
+              {
+                "text": "確認清理",
+                "rect": {
+                  "x": 0.22432861328125,
+                  "y": 0.48025,
+                  "w": 0.14921875,
+                  "h": 0.037
+                },
+                "instruction": "確認內容無誤才按；也可取消。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-unchanged-library-ui",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+            "essentialRegions": [
+              {
+                "x": 0.22432861328125,
+                "y": 0.42325,
+                "w": 0.7349365234375,
+                "h": 0.021
+              },
+              {
+                "x": 0.22432861328125,
+                "y": 0.48025,
+                "w": 0.14921875,
+                "h": 0.037
+              }
+            ]
+          }
         },
         {
           "id": "09-cleared",
@@ -8018,7 +8315,48 @@
               "width": 1280,
               "height": 1000
             }
-          ]
+          ],
+          "protectedRegions": [
+            {
+              "x": 0.22432861328125,
+              "y": 0.62325,
+              "w": 0.7349365234375,
+              "h": 0.021
+            }
+          ],
+          "functionGuide": {
+            "title": "清理本機資料與重新選檔",
+            "topicGroup": "sop-browser-desktop-10-clear",
+            "marks": [
+              {
+                "text": "清理完成",
+                "rect": {
+                  "x": 0.22432861328125,
+                  "y": 0.62325,
+                  "w": 0.7349365234375,
+                  "h": 0.021
+                },
+                "instruction": "目前資料夾清空、預覽關閉，但原始文件仍在原處。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-unchanged-library-ui",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "4f62b6dca30f80eae0062d8e34a56983085dca21b271f949f2eda18a2860566c",
+            "essentialRegions": [
+              {
+                "x": 0.22432861328125,
+                "y": 0.62325,
+                "w": 0.7349365234375,
+                "h": 0.021
+              }
+            ]
+          }
         },
         {
           "id": "search-ready",
@@ -8415,7 +8753,8 @@
           "caseFold": "upper",
           "minConfidence": 0.6
         }
-      ]
+      ],
+      "formalSourceCommit": "38eecaa047d328f0621075f192512194b14c62b8"
     },
     {
       "id": "sop-browser-current-mobile",
@@ -8892,7 +9231,71 @@
               "width": 390,
               "height": 844
             }
-          ]
+          ],
+          "protectedRegions": [
+            {
+              "x": 0.8666666666666667,
+              "y": 0.9003443424170616,
+              "w": 0.09743589743589744,
+              "h": 0.06635071090047394
+            },
+            {
+              "x": 0.3435897435897436,
+              "y": 0.06872037914691943,
+              "w": 0.3128205128205128,
+              "h": 0.052132701421800945
+            }
+          ],
+          "functionGuide": {
+            "title": "收藏與最近開啟",
+            "topicGroup": "sop-browser-mobile-08-favorites",
+            "marks": [
+              {
+                "text": "收藏星號",
+                "rect": {
+                  "x": 0.8666666666666667,
+                  "y": 0.9003443424170616,
+                  "w": 0.09743589743589744,
+                  "h": 0.06635071090047394
+                },
+                "instruction": "點星號加入或取消收藏。",
+                "kind": "control"
+              },
+              {
+                "text": "我的收藏",
+                "rect": {
+                  "x": 0.3435897435897436,
+                  "y": 0.06872037914691943,
+                  "w": 0.3128205128205128,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "點上方我的收藏。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "40129efba92f060e209a12b05669eb2675d63cc0cf2840a96267133b5d12009d",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-unchanged-library-ui",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "40129efba92f060e209a12b05669eb2675d63cc0cf2840a96267133b5d12009d",
+            "essentialRegions": [
+              {
+                "x": 0.8666666666666667,
+                "y": 0.9003443424170616,
+                "w": 0.09743589743589744,
+                "h": 0.06635071090047394
+              },
+              {
+                "x": 0.3435897435897436,
+                "y": 0.06872037914691943,
+                "w": 0.3128205128205128,
+                "h": 0.052132701421800945
+              }
+            ]
+          }
         },
         {
           "id": "favorites",
@@ -8903,7 +9306,48 @@
               "width": 390,
               "height": 844
             }
-          ]
+          ],
+          "protectedRegions": [
+            {
+              "x": 0.03333333333333333,
+              "y": 0.8612448163507109,
+              "w": 0.17435897435897435,
+              "h": 0.02843601895734597
+            }
+          ],
+          "functionGuide": {
+            "title": "收藏與最近開啟",
+            "topicGroup": "sop-browser-mobile-08-favorites",
+            "marks": [
+              {
+                "text": "收藏清單",
+                "rect": {
+                  "x": 0.03333333333333333,
+                  "y": 0.8612448163507109,
+                  "w": 0.17435897435897435,
+                  "h": 0.02843601895734597
+                },
+                "instruction": "切換後只列已收藏的文件。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "40129efba92f060e209a12b05669eb2675d63cc0cf2840a96267133b5d12009d",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-unchanged-library-ui",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "40129efba92f060e209a12b05669eb2675d63cc0cf2840a96267133b5d12009d",
+            "essentialRegions": [
+              {
+                "x": 0.03333333333333333,
+                "y": 0.8612448163507109,
+                "w": 0.17435897435897435,
+                "h": 0.02843601895734597
+              }
+            ]
+          }
         },
         {
           "id": "preview",
@@ -8914,7 +9358,48 @@
               "width": 390,
               "height": 844
             }
-          ]
+          ],
+          "protectedRegions": [
+            {
+              "x": 0.09743589743589744,
+              "y": 0.08886255924170616,
+              "w": 0.8051282051282052,
+              "h": 0.0835308056872038
+            }
+          ],
+          "functionGuide": {
+            "title": "Word／PowerPoint／Excel／文字預覽",
+            "topicGroup": "sop-browser-mobile-05-office",
+            "marks": [
+              {
+                "text": "文字檔預覽",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.08886255924170616,
+                  "w": 0.8051282051282052,
+                  "h": 0.0835308056872038
+                },
+                "instruction": "TXT 等純文字可直接閱讀，不會改寫原檔。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "40129efba92f060e209a12b05669eb2675d63cc0cf2840a96267133b5d12009d",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-unchanged-library-ui",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "40129efba92f060e209a12b05669eb2675d63cc0cf2840a96267133b5d12009d",
+            "essentialRegions": [
+              {
+                "x": 0.09743589743589744,
+                "y": 0.08886255924170616,
+                "w": 0.8051282051282052,
+                "h": 0.0835308056872038
+              }
+            ]
+          }
         },
         {
           "id": "minimized",
@@ -8936,7 +9421,48 @@
               "width": 390,
               "height": 844
             }
-          ]
+          ],
+          "protectedRegions": [
+            {
+              "x": 0.6666666666666666,
+              "y": 0.06872037914691943,
+              "w": 0.3128205128205128,
+              "h": 0.052132701421800945
+            }
+          ],
+          "functionGuide": {
+            "title": "收藏與最近開啟",
+            "topicGroup": "sop-browser-mobile-08-favorites",
+            "marks": [
+              {
+                "text": "最近開啟",
+                "rect": {
+                  "x": 0.6666666666666666,
+                  "y": 0.06872037914691943,
+                  "w": 0.3128205128205128,
+                  "h": 0.052132701421800945
+                },
+                "instruction": "從最近開啟快速回到用過的文件。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "40129efba92f060e209a12b05669eb2675d63cc0cf2840a96267133b5d12009d",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-unchanged-library-ui",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "40129efba92f060e209a12b05669eb2675d63cc0cf2840a96267133b5d12009d",
+            "essentialRegions": [
+              {
+                "x": 0.6666666666666666,
+                "y": 0.06872037914691943,
+                "w": 0.3128205128205128,
+                "h": 0.052132701421800945
+              }
+            ]
+          }
         },
         {
           "id": "return-all",
@@ -9166,7 +9692,8 @@
           ],
           "conditions": []
         }
-      ]
+      ],
+      "formalSourceCommit": "38eecaa047d328f0621075f192512194b14c62b8"
     },
     {
       "id": "construction-report-organizer-desktop-public",
@@ -92779,6 +93306,4152 @@
                 "y": 0.9462196386255924,
                 "w": 0.4307692307692308,
                 "h": 0.041932020142180094
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "sop-browser-full-desktop-prior-current-responsive-native",
+      "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+      "sourceSHA": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+      "sourceMode": "prior-current-responsive-native",
+      "formalSourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "sop-browser-desktop-001",
+          "rawFrames": [
+            {
+              "sha": "acdba4f3b85e82a0c306060d1d814e3381ad4eef01614df5fc384b65c4f5c344",
+              "width": 1440,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.7645833333333333,
+              "y": 0.121,
+              "w": 0.08958333333333333,
+              "h": 0.038
+            }
+          ],
+          "functionGuide": {
+            "title": "開啟檔案庫與選資料夾",
+            "topicGroup": "sop-browser-desktop-01-open",
+            "marks": [
+              {
+                "text": "選擇本機資料夾",
+                "rect": {
+                  "x": 0.7645833333333333,
+                  "y": 0.121,
+                  "w": 0.08958333333333333,
+                  "h": 0.038
+                },
+                "instruction": "從 FabHub 打開 SOP 檔案庫；點選擇本機資料夾。Chrome 支援資料夾授權時顯示系統選取視窗。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "fc844c6ec7c0b3869d91c2aedf8093e1ca62591f24ccc6e8dab6b795f188228e",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-responsive-native",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "fc844c6ec7c0b3869d91c2aedf8093e1ca62591f24ccc6e8dab6b795f188228e",
+            "essentialRegions": [
+              {
+                "x": 0.7645833333333333,
+                "y": 0.121,
+                "w": 0.08958333333333333,
+                "h": 0.038
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-004",
+          "rawFrames": [
+            {
+              "sha": "e312ab0e955de3bff5b6e05c41f336749a58409a19f6f6561202a717f2b5fa60",
+              "width": 1440,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.19444444444444445,
+              "y": 0.266,
+              "w": 0.08055555555555559,
+              "h": 0.011
+            },
+            {
+              "x": 0.19305555555555556,
+              "y": 0.461,
+              "w": 0.2847222222222222,
+              "h": 0.036
+            }
+          ],
+          "functionGuide": {
+            "title": "資料夾與檔案篩選",
+            "topicGroup": "sop-browser-desktop-02-folder",
+            "marks": [
+              {
+                "text": "確認讀入文件數",
+                "rect": {
+                  "x": 0.19444444444444445,
+                  "y": 0.266,
+                  "w": 0.08055555555555559,
+                  "h": 0.011
+                },
+                "instruction": "根資料夾下的文件與子資料夾自動列出。",
+                "kind": "status"
+              },
+              {
+                "text": "選擇子資料夾",
+                "rect": {
+                  "x": 0.19305555555555556,
+                  "y": 0.461,
+                  "w": 0.2847222222222222,
+                  "h": 0.036
+                },
+                "instruction": "可利用清單上方下拉選擇子資料夾。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "fc844c6ec7c0b3869d91c2aedf8093e1ca62591f24ccc6e8dab6b795f188228e",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-responsive-native",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "fc844c6ec7c0b3869d91c2aedf8093e1ca62591f24ccc6e8dab6b795f188228e",
+            "essentialRegions": [
+              {
+                "x": 0.19444444444444445,
+                "y": 0.266,
+                "w": 0.08055555555555559,
+                "h": 0.011
+              },
+              {
+                "x": 0.19305555555555556,
+                "y": 0.461,
+                "w": 0.2847222222222222,
+                "h": 0.036
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-006",
+          "rawFrames": [
+            {
+              "sha": "05a792b79a686ffd0699dd83915dc1c0fa41ca1a12a5ab979f783f674561eac3",
+              "width": 1440,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.19305555555555556,
+              "y": 0.461,
+              "w": 0.2847222222222222,
+              "h": 0.036
+            },
+            {
+              "x": 0.19305555555555556,
+              "y": 0.313,
+              "w": 0.7770833333333333,
+              "h": 0.05
+            }
+          ],
+          "functionGuide": {
+            "title": "搜尋文件與格式",
+            "topicGroup": "sop-browser-desktop-03-search",
+            "marks": [
+              {
+                "text": "目前資料夾",
+                "rect": {
+                  "x": 0.19305555555555556,
+                  "y": 0.461,
+                  "w": 0.2847222222222222,
+                  "h": 0.036
+                },
+                "instruction": "先確定要搜尋的範圍。",
+                "kind": "status"
+              },
+              {
+                "text": "輸入關鍵字",
+                "rect": {
+                  "x": 0.19305555555555556,
+                  "y": 0.313,
+                  "w": 0.7770833333333333,
+                  "h": 0.05
+                },
+                "instruction": "可用檔名、機型、路徑等交叉搜尋。一般搜尋不是自動掃描全文。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "fc844c6ec7c0b3869d91c2aedf8093e1ca62591f24ccc6e8dab6b795f188228e",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-responsive-native",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "fc844c6ec7c0b3869d91c2aedf8093e1ca62591f24ccc6e8dab6b795f188228e",
+            "essentialRegions": [
+              {
+                "x": 0.19305555555555556,
+                "y": 0.461,
+                "w": 0.2847222222222222,
+                "h": 0.036
+              },
+              {
+                "x": 0.19305555555555556,
+                "y": 0.313,
+                "w": 0.7770833333333333,
+                "h": 0.05
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-007",
+          "rawFrames": [
+            {
+              "sha": "d3eb909636fb252fe422753eb2c05b892a19d58a2e6dbbce9a6b5382e99eb02f",
+              "width": 1440,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.19305555555555556,
+              "y": 0.313,
+              "w": 0.7770833333333333,
+              "h": 0.05
+            },
+            {
+              "x": 0.24930555555555556,
+              "y": 0.512,
+              "w": 0.029861111111111113,
+              "h": 0.03
+            }
+          ],
+          "functionGuide": {
+            "title": "搜尋文件與格式",
+            "topicGroup": "sop-browser-desktop-03-search",
+            "marks": [
+              {
+                "text": "核對查詢字串",
+                "rect": {
+                  "x": 0.19305555555555556,
+                  "y": 0.313,
+                  "w": 0.7770833333333333,
+                  "h": 0.05
+                },
+                "instruction": "查詢後只顯示符合資料夾與名稱的文件。",
+                "kind": "status"
+              },
+              {
+                "text": "依格式篩選",
+                "rect": {
+                  "x": 0.24930555555555556,
+                  "y": 0.512,
+                  "w": 0.029861111111111113,
+                  "h": 0.03
+                },
+                "instruction": "需要 PDF 時再按 PDF，也能改選其他格式。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "fc844c6ec7c0b3869d91c2aedf8093e1ca62591f24ccc6e8dab6b795f188228e",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-responsive-native",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "fc844c6ec7c0b3869d91c2aedf8093e1ca62591f24ccc6e8dab6b795f188228e",
+            "essentialRegions": [
+              {
+                "x": 0.19305555555555556,
+                "y": 0.313,
+                "w": 0.7770833333333333,
+                "h": 0.05
+              },
+              {
+                "x": 0.24930555555555556,
+                "y": 0.512,
+                "w": 0.029861111111111113,
+                "h": 0.03
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-008",
+          "rawFrames": [
+            {
+              "sha": "dc5248967db0bb938c46dd602efdcd2aced009fb93004110a77aab5d2c16ea04",
+              "width": 1440,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.24930555555555556,
+              "y": 0.512,
+              "w": 0.03125,
+              "h": 0.03
+            },
+            {
+              "x": 0.25763888888888886,
+              "y": 0.724,
+              "w": 0.08055555555555556,
+              "h": 0.011
+            }
+          ],
+          "functionGuide": {
+            "title": "搜尋文件與格式",
+            "topicGroup": "sop-browser-desktop-03-search",
+            "marks": [
+              {
+                "text": "PDF 篩選已套用",
+                "rect": {
+                  "x": 0.24930555555555556,
+                  "y": 0.512,
+                  "w": 0.03125,
+                  "h": 0.03
+                },
+                "instruction": "只瀏覽符合格式的清單。",
+                "kind": "status"
+              },
+              {
+                "text": "開啟文件",
+                "rect": {
+                  "x": 0.25763888888888886,
+                  "y": 0.724,
+                  "w": 0.08055555555555556,
+                  "h": 0.011
+                },
+                "instruction": "點文件名稱可直接預覽。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "fc844c6ec7c0b3869d91c2aedf8093e1ca62591f24ccc6e8dab6b795f188228e",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-responsive-native",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "fc844c6ec7c0b3869d91c2aedf8093e1ca62591f24ccc6e8dab6b795f188228e",
+            "essentialRegions": [
+              {
+                "x": 0.24930555555555556,
+                "y": 0.512,
+                "w": 0.03125,
+                "h": 0.03
+              },
+              {
+                "x": 0.25763888888888886,
+                "y": 0.724,
+                "w": 0.08055555555555556,
+                "h": 0.011
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-009",
+          "rawFrames": [
+            {
+              "sha": "7e161a52b0fdddd38039f861b0bd25cbc939db85ccfa64dea38d592c4a81b75d",
+              "width": 1440,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.00625,
+              "y": 0.013,
+              "w": 0.09027777777777778,
+              "h": 0.013
+            },
+            {
+              "x": 0.8652777777777778,
+              "y": 0.005,
+              "w": 0.05138888888888889,
+              "h": 0.029999999999999992
+            }
+          ],
+          "functionGuide": {
+            "title": "閱讀 PDF 與縮放翻頁",
+            "topicGroup": "sop-browser-desktop-04-pdf",
+            "marks": [
+              {
+                "text": "核對 PDF 檔名",
+                "rect": {
+                  "x": 0.00625,
+                  "y": 0.013,
+                  "w": 0.09027777777777778,
+                  "h": 0.013
+                },
+                "instruction": "確認目前讀取的是要找的 PDF。",
+                "kind": "status"
+              },
+              {
+                "text": "適合整頁",
+                "rect": {
+                  "x": 0.8652777777777778,
+                  "y": 0.005,
+                  "w": 0.05138888888888889,
+                  "h": 0.029999999999999992
+                },
+                "instruction": "點適合整頁檢查完整原頁，不會改寫檔案。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "fc844c6ec7c0b3869d91c2aedf8093e1ca62591f24ccc6e8dab6b795f188228e",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-responsive-native",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "fc844c6ec7c0b3869d91c2aedf8093e1ca62591f24ccc6e8dab6b795f188228e",
+            "essentialRegions": [
+              {
+                "x": 0.00625,
+                "y": 0.013,
+                "w": 0.09027777777777778,
+                "h": 0.013
+              },
+              {
+                "x": 0.8652777777777778,
+                "y": 0.005,
+                "w": 0.05138888888888889,
+                "h": 0.029999999999999992
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-010",
+          "rawFrames": [
+            {
+              "sha": "7e53bff8221393ae8a870d0989eead8f969752d050cb1a4731c6745814f54546",
+              "width": 1440,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.8652777777777778,
+              "y": 0.005,
+              "w": 0.05138888888888889,
+              "h": 0.029999999999999992
+            },
+            {
+              "x": 0.6680555555555555,
+              "y": 0.004,
+              "w": 0.09444444444444444,
+              "h": 0.032
+            },
+            {
+              "x": 0.5013888888888889,
+              "y": 0.004,
+              "w": 0.1625,
+              "h": 0.032
+            }
+          ],
+          "functionGuide": {
+            "title": "閱讀 PDF 與縮放翻頁",
+            "topicGroup": "sop-browser-desktop-04-pdf",
+            "marks": [
+              {
+                "text": "整頁檢視",
+                "rect": {
+                  "x": 0.8652777777777778,
+                  "y": 0.005,
+                  "w": 0.05138888888888889,
+                  "h": 0.029999999999999992
+                },
+                "instruction": "目前以適合整頁方式閱讀，可繼續翻頁與放大。",
+                "kind": "status"
+              },
+              {
+                "text": "加入本機內文搜尋",
+                "rect": {
+                  "x": 0.6680555555555555,
+                  "y": 0.004,
+                  "w": 0.09444444444444444,
+                  "h": 0.032
+                },
+                "instruction": "如要搜尋這份 PDF 內文，需明確點加入本機內文搜尋；僅加入可讀原生文字，不猜測掃描圖片。",
+                "kind": "control"
+              },
+              {
+                "text": "PDF 翻譯與另開",
+                "rect": {
+                  "x": 0.5013888888888889,
+                  "y": 0.004,
+                  "w": 0.1625,
+                  "h": 0.032
+                },
+                "instruction": "可另開 PDF、翻成中文或框選翻譯；完整翻譯請使用翻譯工作區，這裡不修改原檔。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "fc844c6ec7c0b3869d91c2aedf8093e1ca62591f24ccc6e8dab6b795f188228e",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-current-responsive-native",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "fc844c6ec7c0b3869d91c2aedf8093e1ca62591f24ccc6e8dab6b795f188228e",
+            "essentialRegions": [
+              {
+                "x": 0.8652777777777778,
+                "y": 0.005,
+                "w": 0.05138888888888889,
+                "h": 0.029999999999999992
+              },
+              {
+                "x": 0.6680555555555555,
+                "y": 0.004,
+                "w": 0.09444444444444444,
+                "h": 0.032
+              },
+              {
+                "x": 0.5013888888888889,
+                "y": 0.004,
+                "w": 0.1625,
+                "h": 0.032
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "sop-browser-full-desktop-prior-real-native-chrome-folder-dialog",
+      "sourceCommit": "795cfe90a5eff24c95c7df71eaa26776db615fa3",
+      "sourceSHA": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+      "sourceMode": "prior-real-native-chrome-folder-dialog",
+      "formalSourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "sop-browser-desktop-002",
+          "rawFrames": [
+            {
+              "sha": "7b695528a7eec9dcaaa584c8915410897e204d05b026edc2a563206cbd2c19c8",
+              "width": 1440,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.38958333333333334,
+              "y": 0.102,
+              "w": 0.06666666666666667,
+              "h": 0.034
+            },
+            {
+              "x": 0.8256944444444444,
+              "y": 0.878,
+              "w": 0.059722222222222225,
+              "h": 0.035
+            },
+            {
+              "x": 0.22291666666666668,
+              "y": 0.167,
+              "w": 0.07291666666666667,
+              "h": 0.046
+            }
+          ],
+          "functionGuide": {
+            "title": "開啟檔案庫與選資料夾",
+            "topicGroup": "sop-browser-desktop-01-open",
+            "marks": [
+              {
+                "text": "選擇根資料夾",
+                "rect": {
+                  "x": 0.38958333333333334,
+                  "y": 0.102,
+                  "w": 0.06666666666666667,
+                  "h": 0.034
+                },
+                "instruction": "此為既有真實 Chrome 系統視窗示例（介面依作業系統不同）。選取放 SOP 的根資料夾，不必逐個子資料夾。",
+                "kind": "control"
+              },
+              {
+                "text": "確認選取",
+                "rect": {
+                  "x": 0.8256944444444444,
+                  "y": 0.878,
+                  "w": 0.059722222222222225,
+                  "h": 0.035
+                },
+                "instruction": "確認目前資料夾無誤才按 Open／選取。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "bee1b84871b1c608280998e1ba68542a31f603252717b6b4f4977e7c61405bc8",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-real-native-chrome-folder-dialog",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "bee1b84871b1c608280998e1ba68542a31f603252717b6b4f4977e7c61405bc8",
+            "essentialRegions": [
+              {
+                "x": 0.38958333333333334,
+                "y": 0.102,
+                "w": 0.06666666666666667,
+                "h": 0.034
+              },
+              {
+                "x": 0.8256944444444444,
+                "y": 0.878,
+                "w": 0.059722222222222225,
+                "h": 0.035
+              },
+              {
+                "x": 0.22291666666666668,
+                "y": 0.167,
+                "w": 0.07291666666666667,
+                "h": 0.046
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "7b695528a7eec9dcaaa584c8915410897e204d05b026edc2a563206cbd2c19c8",
+            "sourceReceiptSHA": "bee1b84871b1c608280998e1ba68542a31f603252717b6b4f4977e7c61405bc8",
+            "sourceReviewSHA": "5a37a9db8307ea48cb3aa73a62febbcd9d9cb5b02bbd738f15dac65e474fcd3e",
+            "rects": [
+              {
+                "x": 0.22291666666666668,
+                "y": 0.167,
+                "w": 0.07291666666666667,
+                "h": 0.046
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-003",
+          "rawFrames": [
+            {
+              "sha": "3ed5165526da1d74585775a1c876de3641eb5fee2c2323d7997f210b7acce3b6",
+              "width": 1440,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.5638888888888889,
+              "y": 0.195,
+              "w": 0.07777777777777778,
+              "h": 0.038
+            },
+            {
+              "x": 0.34444444444444444,
+              "y": 0.087,
+              "w": 0.3111111111111111,
+              "h": 0.10800000000000001
+            },
+            {
+              "x": 0.34444444444444444,
+              "y": 0.233,
+              "w": 0.3111111111111111,
+              "h": 0.01999999999999999
+            },
+            {
+              "x": 0.34444444444444444,
+              "y": 0.195,
+              "w": 0.21944444444444444,
+              "h": 0.038000000000000006
+            },
+            {
+              "x": 0.6416666666666666,
+              "y": 0.195,
+              "w": 0.01388888888888895,
+              "h": 0.038000000000000006
+            }
+          ],
+          "functionGuide": {
+            "title": "開啟檔案庫與選資料夾",
+            "topicGroup": "sop-browser-desktop-01-open",
+            "marks": [
+              {
+                "text": "確認讀取授權",
+                "rect": {
+                  "x": 0.5638888888888889,
+                  "y": 0.195,
+                  "w": 0.07777777777777778,
+                  "h": 0.038
+                },
+                "instruction": "確認是自己開啟的 SOP 檔案庫及所選資料夾，再允許瀏覽器唯讀存取。畫面為既有真實 Chrome 範例。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "bee1b84871b1c608280998e1ba68542a31f603252717b6b4f4977e7c61405bc8",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "prior-real-native-chrome-folder-dialog",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "bee1b84871b1c608280998e1ba68542a31f603252717b6b4f4977e7c61405bc8",
+            "essentialRegions": [
+              {
+                "x": 0.5638888888888889,
+                "y": 0.195,
+                "w": 0.07777777777777778,
+                "h": 0.038
+              },
+              {
+                "x": 0.34444444444444444,
+                "y": 0.087,
+                "w": 0.3111111111111111,
+                "h": 0.10800000000000001
+              },
+              {
+                "x": 0.34444444444444444,
+                "y": 0.233,
+                "w": 0.3111111111111111,
+                "h": 0.01999999999999999
+              },
+              {
+                "x": 0.34444444444444444,
+                "y": 0.195,
+                "w": 0.21944444444444444,
+                "h": 0.038000000000000006
+              },
+              {
+                "x": 0.6416666666666666,
+                "y": 0.195,
+                "w": 0.01388888888888895,
+                "h": 0.038000000000000006
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "3ed5165526da1d74585775a1c876de3641eb5fee2c2323d7997f210b7acce3b6",
+            "sourceReceiptSHA": "bee1b84871b1c608280998e1ba68542a31f603252717b6b4f4977e7c61405bc8",
+            "sourceReviewSHA": "5a37a9db8307ea48cb3aa73a62febbcd9d9cb5b02bbd738f15dac65e474fcd3e",
+            "rects": [
+              {
+                "x": 0.34444444444444444,
+                "y": 0.087,
+                "w": 0.3111111111111111,
+                "h": 0.166
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "sop-browser-full-desktop-current-synthetic-document-library",
+      "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+      "sourceSHA": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+      "sourceMode": "current-synthetic-document-library",
+      "formalSourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "sop-browser-desktop-005",
+          "rawFrames": [
+            {
+              "sha": "0d614efd473b98521bdcf62149e307a019aacdd5402598698f750994f4e51a5a",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.03046875,
+              "y": 0.4436875,
+              "w": 0.1390625,
+              "h": 0.038
+            }
+          ],
+          "functionGuide": {
+            "title": "資料夾與檔案篩選",
+            "topicGroup": "sop-browser-desktop-02-folder",
+            "marks": [
+              {
+                "text": "左側資料夾樹",
+                "rect": {
+                  "x": 0.03046875,
+                  "y": 0.4436875,
+                  "w": 0.1390625,
+                  "h": 0.038
+                },
+                "instruction": "電腦另可直接點左側子資料夾，清單同步顯示該層與其下文件。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.03046875,
+                "y": 0.4436875,
+                "w": 0.1390625,
+                "h": 0.038
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-011",
+          "rawFrames": [
+            {
+              "sha": "7e0302ecc029e81d6642336fb01c5c7d28e8f7ad2db777d3188125036b8c4e28",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.7596435546875,
+              "y": 0.004,
+              "w": 0.0421875,
+              "h": 0.032
+            },
+            {
+              "x": 0.0890625,
+              "y": 0.128,
+              "w": 0.41875,
+              "h": 0.042
+            }
+          ],
+          "functionGuide": {
+            "title": "閱讀 PDF 與縮放翻頁",
+            "topicGroup": "sop-browser-desktop-04-pdf",
+            "marks": [
+              {
+                "text": "預覽縮放比例",
+                "rect": {
+                  "x": 0.7596435546875,
+                  "y": 0.004,
+                  "w": 0.0421875,
+                  "h": 0.032
+                },
+                "instruction": "利用＋／－或比例欄放大、縮小。可用頁碼或前後頁切換。",
+                "kind": "status"
+              },
+              {
+                "text": "目前第 2 頁",
+                "rect": {
+                  "x": 0.0890625,
+                  "y": 0.128,
+                  "w": 0.41875,
+                  "h": 0.042
+                },
+                "instruction": "核對當前頁面的實際原文。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.7596435546875,
+                "y": 0.004,
+                "w": 0.0421875,
+                "h": 0.032
+              },
+              {
+                "x": 0.0890625,
+                "y": 0.128,
+                "w": 0.41875,
+                "h": 0.042
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-016",
+          "rawFrames": [
+            {
+              "sha": "12fc2e23c892b8a152f70e10fccf8e32c8bafc49422dfde790facc83f03cb695",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.1484375,
+              "y": 0.071,
+              "w": 0.378125,
+              "h": 0.069
+            }
+          ],
+          "functionGuide": {
+            "title": "Word／PowerPoint／Excel／文字預覽",
+            "topicGroup": "sop-browser-desktop-05-office",
+            "marks": [
+              {
+                "text": "文字檔預覽",
+                "rect": {
+                  "x": 0.1484375,
+                  "y": 0.071,
+                  "w": 0.378125,
+                  "h": 0.069
+                },
+                "instruction": "純文字可直接閱讀，維持原始文件不變。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.1484375,
+                "y": 0.071,
+                "w": 0.378125,
+                "h": 0.069
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-020",
+          "rawFrames": [
+            {
+              "sha": "43dc4cbb774449428f3b25c93f11de1a688316ae48f9da50d6fc075c1d8be235",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.009375,
+              "y": 0.949,
+              "w": 0.18203125,
+              "h": 0.041
+            }
+          ],
+          "functionGuide": {
+            "title": "已開啟的文件與切換",
+            "topicGroup": "sop-browser-desktop-07-tabs",
+            "marks": [
+              {
+                "text": "已開啟的 PDF",
+                "rect": {
+                  "x": 0.009375,
+                  "y": 0.949,
+                  "w": 0.18203125,
+                  "h": 0.041
+                },
+                "instruction": "在閱讀畫面按－縮小後回到清單，點底部分頁可繼續閱讀。先前頁碼、比例會保留。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.009375,
+                "y": 0.949,
+                "w": 0.18203125,
+                "h": 0.041
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-021",
+          "rawFrames": [
+            {
+              "sha": "81221e6c352ad0739ee31b6714143d921932533e6a34eee55ef92f34480739fb",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0,
+              "y": 0.943,
+              "w": 1,
+              "h": 0.057
+            }
+          ],
+          "functionGuide": {
+            "title": "已開啟的文件與切換",
+            "topicGroup": "sop-browser-desktop-07-tabs",
+            "marks": [
+              {
+                "text": "切換已開啟文件",
+                "rect": {
+                  "x": 0,
+                  "y": 0.943,
+                  "w": 1,
+                  "h": 0.057
+                },
+                "instruction": "底部保留各文件分頁，可點選切換。在手機分頁較多時可左右滑動。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0,
+                "y": 0.943,
+                "w": 1,
+                "h": 0.057
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-022",
+          "rawFrames": [
+            {
+              "sha": "35f93f656e03e7a97490f30670fef544ce98ae13479024cfa5188aeeaec29e9d",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.9671875,
+              "y": 0.004,
+              "w": 0.0265625,
+              "h": 0.032
+            }
+          ],
+          "functionGuide": {
+            "title": "已開啟的文件與切換",
+            "topicGroup": "sop-browser-desktop-07-tabs",
+            "marks": [
+              {
+                "text": "關閉這份預覽",
+                "rect": {
+                  "x": 0.9671875,
+                  "y": 0.004,
+                  "w": 0.0265625,
+                  "h": 0.032
+                },
+                "instruction": "關閉目前文件會移除這份分頁，不會刪除原檔；其他已開啟文件保留。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.9671875,
+                "y": 0.004,
+                "w": 0.0265625,
+                "h": 0.032
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-026",
+          "rawFrames": [
+            {
+              "sha": "adb672f1525541f420bb82a450de7679362371a39b92d907f7e5600dd1260f33",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.22432861328125,
+              "y": 0.585,
+              "w": 0.46875,
+              "h": 0.036
+            },
+            {
+              "x": 0.22432861328125,
+              "y": 0.627,
+              "w": 0.0671875,
+              "h": 0.037
+            }
+          ],
+          "functionGuide": {
+            "title": "記住本機資料夾位置",
+            "topicGroup": "sop-browser-desktop-09-path",
+            "marks": [
+              {
+                "text": "填寫完整本機路徑",
+                "rect": {
+                  "x": 0.22432861328125,
+                  "y": 0.585,
+                  "w": 0.46875,
+                  "h": 0.036
+                },
+                "instruction": "設定內可輸入實際完整資料夾路徑。本例為合成測試路徑。",
+                "kind": "input"
+              },
+              {
+                "text": "儲存路徑",
+                "rect": {
+                  "x": 0.22432861328125,
+                  "y": 0.627,
+                  "w": 0.0671875,
+                  "h": 0.037
+                },
+                "instruction": "瀏覽器不能自動取得絕對位置，這是手動提示。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.22432861328125,
+                "y": 0.585,
+                "w": 0.46875,
+                "h": 0.036
+              },
+              {
+                "x": 0.22432861328125,
+                "y": 0.627,
+                "w": 0.0671875,
+                "h": 0.037
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-027",
+          "rawFrames": [
+            {
+              "sha": "703b97c7da8e46a81ea011c72f040052a9074d488bbfbe97fe320d1eb8c82477",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.21358642578125,
+              "y": 0.28825,
+              "w": 0.7564208984375,
+              "h": 0.017
+            },
+            {
+              "x": 0.21358642578125,
+              "y": 0.30925,
+              "w": 0.0578125,
+              "h": 0.036
+            }
+          ],
+          "functionGuide": {
+            "title": "記住本機資料夾位置",
+            "topicGroup": "sop-browser-desktop-09-path",
+            "marks": [
+              {
+                "text": "已記住手動路徑",
+                "rect": {
+                  "x": 0.21358642578125,
+                  "y": 0.28825,
+                  "w": 0.7564208984375,
+                  "h": 0.017
+                },
+                "instruction": "下次可用文字提示在 Finder 或檔案總管定位，不代表持久授權。",
+                "kind": "status"
+              },
+              {
+                "text": "複製路徑",
+                "rect": {
+                  "x": 0.21358642578125,
+                  "y": 0.30925,
+                  "w": 0.0578125,
+                  "h": 0.036
+                },
+                "instruction": "複製路徑",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.21358642578125,
+                "y": 0.28825,
+                "w": 0.7564208984375,
+                "h": 0.017
+              },
+              {
+                "x": 0.21358642578125,
+                "y": 0.30925,
+                "w": 0.0578125,
+                "h": 0.036
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-028",
+          "rawFrames": [
+            {
+              "sha": "78cf93ba2ab88f9300358a9e7b4ae0891e355f174fdb4ac5f0e5f9e8664bfd25",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.21358642578125,
+              "y": 0.23825,
+              "w": 0.7564208984375,
+              "h": 0.032
+            },
+            {
+              "x": 0.73875732421875,
+              "y": 0.120625,
+              "w": 0.10078125,
+              "h": 0.038
+            }
+          ],
+          "functionGuide": {
+            "title": "記住本機資料夾位置",
+            "topicGroup": "sop-browser-desktop-09-path",
+            "marks": [
+              {
+                "text": "上次手動提供的路徑",
+                "rect": {
+                  "x": 0.21358642578125,
+                  "y": 0.23825,
+                  "w": 0.7564208984375,
+                  "h": 0.032
+                },
+                "instruction": "重開網頁仍記得文字路徑；重新選資料夾才可讀取。",
+                "kind": "status"
+              },
+              {
+                "text": "重新選取資料夾",
+                "rect": {
+                  "x": 0.73875732421875,
+                  "y": 0.120625,
+                  "w": 0.10078125,
+                  "h": 0.038
+                },
+                "instruction": "重新選取資料夾",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.21358642578125,
+                "y": 0.23825,
+                "w": 0.7564208984375,
+                "h": 0.032
+              },
+              {
+                "x": 0.73875732421875,
+                "y": 0.120625,
+                "w": 0.10078125,
+                "h": 0.038
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-033",
+          "rawFrames": [
+            {
+              "sha": "c8cfdacbbdc4e753e6c9756f0b6d3cfb6e4beec0b7d64941819efa8b4e77c57e",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.84453125,
+              "y": 0.121,
+              "w": 0.12578125,
+              "h": 0.038
+            },
+            {
+              "x": 0.21436767578125,
+              "y": 0.65,
+              "w": 0.7189208984375,
+              "h": 0.063
+            }
+          ],
+          "functionGuide": {
+            "title": "清理本機資料與重新選檔",
+            "topicGroup": "sop-browser-desktop-10-clear",
+            "marks": [
+              {
+                "text": "改選檔案（可多選）",
+                "rect": {
+                  "x": 0.84453125,
+                  "y": 0.121,
+                  "w": 0.12578125,
+                  "h": 0.038
+                },
+                "instruction": "按改選檔案後選一份或多份文件。",
+                "kind": "control"
+              },
+              {
+                "text": "改選文件成功",
+                "rect": {
+                  "x": 0.21436767578125,
+                  "y": 0.65,
+                  "w": 0.7189208984375,
+                  "h": 0.063
+                },
+                "instruction": "若不能直接選整個資料夾，可改選一份或多份文件。本例已成功選到一份。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.84453125,
+                "y": 0.121,
+                "w": 0.12578125,
+                "h": 0.038
+              },
+              {
+                "x": 0.21436767578125,
+                "y": 0.65,
+                "w": 0.7189208984375,
+                "h": 0.063
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "sop-browser-full-desktop-current-office-readable-candidate",
+      "sourceCommit": "3f586888e24d43213da039cd4cdfa485c77047f3",
+      "sourceSHA": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+      "sourceMode": "current-office-readable-candidate",
+      "formalSourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "sop-browser-desktop-012",
+          "rawFrames": [
+            {
+              "sha": "dcf8110159dda08f2d6038f3d25ffc6084a6718445d6c6c91a91b1028d58ee89",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.15234375,
+              "y": 0.124,
+              "w": 0.20078125,
+              "h": 0.098
+            }
+          ],
+          "functionGuide": {
+            "title": "Word／PowerPoint／Excel／文字預覽",
+            "topicGroup": "sop-browser-desktop-05-office",
+            "marks": [
+              {
+                "text": "Word 正文與段落",
+                "rect": {
+                  "x": 0.15234375,
+                  "y": 0.124,
+                  "w": 0.20078125,
+                  "h": 0.098
+                },
+                "instruction": "Word 預覽可讀正文、表格，但不是原生完整排版或編輯器。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-office-readable-candidate",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "sourceOfficeCandidateCommit": "21f49b6f268ba22d9dc633b38de59e0683f64943",
+          "sourceOfficeCandidateTree": "1bf845e2810e16b4a6f726df3da7a292b019f3e0",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "essentialRegions": [
+              {
+                "x": 0.15234375,
+                "y": 0.124,
+                "w": 0.20078125,
+                "h": 0.098
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-013",
+          "rawFrames": [
+            {
+              "sha": "16fb0fb2cd7db844ac9669176fd389573d769ce011658542f92b1b4dd679cce9",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.15234375,
+              "y": 0.119,
+              "w": 0.68125,
+              "h": 0.447
+            }
+          ],
+          "functionGuide": {
+            "title": "Word／PowerPoint／Excel／文字預覽",
+            "topicGroup": "sop-browser-desktop-05-office",
+            "marks": [
+              {
+                "text": "PowerPoint 投影片文字",
+                "rect": {
+                  "x": 0.15234375,
+                  "y": 0.119,
+                  "w": 0.68125,
+                  "h": 0.447
+                },
+                "instruction": "各投影片依順序可讀主要文字，不會完整呈現原投影片排版。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-office-readable-candidate",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "sourceOfficeCandidateCommit": "21f49b6f268ba22d9dc633b38de59e0683f64943",
+          "sourceOfficeCandidateTree": "1bf845e2810e16b4a6f726df3da7a292b019f3e0",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "essentialRegions": [
+              {
+                "x": 0.15234375,
+                "y": 0.119,
+                "w": 0.68125,
+                "h": 0.447
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-014",
+          "rawFrames": [
+            {
+              "sha": "302fc88276ce692784bdeed63dad2ae09ea3c49a1c352beab7ce9278b66ae44d",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.15234375,
+              "y": 0.123,
+              "w": 0.12734375,
+              "h": 0.04
+            },
+            {
+              "x": 0.15234375,
+              "y": 0.173,
+              "w": 0.35546875,
+              "h": 0.062
+            }
+          ],
+          "functionGuide": {
+            "title": "Word／PowerPoint／Excel／文字預覽",
+            "topicGroup": "sop-browser-desktop-05-office",
+            "marks": [
+              {
+                "text": "Excel 工作表分頁",
+                "rect": {
+                  "x": 0.15234375,
+                  "y": 0.123,
+                  "w": 0.12734375,
+                  "h": 0.04
+                },
+                "instruction": "選工作表讀取已儲存的資料，不會重新執行公式。",
+                "kind": "control"
+              },
+              {
+                "text": "工作表資料",
+                "rect": {
+                  "x": 0.15234375,
+                  "y": 0.173,
+                  "w": 0.35546875,
+                  "h": 0.062
+                },
+                "instruction": "核對欄名及目前資料列。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-office-readable-candidate",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "sourceOfficeCandidateCommit": "21f49b6f268ba22d9dc633b38de59e0683f64943",
+          "sourceOfficeCandidateTree": "1bf845e2810e16b4a6f726df3da7a292b019f3e0",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "essentialRegions": [
+              {
+                "x": 0.15234375,
+                "y": 0.123,
+                "w": 0.12734375,
+                "h": 0.04
+              },
+              {
+                "x": 0.15234375,
+                "y": 0.173,
+                "w": 0.35546875,
+                "h": 0.062
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-015",
+          "rawFrames": [
+            {
+              "sha": "7326d64b1e2611dfec841e1311d44e4fe1b32bc4f171193ef7ae28b1fbab7a3d",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.212109375,
+              "y": 0.12684375,
+              "w": 0.0671875,
+              "h": 0.037
+            },
+            {
+              "x": 0.15234375,
+              "y": 0.174,
+              "w": 0.340625,
+              "h": 0.131
+            }
+          ],
+          "functionGuide": {
+            "title": "Word／PowerPoint／Excel／文字預覽",
+            "topicGroup": "sop-browser-desktop-05-office",
+            "marks": [
+              {
+                "text": "切換工作表",
+                "rect": {
+                  "x": 0.212109375,
+                  "y": 0.12684375,
+                  "w": 0.0671875,
+                  "h": 0.037
+                },
+                "instruction": "切換到換件記錄，下面呈現該工作表的資料。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-office-readable-candidate",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "sourceOfficeCandidateCommit": "21f49b6f268ba22d9dc633b38de59e0683f64943",
+          "sourceOfficeCandidateTree": "1bf845e2810e16b4a6f726df3da7a292b019f3e0",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "essentialRegions": [
+              {
+                "x": 0.212109375,
+                "y": 0.12684375,
+                "w": 0.0671875,
+                "h": 0.037
+              },
+              {
+                "x": 0.15234375,
+                "y": 0.174,
+                "w": 0.340625,
+                "h": 0.131
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "7326d64b1e2611dfec841e1311d44e4fe1b32bc4f171193ef7ae28b1fbab7a3d",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "sourceReviewSHA": "5a37a9db8307ea48cb3aa73a62febbcd9d9cb5b02bbd738f15dac65e474fcd3e",
+            "rects": [
+              {
+                "x": 0.15234375,
+                "y": 0.174,
+                "w": 0.340625,
+                "h": 0.131
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-017",
+          "rawFrames": [
+            {
+              "sha": "40c1db47a72aa93f29ff9cf2f9d7f8f7c3e271105132384f1de8eb1526c012b2",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.17734375,
+              "y": 0.249,
+              "w": 0.0796875,
+              "h": 0.026
+            },
+            {
+              "x": 0.65009765625,
+              "y": 0.004,
+              "w": 0.0828125,
+              "h": 0.032
+            },
+            {
+              "x": 0.15234375,
+              "y": 0.275,
+              "w": 0.16953125,
+              "h": 0.0010000000000000009
+            },
+            {
+              "x": 0.15234375,
+              "y": 0.249,
+              "w": 0.024999999999999994,
+              "h": 0.026000000000000023
+            },
+            {
+              "x": 0.25703125,
+              "y": 0.249,
+              "w": 0.06484375000000003,
+              "h": 0.026000000000000023
+            }
+          ],
+          "functionGuide": {
+            "title": "選取英文做本機詞組翻譯",
+            "topicGroup": "sop-browser-desktop-06-selected",
+            "marks": [
+              {
+                "text": "選取英文",
+                "rect": {
+                  "x": 0.17734375,
+                  "y": 0.249,
+                  "w": 0.0796875,
+                  "h": 0.026
+                },
+                "instruction": "先反白選取同一段中的 Recovery Time。",
+                "kind": "input"
+              },
+              {
+                "text": "翻譯選取文字",
+                "rect": {
+                  "x": 0.65009765625,
+                  "y": 0.004,
+                  "w": 0.0828125,
+                  "h": 0.032
+                },
+                "instruction": "再按上方翻譯選取文字。此功能只處理選取的文字。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-office-readable-candidate",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "sourceOfficeCandidateCommit": "21f49b6f268ba22d9dc633b38de59e0683f64943",
+          "sourceOfficeCandidateTree": "1bf845e2810e16b4a6f726df3da7a292b019f3e0",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "essentialRegions": [
+              {
+                "x": 0.17734375,
+                "y": 0.249,
+                "w": 0.0796875,
+                "h": 0.026
+              },
+              {
+                "x": 0.65009765625,
+                "y": 0.004,
+                "w": 0.0828125,
+                "h": 0.032
+              },
+              {
+                "x": 0.15234375,
+                "y": 0.275,
+                "w": 0.16953125,
+                "h": 0.0010000000000000009
+              },
+              {
+                "x": 0.15234375,
+                "y": 0.249,
+                "w": 0.024999999999999994,
+                "h": 0.026000000000000023
+              },
+              {
+                "x": 0.25703125,
+                "y": 0.249,
+                "w": 0.06484375000000003,
+                "h": 0.026000000000000023
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "40c1db47a72aa93f29ff9cf2f9d7f8f7c3e271105132384f1de8eb1526c012b2",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "sourceReviewSHA": "5a37a9db8307ea48cb3aa73a62febbcd9d9cb5b02bbd738f15dac65e474fcd3e",
+            "rects": [
+              {
+                "x": 0.15234375,
+                "y": 0.249,
+                "w": 0.16953125,
+                "h": 0.027
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-018",
+          "rawFrames": [
+            {
+              "sha": "6c8fb537e029b69cbd7842dfaeb7d2cfe94de449fdcc52df87f0cb17f05bb792",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.177490234375,
+              "y": 0.25234375,
+              "w": 0.046875,
+              "h": 0.018
+            },
+            {
+              "x": 0.01171875,
+              "y": 0.96315625,
+              "w": 0.9765625,
+              "h": 0.02934375
+            }
+          ],
+          "functionGuide": {
+            "title": "選取英文做本機詞組翻譯",
+            "topicGroup": "sop-browser-desktop-06-selected",
+            "marks": [
+              {
+                "text": "已翻成恢復時間",
+                "rect": {
+                  "x": 0.177490234375,
+                  "y": 0.25234375,
+                  "w": 0.046875,
+                  "h": 0.018
+                },
+                "instruction": "實際在原位顯示內建詞組「恢復時間」，原檔未修改。",
+                "kind": "status"
+              },
+              {
+                "text": "原檔未更動",
+                "rect": {
+                  "x": 0.01171875,
+                  "y": 0.96315625,
+                  "w": 0.9765625,
+                  "h": 0.02934375
+                },
+                "instruction": "需要取消時使用復原翻譯。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-office-readable-candidate",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "sourceOfficeCandidateCommit": "21f49b6f268ba22d9dc633b38de59e0683f64943",
+          "sourceOfficeCandidateTree": "1bf845e2810e16b4a6f726df3da7a292b019f3e0",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "essentialRegions": [
+              {
+                "x": 0.177490234375,
+                "y": 0.25234375,
+                "w": 0.046875,
+                "h": 0.018
+              },
+              {
+                "x": 0.01171875,
+                "y": 0.96315625,
+                "w": 0.9765625,
+                "h": 0.02934375
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-desktop-019",
+          "rawFrames": [
+            {
+              "sha": "c904aecfc40eebb3e3b018a4324ff0d871d0c0d56b875fd413b9c11a0bac71f3",
+              "width": 1280,
+              "height": 1000
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.01171875,
+              "y": 0.96315625,
+              "w": 0.9765625,
+              "h": 0.02934375
+            },
+            {
+              "x": 0.15234375,
+              "y": 0.252,
+              "w": 0.16953125,
+              "h": 0.019
+            }
+          ],
+          "functionGuide": {
+            "title": "選取英文做本機詞組翻譯",
+            "topicGroup": "sop-browser-desktop-06-selected",
+            "marks": [
+              {
+                "text": "已復原選取文字",
+                "rect": {
+                  "x": 0.01171875,
+                  "y": 0.96315625,
+                  "w": 0.9765625,
+                  "h": 0.02934375
+                },
+                "instruction": "按復原翻譯後，原英文恢復；不會改寫檔案。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-office-readable-candidate",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "sourceOfficeCandidateCommit": "21f49b6f268ba22d9dc633b38de59e0683f64943",
+          "sourceOfficeCandidateTree": "1bf845e2810e16b4a6f726df3da7a292b019f3e0",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "essentialRegions": [
+              {
+                "x": 0.01171875,
+                "y": 0.96315625,
+                "w": 0.9765625,
+                "h": 0.02934375
+              },
+              {
+                "x": 0.15234375,
+                "y": 0.252,
+                "w": 0.16953125,
+                "h": 0.019
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "c904aecfc40eebb3e3b018a4324ff0d871d0c0d56b875fd413b9c11a0bac71f3",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "sourceReviewSHA": "5a37a9db8307ea48cb3aa73a62febbcd9d9cb5b02bbd738f15dac65e474fcd3e",
+            "rects": [
+              {
+                "x": 0.15234375,
+                "y": 0.252,
+                "w": 0.16953125,
+                "h": 0.019
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "sop-browser-full-desktop-prior-native-remembered-folder",
+      "sourceCommit": "d692e9844dafeaf39a648f9d868c8bfe6c47d534",
+      "sourceSHA": "d270fce0e0fb6678ec376da74c0fea38ad4adf4bd4e5de5ca0a047fc71fc495e",
+      "sourceMode": "prior-native-remembered-folder",
+      "formalSourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "sop-browser-desktop-029",
+          "rawFrames": [
+            {
+              "sha": "653343bc89e32f6ec4b37b85aa204c52cbfedba4e713f5631657379d09cd22e1",
+              "width": 1280,
+              "height": 720
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.2135859375,
+              "y": 0.3753472222222222,
+              "w": 0.1140625,
+              "h": 0.05
+            },
+            {
+              "x": 0.2135859375,
+              "y": 0.43645833333333334,
+              "w": 0.7564218749999999,
+              "h": 0.07916666666666666
+            }
+          ],
+          "functionGuide": {
+            "title": "記住本機資料夾位置",
+            "topicGroup": "sop-browser-desktop-09-path",
+            "marks": [
+              {
+                "text": "重新選取已記住的資料夾",
+                "rect": {
+                  "x": 0.2135859375,
+                  "y": 0.3753472222222222,
+                  "w": 0.1140625,
+                  "h": 0.05
+                },
+                "instruction": "支援原生授權的 Chrome 可記住資料夾；若瀏覽器收回唯讀授權，重新選取同一資料夾。真實舊版系統例，並非自動繞過授權。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "bee1b84871b1c608280998e1ba68542a31f603252717b6b4f4977e7c61405bc8",
+          "captureAppHash": "d270fce0e0fb6678ec376da74c0fea38ad4adf4bd4e5de5ca0a047fc71fc495e",
+          "sourceProvenance": "prior-native-remembered-folder",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "bee1b84871b1c608280998e1ba68542a31f603252717b6b4f4977e7c61405bc8",
+            "essentialRegions": [
+              {
+                "x": 0.2135859375,
+                "y": 0.3753472222222222,
+                "w": 0.1140625,
+                "h": 0.05
+              },
+              {
+                "x": 0.2135859375,
+                "y": 0.43645833333333334,
+                "w": 0.7564218749999999,
+                "h": 0.07916666666666666
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "653343bc89e32f6ec4b37b85aa204c52cbfedba4e713f5631657379d09cd22e1",
+            "sourceReceiptSHA": "bee1b84871b1c608280998e1ba68542a31f603252717b6b4f4977e7c61405bc8",
+            "sourceReviewSHA": "5a37a9db8307ea48cb3aa73a62febbcd9d9cb5b02bbd738f15dac65e474fcd3e",
+            "rects": [
+              {
+                "x": 0.2135859375,
+                "y": 0.43645833333333334,
+                "w": 0.7564218749999999,
+                "h": 0.07916666666666666
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "sop-browser-full-mobile-current-synthetic-document-library",
+      "sourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+      "sourceSHA": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+      "sourceMode": "current-synthetic-document-library",
+      "formalSourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "sop-browser-mobile-001",
+          "rawFrames": [
+            {
+              "sha": "00841b82115edb39c5d360c92d60469ba93ed13ba2a5a9b2b07f7430efa29826",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.03333333333333333,
+              "y": 0.24305761255924171,
+              "w": 0.27692307692307694,
+              "h": 0.04739336492890995
+            },
+            {
+              "x": 0.3230769230769231,
+              "y": 0.24305761255924171,
+              "w": 0.31794871794871793,
+              "h": 0.04739336492890995
+            }
+          ],
+          "functionGuide": {
+            "title": "開啟檔案庫與選資料夾",
+            "topicGroup": "sop-browser-mobile-01-open",
+            "marks": [
+              {
+                "text": "選擇本機資料夾",
+                "rect": {
+                  "x": 0.03333333333333333,
+                  "y": 0.24305761255924171,
+                  "w": 0.27692307692307694,
+                  "h": 0.04739336492890995
+                },
+                "instruction": "從 FabHub 打開 SOP 檔案庫；手機依系統支援選取資料夾。若沒有資料夾選取功能，改選檔案。",
+                "kind": "control"
+              },
+              {
+                "text": "改選檔案（可多選）",
+                "rect": {
+                  "x": 0.3230769230769231,
+                  "y": 0.24305761255924171,
+                  "w": 0.31794871794871793,
+                  "h": 0.04739336492890995
+                },
+                "instruction": "手機可從裝置的檔案選擇器選一份或多份文件。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.03333333333333333,
+                "y": 0.24305761255924171,
+                "w": 0.27692307692307694,
+                "h": 0.04739336492890995
+              },
+              {
+                "x": 0.3230769230769231,
+                "y": 0.24305761255924171,
+                "w": 0.31794871794871793,
+                "h": 0.04739336492890995
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-002",
+          "rawFrames": [
+            {
+              "sha": "cc9bc87950e1883349b187a0d31984c9b3f401e64cb56b82b1fb7f6c4a0393df",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.03333333333333333,
+              "y": 0.30466898696682465,
+              "w": 0.9333333333333333,
+              "h": 0.02014218009478673
+            },
+            {
+              "x": 0.03333333333333333,
+              "y": 0.5413396030805687,
+              "w": 0.9333333333333333,
+              "h": 0.04265402843601896
+            }
+          ],
+          "functionGuide": {
+            "title": "資料夾與檔案篩選",
+            "topicGroup": "sop-browser-mobile-02-folder",
+            "marks": [
+              {
+                "text": "目前根資料夾",
+                "rect": {
+                  "x": 0.03333333333333333,
+                  "y": 0.30466898696682465,
+                  "w": 0.9333333333333333,
+                  "h": 0.02014218009478673
+                },
+                "instruction": "核對讀入資料夾名稱及文件數。",
+                "kind": "status"
+              },
+              {
+                "text": "資料夾下拉篩選",
+                "rect": {
+                  "x": 0.03333333333333333,
+                  "y": 0.5413396030805687,
+                  "w": 0.9333333333333333,
+                  "h": 0.04265402843601896
+                },
+                "instruction": "手機使用下拉選擇子資料夾。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.03333333333333333,
+                "y": 0.30466898696682465,
+                "w": 0.9333333333333333,
+                "h": 0.02014218009478673
+              },
+              {
+                "x": 0.03333333333333333,
+                "y": 0.5413396030805687,
+                "w": 0.9333333333333333,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-003",
+          "rawFrames": [
+            {
+              "sha": "b6ea6480fa74962ca139716acc0943f52e8a8a8227ccf1f8275991fd64f6d619",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.03333333333333333,
+              "y": 0.5413396030805687,
+              "w": 0.9333333333333333,
+              "h": 0.04265402843601896
+            },
+            {
+              "x": 0.8064503205128205,
+              "y": 0.7480931575829384,
+              "w": 0.16021634615384617,
+              "h": 0.02014218009478673
+            }
+          ],
+          "functionGuide": {
+            "title": "資料夾與檔案篩選",
+            "topicGroup": "sop-browser-mobile-02-folder",
+            "marks": [
+              {
+                "text": "所選子資料夾",
+                "rect": {
+                  "x": 0.03333333333333333,
+                  "y": 0.5413396030805687,
+                  "w": 0.9333333333333333,
+                  "h": 0.04265402843601896
+                },
+                "instruction": "本例01-Guide，只顯示其中四份文件。",
+                "kind": "status"
+              },
+              {
+                "text": "核對篩選結果",
+                "rect": {
+                  "x": 0.8064503205128205,
+                  "y": 0.7480931575829384,
+                  "w": 0.16021634615384617,
+                  "h": 0.02014218009478673
+                },
+                "instruction": "切回全部資料夾即可清除子資料夾篩選。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.03333333333333333,
+                "y": 0.5413396030805687,
+                "w": 0.9333333333333333,
+                "h": 0.04265402843601896
+              },
+              {
+                "x": 0.8064503205128205,
+                "y": 0.7480931575829384,
+                "w": 0.16021634615384617,
+                "h": 0.02014218009478673
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-004",
+          "rawFrames": [
+            {
+              "sha": "d8c577176f099f329091453ba766e7868154678dff10456c09dbbe1a29efcb66",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.13758012820512822,
+              "y": 0.38523770734597157,
+              "w": 0.790625,
+              "h": 0.02132701421800948
+            },
+            {
+              "x": 0.6942307692307692,
+              "y": 0.7433538210900474,
+              "w": 0.2724358974358974,
+              "h": 0.02014218009478673
+            }
+          ],
+          "functionGuide": {
+            "title": "搜尋文件與格式",
+            "topicGroup": "sop-browser-mobile-03-search",
+            "marks": [
+              {
+                "text": "輸入搜尋關鍵字",
+                "rect": {
+                  "x": 0.13758012820512822,
+                  "y": 0.38523770734597157,
+                  "w": 0.790625,
+                  "h": 0.02132701421800948
+                },
+                "instruction": "可以輸入檔名、機型、路徑等字詞。示例 ALPHA-TRAINING。",
+                "kind": "control"
+              },
+              {
+                "text": "核對命中筆數",
+                "rect": {
+                  "x": 0.6942307692307692,
+                  "y": 0.7433538210900474,
+                  "w": 0.2724358974358974,
+                  "h": 0.02014218009478673
+                },
+                "instruction": "符合的文件在下方清單。一般搜尋不會自動掃描文件全文。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.13758012820512822,
+                "y": 0.38523770734597157,
+                "w": 0.790625,
+                "h": 0.02132701421800948
+              },
+              {
+                "x": 0.6942307692307692,
+                "y": 0.7433538210900474,
+                "w": 0.2724358974358974,
+                "h": 0.02014218009478673
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-005",
+          "rawFrames": [
+            {
+              "sha": "e39e49ff6d660a7c2f978f8cfe878dd791f4aee1ef1ed3416369f6a6c02e8b92",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.2358974358974359,
+              "y": 0.6005813092417062,
+              "w": 0.12427884615384616,
+              "h": 0.037914691943127965
+            },
+            {
+              "x": 0.05128205128205128,
+              "y": 0.8328087973933649,
+              "w": 0.8,
+              "h": 0.06398104265402843
+            }
+          ],
+          "functionGuide": {
+            "title": "搜尋文件與格式",
+            "topicGroup": "sop-browser-mobile-03-search",
+            "marks": [
+              {
+                "text": "依格式篩選",
+                "rect": {
+                  "x": 0.2358974358974359,
+                  "y": 0.6005813092417062,
+                  "w": 0.12427884615384616,
+                  "h": 0.037914691943127965
+                },
+                "instruction": "按 PDF 只看 PDF 文件。",
+                "kind": "control"
+              },
+              {
+                "text": "點文件開啟",
+                "rect": {
+                  "x": 0.05128205128205128,
+                  "y": 0.8328087973933649,
+                  "w": 0.8,
+                  "h": 0.06398104265402843
+                },
+                "instruction": "選需要的文件進入預覽。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.2358974358974359,
+                "y": 0.6005813092417062,
+                "w": 0.12427884615384616,
+                "h": 0.037914691943127965
+              },
+              {
+                "x": 0.05128205128205128,
+                "y": 0.8328087973933649,
+                "w": 0.8,
+                "h": 0.06398104265402843
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-006",
+          "rawFrames": [
+            {
+              "sha": "2f8b2e546a067a743ad9646187293bfb187ff1a6d62fe850facc200956b70a72",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.5780448717948717,
+              "y": 0.004739336492890996,
+              "w": 0.05641025641025641,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.08175355450236967,
+              "w": 0.48205128205128206,
+              "h": 0.041469194312796206
+            },
+            {
+              "x": 0.010256410256410256,
+              "y": 0.004739336492890996,
+              "w": 0.25384615384615383,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.358974358974359,
+              "y": 0.004739336492890996,
+              "w": 0.2153846153846154,
+              "h": 0.04028436018957346
+            }
+          ],
+          "functionGuide": {
+            "title": "閱讀 PDF 與縮放翻頁",
+            "topicGroup": "sop-browser-mobile-04-pdf",
+            "marks": [
+              {
+                "text": "放大預覽",
+                "rect": {
+                  "x": 0.5780448717948717,
+                  "y": 0.004739336492890996,
+                  "w": 0.05641025641025641,
+                  "h": 0.04028436018957346
+                },
+                "instruction": "可用＋／－或比例欄調整；上方頁碼和箭頭可翻頁。",
+                "kind": "control"
+              },
+              {
+                "text": "第 1 頁原文",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.08175355450236967,
+                  "w": 0.48205128205128206,
+                  "h": 0.041469194312796206
+                },
+                "instruction": "核對 PDF 當前原頁。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.5780448717948717,
+                "y": 0.004739336492890996,
+                "w": 0.05641025641025641,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.09743589743589744,
+                "y": 0.08175355450236967,
+                "w": 0.48205128205128206,
+                "h": 0.041469194312796206
+              },
+              {
+                "x": 0.010256410256410256,
+                "y": 0.004739336492890996,
+                "w": 0.25384615384615383,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.358974358974359,
+                "y": 0.004739336492890996,
+                "w": 0.2153846153846154,
+                "h": 0.04028436018957346
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "2f8b2e546a067a743ad9646187293bfb187ff1a6d62fe850facc200956b70a72",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "sourceReviewSHA": "5a37a9db8307ea48cb3aa73a62febbcd9d9cb5b02bbd738f15dac65e474fcd3e",
+            "rects": [
+              {
+                "x": 0.010256410256410256,
+                "y": 0.004739336492890996,
+                "w": 0.25384615384615383,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.358974358974359,
+                "y": 0.004739336492890996,
+                "w": 0.2153846153846154,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-007",
+          "rawFrames": [
+            {
+              "sha": "b6749b9c4b10aed1976b22329684483e84ca369dbaa00f59583e3bf1e243cee4",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.4109775641025641,
+              "y": 0.004739336492890996,
+              "w": 0.11923076923076924,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.11538461538461539,
+              "y": 0.08767772511848342,
+              "w": 0.5205128205128206,
+              "h": 0.02843601895734597
+            },
+            {
+              "x": 0.010256410256410256,
+              "y": 0.004739336492890996,
+              "w": 0.25384615384615383,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.358974358974359,
+              "y": 0.004739336492890996,
+              "w": 0.046153846153846156,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.5333333333333333,
+              "y": 0.004739336492890996,
+              "w": 0.10256410256410256,
+              "h": 0.04028436018957346
+            }
+          ],
+          "functionGuide": {
+            "title": "閱讀 PDF 與縮放翻頁",
+            "topicGroup": "sop-browser-mobile-04-pdf",
+            "marks": [
+              {
+                "text": "核對縮放比例",
+                "rect": {
+                  "x": 0.4109775641025641,
+                  "y": 0.004739336492890996,
+                  "w": 0.11923076923076924,
+                  "h": 0.04028436018957346
+                },
+                "instruction": "本例翻至第2頁，再放大到125%；只影響顯示。",
+                "kind": "status"
+              },
+              {
+                "text": "目前第 2 頁",
+                "rect": {
+                  "x": 0.11538461538461539,
+                  "y": 0.08767772511848342,
+                  "w": 0.5205128205128206,
+                  "h": 0.02843601895734597
+                },
+                "instruction": "頁面仍為原 PDF，未修改。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.4109775641025641,
+                "y": 0.004739336492890996,
+                "w": 0.11923076923076924,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.11538461538461539,
+                "y": 0.08767772511848342,
+                "w": 0.5205128205128206,
+                "h": 0.02843601895734597
+              },
+              {
+                "x": 0.010256410256410256,
+                "y": 0.004739336492890996,
+                "w": 0.25384615384615383,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.358974358974359,
+                "y": 0.004739336492890996,
+                "w": 0.046153846153846156,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.5333333333333333,
+                "y": 0.004739336492890996,
+                "w": 0.10256410256410256,
+                "h": 0.04028436018957346
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "b6749b9c4b10aed1976b22329684483e84ca369dbaa00f59583e3bf1e243cee4",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "sourceReviewSHA": "5a37a9db8307ea48cb3aa73a62febbcd9d9cb5b02bbd738f15dac65e474fcd3e",
+            "rects": [
+              {
+                "x": 0.010256410256410256,
+                "y": 0.004739336492890996,
+                "w": 0.25384615384615383,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.358974358974359,
+                "y": 0.004739336492890996,
+                "w": 0.046153846153846156,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.5333333333333333,
+                "y": 0.004739336492890996,
+                "w": 0.10256410256410256,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-008",
+          "rawFrames": [
+            {
+              "sha": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.4282051282051282,
+              "y": 0.26895734597156395,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.22511848341232227,
+              "w": 0.5461538461538461,
+              "h": 0.041469194312796206
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.09597156398104266,
+              "w": 0.5461538461538461,
+              "h": 0.12559241706161137
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.31161137440758296,
+              "w": 0.5461538461538461,
+              "h": 0.041469194312796206
+            },
+            {
+              "x": 0.9128205128205128,
+              "y": 0.004739336492890996,
+              "w": 0.07692307692307693,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.058056872037914695,
+              "w": 0.5461538461538461,
+              "h": 0.035545023696682464
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.3542654028436019,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            }
+          ],
+          "functionGuide": {
+            "title": "閱讀 PDF 與縮放翻頁",
+            "topicGroup": "sop-browser-mobile-04-pdf",
+            "marks": [
+              {
+                "text": "適合整頁",
+                "rect": {
+                  "x": 0.4282051282051282,
+                  "y": 0.26895734597156395,
+                  "w": 0.5461538461538461,
+                  "h": 0.04028436018957346
+                },
+                "instruction": "在右上更多選單（⋯）點適合整頁。",
+                "kind": "control"
+              },
+              {
+                "text": "加入本機內文搜尋",
+                "rect": {
+                  "x": 0.4282051282051282,
+                  "y": 0.22511848341232227,
+                  "w": 0.5461538461538461,
+                  "h": 0.041469194312796206
+                },
+                "instruction": "要查 PDF 內文，明確點加入本機內文搜尋；只加入可讀原生文字，不猜掃描圖片。",
+                "kind": "control"
+              },
+              {
+                "text": "PDF 翻譯與另開",
+                "rect": {
+                  "x": 0.4282051282051282,
+                  "y": 0.09597156398104266,
+                  "w": 0.5461538461538461,
+                  "h": 0.12559241706161137
+                },
+                "instruction": "可另開 PDF、翻成中文或框選翻譯。",
+                "kind": "control"
+              },
+              {
+                "text": "完整翻譯工作區",
+                "rect": {
+                  "x": 0.4282051282051282,
+                  "y": 0.31161137440758296,
+                  "w": 0.5461538461538461,
+                  "h": 0.041469194312796206
+                },
+                "instruction": "需要完整文件翻譯時，使用此入口開啟另外的翻譯工作區，不改原檔。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.4282051282051282,
+                "y": 0.26895734597156395,
+                "w": 0.5461538461538461,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.4282051282051282,
+                "y": 0.22511848341232227,
+                "w": 0.5461538461538461,
+                "h": 0.041469194312796206
+              },
+              {
+                "x": 0.4282051282051282,
+                "y": 0.09597156398104266,
+                "w": 0.5461538461538461,
+                "h": 0.12559241706161137
+              },
+              {
+                "x": 0.4282051282051282,
+                "y": 0.31161137440758296,
+                "w": 0.5461538461538461,
+                "h": 0.041469194312796206
+              },
+              {
+                "x": 0.9128205128205128,
+                "y": 0.004739336492890996,
+                "w": 0.07692307692307693,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.4282051282051282,
+                "y": 0.058056872037914695,
+                "w": 0.5461538461538461,
+                "h": 0.035545023696682464
+              },
+              {
+                "x": 0.4282051282051282,
+                "y": 0.3542654028436019,
+                "w": 0.5461538461538461,
+                "h": 0.04028436018957346
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "106cdb5dcc3299e4c712100e166202ba2bbbca1d45dea81ba93ae7ad37b93d89",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "sourceReviewSHA": "5a37a9db8307ea48cb3aa73a62febbcd9d9cb5b02bbd738f15dac65e474fcd3e",
+            "rects": [
+              {
+                "x": 0.9128205128205128,
+                "y": 0.004739336492890996,
+                "w": 0.07692307692307693,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.4282051282051282,
+                "y": 0.058056872037914695,
+                "w": 0.5461538461538461,
+                "h": 0.035545023696682464
+              },
+              {
+                "x": 0.4282051282051282,
+                "y": 0.3542654028436019,
+                "w": 0.5461538461538461,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-009",
+          "rawFrames": [
+            {
+              "sha": "95b464e5abe72a345dbe85f550d7cd21d7c4df25288982cf535e0fb98b04ad67",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.4109775641025641,
+              "y": 0.004739336492890996,
+              "w": 0.11923076923076924,
+              "h": 0.04028436018957346
+            }
+          ],
+          "functionGuide": {
+            "title": "閱讀 PDF 與縮放翻頁",
+            "topicGroup": "sop-browser-mobile-04-pdf",
+            "marks": [
+              {
+                "text": "完整頁面檢視",
+                "rect": {
+                  "x": 0.4109775641025641,
+                  "y": 0.004739336492890996,
+                  "w": 0.11923076923076924,
+                  "h": 0.04028436018957346
+                },
+                "instruction": "目前回到整頁預覽，可再翻頁。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.4109775641025641,
+                "y": 0.004739336492890996,
+                "w": 0.11923076923076924,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-018",
+          "rawFrames": [
+            {
+              "sha": "c8545c9798a77daf4a4e54f786e7f024634f357ed5e550b365ed323cd589176b",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.046153846153846156,
+              "y": 0.9383886255924171,
+              "w": 0.4282051282051282,
+              "h": 0.0509478672985782
+            }
+          ],
+          "functionGuide": {
+            "title": "已開啟的文件與切換",
+            "topicGroup": "sop-browser-mobile-07-tabs",
+            "marks": [
+              {
+                "text": "已開啟的 PDF",
+                "rect": {
+                  "x": 0.046153846153846156,
+                  "y": 0.9383886255924171,
+                  "w": 0.4282051282051282,
+                  "h": 0.0509478672985782
+                },
+                "instruction": "在閱讀畫面按－縮小後回到清單，點底部分頁可繼續閱讀。先前頁碼、比例會保留。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.046153846153846156,
+                "y": 0.9383886255924171,
+                "w": 0.4282051282051282,
+                "h": 0.0509478672985782
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-019",
+          "rawFrames": [
+            {
+              "sha": "75a6edb10bcb53474e5d3661a09ddb13ee4f33ed0716e6b8b747e9a36ce2a39c",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0,
+              "y": 0.9324644549763034,
+              "w": 1,
+              "h": 0.06753554502369669
+            }
+          ],
+          "functionGuide": {
+            "title": "已開啟的文件與切換",
+            "topicGroup": "sop-browser-mobile-07-tabs",
+            "marks": [
+              {
+                "text": "切換已開啟文件",
+                "rect": {
+                  "x": 0,
+                  "y": 0.9324644549763034,
+                  "w": 1,
+                  "h": 0.06753554502369669
+                },
+                "instruction": "底部保留各文件分頁，可點選切換。在手機分頁較多時可左右滑動。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0,
+                "y": 0.9324644549763034,
+                "w": 1,
+                "h": 0.06753554502369669
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-020",
+          "rawFrames": [
+            {
+              "sha": "6c7c5a03de7c843b4712bd220a16dd1d34e0d3e7d81d82eafb9426525d88f7a5",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.4282051282051282,
+              "y": 0.3542654028436019,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            }
+          ],
+          "functionGuide": {
+            "title": "已開啟的文件與切換",
+            "topicGroup": "sop-browser-mobile-07-tabs",
+            "marks": [
+              {
+                "text": "關閉這份預覽",
+                "rect": {
+                  "x": 0.4282051282051282,
+                  "y": 0.3542654028436019,
+                  "w": 0.5461538461538461,
+                  "h": 0.04028436018957346
+                },
+                "instruction": "關閉目前文件會移除這份分頁，不會刪除原檔；其他已開啟文件保留。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.4282051282051282,
+                "y": 0.3542654028436019,
+                "w": 0.5461538461538461,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-024",
+          "rawFrames": [
+            {
+              "sha": "057e8f2493f59486301b535fba6457ebf3415fd81ad164738e6de4ed71182fd3",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09166666666666666,
+              "y": 0.5878443424170616,
+              "w": 0.40192307692307694,
+              "h": 0.045023696682464455
+            },
+            {
+              "x": 0.5064102564102564,
+              "y": 0.5878443424170616,
+              "w": 0.40192307692307694,
+              "h": 0.04265402843601896
+            },
+            {
+              "x": 0.09166666666666666,
+              "y": 0.6387922097156398,
+              "w": 0.2205128205128205,
+              "h": 0.04383886255924171
+            }
+          ],
+          "functionGuide": {
+            "title": "記住本機資料夾位置",
+            "topicGroup": "sop-browser-mobile-09-path",
+            "marks": [
+              {
+                "text": "選擇檔案 App 位置",
+                "rect": {
+                  "x": 0.09166666666666666,
+                  "y": 0.5878443424170616,
+                  "w": 0.40192307692307694,
+                  "h": 0.045023696682464455
+                },
+                "instruction": "iPhone／iPad 可手動記住所在位置：以實際「檔案」App 的位置與資料夾為準。",
+                "kind": "control"
+              },
+              {
+                "text": "輸入資料夾路徑",
+                "rect": {
+                  "x": 0.5064102564102564,
+                  "y": 0.5878443424170616,
+                  "w": 0.40192307692307694,
+                  "h": 0.04265402843601896
+                },
+                "instruction": "本例為測試位置，請輸入自己的資料夾。",
+                "kind": "input"
+              },
+              {
+                "text": "記住位置",
+                "rect": {
+                  "x": 0.09166666666666666,
+                  "y": 0.6387922097156398,
+                  "w": 0.2205128205128205,
+                  "h": 0.04383886255924171
+                },
+                "instruction": "只保存找檔提示，不是手機資料夾讀取授權。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.09166666666666666,
+                "y": 0.5878443424170616,
+                "w": 0.40192307692307694,
+                "h": 0.045023696682464455
+              },
+              {
+                "x": 0.5064102564102564,
+                "y": 0.5878443424170616,
+                "w": 0.40192307692307694,
+                "h": 0.04265402843601896
+              },
+              {
+                "x": 0.09166666666666666,
+                "y": 0.6387922097156398,
+                "w": 0.2205128205128205,
+                "h": 0.04383886255924171
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-025",
+          "rawFrames": [
+            {
+              "sha": "9955dfef2a7565903f4419394ea8f34f1bd3fb4ce5fc59f1f94980e06f783db1",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.03333333333333333,
+              "y": 0.36628036137440756,
+              "w": 0.9333333333333333,
+              "h": 0.02014218009478673
+            },
+            {
+              "x": 0.03333333333333333,
+              "y": 0.3911618779620853,
+              "w": 0.18974358974358974,
+              "h": 0.04265402843601896
+            }
+          ],
+          "functionGuide": {
+            "title": "記住本機資料夾位置",
+            "topicGroup": "sop-browser-mobile-09-path",
+            "marks": [
+              {
+                "text": "已記住位置",
+                "rect": {
+                  "x": 0.03333333333333333,
+                  "y": 0.36628036137440756,
+                  "w": 0.9333333333333333,
+                  "h": 0.02014218009478673
+                },
+                "instruction": "下次可利用位置提示找回同一資料夾。",
+                "kind": "status"
+              },
+              {
+                "text": "複製位置",
+                "rect": {
+                  "x": 0.03333333333333333,
+                  "y": 0.3911618779620853,
+                  "w": 0.18974358974358974,
+                  "h": 0.04265402843601896
+                },
+                "instruction": "需要時可複製提示文字。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.03333333333333333,
+                "y": 0.36628036137440756,
+                "w": 0.9333333333333333,
+                "h": 0.02014218009478673
+              },
+              {
+                "x": 0.03333333333333333,
+                "y": 0.3911618779620853,
+                "w": 0.18974358974358974,
+                "h": 0.04265402843601896
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-026",
+          "rawFrames": [
+            {
+              "sha": "ca44e81f6fc4b65e7439e4080b89094e37df700f53b958653e0b976c158fa935",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09166666666666666,
+              "y": 0.6909249111374408,
+              "w": 0.8166666666666667,
+              "h": 0.04976303317535545
+            },
+            {
+              "x": 0.09166666666666666,
+              "y": 0.7489817831753555,
+              "w": 0.37435897435897436,
+              "h": 0.04383886255924171
+            }
+          ],
+          "functionGuide": {
+            "title": "記住本機資料夾位置",
+            "topicGroup": "sop-browser-mobile-09-path",
+            "marks": [
+              {
+                "text": "核對上次位置",
+                "rect": {
+                  "x": 0.09166666666666666,
+                  "y": 0.6909249111374408,
+                  "w": 0.8166666666666667,
+                  "h": 0.04976303317535545
+                },
+                "instruction": "重新選同一個資料夾，再核對先前記住的位置。",
+                "kind": "status"
+              },
+              {
+                "text": "確認使用上次位置",
+                "rect": {
+                  "x": 0.09166666666666666,
+                  "y": 0.7489817831753555,
+                  "w": 0.37435897435897436,
+                  "h": 0.04383886255924171
+                },
+                "instruction": "確認使用上次位置",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.09166666666666666,
+                "y": 0.6909249111374408,
+                "w": 0.8166666666666667,
+                "h": 0.04976303317535545
+              },
+              {
+                "x": 0.09166666666666666,
+                "y": 0.7489817831753555,
+                "w": 0.37435897435897436,
+                "h": 0.04383886255924171
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-027",
+          "rawFrames": [
+            {
+              "sha": "99fb5133719e2d60b88fa0f2f960cca3ef1e8aa8c46b44bc62458170f32aef58",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.0967948717948718,
+              "y": 0.5303798874407583,
+              "w": 0.8064102564102564,
+              "h": 0.0533175355450237
+            },
+            {
+              "x": 0.0685897435897436,
+              "y": 0.6038396030805687,
+              "w": 0.29743589743589743,
+              "h": 0.04383886255924171
+            }
+          ],
+          "functionGuide": {
+            "title": "清理本機資料與重新選檔",
+            "topicGroup": "sop-browser-mobile-10-clear",
+            "marks": [
+              {
+                "text": "選擇清理範圍",
+                "rect": {
+                  "x": 0.0967948717948718,
+                  "y": 0.5303798874407583,
+                  "w": 0.8064102564102564,
+                  "h": 0.0533175355450237
+                },
+                "instruction": "設定中可選開啟紀錄、收藏或目前／已記住的資料夾。此例只選資料夾及路徑。",
+                "kind": "control"
+              },
+              {
+                "text": "清除選取項目",
+                "rect": {
+                  "x": 0.0685897435897436,
+                  "y": 0.6038396030805687,
+                  "w": 0.29743589743589743,
+                  "h": 0.04383886255924171
+                },
+                "instruction": "先核對範圍再按清除。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.0967948717948718,
+                "y": 0.5303798874407583,
+                "w": 0.8064102564102564,
+                "h": 0.0533175355450237
+              },
+              {
+                "x": 0.0685897435897436,
+                "y": 0.6038396030805687,
+                "w": 0.29743589743589743,
+                "h": 0.04383886255924171
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-028",
+          "rawFrames": [
+            {
+              "sha": "948144cc758425a6a9ca9dccd3d0e805e96d9431fb38099bde95b1475a1281a3",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.0685897435897436,
+              "y": 0.656564721563981,
+              "w": 0.8628205128205129,
+              "h": 0.07464454976303317
+            },
+            {
+              "x": 0.0685897435897436,
+              "y": 0.7987448163507109,
+              "w": 0.4897435897435897,
+              "h": 0.04383886255924171
+            }
+          ],
+          "functionGuide": {
+            "title": "清理本機資料與重新選檔",
+            "topicGroup": "sop-browser-mobile-10-clear",
+            "marks": [
+              {
+                "text": "核對清理內容",
+                "rect": {
+                  "x": 0.0685897435897436,
+                  "y": 0.656564721563981,
+                  "w": 0.8628205128205129,
+                  "h": 0.07464454976303317
+                },
+                "instruction": "只會清除所選本機記錄，不刪除原始文件。",
+                "kind": "status"
+              },
+              {
+                "text": "確認清理",
+                "rect": {
+                  "x": 0.0685897435897436,
+                  "y": 0.7987448163507109,
+                  "w": 0.4897435897435897,
+                  "h": 0.04383886255924171
+                },
+                "instruction": "確認內容無誤才按；也可取消。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.0685897435897436,
+                "y": 0.656564721563981,
+                "w": 0.8628205128205129,
+                "h": 0.07464454976303317
+              },
+              {
+                "x": 0.0685897435897436,
+                "y": 0.7987448163507109,
+                "w": 0.4897435897435897,
+                "h": 0.04383886255924171
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-029",
+          "rawFrames": [
+            {
+              "sha": "74c04fdc46d381175eb96476a17529e6a7702ad231082199b76ac138e65379d8",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.0685897435897436,
+              "y": 0.7940054798578199,
+              "w": 0.8628205128205129,
+              "h": 0.04976303317535545
+            }
+          ],
+          "functionGuide": {
+            "title": "清理本機資料與重新選檔",
+            "topicGroup": "sop-browser-mobile-10-clear",
+            "marks": [
+              {
+                "text": "清理完成",
+                "rect": {
+                  "x": 0.0685897435897436,
+                  "y": 0.7940054798578199,
+                  "w": 0.8628205128205129,
+                  "h": 0.04976303317535545
+                },
+                "instruction": "目前資料夾清空、預覽關閉，但原始文件仍在原處。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.0685897435897436,
+                "y": 0.7940054798578199,
+                "w": 0.8628205128205129,
+                "h": 0.04976303317535545
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-030",
+          "rawFrames": [
+            {
+              "sha": "018289bd96dcd2181679cb67066181afd8e66b90c763c467c72e1d164fe87288",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.035897435897435895,
+              "y": 0.828069460900474,
+              "w": 0.8307692307692308,
+              "h": 0.06635071090047394
+            }
+          ],
+          "functionGuide": {
+            "title": "清理本機資料與重新選檔",
+            "topicGroup": "sop-browser-mobile-10-clear",
+            "marks": [
+              {
+                "text": "改選文件成功",
+                "rect": {
+                  "x": 0.035897435897435895,
+                  "y": 0.828069460900474,
+                  "w": 0.8307692307692308,
+                  "h": 0.06635071090047394
+                },
+                "instruction": "若不能直接選整個資料夾，可改選一份或多份文件。本例已成功選到一份。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-synthetic-document-library",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "f5166583fc04d84c18b4c6fe29b7b40b23e032ddcf1d79c40aa828c12141f472",
+            "essentialRegions": [
+              {
+                "x": 0.035897435897435895,
+                "y": 0.828069460900474,
+                "w": 0.8307692307692308,
+                "h": 0.06635071090047394
+              }
+            ]
+          }
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "sop-browser-full-mobile-current-office-readable-candidate",
+      "sourceCommit": "3f586888e24d43213da039cd4cdfa485c77047f3",
+      "sourceSHA": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+      "sourceMode": "current-office-readable-candidate",
+      "formalSourceCommit": "38eecaa047d328f0621075f192512194b14c62b8",
+      "revision": "ui-function-v3",
+      "states": [
+        {
+          "id": "sop-browser-mobile-010",
+          "rawFrames": [
+            {
+              "sha": "ae2ebb66023111f0e1682864dcdc3f40f88a3426681b055fbd8f53baf64f3fff",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09743589743589744,
+              "y": 0.14691943127962084,
+              "w": 0.441025641025641,
+              "h": 0.12203791469194313
+            }
+          ],
+          "functionGuide": {
+            "title": "Word／PowerPoint／Excel／文字預覽",
+            "topicGroup": "sop-browser-mobile-05-office",
+            "marks": [
+              {
+                "text": "Word 正文與段落",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.14691943127962084,
+                  "w": 0.441025641025641,
+                  "h": 0.12203791469194313
+                },
+                "instruction": "Word 預覽可讀正文、表格，但不是原生完整排版或編輯器。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-office-readable-candidate",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "sourceOfficeCandidateCommit": "21f49b6f268ba22d9dc633b38de59e0683f64943",
+          "sourceOfficeCandidateTree": "1bf845e2810e16b4a6f726df3da7a292b019f3e0",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "essentialRegions": [
+              {
+                "x": 0.09743589743589744,
+                "y": 0.14691943127962084,
+                "w": 0.441025641025641,
+                "h": 0.12203791469194313
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-011",
+          "rawFrames": [
+            {
+              "sha": "b79a544c9fa3f5e40a537d769499c9a89587193aca35b4d609091e15e71685cb",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09743589743589744,
+              "y": 0.17061611374407584,
+              "w": 0.7692307692307693,
+              "h": 0.41350710900473936
+            }
+          ],
+          "functionGuide": {
+            "title": "Word／PowerPoint／Excel／文字預覽",
+            "topicGroup": "sop-browser-mobile-05-office",
+            "marks": [
+              {
+                "text": "PowerPoint 投影片文字",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.17061611374407584,
+                  "w": 0.7692307692307693,
+                  "h": 0.41350710900473936
+                },
+                "instruction": "各投影片依順序可讀主要文字，不會完整呈現原投影片排版。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-office-readable-candidate",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "sourceOfficeCandidateCommit": "21f49b6f268ba22d9dc633b38de59e0683f64943",
+          "sourceOfficeCandidateTree": "1bf845e2810e16b4a6f726df3da7a292b019f3e0",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "essentialRegions": [
+              {
+                "x": 0.09743589743589744,
+                "y": 0.17061611374407584,
+                "w": 0.7692307692307693,
+                "h": 0.41350710900473936
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-012",
+          "rawFrames": [
+            {
+              "sha": "867679e733ece7ecefab20e0cf38c2c4b38d1de316971e8aacdf095446e8d916",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.09743589743589744,
+              "y": 0.17298578199052134,
+              "w": 0.4205128205128205,
+              "h": 0.0462085308056872
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.22985781990521326,
+              "w": 0.7,
+              "h": 0.07701421800947868
+            }
+          ],
+          "functionGuide": {
+            "title": "Word／PowerPoint／Excel／文字預覽",
+            "topicGroup": "sop-browser-mobile-05-office",
+            "marks": [
+              {
+                "text": "Excel 工作表分頁",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.17298578199052134,
+                  "w": 0.4205128205128205,
+                  "h": 0.0462085308056872
+                },
+                "instruction": "選工作表讀取已儲存的資料，不會重新執行公式。",
+                "kind": "control"
+              },
+              {
+                "text": "工作表資料",
+                "rect": {
+                  "x": 0.09743589743589744,
+                  "y": 0.22985781990521326,
+                  "w": 0.7,
+                  "h": 0.07701421800947868
+                },
+                "instruction": "核對欄名及目前資料列。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-office-readable-candidate",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "sourceOfficeCandidateCommit": "21f49b6f268ba22d9dc633b38de59e0683f64943",
+          "sourceOfficeCandidateTree": "1bf845e2810e16b4a6f726df3da7a292b019f3e0",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "essentialRegions": [
+              {
+                "x": 0.09743589743589744,
+                "y": 0.17298578199052134,
+                "w": 0.4205128205128205,
+                "h": 0.0462085308056872
+              },
+              {
+                "x": 0.09743589743589744,
+                "y": 0.22985781990521326,
+                "w": 0.7,
+                "h": 0.07701421800947868
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-013",
+          "rawFrames": [
+            {
+              "sha": "f0ed3168b35b2c2135d2b9dbd9e0b71e01d21e6ffc48a61cc39e5ee85b0e0c0e",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.2948717948717949,
+              "y": 0.1749851895734597,
+              "w": 0.2205128205128205,
+              "h": 0.04383886255924171
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.22985781990521326,
+              "w": 0.5102564102564102,
+              "h": 0.11848341232227488
+            }
+          ],
+          "functionGuide": {
+            "title": "Word／PowerPoint／Excel／文字預覽",
+            "topicGroup": "sop-browser-mobile-05-office",
+            "marks": [
+              {
+                "text": "切換工作表",
+                "rect": {
+                  "x": 0.2948717948717949,
+                  "y": 0.1749851895734597,
+                  "w": 0.2205128205128205,
+                  "h": 0.04383886255924171
+                },
+                "instruction": "切換到換件記錄，下面呈現該工作表的資料。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-office-readable-candidate",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "sourceOfficeCandidateCommit": "21f49b6f268ba22d9dc633b38de59e0683f64943",
+          "sourceOfficeCandidateTree": "1bf845e2810e16b4a6f726df3da7a292b019f3e0",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "essentialRegions": [
+              {
+                "x": 0.2948717948717949,
+                "y": 0.1749851895734597,
+                "w": 0.2205128205128205,
+                "h": 0.04383886255924171
+              },
+              {
+                "x": 0.09743589743589744,
+                "y": 0.22985781990521326,
+                "w": 0.5102564102564102,
+                "h": 0.11848341232227488
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "f0ed3168b35b2c2135d2b9dbd9e0b71e01d21e6ffc48a61cc39e5ee85b0e0c0e",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "sourceReviewSHA": "5a37a9db8307ea48cb3aa73a62febbcd9d9cb5b02bbd738f15dac65e474fcd3e",
+            "rects": [
+              {
+                "x": 0.09743589743589744,
+                "y": 0.22985781990521326,
+                "w": 0.5102564102564102,
+                "h": 0.11848341232227488
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-015",
+          "rawFrames": [
+            {
+              "sha": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.1794871794871795,
+              "y": 0.29976303317535546,
+              "w": 0.26153846153846155,
+              "h": 0.023696682464454975
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.09597156398104266,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.058056872037914695,
+              "w": 0.5461538461538461,
+              "h": 0.035545023696682464
+            },
+            {
+              "x": 0.4282051282051282,
+              "y": 0.1386255924170616,
+              "w": 0.5461538461538461,
+              "h": 0.04028436018957346
+            }
+          ],
+          "functionGuide": {
+            "title": "選取英文做本機詞組翻譯",
+            "topicGroup": "sop-browser-mobile-06-selected",
+            "marks": [
+              {
+                "text": "選取英文",
+                "rect": {
+                  "x": 0.1794871794871795,
+                  "y": 0.29976303317535546,
+                  "w": 0.26153846153846155,
+                  "h": 0.023696682464454975
+                },
+                "instruction": "先反白選取同一段中的 Recovery Time；手機長按文字並拖曳選取範圍。",
+                "kind": "input"
+              },
+              {
+                "text": "翻譯選取文字",
+                "rect": {
+                  "x": 0.4282051282051282,
+                  "y": 0.09597156398104266,
+                  "w": 0.5461538461538461,
+                  "h": 0.04028436018957346
+                },
+                "instruction": "再開啟右上更多選單（⋯），按翻譯選取文字。此功能只處理選取的文字。",
+                "kind": "control"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-office-readable-candidate",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "sourceOfficeCandidateCommit": "21f49b6f268ba22d9dc633b38de59e0683f64943",
+          "sourceOfficeCandidateTree": "1bf845e2810e16b4a6f726df3da7a292b019f3e0",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "essentialRegions": [
+              {
+                "x": 0.1794871794871795,
+                "y": 0.29976303317535546,
+                "w": 0.26153846153846155,
+                "h": 0.023696682464454975
+              },
+              {
+                "x": 0.4282051282051282,
+                "y": 0.09597156398104266,
+                "w": 0.5461538461538461,
+                "h": 0.04028436018957346
+              },
+              {
+                "x": 0.4282051282051282,
+                "y": 0.058056872037914695,
+                "w": 0.5461538461538461,
+                "h": 0.035545023696682464
+              },
+              {
+                "x": 0.4282051282051282,
+                "y": 0.1386255924170616,
+                "w": 0.5461538461538461,
+                "h": 0.04028436018957346
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "9a91d517d6d51b7dbbb33276a286778cf3938115bc76d60879a9117d92805edd",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "sourceReviewSHA": "5a37a9db8307ea48cb3aa73a62febbcd9d9cb5b02bbd738f15dac65e474fcd3e",
+            "rects": [
+              {
+                "x": 0.4282051282051282,
+                "y": 0.058056872037914695,
+                "w": 0.5461538461538461,
+                "h": 0.035545023696682464
+              },
+              {
+                "x": 0.4282051282051282,
+                "y": 0.1386255924170616,
+                "w": 0.5461538461538461,
+                "h": 0.04028436018957346
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-016",
+          "rawFrames": [
+            {
+              "sha": "8b8ea928b30bbde3349a4a6a5b6587156070e93c49e66950fd1467637c3e87e3",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.18125,
+              "y": 0.30135515402843605,
+              "w": 0.15384615384615385,
+              "h": 0.02132701421800948
+            },
+            {
+              "x": 0.038461538461538464,
+              "y": 0.9563462677725119,
+              "w": 0.9230769230769231,
+              "h": 0.034767476303317536
+            }
+          ],
+          "functionGuide": {
+            "title": "選取英文做本機詞組翻譯",
+            "topicGroup": "sop-browser-mobile-06-selected",
+            "marks": [
+              {
+                "text": "已翻成恢復時間",
+                "rect": {
+                  "x": 0.18125,
+                  "y": 0.30135515402843605,
+                  "w": 0.15384615384615385,
+                  "h": 0.02132701421800948
+                },
+                "instruction": "實際在原位顯示內建詞組「恢復時間」，原檔未修改。",
+                "kind": "status"
+              },
+              {
+                "text": "原檔未更動",
+                "rect": {
+                  "x": 0.038461538461538464,
+                  "y": 0.9563462677725119,
+                  "w": 0.9230769230769231,
+                  "h": 0.034767476303317536
+                },
+                "instruction": "需要取消時使用復原翻譯。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-office-readable-candidate",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "sourceOfficeCandidateCommit": "21f49b6f268ba22d9dc633b38de59e0683f64943",
+          "sourceOfficeCandidateTree": "1bf845e2810e16b4a6f726df3da7a292b019f3e0",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "essentialRegions": [
+              {
+                "x": 0.18125,
+                "y": 0.30135515402843605,
+                "w": 0.15384615384615385,
+                "h": 0.02132701421800948
+              },
+              {
+                "x": 0.038461538461538464,
+                "y": 0.9563462677725119,
+                "w": 0.9230769230769231,
+                "h": 0.034767476303317536
+              }
+            ]
+          }
+        },
+        {
+          "id": "sop-browser-mobile-017",
+          "rawFrames": [
+            {
+              "sha": "c02366f14a4c6c858a9179439024314c8e3ff6581e7030a8387f32e9ae0bf1b6",
+              "width": 390,
+              "height": 844
+            }
+          ],
+          "anchors": [],
+          "protectedRegions": [
+            {
+              "x": 0.038461538461538464,
+              "y": 0.9563462677725119,
+              "w": 0.9230769230769231,
+              "h": 0.034767476303317536
+            },
+            {
+              "x": 0.09743589743589744,
+              "y": 0.2985781990521327,
+              "w": 0.5153846153846153,
+              "h": 0.02843601895734597
+            }
+          ],
+          "functionGuide": {
+            "title": "選取英文做本機詞組翻譯",
+            "topicGroup": "sop-browser-mobile-06-selected",
+            "marks": [
+              {
+                "text": "已復原選取文字",
+                "rect": {
+                  "x": 0.038461538461538464,
+                  "y": 0.9563462677725119,
+                  "w": 0.9230769230769231,
+                  "h": 0.034767476303317536
+                },
+                "instruction": "按復原翻譯後，原英文恢復；不會改寫檔案。",
+                "kind": "status"
+              }
+            ]
+          },
+          "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+          "captureAppHash": "b03e80036aba339d84de48b5fb8928105415dd3229ff0812c8561043dbc3d6fd",
+          "sourceProvenance": "current-office-readable-candidate",
+          "sourceFormalRelease": "38eecaa047d328f0621075f192512194b14c62b8",
+          "sourceOfficeCandidateCommit": "21f49b6f268ba22d9dc633b38de59e0683f64943",
+          "sourceOfficeCandidateTree": "1bf845e2810e16b4a6f726df3da7a292b019f3e0",
+          "placementContext": {
+            "kind": "current-operation",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "essentialRegions": [
+              {
+                "x": 0.038461538461538464,
+                "y": 0.9563462677725119,
+                "w": 0.9230769230769231,
+                "h": 0.034767476303317536
+              },
+              {
+                "x": 0.09743589743589744,
+                "y": 0.2985781990521327,
+                "w": 0.5153846153846153,
+                "h": 0.02843601895734597
+              }
+            ]
+          },
+          "sourceAdditionalContextProof": {
+            "kind": "current-original-visible-relevant-content",
+            "sourceFrameSHA": "c02366f14a4c6c858a9179439024314c8e3ff6581e7030a8387f32e9ae0bf1b6",
+            "sourceReceiptSHA": "e082326fe158688f9ec3982d1fce331754994c12c1db1898feeab1b0d2867161",
+            "sourceReviewSHA": "5a37a9db8307ea48cb3aa73a62febbcd9d9cb5b02bbd738f15dac65e474fcd3e",
+            "rects": [
+              {
+                "x": 0.09743589743589744,
+                "y": 0.2985781990521327,
+                "w": 0.5153846153846153,
+                "h": 0.02843601895734597
               }
             ]
           }
