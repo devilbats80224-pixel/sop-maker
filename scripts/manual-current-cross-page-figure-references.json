@@ -1,0 +1,219 @@
+{
+  "schema": "manual-current-cross-page-figure-reference-v1",
+  "sourceOnly": true,
+  "operationAuthority": false,
+  "automaticStore": false,
+  "groups": [
+    {
+      "sourceId": "kla-tencor-utah",
+      "edition": "f534328bd2d1f3bbb1f85bcb0f025110e3f38e5dc238742ef100488ecfe1a793",
+      "page": 3,
+      "nativeSourceSHA": "6aab143bf291f72f7742aeee93091ab0561afee4c1e630936ce15143b58b60dd",
+      "originalPageSHA": "a85b0f320892280e81541d44288a92398c7d06deb9d08609a10a57a195f5eb16",
+      "sourceInventorySHA": "7649062affa9f3e93f340fd851daae8a6a5b35b4d6fcd9fef8179e56d8b32a53",
+      "visualReviewSHA": "6ef28499b206e504445322f5610d654b57136cfaaebe297d2264362bee953c78",
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "kind": "explicit-original-figure",
+      "number": "1",
+      "caption": {
+        "ordinal": 3,
+        "sourceSHA": "1d27c2e1877a51cd1f0f22efc8e45a1e9446616eb1d8c11d30af1c66ed554c30",
+        "targetSHA": "6c3c2824f3e95daa1aa719a2fbe457db726bcce2ff35781b597bbbe1b253f08a",
+        "evidenceSHA": "9c7a373565b36aa78ae4bfbafcca05b6e4eda621a60affe1120a99d5e3b3d3ee"
+      },
+      "figureRect": [
+        0.5809803882352941,
+        0.3571212074494949,
+        0.33465359264705885,
+        0.21106061073232335
+      ],
+      "assets": [
+        {
+          "operatorIndex": 90,
+          "assetSHA": "a87a354877d7ef3ace57da8bdcf3b8477acd049b009ecd7bcb4aee7f8476333d",
+          "decodedRGBASHA": "073025298a1ba9179db059b96a3be8c8f10c9eea2b57660ab0c93333df1b5762",
+          "sourceRect": [
+            0.5809803882352941,
+            0.3571212074494949,
+            0.33465359264705885,
+            0.19363636439393944
+          ],
+          "reviewEvidenceSHA": "f927353a54a7d9fa47b575036404a59e4cc89fb88b66c459771beec486958f6e"
+        }
+      ],
+      "actions": [
+        {
+          "page": 3,
+          "nativeSourceSHA": "6aab143bf291f72f7742aeee93091ab0561afee4c1e630936ce15143b58b60dd",
+          "number": "6.3.2",
+          "ownerSourceSHA": "1a195ce27a9ace7305d2c48265c5b20e48544a0b21968cc2e5c0be23e0eef5ca",
+          "action": {
+            "ordinal": 18,
+            "sourceSHA": "1a195ce27a9ace7305d2c48265c5b20e48544a0b21968cc2e5c0be23e0eef5ca",
+            "targetSHA": "23c5e55418b9275a25c26795c92919720c5f06cf9c5eca3bea6972dab75ec7b4",
+            "evidenceSHA": "9c7a373565b36aa78ae4bfbafcca05b6e4eda621a60affe1120a99d5e3b3d3ee"
+          }
+        }
+      ],
+      "evidenceSHA": "da310e50950126deed4e9b3b6b7906676d4a4272c1cdb85ead11fec7eff0652e"
+    },
+    {
+      "sourceId": "kla-tencor-utah",
+      "edition": "f534328bd2d1f3bbb1f85bcb0f025110e3f38e5dc238742ef100488ecfe1a793",
+      "page": 5,
+      "nativeSourceSHA": "3867bb3288b948fe412146f5ad54fd63fefb0b8b3e33e7b3e0aacb88c62c07da",
+      "originalPageSHA": "5663ae35ea121f8622a7a8198999b1da198ff0362ae74d136345854f0994b8bc",
+      "sourceInventorySHA": "1391cd441643153b80f709a8b83fbbc84db1b33eb53d3956793cc529ae3062d9",
+      "visualReviewSHA": "4521496f83aee6d12a1660e8fcfce27b0eb3d0dcc05705948184247271f1f5cb",
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "kind": "explicit-original-figure",
+      "number": "3",
+      "caption": {
+        "ordinal": 18,
+        "sourceSHA": "a4f92cdc5fbe0a8e51781bb1d9d4f65e96c6819a3dd5cb36c54b2615b2ab8243",
+        "targetSHA": "24811b8262a44ab837dc35af2d28ca77adefd8fc634bcd922c100d2d98b5eb70",
+        "evidenceSHA": "c1065684504e80ae4a06eed99bee89929cd5f6957695d1602744642842edcc21"
+      },
+      "figureRect": [
+        0,
+        0.4940151515151515,
+        1,
+        0.5059848484848484
+      ],
+      "assets": [
+        {
+          "operatorIndex": 209,
+          "assetSHA": "6de7334c6f73fafd81fdf4f29d20d914b10fb5783c2144015ea24c7c260b4c72",
+          "decodedRGBASHA": "007222accb457a30783331acfc397b1593fb9e8031de6ce239f687b539e66310",
+          "sourceRect": [
+            0.1438235364379085,
+            0.5972727381313131,
+            0.7534313825163398,
+            0.08060605593434345
+          ],
+          "reviewEvidenceSHA": "e984068bb9ef126ede36fda07f3a38cff458fbb876b39097ac29b417c1973c6e"
+        }
+      ],
+      "actions": [
+        {
+          "page": 3,
+          "nativeSourceSHA": "6aab143bf291f72f7742aeee93091ab0561afee4c1e630936ce15143b58b60dd",
+          "number": "6.3.3",
+          "ownerSourceSHA": "3aecfc5f3a7ffecc19ba61c9855d5979b00786c27fdaa1af5c005eb6d24d2912",
+          "action": {
+            "ordinal": 19,
+            "sourceSHA": "3aecfc5f3a7ffecc19ba61c9855d5979b00786c27fdaa1af5c005eb6d24d2912",
+            "targetSHA": "cae88302f4b3c4b04d667442e60b73ed83ea5c83b2a2b2b1e6ce3f2be5b59eb8",
+            "evidenceSHA": "9c7a373565b36aa78ae4bfbafcca05b6e4eda621a60affe1120a99d5e3b3d3ee"
+          }
+        },
+        {
+          "page": 3,
+          "nativeSourceSHA": "6aab143bf291f72f7742aeee93091ab0561afee4c1e630936ce15143b58b60dd",
+          "number": "6.3.4",
+          "ownerSourceSHA": "982dcccffd0b711ea9a538ee5d22eafbef89e41952360456a48e979065a6819d",
+          "action": {
+            "ordinal": 20,
+            "sourceSHA": "982dcccffd0b711ea9a538ee5d22eafbef89e41952360456a48e979065a6819d",
+            "targetSHA": "c2309cab6d449a30005fe27103f2461c633ae066a61b7f7037f3ca1c42d4ccff",
+            "evidenceSHA": "9c7a373565b36aa78ae4bfbafcca05b6e4eda621a60affe1120a99d5e3b3d3ee"
+          }
+        },
+        {
+          "page": 3,
+          "nativeSourceSHA": "6aab143bf291f72f7742aeee93091ab0561afee4c1e630936ce15143b58b60dd",
+          "number": "6.4.1",
+          "ownerSourceSHA": "d7839bf10c7392e8ec790317021b6fe360fb8910ec1f1b896202c0c85db88e52",
+          "action": {
+            "ordinal": 23,
+            "sourceSHA": "d7839bf10c7392e8ec790317021b6fe360fb8910ec1f1b896202c0c85db88e52",
+            "targetSHA": "6de043d100cabee6e7bb4b1468b587d9c72045c0adf2f4c28ede612b659451f0",
+            "evidenceSHA": "9c7a373565b36aa78ae4bfbafcca05b6e4eda621a60affe1120a99d5e3b3d3ee"
+          }
+        }
+      ],
+      "evidenceSHA": "35c46c9f27375d42cf20780b6221c7298ce90f733f05380e3b755c5de6bedcdf"
+    },
+    {
+      "sourceId": "foamtec-05",
+      "edition": "165a2166ea9a43845734524ad03aeea8474becbdb2cded4d0d540d30cae1e48b",
+      "page": 4,
+      "nativeSourceSHA": "f2f3c36a1b725df14b86d2cc428fba7e25bd52558b2e8a1bef5f2fc536f29906",
+      "originalPageSHA": "0c5e2413ab42c08f3cd71c53030ade07b1121c2fd57aadb7353f1a501a0b9ae1",
+      "sourceInventorySHA": "d325d0907c5801dbe1147cb3c94c15619426778e7d9c7bc5e4fb5ee7ed4637f6",
+      "visualReviewSHA": "5face9f94817b6f53ca502e14aae00daf57fda8887aa29b7807d82b63f809e0d",
+      "sourceOnly": true,
+      "operationAuthority": false,
+      "automaticStore": false,
+      "kind": "manufacturer-label-comparison",
+      "figureRect": [
+        0.09490196078431372,
+        0.41719696969696973,
+        0.8305816993464052,
+        0.23106060606060608
+      ],
+      "actions": [],
+      "labels": [
+        {
+          "role": "before",
+          "member": {
+            "ordinal": 6,
+            "sourceSHA": "c341c7fe1027f9487e8019198223ad7af0b9cfe1564d41c7e7c4d139cd0226f3",
+            "targetSHA": "1338c2d4c9e0eb6f27b869516a11d0d6ecf55d61d9ca311d0b6ad4de7c1aa8e5",
+            "evidenceSHA": "69ebc2252d6546995341c205d466f3a973c2dd110c9df2f9484d54bfe614164e"
+          },
+          "rect": [
+            0.24,
+            0.6331060606060607,
+            0.07821568627450981,
+            0.015151515151515138
+          ],
+          "asset": {
+            "operatorIndex": 37,
+            "assetSHA": "469faca8dca2e3d38dd8d0a0b3939a1277bc8573f835ce887a15977d627b989d",
+            "decodedRGBASHA": "ebc5a2943a856ab08bd41f9a852bca3f8e69bb12de3971fbc76404c33aa07184",
+            "sourceRect": [
+              0.09490196078431372,
+              0.41719696969696973,
+              0.36911764705882355,
+              0.1892424242424242
+            ],
+            "reviewEvidenceSHA": "01e567a9a04595dd1491ba914032ee8d7918d3dd60f51ca15e3d41dac22bc006"
+          }
+        },
+        {
+          "role": "after",
+          "member": {
+            "ordinal": 5,
+            "sourceSHA": "94c3f1415d2061d05e4cce4d33e43e26a5ad7ebcf6e89acace6e8b84240a629c",
+            "targetSHA": "3a146d30e34e937e42cd17c908f4cb91a8dffe248f4d7ec061a0f66e46bddbbd",
+            "evidenceSHA": "8c4da1a46220d224d80f59086c9bb266451ab6653fe0db4bebbca07c0d223471"
+          },
+          "rect": [
+            0.7151960784313726,
+            0.6331060606060607,
+            0.06305882352941172,
+            0.015151515151515138
+          ],
+          "asset": {
+            "operatorIndex": 43,
+            "assetSHA": "6da9e50246f6af5c5005e1e4bbefdc47ea962c3763a0b293c7e7450c9d71493b",
+            "decodedRGBASHA": "977c4963b8935d314c65f531ca342daa9836d757d3889cfacad32624b822b703",
+            "sourceRect": [
+              0.5555882352941176,
+              0.41719696969696973,
+              0.3698954248366013,
+              0.1892424242424242
+            ],
+            "reviewEvidenceSHA": "f14fcc12d377094797179c93e9bb19fa201be6c8ca4feeb64c83b78e187ad5c3"
+          }
+        }
+      ],
+      "evidenceSHA": "e3291b18e70bae63a58a31e8d20cecc8cf292cea477ca7744d367be088bbc22b"
+    }
+  ]
+}
