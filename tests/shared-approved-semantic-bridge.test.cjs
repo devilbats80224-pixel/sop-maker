@@ -1,18 +1,19 @@
 'use strict';
 const {test}=require('node:test'),A=require('node:assert/strict'),H=require('../photo-reference.js').digestText,B=require('../approved-semantic-bridge.js'),P=require('../builtin-approved-semantic-bridge.json'),I=require('../builtin-manual-knowledge-index.json'),L=require('../translator-lexicon.js'),K=require('../knowledge-reference.js'),C=require('../core.js'),sourcePins=require('./fixtures/shared-approved-semantic-current-source-pins.json');
 const bridge=B.create(P,I.documents),clone=x=>JSON.parse(JSON.stringify(x));
-test('one exact current R7 positive authority with complete active origins and no raw source/manual/draft data',()=>{
+test('one exact current positive authority with complete active origins and no raw source/manual/draft data',()=>{
  const {bridgeSHA,...body}=P;A.equal(H(JSON.stringify(body)),bridgeSHA);A.equal(P.pairs.length,P.receipt.eligiblePairs);A.equal(P.pairs.reduce((n,x)=>n+x.origins.length,0),P.receipt.activeSourceOrigins);A.equal(P.recovered.length,P.receipt.recoveredPairs);
  const by=new Map(P.pairs.map(x=>[x.ordinal,x]));A.ok(Object.values(P.canonicalRefs).every(n=>by.has(n)));A.ok(P.pairs.every(x=>Object.keys(x).sort().join(',')==='ordinal,origins,sourceSHA,targetSHA'));A.ok(P.pairs.every(x=>H(P.targets[x.targetSHA])===x.targetSHA));A.ok(P.terms.every(x=>typeof x.source==='string'&&H(x.source)===x.sourceSHA));A.equal(P.operationAuthority,false);A.equal(P.automaticStore,false);
  const wrong=clone(P);wrong.targets[P.pairs[0].targetSHA]='wrong sense';A.throws(()=>B.create(wrong,I.documents),/指紋/);
  const old=clone(P);const {bridgeSHA:_,...raw}=old;raw.pairs[0].origins.push({edition:'0'.repeat(64),page:1,kind:'historical',evidenceSHA:'0'.repeat(64)});A.throws(()=>B.create({...raw,bridgeSHA:H(JSON.stringify(raw))},I.documents),/指紋/);
 });
-test('R7 Fo22 current Grit, complete Utah title and all four prior exact whole source groups resolve current only',()=>{
+test('Current Grit, Utah title, four source groups and MIT verified gas owner resolve current only',()=>{
  for(const pin of sourcePins.proofs){const p=P.pairs.find(x=>x.ordinal===pin.ordinal),hit=bridge.exact(pin);A.equal(p?.sourceSHA,pin.sourceSHA);A.equal(p.targetSHA,pin.targetSHA);A.ok(hit);A.equal(hit.targetSHA,pin.targetSHA);A.equal(H(hit.target),pin.targetSHA);A.equal(hit.operationAuthority,false);A.equal(hit.automaticStore,false);
  for(const bad of [{...pin,edition:'f'.repeat(64)},{...pin,page:9999},{...pin,evidenceSHA:'a'.repeat(64)},{...pin,kind:'unverified'},{sourceSHA:pin.sourceSHA}])A.equal(bridge.exact(bad),null);
  A.equal(bridge.exact({...pin,disabledKeys:[hit.key]}),null);
  }
  A.match(bridge.exact(sourcePins.proofs.find(x=>x.ordinal===815)).target,/280 Grit/);
+ const mit=sourcePins.proofs.find(x=>x.ordinal===3828);A.ok(mit);A.equal(bridge.exact(mit).targetSHA,mit.targetSHA);A.equal(bridge.exact({...mit,edition:'f'.repeat(64)}),null);
  for(const x of sourcePins.proofs.filter(x=>x.ordinal===2183))A.equal(bridge.exact(x).target,'Tencor 輪廓儀操作規程（Profilometer SOP）');
  const f=sourcePins.proofs.find(x=>x.ordinal===3794);A.match(bridge.exact(f).target,/豐美國際的最終擦拭程序/);A.equal(bridge.exact({...f,evidenceSHA:'c21ffeab79c7f59ce18e7700ac2ca3ee073142902de061de98d8269d2c976ed0'}),null);
  A.ok(!P.pairs.some(x=>x.targetSHA==='b010a14dd085dea6322826ee0a19819c04a37e764df053b2f232a3ab31d7dbf6'));A.ok(!Object.values(P.targets).some(x=>H(x)==='b010a14dd085dea6322826ee0a19819c04a37e764df053b2f232a3ab31d7dbf6'));
